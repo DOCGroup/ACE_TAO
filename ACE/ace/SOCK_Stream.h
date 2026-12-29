@@ -131,7 +131,7 @@ public:
                   size_t *bytes_transferred = nullptr) const;
 
   /// Send an @c iovec of size @a iovcnt to the connected socket.
-  ssize_t sendv_n (const iovec iov[],
+  ssize_t sendv_n (iovec const iov[],
                    int iovcnt,
                    ACE_Time_Value const *timeout = nullptr,
                    size_t *bytes_transferred = nullptr) const;

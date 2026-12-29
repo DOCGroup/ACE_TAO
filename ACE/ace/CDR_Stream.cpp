@@ -1956,7 +1956,7 @@ ACE_InputCDR::read_wchar_array_i (ACE_CDR::WChar* x,
         }
       else
         {
-  for (size_t i {}; i < length; ++i)
+          for (size_t i {}; i < length; ++i)
             {
               x[i] = static_cast<ACE_CDR::Octet> (buf[i]);
             }

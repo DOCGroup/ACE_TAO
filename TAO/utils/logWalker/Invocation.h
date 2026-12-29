@@ -36,7 +36,7 @@ public:
 
   /// Initializes an instance with the initial request text line and offset.
   Invocation (PeerProcess *peer, Thread *thr, size_t req_id = 0);
-  bool init ( const char * text, size_t offset, Thread *thr);
+  bool init ( char const * text, size_t offset, Thread *thr);
   ~Invocation ();
 
   /// Returns whether the invocation was a oneway call.
@@ -58,7 +58,7 @@ public:
 
   size_t request_bytes () const;
 
-  void set_target (const char *oid, size_t oid_len);
+  void set_target (char const *oid, size_t oid_len);
 
   void set_octets (bool request, GIOP_Buffer *octets);
   GIOP_Buffer *octets (bool request);
@@ -68,16 +68,16 @@ public:
   size_t req_line ();
   size_t repl_line ();
 
-  void add_notify_incident (const ACE_CString &text, size_t offset);
+  void add_notify_incident (ACE_CString const &text, size_t offset);
   Thread *waiter () const;
   long handle () const;
 
   void new_line (ostream &strm, size_t indent, int offset,  bool add_nl, bool show_indent);
   void dump_detail (ostream &strm, size_t indent, Dump_Mode mode, bool show_handle);
-  void dump_rel_time (ostream &strm, const ACE_Time_Value& tv, const ACE_Time_Value& start);
-  void dump_start_line (ostream &strm, size_t indent, const ACE_Time_Value& start);
-  void dump_finish_line (ostream &strm, size_t indent, const ACE_Time_Value& start);
-  void dump_special_details (ostream &strm, size_t indent, const char *opname);
+  void dump_rel_time (ostream &strm, ACE_Time_Value const& tv, ACE_Time_Value const& start);
+  void dump_start_line (ostream &strm, size_t indent, ACE_Time_Value const& start);
+  void dump_finish_line (ostream &strm, size_t indent, ACE_Time_Value const& start);
+  void dump_special_details (ostream &strm, size_t indent, char const *opname);
 
 private:
   GIOP_Buffer *req_octets_;

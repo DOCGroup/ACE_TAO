@@ -243,7 +243,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
   size_t last = buffer->size_ + (buffer->eof_ ? 1 : 0);
   for (current = buffer->index_; current < last; ++current)
     {
-      static const char* separators = " \t\r\n:*(){}";
+      static char const* separators = " \t\r\n:*(){}";
       char const c = (buffer->eof_ && current == buffer->size_ ? '\n' : buffer->input_[current]);
       switch (buffer->state_)
         {
@@ -468,7 +468,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
                       }
                     else
                       {
-                        static const ACE_TCHAR* path_parts =
+                        static ACE_TCHAR const* path_parts =
                                                 ACE_TEXT ("/\\:%.~-");
                         for (const ACE_TCHAR* p = path_parts; *p != '\0'; ++p)
                           {
@@ -556,7 +556,7 @@ ACE_Svc_Conf_Lexer::convert_to_utf8 (
 
 bool
 ACE_Svc_Conf_Lexer::convert_from_utf8 (ACE_Encoding_Converter* converter,
-                                       const char* source,
+                                       char const* source,
                                        size_t source_size,
                                        ACE_TCHAR* target,
                                        size_t target_size,
@@ -565,7 +565,7 @@ ACE_Svc_Conf_Lexer::convert_from_utf8 (ACE_Encoding_Converter* converter,
   if (converter != 0)
     {
       if (converter->from_utf8 (
-            reinterpret_cast <const ACE_Byte*> (source),
+            reinterpret_cast <ACE_Byte const*> (source),
             source_size,
             target,
             target_size) != ACE_Encoding_Converter::CONVERSION_OK)
@@ -595,10 +595,10 @@ ACE_Svc_Conf_Lexer::locate_bom (char* source,
 {
   struct bom {
     size_t length_;
-    const char* data_;
+    char const* data_;
     ACE_Encoding_Converter_Factory::Encoding_Hint hint_;
   };
-  static const bom boms[] = {
+  static bom const boms[] = {
     { 4, "\x00\x00\xfe\xff", ACE_Encoding_Converter_Factory::ACE_UTF_32BE },
     { 4, "\xff\xfe\x00\x00", ACE_Encoding_Converter_Factory::ACE_UTF_32LE },
     { 2, "\xfe\xff",         ACE_Encoding_Converter_Factory::ACE_UTF_16BE },

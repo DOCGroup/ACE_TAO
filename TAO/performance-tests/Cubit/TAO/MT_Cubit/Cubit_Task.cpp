@@ -82,7 +82,7 @@ Cubit_Task::svc ()
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("poa->destroy()");
     }
@@ -140,7 +140,7 @@ Cubit_Task::initialize_orb ()
           GLOBALS::instance ()->ready_cnd_.broadcast ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("orb_init");
       return -1;
@@ -243,7 +243,7 @@ Cubit_Task::create_servants ()
 
       delete [] buffer;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Cubit_Task::create_servants");
       return -1;

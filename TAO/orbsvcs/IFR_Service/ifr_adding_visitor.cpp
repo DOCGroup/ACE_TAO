@@ -563,7 +563,7 @@ ifr_adding_visitor::visit_interface (AST_Interface *node)
               CORBA::Contained_var result;
 
               // Construct a list of the parents.
-          for (CORBA::ULong i {}; i < n_parents; ++i)
+              for (CORBA::ULong i {}; i < n_parents; ++i)
                 {
                   result =
                     be_global->repository ()->lookup_id (parents[i]->repoID ().c_str ());

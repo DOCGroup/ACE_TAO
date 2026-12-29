@@ -87,7 +87,8 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::bind_i (EXT_ID const &ext_id,
 {
   // Try to find the key.
   ACE_UINT32 slot {};
-  int result = this->find_and_return_index (ext_id, slot);
+  int result = this->find_and_return_index (ext_id,
+                                            slot);
 
   if (result == 0)
     {
@@ -282,7 +283,8 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id,
 {
   // First try to find the key.
   ACE_UINT32 slot {};
-  int result = this->find_and_return_index (ext_id, slot);
+  int result = this->find_and_return_index (ext_id,
+                                            slot);
   if (result == 0)
     {
       // We found it, so make copies of the old entries and rebind
@@ -310,7 +312,8 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id, INT_I
 {
   // First try to find the key.
   ACE_UINT32 slot {};
-  int result = this->find_and_return_index (ext_id, slot);
+  int result = this->find_and_return_index (ext_id,
+                                            slot);
   if (result == 0)
     {
       // We found it, so make copies of the old entries and rebind
@@ -337,7 +340,8 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id, INT_I
 {
   // First try to find the key.
   ACE_UINT32 slot {};
-  int result = this->find_and_return_index (ext_id, slot);
+  int result = this->find_and_return_index (ext_id,
+                                            slot);
   if (result == 0)
     {
       // We found it, so rebind current entries.
@@ -362,7 +366,8 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::trybind_i (EXT_ID const &ext_id, INT_
 {
   // Try to find the key.
   ACE_UINT32 slot {};
-  int result = this->find_and_return_index (ext_id, slot);
+  int result = this->find_and_return_index (ext_id,
+                                            slot);
   if (result == 0)
     {
       // Key was found.  Make a copy of value, but *don't* update
@@ -448,7 +453,8 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::find_i (EXT_ID const &ext_id,
 {
   // Try to find the key.
   ACE_UINT32 slot {};
-  int result = this->find_and_return_index (ext_id, slot);
+  int result = this->find_and_return_index (ext_id,
+                                            slot);
   if (result == 0)
     {
       // Key was found.  Make a copy of value.

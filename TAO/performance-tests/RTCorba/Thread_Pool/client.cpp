@@ -23,9 +23,9 @@ enum Priority_Setting
   AFTER_THREAD_CREATION = 1
 };
 
-static const ACE_TCHAR *ior = ACE_TEXT("file://ior");
-static const ACE_TCHAR *rates_file = ACE_TEXT("rates");
-static const ACE_TCHAR *invocation_priorities_file = ACE_TEXT("empty-file");
+static ACE_TCHAR const *ior = ACE_TEXT("file://ior");
+static ACE_TCHAR const *rates_file = ACE_TEXT("rates");
+static ACE_TCHAR const *invocation_priorities_file = ACE_TEXT("empty-file");
 static int shutdown_server = 0;
 static int do_dump_history = 0;
 static ACE_High_Res_Timer::global_scale_factor_type gsf = 0;
@@ -239,7 +239,7 @@ start_synchronization (test_ptr test,
                         prime_number);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -390,7 +390,7 @@ max_throughput (test_ptr test,
           ++calls_made;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -689,7 +689,7 @@ Paced_Worker::svc ()
 
       this->print_stats (test_end);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -877,7 +877,7 @@ Continuous_Worker::svc ()
       this->print_stats (history,
                          test_end);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -972,7 +972,11 @@ Task::svc ()
         rates.size () + continuous_workers;
 
       CORBA::ULong max_rate {};
-      result = max_throughput (test.in (), current.in (), priority_mapping, max_rate);
+      result =
+        max_throughput (test.in (),
+                        current.in (),
+                        priority_mapping,
+                        max_rate);
       if (result != 0)
       {
         return result;
@@ -1147,7 +1151,7 @@ Task::svc ()
           test->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -1199,7 +1203,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

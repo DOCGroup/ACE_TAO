@@ -50,8 +50,8 @@ Generator::gen_string (CORBA::ULong max_length) const
   return result;
 }
 
-Alt_Mapping::Fixed_Struct
-Generator::gen_fixed_struct () const
+Alt_Mapping::Fixed_Struct const
+Generator::gen_fixed_struct ()
 {
   Alt_Mapping::Fixed_Struct fixed_struct {};
   fixed_struct.l = std::rand ();

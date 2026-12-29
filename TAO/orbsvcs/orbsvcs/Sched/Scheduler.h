@@ -115,8 +115,8 @@ public:
    * uses the priorities that were linked in to the executable, after
    * converting them to platform-specific values.
    */
-  virtual void init (int minimum_priority,
-                     int maximum_priority,
+  virtual void init (int const minimum_priority,
+                     int const maximum_priority,
                      char const *runtime_filename = nullptr,
                      char const *rt_info_filename = nullptr,
                      char const *timeline_filename = nullptr) = 0;
@@ -133,7 +133,9 @@ public:
    * run in a mode, then its entry in the array for that mode must
    * be 0.
    */
-  virtual status_t register_task (RT_Info *[], u_int number_of_modes, handle_t &handle) = 0;
+  virtual status_t register_task (RT_Info *[],
+                                  u_int const number_of_modes,
+                                  handle_t &handle) = 0;
 
   /**
    * Tries to find the RT_Info corresponding to @a name in the RT_Info
@@ -180,11 +182,11 @@ public:
    * are part of the scheduling service implementation interface, but may be
    * ignored by some implementations and used by others.
    */
-  virtual int priority (handle_t handle,
+  virtual int priority (handle_t const handle,
                         OS_Thread_Priority &priority,
                         Sub_Priority &subpriority,
                         Preemption_Priority &preemption_prio,
-                        mode_t = CURRENT_MODE) const = 0;
+                        mode_t const = CURRENT_MODE) const = 0;
 
   /// Access the platform-independent priority value of the lowest-priority
   /// thread.
@@ -205,7 +207,7 @@ public:
   mode_t mode () const { return mode_; }
 
   /// Set the current mode.
-  void mode (mode_t mode) { mode_ = mode; }
+  void mode (mode_t const mode) { mode_ = mode; }
 
   /// Access the current scheduler status.
   status_t status () const { return status_; }
@@ -218,7 +220,7 @@ public:
   /// Set the scheduler output (debugging) level.
   /// the only supported levels are 0 (quiet), 1 (verbose) and 2
   /// (debug)
-  void output_level (u_int level) { output_level_ = level; }
+  void output_level (u_int const level) { output_level_ = level; }
 
   static int add_dependency (RT_Info *rt_info, Dependency_Info const &d);
 
@@ -241,16 +243,16 @@ protected:
     { minimum_priority_queue_ = minimum_priority_queue_number; }
 
   /// Set the number of modes.
-  void modes (u_int modes) { modes_ = modes; }
+  void modes (u_int const modes) { modes_ = modes; }
 
   /// Set the number of tasks.
-  void tasks (u_int tasks) { tasks_ = tasks; }
+  void tasks (u_int const tasks) { tasks_ = tasks; }
 
   /// Set the number of threads.
-  void threads (u_int threads) { threads_ = threads; }
+  void threads (u_int const threads) { threads_ = threads; }
 
   /// Set the current scheduler status.
-  void status (status_t new_status) { status_ = new_status; }
+  void status (status_t const new_status) { status_ = new_status; }
 
 private:
   using EXT = ACE_CString;

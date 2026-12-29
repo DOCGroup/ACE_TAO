@@ -24,15 +24,15 @@ public:
   /// @param repo the repo to report updates to
   /// @param name the name of the server to retrieve
   /// @param pid an optional process id to further discriminate the server
-  UpdateableServerInfo(const Repository_Ptr& repo,
+  UpdateableServerInfo(Repository_Ptr const& repo,
                        ACE_CString const& name,
                        int pid = 0);
 
   /// @param repo the repo to report updates to
   /// @param si an already retrieved Server_Info_Ptr
   /// @param reset_start_count controls the reset of the start count value
-  UpdateableServerInfo(const Repository_Ptr& repo,
-                       const Server_Info_Ptr& si,
+  UpdateableServerInfo(Repository_Ptr const& repo,
+                       Server_Info_Ptr const& si,
                        bool reset_start_count = false);
 
   /// Share the server record and take responsibility for any pending update.
@@ -48,17 +48,17 @@ public:
   void notify_remote_access (ImplementationRepository::AAM_Status state);
 
   /// Assign a server info
-  void server_info (const Server_Info_Ptr& si);
+  void server_info (Server_Info_Ptr const& si);
 
   /// const Server_Info access
-  const Server_Info* operator->() const;
+  Server_Info const* operator->() const;
 
   /// const Server_Info& access
-  const Server_Info& operator*() const;
+  Server_Info const& operator*() const;
 
   /// Retrieve smart pointer to non-const Server_Info
   /// and indicate repo update required
-  const Server_Info_Ptr& edit(bool active = true);
+  Server_Info_Ptr const& edit(bool active = true);
 
   /// Indicate it Server_Info_Ptr is null
   bool null() const;

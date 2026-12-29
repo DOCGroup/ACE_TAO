@@ -155,7 +155,7 @@ void
 FilterClient::wait_consumer_complete ()
 {
   int i {};
-  const int TIMEOUT = 30;
+  int const TIMEOUT = 30;
 
   while ( i < TIMEOUT )
   {
@@ -287,10 +287,10 @@ void
 FilterClient::get_EC ()
 {
   int i {};
-  const int TIMEOUT = 20;
+  int const TIMEOUT = 20;
   while (i < TIMEOUT)
   {
-    const CosNotifyChannelAdmin::ChannelIDSeq_var ids
+    CosNotifyChannelAdmin::ChannelIDSeq_var const ids
       = notify_factory_->get_all_channels ();
 
     if (ids->length () > 0)
@@ -352,7 +352,7 @@ FilterClient::create_supplieradmin ()
 void
 FilterClient::get_supplieradmin ()
 {
-  const CosNotifyChannelAdmin::AdminIDSeq_var ids
+  CosNotifyChannelAdmin::AdminIDSeq_var const ids
     = ec_->get_all_supplieradmins();
 
   ACE_ASSERT (ids->length () == 1);
@@ -429,7 +429,7 @@ FilterClient::create_consumeradmin ()
 void
 FilterClient::get_consumeradmin ()
 {
-  const CosNotifyChannelAdmin::AdminIDSeq_var ids
+  CosNotifyChannelAdmin::AdminIDSeq_var const ids
     = ec_->get_all_consumeradmins();
 
   ACE_ASSERT (ids->length () == 2);
@@ -459,7 +459,7 @@ FilterClient::verify_filter (CosNotifyFilter::FilterAdmin_var& admin,
   ACE_UNUSED_ARG (constraint_expr);
   // only used to validate assert, which is
   // compiled out for nondebug builds.
-  const CosNotifyFilter::FilterIDSeq_var ids
+  CosNotifyFilter::FilterIDSeq_var const ids
     = admin->get_all_filters ();
 
   ACE_ASSERT (ids->length () == 1);

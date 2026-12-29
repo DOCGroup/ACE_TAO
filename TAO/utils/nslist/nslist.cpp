@@ -78,7 +78,7 @@ namespace
     static size_t hasBeenSeen (CosNaming::NamingContext_ptr const nc)
     {
       size_t level = 1;
-      for (const NestedNamingContexts *pMyNode= pBottom;
+      for (NestedNamingContexts const *pMyNode= pBottom;
            pMyNode;
            ++level, pMyNode= pMyNode->pNext)
         {
@@ -237,17 +237,17 @@ namespace
               {
                 xc = CosNaming::NamingContext::_narrow (obj.in ());
               }
-            catch (const CORBA::OBJECT_NOT_EXIST&)
+            catch (CORBA::OBJECT_NOT_EXIST const&)
               {
                 xc = nullptr;
                 ACE_DEBUG ((LM_DEBUG, " {Destroyed}"));
               }
-            catch (const CORBA::TRANSIENT&)
+            catch (CORBA::TRANSIENT const&)
               {
                  xc = nullptr;
                  ACE_DEBUG ((LM_DEBUG, " {Transient context IOR}"));
               }
-            catch (const CORBA::TIMEOUT&)
+            catch (CORBA::TIMEOUT const&)
               {
                  xc = nullptr;
                  ACE_DEBUG ((LM_DEBUG, " {Operation on conext IOR timed out}"));
@@ -796,7 +796,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           list_context (root_nc.in (), 1, options);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception in nslist");
       ++err;
@@ -806,7 +806,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_DEBUG ((LM_DEBUG, "\nError:\n"));
       ex._tao_print_exception ("Exception in while shutting down");

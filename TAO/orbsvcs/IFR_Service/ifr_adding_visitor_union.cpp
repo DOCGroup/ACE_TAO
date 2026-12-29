@@ -256,7 +256,7 @@ ifr_adding_visitor_union::visit_enum (AST_Enum *node)
           UTL_ScopedName *member_name {};
 
           // Get a list of the member names.
-      for (CORBA::ULong i {}; i < member_count; ++i)
+          for (CORBA::ULong i {}; i < member_count; ++i)
             {
               member_name = node->value_to_name (i);
 

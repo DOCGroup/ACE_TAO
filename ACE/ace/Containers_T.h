@@ -592,8 +592,7 @@ public:
 protected:
   ACE_Double_Linked_List_Iterator_Base (ACE_Double_Linked_List<T> const &);
 
-  ACE_Double_Linked_List_Iterator_Base (const
-                                        ACE_Double_Linked_List_Iterator_Base<T>
+  ACE_Double_Linked_List_Iterator_Base (ACE_Double_Linked_List_Iterator_Base<T> const
                                         &iter);
 
   /// @name Iteration methods

@@ -599,11 +599,11 @@ ACE_OS::realpath (char const *file_name,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSTOL)
 long
-ACE_OS::wcstol_emulation (const wchar_t *nptr,
+ACE_OS::wcstol_emulation (wchar_t const *nptr,
         wchar_t **endptr,
         int base)
 {
-  const wchar_t *s = nptr;
+  wchar_t const *s = nptr;
   unsigned long acc;
   int c;
   unsigned long cutoff;
@@ -691,11 +691,11 @@ ACE_OS::wcstol_emulation (const wchar_t *nptr,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSTOUL)
 unsigned long
-ACE_OS::wcstoul_emulation (const wchar_t *nptr,
+ACE_OS::wcstoul_emulation (wchar_t const *nptr,
          wchar_t **endptr,
          int base)
 {
-  const wchar_t *s = nptr;
+  wchar_t const *s = nptr;
   unsigned long acc;
   int c;
   unsigned long cutoff;
@@ -870,11 +870,11 @@ ACE_OS::strtoll_emulation (char const *nptr,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSTOLL)
 ACE_INT64
-ACE_OS::wcstoll_emulation (const wchar_t *nptr,
+ACE_OS::wcstoll_emulation (wchar_t const *nptr,
          wchar_t **endptr,
          int base)
 {
-  const wchar_t *s = nptr;
+  wchar_t const *s = nptr;
   ACE_UINT64 acc;
   int c;
   ACE_UINT64 cutoff;
@@ -1050,11 +1050,11 @@ ACE_OS::strtoull_emulation (char const *nptr,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSTOULL)
 ACE_UINT64
-ACE_OS::wcstoull_emulation (const wchar_t *nptr,
+ACE_OS::wcstoull_emulation (wchar_t const *nptr,
           wchar_t **endptr,
           int base)
 {
-  const wchar_t *s = nptr;
+  wchar_t const *s = nptr;
   ACE_UINT64 acc;
   int c;
   ACE_UINT64 cutoff;

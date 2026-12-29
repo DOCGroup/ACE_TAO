@@ -67,7 +67,7 @@ ACE_URL_Property::size () const
 }
 
 ACE_INLINE
-ACE_URL_Offer::ACE_URL_Offer (size_t size, char const *url)
+ACE_URL_Offer::ACE_URL_Offer (size_t const size, char const *url)
   : url_ (url),
     prop_ (size)
 {

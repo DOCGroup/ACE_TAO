@@ -227,9 +227,9 @@ void print_usage ()
 int run_main (int argc, ACE_TCHAR *argv[])
 {
   // parse options and run in appropriate mode
-  int opt             {};
-  int auto_test_recv  {};
-  int result          {};
+  int opt {};
+  int auto_test_recv {};
+  int result {};
   ACE_Get_Opt opts (argc, argv, ACE_TEXT ("p:t:n:sra"));
   while ((opt = opts ()) != -1)
     {

@@ -55,7 +55,7 @@ void* loadDll(void*)
 {
 #if defined (CAN_RUN_TEST)
   std::printf ("loadDll - entered\n");
-  const char *subdir_env = getenv ("ACE_EXE_SUB_DIR");
+  char const *subdir_env = getenv ("ACE_EXE_SUB_DIR");
   if (subdir_env)
     {
       char *dllFile =

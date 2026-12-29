@@ -41,11 +41,11 @@ public:
   /// @{
 
   /// Construct the ACE_Time_Value from a timeval.
-  explicit ACE_Time_Value_T (const struct timeval &t)
+  explicit ACE_Time_Value_T (struct timeval const &t)
     : ACE_Time_Value (t) {}
 
   /// Construct the ACE_Time_Value object from a timespec_t.
-  explicit ACE_Time_Value_T (const timespec_t &t)
+  explicit ACE_Time_Value_T (timespec_t const &t)
     : ACE_Time_Value (t) {}
   /// @}
 

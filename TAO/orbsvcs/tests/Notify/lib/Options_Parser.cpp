@@ -63,7 +63,7 @@ TAO_Notify_Tests_Options_Parser::execute (CosNotification::QoSProperties& qos, A
         {
           arg_shifter.consume_arg ();
           current_arg = arg_shifter.get_current ();
-          const int priority= ACE_OS::atoi (current_arg);
+          int const priority= ACE_OS::atoi (current_arg);
           if (priority < NotifyExt::minPriority)
             {
               NotifyExt::Priority fallback_priority = NotifyExt::minPriority;

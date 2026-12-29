@@ -13,7 +13,7 @@
 #include <cstring>
 
 PortableServer::Servant
-Servant_Locator::preinvoke (const PortableServer::ObjectId &oid,
+Servant_Locator::preinvoke (PortableServer::ObjectId const &oid,
                             PortableServer::POA_ptr /* poa_ptr */,
                             char const */*operation*/,
                             PortableServer::ServantLocator::Cookie & /* cookie */)
@@ -42,7 +42,7 @@ Servant_Locator::preinvoke (const PortableServer::ObjectId &oid,
 }
 
 void
-Servant_Locator::postinvoke (const PortableServer::ObjectId &,
+Servant_Locator::postinvoke (PortableServer::ObjectId const &,
                              PortableServer::POA_ptr,
                              char const *,
                              PortableServer::ServantLocator::Cookie ,

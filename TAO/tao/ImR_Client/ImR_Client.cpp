@@ -116,7 +116,7 @@ namespace
 
     CORBA::Object_ptr combined_ior ()
     {
-      const CORBA::ULong pcount = base_profiles_.profile_count ();
+      CORBA::ULong const pcount = base_profiles_.profile_count ();
       for (CORBA::ULong i {}; i < pcount; ++i)
         {
           if (!combine_profile (i))
@@ -150,7 +150,7 @@ namespace
     }
 
   private:
-    bool combine_profile (CORBA::ULong i)
+    bool combine_profile(CORBA::ULong const i)
     {
       try
         {

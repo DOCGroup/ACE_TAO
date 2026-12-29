@@ -37,7 +37,7 @@ ACE_OS::accept (ACE_HANDLE handle,
 
 int
 ACE_OS::connect (ACE_HANDLE handle,
-                 const sockaddr *addr,
+                 sockaddr const *addr,
                  int addrlen,
                  ACE_QoS_Params const &qos_params)
 {
@@ -61,7 +61,7 @@ ACE_OS::connect (ACE_HANDLE handle,
 
 ACE_HANDLE
 ACE_OS::join_leaf (ACE_HANDLE socket,
-                   const sockaddr *name,
+                   sockaddr const *name,
                    int namelen,
                    ACE_QoS_Params const &qos_params)
 {
@@ -136,7 +136,7 @@ ACE_OS::socket_fini ()
 
 ssize_t
 ACE_OS::sendv_partial_i (ACE_HANDLE handle,
-                         const iovec *buffers,
+                         iovec const *buffers,
                          int n)
 {
   // the divide and conquer logic should remain consistent

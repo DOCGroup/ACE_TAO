@@ -26,7 +26,7 @@ worker (void *arg)
 }
 
 static int const DEFAULT_THREADS = ACE_DEFAULT_THREADS;
-static const intptr_t DEFAULT_ITERATIONS = 100000;
+static intptr_t const DEFAULT_ITERATIONS = 100000;
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

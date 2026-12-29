@@ -16,14 +16,14 @@ using InvocationStack = std::vector<Invocation *>;
 class Thread
 {
 public:
-  Thread (long tid, const char *alias, size_t offset);
-  void add_time (const ACE_CString &time);
+  Thread (long tid, char const *alias, size_t offset);
+  void add_time (ACE_CString const &time);
 
   long max_depth () const;
   long client_encounters () const;
   long server_encounters () const;
   long id () const;
-  const ACE_CString &alias () const;
+  ACE_CString const &alias () const;
   void split_filename (char *buff, size_t len) const;
 
   void incoming_from (PeerProcess *);
@@ -40,7 +40,7 @@ public:
   void set_giop_target (GIOP_Buffer *buffer);
   void dump_summary (ostream &strm);
   void dump_invocations (ostream &strm);
-  void dump_incidents (ostream &strm, const ACE_Time_Value& start);
+  void dump_incidents (ostream &strm, ACE_Time_Value const& start);
 
   void get_summary (long &sent_reqs, long &recv_reqs, size_t &sent_size, size_t &recv_size);
 
@@ -48,8 +48,8 @@ public:
   PeerProcess *pop_new_connection ();
   PeerProcess *peek_new_connection () const;
 
-  void pending_local_addr (const ACE_CString &addr);
-  const ACE_CString& pending_local_addr () const;
+  void pending_local_addr (ACE_CString const &addr);
+  ACE_CString const& pending_local_addr () const;
   void active_handle (long handle);
   long active_handle () const;
   void set_dup (Thread *other, bool set_other);

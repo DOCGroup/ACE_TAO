@@ -27,7 +27,7 @@
 
 #if !defined (ACE_LACKS_MKFIFO)
 
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
 // This length is used for the "big buffer" send/receive.
 static constexpr size_t big_size = (BUFSIZ * 4);
@@ -237,7 +237,7 @@ test_fifo_msg ()
   // Ok, the FIFO opened clean for read. Now it's safe to spawn a
   // process/thread and test some transfers.
 
-  int status {};     // Test status; innocent until proven guilty.
+  int status {};    // Test status; innocent until proven guilty.
 
 #if !defined (ACE_LACKS_FORK)
   switch (ACE_OS::fork (ACE_TEXT ("child")))

@@ -171,7 +171,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 #if defined (__Lynx__)
   // LynxOS can handle only 80 test iterations.
   // This needs to be investigated further -- olli 12.11.2007
-  const u_short ports_to_test = 80;
+  u_short const ports_to_test = 80;
 #else
   const u_short ports_to_test = 300;
 #endif

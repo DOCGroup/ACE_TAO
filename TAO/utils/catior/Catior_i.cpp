@@ -54,7 +54,7 @@ Catior_i::Catior_i()
 }
 
 CORBA::Boolean
-Catior_i::decode (const ACE_CString& aString, ACE_CString& output)
+Catior_i::decode (ACE_CString const& aString, ACE_CString& output)
 {
   buffer_.clear ();
   this->trace_depth_ = 0;
@@ -685,9 +685,11 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream)
   for (CORBA::ULong iter {}; iter < policies.length (); ++iter)
   {
     // Create new stream for pvalue contents
-    const CORBA::Octet *pmbuf = policies[iter].pvalue.get_buffer ();
+    CORBA::Octet const *pmbuf = policies[iter].pvalue.get_buffer ();
 
-    TAO_InputCDR stream3 (reinterpret_cast <const char*>  (pmbuf), policies[iter].pvalue.length ());
+    TAO_InputCDR stream3 (
+      reinterpret_cast <char const*>  (pmbuf),
+      policies[iter].pvalue.length ());
 
     CORBA::Boolean byte_order;
     if (!(stream3 >> ACE_InputCDR::to_boolean (byte_order)))
@@ -947,16 +949,16 @@ Catior_i::cat_security_association (CORBA::UShort a)
 {
   // Copied from Security.idl
   using AssociationOptions = CORBA::UShort;
-  const AssociationOptions NoProtection = 1;
-  const AssociationOptions Integrity = 2;
-  const AssociationOptions Confidentiality = 4;
-  const AssociationOptions DetectReplay = 8;
-  const AssociationOptions DetectMisordering = 16;
-  const AssociationOptions EstablishTrustInTarget = 32;
-  const AssociationOptions EstablishTrustInClient = 64;
-  const AssociationOptions NoDelegation = 128;
-  const AssociationOptions SimpleDelegation = 256;
-  const AssociationOptions CompositeDelegation = 512;
+  AssociationOptions const NoProtection = 1;
+  AssociationOptions const Integrity = 2;
+  AssociationOptions const Confidentiality = 4;
+  AssociationOptions const DetectReplay = 8;
+  AssociationOptions const DetectMisordering = 16;
+  AssociationOptions const EstablishTrustInTarget = 32;
+  AssociationOptions const EstablishTrustInClient = 64;
+  AssociationOptions const NoDelegation = 128;
+  AssociationOptions const SimpleDelegation = 256;
+  AssociationOptions const CompositeDelegation = 512;
 
 #define CHECK_PRINT(X) \
   if (a & X) \

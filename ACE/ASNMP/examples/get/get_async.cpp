@@ -126,7 +126,7 @@ getapp::getapp (int argc, char **argv)
        }
      }
 
-  Vb vb {}; // construct a Vb object
+  Vb vb {};                                  // construct a Vb object
   if (req.valid ())
     {
       vb.set_oid (req); // set the Oid portion of the Vb

@@ -53,7 +53,7 @@ public:
   static size_t num_secondary_accept_addrs;
 
   static ACE_CDR::UShort _error;
-  static const ACE_TCHAR* _error_message;
+  static ACE_TCHAR const* _error_message;
 
   static ACE_CDR::UShort _usage;
   void _show_usage(FILE* out, ACE_TCHAR const * const opts_set);

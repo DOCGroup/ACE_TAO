@@ -68,7 +68,7 @@ ID_Check_i::check_servant_id (CORBA::Short index)
   {
     return false;
   }
-  for (size_t i {}; i < oid->length (); ++i)
+  for (size_t i {}; i < oid->length(); ++i)
     {
       if (oid[i] != this->oids_[object_index][i])
         {

@@ -210,39 +210,39 @@ ACE_Less_Than<char *>::operator () (char const *lhs, char const *rhs) const
 #if defined (ACE_HAS_WCHAR)
 
 ACE_INLINE unsigned long
-ACE_Hash<const wchar_t *>::operator () (const wchar_t *t) const
+ACE_Hash<wchar_t const *>::operator () (wchar_t const *t) const
 {
   return ACE::hash_pjw (t);
 }
 
 ACE_INLINE unsigned long
-ACE_Hash<wchar_t *>::operator () (const wchar_t *t) const
+ACE_Hash<wchar_t *>::operator () (wchar_t const *t) const
 {
   return ACE::hash_pjw (t);
 }
 
 ACE_INLINE int
-ACE_Equal_To<const wchar_t *>::operator () (const wchar_t *lhs,
-                                            const wchar_t *rhs) const
+ACE_Equal_To<wchar_t const *>::operator () (wchar_t const *lhs,
+                                            wchar_t const *rhs) const
 {
   return !std::wcscmp (lhs, rhs);
 }
 
 ACE_INLINE int
-ACE_Equal_To<wchar_t *>::operator () (const wchar_t *lhs,
-                                      const wchar_t *rhs) const
+ACE_Equal_To<wchar_t *>::operator () (wchar_t const *lhs,
+                                      wchar_t const *rhs) const
 {
   return !std::wcscmp (lhs, rhs);
 }
 
 ACE_INLINE int
-ACE_Less_Than<const wchar_t *>::operator () (const wchar_t *lhs, const wchar_t *rhs) const
+ACE_Less_Than<wchar_t const *>::operator () (wchar_t const *lhs, wchar_t const *rhs) const
 {
   return (std::wcscmp (lhs, rhs) < 0) ? 1 : 0;
 }
 
 ACE_INLINE int
-ACE_Less_Than<wchar_t *>::operator () (const wchar_t *lhs, const wchar_t *rhs) const
+ACE_Less_Than<wchar_t *>::operator () (wchar_t const *lhs, wchar_t const *rhs) const
 {
   return (std::wcscmp (lhs, rhs) < 0) ? 1 : 0;
 }

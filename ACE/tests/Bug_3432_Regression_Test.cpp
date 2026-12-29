@@ -16,7 +16,7 @@ strptime_test ()
 {
   // convert UTC time string to UTC ACE_Time_Value
   int error_count {};
-  const char* original_time = "2008-06-21 23:45";
+  char const* original_time = "2008-06-21 23:45";
   tm lTime;
   ACE_OS::strptime(original_time, "%Y-%m-%d %H:%M", &lTime);
   lTime.tm_isdst = 0; // do not change due to daylight saving time

@@ -127,8 +127,8 @@ do_equivalence_objectgroup_test (
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  const int RC_SUCCESS =  0;
-  const int RC_ERROR   =  1;
+  int const RC_SUCCESS =  0;
+  int const RC_ERROR   =  1;
 
   int rc = RC_SUCCESS;
 
@@ -463,8 +463,8 @@ do_failover_name_test (
   int c_depth,
   int o_breadth )
 {
-  const int RC_SUCCESS =  0;
-  const int RC_ERROR   = -1;
+  int const RC_SUCCESS =  0;
+  int const RC_ERROR   = -1;
   CosNaming::NamingContext_var root_context_1;
   int i;
 
@@ -991,8 +991,8 @@ do_failover_objectgroup_test (
   ACE_UNUSED_ARG (c_depth);
   ACE_UNUSED_ARG (o_breadth);
 
-  const int RC_SUCCESS =  0;
-  const int RC_ERROR   = -1;
+  int const RC_SUCCESS =  0;
+  int const RC_ERROR   = -1;
 
   FT_Naming::NamingManager_var naming_manager_1;
 
@@ -1089,8 +1089,8 @@ do_persistence_name_test (
     int o_breadth,
     bool validate_only)
 {
-  const int RC_ERROR   = -1;
-  const int RC_SUCCESS =  0;
+  int const RC_ERROR   = -1;
+  int const RC_SUCCESS =  0;
   CosNaming::NamingContext_var root_context_1;
   int i;
 
@@ -1308,8 +1308,8 @@ do_persistence_objectgroup_test (
   ACE_UNUSED_ARG (c_depth);
   ACE_UNUSED_ARG (o_breadth);
 
-  const int RC_ERROR   = -1;
-  const int RC_SUCCESS =  0;
+  int const RC_ERROR   = -1;
+  int const RC_SUCCESS =  0;
 
   FT_Naming::NamingManager_var naming_manager_1;
 
@@ -1616,8 +1616,8 @@ do_equivalence_name_test (
   int c_depth,
   int o_breadth)
 {
-  const int RC_SUCCESS =  0;
-  const int RC_ERROR   = -1;
+  int const RC_SUCCESS =  0;
+  int const RC_ERROR   = -1;
 
   CosNaming::NamingContext_var root_context_1;
   CosNaming::NamingContext_var root_context_2;
@@ -2198,8 +2198,8 @@ do_equivalence_objectgroup_test (
   ACE_UNUSED_ARG (c_depth);
   ACE_UNUSED_ARG (o_breadth);
 
-  const int RC_SUCCESS =  0;
-  const int RC_ERROR   = -1;
+  int const RC_SUCCESS =  0;
+  int const RC_ERROR   = -1;
   int error_count {};
 
   FT_Naming::NamingManager_var naming_manager_1;

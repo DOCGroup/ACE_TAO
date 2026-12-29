@@ -1,4 +1,5 @@
 #include "LiveCheck.h"
+#include <iterator>
 #include "ImR_Locator_i.h"
 
 #include "orbsvcs/Log_Macros.h"

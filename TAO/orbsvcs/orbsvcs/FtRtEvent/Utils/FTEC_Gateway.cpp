@@ -337,7 +337,7 @@ get_remote_oid_ptr(CORBA::ORB_ptr orb)
     resolve_init<PortableServer::Current>(orb,
                                           "POACurrent");
 
-  const PortableServer::ObjectId_var object_id =
+  PortableServer::ObjectId_var const object_id =
     current->get_object_id();
 
   FtRtecEventComm::ObjectId **result {};

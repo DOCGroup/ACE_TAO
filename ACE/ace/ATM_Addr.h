@@ -81,7 +81,7 @@ public:
    * is vendor specific (FORE systems). May need to change when other
    * vendors are supported.
    */
-  ACE_ATM_Addr (const ATM_Addr *,
+  ACE_ATM_Addr (ATM_Addr const *,
                 u_char selector = DEFAULT_SELECTOR);
 
   /**
@@ -108,7 +108,7 @@ public:
    * structure. This is vendor specific (FORE systems). May need to
    * change when other vendors are supported.
    */
-  int set (const ATM_Addr *,
+  int set (ATM_Addr const *,
            u_char selector = DEFAULT_SELECTOR);
 
   /**

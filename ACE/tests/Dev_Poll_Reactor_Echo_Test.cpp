@@ -412,7 +412,7 @@ public:
     int flags,
     int perms) override
   {
-    const int result = this->CONNECTOR::connect_svc_handler (handler,
+    int const result = this->CONNECTOR::connect_svc_handler (handler,
                                                              remote_addr,
                                                              timeout,
                                                              local_addr,

@@ -77,7 +77,6 @@ public RTScheduling::Scheduler,
   void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
   void cancel (RTScheduling::Current::IdType const & guid) override;
-
  private:
   RTScheduling::Current_var current_;
 };

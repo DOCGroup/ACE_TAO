@@ -171,7 +171,7 @@ ACE_String_Base_Iterator (ACE_String_Base <ACE_CHAR_T> & str, int end)
 
 template <class ACE_CHAR_T> ACE_INLINE
 ACE_String_Base_Iterator <ACE_CHAR_T>::
-ACE_String_Base_Iterator (const ACE_String_Base_Iterator <ACE_CHAR_T> & iter)
+ACE_String_Base_Iterator (ACE_String_Base_Iterator <ACE_CHAR_T> const & iter)
 : str_ (iter.str_),
   index_ (iter.index_)
 {
@@ -262,49 +262,49 @@ ACE_String_Base_Iterator <ACE_CHAR_T>::operator -- (int)
 
 template <class ACE_CHAR_T> ACE_INLINE bool
 ACE_String_Base_Iterator <ACE_CHAR_T>::
-operator == (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const
+operator == (ACE_String_Base_Iterator <ACE_CHAR_T> const & rhs) const
 {
   return this->index_ == rhs.index_;
 }
 
 template <class ACE_CHAR_T> ACE_INLINE bool
 ACE_String_Base_Iterator <ACE_CHAR_T>::
-operator != (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const
+operator != (ACE_String_Base_Iterator <ACE_CHAR_T> const & rhs) const
 {
   return this->index_ != rhs.index_;
 }
 
 template <class ACE_CHAR_T> ACE_INLINE bool
 ACE_String_Base_Iterator <ACE_CHAR_T>::
-operator < (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const
+operator < (ACE_String_Base_Iterator <ACE_CHAR_T> const & rhs) const
 {
   return this->index_ < rhs.index_;
 }
 
 template <class ACE_CHAR_T> ACE_INLINE bool
 ACE_String_Base_Iterator <ACE_CHAR_T>::
-operator > (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const
+operator > (ACE_String_Base_Iterator <ACE_CHAR_T> const & rhs) const
 {
   return this->index_ > rhs.index_;
 }
 
 template <class ACE_CHAR_T> ACE_INLINE bool
 ACE_String_Base_Iterator <ACE_CHAR_T>::
-operator >= (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const
+operator >= (ACE_String_Base_Iterator <ACE_CHAR_T> const & rhs) const
 {
   return this->index_ >= rhs.index_;
 }
 
 template <class ACE_CHAR_T> ACE_INLINE bool
 ACE_String_Base_Iterator <ACE_CHAR_T>::
-operator <= (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs) const
+operator <= (ACE_String_Base_Iterator <ACE_CHAR_T> const & rhs) const
 {
   return this->index_ <= rhs.index_;
 }
 
 template <class ACE_CHAR_T> ACE_INLINE
 ACE_String_Base_Const_Iterator <ACE_CHAR_T>::
-ACE_String_Base_Const_Iterator (const ACE_String_Base <ACE_CHAR_T> & str, int end)
+ACE_String_Base_Const_Iterator (ACE_String_Base <ACE_CHAR_T> const & str, int end)
 : str_ (std::addressof (str)),
   index_ (0 == end ? 0 : str.length ())
 {
@@ -313,7 +313,7 @@ ACE_String_Base_Const_Iterator (const ACE_String_Base <ACE_CHAR_T> & str, int en
 
 template <class ACE_CHAR_T> ACE_INLINE
 ACE_String_Base_Const_Iterator <ACE_CHAR_T>::
-ACE_String_Base_Const_Iterator (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & iter)
+ACE_String_Base_Const_Iterator (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & iter)
 : str_ (iter.str_),
   index_ (iter.index_)
 {
@@ -404,42 +404,42 @@ ACE_String_Base_Const_Iterator <ACE_CHAR_T>::operator -- (int)
 
 template <class ACE_CHAR_T> ACE_INLINE bool
 ACE_String_Base_Const_Iterator <ACE_CHAR_T>::
-operator == (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs) const
+operator == (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & rhs) const
 {
   return this->index_ == rhs.index_;
 }
 
 template <class ACE_CHAR_T> ACE_INLINE bool
 ACE_String_Base_Const_Iterator <ACE_CHAR_T>::
-operator != (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs) const
+operator != (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & rhs) const
 {
   return this->index_ != rhs.index_;
 }
 
 template <class ACE_CHAR_T> ACE_INLINE bool
 ACE_String_Base_Const_Iterator <ACE_CHAR_T>::
-operator < (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs) const
+operator < (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & rhs) const
 {
   return this->index_ < rhs.index_;
 }
 
 template <class ACE_CHAR_T> ACE_INLINE bool
 ACE_String_Base_Const_Iterator <ACE_CHAR_T>::
-operator > (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs) const
+operator > (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & rhs) const
 {
   return this->index_ > rhs.index_;
 }
 
 template <class ACE_CHAR_T> ACE_INLINE bool
 ACE_String_Base_Const_Iterator <ACE_CHAR_T>::
-operator >= (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs) const
+operator >= (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & rhs) const
 {
   return this->index_ >= rhs.index_;
 }
 
 template <class ACE_CHAR_T> ACE_INLINE bool
 ACE_String_Base_Const_Iterator <ACE_CHAR_T>::
-operator <= (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs) const
+operator <= (ACE_String_Base_Const_Iterator <ACE_CHAR_T> const & rhs) const
 {
   return this->index_ <= rhs.index_;
 }

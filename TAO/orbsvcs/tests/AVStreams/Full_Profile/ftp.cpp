@@ -309,11 +309,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR, "client::run failed\n"), 1);
       }
     }
-  catch (CORBA::Exception const &ex)
-    {
-      ex._tao_print_exception ("Client Failed\n");
-      return -1;
-    }
+  catch (CORBA::Exception const& ex)
+
+  {
+    ex._tao_print_exception ("Client Failed\n");
+    return -1;
+  }
 
   CLIENT::close ();  // Explicitly finalize the Unmanaged_Singleton.
 

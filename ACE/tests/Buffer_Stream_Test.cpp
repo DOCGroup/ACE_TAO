@@ -22,7 +22,7 @@
 
 #if defined (ACE_HAS_THREADS)
 
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
 using MT_Stream = ACE_Stream<ACE_MT_SYNCH>;
 using MT_Module = ACE_Module<ACE_MT_SYNCH>;

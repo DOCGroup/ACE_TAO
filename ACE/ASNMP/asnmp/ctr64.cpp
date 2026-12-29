@@ -65,13 +65,13 @@ unsigned long Counter64::low() const
 }
 
 /// Set the high part.
-void Counter64::set_high (unsigned long h)
+void Counter64::set_high( unsigned long const h)
 {
   smival.value.hNumber.hipart = h;
 }
 
 /// Set the low part.
-void Counter64::set_low (unsigned long l)
+void Counter64::set_low( unsigned long const l)
 {
   smival.value.hNumber.lopart = l;
 }
@@ -132,7 +132,7 @@ SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
 }
 
 /// Overloaded assignment.
-Counter64 &Counter64::operator= (ACE_UINT64 rhs)
+Counter64& Counter64::operator=( ACE_UINT64 const rhs)
 {
   smival.value.hNumber.hipart = static_cast<unsigned long> (rhs >> 32);
   smival.value.hNumber.lopart = static_cast<ACE_UINT32> (rhs);

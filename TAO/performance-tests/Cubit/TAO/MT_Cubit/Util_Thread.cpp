@@ -60,7 +60,7 @@ Util_Thread::computation ()
 {
   // This is the number that the Util_Thread uses to check for
   // primality.
-  const u_long CUBIT_PRIME_NUMBER = 509UL;
+  u_long const CUBIT_PRIME_NUMBER = 509UL;
 
   // See if this number is prime.  2 and CUBIT_PRIME_NUMBER / 2 are
   // the recommended values for min_factor and max_factor, as

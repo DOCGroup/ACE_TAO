@@ -6,9 +6,9 @@
 #include "Receiver_QoS_Event_Handler.h"
 #include "ace/Log_Msg.h"
 
-Receiver_QoS_Event_Handler::Receiver_QoS_Event_Handler (
-  ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,
-  ACE_QoS_Session *qos_session)
+Receiver_QoS_Event_Handler::Receiver_QoS_Event_Handler (ACE_SOCK_Dgram_Mcast_QoS const
+                                                        &dgram_mcast_qos,
+                                                        ACE_QoS_Session *qos_session)
   : dgram_mcast_qos_ (dgram_mcast_qos),
     qos_session_ (qos_session)
 {

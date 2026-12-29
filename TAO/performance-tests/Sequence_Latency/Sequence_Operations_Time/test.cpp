@@ -190,7 +190,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       big_time_test (10, 10, 10, true, use_csv);
       big_time_test (100, 1, 10, true, use_csv);
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MAIN: Unexpected CORBA exception caught:");
       return 1;

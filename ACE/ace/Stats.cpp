@@ -29,7 +29,7 @@ ACE_Stats_Value::fractional_field () const
 }
 
 int
-ACE_Stats::sample (const ACE_INT32 value)
+ACE_Stats::sample (ACE_INT32 const value)
 {
   if (samples_.enqueue_tail (value) == 0)
     {

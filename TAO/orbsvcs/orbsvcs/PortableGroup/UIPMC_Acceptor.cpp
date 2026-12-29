@@ -271,7 +271,7 @@ TAO_UIPMC_Acceptor::open_i (
             }
           else // Since right must also be a null string
             {
-              const ACE_CString::size_type length= left.length ();
+              ACE_CString::size_type const length= left.length ();
               if (length)
                 {
                   // Since we only have the left, remove the trailing ','

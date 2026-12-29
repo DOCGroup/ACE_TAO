@@ -111,7 +111,7 @@ Test_WString_Sequence::check_validity ()
     {
       flag = true; // assume all are equal
       // lengths are same. Now compare the contents
-  for (CORBA::ULong i {}; i < this->in_->length () && flag; ++i)
+      for (CORBA::ULong i {}; i < this->in_->length () && flag; ++i)
         {
           if (ACE_OS::wscmp (this->in_[i], this->inout_[i]) ||
               ACE_OS::wscmp (this->in_[i], this->out_[i]) ||

@@ -162,7 +162,7 @@ class ACE_Export ACE_TP_Reactor : public ACE_Select_Reactor
 {
 public:
   ACE_TP_Reactor (ACE_TP_Reactor const &) = delete;
-  ACE_TP_Reactor &operator= (ACE_TP_Reactor const &) = delete;
+  ACE_TP_Reactor &operator = (ACE_TP_Reactor const &) = delete;
   /// Initialize ACE_TP_Reactor with the default size.
   ACE_TP_Reactor (ACE_Sig_Handler * = nullptr,
                   ACE_Timer_Queue * = nullptr,

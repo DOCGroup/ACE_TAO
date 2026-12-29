@@ -283,7 +283,7 @@ ACE_SOCK_Dgram::ACE_SOCK_Dgram (ACE_Addr const &local,
 /// Send an iovec of size N to ADDR as a datagram (connectionless
 /// version).
 ssize_t
-ACE_SOCK_Dgram::send (const iovec iov[],
+ACE_SOCK_Dgram::send (iovec const iov[],
                       int n,
                       ACE_Addr const &addr,
                       int flags) const

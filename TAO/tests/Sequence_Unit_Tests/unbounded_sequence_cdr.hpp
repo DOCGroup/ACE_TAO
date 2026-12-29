@@ -14,17 +14,14 @@ namespace TAO
   namespace details
   {
     template <typename stream, typename sequence>
-    bool extract_unbounded_sequence (stream &strm, sequence &target)
-    {
+    bool extract_unbounded_sequence(stream & strm, sequence & target) {
       ::CORBA::ULong new_length {};
-      if (!(strm >> new_length))
-        {
-          return false;
-        }
-      if (new_length > strm.length ())
-        {
-          return false;
-        }
+      if (!(strm >> new_length)) {
+        return false;
+      }
+      if (new_length > strm.length()) {
+         return false;
+      }
       sequence tmp (new_length);
       tmp.length (new_length);
       typename sequence::value_type * const buffer = tmp.get_buffer ();

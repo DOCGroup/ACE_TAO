@@ -90,7 +90,9 @@ namespace
 // thread-safe.
 
 ssize_t
-ACE_OS::readv_emulation (ACE_HANDLE handle, iovec const *iov, int n)
+ACE_OS::readv_emulation (ACE_HANDLE handle,
+                         iovec const *iov,
+                         int n)
 {
   ACE_OS_TRACE ("ACE_OS::readv_emulation");
 

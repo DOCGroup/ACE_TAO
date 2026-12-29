@@ -1188,7 +1188,6 @@ TAO_Protocol_Properties_Factory::create_transport_protocol_property (IOP::Profil
       CORBA::Boolean const keep_alive = true;
       CORBA::Boolean const dont_route {};
       CORBA::Boolean const enable_network_priority {};
-
       ACE_NEW_RETURN (property,
                       TAO_StreamControl_Protocol_Properties (send_buffer_size,
                                                              recv_buffer_size,

@@ -220,7 +220,8 @@ protected:
 
   void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
-  void push_structured_event (CosNotification::StructuredEvent const& notification) override;
+  void push_structured_event (
+      CosNotification::StructuredEvent const & notification) override;
 
   void disconnect_structured_push_consumer () override;
 };
@@ -284,8 +285,8 @@ protected:
   ~RedGreen_Test_StructuredPushSupplier () override = default;
 
   void subscription_change (
-      CosNotification::EventTypeSeq const& added,
-      CosNotification::EventTypeSeq const& removed) override;
+      CosNotification::EventTypeSeq const & added,
+      CosNotification::EventTypeSeq const & removed) override;
 
   void disconnect_structured_push_supplier () override;
 };

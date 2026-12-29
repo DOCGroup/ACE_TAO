@@ -20,7 +20,7 @@
 
 struct SomeException
 {
-  static const ssize_t SKIP = 1; //@TODO: #ifdef this for MACOSX which needs 2
+  static ssize_t const SKIP = 1; //@TODO: #ifdef this for MACOSX which needs 2
   SomeException () : where_(SKIP), explanation_ ("") { }
   SomeException (char const *explanation)
     : where_(SKIP), explanation_(explanation) { }

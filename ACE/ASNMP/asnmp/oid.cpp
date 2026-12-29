@@ -469,7 +469,7 @@ int Oid::OidCopy( SmiLPOID srcOid, SmiLPOID dstOid, size_t& how_many_bytes)
 
 /// Compare the requested number of leftmost sub-identifiers.
 /// Returns 0 when equal, -1 when this OID is less, and 1 when greater.
-int Oid::left_comparison (unsigned long n, Oid const &o) const
+int Oid::left_comparison( unsigned long const n, Oid const &o) const
 {
   SmiUINT32 const lhs_length = smival.value.oid.len;
   SmiUINT32 const rhs_length = o.smival.value.oid.len;

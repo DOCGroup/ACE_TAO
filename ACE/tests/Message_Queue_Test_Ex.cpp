@@ -34,7 +34,7 @@ ACE_TCHAR const usage[] =
 using QUEUE = ACE_Message_Queue_Ex<User_Class, ACE_NULL_SYNCH>;
 
 static constexpr int MAX_MESSAGES = 10000;
-static const char test_message[] = "ACE_Message_Queue_Ex Test Message";
+static char const test_message[] = "ACE_Message_Queue_Ex Test Message";
 
 static int max_messages = MAX_MESSAGES;
 static int chain_limit = 4;
@@ -438,7 +438,8 @@ static int
 performance_test ()
 {
   Queue_Wrapper queue_wrapper;
-  ACE_TCHAR const *message = ACE_TEXT ("ACE_Message_Queue_Ex<ACE_SYNCH>");
+  ACE_TCHAR const *message =
+    ACE_TEXT ("ACE_Message_Queue_Ex<ACE_SYNCH>");
   int i {};
 
   // Create the messages.  Allocate off the heap in case messages is
@@ -805,7 +806,7 @@ int queue_iterator_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
   User_Class* b {};
   {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, aGuard, q.lock (), 1);
-  int counter {};
+    int counter {};
     for (Queue_Ex_Iterator_No_Lock iterator (q);
          iterator.next (b);
          iterator.advance ())

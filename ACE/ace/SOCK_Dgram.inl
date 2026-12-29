@@ -61,7 +61,7 @@ ACE_SOCK_Dgram::recv (void *buf,
 }
 
 ACE_INLINE ssize_t
-ACE_SOCK_Dgram::send (const iovec buffers[],
+ACE_SOCK_Dgram::send (iovec const buffers[],
                       int buffer_count,
                       size_t &number_of_bytes_sent,
                       int flags,

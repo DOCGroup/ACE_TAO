@@ -22,7 +22,7 @@ public:
 
   /// @name Test methods
   /// @{
-  void oneway_payload_test (const Test::data &d);
+  void oneway_payload_test (Test::data const &d);
 
   void oneway_work_test (CORBA::ULong work);
 

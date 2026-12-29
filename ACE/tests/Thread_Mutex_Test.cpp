@@ -237,7 +237,7 @@ spawn ()
 #if defined (ACE_HAS_THREADS)
   ACE_TEST_MUTEX mutex;
 
-  const u_int n_threads = ACE_MAX_THREADS;
+  u_int const n_threads = ACE_MAX_THREADS;
 
   if (ACE_Thread_Manager::instance ()->spawn_n (n_threads, test, &mutex, THR_NEW_LWP | THR_DETACHED) == -1)
     {

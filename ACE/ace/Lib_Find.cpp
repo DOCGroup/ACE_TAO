@@ -551,7 +551,7 @@ ACE::strsplit_r (char *str,
 #if defined (ACE_HAS_WCHAR)
 wchar_t *
 ACE::strsplit_r (wchar_t *str,
-                 const wchar_t *token,
+                 wchar_t const *token,
                  wchar_t *&next_start)
 {
   wchar_t *result {};

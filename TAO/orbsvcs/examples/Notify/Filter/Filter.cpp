@@ -331,8 +331,9 @@ Filter_StructuredPushConsumer::disconnect_structured_push_consumer ()
 {
 }
 
-Filter_StructuredPushSupplier::Filter_StructuredPushSupplier (char const *my_name)
-  : my_name_ (my_name)
+
+Filter_StructuredPushSupplier::Filter_StructuredPushSupplier  (char const* my_name)
+    : my_name_ (my_name)
 {
 }
 

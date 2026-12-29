@@ -240,7 +240,7 @@ Client_Interceptor::destroy ()
 {
 }
 
-const IOP::ServiceId
+IOP::ServiceId const
 Server_Interceptor::SchedulingInfo = 30;
 
 Server_Interceptor::Server_Interceptor (TAO_RTScheduler_Current_ptr current)

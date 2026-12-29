@@ -127,25 +127,29 @@ namespace TAO
                 Transport_Selection_Guard const &rhs);
 
     template <class U> inline friend bool
-    operator== (Transport_Selection_Guard const &lhs, U *rhs)
+    operator== (Transport_Selection_Guard const &lhs,
+                U const* rhs)
     {
       return lhs.curr_ == rhs;
     }
 
     template <class U> inline friend bool
-    operator== (U *lhs, Transport_Selection_Guard const &rhs)
+    operator== (U const* lhs,
+                Transport_Selection_Guard const &rhs)
     {
       return lhs == rhs.curr_;
     }
 
     template <class U> inline friend bool
-    operator!= (Transport_Selection_Guard const &lhs, U *rhs)
+    operator!= (Transport_Selection_Guard const &lhs,
+                U const* rhs)
     {
       return lhs.curr_ != rhs;
     }
 
     template <class U> inline friend bool
-    operator!= (U *lhs, Transport_Selection_Guard const &rhs)
+    operator!= (U const* lhs,
+                Transport_Selection_Guard const &rhs)
     {
       return lhs != rhs.curr_;
     }

@@ -9,7 +9,7 @@
 #include "tao/Policy_ManagerC.h"
 
 PriorityBand_Setup::PriorityBand_Setup (CORBA::ORB_ptr orb,
-                                        const RTCORBA_Setup &rtcorba_setup)
+                                        RTCORBA_Setup const &rtcorba_setup)
 {
   CORBA::PolicyManager_var policy_manager =
     RIR_Narrow<CORBA::PolicyManager>::resolve (orb, "ORBPolicyManager");

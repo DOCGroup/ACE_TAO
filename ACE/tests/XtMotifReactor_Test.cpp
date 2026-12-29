@@ -37,7 +37,7 @@
 #include /**/ <Xm/PushB.h>
 #include /**/ <Xm/RowColumn.h>
 
-static void set_label(Widget w, const char *p)
+static void set_label(Widget w, char const *p)
 {
   XtVaSetValues (w,
                  XmNlabelString,
@@ -47,7 +47,7 @@ static void set_label(Widget w, const char *p)
 #define LABEL_WIDGET xmLabelWidgetClass
 #define BUTTON_WIDGET xmPushButtonWidgetClass
 #define PRESS_ME_CALLBACK XmNactivateCallback
-static Widget create_box(Widget parent, const char *name)
+static Widget create_box(Widget parent, char const *name)
 {
   Arg al[10];
   int ac = 0;
@@ -58,7 +58,7 @@ static Widget create_box(Widget parent, const char *name)
 }
 
 // Port we listen on.
-static const u_short SERV_TCP_PORT = 6670;
+static u_short const SERV_TCP_PORT = 6670;
 
 // counter for events from "Press Me" button.
 static int count1 = 0;
@@ -163,7 +163,7 @@ class EV_handler : public ACE_Event_Handler
 {
 public:
   int handle_timeout (ACE_Time_Value const &,
-                              const void *arg) override
+                              void const *arg) override
   {
     char new_string[80];
     ACE_OS::snprintf (new_string, 80, "Events: [%d] [%d] [%d]",

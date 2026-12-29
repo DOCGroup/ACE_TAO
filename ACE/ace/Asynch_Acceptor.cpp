@@ -376,8 +376,7 @@ ACE_Asynch_Acceptor<HANDLER>::cancel ()
 }
 
 template <class HANDLER> void
-ACE_Asynch_Acceptor<HANDLER>::parse_address (const
-                                             ACE_Asynch_Accept::Result &result,
+ACE_Asynch_Acceptor<HANDLER>::parse_address (ACE_Asynch_Accept::Result const &result,
                                              ACE_INET_Addr &remote_address,
                                              ACE_INET_Addr &local_address)
 {

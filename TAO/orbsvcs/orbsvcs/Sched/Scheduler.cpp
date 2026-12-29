@@ -15,7 +15,7 @@
 ACE_Scheduler *ACE_Scheduler::instance_ {};
 
 void
-ACE_Scheduler::output (FILE *file, status_t status)
+ACE_Scheduler::output (FILE *file, status_t const status)
 {
   switch (status)
   {

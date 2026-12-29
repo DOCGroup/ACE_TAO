@@ -11,6 +11,7 @@
 /// @author Simon Massey <sma@prismtech.com>
 
 #include "test_config.h" /* Include first to enable ACE_TEST_ASSERT. */
+#include <iterator>
 #include "ace/RB_Tree.h"
 #include "ace/Null_Mutex.h"
 #include <iterator>

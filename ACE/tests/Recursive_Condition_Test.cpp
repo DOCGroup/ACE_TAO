@@ -210,7 +210,7 @@ test_3 ()
 static int
 test_4 ()
 {
-  const int recurse_count = 3;
+  int const recurse_count = 3;
 
   protected_int = recurse_count;
   if (ACE_Thread_Manager::instance()->spawn (waiter) == -1)

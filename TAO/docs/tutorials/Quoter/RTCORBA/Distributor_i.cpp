@@ -176,7 +176,7 @@ struct Stock_Publisher
     sn_->names (stocks);
   }
 
-  void operator () (const StockDistributor_i::CookieMap::value_type &item)
+  void operator () (StockDistributor_i::CookieMap::value_type const &item)
   {
     try
       {

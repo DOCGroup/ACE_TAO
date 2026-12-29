@@ -77,7 +77,7 @@ AsyncAccessManager::has_server (char const *s) const
 void
 AsyncAccessManager::report (char const *operation) const
 {
-  const Server_Info* si = info_.operator->();
+  Server_Info const* si = info_.operator->();
   ORBSVCS_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) AsyncAccessManager(%@:%@)::%C - Server <%C> pid <%d> lastpid <%d> status <%C> "
                             "running <%d> waiters <%B>\n"),
@@ -741,7 +741,7 @@ AsyncAccessManager::send_start_request ()
       return false;
     }
 
-  const Server_Info *startup = this->info_->active_info ();
+  Server_Info const *startup = this->info_->active_info ();
 
   if (startup->cmdline.length () == 0)
     {
@@ -861,7 +861,7 @@ ActivatorReceiver::start_server_excep (Messaging::ExceptionHolder *holder)
     {
       holder->raise_exception ();
     }
-  catch (const ImplementationRepository::CannotActivate &ca)
+  catch (ImplementationRepository::CannotActivate const &ca)
     {
       if (ImR_Locator_i::debug () > 1)
         {

@@ -123,7 +123,7 @@ public:
 
   /// Provide a new sample.  Returns 0 on success, -1 if it fails due
   /// to running out of memory, or to rolling over of the sample count.
-  int sample (const ACE_INT32 value);
+  int sample (ACE_INT32 const value);
 
   /// Access the number of samples provided so far.
   ACE_UINT32 samples () const;

@@ -12,8 +12,8 @@ UpdateableServerInfo::UpdateableServerInfo (const Repository_Ptr& repo,
 {
 }
 
-UpdateableServerInfo::UpdateableServerInfo (const Repository_Ptr& repo,
-                                            const Server_Info_Ptr& si,
+UpdateableServerInfo::UpdateableServerInfo (Repository_Ptr const& repo,
+                                            Server_Info_Ptr const& si,
                                             bool reset_start_count)
 : repo_(repo),
   si_(si)
@@ -38,7 +38,7 @@ UpdateableServerInfo::~UpdateableServerInfo ()
 }
 
 void
-UpdateableServerInfo::server_info (const Server_Info_Ptr& si)
+UpdateableServerInfo::server_info (Server_Info_Ptr const& si)
 {
   this->si_ = si;
 }
@@ -71,19 +71,19 @@ UpdateableServerInfo::update_repo ()
     }
 }
 
-const Server_Info*
+Server_Info const*
 UpdateableServerInfo::operator-> () const
 {
   return si_.get();
 }
 
-const Server_Info&
+Server_Info const&
 UpdateableServerInfo::operator* () const
 {
   return *(si_.get());
 }
 
-const Server_Info_Ptr&
+Server_Info_Ptr const&
 UpdateableServerInfo::edit (bool active)
 {
   needs_update_ = active && repo_.get () != nullptr;

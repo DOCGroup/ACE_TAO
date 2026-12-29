@@ -523,7 +523,10 @@ ACE_OS::pread (ACE_HANDLE handle,
 
   // Remember the original file pointer position
   LONG original_high_position {};
-  DWORD original_low_position = ::SetFilePointer (handle, 0, &original_high_position, FILE_CURRENT);
+  DWORD original_low_position = ::SetFilePointer (handle,
+                                                  0,
+                                                  &original_high_position,
+                                                  FILE_CURRENT);
 
   if (original_low_position == INVALID_SET_FILE_POINTER
       && GetLastError () != NO_ERROR)
@@ -668,7 +671,10 @@ ACE_OS::pwrite (ACE_HANDLE handle,
 
   // Remember the original file pointer position
   LONG original_high_position {};
-  DWORD original_low_position = ::SetFilePointer (handle, 0, &original_high_position, FILE_CURRENT);
+  DWORD original_low_position = ::SetFilePointer (handle,
+                                                  0,
+                                                  &original_high_position,
+                                                  FILE_CURRENT);
 
   if (original_low_position == INVALID_SET_FILE_POINTER
       && GetLastError () != NO_ERROR)

@@ -60,12 +60,12 @@ run_main (int, ACE_TCHAR *[])
   sigset_t x ;                  // examined sigset
   int sigset [ACE_NSIG] ;       // a comparison sigset
   int i ;
-  int status {};                // 0 is success, else fail code
+  int status {};               // 0 is success, else fail code
 
   // Two test signal numbers.  I choose these low value signals to
   // avoid exceeding the ACE_NSIG range.
-  const int tsig1 = 5 ;
-  const int tsig2 = 8 ;
+  int const tsig1 = 5 ;
+  int const tsig2 = 8 ;
 
   // Testing sigfillset
   ACE_OS::sigfillset (&x) ;

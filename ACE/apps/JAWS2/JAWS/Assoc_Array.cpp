@@ -120,7 +120,7 @@ JAWS_Assoc_Array<KEY,DATA>::find_i (KEY const &k)
 
 template <class KEY, class DATA>
 JAWS_Assoc_Array_Iterator<KEY,DATA>::
-JAWS_Assoc_Array_Iterator (const JAWS_Assoc_Array<KEY, DATA> &aa)
+JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array<KEY, DATA> const &aa)
   : aa_ (aa),
     i_ (0),
     j_ (0)

@@ -210,8 +210,8 @@ protected:
 
   /// Track the current I/O mode to optimize underflow/overflow.
   u_char cur_mode_;
-  const u_char get_mode_;
-  const u_char put_mode_;
+  u_char const get_mode_;
+  u_char const put_mode_;
 
   /// mode tells us if we're working for an istream, ostream, or
   /// iostream.
@@ -219,7 +219,7 @@ protected:
 
   /// This defines the size of the input and output buffers.  It can be
   /// set by the object constructor.
-  const u_int streambuf_size_;
+  u_int const streambuf_size_;
 
   /// Did we take an error because of an IO operation timeout?
   u_char timeout_;
@@ -406,7 +406,7 @@ using __omanip_ = ostream& (*)(ostream&);
 
   #define PUT_FUNC_SET1(MT,CODE,CODE2) \
           PUT_FUNC(MT,signed char) \
-          PUT_FUNC(MT,const signed char *) \
+          PUT_FUNC(MT,signed char const *) \
           PUT_FUNC_SET0(MT,CODE,CODE2)
 
 #define GET_MANIP_CODE  { if (ipfx ()) { (*func) (*this); } isfx (); return *this; }

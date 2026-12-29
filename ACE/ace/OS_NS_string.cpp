@@ -39,7 +39,7 @@ ACE_OS::strdup_emulation (char const *s)
 #if (defined (ACE_LACKS_WCSDUP) && !defined (ACE_WCSDUP_EQUIVALENT)) \
   || defined (ACE_HAS_WCSDUP_EMULATION)
 wchar_t *
-ACE_OS::strdup_emulation (const wchar_t *s)
+ACE_OS::strdup_emulation (wchar_t const *s)
 {
   wchar_t *buffer = static_cast<wchar_t *> (
     ACE_OS::malloc ((ACE_OS::strlen (s) + 1) * sizeof (wchar_t)));
@@ -68,10 +68,10 @@ ACE_OS::strecpy (char *s, char const *t)
 
 #if defined (ACE_HAS_WCHAR)
 wchar_t *
-ACE_OS::strecpy (wchar_t *s, const wchar_t *t)
+ACE_OS::strecpy (wchar_t *s, wchar_t const *t)
 {
   wchar_t *dscan = s;
-  const wchar_t *sscan = t;
+  wchar_t const *sscan = t;
 
   while ((*dscan++ = *sscan++) != ACE_TEXT_WIDE ('\0'))
     {

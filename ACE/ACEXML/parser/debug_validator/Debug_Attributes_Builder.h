@@ -43,7 +43,7 @@ public:
   /**
    * Set the attribute type.
    */
-  int setAttType (ATT_TYPE type) override;
+  int setAttType (ATT_TYPE const type) override;
 
   /**
    * Insert an element for NOTATION or ENUMERATION type attribute.

@@ -15,7 +15,7 @@
 #endif /* __ACE_INLINE__ */
 
 RTPOA_Setup::RTPOA_Setup (CORBA::ORB_ptr orb,
-                          const RTCORBA_Setup &rtcorba_setup)
+                          RTCORBA_Setup const &rtcorba_setup)
 {
   RTPortableServer::POA_var root_poa =
     RIR_Narrow<RTPortableServer::POA>::resolve (orb,

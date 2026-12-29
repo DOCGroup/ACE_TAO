@@ -1185,9 +1185,9 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
   ACE_UINT32 const err_event = EPOLLHUP | EPOLLERR;
 #else
   const short out_event = POLLOUT;
-  const short exc_event = POLLPRI;
-  const short in_event  = POLLIN;
-  const short err_event {};                // No known bits for this
+  short const exc_event = POLLPRI;
+  short const in_event  = POLLIN;
+  short const err_event {};              // No known bits for this
 #endif /* ACE_HAS_EVENT_POLL */
 
 #if defined (ACE_HAS_EVENT_POLL)
@@ -2188,7 +2188,7 @@ ACE_Dev_Poll_Reactor::notify (ACE_Event_Handler *eh,
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::notify");
 
-      ssize_t n {};
+  ssize_t n {};
 
   // Pass over both the Event_Handler *and* the mask to allow the
   // caller to dictate which Event_Handler method the receiver
@@ -2595,7 +2595,7 @@ ACE_Dev_Poll_Reactor::reactor_mask_to_poll_event (ACE_Reactor_Mask mask)
 #endif /* ACE_HAS_EVENT_POLL */
     }
 
-      short events {};
+  short events {};
 
   // READ, ACCEPT, and CONNECT flag will place the handle in the
   // read set.

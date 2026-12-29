@@ -895,12 +895,19 @@ TAO_Contained_i::move_contents (CORBA::Container_ptr new_container)
 
           if (status == 0)
             {
-              this->repo_->config ()->get_string_value (defn_key, ACE_TEXT("name"), name);
+              this->repo_->config ()->get_string_value (defn_key,
+                                                        ACE_TEXT("name"),
+                                                        name);
 
-              this->repo_->config ()->get_string_value (defn_key, ACE_TEXT("version"), version);
+              this->repo_->config ()->get_string_value (defn_key,
+                                                        ACE_TEXT("version"),
+                                                        version);
               u_int kind {};
-              this->repo_->config ()->get_integer_value (defn_key, ACE_TEXT("def_kind"), kind);
-              CORBA::DefinitionKind def_kind = static_cast<CORBA::DefinitionKind> (kind);
+              this->repo_->config ()->get_integer_value (defn_key,
+                                                         ACE_TEXT("def_kind"),
+                                                         kind);
+              CORBA::DefinitionKind def_kind =
+                static_cast<CORBA::DefinitionKind> (kind);
 
               TAO_Contained_i *impl = this->repo_->select_contained (def_kind);
               impl->section_key (defn_key);

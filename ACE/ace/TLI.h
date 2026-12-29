@@ -48,7 +48,7 @@ class ACE_Export ACE_TLI : public ACE_IPC_SAP
 {
 public:
   /// Initialize a TLI endpoint.
-  ACE_HANDLE open (const char device[],
+  ACE_HANDLE open (char const device[],
                    int oflag = O_RDWR,
                    struct t_info *info = nullptr);
 

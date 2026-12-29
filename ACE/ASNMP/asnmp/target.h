@@ -70,28 +70,28 @@ public:
   int valid () const;
 
   /// set the retry value
-  void set_retry (int r);
+  void set_retry( int const r);
 
   /// set the object's timeout (in seconds)
-  void set_timeout (unsigned long t);
+  void set_timeout( unsigned long const t);
 
   /// set the instance version
-  void set_version (snmp_version v);
+  void set_version( snmp_version const v);
 
   /// all classes constructed will have this write community string
-  void set_max_pdu_size (unsigned long max_pdu_sz);
+  void set_max_pdu_size(unsigned long const max_pdu_sz);
 
   /// change the "class" default default timeout (in seconds)
-  void set_default_timeout (unsigned long t);
+  void set_default_timeout( unsigned long const t);
 
   /// change the default send retries
-  void set_default_retry (int r);
+  void set_default_retry( int const r);
 
   /// all classes constructed will have this write community string
-  void set_default_max_pdu_size (unsigned long max_pdu_sz);
+  void set_default_max_pdu_size(unsigned long const max_pdu_sz);
 
   /// change class default
-  void set_default_version (snmp_version v);
+  void set_default_version( snmp_version const v);
 
   /// @name Get methods.
   /// @{
@@ -106,7 +106,7 @@ public:
   unsigned long get_max_pdu_size () const;
 
   /// all classes constructed will have this write community string
-  void get_default_max_pdu_size (unsigned long max_pdu_sz);
+  void get_default_max_pdu_size(unsigned long const max_pdu_sz);
 
   /// get the version
   snmp_version get_version () const;

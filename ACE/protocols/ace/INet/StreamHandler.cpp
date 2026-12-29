@@ -360,7 +360,7 @@ namespace ACE
                   }
               }
 
-        size_t copy_len {};
+            size_t copy_len {};
 
             if (mb_remain)
               {

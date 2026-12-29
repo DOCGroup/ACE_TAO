@@ -73,6 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The servant wrapper owns this pointer; final_impl is used as a borrowed alias.
       PortableServer::ServantBase_var servant = final_impl;
       Forward::Test_var const target = final_impl->_this ();
+
       server_interceptor->forward_reference (target.in ());
 
       Forward_Test_i *server_impl {};

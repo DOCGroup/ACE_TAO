@@ -108,8 +108,10 @@ TAO::HTIOP::Connection_Handler::open (void*)
           ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16] {};
           ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16] {};
 
-          (void) remote_addr.addr_to_string (remote_as_string, std::size (remote_as_string), 0);
-          (void) local_addr.addr_to_string (local_as_string, std::size (local_as_string), 0);
+          (void) remote_addr.addr_to_string (remote_as_string, std::size (remote_as_string),
+                                             0);
+          (void) local_addr.addr_to_string (local_as_string, std::size (local_as_string),
+                                            0);
           ORBSVCS_ERROR ((LM_ERROR,
                       ACE_TEXT("TAO(%P|%t) - TAO::HTIOP::Connection_Handler::open, ")
                       ACE_TEXT("Holy Cow! The remote addr and ")

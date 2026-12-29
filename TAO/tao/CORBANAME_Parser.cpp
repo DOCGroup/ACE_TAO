@@ -13,7 +13,7 @@
 #include "ace/SString.h"
 #include <cstring>
 
-static const char corbaname_prefix[] = "corbaname:";
+static char const corbaname_prefix[] = "corbaname:";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

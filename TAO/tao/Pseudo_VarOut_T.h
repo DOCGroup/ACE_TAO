@@ -107,7 +107,7 @@ private:
   typename T::_ptr_type & ptr_;
 
   /// Assignment from _var not allowed.
-  TAO_Pseudo_Out_T<T> & operator= (const typename T::_var_type &);
+  TAO_Pseudo_Out_T<T> & operator= (typename T::_var_type const &);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

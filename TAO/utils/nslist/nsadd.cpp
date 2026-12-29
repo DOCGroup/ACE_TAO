@@ -305,7 +305,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_DEBUG ((LM_DEBUG, "\n"));
             }
         }
-      catch (const CosNaming::NamingContext::NotFound& nf)
+      catch (CosNaming::NamingContext::NotFound const& nf)
         {
           if (CosNaming::NamingContext::missing_node != nf.why)
           {
@@ -418,7 +418,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
     }
-  catch (const CosNaming::NamingContext::NotFound& nf)
+  catch (CosNaming::NamingContext::NotFound const& nf)
     {
       CORBA::ULong index {};
       ACE_DEBUG ((LM_DEBUG, "\nError:\n"));
@@ -436,7 +436,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           the_name[index].id.in()));
             }
         }
-      const char *why= "Unknown reason";
+      char const *why= "Unknown reason";
       switch (nf.why)
         {
         case CosNaming::NamingContext::missing_node:
@@ -466,7 +466,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       ++err;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_DEBUG ((LM_DEBUG, "\nError:\n"));
       ex._tao_print_exception ("Exception in nsadd");
@@ -477,7 +477,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_DEBUG ((LM_DEBUG, "\nError:\n"));
       ex._tao_print_exception ("Exception in while shutting down");

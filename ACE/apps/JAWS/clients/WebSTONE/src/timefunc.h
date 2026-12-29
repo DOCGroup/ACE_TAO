@@ -12,7 +12,7 @@
 #define __TIMEFUNC_H__
 
 extern double   timevaldouble(struct timeval *);
-extern void     doubletimeval(const double, struct timeval *);
+extern void     doubletimeval(double const, struct timeval *);
 
 extern void     addtime(struct timeval *, struct timeval *);
 extern void     compdifftime(const struct timeval *, const struct timeval *, struct timeval *);
@@ -24,6 +24,6 @@ extern void     stddevtime(struct timeval *, double, int, struct timeval *);
 
 extern void     sqtime(struct timeval *, struct timeval *);
 
-extern double   thruputpersec(const double, struct timeval *);
+extern double   thruputpersec(double const, struct timeval *);
 
 #endif /* !__TIMEFUNC_H__ */

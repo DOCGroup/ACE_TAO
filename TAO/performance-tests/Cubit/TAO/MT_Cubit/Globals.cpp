@@ -7,7 +7,7 @@
 Globals::Globals ()
   : ready_cnd_ (ready_mtx_)
 {
-  const ACE_TCHAR default_endpoint[] = ACE_TEXT("iiop://");
+  ACE_TCHAR const default_endpoint[] = ACE_TEXT("iiop://");
   // Default to iiop
 
   ACE_OS::strcpy (endpoint, default_endpoint);

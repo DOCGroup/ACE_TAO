@@ -14,7 +14,7 @@ Locator_XMLHandler::Locator_XMLHandler (XML_Backing_Store& repo)
 {
 }
 
-static void convertEnvList (const Locator_XMLHandler::EnvList& in,
+static void convertEnvList (Locator_XMLHandler::EnvList const& in,
                             ImplementationRepository::EnvironmentList& out)
 {
   CORBA::ULong const sz = static_cast<CORBA::ULong> (in.size ());
@@ -27,7 +27,7 @@ static void convertEnvList (const Locator_XMLHandler::EnvList& in,
     }
 }
 
-static void convertPeerList (const Locator_XMLHandler::PeerList& in,
+static void convertPeerList (Locator_XMLHandler::PeerList const& in,
                              CORBA::StringSeq& out)
 {
   CORBA::ULong const sz = static_cast<CORBA::ULong> (in.size ());
@@ -39,9 +39,9 @@ static void convertPeerList (const Locator_XMLHandler::PeerList& in,
 }
 
 void
-Locator_XMLHandler::startElement (const ACEXML_Char*,
-                                  const ACEXML_Char*,
-                                  const ACEXML_Char* qName,
+Locator_XMLHandler::startElement (ACEXML_Char const*,
+                                  ACEXML_Char const*,
+                                  ACEXML_Char const* qName,
                                   ACEXML_Attributes* attrs)
 {
   if (ACE_OS::strcasecmp (qName, SERVER_INFO_TAG) == 0)
@@ -117,8 +117,9 @@ Locator_XMLHandler::startElement (const ACEXML_Char*,
   {
     if (attrs != 0 && attrs->getLength () >= 3)
       {
-      size_t index {};
-        ACE_CString const aname = ACE_TEXT_ALWAYS_CHAR(attrs->getValue (index++));
+        size_t index {};
+        ACE_CString const aname =
+          ACE_TEXT_ALWAYS_CHAR(attrs->getValue (index++));
         ACE_TString const token_str = attrs->getValue (index++);
         long token = ACE_OS::atoi (token_str.c_str ());
         ACE_CString const ior =
@@ -150,9 +151,9 @@ Locator_XMLHandler::startElement (const ACEXML_Char*,
 }
 
 void
-Locator_XMLHandler::endElement (const ACEXML_Char*,
-                                const ACEXML_Char*,
-                                const ACEXML_Char* qName)
+Locator_XMLHandler::endElement (ACEXML_Char const*,
+                                ACEXML_Char const*,
+                                ACEXML_Char const* qName)
 {
   if (ACE_OS::strcasecmp (qName, SERVER_INFO_TAG) == 0)
   {

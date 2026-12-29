@@ -18,13 +18,13 @@
 /// default params
 #if defined (ACE_VXWORKS) || defined (ACE_LYNXOS_MAJOR)
 // this is a very expensive test on VxWorks so limit it otherwise it will never finish in time:-)
-const ACE_INT32 PRODUCER_THREADS_NO=10;
-const ACE_INT32 CONSUMER_THREADS_NO=10;
-const ACE_INT32 NUMBER_OF_MSGS=200;
+ACE_INT32 const PRODUCER_THREADS_NO=10;
+ACE_INT32 const CONSUMER_THREADS_NO=10;
+ACE_INT32 const NUMBER_OF_MSGS=200;
 #else
 const ACE_INT32 PRODUCER_THREADS_NO=20;
-const ACE_INT32 CONSUMER_THREADS_NO=20;
-const ACE_INT32 NUMBER_OF_MSGS=2000;
+ACE_INT32 const CONSUMER_THREADS_NO=20;
+ACE_INT32 const NUMBER_OF_MSGS=2000;
 #endif
 
 /// @class Consumer consumes user defined Msgs
@@ -38,7 +38,6 @@ public:
 
   /// svc thread entry point
   int svc () override;
-private:
 };
 
 int Consumer::open (void*)

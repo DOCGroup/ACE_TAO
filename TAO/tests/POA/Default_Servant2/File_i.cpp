@@ -139,7 +139,7 @@ FileImpl::Descriptor::fd ()
 }
 
 CORBA::Long
-FileImpl::Descriptor::write (const File::Descriptor::DataBuffer &buffer)
+FileImpl::Descriptor::write (File::Descriptor::DataBuffer const &buffer)
 {
   ACE_HANDLE const file_descriptor = this->fd ();
 

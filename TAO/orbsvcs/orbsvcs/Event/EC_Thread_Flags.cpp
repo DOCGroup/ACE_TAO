@@ -1,4 +1,5 @@
 #include "orbsvcs/Event/EC_Thread_Flags.h"
+#include <iterator>
 #include <cstdlib>
 
 #include "ace/OS_NS_Thread.h"

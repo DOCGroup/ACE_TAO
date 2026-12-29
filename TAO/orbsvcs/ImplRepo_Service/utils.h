@@ -18,7 +18,7 @@ public:
   static char const *activationModeToString (ImplementationRepository::ActivationMode mode);
   static ImplementationRepository::ActivationMode stringToActivationMode (ACE_CString const& s);
 
-  static char const *envListToString (const ImplementationRepository::EnvironmentList& lst);
+  static char const *envListToString (ImplementationRepository::EnvironmentList const& lst);
   static void stringToEnvList (ACE_CString const& s,
                                ImplementationRepository::EnvironmentList& ret);
 

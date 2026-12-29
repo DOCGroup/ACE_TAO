@@ -28,7 +28,7 @@ static u_int errors = 0;
   // set to a small value.  So that the test doesn't run out
   // of keys quickly in the first thread, set the number of
   // ITERATIONS to be small as well.
-  static const int ITERATIONS =
+  static int const ITERATIONS =
     (ACE_DEFAULT_THREAD_KEYS - ACE_MAX_THREADS) / (2 * ACE_MAX_THREADS) < 2
       ?  1
       :  (ACE_DEFAULT_THREAD_KEYS - ACE_MAX_THREADS) / (2 * ACE_MAX_THREADS);
@@ -292,7 +292,7 @@ run_main (int, ACE_TCHAR *[])
   test_tss_guards ();
   Errno::allocate_lock ();
 
-  const u_int threads = ACE_MAX_THREADS;
+  u_int const threads = ACE_MAX_THREADS;
 
   // Dynamically allocate TSS_Error so that we can control when it
   // gets deleted.  Specifically, we need to delete it before the

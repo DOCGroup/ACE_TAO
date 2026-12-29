@@ -77,7 +77,7 @@ void QTestApplication::exec (int msec)
 }
 
 // maximum time for testing QtReactor (msec)
-const int TotalTestTime = 8000;
+int const TotalTestTime = 8000;
 
 // how many handlers for each event handler class should be started ?
 #ifndef __QNXNTO__
@@ -85,25 +85,25 @@ const int HandlersNo = 8 ;
 #else /* __QNXNTO__ */
 // it seems that Qt 3.1 for NTO 6.2 is compiled with rather small FD_SETSIZE
 // Nevertheless, test works fine with native select reactor
-const int HandlersNo = 4;
+int const HandlersNo = 4;
 #endif
 // base port for sending datagrams
-const u_short BaseDgramPort = 5931;
+u_short const BaseDgramPort = 5931;
 
 // port for TCP connections
-const u_short BaseTCPPort = 5931;
+u_short const BaseTCPPort = 5931;
 
 // how many datagrams should be sent for a single handler
-const int DgramsToSend = 64;
+int const DgramsToSend = 64;
 
 // how many bytes to send vie TCP
-const int TCPBytesToSend = 1024;
+int const TCPBytesToSend = 1024;
 
 // how many times to reply tcp recv
-const int TCPClientPings = 16;
+int const TCPClientPings = 16;
 
 // total number of bytes in TCP transmission
-const int TCPTotalBytesToSend = TCPClientPings * TCPBytesToSend;
+int const TCPTotalBytesToSend = TCPClientPings * TCPBytesToSend;
 
 /**
   \class DgramHandler
@@ -117,7 +117,7 @@ public:
   ~DgramHandler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  int  open (const ACE_INET_Addr &local,
+  int  open (ACE_INET_Addr const &local,
              int protocol_family=ACE_PROTOCOL_FAMILY_INET,
              int protocol=0,
              int reuse_addr=0);
@@ -126,7 +126,7 @@ public:
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE handle) override;
   int handle_close (ACE_HANDLE handle,ACE_Reactor_Mask close_mask) override;
-  int handle_timeout (ACE_Time_Value const &current_time, const void *act=nullptr) override;
+  int handle_timeout (ACE_Time_Value const &current_time, void const *act=nullptr) override;
   int         dgramsSent () const;
   int         dgramsReceived () const;
   int         timeoutsTriggered () const;
@@ -235,7 +235,7 @@ DgramHandler::~DgramHandler ()
   ACE_TRACE ("DgramHandler::~DgramHandler");
 }
 
-int  DgramHandler::open (const ACE_INET_Addr &local,
+int  DgramHandler::open (ACE_INET_Addr const &local,
   int protocol_family,
   int protocol,
   int reuse_addr)
@@ -279,7 +279,7 @@ int DgramHandler::handle_input (ACE_HANDLE)
   return 0;
 }
 
-int DgramHandler::handle_timeout (ACE_Time_Value const &current_time, const void *act)
+int DgramHandler::handle_timeout (ACE_Time_Value const &current_time, void const *act)
 {
   ACE_UNUSED_ARG (current_time);
   ACE_UNUSED_ARG (act);
@@ -634,7 +634,7 @@ int HandlersRegister::scheduleTimers (ACE_Time_Value const &p_TestTime)
   for (i = 0; i < HandlersNo; ++i)
     {
       if (-1 == reactor_->schedule_timer (DgramHandlers_[ i ],
-                                          (const void *) nullptr,
+                                          (void const *) nullptr,
                                           ACE_Time_Value::zero,
                                           p_TestTime * (0.5 / DgramsToSend)))
         ACE_ERROR_RETURN ((LM_ERROR,

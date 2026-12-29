@@ -20,6 +20,8 @@ class TAO_FTEC_ProxyPushSupplier : public TAO_EC_Default_ProxyPushSupplier
 {
   using Inherited = TAO_EC_Default_ProxyPushSupplier;
 public:
+  TAO_FTEC_ProxyPushSupplier& operator=(TAO_FTEC_ProxyPushSupplier const&) = delete;
+  TAO_FTEC_ProxyPushSupplier& operator=(TAO_FTEC_ProxyPushSupplier&&) = delete;
   using Interface = RtecEventChannelAdmin::ProxyPushSupplier;
   using State = FtRtecEventChannelAdmin::ProxyPushSupplierStat;
   using Skeleton = POA_RtecEventChannelAdmin::ProxyPushSupplier_ptr;
@@ -28,8 +30,6 @@ public:
                            int validate_connection);
   TAO_FTEC_ProxyPushSupplier(TAO_FTEC_ProxyPushSupplier const&) = delete;
   TAO_FTEC_ProxyPushSupplier(TAO_FTEC_ProxyPushSupplier&&) = delete;
-  TAO_FTEC_ProxyPushSupplier& operator=(TAO_FTEC_ProxyPushSupplier const&) = delete;
-  TAO_FTEC_ProxyPushSupplier& operator=(TAO_FTEC_ProxyPushSupplier&&) = delete;
     /// Activate in the POA
   void activate (RtecEventChannelAdmin::ProxyPushSupplier_ptr &proxy) override;
   /// @name RtecEventChannelAdmin::ProxyPushSupplier operations
@@ -50,7 +50,7 @@ public:
   using RollbackOperation = void (FtRtecEventChannelAdmin::EventChannelFacade::*)
     (FtRtecEventChannelAdmin::ObjectId const&);
 
-  static const RollbackOperation rollback_obtain;
+  static RollbackOperation const rollback_obtain;
 private:
   FtRtecEventChannelAdmin::ObjectId_var object_id_;
 };

@@ -234,7 +234,7 @@ Test_Exception::run_sii_test (Param_Test_ptr objref)
                                            this->inout_,
                                            this->out_);
     }
-  catch (const Param_Test::Ooops& ex)
+  catch (Param_Test::Ooops const& ex)
     {
       char const *reason = ex.reason.in ();
 
@@ -352,7 +352,7 @@ Test_Exception::run_sii_test (Param_Test_ptr objref)
       this->ret_ = this->in_ * 4;
       return 0;
     }
-  catch (const Param_Test::BadBoy& ex)
+  catch (Param_Test::BadBoy const& ex)
     {
       // We shouldn't end up here. See comment above.
       ex._tao_print_exception (

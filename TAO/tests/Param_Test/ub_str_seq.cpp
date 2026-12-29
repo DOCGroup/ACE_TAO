@@ -5,6 +5,7 @@
  */
 
 #include "helper.h"
+#include <iterator>
 #include <cstring>
 #include "ub_str_seq.h"
 #include <iterator>

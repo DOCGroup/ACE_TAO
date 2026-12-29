@@ -38,7 +38,7 @@
 class ASNMP_Export Counter32 : public SnmpUInt32
 {
 public:
-  Counter32 (unsigned long i = 0);
+  Counter32( unsigned long const i = 0);
 
   Counter32 (Counter32 const &c);
 
@@ -55,7 +55,7 @@ public:
   Counter32 &operator= (Counter32 const &uli);
 
   /// overloaded assignment
-  Counter32 &operator= (unsigned long i);
+  Counter32& operator=( unsigned long const i);
 
   /// otherwise, behave like an unsigned long int
   operator unsigned long() const;

@@ -44,11 +44,11 @@ public:
 
 protected:
   /// compare
-  CORBA::Boolean compare (const Param_Test::StructSeq &s1,
-                          const Param_Test::StructSeq &s2);
+  CORBA::Boolean compare (Param_Test::StructSeq const &s1,
+                          Param_Test::StructSeq const &s2);
 
   /// print individual sequence
-  void print_sequence (const Param_Test::StructSeq &s);
+  void print_sequence (Param_Test::StructSeq const &s);
 
 private:
   /// operation name
@@ -101,11 +101,11 @@ public:
 
 protected:
   /// compare
-  CORBA::Boolean compare (const Param_Test::PathSpec &s1,
-                          const Param_Test::PathSpec &s2);
+  CORBA::Boolean compare (Param_Test::PathSpec const &s1,
+                          Param_Test::PathSpec const &s2);
 
   /// print individual sequence
-  void print_sequence (const Param_Test::PathSpec &s);
+  void print_sequence (Param_Test::PathSpec const &s);
 
 private:
   /// operation name

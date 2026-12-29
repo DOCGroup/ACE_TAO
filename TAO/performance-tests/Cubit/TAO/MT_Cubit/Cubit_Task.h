@@ -27,8 +27,8 @@
 class Cubit_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
-  Cubit_Task (const ACE_TCHAR *args,
-              const char* orbname,
+  Cubit_Task (ACE_TCHAR const *args,
+              char const* orbname,
               u_int num_of_objs,
               ACE_Thread_Manager *thr_mgr,
               u_int task_id);

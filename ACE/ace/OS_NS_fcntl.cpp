@@ -117,7 +117,7 @@ ACE_OS::open (char const *filename,
 
   if (ACE_BIT_ENABLED (mode, _O_APPEND))
     {
-  LONG high_size {};
+      LONG high_size {};
       if (h != ACE_INVALID_HANDLE
           && ::SetFilePointer (h,
                                0,
@@ -168,7 +168,7 @@ ACE_OS::open (char const *filename,
 
 #if defined (ACE_HAS_WCHAR)
 ACE_HANDLE
-ACE_OS::open (const wchar_t *filename,
+ACE_OS::open (wchar_t const *filename,
               int mode,
               mode_t perms,
               LPSECURITY_ATTRIBUTES sa)
@@ -274,7 +274,7 @@ ACE_OS::open (const wchar_t *filename,
 
   if (ACE_BIT_ENABLED (mode, _O_APPEND))
     {
-  LONG high_size {};
+      LONG high_size {};
       if (h != ACE_INVALID_HANDLE
           && ::SetFilePointer (h,
                                0,

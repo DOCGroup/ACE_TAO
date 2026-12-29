@@ -32,7 +32,11 @@ private:
   // Helper methods used by the methods above.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
-  int set_arg (unsigned &value, ACE_TCHAR const *arg, char opt, char const *name, int min = 0);
+  int set_arg (unsigned &value,
+                ACE_TCHAR const* arg,
+                char opt,
+                char const* name,
+                int min = 0);
 
   void usage_statement ();
   int arg_dependency_checks ();

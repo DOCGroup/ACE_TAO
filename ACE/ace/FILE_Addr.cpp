@@ -1,4 +1,5 @@
 #include "ace/FILE_Addr.h"
+#include <iterator>
 #include <memory>
 #include <string>
 #include "ace/Lib_Find.h"

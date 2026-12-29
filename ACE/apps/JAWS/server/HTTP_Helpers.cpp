@@ -328,7 +328,7 @@ HTTP_Helper::HTTP_encode_base64 (char *data)
   error = 0;
   char *indata = data;
   char *outdata = buf;
-  const unsigned char ASCII_MAX = ~0;
+  unsigned char const ASCII_MAX = ~0;
 
   while ((c = *indata++) != '\0')
     {

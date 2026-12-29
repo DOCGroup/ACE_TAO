@@ -1042,7 +1042,7 @@ public:
 
 private:
   /// For a given key, find the word and bit number that represent it.
-  static void find (const u_int key, u_int &word, u_int &bit);
+  static void find (u_int const key, u_int &word, u_int &bit);
 
 #   if ACE_SIZEOF_LONG == 8
   static constexpr int ACE_BITS_PER_WORD = 64;
@@ -1112,7 +1112,7 @@ namespace ACE_OS {
    * For private use of ACE_Object_Manager and ACE_Thread_Adapter only.
    */
   extern ACE_Export
-  void cleanup_tss (const u_int main_thread);
+  void cleanup_tss (u_int const main_thread);
 
   /// @name A set of wrappers for condition variables.
   /// @{

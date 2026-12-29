@@ -265,7 +265,7 @@ ACE_Shared_Memory_Pool::ACE_Shared_Memory_Pool (
     {
       // Convert the string into a number that is used as the segment
       // key.
-  int segment_key {};
+      int segment_key {};
 #if !defined (ACE_LACKS_SSCANF)
       int const result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (backing_store_name), "%d", &segment_key);
 #else

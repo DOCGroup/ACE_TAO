@@ -253,13 +253,13 @@ public:
   void forward_invocation_on_object_not_exist (bool opt);
   bool forward_invocation_on_object_not_exist () const;
 
-  void forward_on_exception_limit (const int ef, const int limit);
+  void forward_on_exception_limit (int const ef, int const limit);
   void forward_on_exception_delay (ACE_Time_Value const &delay);
 
   TAO::Invocation_Retry_Params &invocation_retry_params ();
   TAO::Invocation_Retry_Params const &invocation_retry_params () const;
 
-  void forward_once_exception (const int ef);
+  void forward_once_exception (int const ef);
   int forward_once_exception () const;
 
   void allow_ziop_no_server_policies (bool opt);

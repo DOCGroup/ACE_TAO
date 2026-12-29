@@ -289,8 +289,8 @@ dirent_count (ACE_TCHAR const *dir_path,
       ACE_OS::strsncpy (tname, ACE_TEXT_CHAR_TO_TCHAR (directory->d_name), std::size (tname));
 #endif /* ACE_LACKS_STRUCT_DIR */
 
-  int local_file_count {};
-  int local_dir_count {};
+      int local_file_count {};
+      int local_dir_count {};
       ACE_stat stat_buf;
       if (ACE_OS::lstat (directory->d_name, &stat_buf) == -1)
         {

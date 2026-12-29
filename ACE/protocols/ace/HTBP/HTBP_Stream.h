@@ -134,23 +134,23 @@ namespace ACE
                     ACE_OVERLAPPED *overlapped) const;
 
       /// Send an @a n byte buffer to the connected socket.
-      ssize_t send (const void *buf,
+      ssize_t send (void const *buf,
                     size_t n,
                     int flags,
                     ACE_Time_Value const* timeout = nullptr) const;
 
       /// Send an @a n byte buffer to the connected socket.
-      ssize_t send (const void *buf,
+      ssize_t send (void const *buf,
                     size_t n,
                     ACE_Time_Value const* timeout = nullptr) const;
 
       /// Send an @c iovec of size @a n to the connected socket.
-      ssize_t sendv (const iovec iov[],
+      ssize_t sendv (iovec const iov[],
                      int n,
                      ACE_Time_Value const* timeout = nullptr) const;
 
       /// Send @a n bytes via Win32 @c WriteFile using overlapped I/O.
-      ssize_t send (const void *buf,
+      ssize_t send (void const *buf,
                     size_t n,
                     ACE_OVERLAPPED *overlapped) const;
 
@@ -178,7 +178,7 @@ namespace ACE
 
       /// Try to send exactly @a len bytes from @a buf to the connection
       /// socket.
-      ssize_t send_n (const void *buf,
+      ssize_t send_n (void const *buf,
                       size_t len,
                       int flags,
                       ACE_Time_Value const* timeout = nullptr,
@@ -186,7 +186,7 @@ namespace ACE
 
       /// Try to send exactly @a len bytes from @a buf to the connected
       /// socket.
-      ssize_t send_n (const void *buf,
+      ssize_t send_n (void const *buf,
                       size_t len,
                       ACE_Time_Value const* timeout = nullptr,
                       size_t *bytes_transferred = nullptr) const;
@@ -195,12 +195,12 @@ namespace ACE
       /// and @c cont pointers.  This call uses the underlying OS
       /// gather-write operation to reduce the domain-crossing
       /// penalty.
-      ssize_t send_n (const ACE_Message_Block *message_block,
+      ssize_t send_n (ACE_Message_Block const *message_block,
                       ACE_Time_Value const* timeout = nullptr,
                       size_t* bytes_transferred = nullptr) const;
 
       /// Send an @c iovec of size @a iovcnt to the connected socket.
-      ssize_t sendv_n (const iovec iov[],
+      ssize_t sendv_n (iovec const iov[],
                        int iovcnt,
                        ACE_Time_Value const* timeout = nullptr,
                        size_t *bytes_transferred = nullptr) const;

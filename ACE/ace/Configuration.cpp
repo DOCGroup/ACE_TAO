@@ -1548,7 +1548,7 @@ ACE_Configuration_Heap::open_section (ACE_Configuration_Section_Key const & base
 
   result = base;
 
-  for (ACE_TCHAR const * separator {};
+  for (ACE_TCHAR const* separator {};
        (separator = ACE_OS::strchr (sub_section, ACE_TEXT ('\\'))) != nullptr;
        )
     {

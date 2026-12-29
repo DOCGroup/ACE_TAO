@@ -147,8 +147,8 @@ Test_Multdim_Array::check_validity (CORBA::Request_ptr /*req*/)
 }
 
 CORBA::Boolean
-Test_Multdim_Array::compare (const Param_Test::Multdim_Array_slice *a1,
-                             const Param_Test::Multdim_Array_slice *a2)
+Test_Multdim_Array::compare (Param_Test::Multdim_Array_slice const *a1,
+                             Param_Test::Multdim_Array_slice const *a2)
 {
   for (CORBA::ULong i {}; i < Param_Test::DIM2; ++i)
     {
@@ -180,7 +180,7 @@ Test_Multdim_Array::print_values ()
 }
 
 void
-Test_Multdim_Array::print (const Param_Test::Multdim_Array_slice *a)
+Test_Multdim_Array::print (Param_Test::Multdim_Array_slice const *a)
 {
   for (CORBA::ULong i {}; i < Param_Test::DIM2; ++i)
     {

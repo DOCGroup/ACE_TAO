@@ -13,7 +13,7 @@ using Invocations = std::vector<Invocation *>;
 class PeerObject
 {
 public:
-  PeerObject (long ident, const char *name, PeerProcess * );
+  PeerObject (long ident, char const *name, PeerProcess * );
   virtual ~PeerObject ();
 
   void add_invocation (Invocation *inv);

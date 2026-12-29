@@ -63,7 +63,8 @@ public:
   /// @name CORBA methods
   /// @{
 
-  void push_structured_events (CosNotification::EventBatch const &notifications) override;
+    void push_structured_events (
+        CosNotification::EventBatch const & notifications) override;
 
   void disconnect_sequence_push_consumer () override;
 

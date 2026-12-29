@@ -13,7 +13,7 @@ TAO_Notify_Refcountable_Guard_T<T>::TAO_Notify_Refcountable_Guard_T (T *t)
 }
 
 template <class T> ACE_INLINE
-TAO_Notify_Refcountable_Guard_T<T>::TAO_Notify_Refcountable_Guard_T (const TAO_Notify_Refcountable_Guard_T<T> &rhs)
+TAO_Notify_Refcountable_Guard_T<T>::TAO_Notify_Refcountable_Guard_T (TAO_Notify_Refcountable_Guard_T<T> const &rhs)
   : t_ (rhs.t_)
 {
   if (this->t_ != nullptr)
@@ -64,7 +64,7 @@ TAO_Notify_Refcountable_Guard_T<T>::operator* () const
 template <class T> ACE_INLINE
 TAO_Notify_Refcountable_Guard_T<T> &
 TAO_Notify_Refcountable_Guard_T<T>::operator = (
-  const TAO_Notify_Refcountable_Guard_T<T> & rhs)
+  TAO_Notify_Refcountable_Guard_T<T> const & rhs)
 {
   reset( rhs.t_ );
   return *this;

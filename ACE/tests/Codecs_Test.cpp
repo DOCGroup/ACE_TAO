@@ -18,11 +18,15 @@
 
 // Don't change the strings thinking that they are typos
 
-const ACE_Byte normal_stream[] = "This is a sample test stream, to test simple Base64 encoding";
+ACE_Byte const normal_stream[] = "This is a sample test stream, to test simple Base64 encoding";
 
-const ACE_Byte one_padded_stream[] = "This stream is different from the above in that, it results in one padding character to be adde";
+ACE_Byte const one_padded_stream[] =
+  "This stream is different from the above in that, it results in one padding character to be"
+  " adde";
 
-const ACE_Byte two_padded_stream[] = "This stream is different from the above in that, it results in two padding characters to be addedddd";
+ACE_Byte const two_padded_stream[] =
+  "This stream is different from the above in that, it results in two padding characters to b"
+  "e addedddd";
 
 int
 encode_decode_stream (ACE_Byte const * stream, size_t length)

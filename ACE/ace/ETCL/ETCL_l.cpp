@@ -450,7 +450,7 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-static const char* extract_string(char*);
+static char const* extract_string(char*);
 
 #define YY_LEX_DEBUG
 
@@ -1833,7 +1833,7 @@ int main()
 #endif
 //#line 122 "ETCL/ETCL.ll"
 
-const char*
+char const*
 extract_string(char* str)
 {
   char *t = str;

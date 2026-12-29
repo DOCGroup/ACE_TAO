@@ -18,8 +18,8 @@ Client_Task::Client_Task (int &argc, ACE_TCHAR **argv)
 int
 Client_Task::parse_args ()
 {
-  ACE_Get_Opt get_opts (this->argc_, this->argv_, "k:n:O:");
-  int c {};
+    ACE_Get_Opt get_opts (this->argc_, this->argv_, "k:n:O:");
+    int c {};
 
   while ((c = get_opts ()) != -1)
     {

@@ -2,12 +2,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
 TAO_Operation_Details::TAO_Operation_Details (char const *name,
-                                              CORBA::ULong len,
+                                              CORBA::ULong const len,
                                               TAO::Argument **args,
-                                              CORBA::ULong num,
-                                              CORBA::Boolean has_in_args,
+                                              CORBA::ULong const num,
+                                              CORBA::Boolean const has_in_args,
                                               TAO::Exception_Data const *data,
-                                              CORBA::ULong count)
+                                              CORBA::ULong const count)
   : opname_ (name)
     , opname_len_ (len)
     , args_ (args)

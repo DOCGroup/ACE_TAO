@@ -76,7 +76,7 @@ set::valid () const
 
 set::set (int argc, char **argv)
 {
-   Vb vb {}; // construct a Vb object
+   Vb vb {};                                  // construct a Vb object
    Oid req {};
    if (argc < 2)
    {

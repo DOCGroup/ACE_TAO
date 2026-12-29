@@ -44,11 +44,11 @@ public:
 
 protected:
   /// compare
-  CORBA::Boolean compare (const Param_Test::Coffee_Mix &s1,
-                          const Param_Test::Coffee_Mix &s2);
+  CORBA::Boolean compare (Param_Test::Coffee_Mix const &s1,
+                          Param_Test::Coffee_Mix const &s2);
 
   /// print individual sequence
-  void print_sequence (const Param_Test::Coffee_Mix &s);
+  void print_sequence (Param_Test::Coffee_Mix const &s);
 private:
   /// operation name
   char const *opname_;

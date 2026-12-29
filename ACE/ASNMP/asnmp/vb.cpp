@@ -353,7 +353,7 @@ char const *Vb::to_string ()
 }
 
 /// Set the exception status.
-void set_exception_status (Vb *vb, SmiUINT32 status)
+void set_exception_status( Vb *vb, SmiUINT32 const status)
 {
    vb->exception_status_ = status;
 }

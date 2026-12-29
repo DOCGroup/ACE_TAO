@@ -35,9 +35,9 @@ template<typename Key, typename Value, class EqualTo, class Alloc>
 ACE_Array_Map<Key, Value, EqualTo, Alloc>::~ACE_Array_Map ()
 {
   for (size_t idx {}; idx != capacity_; ++idx)
-    {
-      (nodes_ + idx)->~value_type ();
-    }
+  {
+    (nodes_ + idx)->~value_type();
+  }
 
   alloc_.deallocate (this->nodes_, capacity_);
 }

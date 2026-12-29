@@ -48,9 +48,9 @@ ACE_SSL_SOCK_Stream::~ACE_SSL_SOCK_Stream ()
 }
 
 ssize_t
-ACE_SSL_SOCK_Stream::sendv (const iovec iov[],
+ACE_SSL_SOCK_Stream::sendv (iovec const iov[],
                             size_t n,
-                            const ACE_Time_Value *max_wait_time) const
+                            ACE_Time_Value const *max_wait_time) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::sendv");
 
@@ -119,7 +119,7 @@ ACE_SSL_SOCK_Stream::sendv (const iovec iov[],
 
 ssize_t
 ACE_SSL_SOCK_Stream::recvv (iovec *io_vec,
-                            const ACE_Time_Value *timeout) const
+                            ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::recvv");
 
@@ -180,10 +180,10 @@ ACE_SSL_SOCK_Stream::recvv (iovec *io_vec,
 }
 
 ssize_t
-ACE_SSL_SOCK_Stream::send (const void *buf,
+ACE_SSL_SOCK_Stream::send (void const *buf,
                            size_t len,
                            int flags,
-                           const ACE_Time_Value *timeout) const
+                           ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::send");
 
@@ -213,7 +213,7 @@ ssize_t
 ACE_SSL_SOCK_Stream::recv (void *buf,
                            size_t n,
                            int flags,
-                           const ACE_Time_Value *timeout) const
+                           ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::recv");
 
@@ -336,10 +336,10 @@ ACE_SSL_SOCK_Stream::recv (size_t n, ...) const
 }
 
 ssize_t
-ACE_SSL_SOCK_Stream::send_n (const void *buf,
+ACE_SSL_SOCK_Stream::send_n (void const *buf,
                              size_t len,
                              int flags,
-                             const ACE_Time_Value *timeout,
+                             ACE_Time_Value const *timeout,
                              size_t *bt) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::send_n");
@@ -393,7 +393,7 @@ ssize_t
 ACE_SSL_SOCK_Stream::recv_n (void *buf,
                              size_t len,
                              int flags,
-                             const ACE_Time_Value *timeout,
+                             ACE_Time_Value const *timeout,
                              size_t *bt) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::recv_n");
@@ -471,7 +471,7 @@ ACE_SSL_SOCK_Stream::recv_n (void *buf, int len, int flags) const
 }
 
 ssize_t
-ACE_SSL_SOCK_Stream::send_n (const void *buf, int len, int flags) const
+ACE_SSL_SOCK_Stream::send_n (void const *buf, int len, int flags) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::send_n");
 
@@ -506,7 +506,7 @@ ACE_SSL_SOCK_Stream::send_n (const void *buf, int len, int flags) const
 }
 
 ssize_t
-ACE_SSL_SOCK_Stream::sendv_n (const iovec iov[], size_t iovcnt) const
+ACE_SSL_SOCK_Stream::sendv_n (iovec const iov[], size_t iovcnt) const
 {
   ACE_TRACE ("ACE_SSL_SOCK_Stream::sendv_n");
 

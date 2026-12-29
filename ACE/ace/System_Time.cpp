@@ -1,4 +1,5 @@
 #include "ace/System_Time.h"
+#include <iterator>
 #include "ace/MMAP_Memory_Pool.h"
 #include "ace/Malloc_T.h"
 #include "ace/Null_Mutex.h"

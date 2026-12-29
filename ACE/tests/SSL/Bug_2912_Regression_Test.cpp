@@ -251,9 +251,9 @@ public:
   void open (ACE_HANDLE h, ACE_Message_Block &) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result) override;
+  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
 
-  void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result) override;
+  void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result) override;
 
   void handle_wakeup () override;
 
@@ -327,7 +327,7 @@ Server_Service_Handler::open (ACE_HANDLE h, ACE_Message_Block&)
 
 void
 Server_Service_Handler::handle_read_stream(
-  const ACE_Asynch_Read_Stream::Result &result)
+  ACE_Asynch_Read_Stream::Result const &result)
 {
   ACE_GUARD (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_);
 
@@ -394,7 +394,7 @@ Server_Service_Handler::handle_read_stream(
 
 void
 Server_Service_Handler::handle_write_stream (
-  const ACE_Asynch_Write_Stream::Result &result)
+  ACE_Asynch_Write_Stream::Result const &result)
 {
   ACE_GUARD (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_);
 
@@ -559,7 +559,7 @@ public:
   int accept (size_t bytes_to_read = 0, const void *act = nullptr) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  void handle_accept (const ACE_Asynch_Accept::Result &result) override;
+  void handle_accept (ACE_Asynch_Accept::Result const &result) override;
 
   int safe_to_delete () const;
 
@@ -618,8 +618,8 @@ Acceptor::prepare_for_connection (Server_Service_Handler *service_handler)
 }
 
 int
-Acceptor::validate_connection (const ACE_Asynch_Accept::Result& result,
-  const ACE_INET_Addr & /*remote*/, const ACE_INET_Addr& /*local*/)
+Acceptor::validate_connection (ACE_Asynch_Accept::Result const& result,
+  ACE_INET_Addr const & /*remote*/, ACE_INET_Addr const& /*local*/)
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, -1);
 
@@ -645,7 +645,7 @@ Acceptor::make_handler ()
 }
 
 int
-Acceptor::accept (size_t bytes_to_read, const void *act)
+Acceptor::accept (size_t bytes_to_read, void const *act)
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, -1);
 
@@ -666,7 +666,7 @@ Acceptor::accept (size_t bytes_to_read, const void *act)
 }
 
 void
-Acceptor::handle_accept (const ACE_Asynch_Accept::Result &result)
+Acceptor::handle_accept (ACE_Asynch_Accept::Result const &result)
 {
   ACE_GUARD (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_);
 
@@ -689,9 +689,9 @@ public:
   void open (ACE_HANDLE h, ACE_Message_Block &) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result) override;
+  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
 
-  void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result) override;
+  void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result) override;
 
   void handle_wakeup () override;
 
@@ -776,7 +776,7 @@ Client_Service_Handler::open (ACE_HANDLE h, ACE_Message_Block&)
 
 void
 Client_Service_Handler::handle_read_stream (
-  const ACE_Asynch_Read_Stream::Result &result)
+  ACE_Asynch_Read_Stream::Result const &result)
 {
   ACE_GUARD (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_);
 
@@ -854,7 +854,7 @@ Client_Service_Handler::handle_read_stream (
 
 void
 Client_Service_Handler::handle_write_stream (
-  const ACE_Asynch_Write_Stream::Result &result)
+  ACE_Asynch_Write_Stream::Result const &result)
 {
   ACE_GUARD (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_);
 
@@ -1036,16 +1036,16 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
   int validate_connection (
-    const ACE_Asynch_Connect::Result& result,
-    const ACE_INET_Addr &remote,
-    const ACE_INET_Addr &local) override;
+    ACE_Asynch_Connect::Result const& result,
+    ACE_INET_Addr const &remote,
+    ACE_INET_Addr const &local) override;
 
   int safe_to_delete () const;
 
   void prepare_for_connection (Client_Service_Handler *service_handler);
 
 protected:
-  void handle_connect (const ACE_Asynch_Connect::Result &result) override;
+  void handle_connect (ACE_Asynch_Connect::Result const &result) override;
 
   Client_Service_Handler *make_handler () override;
 
@@ -1065,8 +1065,8 @@ Connector::Connector () :
 Connector::~Connector () = default;
 
 int
-Connector::connect (const ACE_INET_Addr &remote_sap,
-  const ACE_INET_Addr &local_sap, int reuse_addr, const void *act)
+Connector::connect (ACE_INET_Addr const &remote_sap,
+  ACE_INET_Addr const &local_sap, int reuse_addr, void const *act)
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, -1);
 
@@ -1077,8 +1077,8 @@ Connector::connect (const ACE_INET_Addr &remote_sap,
 }
 
 int
-Connector::validate_connection (const ACE_Asynch_Connect::Result& result,
-  const ACE_INET_Addr &remote, const ACE_INET_Addr& local)
+Connector::validate_connection (ACE_Asynch_Connect::Result const& result,
+  ACE_INET_Addr const &remote, ACE_INET_Addr const& local)
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, -1);
 
@@ -1100,7 +1100,7 @@ Connector::validate_connection (const ACE_Asynch_Connect::Result& result,
 }
 
 void
-Connector::handle_connect (const ACE_Asynch_Connect::Result &result)
+Connector::handle_connect (ACE_Asynch_Connect::Result const &result)
 {
   ACE_GUARD (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_);
 

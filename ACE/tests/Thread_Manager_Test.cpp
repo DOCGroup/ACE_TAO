@@ -51,8 +51,8 @@ static size_t n_threads = ACE_MAX_THREADS;
 // array.  Also finds the position of the first unused entry in the
 // array, and updates if requested with the t_id.
 extern "C" int
-been_signalled (const ACE_thread_t t_id,
-                const u_int update = 0)
+been_signalled (ACE_thread_t const t_id,
+                u_int const update = 0)
 {
   u_int unused_slot = n_threads;
 
@@ -94,7 +94,7 @@ handler (int /* signum */)
     {
       // No printout here, to be safe.  Signal handlers must not
       // acquire locks, etc.
-      const ACE_thread_t t_id = ACE_OS::thr_self ();
+      ACE_thread_t const t_id = ACE_OS::thr_self ();
 
       // Update the signalled indication.
       (void) been_signalled (t_id, 1u /* update */);
@@ -107,7 +107,7 @@ worker (void *arg)
   int const iterations = *static_cast<int const *> (arg);
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
   // Cache this thread's ID.
-  const ACE_thread_t t_id = ACE_OS::thr_self ();
+  ACE_thread_t const t_id = ACE_OS::thr_self ();
 #endif /* ! ACE_LACKS_UNIX_SIGNAL */
 
   ACE_Thread_Manager *thr_mgr = ACE_Thread_Manager::instance ();

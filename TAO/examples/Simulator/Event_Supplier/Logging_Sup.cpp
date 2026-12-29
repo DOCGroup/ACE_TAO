@@ -234,10 +234,10 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
   static u_long last_completion {};
 
   // constants for periods (in units of one hundred nanoseconds)
-  const TimeBase::TimeT ONE_HZ_PERIOD = 10000000;
-  const TimeBase::TimeT FIVE_HZ_PERIOD = ONE_HZ_PERIOD / 5 ;
-  const TimeBase::TimeT TEN_HZ_PERIOD = ONE_HZ_PERIOD / 10;
-  const TimeBase::TimeT TWENTY_HZ_PERIOD = ONE_HZ_PERIOD / 20;
+  TimeBase::TimeT const ONE_HZ_PERIOD = 10000000;
+  TimeBase::TimeT const FIVE_HZ_PERIOD = ONE_HZ_PERIOD / 5 ;
+  TimeBase::TimeT const TEN_HZ_PERIOD = ONE_HZ_PERIOD / 10;
+  TimeBase::TimeT const TWENTY_HZ_PERIOD = ONE_HZ_PERIOD / 20;
 
   try
   {

@@ -508,7 +508,7 @@ protected:
   ACE_Configuration_Win32Registry (ACE_Configuration_Win32Registry const & rhs);
   ACE_Configuration_Win32Registry& operator= (ACE_Configuration_Win32Registry const & rhs);
 
-  const u_long security_access_;
+  u_long const security_access_;
 };
 #endif /* ACE_WIN32 */
 

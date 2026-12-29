@@ -56,8 +56,8 @@ public:
   AnyPushSupplier_i& operator= (AnyPushSupplier_i&&) = delete;
 private:
   void subscription_change (
-      CosNotification::EventTypeSeq const& added,
-      CosNotification::EventTypeSeq const& removed) override;
+      CosNotification::EventTypeSeq const & added,
+      CosNotification::EventTypeSeq const & removed) override;
 
   void disconnect_push_supplier () override;
 };
@@ -95,10 +95,10 @@ private:
 class Supplier_Main
 {
  public:
+  Supplier_Main& operator= (Supplier_Main const&) = delete;
   Supplier_Main ();
   ~Supplier_Main () = default;
   Supplier_Main (Supplier_Main const&) = delete;
-  Supplier_Main& operator= (Supplier_Main const&) = delete;
   Supplier_Main (Supplier_Main&&) = delete;
   Supplier_Main& operator= (Supplier_Main&&) = delete;
 

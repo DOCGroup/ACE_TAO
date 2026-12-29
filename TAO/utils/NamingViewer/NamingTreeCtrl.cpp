@@ -475,7 +475,7 @@ void CNamingTreeCtrl::ListBindingList(HTREEITEM hItem, CosNaming::NamingContext_
       bool Context = (bl[i].binding_type == CosNaming::ncontext);
       CNamingObject* pNewObject = new CNamingObject(bl[i].binding_name, Object, Context);
       CString Name;
-      const char* pKind = (bl[i].binding_name[0]).kind;
+      char const* pKind = (bl[i].binding_name[0]).kind;
       if(*pKind)
       {
         Name.Format(ACE_TEXT ("%s | %s"), (bl[i].binding_name[0]).id, pKind);

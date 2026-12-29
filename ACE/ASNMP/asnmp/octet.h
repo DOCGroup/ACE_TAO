@@ -112,7 +112,7 @@ public:
    * returns -1, <
    * returns 1 , >
    */
-  int left_comparison (long n, OctetStr const &o) const;
+  int left_comparison( long const n, OctetStr const &o) const;
 
   /// return the len of the oid
   size_t length () const;

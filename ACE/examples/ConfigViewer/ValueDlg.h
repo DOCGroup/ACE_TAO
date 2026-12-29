@@ -17,8 +17,8 @@ public:
 
   /// @name Methods
   /// @{
-  const wxString& GetName();
-  const wxString& GetStringValue();
+  wxString const& GetName();
+  wxString const& GetStringValue();
   u_int GetUINTValue();
   /// @}
 
@@ -33,14 +33,13 @@ public:
   /// @}
 protected:
   /// Not Used
-  ValueDlg(const ValueDlg& RHS);
-  const ValueDlg& operator=(const ValueDlg& RHS);
+  ValueDlg(ValueDlg const& RHS);
+  ValueDlg const& operator=(ValueDlg const& RHS);
 
   wxString    m_Name;
   wxString    m_Value;
   u_int       m_UINTValue;
 
-private:
 };
 
 #endif

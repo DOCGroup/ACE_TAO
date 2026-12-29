@@ -12,7 +12,7 @@ PeerNode::PeerNode (long h, PeerProcess *p)
 {
 }
 
-HostProcess::HostProcess (const ACE_CString &src, long pid)
+HostProcess::HostProcess (ACE_CString const &src, long pid)
   : pid_(pid),
     logfile_name_(src),
     start_time_ (ACE_Time_Value::zero)
@@ -45,12 +45,12 @@ HostProcess::~HostProcess ()
 }
 
 void
-HostProcess::proc_name (const ACE_CString &name)
+HostProcess::proc_name (ACE_CString const &name)
 {
   this->proc_name_ = name;
 }
 
-const ACE_CString&
+ACE_CString const&
 HostProcess::proc_name () const
 {
   return this->proc_name_;
@@ -78,7 +78,7 @@ HostProcess::find_thread (long tid, size_t offset)
 }
 
 Thread *
-HostProcess::find_thread_for_peer (const ACE_CString &addr)
+HostProcess::find_thread_for_peer (ACE_CString const &addr)
 {
   Thread *thr {};
   Endpoint ep (addr.c_str());
@@ -119,7 +119,7 @@ HostProcess::find_thread_for_handle (long h)
 }
 
 PeerProcess *
-HostProcess::find_peer (const ACE_CString &addr)
+HostProcess::find_peer (ACE_CString const &addr)
 {
   PeerProcess *pp {};
   Endpoint ep (addr.c_str());
@@ -153,20 +153,20 @@ HostProcess::pid () const
   return this->pid_;
 }
 
-const ACE_Time_Value &
+ACE_Time_Value const &
 HostProcess::start_time () const
 {
   return this->start_time_;
 }
 
 void
-HostProcess::start_time (const ACE_Time_Value &start)
+HostProcess::start_time (ACE_Time_Value const &start)
 {
   this->start_time_ = start;
 }
 
 bool
-HostProcess::has_endpoint (const Endpoint& addr, bool listen)
+HostProcess::has_endpoint (Endpoint const& addr, bool listen)
 {
   AddrList &list = listen ? this->listen_endpoints_ : this->client_endpoints_;
   for (ACE_DLList_Iterator<Endpoint> i(list);
@@ -184,13 +184,13 @@ HostProcess::has_endpoint (const Endpoint& addr, bool listen)
 }
 
 void
-HostProcess::add_client_endpoint(const Endpoint &addr)
+HostProcess::add_client_endpoint(Endpoint const &addr)
 {
   this->client_endpoints_.insert_tail(new Endpoint (addr));
 }
 
 void
-HostProcess::add_listen_endpoint(const Endpoint &addr)
+HostProcess::add_listen_endpoint(Endpoint const &addr)
 {
   this->listen_endpoints_.insert_tail(new Endpoint (addr));
 }
@@ -206,7 +206,7 @@ HostProcess::add_peer(long handle, PeerProcess *peer)
                   "add_peer, found existing for %Ld\n",
                   handle));
     }
-  const Endpoint &addr = peer->is_server() ?
+  Endpoint const &addr = peer->is_server() ?
     peer->server_addr() : peer->last_client_addr();
   int result = this->by_addr_.bind (addr,peer);
   if (result < 0)
@@ -274,7 +274,7 @@ HostProcess::dump_summary (ostream &strm)
 }
 
 void
-HostProcess::dump_ident (ostream &strm, const char *message)
+HostProcess::dump_ident (ostream &strm, char const *message)
 {
   strm <<"\nHost process ";
   if (this->proc_name_.length())
@@ -306,7 +306,7 @@ HostProcess::dump_thread_summary (ostream &strm)
 }
 
 void
-HostProcess::split_thread_invocations (Session *session, const ACE_Time_Value& start)
+HostProcess::split_thread_invocations (Session *session, ACE_Time_Value const& start)
 {
   for (ACE_DLList_Iterator <Thread> t_iter (this->threads_);
        !t_iter.done();
@@ -324,7 +324,7 @@ HostProcess::split_thread_invocations (Session *session, const ACE_Time_Value& s
     }
 }
 void
-HostProcess::dump_thread_invocations (ostream &strm, const ACE_Time_Value& start)
+HostProcess::dump_thread_invocations (ostream &strm, ACE_Time_Value const& start)
 {
   this->dump_ident (strm, "invocations by thread:");
   for (ACE_DLList_Iterator <Thread> t_iter (this->threads_);

@@ -60,14 +60,14 @@
 #define REFCOUNTED_HASH_RECYCLABLE_ADDR ACE_Refcounted_Hash_Recyclable<ACE_INET_Addr>
 
 namespace {
-  const char FINISHED_CHAR = '%';
-  const char RESTART_CHAR = '&';
-  const char START_CHAR = '0';
+  char const FINISHED_CHAR = '%';
+  char const RESTART_CHAR = '&';
+  char const START_CHAR = '0';
   bool server_complete = false;
   bool client_complete = false;
   int expected_num_messages {};
 
-  char nextChar(const char current)
+  char nextChar(char const current)
   {
     if ((current == '9') ||
         (current == RESTART_CHAR) ||
@@ -86,9 +86,9 @@ namespace {
 #endif /* ACE_LACKS_IOVEC */
 
 #if defined (ACE_WIN32)
-  int beforeVersion(const DWORD majorVersion,
-                    const DWORD minorVersion,
-                    const BYTE productType)
+  int beforeVersion(DWORD const majorVersion,
+                    DWORD const minorVersion,
+                    BYTE const productType)
   {
     OSVERSIONINFOEX versioninfo;
     versioninfo.dwOSVersionInfoSize = sizeof (OSVERSIONINFOEX);
@@ -185,7 +185,7 @@ namespace {
     ~IovecGuard () = default;
     char* getBufferAtOffset(ssize_t const offset);
 
-    const int iovcnt_;
+    int const iovcnt_;
     buffer_len totalBytes_;
     std::unique_ptr<iovec[]> iov_;
     std::unique_ptr<char[]> buffer_;
@@ -233,7 +233,7 @@ namespace {
 using ACCEPTOR = ACE_Oneshot_Acceptor<Svc_Handler, ACE_LOCK_SOCK_Acceptor<ACCEPTOR_LOCKING>>;
 using CONNECTOR = ACE_Connector<Svc_Handler, ACE_SOCK_Connector>;
 
-IovecGuard::IovecGuard(const int count, const int slot, const buffer_len max)
+IovecGuard::IovecGuard(int const count, int const slot, buffer_len const max)
   : iovcnt_(count),
     totalBytes_(0),
     iov_(new iovec[iovcnt_])
@@ -311,7 +311,7 @@ Svc_Handler::send_data_i ()
 {
   bool successful = true;
   bool win32_test = false;
-  const int testType = processENOBUFS();
+  int const testType = processENOBUFS();
   ACE_TCHAR const *send_desc = ACE_TEXT ("");
   ssize_t result {};
   if (testType == 0)
@@ -329,9 +329,9 @@ Svc_Handler::send_data_i ()
       // Elsewhere sendv() keeps sending more than half of each buffer,
       // so an unbounded probe grows to tens of gigabytes. Stop at 8 MB,
       // which is well past any socket buffer.
-      const ssize_t MAX = 0x7fffff;
+      ssize_t const MAX = 0x7fffff;
 #endif /* ACE_WIN32 */
-      const unsigned int startShift = 4;
+      unsigned int const startShift = 4;
       unsigned int shift = startShift;
       unsigned int const trailingMask = 0xffff;
       while (static_cast<ssize_t>(tryThreshold) < MAX)
@@ -840,11 +840,11 @@ Svc_Handler::recv_data ()
   // Read data from client (terminate on error).
   ACE_UINT64 total_bytes {};
   ACE_UINT64 total_bytes_since_last_message {};
-  const int BUFFER_SIZE = 10000;
+  int const BUFFER_SIZE = 10000;
   char buffer[BUFFER_SIZE+1];
   ssize_t r_bytes {};
   bool badData = false;
-  const int EXPECTED_BUFFER_SIZE = BUFFER_SIZE + 9;
+  int const EXPECTED_BUFFER_SIZE = BUFFER_SIZE + 9;
   char expectedBuffer[EXPECTED_BUFFER_SIZE];
   char expChar = START_CHAR;
   int i {};
@@ -922,7 +922,7 @@ Svc_Handler::recv_data ()
                     {
                       badData = true;
                     }
-                  const char lastCharOfBuffer =
+                  char const lastCharOfBuffer =
                     *((partOfBufferEnd < actualBufferEnd) ?
                       partOfBufferEnd : partOfBufferEnd - 1);
                   expChar = ::nextChar(lastCharOfBuffer);

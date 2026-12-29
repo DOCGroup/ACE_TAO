@@ -2679,7 +2679,7 @@ ACE_OS::thr_getprio (ACE_hthread_t ht_id, int &priority, int &policy)
   return ::taskPriorityGet (ht_id, &priority);
 # elif defined (ACE_INTEGRITY)
   Value active_prio;
-  const Error err = ::GetActivePriority (ht_id, &active_prio);
+  Error const err = ::GetActivePriority (ht_id, &active_prio);
   if (err != Success)
     {
       return -1;

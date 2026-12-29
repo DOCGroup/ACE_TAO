@@ -61,7 +61,7 @@ ACE_Thread_ID::to_string (char *thr_string, size_t thr_string_len) const
   // bigger hammer.
   ACE_OS::snprintf (thr_string, thr_string_len, "%lu",
 #    ifdef ACE_THREAD_T_IS_A_STRUCT
-                    *reinterpret_cast<const unsigned long *> (&
+                    *reinterpret_cast<unsigned long const *> (&
 #    else
                     (unsigned long) (
 #    endif // ACE_THREAD_T_IS_A_STRUCT
@@ -442,7 +442,7 @@ ACE_TSS_Keys::ACE_TSS_Keys ()
 }
 
 void
-ACE_TSS_Keys::find (const u_int key, u_int &word, u_int &bit)
+ACE_TSS_Keys::find (u_int const key, u_int &word, u_int &bit)
 {
   word = key / ACE_BITS_PER_WORD;
   bit = key % ACE_BITS_PER_WORD;
@@ -1065,7 +1065,7 @@ ACE_hthread_t ACE_OS::NULL_hthread;
 #endif /* ! ACE_HAS_TSS_EMULATION */
 
 void
-ACE_OS::cleanup_tss (const u_int main_thread)
+ACE_OS::cleanup_tss (u_int const main_thread)
 {
 #if defined (ACE_HAS_TSS_EMULATION) || defined (ACE_WIN32)
   { // scope the cleanup instance
@@ -2787,7 +2787,7 @@ ACE_OS::event_init (ACE_event_t *event,
             }
         }
 
-  int result {};
+      int result {};
 # if !ACE_EVENT_USE_COND_PSHARED
       char sem_name[128] {};
       format_name (sem_name, name, "._ACE_EVTSEM_");

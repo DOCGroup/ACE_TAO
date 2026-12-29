@@ -174,7 +174,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               char buffer[default_buffer_size];
               ACE_OutputCDR cdr (buffer, sizeof (buffer), TAO_ENCAP_BYTE_ORDER, buffer_allocator, dblock_allocator);
 
-          for (int k {}; k < n; ++k)
+              for (int k {}; k < n; ++k)
                 {
                   cdr.write_char_array (argument_buffer.get (), argument_sizes[k]);
                 }

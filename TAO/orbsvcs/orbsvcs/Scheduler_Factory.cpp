@@ -756,7 +756,7 @@ ACE_Scheduler_Factory::preemption_priority ()
     {
       ACE_TSS_Type_Adapter<RtecScheduler::Preemption_Priority_t> *tss =
         ace_scheduler_factory_data->preemption_priority_;
-      const RtecScheduler::Preemption_Priority_t preemption_priority =
+      RtecScheduler::Preemption_Priority_t const preemption_priority =
         static_cast<RtecScheduler::Preemption_Priority_t> (tss->operator RtecScheduler::Preemption_Priority_t ());
       return preemption_priority;
     }
@@ -768,7 +768,7 @@ ACE_Scheduler_Factory::preemption_priority ()
 
 void
 ACE_Scheduler_Factory::set_preemption_priority
-  (const RtecScheduler::Preemption_Priority_t preemption_priority)
+  (RtecScheduler::Preemption_Priority_t const preemption_priority)
 {
   // Probably don't need this, because it should be safe to assume
   // that static_server () was called before this function.  But just

@@ -55,8 +55,8 @@ JAWS_Thread_Per_Task::JAWS_Thread_Per_Task (long flags, int maxthreads)
 int
 JAWS_Thread_Per_Task::put (ACE_Message_Block *mb, ACE_Time_Value *tv)
 {
-  const int force_active = 1;
-  const int nthreads = 1;
+  int const force_active = 1;
+  int const nthreads = 1;
 
   if (this->activate (this->flags_, nthreads, force_active) == -1)
     {

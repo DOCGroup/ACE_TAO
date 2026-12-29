@@ -131,7 +131,7 @@ Test_Nested_Struct::check_validity ()
     {
       flag = true; // assume all are equal
       // lengths are same. Now compare the contents
-  for (CORBA::ULong i {}; i < this->in_.vs.seq.length () && flag; ++i)
+      for (CORBA::ULong i {}; i < this->in_.vs.seq.length () && flag; ++i)
         {
           if (std::strcmp (this->in_.vs.seq[i], this->inout_->vs.seq[i]) ||
               std::strcmp (this->in_.vs.seq[i], this->out_->vs.seq[i]) ||

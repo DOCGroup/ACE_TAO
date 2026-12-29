@@ -225,7 +225,7 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
       // Attempting to use writev
       // Is this faster?
       iovec iov[3];
-  int iovcnt {};
+      int iovcnt {};
       if (header_size > 0)
         {
           iov[iovcnt].iov_base = const_cast<char*> (header);

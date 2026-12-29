@@ -17,7 +17,7 @@ Endpoint::Endpoint ()
 {
 }
 
-Endpoint::Endpoint (const char *addr, EndpointRole role)
+Endpoint::Endpoint (char const *addr, EndpointRole role)
   : addr_ (),
     host_ (),
     port_ (),
@@ -27,13 +27,13 @@ Endpoint::Endpoint (const char *addr, EndpointRole role)
   this->assign (addr, role);
 }
 
-Endpoint::Endpoint (const Endpoint &other)
+Endpoint::Endpoint (Endpoint const &other)
 {
   operator = (other);
 }
 
 void
-Endpoint::assign (const char *addr, EndpointRole role)
+Endpoint::assign (char const *addr, EndpointRole role)
 {
   this->addr_ = addr;
   this->role_ = role;
@@ -46,7 +46,7 @@ Endpoint::assign (const char *addr, EndpointRole role)
 }
 
 Endpoint&
-Endpoint::operator = (const Endpoint &other)
+Endpoint::operator = (Endpoint const &other)
 {
   this->addr_ = other.addr_;
   this->role_ = other.role_;
@@ -57,7 +57,7 @@ Endpoint::operator = (const Endpoint &other)
 }
 
 bool
-Endpoint::operator == (const Endpoint &other) const
+Endpoint::operator == (Endpoint const &other) const
 {
   if (this->port_ != other.port_)
   {
@@ -79,7 +79,7 @@ Endpoint::operator == (const Endpoint &other) const
 }
 
 bool
-Endpoint::operator < (const Endpoint &other) const
+Endpoint::operator < (Endpoint const &other) const
 {
   if (this->port_ < other.port_)
   {
@@ -98,7 +98,7 @@ Endpoint::is_client () const
   return this->role_ != ER_SERVER;
 }
 
-Transport::Transport (const char *addr, bool is_client, size_t offset, const ACE_CString &time)
+Transport::Transport (char const *addr, bool is_client, size_t offset, ACE_CString const &time)
   : handle_ (0),
     client_endpoint_ (addr, is_client ? ER_CLIENT : ER_SERVER),
     open_offset_ (offset),
@@ -109,7 +109,7 @@ Transport::Transport (const char *addr, bool is_client, size_t offset, const ACE
 }
 
 void
-Transport::close (size_t offset, const ACE_CString &time)
+Transport::close (size_t offset, ACE_CString const &time)
 {
   this->close_offset_ = offset;
   this->close_time_ = time;
@@ -159,24 +159,24 @@ PeerProcess::~PeerProcess ()
 }
 
 void
-PeerProcess::set_server_addr (const ACE_CString &addr)
+PeerProcess::set_server_addr (ACE_CString const &addr)
 {
   this->server_ep_.assign (addr.c_str(), this->is_server_role_ ? ER_SERVER : ER_CLIENT);
 }
 
 bool
-PeerProcess::match_server_addr (const Endpoint &addr) const
+PeerProcess::match_server_addr (Endpoint const &addr) const
 {
   return this->server_ep_ == addr;
 }
 
-const Endpoint &
+Endpoint const &
 PeerProcess::server_addr () const
 {
   return this->server_ep_;
 }
 
-const Endpoint &
+Endpoint const &
 PeerProcess::last_client_addr () const
 {
   return this->last_transport_->client_endpoint_;
@@ -252,12 +252,12 @@ PeerProcess::match_hosts (Session *session)
     }
 }
 
-const char *
+char const *
 PeerProcess::id () const
 {
   if (this->remote_ != nullptr)
     {
-      const ACE_CString &pname = this->remote_->proc_name();
+      ACE_CString const &pname = this->remote_->proc_name();
       if (pname.length() > 0)
       {
         return pname.c_str();
@@ -274,7 +274,7 @@ PeerProcess::split_filename (char *buffer, size_t len) const
 }
 
 PeerObject *
-PeerProcess::object_for (const char *oid, size_t len)
+PeerProcess::object_for (char const *oid, size_t len)
 {
   PeerObject *po {};
   u_long key = ACE::hash_pjw (oid,len);

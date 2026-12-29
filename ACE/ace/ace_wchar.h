@@ -139,11 +139,11 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Wide_To_Ascii
 {
 public:
+  ACE_Wide_To_Ascii &operator= (ACE_Wide_To_Ascii const &) = delete;
+  ACE_Wide_To_Ascii &operator= (ACE_Wide_To_Ascii &&) = delete;
   ACE_Wide_To_Ascii () = delete;
   ACE_Wide_To_Ascii (ACE_Wide_To_Ascii const &) = delete;
   ACE_Wide_To_Ascii (ACE_Wide_To_Ascii &&) = delete;
-  ACE_Wide_To_Ascii &operator= (ACE_Wide_To_Ascii const &) = delete;
-  ACE_Wide_To_Ascii &operator= (ACE_Wide_To_Ascii &&) = delete;
   /// Constructor must take a wchar string.
   explicit ACE_Wide_To_Ascii (wchar_t const *s);
 
@@ -154,7 +154,7 @@ public:
   char *char_rep ();
 
   /// Converts an wchar_t string to ascii and returns a new string.
-  static char *convert (const wchar_t *wstr);
+  static char *convert (wchar_t const *wstr);
 
 private:
   /// Internal pointer to the converted string.
@@ -177,9 +177,9 @@ private:
 class ACE_Ascii_To_Wide
 {
 public:
+  ACE_Ascii_To_Wide &operator= (ACE_Ascii_To_Wide const &) = delete;
   ACE_Ascii_To_Wide (ACE_Ascii_To_Wide &&) = delete;
   ACE_Ascii_To_Wide (ACE_Ascii_To_Wide const &) = delete;
-  ACE_Ascii_To_Wide &operator= (ACE_Ascii_To_Wide const &) = delete;
   ACE_Ascii_To_Wide &operator= (ACE_Ascii_To_Wide &&) = delete;
   ACE_Ascii_To_Wide () = delete;
   ACE_Ascii_To_Wide (ACE_Ascii_To_Wide &) = delete;

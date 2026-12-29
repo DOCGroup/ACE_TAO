@@ -111,7 +111,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                            "(%P|%t) Cannot activate worker threads\n"),
                           1);
 
-      const int timeout = 30;
+      int const timeout = 30;
       int now {};
       while (now < timeout &&
              ((options.expected_exception == TAO::FOE_NON && !worker.invocation_completed ()) ||

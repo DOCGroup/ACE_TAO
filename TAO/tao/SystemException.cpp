@@ -1,4 +1,5 @@
 #include "tao/SystemException.h"
+#include <iterator>
 #include <memory>
 #include "tao/ORB_Constants.h"
 #include "tao/CORBA_String.h"

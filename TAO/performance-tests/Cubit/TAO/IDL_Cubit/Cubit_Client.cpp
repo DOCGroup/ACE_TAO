@@ -17,7 +17,7 @@
 
 #if defined (ACE_ENABLE_TIMEPROBES)
 
-  static const char *Cubit_Client_Timeprobe_Description[] =
+  static char const *Cubit_Client_Timeprobe_Description[] =
 {
   "Cubit_Client::cube_oneway - start",
   "Cubit_Client::cube_oneway - end",
@@ -174,7 +174,7 @@ Cubit_Client::func (u_int i)
 // Reads the Cubit factory ior from a file
 
 int
-Cubit_Client::read_ior (const ACE_TCHAR *filename)
+Cubit_Client::read_ior (ACE_TCHAR const *filename)
 {
   // Open the file for reading.
   this->f_handle_ = ACE_OS::open (filename,0);
@@ -330,7 +330,7 @@ Cubit_Client::parse_args ()
 }
 
 u_int
-Cubit_Client::opt_to_mask (const ACE_TCHAR *test_type)
+Cubit_Client::opt_to_mask (ACE_TCHAR const *test_type)
 {
   if (ACE_OS::strcasecmp (test_type, ACE_TEXT("void")) == 0)
     {
@@ -494,7 +494,7 @@ Cubit_Client::cube_union ()
           ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from cube_union");
       ++this->error_count_;
@@ -538,7 +538,7 @@ Cubit_Client::cube_short (int i)
           ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from cube_short");
       ++this->error_count_;
@@ -556,7 +556,7 @@ Cubit_Client::cube_oneway (int)
       this->cubit_->cube_oneway ();
       ++this->call_count_;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from cube_oneway");
       ++this->error_count_;
@@ -572,7 +572,7 @@ Cubit_Client::cube_void (int)
       this->cubit_->cube_void ();
       ++this->call_count_;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from cube_void");
       ++this->error_count_;
@@ -617,7 +617,7 @@ Cubit_Client::cube_octet (int i)
           ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from cube_octet");
       ++this->error_count_;
@@ -665,7 +665,7 @@ Cubit_Client::cube_long (int i)
           ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from cube_long");
       ++this->error_count_;
@@ -714,7 +714,7 @@ Cubit_Client::cube_struct (int i)
           ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from cube_struct");
       ++this->error_count_;
@@ -782,7 +782,7 @@ Cubit_Client::cube_long_sequence (int,
           ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from cube_long_sequence");
       ++this->error_count_;
@@ -865,7 +865,7 @@ Cubit_Client::cube_octet_sequence (int,
           ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from cube_octet_sequence");
       ++this->error_count_;
@@ -944,7 +944,7 @@ Cubit_Client::cube_many_sequence (int,
           ++this->error_count_;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from cube_many_sequence");
       ++this->error_count_;
@@ -1039,7 +1039,7 @@ Cubit_Client::cube_rti_data (int,
                       "need to check whether cubing happened\n"));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from cube_rtti_data");
       ++this->error_count_;
@@ -1092,7 +1092,7 @@ Cubit_Client::cube_any (int i)
 
       delete ret_any;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from cube_any");
       ++this->error_count_;
@@ -1107,7 +1107,7 @@ Cubit_Client::cube_any_struct (int i)
   try
     {
       Cubit::Many arg_struct;
-      const Cubit::Many * ret_struct {};
+      Cubit::Many const * ret_struct {};
 
       ++this->call_count_;
 
@@ -1148,7 +1148,7 @@ Cubit_Client::cube_any_struct (int i)
 
       delete ret_any;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("from cube_any_struct");
       ++this->error_count_;
@@ -1156,7 +1156,7 @@ Cubit_Client::cube_any_struct (int i)
 }
 
 void
-Cubit_Client::print_stats (const char *call_name,
+Cubit_Client::print_stats (char const *call_name,
                            ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time)
 {
   ACE_DEBUG ((LM_DEBUG,
@@ -1570,12 +1570,12 @@ Cubit_Client::run ()
         {
           this->cubit_->ping ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Dont do anything..
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Cubit_Client::run");
     }
@@ -1595,7 +1595,7 @@ Cubit_Client::shutdown_server (int do_shutdown)
         {
           this->cubit_->shutdown ();
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Cubit::shutdown_server");
         }
@@ -1699,7 +1699,7 @@ Cubit_Client::init (int argc, ACE_TCHAR **argv)
                             -1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Cubit::init");
       return -1;

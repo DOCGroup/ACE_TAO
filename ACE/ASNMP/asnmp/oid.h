@@ -87,7 +87,7 @@ public:
   Oid& operator+=( char const *a);
 
   /// appends an int
-  Oid& operator+=( const unsigned long i);
+  Oid& operator+=( unsigned long const i);
 
   /// appends an Oid
   Oid& operator+=( Oid const &o);
@@ -122,7 +122,7 @@ public:
    * returns -1, <
    * returns 1 , >
    */
-  int left_comparison( const unsigned long n, Oid const &o) const;
+  int left_comparison( unsigned long const n, Oid const &o) const;
 
   /**
    * compare the n rightmost bytes (right-to-left)
@@ -130,7 +130,7 @@ public:
    * returns -1, <
    * returns 1 , >
    */
-  int right_comparison( const unsigned long n, Oid const &o) const;
+  int right_comparison( unsigned long const n, Oid const &o) const;
 
   /// is the Oid object valid
   int valid() const override;

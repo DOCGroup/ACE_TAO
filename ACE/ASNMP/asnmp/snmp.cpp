@@ -39,13 +39,13 @@
 #include <cstring>
 #include <memory>
 
-const coldStartOid coldStart;
-const warmStartOid warmStart;
-const linkDownOid linkDown;
-const linkUpOid linkUp;
-const authenticationFailureOid authenticationFailure;
-const egpNeighborLossOid egpNeighborLoss;
-const snmpTrapEnterpriseOid snmpTrapEnterprise;
+coldStartOid const coldStart;
+warmStartOid const warmStart;
+linkDownOid const linkDown;
+linkUpOid const linkUp;
+authenticationFailureOid const authenticationFailure;
+egpNeighborLossOid const egpNeighborLoss;
+snmpTrapEnterpriseOid const snmpTrapEnterprise;
 
 char Snmp::host_name_[MAXHOSTNAMELEN] = "";
 

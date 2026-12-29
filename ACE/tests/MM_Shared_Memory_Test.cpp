@@ -59,8 +59,8 @@ ACE_TCHAR const *sem_name ()
 #endif /* !defined (ACE_LACKS_FORK) */
 
 #ifndef ACE_DISABLE_MKTEMP
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
-const int SHMSZ = 27;
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+int const SHMSZ = 27;
 static ACE_TCHAR *shm_key;
 
 // Synchronize the start of the parent and the child.

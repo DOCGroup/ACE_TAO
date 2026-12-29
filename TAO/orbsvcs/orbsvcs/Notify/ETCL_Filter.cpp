@@ -398,7 +398,7 @@ TAO_Notify_ETCL_Filter::get_all_constraints ()
           // copy of the string. It wouldn't unless we coax it to use
           // the correct assignment operator.
           infoseq[index].constraint_expression =
-            static_cast<const CosNotifyFilter::ConstraintExp> (entry->int_id_->constr_expr);
+            static_cast<CosNotifyFilter::ConstraintExp const> (entry->int_id_->constr_expr);
 
           infoseq[index].constraint_id = entry->ext_id_;
         }

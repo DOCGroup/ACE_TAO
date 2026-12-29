@@ -69,7 +69,7 @@ public:
   void start_server (char const *name,
                      char const *cmdline,
                      char const *dir,
-                     const ImplementationRepository::EnvironmentList & env) override;
+                     ImplementationRepository::EnvironmentList const & env) override;
 
   CORBA::Boolean kill_server (char const *name, CORBA::Long pid, CORBA::Short signum) override;
 
@@ -92,7 +92,7 @@ public:
   void shutdown (bool signaled);
 
 private:
-  int init_with_orb (CORBA::ORB_ptr orb, const Activator_Options& opts);
+  int init_with_orb (CORBA::ORB_ptr orb, Activator_Options const& opts);
 
   void register_with_imr(ImplementationRepository::Activator_ptr activator);
 

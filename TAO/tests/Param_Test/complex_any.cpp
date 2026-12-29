@@ -12,8 +12,8 @@
 #include "complex_any.h"
 #include "tao/debug.h"
 
-const int LEVEL_2_LENGTH = 5;
-const int LEVEL_3_LENGTH = 3;
+int const LEVEL_2_LENGTH = 5;
+int const LEVEL_3_LENGTH = 3;
 
 //               Test_Complex_Any
 

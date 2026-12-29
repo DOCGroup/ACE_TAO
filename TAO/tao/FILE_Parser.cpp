@@ -11,7 +11,7 @@
 #include <cstring>
 #include <memory>
 
-static const char file_prefix[] = "file:";
+static char const file_prefix[] = "file:";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

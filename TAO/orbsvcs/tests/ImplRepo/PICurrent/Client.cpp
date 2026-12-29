@@ -17,7 +17,7 @@ int ofs = 100;
 TAO_SYNCH_MUTEX ofs_lock;
 PortableInterceptor::Current_var pic;
 PortableInterceptor::SlotId slot_id;
-const IOP::ServiceId service_id = 0xdeadbeef;
+IOP::ServiceId const service_id = 0xdeadbeef;
 
 int get_offset ()
 {

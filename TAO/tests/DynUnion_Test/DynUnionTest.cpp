@@ -104,7 +104,7 @@ static int runDynamic (CORBA::ORB_ptr const orb)
 
       DynamicAny::DynUnion_var const dunion = DynamicAny::DynUnion::_narrow (dany.in ());
 
-      DynamicAny::DynAny_var const disc = dunion->get_discriminator ();
+        DynamicAny::DynAny_var const disc = dunion->get_discriminator ();
 
       DynamicAny::DynEnum_var const denum = DynamicAny::DynEnum::_narrow (disc.in ());
 

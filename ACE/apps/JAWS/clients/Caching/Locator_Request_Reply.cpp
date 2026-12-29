@@ -34,9 +34,9 @@ ace_url_wstring_from_buffer (char const *buffer)
 }
 
 int
-ACE_URL_Locator_Request::url_query (const int how,
+ACE_URL_Locator_Request::url_query (int const how,
                                     ACE_URL_Property_Seq const &pseq,
-                                    const int how_many)
+                                    int const how_many)
 {
   ACE_TRACE ("ACE_URL_Locator_Request::url_query");
 

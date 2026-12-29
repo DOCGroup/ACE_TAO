@@ -46,7 +46,7 @@ ImR_Utils::stringToActivationMode (ACE_CString const& s)
   }
 
 char const *
-ImR_Utils::envListToString(const ImplementationRepository::EnvironmentList& lst)
+ImR_Utils::envListToString(ImplementationRepository::EnvironmentList const& lst)
 {
   static ACE_CString ret;
   ret = "";

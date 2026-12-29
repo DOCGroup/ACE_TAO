@@ -11,7 +11,7 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Arg_Shifter_Test"));
-  const int test_argc_size1 = 5;
+  int const test_argc_size1 = 5;
   int argl (test_argc_size1);
   ACE_TCHAR const *args1[test_argc_size1] = {
     ACE_TEXT ("-known"),

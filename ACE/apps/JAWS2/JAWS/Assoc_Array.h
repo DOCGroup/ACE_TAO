@@ -72,7 +72,7 @@ public:
   bool is_done () const;
 
 private:
-  const JAWS_Assoc_Array<KEY, DATA> &aa_;
+  JAWS_Assoc_Array<KEY, DATA> const &aa_;
 
   /// Index of the current item.
   int i_;

@@ -20,7 +20,7 @@
  * total error count.
  */
 
-static const ACE_TString empty_string (ACE_TEXT (""));
+static ACE_TString const empty_string (ACE_TEXT (""));
 
 static int
 parse_args (int test_number,

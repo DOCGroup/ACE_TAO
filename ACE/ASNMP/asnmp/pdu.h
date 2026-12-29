@@ -61,18 +61,18 @@ public:
   // TODO: add Pdu &operator-= (Vb const &vb);
 
   /// extract all Vbs from Pdu
-  int get_vblist (Vb *pvbs, int pvb_count);
+  int get_vblist( Vb* pvbs, int const pvb_count);
 
   /// deposit all Vbs to Pdu
-  int set_vblist (Vb *pvbs, int pvb_count);
+  int set_vblist( Vb* pvbs, int const pvb_count);
 
   /// get a particular vb
   /// where 0 is the first vb
-  int get_vb (Vb &vb, int index = 0) const;
+  int get_vb( Vb &vb, int const index = 0) const;
 
   /// set a particular vb
   /// where 0 is the first vb
-  int set_vb (Vb &vb, int index);
+  int set_vb( Vb &vb, int const index);
 
   /// return number of vbs
   int get_vb_count () const;
@@ -84,13 +84,13 @@ public:
   char const *agent_error_reason ();
 
   /// set the error status
-  friend ASNMP_Export void set_error_status (Pdu *pdu, int status);
+  friend ASNMP_Export void set_error_status( Pdu *pdu, int const status);
 
   /// return the error index
   int get_error_index () const;
 
   /// set the error index
-  friend ASNMP_Export void set_error_index (Pdu *pdu, int index);
+  friend ASNMP_Export void set_error_index( Pdu *pdu, int const index);
 
   /// clear error status
   friend ASNMP_Export void clear_error_status( Pdu *pdu);
@@ -102,7 +102,7 @@ public:
   unsigned long get_request_id () const;
 
   /// set the request id
-  friend void set_request_id (Pdu *pdu, unsigned long rid);
+  friend void set_request_id( Pdu *pdu, unsigned long const rid);
 
   /// get the pdu type
   unsigned short get_type () const;
@@ -114,10 +114,10 @@ public:
   int valid () const;
 
   /// trim off count vbs from the end of the vb list
-  int trim (int count = 1);
+  int trim(int const count=1);
 
   /// delete a Vb anywhere within the Pdu
-  int delete_vb (int position);
+  int delete_vb( int const position);
 
   /// delete_all vbs in pdu
   void delete_all_vbs ();
@@ -129,7 +129,7 @@ public:
   void get_notify_timestamp (TimeTicks &timestamp) const;
 
   /// set the notify id
-  void set_notify_id (Oid id);
+  void set_notify_id( Oid const id);
 
   /// get the notify id
   void get_notify_id (Oid &id) const;

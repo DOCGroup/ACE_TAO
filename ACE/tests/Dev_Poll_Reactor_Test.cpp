@@ -384,7 +384,7 @@ public:
     int flags,
     int perms) override
   {
-    const int result = this->CONNECTOR::connect_svc_handler (handler,
+    int const result = this->CONNECTOR::connect_svc_handler (handler,
                                                              remote_addr,
                                                              timeout,
                                                              local_addr,
@@ -491,7 +491,7 @@ server_worker (void *p)
 {
   disable_signal (SIGPIPE, SIGPIPE);
 
-  const unsigned short port = *(static_cast<unsigned short *> (p));
+  unsigned short const port = *(static_cast<unsigned short *> (p));
 
   ACE_INET_Addr addr;
 

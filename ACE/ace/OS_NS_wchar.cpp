@@ -52,7 +52,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCAT)
 wchar_t *
-ACE_OS::wcscat_emulation (wchar_t *destination, wchar_t const *source)
+ACE_OS::wcscat_emulation (wchar_t *destination,
+                          wchar_t const *source)
 {
   ACE_OS::strcpy (destination + ACE_OS::strlen (destination), source);
   return destination;
@@ -61,7 +62,7 @@ ACE_OS::wcscat_emulation (wchar_t *destination, wchar_t const *source)
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCHR)
 wchar_t *
-ACE_OS::wcschr_emulation (const wchar_t *string, wchar_t c)
+ACE_OS::wcschr_emulation (wchar_t const *string, wchar_t c)
 {
   while (*string != c)
     {
@@ -96,7 +97,8 @@ ACE_OS::wcscmp_emulation (ACE_WCHAR_T const *string1,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCPY)
 wchar_t *
-ACE_OS::wcscpy_emulation (wchar_t *destination, wchar_t const *source)
+ACE_OS::wcscpy_emulation (wchar_t *destination,
+                          wchar_t const *source)
 {
   wchar_t *out = destination;
   while (*source != L'\0')
@@ -244,7 +246,9 @@ ACE_OS::wcsncpy_emulation (ACE_WCHAR_T *destination,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSNICMP)
 int
-ACE_OS::wcsnicmp_emulation (wchar_t const *s, wchar_t const *t, size_t len)
+ACE_OS::wcsnicmp_emulation (wchar_t const *s,
+                            wchar_t const *t,
+                            size_t len)
 {
   return compare_case_insensitive (s, t, len);
 }
@@ -252,7 +256,8 @@ ACE_OS::wcsnicmp_emulation (wchar_t const *s, wchar_t const *t, size_t len)
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSPBRK)
 wchar_t *
-ACE_OS::wcspbrk_emulation (wchar_t const *string, wchar_t const *charset)
+ACE_OS::wcspbrk_emulation (wchar_t const *string,
+                           wchar_t const *charset)
 {
   wchar_t const *match = string + ACE_OS::strcspn (string, charset);
   return *match != L'\0' ? const_cast<wchar_t *> (match) : nullptr;

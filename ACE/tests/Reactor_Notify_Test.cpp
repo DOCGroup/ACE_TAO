@@ -23,8 +23,8 @@
 
 #if defined (ACE_HAS_THREADS)
 
-static const time_t LONG_TIMEOUT = 10;
-static const time_t SHORT_TIMEOUT = 2;
+static time_t const LONG_TIMEOUT = 10;
+static time_t const SHORT_TIMEOUT = 2;
 
 // A class to run a quiet event loop in one thread, and a plain notify()
 // from the main thread to make sure a simple notify will wake up a quiet
@@ -548,7 +548,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Reactor_Notify_Test"));
 
-  int test_result {};        // Innocent until proven guilty
+  int test_result {};       // Innocent until proven guilty
 
   if (0 == run_notify_purge_test ())
     {

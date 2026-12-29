@@ -210,7 +210,7 @@ class ACE_Allocator_Adapter : public ACE_Allocator
 public:
   // Trait.
   using ALLOCATOR = MALLOC;
-  using MEMORY_POOL_OPTIONS = const typename MALLOC::MEMORY_POOL_OPTIONS *;
+  using MEMORY_POOL_OPTIONS = typename MALLOC::MEMORY_POOL_OPTIONS const *;
 
   /// @name Initialization
   /// @{

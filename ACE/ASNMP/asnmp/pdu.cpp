@@ -360,7 +360,7 @@ char const *Pdu::agent_error_reason ()
 }
 
 // friend
-void set_error_status (Pdu *pdu, int status)
+void set_error_status( Pdu *pdu, int const status)
 {
    if (pdu != nullptr)
    {
@@ -374,7 +374,7 @@ int Pdu::get_error_index () const
 }
 
 // friend
-void set_error_index (Pdu *pdu, int index)
+void set_error_index( Pdu *pdu, int const index)
 {
    if (pdu != nullptr)
    {
@@ -404,7 +404,7 @@ unsigned long Pdu::get_request_id () const
 }
 
 // friend function
-void set_request_id (Pdu *pdu, unsigned long rid)
+void set_request_id( Pdu *pdu, unsigned long const rid)
 {
    if (pdu != nullptr)
    {
@@ -429,7 +429,7 @@ void Pdu::set_type (unsigned short type)
 }
 
 // trim off the last vb
-int Pdu::trim (int p)
+int Pdu::trim(int const p)
 {
    int lp = p;
 
@@ -450,7 +450,7 @@ int Pdu::trim (int p)
 }
 
 // delete a Vb anywhere within the Pdu
-int Pdu::delete_vb (int p)
+int Pdu::delete_vb( int const p)
 {
    // position has to be in range
    if (( p < 0) || ( p > (vb_count_ - 1)))
@@ -490,7 +490,7 @@ void Pdu::get_notify_timestamp (TimeTicks &timestamp) const
 }
 
 // set the notify id
-void Pdu::set_notify_id (Oid id)
+void Pdu::set_notify_id( Oid const id)
 {
   this->notify_id_ = std::move (id);
 }

@@ -45,7 +45,7 @@ namespace
   }
 }
 
-Locator_Repository::Locator_Repository (const Options& opts,
+Locator_Repository::Locator_Repository (Options const& opts,
                                         CORBA::ORB_ptr orb)
 : opts_ (opts),
   orb_(CORBA::ORB::_duplicate(orb)),
@@ -363,7 +363,7 @@ Locator_Repository::unregister_if_address_reused (ACE_CString const& fqname,
 int
 Locator_Repository::add_server
   (ACE_CString const& fqname,
-   const ImplementationRepository::StartupOptions & options)
+   ImplementationRepository::StartupOptions const & options)
 {
   Server_Info *si {};
   ACE_NEW_RETURN (si,
@@ -439,13 +439,13 @@ Locator_Repository::add_activator (ACE_CString const& name,
 }
 
 int
-Locator_Repository::update_server (const Server_Info_Ptr& info)
+Locator_Repository::update_server (Server_Info_Ptr const& info)
 {
   return this->persistent_update(info, false);
 }
 
 int
-Locator_Repository::update_activator (const Activator_Info_Ptr& info)
+Locator_Repository::update_activator (Activator_Info_Ptr const& info)
 {
   return this->persistent_update(info, false);
 }
@@ -659,7 +659,7 @@ Locator_Repository::servers ()
   return server_infos_;
 }
 
-const Locator_Repository::SIMap&
+Locator_Repository::SIMap const&
 Locator_Repository::servers () const
 {
   return server_infos_;
@@ -671,7 +671,7 @@ Locator_Repository::activators ()
   return activator_infos_;
 }
 
-const Locator_Repository::AIMap&
+Locator_Repository::AIMap const&
 Locator_Repository::activators () const
 {
   return activator_infos_;
@@ -690,7 +690,7 @@ Locator_Repository::registered () const
   return this->registered_;
 }
 
-No_Backing_Store::No_Backing_Store (const Options& opts,
+No_Backing_Store::No_Backing_Store (Options const& opts,
                                     CORBA::ORB_ptr orb)
   : Locator_Repository(opts, orb)
 {
@@ -712,14 +712,14 @@ No_Backing_Store::init_repo (PortableServer::POA_ptr )
 }
 
 int
-No_Backing_Store::persistent_update (const Server_Info_Ptr& , bool )
+No_Backing_Store::persistent_update (Server_Info_Ptr const& , bool )
 {
   // nothing more to do for no backing store update
   return 0;
 }
 
 int
-No_Backing_Store::persistent_update (const Activator_Info_Ptr& , bool )
+No_Backing_Store::persistent_update (Activator_Info_Ptr const& , bool )
 {
   // nothing more to do for no backing store update
   return 0;

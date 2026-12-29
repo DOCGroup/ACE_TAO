@@ -871,10 +871,10 @@ private:
   void insert_pct_S (int sig);
 
   /// Save errno at the start of the log formatting so it can be restored later.
-  const int saved_errno_;
+  int const saved_errno_;
 
   /// Priority of this message.
-  const ACE_Log_Priority priority_;
+  ACE_Log_Priority const priority_;
 
   /// Remaining format string (from user) that's left to process.
   char const *format_;

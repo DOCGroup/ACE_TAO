@@ -84,7 +84,8 @@ public:
     Database::Entry_ptr find_entry (char const *key,
                                     char const *entry_type) override;
 
-    void destroy_entry (char const *key, char const *entry_type) override;
+    void destroy_entry (char const *key,
+                        char const *entry_type) override;
 
     void shutdown () override;
 
@@ -114,7 +115,7 @@ public:
     Employee &operator= (Employee &&) = delete;
 
     char const *name () const;
-    void name (char const *name);
+    void name (char const* name);
 
     CORBA::Long id () const;
     /// Overloaded new operator, nothrow_t variant.

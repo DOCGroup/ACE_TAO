@@ -13,9 +13,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       DynamicAny::DynAnyFactory_var const factory = DynamicAny::DynAnyFactory::_narrow (object.in ());
 
-      UnionIecs::S_i_num s_num {};
-      s_num.type_num = UnionIecs::E_type_num_called_party_number;
-      s_num.nature = 5;
+    UnionIecs::S_i_num s_num {};
+    s_num.type_num = UnionIecs::E_type_num_called_party_number;
+    s_num.nature = 5;
 
       UnionIecs::S_num num1 {};
       num1.num (s_num);

@@ -35,7 +35,7 @@ public:
 
   virtual ~Log () = default;
 
-  bool process_file (const ACE_TCHAR *filename, const char *alias = "");
+  bool process_file (ACE_TCHAR const *filename, char const *alias = "");
 
 protected:
   virtual void parse_line ();

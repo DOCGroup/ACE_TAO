@@ -186,8 +186,8 @@ Test_Recursive_Struct::deep_init (Param_Test::Recursive_Struct &rs,
 
 // Private helper function for check_validity (so we can recurse).
 CORBA::Boolean
-Test_Recursive_Struct::deep_check (const Param_Test::Recursive_Struct &in_struct,
-                                   const Param_Test::Recursive_Struct &test_struct)
+Test_Recursive_Struct::deep_check (Param_Test::Recursive_Struct const &in_struct,
+                                   Param_Test::Recursive_Struct const &test_struct)
 {
   // Do the CORBA::Long members match?
   if (in_struct.x != test_struct.x)

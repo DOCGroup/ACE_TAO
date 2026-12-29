@@ -20,9 +20,9 @@ static int release_mutex = 1;
 static int child_process = 0;
 static ACE_TCHAR const *mutex_name = ACE_DEFAULT_MUTEX;
 #if defined (__Lynx__)
-static const u_int n_processes = 4;
+static u_int const n_processes = 4;
 #else  /* ! __Lynx__ */
-static const u_int n_processes = ACE_MAX_PROCESSES;
+static u_int const n_processes = ACE_MAX_PROCESSES;
 #endif /* ! __Lynx__ */
 
 // Explain usage and exit.

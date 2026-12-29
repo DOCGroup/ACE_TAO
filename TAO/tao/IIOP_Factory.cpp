@@ -7,7 +7,7 @@
 #include "tao/IOPC.h"
 #include "ace/OS_NS_strings.h"
 
-static const char the_prefix[] = "iiop";
+static char const the_prefix[] = "iiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

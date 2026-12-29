@@ -151,7 +151,7 @@ test (ACE_Configuration *config,
   // Test iteration.
   ACE_TString name;
   ACE_Configuration::VALUETYPE type;
-    u_int index {};
+  u_int index {};
   int found[3] = { 0, 0, 0 };   // One for each expected value
 
   while (!config->enumerate_values (testsection,
@@ -1268,7 +1268,7 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
 {
   bool rc = true; // start by guessing they are equal
 
-    int         sectionIndex {};
+  int         sectionIndex {};
   ACE_TString sectionName;
 
   ACE_Configuration_Section_Key const & fromFileRoot  = fromFile.root_section ();

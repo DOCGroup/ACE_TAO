@@ -56,7 +56,7 @@ public:
    * Removes a callback from the notification queue.
    * @returns false if the provided cookie is not found.
    */
-  bool remove_callback (const Cookie &);
+  bool remove_callback (Cookie const &);
 
   /// Raised if an invalid stock name is requested.
   class Invalid_Stock {};

@@ -42,8 +42,8 @@ enum ACE_CompressorId
 class ACE_Compression_Export ACE_Compressor
 {
 public:
-  ACE_Compressor (ACE_Compressor const &) = delete;
-  ACE_Compressor &operator= (ACE_Compressor const &) = delete;
+  ACE_Compressor (ACE_Compressor const&) = delete;
+  ACE_Compressor& operator= (ACE_Compressor const&) = delete;
   ACE_CompressorId get_compressor_id() const;
 
   ACE_UINT32 get_compression_level () const;

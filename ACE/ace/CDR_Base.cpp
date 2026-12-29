@@ -111,7 +111,7 @@ ACE_CDR::swap_2_array (char const * orig, char* target, size_t n)
           __asm mov 4[edx], ebx;
 #elif ACE_SIZEOF_LONG == 8
           // 64 bit architecture.
-          unsigned long a = * reinterpret_cast<const unsigned long*> (orig);
+          unsigned long a = * reinterpret_cast<unsigned long const*> (orig);
 
           unsigned long a1 = (a & 0x00ff00ff00ff00ffUL) << 8;
           unsigned long a2 = (a & 0xff00ff00ff00ff00UL) >> 8;
@@ -176,7 +176,7 @@ ACE_CDR::swap_2_array (char const * orig, char* target, size_t n)
           __asm mov 4[edx], bx;
 #elif ACE_SIZEOF_LONG == 8
           // 64 bit architecture.
-          unsigned long a = * reinterpret_cast<const unsigned long*> (orig);
+          unsigned long a = * reinterpret_cast<unsigned long const*> (orig);
 
           unsigned long a1 = (a & 0x00ff00ff00ff00ffUL) << 8;
           unsigned long a2 = (a & 0xff00ff00ff00ff00UL) >> 8;
@@ -880,7 +880,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_floating (LongDouble val)
     }
   for (size_t i {}; i < digits_left; ++i, high = !high)
     {
-      const Octet digit = static_cast<Octet> (std::fmod (int_part, 10));
+      Octet const digit = static_cast<Octet> (std::fmod (int_part, 10));
       if (high)
         {
           f.value_[idx--] |= digit << 4;
@@ -898,7 +898,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_floating (LongDouble val)
   for (size_t i = digits_left; i < MAX_DIGITS; ++i, high = !high)
     {
       frac_part *= 10;
-      const Octet digit = static_cast<Octet> (frac_part);
+      Octet const digit = static_cast<Octet> (frac_part);
       frac_part -= digit;
       if (high)
         {
@@ -1143,7 +1143,7 @@ bool ACE_CDR::Fixed::to_string (char *buffer, size_t buffer_size) const
 
   for (int i = 15 - this->digits_ / 2; i < 16; ++i)
     {
-      const Octet high = this->value_[i] >> 4, low = this->value_[i] & 0xf;
+      Octet const high = this->value_[i] >> 4, low = this->value_[i] & 0xf;
 
       if ((15 - i) * 2 != this->digits_)
         {
@@ -1256,7 +1256,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator+= (Fixed const &rhs)
   bool carry = false;
   for (; rhs_iter != rhs.end (); ++lhs_iter, ++rhs_iter)
     {
-      const Octet digit = *lhs_iter + *rhs_iter + carry;
+      Octet const digit = *lhs_iter + *rhs_iter + carry;
       carry = digit > 9;
       *lhs_iter = digit - (carry ? 10 : 0);
     }
@@ -1355,7 +1355,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator-= (Fixed const &rhs)
       return *this = -negated;
     }
 
-  const Fixed before = *this;
+  Fixed const before = *this;
   ConstIterator rhs_iter = this->pre_add (rhs);
 
   Iterator lhs_iter = this->begin ();
@@ -1529,7 +1529,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (Fixed const &rhs)
     }
   else if (rhs.scale_)
     {
-      const Octet shifted = static_cast<Octet> (this->lshift (rhs.scale_ - this->scale_));
+      Octet const shifted = static_cast<Octet> (this->lshift (rhs.scale_ - this->scale_));
       this->scale_ -= shifted;
     }
 
@@ -1549,7 +1549,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (Fixed const &rhs)
       this->value_[15] = (this->value_[15] & 0xf0) | POSITIVE;
     }
 
-  static const Fixed one = from_integer (LongLong (1)),
+  static Fixed const one = from_integer (LongLong (1)),
     two = from_integer (LongLong (2)),
     three = from_integer (LongLong (3)),
     five = from_integer (LongLong (5));
@@ -1593,7 +1593,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (Fixed const &rhs)
   int const shift = q.lshift (MAX_DIGITS);
   if (shift)
     {
-      const Octet scale = static_cast<Octet> (r.lshift (shift));
+      Octet const scale = static_cast<Octet> (r.lshift (shift));
       r.scale_ = 0;
       Fixed r2;
       r = r.div_helper2 (rhs_no_scale, r2);
@@ -1645,8 +1645,8 @@ ACE_CDR::Fixed ACE_CDR::Fixed::div_helper2 (Fixed const &rhs, Fixed &r) const
       top.normalize (this->scale_);
 
       Fixed rtop;
-      const Fixed qtop = top.div_helper1 (rhs, rtop);
-      const Fixed qbot = rtop.join (dig, bot).div_helper2 (rhs, r);
+      Fixed const qtop = top.div_helper1 (rhs, rtop);
+      Fixed const qbot = rtop.join (dig, bot).div_helper2 (rhs, r);
       return qtop.join (dig, qbot);
     }
 
@@ -1655,7 +1655,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::div_helper2 (Fixed const &rhs, Fixed &r) const
 
 ACE_CDR::Fixed ACE_CDR::Fixed::div_helper1 (Fixed const &rhs, Fixed &r) const
 {
-  static const Fixed ten = from_integer (LongLong (10));
+  static Fixed const ten = from_integer (LongLong (10));
   if (*this >= rhs * ten)
     {
       return ten + (*this - rhs * ten).div_helper1 (rhs, r);
@@ -1751,7 +1751,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator-- ()
 
 bool ACE_CDR::Fixed::operator! () const
 {
-  static const Octet ZERO[] = {0, 0, 0, 0, 0, 0, 0, 0,
+  static Octet const ZERO[] = {0, 0, 0, 0, 0, 0, 0, 0,
                                0, 0, 0, 0, 0, 0, 0, POSITIVE};
   return 0 == std::memcmp (this->value_, ZERO, sizeof ZERO);
 }

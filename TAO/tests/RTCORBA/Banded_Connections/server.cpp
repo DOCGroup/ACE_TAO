@@ -304,7 +304,7 @@ poa_creation_exception_test (PortableServer::POA_ptr root_poa,
       // should have been raised.
       ACE_DEBUG ((LM_DEBUG, "ERROR: no exception caught\n"));
     }
-  catch (const PortableServer::POA::InvalidPolicy&)
+  catch (PortableServer::POA::InvalidPolicy const&)
     {
       // Expected exception.
       ACE_DEBUG ((LM_DEBUG,

@@ -181,7 +181,7 @@ public:
   CompletionCallBack (CompletionCallBack &&) = delete;
   CompletionCallBack &operator = (CompletionCallBack &&) = delete;
 
-  void update (const ACE_Future<int> &future) override
+  void update (ACE_Future<int> const &future) override
   {
     int result {};
     future.get (result);

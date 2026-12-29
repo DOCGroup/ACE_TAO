@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <iterator>
 #include "TS_Clerk_Handler.h"
 #include "ace/Lib_Find.h"
 #include "ace/Signal.h"
@@ -249,7 +250,7 @@ int
 ACE_TS_Clerk_Handler::recv_reply (ACE_Time_Request &reply)
 {
   ACE_TRACE ("ACE_TS_Clerk_Handler::recv_reply");
-  const int bytes_expected = reply.size ();
+  int const bytes_expected = reply.size ();
 
   // Since Time_Request messages are fixed size, read the entire
   // message in one go.

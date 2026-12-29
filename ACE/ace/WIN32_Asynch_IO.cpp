@@ -3436,7 +3436,7 @@ ACE_WIN32_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
     bytes_to_read += msg_space;
 
     // Make as many iovec as needed to fit all of msg_len.
-  size_t wr_ptr_offset {};
+    size_t wr_ptr_offset {};
 
     while (msg_space > 0 && iovcnt < ACE_IOV_MAX)
       {
@@ -3763,7 +3763,7 @@ ACE_WIN32_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
     bytes_to_write += msg_len;
 
     // Make as many iovec as needed to fit all of msg_len.
-  size_t rd_ptr_offset {};
+    size_t rd_ptr_offset {};
 
     do
       {

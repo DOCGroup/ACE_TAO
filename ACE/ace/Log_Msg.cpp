@@ -1189,7 +1189,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
           size_t fspace = 128;
           ACE_TCHAR format[128] {}; // Converted format string
           ACE_TCHAR *fp {};         // Current format pointer
-  int       wp {};       // Width/precision extracted from args
+          int       wp {};      // Width/precision extracted from args
           bool      done = false;
           bool      skip_nul_locate = false;
   unsigned int long_modifiers {};
@@ -1203,7 +1203,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
           *fp++ = *format_str++;   // Copy in the %
           --fspace;
 
-  int tmp_indent {};
+          int tmp_indent {};
           // Work through the format string to copy in the format
           // from the caller. While it's going across, extract ints
           // for '*' width/precision values from the argument list.
@@ -1368,7 +1368,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                 case 'p':             // <errno> string, ala perror()
                   {
                     errno = 0;
-                    const int mapped = ACE::map_errno (this->errnum ());
+                    int const mapped = ACE::map_errno (this->errnum ());
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
                     char *msg = ACE_OS::strerror_r (mapped, strerror_buf,
                                                     sizeof strerror_buf);
@@ -1597,7 +1597,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                 case 'm': // Format the string assocated with the errno value.
                   {
                     errno = 0;
-                    const int mapped = ACE::map_errno (this->errnum ());
+                    int const mapped = ACE::map_errno (this->errnum ());
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
                     char *msg = ACE_OS::strerror_r (mapped, strerror_buf,
                                                     sizeof strerror_buf);
@@ -1777,7 +1777,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
 
                 case 'S': // format the string for with this signal number.
                   {
-                    const int sig = va_arg (argp, int);
+                    int const sig = va_arg (argp, int);
                     ACE_OS::strcpy (fp, ACE_TEXT ("s"));
                     if (can_check)
                       {
@@ -2450,7 +2450,7 @@ ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, char const *fmt)
   if (ACE_BIT_ENABLED (ACE_Log_Msg::flags_, ACE_Log_Msg::VERBOSE)
       && ACE_Log_Msg::program_name_ != 0)
     {
-      const int n = ACE_OS::snprintf (this->bp_, this->bspace_, "%s|",
+      int const n = ACE_OS::snprintf (this->bp_, this->bspace_, "%s|",
                                       ACE_Log_Msg::program_name_);
       ACE_UPDATE_COUNT (this->bspace_, n);
       this->bp_ += n;
@@ -2461,7 +2461,7 @@ ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, char const *fmt)
       ACE_TCHAR day_and_time[27];
       bool const time_only = this->logger_->timestamp_ == 1;
       ACE_TCHAR const *const time = ACE::timestamp (day_and_time, std::size (day_and_time), time_only);
-      const int n = ACE_OS::snprintf (this->bp_, this->bspace_, "%s|",
+      int const n = ACE_OS::snprintf (this->bp_, this->bspace_, "%s|",
                                       time_only ? time : day_and_time);
       ACE_UPDATE_COUNT (this->bspace_, n);
       this->bp_ += n;
@@ -2470,7 +2470,7 @@ ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, char const *fmt)
 
 int ACE_Log_Formatter::copy_trunc (char const *str, int limit)
 {
-  const int n = (std::min) (static_cast<int> (this->bspace_), limit);
+  int const n = (std::min) (static_cast<int> (this->bspace_), limit);
   std::memcpy (this->bp_, str, n);
   ACE_UPDATE_COUNT (this->bspace_, n);
   this->bp_ += n;
@@ -2492,7 +2492,7 @@ void ACE_Log_Formatter::prepare_format ()
     case 'p':
       {
         // continuation of the '%p' format after the user's message
-        const int mapped = ACE::map_errno (this->logger_->errnum ());
+        int const mapped = ACE::map_errno (this->logger_->errnum ());
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
         char strerror_buf[128] = "strerror_r failed"; // always narrow chars
         char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf, sizeof strerror_buf);
@@ -2605,7 +2605,7 @@ bool ACE_Log_Formatter::process_conversion ()
 
     case 'm':
       {
-        const int mapped = ACE::map_errno (this->logger_->errnum ());
+        int const mapped = ACE::map_errno (this->logger_->errnum ());
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
         char strerror_buf[128] = "strerror_r failed"; // always narrow chars
         char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf, sizeof strerror_buf);
@@ -2814,7 +2814,7 @@ bool ACE_Log_Formatter::process_conversion ()
 
 void ACE_Log_Formatter::insert_pct_S (int sig)
 {
-  const int n = ACE_OS::snprintf (this->bp_, this->bspace_,
+  int const n = ACE_OS::snprintf (this->bp_, this->bspace_,
                                   this->fmt_out_, ACE_OS::strsignal (sig));
   ACE_UPDATE_COUNT (this->bspace_, n);
   this->bp_ += n;
@@ -2830,7 +2830,7 @@ void ACE_Log_Formatter::insert_arg (ArgT arg, bool allow_star)
 
   this->prepare_format ();
 
-  const int intArg = static_cast<int> (arg);
+  int const intArg = static_cast<int> (arg);
   switch (this->in_prog_)
     {
     case 'R':
@@ -2878,7 +2878,7 @@ void ACE_Log_Formatter::insert_arg_i (ArgT arg)
     }
   else if (*this->fmt_out_)
     {
-      const int n = ACE_OS::snprintf (this->bp_, this->bspace_,
+      int const n = ACE_OS::snprintf (this->bp_, this->bspace_,
                                       this->fmt_out_, arg);
       ACE_UPDATE_COUNT (this->bspace_, n);
       this->bp_ += n;
@@ -2973,7 +2973,7 @@ ACE_Log_Formatter &ACE_Log_Formatter::operator, (ACE_Time_Value const *pct_DT)
   char day_and_time[27];
   char const *const time =
     ACE::timestamp (*pct_DT, day_and_time, sizeof day_and_time, true);
-  const int len =
+  int const len =
     ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                       this->in_prog_ == 'T' ? time : day_and_time);
   ACE_UPDATE_COUNT (this->bspace_, len);

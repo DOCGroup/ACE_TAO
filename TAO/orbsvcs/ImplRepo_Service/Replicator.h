@@ -71,7 +71,7 @@ public:
     ACE_Equal_To<ACE_CString>,
     ACE_Null_Mutex>;
 
-  Replicator (Shared_Backing_Store &repo, const Options& opts);
+  Replicator (Shared_Backing_Store &repo, Options const& opts);
 
   ~Replicator() override;
 

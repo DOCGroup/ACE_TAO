@@ -56,7 +56,10 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
     }
 
   ACE_Configuration_Section_Key status_section {};
-  if (config.open_section (config.root_section (), ACE_TEXT ("HAStatus"), false, status_section) == -1)
+  if (config.open_section (config.root_section (),
+                           ACE_TEXT ("HAStatus"),
+                           false,
+                           status_section) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -65,7 +68,9 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
     }
 
   u_int status_port {};
-  if (config.get_integer_value (status_section, ACE_TEXT ("ListenPort"), status_port) == -1)
+  if (config.get_integer_value (status_section,
+                                ACE_TEXT ("ListenPort"),
+                                status_port) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("HAStatus ListenPort ")

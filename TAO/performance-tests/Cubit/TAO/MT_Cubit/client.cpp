@@ -33,7 +33,7 @@ struct task_info
 #endif
 };
 
-const u_int SWITCHES = 25000;
+u_int const SWITCHES = 25000;
 task_info tInfo[SWITCHES];
 
 extern "C"
@@ -376,7 +376,7 @@ Client_i::activate_low_client ()
                       -1);
 #if defined (ACE_HAS_VXTHREADS)
       // Pace the connection establishment on VxWorks.
-      const ACE_Time_Value delay (0L, 500000L);
+      ACE_Time_Value const delay (0L, 500000L);
       ACE_OS::sleep (delay);
 
       // Set a task_name string starting with "@", so we are able to

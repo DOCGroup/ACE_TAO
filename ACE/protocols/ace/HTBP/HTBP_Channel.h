@@ -140,18 +140,18 @@ namespace ACE
                      ACE_Time_Value const* timeout = nullptr);
 
       /// Send an @a n byte buffer to the connected socket.
-      ssize_t send (const void *buf,
+      ssize_t send (void const *buf,
                     size_t n,
                     int flags,
                     ACE_Time_Value const* timeout = nullptr);
 
       /// Send an @a n byte buffer to the connected socket.
-      ssize_t send (const void *buf,
+      ssize_t send (void const *buf,
                     size_t n,
                     ACE_Time_Value const* timeout = nullptr);
 
       /// Send an @c iovec of size @a n to the connected socket.
-      ssize_t sendv (const iovec iov[],
+      ssize_t sendv (iovec const iov[],
                      int n,
                      ACE_Time_Value const* timeout = nullptr);
 
@@ -193,7 +193,7 @@ namespace ACE
 
       ACE_HANDLE get_handle () const;
 
-      const ACE_SOCK_Stream &ace_stream () const;
+      ACE_SOCK_Stream const &ace_stream () const;
       ACE_SOCK_Stream &ace_stream ();
 
       /// @note Added the following methods to continue with

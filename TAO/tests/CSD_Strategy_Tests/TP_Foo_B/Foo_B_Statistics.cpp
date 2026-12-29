@@ -29,7 +29,7 @@ Foo_B_Statistics::actual(unsigned op_num, unsigned count)
 void
 Foo_B_Statistics::actual(unsigned op_num, LongVector lv)
 {
-  const unsigned sz = lv.size();
+  unsigned const sz = lv.size();
   for (unsigned i {}; i < sz; ++i)
     {
       this->actual_in_long_[op_num-1].push_back (lv[i]);
@@ -39,7 +39,7 @@ Foo_B_Statistics::actual(unsigned op_num, LongVector lv)
 void
 Foo_B_Statistics::actual(unsigned op_num, StringVector sv)
 {
-  const unsigned sz = sv.size();
+  unsigned const sz = sv.size();
   for (unsigned i {}; i < sz; ++i)
     {
       this->actual_in_string_[op_num-1].push_back (sv[i]);

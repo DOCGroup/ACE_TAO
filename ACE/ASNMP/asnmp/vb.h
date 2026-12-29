@@ -168,7 +168,7 @@ public:
   SmiUINT32 get_syntax ();
 
   /// set the exception status
-  friend ASNMP_Export void set_exception_status (Vb *vb, SmiUINT32 status);
+  friend ASNMP_Export void set_exception_status( Vb *vb, SmiUINT32 const status);
 
   /// return fomatted version of this object
   char const *to_string ();

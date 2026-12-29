@@ -72,7 +72,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 CORBA::Object_ptr
 join_object_group (CORBA::ORB_ptr orb,
                    CosLoadBalancing::LoadManager_ptr lm,
-                   const PortableGroup::Location & location)
+                   PortableGroup::Location const & location)
 {
   CORBA::Object_var ns_object =
     orb->resolve_initial_references ("NameService");
@@ -92,7 +92,7 @@ join_object_group (CORBA::ORB_ptr orb,
     {
       group = nc->resolve (name);
     }
-  catch (const CosNaming::NamingContext::NotFound& )
+  catch (CosNaming::NamingContext::NotFound const& )
     {
       // Object group not created.  Create one.
       char const repository_id[] = "IDL:Test/Roundtrip:1.0";
@@ -181,7 +181,7 @@ join_object_group (CORBA::ORB_ptr orb,
 
           lm->set_default_properties (props);
         }
-      catch (const CosNaming::NamingContext::AlreadyBound& )
+      catch (CosNaming::NamingContext::AlreadyBound const& )
         {
           // Somebody beat us to creating the object group.  Clean up
           // the one we created.

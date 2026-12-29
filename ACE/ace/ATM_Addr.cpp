@@ -62,7 +62,7 @@ ACE_ATM_Addr::ACE_ATM_Addr (ACE_ATM_Addr const &sap,
 #endif /* ACE_HAS_LINUX_ATM */
 }
 
-ACE_ATM_Addr::ACE_ATM_Addr (const ATM_Addr *sap,
+ACE_ATM_Addr::ACE_ATM_Addr (ATM_Addr const *sap,
                             u_char selector)
 #if defined (ACE_HAS_FORE_ATM_XTI) || defined (ACE_HAS_FORE_ATM_WS2)
   : ACE_Addr (AF_ATM,
@@ -175,7 +175,7 @@ ACE_ATM_Addr::set (ACE_ATM_Addr const &sap,
 }
 
 int
-ACE_ATM_Addr::set (const ATM_Addr *sap,
+ACE_ATM_Addr::set (ATM_Addr const *sap,
                    u_char selector)
 {
   ACE_TRACE ("ACE_ATM_Addr::set");
@@ -465,8 +465,8 @@ ACE_ATM_Addr::operator == (ACE_ATM_Addr const &sap) const
   ACE_TRACE ("ACE_ATM_Addr::operator ==");
 
 #if defined (ACE_HAS_LINUX_ATM)
-  return (atm_equal ((const struct sockaddr *)& (this->atm_addr_.sockaddratmsvc),
- (const struct sockaddr *)& (sap.atm_addr_.sockaddratmsvc),
+  return (atm_equal ((struct sockaddr const *)& (this->atm_addr_.sockaddratmsvc),
+ (struct sockaddr const *)& (sap.atm_addr_.sockaddratmsvc),
                     0,
                     0)
           &&

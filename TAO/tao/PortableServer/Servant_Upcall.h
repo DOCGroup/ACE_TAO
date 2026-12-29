@@ -52,10 +52,10 @@ namespace TAO
     class TAO_PortableServer_Export Servant_Upcall
     {
     public:
+      Servant_Upcall &operator= (Servant_Upcall const &) = delete;
+      Servant_Upcall &operator= (Servant_Upcall &&) = delete;
       Servant_Upcall (Servant_Upcall &&) = delete;
       Servant_Upcall (Servant_Upcall const &) = delete;
-      void operator= (Servant_Upcall const &) = delete;
-      void operator= (Servant_Upcall &&) = delete;
       friend class ::TAO_RT_Collocation_Resolver;
 
       /**

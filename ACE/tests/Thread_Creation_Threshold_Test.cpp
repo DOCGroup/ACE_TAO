@@ -220,7 +220,7 @@ run_main (int, ACE_TCHAR *[])
         }
 
       int& n_threads = thread_pool.n_threads_;
-      const unsigned long THREAD_THRESHOLD = 63336;
+      unsigned long const THREAD_THRESHOLD = 63336;
       if (thread_pool.total_threads() >= (THREAD_THRESHOLD - n_threads))
       {
         n_threads = 1;

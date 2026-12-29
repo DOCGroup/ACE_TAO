@@ -18,7 +18,8 @@ class CSD_PT_TestInf_Export TestAppBase
     /// Returns 0 for success, and -1 for failure.
     int run (int argc, ACE_TCHAR *argv[]);
 
-    char const *name () const;
+    char const* name() const;
+
 
   protected:
     explicit TestAppBase (char const *name);

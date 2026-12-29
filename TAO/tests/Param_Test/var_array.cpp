@@ -114,8 +114,8 @@ Test_Var_Array::check_validity (CORBA::Request_ptr )
 }
 
 CORBA::Boolean
-Test_Var_Array::compare (const Param_Test::Var_Array_slice *a1,
-                         const Param_Test::Var_Array_slice *a2)
+Test_Var_Array::compare (Param_Test::Var_Array_slice const *a1,
+                         Param_Test::Var_Array_slice const *a2)
 {
   for (CORBA::ULong i {}; i < Param_Test::DIM2; ++i)
     {
@@ -141,7 +141,7 @@ Test_Var_Array::print_values ()
 }
 
 void
-Test_Var_Array::print (const Param_Test::Var_Array_slice *a)
+Test_Var_Array::print (Param_Test::Var_Array_slice const *a)
 {
   for (CORBA::ULong i {}; i < Param_Test::DIM2; ++i)
     {

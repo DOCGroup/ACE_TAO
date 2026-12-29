@@ -356,7 +356,7 @@ ACE_SOCK_Dgram_Bcast::send (void const *buf,
 // Broadcast datagram to every interfaces.
 
 ssize_t
-ACE_SOCK_Dgram_Bcast::send (const iovec iov[],
+ACE_SOCK_Dgram_Bcast::send (iovec const iov[],
                             int n,
                             u_short port_number,
                             int flags) const
@@ -392,7 +392,7 @@ ACE_SOCK_Dgram_Bcast::send (const iovec iov[],
 // must be preassigned to the broadcast address of the subnet...).
 
 ssize_t
-ACE_SOCK_Dgram_Bcast::send (const iovec iov[],
+ACE_SOCK_Dgram_Bcast::send (iovec const iov[],
                             int n,
                             ACE_Addr const &addr,
                             int flags) const

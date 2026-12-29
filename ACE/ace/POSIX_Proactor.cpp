@@ -1887,9 +1887,9 @@ ACE_POSIX_SIG_Proactor::handle_events_i (ACE_Time_Value const *timeout)
   // Decide what to do. We always check the completion queue since it's an
   // easy, quick check. What is decided here is whether to check for
   // I/O completions and, if so, how completely to scan.
-  int flg_aio {};            // 1 if AIO Completion possible
+  int flg_aio {};           // 1 if AIO Completion possible
 
-  size_t index {};           // start index to scan aiocb list
+  size_t index {};          // start index to scan aiocb list
   size_t count = 1;          // max number of aiocbs to scan
   int error_status {};
   size_t transfer_count {};

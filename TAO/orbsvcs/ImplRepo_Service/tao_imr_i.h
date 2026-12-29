@@ -97,7 +97,7 @@ protected:
   /// @name Helper methods
   /// @{
   /// Prints out the information contained in a ServerInformation structure.
-  void display_server_information (const ImplementationRepository::ServerInformation &info);
+  void display_server_information (ImplementationRepository::ServerInformation const &info);
   /// @}
 
   /// Reference to our implementation repository.
@@ -250,7 +250,7 @@ protected:
 
   /// Prints out the information contained in a ServerInformation structure.
   /// Specialized to only print server information
-  void display_server_information (const ImplementationRepository::ServerInformation &info);
+  void display_server_information (ImplementationRepository::ServerInformation const &info);
 };
 
 /**

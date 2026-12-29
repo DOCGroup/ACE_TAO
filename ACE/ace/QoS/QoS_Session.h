@@ -37,6 +37,8 @@ using ACE_Protocol_ID = int;
 class ACE_QoS_Export ACE_QoS_Session
 {
 public:
+  ACE_QoS_Session &operator= (ACE_QoS_Session const &) = delete;
+  ACE_QoS_Session &operator= (ACE_QoS_Session &&) = delete;
   enum RSVP_Event_Type
   {
     RSVP_PATH_EVENT,
@@ -59,9 +61,7 @@ public:
 
   ACE_QoS_Session () = default;
   ACE_QoS_Session (ACE_QoS_Session const &) = delete;
-  ACE_QoS_Session &operator= (ACE_QoS_Session const &) = delete;
   ACE_QoS_Session (ACE_QoS_Session &&) = delete;
-  ACE_QoS_Session &operator= (ACE_QoS_Session &&) = delete;
   /// Open a QoS session [dest IP, dest port, Protocol ID].
   virtual int open (ACE_INET_Addr const &dest_addr, ACE_Protocol_ID protocol_id) = 0;
 
@@ -98,13 +98,13 @@ public:
 
   /// Get/Set methods for the flags_.
   virtual ACE_End_Point_Type flags () const = 0;
-  virtual void flags (ACE_End_Point_Type flags) = 0;
+  virtual void flags (ACE_End_Point_Type const flags) = 0;
 
   /// Get the session id.
   virtual int session_id () const = 0;
 
   /// Set the session id.
-  virtual void session_id (int session_id) = 0;
+  virtual void session_id (int const session_id) = 0;
 
   /// Get the file descriptor on which RSVP events will occur.
   virtual ACE_HANDLE rsvp_events_handle () = 0;

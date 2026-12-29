@@ -16,7 +16,7 @@ ACE_Time_Request::ACE_Time_Request ()
 
 // Create a ACE_Time_Request message.
 ACE_Time_Request::ACE_Time_Request (ACE_INT32 t, // Type of request.
-                                    const time_t time,
+                                    time_t const time,
                                     ACE_Time_Value *timeout) // Max time waiting for request.
 {
   ACE_TRACE ("ACE_Time_Request::ACE_Time_Request");

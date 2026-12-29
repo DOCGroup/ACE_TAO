@@ -138,8 +138,8 @@ ACE_OS::isastream (ACE_HANDLE handle)
 }
 
 ACE_INLINE int
-ACE_OS::putmsg (ACE_HANDLE handle, const struct strbuf *ctl,
-                const struct strbuf *data, int flags)
+ACE_OS::putmsg (ACE_HANDLE handle, struct strbuf const *ctl,
+                struct strbuf const *data, int flags)
 {
   ACE_OS_TRACE ("ACE_OS::putmsg");
 #if defined (ACE_HAS_STREAM_PIPES)
@@ -189,8 +189,8 @@ ACE_OS::putmsg (ACE_HANDLE handle, const struct strbuf *ctl,
 
 ACE_INLINE int
 ACE_OS::putpmsg (ACE_HANDLE handle,
-                 const struct strbuf *ctl,
-                 const struct strbuf *data,
+                 struct strbuf const *ctl,
+                 struct strbuf const *data,
                  int band,
                  int flags)
 {

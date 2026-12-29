@@ -79,7 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       catch (::CORBA::BAD_OPERATION const&)
         {
           // server only supports IPv4
-          // Grab the right mcast group for this event...
+           // Grab the right mcast group for this event...
           RtecUDPAdmin::UDP_Addr udp_addr {};
           as->get_addr (header, udp_addr);
           inet_addr.set (udp_addr.port, udp_addr.ipaddr);
@@ -117,7 +117,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       catch (::CORBA::BAD_OPERATION const&)
         {
           // server only supports IPv4
-          // Grab the right mcast group for this event...
+           // Grab the right mcast group for this event...
           RtecUDPAdmin::UDP_Addr udp_addr {};
           as->get_addr (header, udp_addr);
           inet_addr.set (udp_addr.port, udp_addr.ipaddr);

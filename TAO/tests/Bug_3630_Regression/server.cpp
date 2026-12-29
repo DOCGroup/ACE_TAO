@@ -23,7 +23,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           largv[i] = argv[i];
         }
 
-    for (size_t i {}; i < extra_argc; ++i)
+      for (size_t i {}; i < extra_argc; ++i)
         {
           largv[argc + i] = extra[i].data ();
         }
@@ -52,7 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           second_largv[i] = argv[i];
         }
-    for (size_t i {}; i < extra_argc; ++i)
+      for (size_t i {}; i < extra_argc; ++i)
         {
           second_largv[argc + i] = second_extra[i].data ();
         }

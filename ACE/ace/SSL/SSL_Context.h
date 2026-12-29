@@ -39,7 +39,7 @@ public:
                               int type = SSL_FILETYPE_PEM);
 
   /// The file name
-  const char *file_name () const;
+  char const *file_name () const;
 
   /// The type
   int type () const;
@@ -138,7 +138,7 @@ public:
 
   /// Get the file name and file format used for the private key
   int private_key_type () const;
-  const char *private_key_file_name () const;
+  char const *private_key_file_name () const;
 
   /// Set the private key file.
   /**
@@ -146,7 +146,7 @@ public:
    *       been set since key verification is performed against the
    *       certificate, among other things.
    */
-  int private_key (const char *file_name, int type = SSL_FILETYPE_PEM);
+  int private_key (char const *file_name, int type = SSL_FILETYPE_PEM);
 
   /// Verify that the private key is valid.
   /**
@@ -158,10 +158,10 @@ public:
 
   /// Get the file name and file format used for the certificate file
   int certificate_type () const;
-  const char *certificate_file_name () const;
+  char const *certificate_file_name () const;
 
   /// Set the certificate file.
-  int certificate (const char *file_name,
+  int certificate (char const *file_name,
                    int type = SSL_FILETYPE_PEM);
 
   /// Load certificate from memory rather than a file.
@@ -171,13 +171,13 @@ public:
   /// sorted starting with the subject's certificate (actual client or
   /// server certificate), followed by ordered intermediate CA certificates.
   /// E.g. Let's Encrypt's intermediate certificate chain.
-  int certificate_chain (const char *file_name, int type = SSL_FILETYPE_PEM);
+  int certificate_chain (char const *file_name, int type = SSL_FILETYPE_PEM);
 
   /// Parse the string and filter crypto versions accordingly
-  int filter_versions (const char *filter);
+  int filter_versions (char const *filter);
 
   /// verify the peer cert matches the host
-  bool check_host (const ACE_INET_Addr& host, SSL * peerssl);
+  bool check_host (ACE_INET_Addr const& host, SSL * peerssl);
 
   /**
    *  Load the location of the trusted certification authority
@@ -249,8 +249,8 @@ public:
    *  detailed description of the CA file and directory requirements
    *  and processing.
    */
-  int load_trusted_ca (const char* ca_file = nullptr,
-                       const char* ca_dir = nullptr,
+  int load_trusted_ca (char const* ca_file = nullptr,
+                       char const* ca_dir = nullptr,
                        bool use_env_defaults = true);
 
   /**
@@ -321,18 +321,18 @@ public:
   /// @{
   /// Seed the underlying random number generator.  This value should
   /// have at least 128 bits of entropy.
-  static int random_seed (const char * seed);
+  static int random_seed (char const * seed);
 
   /// Set the Entropy Gathering Daemon (EGD) UNIX domain socket file to
   /// read random seed values from.
-  static int egd_file (const char * socket_file);
+  static int egd_file (char const * socket_file);
 
   /**
    * Set the file that contains the random seed value state, and the
    * amount of bytes to read.  "-1" bytes causes the entire file to be
    * read.
    */
-  static int seed_file (const char * seed_file, long bytes = -1);
+  static int seed_file (char const * seed_file, long bytes = -1);
   /// @}
 
   /// Print SSL error corresponding to the given error code.
@@ -357,8 +357,8 @@ public:
    * by <code>openssl dhparam</code>), or it can be a certificate which has
    * a PEM-encoded set of DH params concatenated on to i.
    */
-  int dh_params (const char *file_name, int type = SSL_FILETYPE_PEM);
-  const char *dh_params_file_name () const;
+  int dh_params (char const *file_name, int type = SSL_FILETYPE_PEM);
+  char const *dh_params_file_name () const;
   int dh_params_file_type () const;
   /// @}
 

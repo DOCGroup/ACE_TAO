@@ -365,7 +365,7 @@ TAO_LB_LoadManager::register_load_monitor (
     throw CORBA::BAD_PARAM ();
   }
 
-  const CosLoadBalancing::LoadMonitor_var the_monitor =
+  CosLoadBalancing::LoadMonitor_var const the_monitor =
     CosLoadBalancing::LoadMonitor::_duplicate (load_monitor);
 
   ACE_GUARD (TAO_SYNCH_MUTEX,

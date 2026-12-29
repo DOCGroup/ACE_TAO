@@ -43,11 +43,11 @@ public:
 
 private:
   /// compare arrays
-  CORBA::Boolean compare (const Param_Test::Var_Array_slice *a1,
-                          const Param_Test::Var_Array_slice *a2);
+  CORBA::Boolean compare (Param_Test::Var_Array_slice const *a1,
+                          Param_Test::Var_Array_slice const *a2);
 
   /// print an array
-  void print (const Param_Test::Var_Array_slice *a);
+  void print (Param_Test::Var_Array_slice const *a);
 
   /// operation name
   char const *opname_;

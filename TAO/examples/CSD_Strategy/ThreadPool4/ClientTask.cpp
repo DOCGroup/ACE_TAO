@@ -86,11 +86,11 @@ ClientTask::svc ()
           this->foo_->test_callback ();
 
           // One-way calls with various arguments.
-          CORBA::String_var const ub_string = CORBA::string_dup ("UNBOUNDED STRING");
-          this->foo_->test_unbounded_string_arg (ub_string.in ());
+      CORBA::String_var const ub_string = CORBA::string_dup ("UNBOUNDED STRING");
+      this->foo_->test_unbounded_string_arg (ub_string.in ());
 
-          CORBA::String_var const bd_string = CORBA::string_dup ("BOUNDED STRING");
-          this->foo_->test_bounded_string_arg (bd_string.in ());
+      CORBA::String_var const bd_string = CORBA::string_dup ("BOUNDED STRING");
+      this->foo_->test_bounded_string_arg (bd_string.in ());
 
           Fixed_Array fixed_array {};
 
@@ -101,11 +101,11 @@ ClientTask::svc ()
 
           this->foo_->test_fixed_array_arg (fixed_array);
 
-          Var_Array var_array {};
-          var_array[0] = CORBA::string_dup ("STRING 1");
-          var_array[1] = CORBA::string_dup ("STRING 2");
-          var_array[2] = CORBA::string_dup ("STRING 3");
-          this->foo_->test_var_array_arg (var_array);
+      Var_Array var_array {};
+      var_array[0] = CORBA::string_dup ("STRING 1");
+      var_array[1] = CORBA::string_dup ("STRING 2");
+      var_array[2] = CORBA::string_dup ("STRING 3");
+      this->foo_->test_var_array_arg (var_array);
 
           Bounded_Var_Size_var bd_var_size_string = new Bounded_Var_Size ();
           char const buffer1[] = "BOUNDED VAR SIZE CHAR";
@@ -119,11 +119,11 @@ ClientTask::svc ()
           ub_var_size_string->replace (buffer2_length, buffer2_length, buffer2._retn (), true);
           this->foo_->test_unbounded_var_size_arg (ub_var_size_string.in ());
 
-          TimeOfDay t {};
-          t.hour = 12;
-          t.minute = 30;
-          t.second = 10;
-          this->foo_->test_fixed_size_arg (t);
+      TimeOfDay t {};
+      t.hour = 12;
+      t.minute = 30;
+      t.second = 10;
+      this->foo_->test_fixed_size_arg (t);
 
           this->foo_->test_fixed_size_arg_two_way (t);
 

@@ -139,7 +139,7 @@ TAO_Default_Resource_Factory::TAO_Default_Resource_Factory ()
 
 TAO_Default_Resource_Factory::~TAO_Default_Resource_Factory ()
 {
-  const TAO_ProtocolFactorySetItor end = this->protocol_factories_.end ();
+  TAO_ProtocolFactorySetItor const end = this->protocol_factories_.end ();
 
   for (TAO_ProtocolFactorySetItor iterator =
          this->protocol_factories_.begin ();
@@ -719,7 +719,7 @@ TAO_Default_Resource_Factory::load_default_protocols ()
 int
 TAO_Default_Resource_Factory::init_protocol_factories ()
 {
-  const TAO_ProtocolFactorySetItor end = protocol_factories_.end ();
+  TAO_ProtocolFactorySetItor const end = protocol_factories_.end ();
   TAO_ProtocolFactorySetItor factory = protocol_factories_.begin ();
 
   if (factory == end)

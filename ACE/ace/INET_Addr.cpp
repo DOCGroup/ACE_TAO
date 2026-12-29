@@ -652,8 +652,8 @@ void
 ACE_INET_Addr::set_addr (void const *addr, int /* len */, int map)
 {
   ACE_TRACE ("ACE_INET_Addr::set_addr");
-  const struct sockaddr_in *getfamily =
-    static_cast<const struct sockaddr_in *> (addr);
+  struct sockaddr_in const *getfamily =
+    static_cast<struct sockaddr_in const *> (addr);
 
   if (getfamily->sin_family == AF_INET)
     {

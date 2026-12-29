@@ -80,7 +80,7 @@ inline long ace_timezone ()
  * using the pre-processor.
  */
 #if defined (ACE_HAS_2_PARAM_ASCTIME_R)
-inline char *ace_asctime_r_helper (const struct tm *t, char *buf)
+inline char *ace_asctime_r_helper (struct tm const *t, char *buf)
 {
 #  if defined (asctime_r)
   return asctime_r (t, buf);
@@ -92,7 +92,7 @@ inline char *ace_asctime_r_helper (const struct tm *t, char *buf)
 #endif /* ACE_HAS_2_PARAM_ASCTIME_R */
 
 #if !defined (ACE_LACKS_GMTIME_R)
-inline struct tm *ace_gmtime_r_helper (const time_t *clock, struct tm *res)
+inline struct tm *ace_gmtime_r_helper (time_t const *clock, struct tm *res)
 {
 #  if defined (gmtime_r)
   return gmtime_r (clock, res);
@@ -104,7 +104,7 @@ inline struct tm *ace_gmtime_r_helper (const time_t *clock, struct tm *res)
 #endif /* !ACE_LACKS_GMTIME_R */
 
 #if !defined (ACE_LACKS_LOCALTIME_R)
-inline struct tm *ace_localtime_r_helper (const time_t *clock, struct tm *res)
+inline struct tm *ace_localtime_r_helper (time_t const *clock, struct tm *res)
 {
 #  if defined (localtime_r)
   return localtime_r (clock, res);
@@ -164,10 +164,10 @@ namespace ACE_OS
   /// @{
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  char *asctime (const struct tm *tm);
+  char *asctime (struct tm const *tm);
 
   extern ACE_Export
-  char *asctime_r (const struct tm *tm,
+  char *asctime_r (struct tm const *tm,
                    char *buf, size_t buflen);
 
   ACE_NAMESPACE_INLINE_FUNCTION
@@ -176,13 +176,13 @@ namespace ACE_OS
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int clock_settime (clockid_t,
-                     const struct timespec *);
+                     struct timespec const *);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_TCHAR *ctime (const time_t *t);
+  ACE_TCHAR *ctime (time_t const *t);
 
   extern ACE_Export
-  ACE_TCHAR *ctime_r (const time_t *clock, ACE_TCHAR *buf, size_t buflen);
+  ACE_TCHAR *ctime_r (time_t const *clock, ACE_TCHAR *buf, size_t buflen);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   double difftime (time_t t1,
@@ -192,38 +192,38 @@ namespace ACE_OS
   ACE_hrtime_t gethrtime (ACE_HRTimer_Op const = ACE_HRTIMER_GETTIME);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  struct tm *gmtime (const time_t *clock);
+  struct tm *gmtime (time_t const *clock);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  struct tm *gmtime_r (const time_t *clock,
+  struct tm *gmtime_r (time_t const *clock,
                        struct tm *res);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  struct tm *localtime (const time_t *clock);
+  struct tm *localtime (time_t const *clock);
 
   extern ACE_Export
-  struct tm *localtime_r (const time_t *clock,
+  struct tm *localtime_r (time_t const *clock,
                           struct tm *res);
 
 #if defined (ACE_USES_ULONG_FOR_STAT_TIME)
   ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_TCHAR *ctime (const unsigned long *t);
+  ACE_TCHAR *ctime (unsigned long const *t);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_TCHAR *ctime_r (const unsigned long *clock, ACE_TCHAR *buf, size_t buflen);
+  ACE_TCHAR *ctime_r (unsigned long const *clock, ACE_TCHAR *buf, size_t buflen);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  struct tm *gmtime (const unsigned long *clock);
+  struct tm *gmtime (unsigned long const *clock);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  struct tm *gmtime_r (const unsigned long *clock,
+  struct tm *gmtime_r (unsigned long const *clock,
                        struct tm *res);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  struct tm *localtime (const unsigned long *clock);
+  struct tm *localtime (unsigned long const *clock);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  struct tm *localtime_r (const unsigned long *clock,
+  struct tm *localtime_r (unsigned long const *clock,
                           struct tm *res);
 #endif
 
@@ -231,14 +231,14 @@ namespace ACE_OS
   time_t mktime (struct tm *timeptr);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  int nanosleep (const struct timespec *requested,
+  int nanosleep (struct timespec const *requested,
                  struct timespec *remaining = nullptr);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   size_t strftime (char *s,
                    size_t maxsize,
                    char const *format,
-                   const struct tm *timeptr)
+                   struct tm const *timeptr)
     ACE_GCC_FORMAT_ATTRIBUTE (strftime, 3, 0);
 
   /**

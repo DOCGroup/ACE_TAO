@@ -36,7 +36,7 @@ class TAO_FTEC_ConsumerAdmin
              FtRtecEventChannelAdmin::ConsumerAdminState>
 {
 public:
-  static const FtRtecEventChannelAdmin::OperationType OBTAIN_ID ;
+  static FtRtecEventChannelAdmin::OperationType const OBTAIN_ID ;
 
   using FT_Aspect = FT_ProxyAdmin<TAO_FTEC_ConsumerAdmin,
                          TAO_FTEC_ProxyPushSupplier,

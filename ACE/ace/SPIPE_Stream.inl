@@ -78,7 +78,7 @@ ACE_SPIPE_Stream::recv (ACE_Str_Buf *cntl, ACE_Str_Buf *data, int *band, int *fl
 }
 
 ACE_INLINE ssize_t
-ACE_SPIPE_Stream::send (const iovec iov[], int n) const
+ACE_SPIPE_Stream::send (iovec const iov[], int n) const
 {
   ACE_TRACE ("ACE_SPIPE_Stream::send");
   return ACE_OS::writev (this->get_handle (), iov, n);
@@ -238,7 +238,7 @@ ACE_SPIPE_Stream::recv (void *buf, size_t n,
 }
 
 ACE_INLINE ssize_t
-ACE_SPIPE_Stream::sendv_n (const iovec iov[],
+ACE_SPIPE_Stream::sendv_n (iovec const iov[],
                            int n) const
 {
   ACE_TRACE ("ACE_SPIPE_Stream::sendv_n");
@@ -264,7 +264,7 @@ ACE_SPIPE_Stream::recvv_n (iovec iov[],
 /// Send an @c iovec of size @c n to the Stream.
 
 ACE_INLINE ssize_t
-ACE_SPIPE_Stream::sendv (const iovec iov[],
+ACE_SPIPE_Stream::sendv (iovec const iov[],
                          int n) const
 {
   ACE_TRACE ("ACE_SPIPE_Stream::sendv");

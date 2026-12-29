@@ -102,7 +102,8 @@ TAO_Stub::~TAO_Stub ()
 }
 
 void
-TAO_Stub::add_forward_profiles (TAO_MProfile const &mprofiles, CORBA::Boolean permanent_forward)
+TAO_Stub::add_forward_profiles (TAO_MProfile const &mprofiles,
+                                CORBA::Boolean const permanent_forward)
 {
   // we assume that the profile_in_use_ is being
   // forwarded!  Grab the lock so things don't change.

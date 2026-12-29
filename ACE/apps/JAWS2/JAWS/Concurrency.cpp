@@ -315,8 +315,8 @@ JAWS_Thread_Per_Task::svc_loop (JAWS_Data_Block *db)
 int
 JAWS_Thread_Per_Task::activate_hook ()
 {
-  const int force_active = 1;
-  const int nthreads = 1;
+  int const force_active = 1;
+  int const nthreads = 1;
 
   ACE_thread_t thr_name;
 

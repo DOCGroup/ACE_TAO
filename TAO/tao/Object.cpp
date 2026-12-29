@@ -135,7 +135,7 @@ CORBA::Object::marshal (TAO_OutputCDR &cdr)
 }
 
 /*static*/ CORBA::Boolean
-CORBA::Object::marshal (CORBA::Object_ptr x, TAO_OutputCDR &cdr)
+CORBA::Object::marshal (CORBA::Object_ptr const x, TAO_OutputCDR &cdr)
 {
   if (x == nullptr)
     {
@@ -152,7 +152,8 @@ CORBA::Object::marshal (CORBA::Object_ptr x, TAO_OutputCDR &cdr)
 #if defined (GEN_OSTREAM_OPS)
 
 /*static*/ std::ostream &
-CORBA::Object::_tao_stream (std::ostream &strm, CORBA::Object_ptr _tao_objref)
+CORBA::Object::_tao_stream (std::ostream &strm,
+                            CORBA::Object_ptr const _tao_objref)
 {
   return _tao_objref->_tao_stream_v (strm);
 }
@@ -1071,7 +1072,8 @@ namespace TAO
   }
 
   CORBA::Boolean
-  Objref_Traits<CORBA::Object>::marshal (CORBA::Object_ptr p, TAO_OutputCDR & cdr)
+  Objref_Traits<CORBA::Object>::marshal (CORBA::Object_ptr const p,
+                                         TAO_OutputCDR & cdr)
   {
     return ::CORBA::Object::marshal (p, cdr);
   }

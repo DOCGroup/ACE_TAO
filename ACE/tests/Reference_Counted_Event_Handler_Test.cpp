@@ -17,7 +17,7 @@
 #include "ace/ACE.h"
 #include <memory>
 
-static const char message[] = "abcdefghijklmnopqrstuvwxyz";
+static char const message[] = "abcdefghijklmnopqrstuvwxyz";
 static constexpr int message_size = 26;
 static int test_select_reactor = 1;
 static int test_tp_reactor = 1;

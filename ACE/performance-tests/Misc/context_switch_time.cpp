@@ -28,7 +28,7 @@
  *  @author David L. Levine
  */
 
-static const char usage [] = "[-? |\n"
+static char const usage [] = "[-? |\n"
                              "       [-c <repeat counter, 0 means forever>]\n"
                              "       [-n to spawn a new LWP with each thread\n"
                              "[<iterations>]]";
@@ -479,11 +479,11 @@ Ping_Suspend_Resume_Test::svc ()
 class Yield_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Yield_Test& operator= (Yield_Test const&) = delete;
   Yield_Test () = delete;
   Yield_Test (Yield_Test&&) = delete;
   Yield_Test& operator= (Yield_Test&&) = delete;
   Yield_Test (Yield_Test const&) = delete;
-  Yield_Test& operator= (Yield_Test const&) = delete;
   explicit Yield_Test (ACE_UINT32 const iterations);
   ~Yield_Test () override = default;
 

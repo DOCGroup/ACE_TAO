@@ -16,7 +16,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Iteratively execute each service loaded in from the svc.conf
   // file.
 
-  for (const ACE_Service_Type *sr;
+  for (ACE_Service_Type const *sr;
        sri.next (sr) != 0; )
     {
       // This would greatly benefit from RTTI typesafe downcasting...

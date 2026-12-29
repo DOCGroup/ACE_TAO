@@ -39,7 +39,7 @@ public:
 
   void destroy () override;
 
-  static const IOP::ServiceId SchedulingInfo;
+  static IOP::ServiceId const SchedulingInfo;
 };
 
 class TAO_RTScheduler_Export Server_Interceptor :
@@ -68,7 +68,7 @@ public:
 
   void destroy () override;
 
-  static const IOP::ServiceId SchedulingInfo;
+  static IOP::ServiceId const SchedulingInfo;
 
  private:
   TAO_RTScheduler_Current_var current_;

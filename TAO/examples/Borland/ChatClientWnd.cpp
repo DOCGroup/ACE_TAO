@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <memory>
 #pragma hdrstop
 
 #include <memory>

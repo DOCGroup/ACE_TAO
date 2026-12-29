@@ -132,7 +132,7 @@ ACE_POSIX_CB_Proactor::handle_events_i (u_long milli_seconds)
         }
     }
 
-  size_t index {};           // start index to scan aiocb list
+  size_t index {};          // start index to scan aiocb list
   size_t count = this->aiocb_list_max_size_;  // max number to iterate
 
   int error_status {};

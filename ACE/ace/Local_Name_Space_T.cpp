@@ -448,7 +448,9 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::create_manager_i ()
                    length - ACE_OS::strlen (lock_name_for_local_name_space) - 1);
 
   length = std::size (lock_name_for_backing_store);
-  ACE_OS::strsncpy (lock_name_for_backing_store, dir, length);
+  ACE_OS::strsncpy (lock_name_for_backing_store,
+                    dir,
+                    length);
   ACE_OS::strncat (lock_name_for_backing_store,
                    ACE_DIRECTORY_SEPARATOR_STR,
                    length - ACE_OS::strlen (lock_name_for_backing_store) - 1);

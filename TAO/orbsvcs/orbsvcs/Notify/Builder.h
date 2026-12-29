@@ -66,7 +66,7 @@ public:
 
   virtual TAO_Notify_EventChannel *
   build_event_channel (TAO_Notify_EventChannelFactory* ecf
-                       , const CosNotifyChannelAdmin::ChannelID id
+                       , CosNotifyChannelAdmin::ChannelID const id
                        , char const *ec_name = nullptr);
 
   /// Build ConsumerAdmin
@@ -108,7 +108,7 @@ public:
   virtual TAO_Notify_ProxyConsumer *
   build_proxy (TAO_Notify_SupplierAdmin* sa
                , CosNotifyChannelAdmin::ClientType ctype
-               , const CosNotifyChannelAdmin::ProxyID proxy_id);
+               , CosNotifyChannelAdmin::ProxyID const proxy_id);
 
   /// Build ProxySupplier.
   virtual CosNotifyChannelAdmin::ProxySupplier_ptr
@@ -121,7 +121,7 @@ public:
   virtual TAO_Notify_ProxySupplier *
   build_proxy (TAO_Notify_ConsumerAdmin* ca
                , CosNotifyChannelAdmin::ClientType ctype
-               , const CosNotifyChannelAdmin::ProxyID proxy_id);
+               , CosNotifyChannelAdmin::ProxyID const proxy_id);
 
   /// Build CosEC style ProxySupplier.
   virtual CosEventChannelAdmin::ProxyPushSupplier_ptr

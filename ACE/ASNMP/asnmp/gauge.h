@@ -53,7 +53,7 @@ public:
   Gauge32 &operator= (Gauge32 const &uli);
 
   /// overloaded assignment
-  Gauge32 &operator= (unsigned long i);
+  Gauge32& operator=( unsigned long const i);
 
   /// otherwise, behave like an unsigned int
   operator unsigned long() const;

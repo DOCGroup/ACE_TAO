@@ -97,7 +97,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   const int int_write_value = -100;
   const unsigned int unsigned_int_write_value = 100;
 
-  const int bytes_size = 8;
+  int const bytes_size = 8;
   char bytes_write_value[bytes_size];
   char bytes_read[bytes_size];
   // Set 1st byte to 32 (ASCII space) to
@@ -164,8 +164,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           savable.int_set(write_index, int_write_value);
           savable.unsigned_int_set(write_index, unsigned_int_write_value);
           savable.bytes_set(write_index, bytes_size, bytes_write_value);
-          const int bytes_size = savable.bytes_get (write_index, bytes_read);
-                  for (int k {}; k < bytes_size; ++k)
+          int const bytes_size = savable.bytes_get (write_index, bytes_read);
+          for (int k {}; k < bytes_size; ++k)
             {
               ACE_ASSERT (bytes_read[k] == bytes_write_value[k]);
             }

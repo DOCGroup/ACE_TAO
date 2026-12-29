@@ -1,5 +1,6 @@
 // Pagefile_Memory_Pool.cpp
 #include "ace/Pagefile_Memory_Pool.h"
+#include <iterator>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/Pagefile_Memory_Pool.inl"

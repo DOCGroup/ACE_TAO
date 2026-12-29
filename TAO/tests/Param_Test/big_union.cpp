@@ -438,13 +438,13 @@ Test_Big_Union::check_validity ()
       break;
     case 10:
       {
-        const Param_Test::Var_Struct& in =
+        Param_Test::Var_Struct const& in =
           this->in_.the_var_struct ();
-        const Param_Test::Var_Struct& inout =
+        Param_Test::Var_Struct const& inout =
           this->inout_.the_var_struct ();
-        const Param_Test::Var_Struct& out =
+        Param_Test::Var_Struct const& out =
           this->out_->the_var_struct ();
-        const Param_Test::Var_Struct& ret =
+        Param_Test::Var_Struct const& ret =
           this->ret_->the_var_struct ();
 
         if (!(std::strcmp (in.dummy1.in (), inout.dummy1.in ()) == 0
@@ -479,13 +479,13 @@ Test_Big_Union::check_validity ()
       break;
     case 11:
       {
-        const Param_Test::Fixed_Struct& in =
+        Param_Test::Fixed_Struct const& in =
           this->in_.the_fixed_struct ();
-        const Param_Test::Fixed_Struct& inout =
+        Param_Test::Fixed_Struct const& inout =
           this->inout_.the_fixed_struct ();
-        const Param_Test::Fixed_Struct& out =
+        Param_Test::Fixed_Struct const& out =
           this->out_->the_fixed_struct ();
-        const Param_Test::Fixed_Struct& ret =
+        Param_Test::Fixed_Struct const& ret =
           this->ret_->the_fixed_struct ();
 
         if (! (in.l == inout.l

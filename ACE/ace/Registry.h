@@ -44,8 +44,8 @@ public:
     ACE_TString kind_;
 
     /// Comparison operators.
-    bool operator== (const Name_Component &rhs) const;
-    bool operator!= (const Name_Component &rhs) const;
+    bool operator== (Name_Component const &rhs) const;
+    bool operator!= (Name_Component const &rhs) const;
   };
 
   /// A Name is an ordered collections of components (ids)
@@ -55,7 +55,7 @@ public:
   static ACE_TCHAR const STRING_SEPARATOR[];
 
   /// Convert a @a name to a @c string
-  static ACE_TString make_string (const Name &name);
+  static ACE_TString make_string (Name const &name);
 
   /// Convert a @a string to a @c name
   static Name make_name (ACE_TString const &string);
@@ -69,7 +69,7 @@ public:
     Binding ();
 
     /// (Name version)
-    Binding (const Name &binding_name,
+    Binding (Name const &binding_name,
              Binding_Type binding_type);
 
     /// (String version)
@@ -77,8 +77,8 @@ public:
              Binding_Type binding_type);
 
     /// Comparison operators.
-    bool operator== (const Binding &rhs) const;
-    bool operator!= (const Binding &rhs) const;
+    bool operator== (Binding const &rhs) const;
+    bool operator!= (Binding const &rhs) const;
 
     /// Name accessor
     /// (Name version)
@@ -165,6 +165,7 @@ public:
   class ACE_Export Naming_Context
   {
   public:
+    Naming_Context &operator= (Naming_Context &&) = delete;
     /// Friend factory
     friend class ACE_Predefined_Naming_Contexts;
 
@@ -180,7 +181,6 @@ public:
     Naming_Context (Naming_Context const &) = delete;
     Naming_Context &operator= (Naming_Context const &) = delete;
     Naming_Context (Naming_Context &&) = delete;
-    Naming_Context &operator= (Naming_Context &&) = delete;
 
     /// Constructor: key_ will be set to @a key
     explicit Naming_Context (HKEY const &key);
@@ -196,8 +196,8 @@ public:
      * This will fail if @a name already exists
      * (Name version)
      */
-    int bind_new (const Name &name,
-                  const Object &object);
+    int bind_new (Name const &name,
+                  Object const &object);
 
     /**
      * Insert @a object with @a name into @c this context
@@ -205,15 +205,15 @@ public:
      * (String version)
      */
     int bind_new (ACE_TString const &name,
-                  const Object &object);
+                  Object const &object);
 
     /**
      * Insert or update @a object with @a name into @c this context
      * This will not fail if @a name already exists
      * (Name version)
      */
-    int bind (const Name &name,
-              const Object &object);
+    int bind (Name const &name,
+              Object const &object);
 
     /**
      * Insert or update @c object with @a name into @c this context
@@ -221,20 +221,20 @@ public:
      * (String version)
      */
     int bind (ACE_TString const &name,
-              const Object &object);
+              Object const &object);
 
     /// Update @c object with @a name in @c this context
     /// (Name version)
-    int rebind (const Name &name,
-                const Object &object);
+    int rebind (Name const &name,
+                Object const &object);
 
     /// Update @c object with @a name in @c this context
     int rebind (ACE_TString const &name,
-                const Object &object);
+                Object const &object);
 
     /// Find @c object with @a name in @c this context
     /// (Name version)
-    int resolve (const Name &name,
+    int resolve (Name const &name,
                  Object &object);
 
     /// Find @c object with @a name in @c this context
@@ -243,7 +243,7 @@ public:
 
     /// Delete object with @a name in @c this context
     /// (Name version)
-    int unbind (const Name &name);
+    int unbind (Name const &name);
 
     /// Delete object with @a name in @c this context
     int unbind (ACE_TString const &name);
@@ -260,7 +260,7 @@ public:
      * This will fail if @a name already exists
      * (Name version)
      */
-    int bind_new_context (const Name &name,
+    int bind_new_context (Name const &name,
                           Naming_Context &naming_context,
                           u_long persistence = REG_OPTION_NON_VOLATILE,
                           u_long security_access = KEY_ALL_ACCESS,
@@ -279,7 +279,7 @@ public:
      * This will not fail if @a name already exists
      * (Name version)
      */
-    int bind_context (const Name &name,
+    int bind_context (Name const &name,
                       /* const */ Naming_Context &naming_context,
                       u_long persistence = REG_OPTION_NON_VOLATILE,
                       u_long security_access = KEY_ALL_ACCESS,
@@ -295,7 +295,7 @@ public:
 
     /// Rename @c naming_context to @a name
     /// (Name version)
-    int rebind_context (const Name &name,
+    int rebind_context (Name const &name,
                         /* const */ Naming_Context &naming_context);
 
     /// Rename @c naming_context to @a name
@@ -304,7 +304,7 @@ public:
 
     /// Find @c naming_context with @a name in @c this context
     /// (Name version)
-    int resolve_context (const Name &name,
+    int resolve_context (Name const &name,
                          Naming_Context &naming_context,
                          u_long security_access = KEY_ALL_ACCESS);
 
@@ -315,7 +315,7 @@ public:
 
     /// Remove naming_context with @a name from @c this context
     /// (Name version)
-    int unbind_context (const Name &name);
+    int unbind_context (Name const &name);
 
     /// Remove naming_context with @a name from @c this context
     int unbind_context (ACE_TString const &name);
@@ -379,7 +379,7 @@ public:
 
     /// Set name
     /// (Name version)
-    void name (const Name &name);
+    void name (Name const &name);
 
     /// Set name
     /// (String version)
@@ -406,14 +406,14 @@ public:
   class ACE_Export Binding_Iterator
   {
   public:
+    Binding_Iterator &operator= (Binding_Iterator const &) = delete;
+    Binding_Iterator &operator= (Binding_Iterator &&) = delete;
     /// Friend factory
     friend class Naming_Context;
 
     Binding_Iterator ();
     Binding_Iterator (Binding_Iterator const &) = delete;
-    Binding_Iterator &operator= (Binding_Iterator const &) = delete;
     Binding_Iterator (Binding_Iterator &&) = delete;
-    Binding_Iterator &operator= (Binding_Iterator &&) = delete;
 
     /// Next entry
     int next_one (Binding &binding);

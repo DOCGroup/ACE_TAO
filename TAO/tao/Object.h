@@ -231,7 +231,8 @@ namespace CORBA
   public:
     /// Marshalling operator used by the stub code. A long story why
     /// the stub code uses this, let us keep it short here.
-    static CORBA::Boolean marshal (Object_ptr x, TAO_OutputCDR &cdr);
+    static CORBA::Boolean marshal (Object_ptr const x,
+                                   TAO_OutputCDR &cdr);
 
     /// Accessor for the cached servant reference held on the stub
     /// if this object is collocated
@@ -280,7 +281,8 @@ namespace CORBA
 
     /// Used by optionally generated ostream operators for interface
     /// to output the actual repo id for debugging.
-    static std::ostream& _tao_stream (std::ostream &strm, Object_ptr _tao_objref);
+    static std::ostream& _tao_stream (std::ostream &strm,
+                                      Object_ptr const _tao_objref);
     virtual std::ostream& _tao_stream_v (std::ostream &strm) const;
 
 #endif /* GEN_OSTREAM_OPS */
@@ -387,7 +389,7 @@ namespace TAO
     static CORBA::Object_ptr duplicate (CORBA::Object_ptr);
     static void release (CORBA::Object_ptr);
     static CORBA::Object_ptr nil ();
-    static CORBA::Boolean marshal (const CORBA::Object_ptr p,
+    static CORBA::Boolean marshal (CORBA::Object_ptr const p,
                                    TAO_OutputCDR & cdr);
   };
 

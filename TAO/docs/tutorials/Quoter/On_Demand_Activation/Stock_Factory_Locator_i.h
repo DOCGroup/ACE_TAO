@@ -23,7 +23,7 @@ class Quoter_Stock_Factory_Locator_i : public PortableServer::ServantLocator
   /// Postinvoke function
   void postinvoke (PortableServer::ObjectId const &oid,
                    PortableServer::POA_ptr poa,
-                   char const *operation,
+                   char const * operation,
                    void *cookie,
                    PortableServer::Servant servant) override;
 

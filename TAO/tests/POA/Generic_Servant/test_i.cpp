@@ -78,12 +78,12 @@ create_test_i (CORBA::ORB_ptr orb,
   return servant;
 }
 
-extern "C" GENERIC_SERVANT_Export PortableServer::Servant supply_servant (const PortableServer::ObjectId &oid,
+extern "C" GENERIC_SERVANT_Export PortableServer::Servant supply_servant (PortableServer::ObjectId const &oid,
                                                                           PortableServer::POA_ptr poa,
                                                                           CORBA::ORB_ptr orb);
 
 PortableServer::Servant
-supply_servant (const PortableServer::ObjectId &oid,
+supply_servant (PortableServer::ObjectId const &oid,
                 PortableServer::POA_ptr poa,
                 CORBA::ORB_ptr orb)
 {
@@ -102,12 +102,12 @@ supply_servant (const PortableServer::ObjectId &oid,
   return servant;
 }
 
-extern "C" GENERIC_SERVANT_Export void destroy_servant (const PortableServer::ObjectId &oid,
+extern "C" GENERIC_SERVANT_Export void destroy_servant (PortableServer::ObjectId const &oid,
                                                         PortableServer::POA_ptr poa,
                                                         PortableServer::Servant servant);
 
 void
-destroy_servant (const PortableServer::ObjectId & /* oid */,
+destroy_servant (PortableServer::ObjectId const & /* oid */,
                  PortableServer::POA_ptr /* poa */,
                  PortableServer::Servant servant)
 {

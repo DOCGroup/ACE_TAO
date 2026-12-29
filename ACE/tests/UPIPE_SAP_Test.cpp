@@ -137,7 +137,7 @@ acceptor (void *args)
       ACE_TEST_ASSERT (std::strcmp (s_buf, "This string is sent by connector as a buffer") == 0);
     }
 
-  const char svr_response[] = "this is the acceptor response!";
+  char const svr_response[] = "this is the acceptor response!";
   ACE_OS::strcpy (s_buf, svr_response);
 
   if (s_stream.send (s_buf, sizeof (svr_response)) == -1)

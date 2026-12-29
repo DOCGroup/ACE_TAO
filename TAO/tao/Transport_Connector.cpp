@@ -165,7 +165,7 @@ TAO_Connector::make_mprofile (char const *string, TAO_MProfile &mprofile)
       // Failure: No endpoints specified or no object key specified.
     }
 
-  const char endpoint_delimiter = ',';
+  char const endpoint_delimiter = ',';
   // The delimiter used to separate individual addresses.
 
   // Count the number of endpoints in the IOR.  This will be the number

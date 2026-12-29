@@ -32,7 +32,7 @@
 #include <string>
 
 Tcl_Interp* tcl_interp;
-void eval (const char *s)
+void eval (char const *s)
 {
   char buf[BUFSIZ];
   ACE_OS::strcpy (buf,s);
@@ -47,7 +47,7 @@ void eval (const char *s)
 }
 
 // Port we listen on.
-static const u_short SERV_TCP_PORT = 6670;
+static u_short const SERV_TCP_PORT = 6670;
 
 // counter for events from "Press Me" button.
 static int count1 = 0;
@@ -119,7 +119,7 @@ client (void *)
 
 static int
 #if TK_MAJOR_VERSION == 8 && TK_MINOR_VERSION > 3
-inc_count (ClientData client_data, Tcl_Interp *interp,int, const char **)
+inc_count (ClientData client_data, Tcl_Interp *interp,int, char const **)
 #else
 inc_count (ClientData client_data, Tcl_Interp *interp,int, char **)
 #endif
@@ -132,7 +132,7 @@ inc_count (ClientData client_data, Tcl_Interp *interp,int, char **)
 
   //  sprintf (command,"set %s %s",(char *)client_data,new_string);
   // eval (command);
-  const char *varValue = Tcl_SetVar (interp, static_cast<const char *> (client_data), new_string, TCL_LEAVE_ERR_MSG);
+  char const *varValue = Tcl_SetVar (interp,static_cast<char const *> (client_data),new_string,TCL_LEAVE_ERR_MSG);
   if (varValue == nullptr)
     {
       return TCL_ERROR;
@@ -156,10 +156,7 @@ inc_tmo (ClientData client_data)
 
   //  sprintf (command,"set %s %s",(char *)client_data,new_string);
   //  eval (command);
-  const char *varValue = Tcl_SetVar (tcl_interp,
-                                     static_cast<const char *> (client_data),
-                                     new_string,
-                                     TCL_LEAVE_ERR_MSG);
+  char const *varValue = Tcl_SetVar (tcl_interp,static_cast<char const *> (client_data),new_string,TCL_LEAVE_ERR_MSG);
   if (varValue == nullptr)
     {
       ACE_ERROR ((LM_ERROR,"Tcl_SetVar failed in inc_tmo\n"));
@@ -174,7 +171,7 @@ class EV_handler : public ACE_Event_Handler
 {
 public:
   int handle_timeout (ACE_Time_Value const &,
-                              const void *arg) override
+                              void const *arg) override
   {
     char new_string[80];
     ACE_OS::snprintf (new_string, 80, "Events: [%d] [%d] [%d]",
@@ -182,7 +179,7 @@ public:
 
     //    sprintf (command,"set %s %s",(char *)arg,new_string);
     //    eval (command);
-    const char *varValue = Tcl_SetVar (tcl_interp, static_cast<const char *> (arg), new_string, TCL_LEAVE_ERR_MSG);
+    char const *varValue = Tcl_SetVar (tcl_interp,static_cast<char const *> (arg),new_string,TCL_LEAVE_ERR_MSG);
     if (varValue == nullptr)
       {
         ACE_ERROR_RETURN ((LM_ERROR,"Tcl_SetVar failed in handle_timeout\n"),-1);

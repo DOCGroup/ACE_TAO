@@ -14,7 +14,7 @@ public:
   {
   }
 
-  Element_Counter (const Element_Counter &) = default;
+  Element_Counter (Element_Counter const &) = default;
 
   void operator () (typename T::value_type & item)
   {
@@ -22,7 +22,7 @@ public:
     ACE_UNUSED_ARG (item);
   }
 
-  Element_Counter & operator = (const Element_Counter & ec)
+  Element_Counter & operator = (Element_Counter const & ec)
   {
     this->count_ = ec.count_;
     return *this;

@@ -27,8 +27,8 @@
 #if !defined (ACE_LACKS_FORK)
 static int iterations = 10;
 static int child_process = 0;
-static const char *sema_ping_name = "ACE_Ping_Semaphore";
-static const char *sema_pong_name = "ACE_Pong_Semaphore";
+static char const *sema_ping_name = "ACE_Ping_Semaphore";
+static char const *sema_pong_name = "ACE_Pong_Semaphore";
 
 // Explain usage and exit.
 static void
@@ -192,7 +192,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_START_TEST (ACE_TEXT ("Process_Semaphore_Test"));
 
       ACE_TString exe_sub_dir;
-      const char *subdir_env = ACE_OS::getenv ("ACE_EXE_SUB_DIR");
+      char const *subdir_env = ACE_OS::getenv ("ACE_EXE_SUB_DIR");
       if (subdir_env)
         {
           exe_sub_dir = ACE_TEXT_CHAR_TO_TCHAR (subdir_env);

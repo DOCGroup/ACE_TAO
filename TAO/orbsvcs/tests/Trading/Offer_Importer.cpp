@@ -217,7 +217,7 @@ TAO_Offer_Importer::display_results (CosTrading::OfferSeq const & offer_seq,
       ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
       ACE_DEBUG ((LM_DEBUG, "Offers in the sequence:\n"));
       ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
-              for (CORBA::ULong i {}; i < offer_seq.length (); ++i)
+      for (CORBA::ULong i {}; i < offer_seq.length (); ++i)
         {
           // Call back to the exported object.
           // FIXME: shouldn't this be done in a separate 'verify_results' method?

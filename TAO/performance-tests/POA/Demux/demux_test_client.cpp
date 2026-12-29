@@ -39,7 +39,7 @@ Demux_Test_Client::init (int argc, ACE_TCHAR *argv [])
       this->orb_ =
         CORBA::ORB_init (argc, argv);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("ORB_init");
       throw;
@@ -258,7 +258,7 @@ Demux_Test_Client::run ()
           break;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("run failed");
       ACE_ERROR ((LM_ERROR,
@@ -274,7 +274,7 @@ Demux_Test_Client::run ()
       // call the shutdown method one the first object
       this->demux_test_[0]->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("shutdown failed");
       ACE_ERROR ((LM_ERROR,

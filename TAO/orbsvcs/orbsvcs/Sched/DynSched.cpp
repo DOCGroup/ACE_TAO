@@ -177,8 +177,8 @@ ACE_DynScheduler::~ACE_DynScheduler ()
 
 /// Initializes the scheduler.
 void
-ACE_DynScheduler::init (const OS_Priority minimum_priority,
-                     const OS_Priority maximum_priority,
+ACE_DynScheduler::init (OS_Priority const minimum_priority,
+                     OS_Priority const maximum_priority,
                      char const *runtime_filename,
                      char const *rt_info_filename,
                      char const *timeline_filename)
@@ -291,7 +291,7 @@ ACE_DynScheduler::get_rt_info (Object_Name name,
 /// current and deadline times are used to compute the operation's dynamic
 /// subpriority. Returns 0 on success, or -1 if the handle is invalid.
 int ACE_DynScheduler::priority (
-  const RtecScheduler::handle_t handle,
+  RtecScheduler::handle_t const handle,
   RtecScheduler::OS_Priority &priority,
   RtecScheduler::Preemption_Subpriority_t &subpriority,
   RtecScheduler::Preemption_Priority_t &preemption_prio)
@@ -1393,7 +1393,8 @@ ACE_DynScheduler::identify_threads (ACE_CString & unresolved_locals,
         for (u_int j {}; j < thread_count; ++j)
         {
           Dispatch_Entry *dispatch_ptr {};
-          const TimeBase::TimeT effective_period = task_entries_ [i].effective_period ();
+          TimeBase::TimeT const effective_period =
+            task_entries_ [i].effective_period ();
           ACE_NEW_RETURN(dispatch_ptr,
                          Dispatch_Entry (zero,
                                          effective_period,
@@ -1746,10 +1747,10 @@ ACE_DynScheduler::create_timeline ()
       // create a new dispatch entry at the current sub-frame offset
       // Just use low 32 bits of arrival and deadline.  This will
       // have to change when TimeBase.idl is finalized.
-      const TimeBase::TimeT arrival =
+      TimeBase::TimeT const arrival =
         ordered_dispatch_entries_[i]->arrival () +
         static_cast<ACE_UINT32> (current_frame_offset);
-      const TimeBase::TimeT deadline=
+      TimeBase::TimeT const deadline=
         ordered_dispatch_entries_[i]->deadline () +
         static_cast<ACE_UINT32> (current_frame_offset);
 

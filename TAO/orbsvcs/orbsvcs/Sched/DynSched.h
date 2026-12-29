@@ -131,8 +131,8 @@ public:
    * uses the priorities that were linked in to the executable, after
    * converting them to platform-specific values.
    */
-  void init (const OS_Priority minimum_priority,
-             const OS_Priority maximum_priority,
+  void init (OS_Priority const minimum_priority,
+             OS_Priority const maximum_priority,
              char const *runtime_filename = nullptr,
              char const *rt_info_filename = nullptr,
              char const *timeline_filename = nullptr);
@@ -199,7 +199,7 @@ public:
    * returned by "minimum_priority_queue ()".  Returns 0 on success,
    * or -1 if an invalid handle was supplied.
    */
-  virtual int priority (const handle_t handle,
+  virtual int priority (handle_t const handle,
                         OS_Priority &priority,
                         Sub_Priority &subpriority,
                         Preemption_Priority &preemption_prio);
@@ -224,7 +224,7 @@ public:
 
   /// Set the scheduler output (debugging) level.
   /// the only supported levels are 0 (quiet), 1 (verbose) and 2 (debug)
-  void output_level (const u_int level);
+  void output_level (u_int const level);
 
   int add_dependency(RT_Info* rt_info,
                              Dependency_Info& d);
@@ -263,16 +263,16 @@ protected:
   virtual status_t store_assigned_info ();
 
   /// Set the minimum priority value.
-  void minimum_priority_queue (const Preemption_Priority minimum_priority_queue_number);
+  void minimum_priority_queue (Preemption_Priority const minimum_priority_queue_number);
 
   /// Set the number of tasks.
-  void tasks (const u_int tasks);
+  void tasks (u_int const tasks);
 
   /// Set the number of threads.
-  void threads (const u_int threads);
+  void threads (u_int const threads);
 
   /// Set the current scheduler status.
-  void status (const status_t new_status);
+  void status (status_t const new_status);
 
   /// determine the minimum critical priority number
   virtual Preemption_Priority minimum_critical_priority () = 0;
@@ -456,7 +456,7 @@ private:
   /// minimum frame size for all tasks
   u_long frame_size_ {1}; /* 100 nanosec */
 
-  /// minimum frame size for guaranteed schedulable tasks
+    /// minimum frame size for guaranteed schedulable tasks
   u_long critical_set_frame_size_ {}; /* 100 nanosec */
 
   /// total utilization for all tasks

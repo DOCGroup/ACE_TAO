@@ -1,5 +1,6 @@
 // MMAP_Memory_Pool.cpp
 #include "ace/MMAP_Memory_Pool.h"
+#include <iterator>
 #include "ace/OS_NS_sys_mman.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
