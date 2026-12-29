@@ -30,6 +30,8 @@ static ACE_Data_Block *data_block {};
 class Message_Block : public ACE_Message_Block
 {
 public:
+  Message_Block &operator= (Message_Block const &) = delete;
+  Message_Block &operator= (Message_Block &&) = delete;
   Message_Block (ACE_Data_Block *data_block,
                  ACE_hrtime_t start_of_burst);
 
@@ -48,6 +50,8 @@ using TASK = ACE_Task<ACE_SYNCH>;
 class Worker_Task : public TASK
 {
 public:
+  Worker_Task &operator= (Worker_Task const &) = delete;
+  Worker_Task &operator= (Worker_Task &&) = delete;
   Worker_Task (ACE_Message_Queue<ACE_SYNCH> *mq);
   int svc () override;
 
@@ -60,6 +64,8 @@ public:
 class IO_Task : public TASK
 {
 public:
+  IO_Task &operator= (IO_Task const &) = delete;
+  IO_Task &operator= (IO_Task &&) = delete;
   IO_Task (ACE_Message_Queue<ACE_SYNCH> *mq);
   int svc () override;
 };

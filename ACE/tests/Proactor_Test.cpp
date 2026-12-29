@@ -72,8 +72,8 @@ static ACE_TCHAR const *host {};
 
 // number of Client instances
 static int clients = 1;
-const  int MAX_CLIENTS = 1000;
-const  int MAX_SERVERS = 1000;
+int const MAX_CLIENTS = 1000;
+int const MAX_SERVERS = 1000;
 
 // duplex mode: == 0 half-duplex
 //              != 0 full duplex

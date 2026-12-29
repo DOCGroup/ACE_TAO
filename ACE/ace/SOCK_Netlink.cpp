@@ -59,7 +59,7 @@ ACE_SOCK_Netlink::ACE_SOCK_Netlink (ACE_Netlink_Addr &local,
 }
 
 ssize_t
-ACE_SOCK_Netlink::send (const iovec iov[],
+ACE_SOCK_Netlink::send (iovec const iov[],
                         int n,
                         ACE_Addr const &addr,
                         int flags) const

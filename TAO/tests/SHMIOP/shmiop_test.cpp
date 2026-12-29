@@ -10,7 +10,7 @@
 
 struct Servant : virtual POA_Test::Hello
 {
-  explicit Servant (const CORBA::ORB_var &orb)
+  explicit Servant (CORBA::ORB_var const &orb)
     : orb_ (orb)
   {}
   Servant (Servant const &) = delete;
@@ -34,7 +34,7 @@ struct Servant : virtual POA_Test::Hello
 
 struct ORBTask : ACE_Task_Base
 {
-  explicit ORBTask (const CORBA::ORB_var &orb)
+  explicit ORBTask (CORBA::ORB_var const &orb)
     : orb_ (orb)
   {}
 

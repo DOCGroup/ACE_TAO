@@ -21,6 +21,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_MC_Export TAO_MonitorManager : public ACE_Service_Object
 {
 public:
+  TAO_MonitorManager& operator= (TAO_MonitorManager const&) = delete;
+  TAO_MonitorManager& operator= (TAO_MonitorManager&&) = delete;
   /// Perform member initialization
   TAO_MonitorManager ();
 

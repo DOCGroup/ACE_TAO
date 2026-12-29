@@ -46,7 +46,7 @@ public:
 
 static int ignore_deadlock {};
 static int remote_mutexes {};
-static const char *server_host = ACE_DEFAULT_SERVER_HOST;
+static char const *server_host = ACE_DEFAULT_SERVER_HOST;
 static int server_port = ACE_DEFAULT_SERVER_PORT;
 static int iterations = 100;
 static int rwlocks {};

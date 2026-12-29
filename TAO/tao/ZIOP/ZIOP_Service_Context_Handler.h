@@ -22,6 +22,8 @@ class TAO_ZIOP_Service_Context_Handler :
   public TAO_Service_Context_Handler
 {
 public:
+  TAO_ZIOP_Service_Context_Handler &operator= (TAO_ZIOP_Service_Context_Handler const &) = delete;
+  TAO_ZIOP_Service_Context_Handler &operator= (TAO_ZIOP_Service_Context_Handler &&) = delete;
   int process_service_context (TAO_Transport &transport,
                                IOP::ServiceContext const &context,
                                TAO_ServerRequest *request) override;

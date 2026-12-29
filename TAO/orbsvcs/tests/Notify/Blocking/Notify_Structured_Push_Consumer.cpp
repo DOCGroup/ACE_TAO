@@ -5,7 +5,7 @@
 #include "common.h"
 #include "tao/debug.h"
 
-static const int CONSUMER_DELAY = 1; // seconds.
+static int const CONSUMER_DELAY = 1; // seconds.
 
 Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
                                             char const* name,

@@ -17,7 +17,7 @@
 #include "ace/INET_Addr.h"
 #include "ace/Log_Msg.h"
 
-void dump_names(const ACE_SOCK_SEQPACK_Association& assoc);
+void dump_names(ACE_SOCK_SEQPACK_Association const& assoc);
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -59,7 +59,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return status;
 }
 
-void dump_names(const ACE_SOCK_SEQPACK_Association& assoc)
+void dump_names(ACE_SOCK_SEQPACK_Association const& assoc)
 {
   // Pre-declare for-loop index
   size_t i = 0;
@@ -68,7 +68,7 @@ void dump_names(const ACE_SOCK_SEQPACK_Association& assoc)
   ACE_INET_Addr in_out[100];
 
   // Output char buffer
-  const size_t outbuf_size = 1024;
+  size_t const outbuf_size = 1024;
   ACE_TCHAR outbuf[outbuf_size];
 
   // Get local addresses of the association

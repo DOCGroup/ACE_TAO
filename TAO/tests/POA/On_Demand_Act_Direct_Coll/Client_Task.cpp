@@ -49,7 +49,7 @@ Client_Task::svc ()
                  the_string.in ()));
                }
         }
-      catch (const CORBA::INTERNAL&)
+      catch (CORBA::INTERNAL const&)
          {
            if (this->except_)
              {

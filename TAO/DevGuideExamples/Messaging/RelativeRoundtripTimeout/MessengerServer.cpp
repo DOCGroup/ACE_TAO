@@ -3,7 +3,7 @@
 #include <fstream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("MessengerServer.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("MessengerServer.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

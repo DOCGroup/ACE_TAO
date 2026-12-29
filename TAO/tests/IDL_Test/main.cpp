@@ -926,7 +926,7 @@ test_floating_constants (int &error_count)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int error_count = 0;
+  int error_count {};
 
   ACE_CDR::ULongLong const test_ull =
     ACE_UINT64_LITERAL (122192928000000000);

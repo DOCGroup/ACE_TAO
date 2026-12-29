@@ -27,7 +27,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     ACE_RMCast::Socket socket (addr, false);
     //FUZZ: enable check_for_lack_ACE_OS
 
-    Message expected_msg;
+    Message expected_msg {};
     expected_msg.sn = 0;
 
     // VC6 does not know about the new rules.

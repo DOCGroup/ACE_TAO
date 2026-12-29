@@ -88,7 +88,7 @@ public:
    * group from being included in lists returned from @c random_groups
    * and @c round_robin_groups methods.
    */
-  void remove_group (const ACE_CString &id, bool random);
+  void remove_group (ACE_CString const &id, bool random);
 
 private:
   // = Helper methods.

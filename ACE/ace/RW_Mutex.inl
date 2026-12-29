@@ -11,7 +11,7 @@ ACE_INLINE int
 ACE_RW_Mutex::remove ()
 {
 // ACE_TRACE ("ACE_RW_Mutex::remove");
-  int result = 0;
+  int result {};
   if (!this->removed_)
     {
       this->removed_ = true;

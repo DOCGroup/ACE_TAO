@@ -204,7 +204,7 @@ int
 Client_i::parse_args ()
 {
   ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("dn:f:xk:"));
-  int c;
+  int c {};
   int result;
 
    while ((c = get_opts ()) != -1)

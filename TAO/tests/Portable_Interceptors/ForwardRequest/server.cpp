@@ -90,7 +90,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      CORBA::PolicyList policies;  // Empty policy list.
+      CORBA::PolicyList const policies;  // Empty policy list.
 
       // Servant 1
       test_i servant1 (1, orb.in ());

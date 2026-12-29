@@ -83,8 +83,8 @@ private:
 
   int argc_;
   ACE_TCHAR **argv_;
-  const ACE_TCHAR *filename_;
-  const char *address_;
+  ACE_TCHAR const *filename_;
+  char const *address_;
 
   TAO_Naming_Client my_naming_client_;
   FILE *fp_;

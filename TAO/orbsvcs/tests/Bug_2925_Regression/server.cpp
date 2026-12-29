@@ -7,13 +7,13 @@
 #define HELLO_CALL_NUMBER       100
 
 const ACE_TCHAR *uipmc_url = 0;
-const ACE_TCHAR *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file = 0;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("u:o:"));
-  const unsigned char full_success = 0x03;
+  unsigned char const full_success = 0x03;
   unsigned char success = 0;
 
   do

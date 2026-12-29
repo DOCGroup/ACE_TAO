@@ -594,8 +594,7 @@ TAO_Log_i::get_capacity_alarm_thresholds ()
 }
 
 void
-TAO_Log_i::set_capacity_alarm_thresholds (const
-                                          DsLogAdmin::CapacityAlarmThresholdList
+TAO_Log_i::set_capacity_alarm_thresholds (DsLogAdmin::CapacityAlarmThresholdList const
                                           &threshs)
 {
   ACE_WRITE_GUARD_THROW_EX (ACE_SYNCH_RW_MUTEX,

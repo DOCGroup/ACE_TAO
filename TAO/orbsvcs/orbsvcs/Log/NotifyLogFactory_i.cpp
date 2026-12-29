@@ -13,8 +13,8 @@ TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i (
 {
   CosNotifyChannelAdmin::ChannelID id;
   CosNotifyChannelAdmin::AdminID adminID {};
-  CosNotification::QoSProperties initial_qos;
-  CosNotification::AdminProperties initial_admin;
+  CosNotification::QoSProperties const initial_qos;
+  CosNotification::AdminProperties const initial_admin;
 
   this->event_channel_ =
           this->notify_factory_->create_channel (initial_qos,

@@ -161,7 +161,7 @@ Test_Any::reset_parameters ()
           }
 
         Param_Test::Fixed_Array array;
-        for (size_t i = 0; i < Param_Test::DIM1; ++i)
+        for (size_t i {}; i < Param_Test::DIM1; ++i)
           array[i] = i;
         if (TAO_debug_level > 0)
         {
@@ -181,7 +181,7 @@ Test_Any::reset_parameters ()
           }
         CORBA::ShortSeq seq;
         seq.length (gen->gen_short () % 16);
-        for (size_t i = 0; i < seq.length (); ++i)
+        for (size_t i {}; i < seq.length (); ++i)
           seq[i] = gen->gen_short ();
         this->in_    <<= seq;
         this->inout_ <<= seq;
@@ -197,7 +197,7 @@ Test_Any::reset_parameters ()
           }
         Param_Test::Bounded_Short_Seq seq;
         seq.length (gen->gen_short () % seq.maximum ());
-        for (size_t i = 0; i < seq.length (); ++i)
+        for (size_t i {}; i < seq.length (); ++i)
           seq[i] = gen->gen_short ();
         this->in_    <<= seq;
         this->inout_ <<= seq;
@@ -295,11 +295,11 @@ Test_Any::check_validity ()
   char const *str_ret;
   Coffee_ptr obj_in, obj_inout, obj_out, obj_ret;
   Param_Test::Fixed_Array_forany array_in, array_inout, array_out, array_ret;
-  const Param_Test::Bounded_Short_Seq *bdss_in, *bdss_inout, *bdss_out, *bdss_ret;
+  Param_Test::Bounded_Short_Seq const *bdss_in, *bdss_inout, *bdss_out, *bdss_ret;
   CORBA::ShortSeq const *ubss_in, *ubss_inout, *ubss_out, *ubss_ret;
-  const Param_Test::Fixed_Struct *fs_in, *fs_inout, *fs_out, *fs_ret;
-  const Param_Test::Big_Union *bu_in, *bu_inout, *bu_out, *bu_ret;
-  const Param_Test::Small_Union *su_in, *su_inout, *su_out, *su_ret;
+  Param_Test::Fixed_Struct const *fs_in, *fs_inout, *fs_out, *fs_ret;
+  Param_Test::Big_Union const *bu_in, *bu_inout, *bu_out, *bu_ret;
+  Param_Test::Small_Union const *su_in, *su_inout, *su_out, *su_ret;
 
   if ((this->in_ >>= short_in) &&
       (this->inout_ >>= short_inout) &&

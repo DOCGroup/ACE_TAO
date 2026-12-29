@@ -925,7 +925,7 @@ ACE_POSIX_Asynch_Accept::cancel_uncompleted (int flg_notify)
 {
   ACE_TRACE ("ACE_POSIX_Asynch_Accept::cancel_uncompleted");
 
-  int retval = 0;
+  int retval {};
 
   for (; ; ++retval)
     {
@@ -1481,7 +1481,7 @@ ACE_POSIX_Asynch_Connect::cancel_uncompleted (bool flg_notify,
 {
   ACE_TRACE ("ACE_POSIX_Asynch_Connect::cancel_uncompleted");
 
-  int retval = 0;
+  int retval {};
 
   MAP_MANAGER::ITERATOR  iter (result_map_);
   MAP_MANAGER::ENTRY *me {};
@@ -1517,7 +1517,7 @@ ACE_POSIX_Asynch_Connect::cancel ()
   int rc = -1 ;  // ERRORS
 
   ACE_Handle_Set set;
-  int num_cancelled = 0;
+  int num_cancelled {};
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
     num_cancelled = cancel_uncompleted (flg_open_, set);
@@ -1547,7 +1547,7 @@ ACE_POSIX_Asynch_Connect::close ()
   ACE_TRACE ("ACE_POSIX_Asynch_Connect::close");
 
   ACE_Handle_Set set ;
-  int num_cancelled = 0;
+  int num_cancelled {};
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
     num_cancelled = cancel_uncompleted (flg_open_, set);

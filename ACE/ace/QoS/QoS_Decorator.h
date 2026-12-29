@@ -35,6 +35,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_QoS_Export ACE_QoS_Decorator_Base : public ACE_Event_Handler
 {
 public:
+  ACE_QoS_Decorator_Base &operator= (ACE_QoS_Decorator_Base const &) = delete;
+  ACE_QoS_Decorator_Base &operator= (ACE_QoS_Decorator_Base &&) = delete;
   // Initialization and termination methods.
   ACE_QoS_Decorator_Base ();
 
@@ -93,6 +95,9 @@ private:
 
   /// Requests on the class are forwarded to this base class;
   ACE_QoS_Decorator_Base *decorator_base_ {};
+public:
+  ACE_QoS_Event_Handler &operator= (ACE_QoS_Event_Handler const &) = delete;
+  ACE_QoS_Event_Handler &operator= (ACE_QoS_Event_Handler &&) = delete;
 };
 
 /**

@@ -44,8 +44,8 @@ class ACE_Export ACE_Reactor : public ACE_Reactor_Timer_Interface
 {
 public:
   /// Deny access since member-wise won't work...
-  ACE_Reactor (const ACE_Reactor &) = delete;
-  ACE_Reactor &operator = (const ACE_Reactor &) = delete;
+  ACE_Reactor (ACE_Reactor const &) = delete;
+  ACE_Reactor &operator = (ACE_Reactor const &) = delete;
   /// Operations on the "ready" mask and the "dispatch" mask.
   enum
   {

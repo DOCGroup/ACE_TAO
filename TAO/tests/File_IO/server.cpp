@@ -11,7 +11,7 @@ struct Server_Options
 {
   ACE_TCHAR const *ior_output_file {ACE_TEXT ("ior")};
 };
-static const int nthreads = 2;
+static int const nthreads = 2;
 
 
 /**

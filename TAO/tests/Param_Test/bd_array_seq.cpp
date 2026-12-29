@@ -78,7 +78,7 @@ Test_Bounded_Array_Sequence::init_parameters (Param_Test_ptr)
 
   Param_Test::Fixed_Array_copy (this->inout_[0], tmp);
 
-  for (CORBA::ULong i = 0; i < this->in_.length (); ++i)
+  for (CORBA::ULong i {}; i < this->in_.length (); ++i)
     {
       // Generate some arbitrary array to be filled into the ith
       // location in the sequence.
@@ -165,8 +165,8 @@ Test_Bounded_Array_Sequence::print_values ()
 }
 
 CORBA::Boolean
-Test_Bounded_Array_Sequence::compare (const Param_Test::Bounded_ArraySeq &s1,
-                                      const Param_Test::Bounded_ArraySeq &s2)
+Test_Bounded_Array_Sequence::compare (Param_Test::Bounded_ArraySeq const &s1,
+                                      Param_Test::Bounded_ArraySeq const &s2)
 {
   if (s1.maximum () != s2.maximum ())
     {
@@ -178,12 +178,12 @@ Test_Bounded_Array_Sequence::compare (const Param_Test::Bounded_ArraySeq &s1,
       return false;
     }
 
-  for (CORBA::ULong i = 0; i < s1.length (); ++i)
+  for (CORBA::ULong i {}; i < s1.length (); ++i)
     {
-      const Param_Test::Fixed_Array& vs1 = s1[i];
-      const Param_Test::Fixed_Array& vs2 = s2[i];
+      Param_Test::Fixed_Array const& vs1 = s1[i];
+      Param_Test::Fixed_Array const& vs2 = s2[i];
 
-      for (CORBA::ULong j = 0; j < Param_Test::DIM1; ++j)
+      for (CORBA::ULong j {}; j < Param_Test::DIM1; ++j)
         {
           if (vs1[j] != vs2[j])
             {
@@ -196,7 +196,7 @@ Test_Bounded_Array_Sequence::compare (const Param_Test::Bounded_ArraySeq &s1,
 }
 
 void
-Test_Bounded_Array_Sequence::print_sequence (const Param_Test::Bounded_ArraySeq &s)
+Test_Bounded_Array_Sequence::print_sequence (Param_Test::Bounded_ArraySeq const &s)
 {
   ACE_DEBUG ((LM_DEBUG,
               "maximum = %d\n"
@@ -205,15 +205,15 @@ Test_Bounded_Array_Sequence::print_sequence (const Param_Test::Bounded_ArraySeq 
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
 
-  for (CORBA::ULong i=0; i < s.length (); ++i)
+  for (CORBA::ULong i {}; i < s.length (); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Element #%d --\n",
                   i));
 
-      const Param_Test::Fixed_Array& vs = s[i];
+      Param_Test::Fixed_Array const& vs = s[i];
 
-      for (CORBA::ULong j = 0; j < Param_Test::DIM1; ++j)
+      for (CORBA::ULong j {}; j < Param_Test::DIM1; ++j)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Element%d[%d] = %d\n",

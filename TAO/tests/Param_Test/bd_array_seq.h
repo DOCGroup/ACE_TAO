@@ -45,11 +45,11 @@ public:
 
 protected:
   /// compare
-  CORBA::Boolean compare (const Param_Test::Bounded_ArraySeq &s1,
-                          const Param_Test::Bounded_ArraySeq &s2);
+  CORBA::Boolean compare (Param_Test::Bounded_ArraySeq const &s1,
+                          Param_Test::Bounded_ArraySeq const &s2);
 
   /// print individual sequence
-  void print_sequence (const Param_Test::Bounded_ArraySeq &s);
+  void print_sequence (Param_Test::Bounded_ArraySeq const &s);
 
 private:
   /// operation name

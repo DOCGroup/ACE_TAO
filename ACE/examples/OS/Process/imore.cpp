@@ -29,7 +29,7 @@
 #if defined (ACE_WIN32)
 static ACE_TCHAR const *executable = ACE_TEXT("MORE.COM");
 #else
-static const char * executable = "more"; // I like less better.
+static char const * executable = "more"; // I like less better.
 static ACE_TCHAR const *rendezvous_dir = ACE_TEXT("/tmp");
 static ACE_TCHAR const *rendezvous_pfx = ACE_TEXT("imore");
 #endif /* ACE_WIN32 */

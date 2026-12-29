@@ -219,7 +219,7 @@ TAO_Offer_Id_Iterator::next_n (CORBA::ULong n,
                                CosTrading::OfferIdSeq_out _ids)
 {
   // Calculate the number of Ids to be returned.
-  CORBA::ULong items_left = static_cast<CORBA::ULong> (this->ids_.size());
+  CORBA::ULong const items_left = static_cast<CORBA::ULong> (this->ids_.size());
   int difference = items_left - n;
   CORBA::ULong returnable_items = (difference >= 0) ? n : items_left;
   CORBA::Boolean const return_value = (CORBA::Boolean) (difference > 0);

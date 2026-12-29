@@ -434,7 +434,7 @@ protected:
 private:
   void create_profile_body (TAO_OutputCDR &encap) const override;
 
-  void parse_string_i (const char *string) override;
+  void parse_string_i (char const *string) override;
 private:
   TAO_opaque body_;
 };

@@ -34,7 +34,7 @@ Param_Test_Client<T>::~Param_Test_Client ()
 template <class T> int
 Param_Test_Client<T>::run_sii_test ()
 {
-  CORBA::ULong i = 0;  // loop index
+  CORBA::ULong i {};  // loop index
   Options *opt = OPTIONS::instance (); // get the options
   char const *opname = this->test_object_->opname (); // operation
 
@@ -166,7 +166,7 @@ Param_Test_Client<T>::run_dii_test ()
     }
 
       // Make the calls in a loop.
-  for (CORBA::ULong i = 0; i < opt->loop_count (); ++i)
+  for (CORBA::ULong i {}; i < opt->loop_count (); ++i)
     {
       this->results_.call_count (this->results_.call_count () + 1);
 

@@ -40,7 +40,7 @@ TAO::ORB_Table::bind (char const * orb_id,
                     this->lock_,
                     -1);
 
-  std::pair<iterator, bool> result = this->table_.insert (value);
+  std::pair<iterator, bool> const result = this->table_.insert (value);
 
   if (result.second)
     {

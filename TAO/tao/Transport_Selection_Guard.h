@@ -89,7 +89,7 @@ namespace TAO
       return *this;
     }
 
-  Transport_Selection_Guard& operator=(const Transport_Selection_Guard& rhs) {
+  Transport_Selection_Guard& operator=(Transport_Selection_Guard const& rhs) {
     if (this != std::addressof (rhs))
       {
 #if TAO_HAS_TRANSPORT_CURRENT == 1
@@ -129,13 +129,13 @@ namespace TAO
 
     template <class U> inline friend bool
     operator== (Transport_Selection_Guard const &lhs,
-                const U* rhs)
+                U const* rhs)
     {
       return lhs.curr_ == rhs;
     }
 
     template <class U> inline friend bool
-    operator== (const U* lhs,
+    operator== (U const* lhs,
                 Transport_Selection_Guard const &rhs)
     {
       return lhs == rhs.curr_;
@@ -143,13 +143,13 @@ namespace TAO
 
     template <class U> inline friend bool
     operator!= (Transport_Selection_Guard const &lhs,
-                const U* rhs)
+                U const* rhs)
     {
       return lhs.curr_ != rhs;
     }
 
     template <class U> inline friend bool
-    operator!= (const U* lhs,
+    operator!= (U const* lhs,
                 Transport_Selection_Guard const &rhs)
     {
       return lhs != rhs.curr_;

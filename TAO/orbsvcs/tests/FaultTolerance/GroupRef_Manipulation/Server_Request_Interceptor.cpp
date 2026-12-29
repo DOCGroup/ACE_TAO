@@ -5,7 +5,7 @@
 #include "tao/CDR.h"
 #include "testS.h"
 
-static const CORBA::ULong expected_version = 5;
+static CORBA::ULong const expected_version = 5;
 
 Server_Request_Interceptor::Server_Request_Interceptor ()
   : request_count_ (0)
@@ -85,7 +85,7 @@ Server_Request_Interceptor::receive_request_service_contexts (
         ri->get_request_service_context (IOP::FT_GROUP_VERSION);
 
       // extract the group component
-      TAO_InputCDR cdr (reinterpret_cast<const char*> (svc->context_data.get_buffer ()),
+      TAO_InputCDR cdr (reinterpret_cast<char const*> (svc->context_data.get_buffer ()),
                         svc->context_data.length ());
 
       CORBA::Boolean byte_order;
@@ -140,7 +140,7 @@ Server_Request_Interceptor::receive_request (
         ri->get_request_service_context (IOP::FT_GROUP_VERSION);
 
       // extract the group component
-      TAO_InputCDR cdr (reinterpret_cast<const char*> (svc->context_data.get_buffer ()),
+      TAO_InputCDR cdr (reinterpret_cast<char const*> (svc->context_data.get_buffer ()),
                         svc->context_data.length ());
 
       CORBA::Boolean byte_order;

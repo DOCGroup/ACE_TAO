@@ -35,8 +35,8 @@ template <ACE_SYNCH_DECL, class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Task : public ACE_Task_Base
 {
 public:
-  void operator= (const ACE_Task<ACE_SYNCH_USE, TIME_POLICY> &) = delete;
-  ACE_Task (const ACE_Task<ACE_SYNCH_USE, TIME_POLICY> &) = delete;
+  void operator= (ACE_Task<ACE_SYNCH_USE, TIME_POLICY> const &) = delete;
+  ACE_Task (ACE_Task<ACE_SYNCH_USE, TIME_POLICY> const &) = delete;
   friend class ACE_Module<ACE_SYNCH_USE, TIME_POLICY>;
   friend class ACE_Module_Type;
 

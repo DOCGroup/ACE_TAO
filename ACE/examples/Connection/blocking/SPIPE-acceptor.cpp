@@ -126,7 +126,7 @@ IPC_Server::parse_args (int argc, ACE_TCHAR *argv[])
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("ut:r:"));
 
-  for (int c; (c = get_opt ()) != -1; )
+  for (int c {}; (c = get_opt ()) != -1; )
     {
       switch (c)
         {

@@ -25,6 +25,8 @@
 class Naming_Test
 {
 public:
+  Naming_Test &operator= (Naming_Test const &) = delete;
+  Naming_Test &operator= (Naming_Test &&) = delete;
   /// Execute the test code. @c root_context is the context to assume
   /// as the root for all tests operations.
   virtual ~Naming_Test () = default;
@@ -266,7 +268,7 @@ private:
 
   /// IOR of @c level1_context recorded during the run of part 1 of
   /// persistent test.
-  const ACE_TCHAR* ior_;
+  ACE_TCHAR const* ior_;
 };
 
 /**

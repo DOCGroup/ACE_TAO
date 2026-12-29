@@ -8,6 +8,9 @@ class foo_i : public virtual POA_foo
   char * foo_op (char const *inarg) override;
 
   char * base_op (char const *inarg) override;
+public:
+  foo_i &operator= (foo_i const &) = delete;
+  foo_i &operator= (foo_i &&) = delete;
 };
 
 class passer_i : public virtual POA_passer

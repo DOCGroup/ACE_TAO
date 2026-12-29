@@ -737,7 +737,7 @@ ACEXML_Parser::parse_element (bool is_root)
       return;
     }
   ACEXML_AttributesImpl attributes;
-  ACEXML_Char ch;
+  ACEXML_Char ch {};
   bool ns_flag {}; // Push only one namespace context onto the stack
                      // if there are multiple namespaces declared.
 

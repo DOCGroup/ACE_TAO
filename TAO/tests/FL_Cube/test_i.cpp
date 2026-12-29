@@ -86,7 +86,7 @@ Simple_Window::draw ()
 void
 Simple_Window::draw_cube ()
 {
-  const float ALPHA = 0.5;
+  float const ALPHA = 0.5;
 
     glBegin (GL_QUADS);
       glColor4f(0.0, 0.0, 1.0, ALPHA);

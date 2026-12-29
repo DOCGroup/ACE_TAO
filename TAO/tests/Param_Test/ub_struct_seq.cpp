@@ -70,7 +70,7 @@ Test_Struct_Sequence::init_parameters (Param_Test_ptr)
   this->in_.length (len);
   this->inout_->length (len);
   // now set each individual element
-  for (CORBA::ULong i = 0; i < this->in_.length (); ++i)
+  for (CORBA::ULong i {}; i < this->in_.length (); ++i)
     {
       // generate some arbitrary struct to be filled into the ith location in
       // the sequence
@@ -150,8 +150,8 @@ Test_Struct_Sequence::print_values ()
 }
 
 CORBA::Boolean
-Test_Struct_Sequence::compare (const Param_Test::StructSeq &s1,
-                               const Param_Test::StructSeq &s2)
+Test_Struct_Sequence::compare (Param_Test::StructSeq const &s1,
+                               Param_Test::StructSeq const &s2)
 {
   if (s1.maximum () != s2.maximum ())
   {
@@ -162,10 +162,10 @@ Test_Struct_Sequence::compare (const Param_Test::StructSeq &s1,
     return false;
   }
 
-  for (CORBA::ULong i=0; i < s1.length (); ++i)
+  for (CORBA::ULong i {}; i < s1.length (); ++i)
     {
-      const Param_Test::Fixed_Struct& vs1 = s1[i];
-      const Param_Test::Fixed_Struct& vs2 = s2[i];
+      Param_Test::Fixed_Struct const& vs1 = s1[i];
+      Param_Test::Fixed_Struct const& vs2 = s2[i];
 
       if (vs1.l != vs2.l
           || vs1.c != vs2.c
@@ -183,7 +183,7 @@ Test_Struct_Sequence::compare (const Param_Test::StructSeq &s1,
 }
 
 void
-Test_Struct_Sequence::print_sequence (const Param_Test::StructSeq &s)
+Test_Struct_Sequence::print_sequence (Param_Test::StructSeq const &s)
 {
   ACE_DEBUG ((LM_DEBUG,
               "maximum = %d\n"
@@ -191,9 +191,9 @@ Test_Struct_Sequence::print_sequence (const Param_Test::StructSeq &s)
               s.maximum (),
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
-  for (CORBA::ULong i=0; i < s.length (); ++i)
+  for (CORBA::ULong i {}; i < s.length (); ++i)
     {
-      const Param_Test::Fixed_Struct& vs = s[i];
+      Param_Test::Fixed_Struct const& vs = s[i];
 
       ACE_DEBUG ((LM_DEBUG,
                   "Element #%d\n"
@@ -272,7 +272,7 @@ Test_Unbounded_Struct_Sequence::init_parameters (Param_Test_ptr)
   this->inout_->length (len);
   // now set each individual element
 
-  for (CORBA::ULong i = 0; i < this->in_.length (); ++i)
+  for (CORBA::ULong i {}; i < this->in_.length (); ++i)
     {
       // generate some arbitrary string to be filled into the ith location in
       // the sequence
@@ -343,8 +343,8 @@ Test_Unbounded_Struct_Sequence::print_values ()
 }
 
 CORBA::Boolean
-Test_Unbounded_Struct_Sequence::compare (const Param_Test::PathSpec &s1,
-                                         const Param_Test::PathSpec &s2)
+Test_Unbounded_Struct_Sequence::compare (Param_Test::PathSpec const &s1,
+                                         Param_Test::PathSpec const &s2)
 {
   if (s1.maximum () != s2.maximum ())
   {
@@ -355,10 +355,10 @@ Test_Unbounded_Struct_Sequence::compare (const Param_Test::PathSpec &s1,
     return false;
   }
 
-  for (CORBA::ULong i=0; i < s1.length (); ++i)
+  for (CORBA::ULong i {}; i < s1.length (); ++i)
     {
-      const Param_Test::Step& vs1 = s1[i];
-      const Param_Test::Step& vs2 = s2[i];
+      Param_Test::Step const& vs1 = s1[i];
+      Param_Test::Step const& vs2 = s2[i];
 
       if (std::strcmp (vs1.name.id.in (), vs2.name.id.in ())
           || std::strcmp (vs1.name.kind.in (), vs2.name.kind.in ())
@@ -371,7 +371,7 @@ Test_Unbounded_Struct_Sequence::compare (const Param_Test::PathSpec &s1,
 }
 
 void
-Test_Unbounded_Struct_Sequence::print_sequence (const Param_Test::PathSpec &s)
+Test_Unbounded_Struct_Sequence::print_sequence (Param_Test::PathSpec const &s)
 {
   ACE_DEBUG ((LM_DEBUG,
               "maximum = %d\n"
@@ -379,9 +379,9 @@ Test_Unbounded_Struct_Sequence::print_sequence (const Param_Test::PathSpec &s)
               s.maximum (),
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
-  for (CORBA::ULong i=0; i < s.length (); ++i)
+  for (CORBA::ULong i {}; i < s.length (); ++i)
     {
-      const Param_Test::Step& vs = s[i];
+      Param_Test::Step const& vs = s[i];
 
       ACE_DEBUG ((LM_DEBUG,
                   "Element #%d\n"

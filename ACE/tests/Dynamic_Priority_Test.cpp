@@ -73,20 +73,20 @@ public:
 };
 
 // Order in which messages are sent.
-static const char send_order [] = "abcdefghijklmnop";
+static char const send_order [] = "abcdefghijklmnop";
 
 // Order in which messages are received with "FIFO prioritization"
 // (i.e., none)
 // Unused:  static const char FIFO_receipt_order [] = "abcdefghijklmnop";
 
 // Order in which messages are received with static prioritization.
-static const char static_receipt_order [] = "ponmlkjihgfedcba";
+static char const static_receipt_order [] = "ponmlkjihgfedcba";
 
 // Order in which messages are received with deadline prioritization.
-static const char deadline_receipt_order [] = "hgfedcbaponmlkji";
+static char const deadline_receipt_order [] = "hgfedcbaponmlkji";
 
 // Order in which messages are received with laxity prioritization.
-static const char laxity_receipt_order [] = "hfgedbcapnomljki";
+static char const laxity_receipt_order [] = "hfgedbcapnomljki";
 
 // Fast and slow execution time values (sec, usec), kept very small to
 // allow comparison of deadline, laxity, and static strategies across
@@ -95,12 +95,12 @@ static ACE_Time_Value const fast_execution (0, 1);
 static ACE_Time_Value const slow_execution (0, 2);
 
 // Make the queue be capable of being *very* large.
-static const long max_queue = LONG_MAX;
+static long const max_queue = LONG_MAX;
 
 #if defined (VXWORKS)
 // VxWorks Message Queue parameters.
-const int vx_max_queue = INT_MAX;
-const int vx_msg_size = 32;
+int const vx_max_queue = INT_MAX;
+int const vx_msg_size = 32;
 #endif /* defined (VXWORKS) */
 
 // Loading parameters (number of messages to push through queues) for

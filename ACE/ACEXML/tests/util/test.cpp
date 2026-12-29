@@ -7,8 +7,8 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Log_Msg.h"
 
-const int MAX_ITERATIONS = 100 * 1000;
-const int NUM_TEST_STRS = 6;
+int const MAX_ITERATIONS = 100 * 1000;
+int const NUM_TEST_STRS = 6;
 
 static bool is_escaped (ACEXML_String const &s)
 {

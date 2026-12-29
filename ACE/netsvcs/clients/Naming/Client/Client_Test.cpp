@@ -307,7 +307,7 @@ Client_Test::set_node_local ()
 }
 
 int
-Client_Test::set_host (const char *hostname, int port)
+Client_Test::set_host (char const *hostname, int port)
 {
   // Close down original name space
   NAMING_CONTEXT ()->close ();
@@ -321,9 +321,9 @@ Client_Test::set_host (const char *hostname, int port)
 }
 
 int
-Client_Test::bind (const char *key,
-                   const char *value,
-                   const char *type)
+Client_Test::bind (char const *key,
+                   char const *value,
+                   char const *type)
 {
   if (NAMING_CONTEXT ()->bind (key, value, type) != 0)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -335,7 +335,7 @@ Client_Test::bind (const char *key,
 }
 
 int
-Client_Test::unbind (const char *key)
+Client_Test::unbind (char const *key)
 {
   if (NAMING_CONTEXT ()->unbind (key) != 0)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -347,16 +347,16 @@ Client_Test::unbind (const char *key)
 }
 
 int
-Client_Test::rebind (const char *key,
-                     const char *value,
-                     const char *type)
+Client_Test::rebind (char const *key,
+                     char const *value,
+                     char const *type)
 {
   int const result = NAMING_CONTEXT ()->rebind (key, value, type );
   return result == 1 ? 0 : result;
 }
 
 int
-Client_Test::list_names (const char *pattern)
+Client_Test::list_names (char const *pattern)
 {
   ACE_PWSTRING_SET set;
 
@@ -382,7 +382,7 @@ Client_Test::list_names (const char *pattern)
 }
 
 int
-Client_Test::list_values (const char *pattern)
+Client_Test::list_values (char const *pattern)
 {
   ACE_PWSTRING_SET set;
 
@@ -408,7 +408,7 @@ Client_Test::list_values (const char *pattern)
 }
 
 int
-Client_Test::list_types (const char *pattern)
+Client_Test::list_types (char const *pattern)
 {
   ACE_PWSTRING_SET set;
 
@@ -434,7 +434,7 @@ Client_Test::list_types (const char *pattern)
 }
 
 int
-Client_Test::list_name_entries (const char *pattern)
+Client_Test::list_name_entries (char const *pattern)
 {
   ACE_BINDING_SET set;
 
@@ -469,7 +469,7 @@ Client_Test::list_name_entries (const char *pattern)
 }
 
 int
-Client_Test::list_value_entries (const char *pattern)
+Client_Test::list_value_entries (char const *pattern)
 {
   ACE_BINDING_SET set;
 
@@ -503,7 +503,7 @@ Client_Test::list_value_entries (const char *pattern)
 }
 
 int
-Client_Test::list_type_entries (const char *pattern)
+Client_Test::list_type_entries (char const *pattern)
 {
   ACE_BINDING_SET set;
 
@@ -537,7 +537,7 @@ Client_Test::list_type_entries (const char *pattern)
 }
 
 int
-Client_Test::find (const char *key)
+Client_Test::find (char const *key)
 {
   char *value {};
   char *type {};

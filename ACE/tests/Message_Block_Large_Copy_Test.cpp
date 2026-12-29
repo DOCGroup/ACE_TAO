@@ -13,7 +13,7 @@ run_duplicate_test (size_t const msg_block_count,
                     char const * block,
                     size_t const msg_block_size)
 {
-    size_t rc = 0;
+    size_t rc {};
 
     ACE_Message_Block* mb_top = new ACE_Message_Block ();
     ACE_Message_Block* mb = mb_top;
@@ -54,7 +54,7 @@ run_clone_test (size_t const msg_block_count,
                 char const * block,
                 size_t const msg_block_size)
 {
-    size_t rc = 0;
+    size_t rc {};
 
     ACE_Message_Block* mb_top = new ACE_Message_Block ();
     ACE_Message_Block* mb = mb_top;
@@ -93,7 +93,7 @@ run_clone_test (size_t const msg_block_count,
 int
 run_main (int , ACE_TCHAR *[])
 {
-  int rc = 0;
+  int rc {};
 
   ACE_START_TEST (ACE_TEXT ("Message_Block_Large_Copy_Test"));
   {

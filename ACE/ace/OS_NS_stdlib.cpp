@@ -438,7 +438,7 @@ ACE_OS::realpath (char const *file_name,
 
 #if !defined (ACE_LACKS_SYMLINKS)
   char expand_buf[PATH_MAX]; // Extra buffer needed to expand symbolic links
-  int nlinks = 0;
+  int nlinks {};
 #endif
 
   while (*file_name)
@@ -565,11 +565,11 @@ ACE_OS::realpath (char const *file_name,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSTOL)
 long
-ACE_OS::wcstol_emulation (const wchar_t *nptr,
+ACE_OS::wcstol_emulation (wchar_t const *nptr,
         wchar_t **endptr,
         int base)
 {
-  const wchar_t *s = nptr;
+  wchar_t const *s = nptr;
   unsigned long acc;
   int c;
   unsigned long cutoff;
@@ -647,11 +647,11 @@ ACE_OS::wcstol_emulation (const wchar_t *nptr,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSTOUL)
 unsigned long
-ACE_OS::wcstoul_emulation (const wchar_t *nptr,
+ACE_OS::wcstoul_emulation (wchar_t const *nptr,
          wchar_t **endptr,
          int base)
 {
-  const wchar_t *s = nptr;
+  wchar_t const *s = nptr;
   unsigned long acc;
   int c;
   unsigned long cutoff;
@@ -814,11 +814,11 @@ ACE_OS::strtoll_emulation (char const *nptr,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSTOLL)
 ACE_INT64
-ACE_OS::wcstoll_emulation (const wchar_t *nptr,
+ACE_OS::wcstoll_emulation (wchar_t const *nptr,
          wchar_t **endptr,
          int base)
 {
-  const wchar_t *s = nptr;
+  wchar_t const *s = nptr;
   ACE_UINT64 acc;
   int c;
   ACE_UINT64 cutoff;
@@ -982,11 +982,11 @@ ACE_OS::strtoull_emulation (char const *nptr,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSTOULL)
 ACE_UINT64
-ACE_OS::wcstoull_emulation (const wchar_t *nptr,
+ACE_OS::wcstoull_emulation (wchar_t const *nptr,
           wchar_t **endptr,
           int base)
 {
-  const wchar_t *s = nptr;
+  wchar_t const *s = nptr;
   ACE_UINT64 acc;
   int c;
   ACE_UINT64 cutoff;
@@ -1136,9 +1136,9 @@ ACE_OS::mkstemp_emulation (ACE_TCHAR * s)
 
   // @@ These nested loops may be ineffecient.  Improvements are
   //    welcome.
-  for (unsigned int i = 0; i < NUM_RETRIES; ++i)
+  for (unsigned int i {}; i < NUM_RETRIES; ++i)
     {
-      for (unsigned int n = 0; n < NUM_CHARS; ++n)
+      for (unsigned int n {}; n < NUM_CHARS; ++n)
         {
           ACE_TCHAR r;
 

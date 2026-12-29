@@ -22,6 +22,8 @@ protected:
   ACE_SOCK_Stream logging_peer_;
 
 public:
+  Logging_Handler &operator= (Logging_Handler const &) = delete;
+  Logging_Handler &operator= (Logging_Handler &&) = delete;
   // Initialization and termination methods.
   Logging_Handler (ACE_FILE_IO &log_file): log_file_ (log_file) {}
   Logging_Handler (ACE_FILE_IO &log_file,

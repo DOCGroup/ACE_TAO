@@ -79,7 +79,7 @@ Generator::gen_wstring (int max_length)
   return buf;
 }
 
-const Alt_Mapping::Fixed_Struct
+Alt_Mapping::Fixed_Struct const
 Generator::gen_fixed_struct ()
 {
   this->fixed_struct_.l = ACE_OS::rand ();

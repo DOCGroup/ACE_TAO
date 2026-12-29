@@ -18,7 +18,7 @@ static constexpr int MAX_ITERATIONS = 10;
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  const ACE_TCHAR *logger_host = argc > 1 ? argv[1] : LOGGER_HOST;
+  ACE_TCHAR const *logger_host = argc > 1 ? argv[1] : LOGGER_HOST;
   u_short logger_port  = argc > 2 ? ACE_OS::atoi (argv[2]) : LOGGER_PORT;
   int max_iterations = argc > 3 ? ACE_OS::atoi (argv[3]) : MAX_ITERATIONS;
 

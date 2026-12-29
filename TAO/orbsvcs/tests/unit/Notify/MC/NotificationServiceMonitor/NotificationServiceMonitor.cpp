@@ -41,7 +41,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
         }
 
       /// Index for several FOR loops below.
-      size_t i = 0;
+      size_t i {};
 
       for (i = 0; i < 10; ++i)
         {

@@ -97,7 +97,7 @@ ExitHandler::handle_close (ACE_HANDLE,
 static void
 worker (size_t iterations)
 {
-  for (size_t i = 0;
+  for (size_t i {};
        i <= iterations;
        ++i)
     if (i && (i % 100) == 0)

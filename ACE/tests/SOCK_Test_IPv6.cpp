@@ -30,7 +30,7 @@
 
 #if defined (ACE_HAS_IPV6)
 
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
 static ACE_THR_FUNC_RETURN
 client (void *arg)

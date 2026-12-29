@@ -109,7 +109,7 @@ TAO_DII_Arguments_Converter_Impl::dsi_convert_reply (
     TAO_ServerRequest & server_request,
     TAO_InputCDR & input)
 {
-  TAO::NamedValue_Argument * _ret_val
+  TAO::NamedValue_Argument * const _ret_val
     = static_cast<TAO::NamedValue_Argument *> (
         server_request.operation_details ()->args()[0]);
 

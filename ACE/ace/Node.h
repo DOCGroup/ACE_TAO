@@ -53,7 +53,7 @@ public:
 private:
   ACE_Node (T const &i, ACE_Node<T, C> *n);
   ACE_Node (ACE_Node<T, C> *n = nullptr, int = 0);
-  ACE_Node (const ACE_Node<T, C> &n);
+  ACE_Node (ACE_Node<T, C> const &n);
 
 private:
   /// Pointer to next element in the list of ACE_Nodes.

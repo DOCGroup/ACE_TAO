@@ -24,12 +24,12 @@ class Endpoint
 {
 public:
   Endpoint ();
-  Endpoint (const Endpoint &other);
-  Endpoint (const char *addr, EndpointRole role = ER_UNKNOWN);
-  void assign (const char *addr, EndpointRole role = ER_UNKNOWN);
-  Endpoint & operator = (const Endpoint &other);
-  bool operator == (const Endpoint &other) const;
-  bool operator < (const Endpoint &other) const;
+  Endpoint (Endpoint const &other);
+  Endpoint (char const *addr, EndpointRole role = ER_UNKNOWN);
+  void assign (char const *addr, EndpointRole role = ER_UNKNOWN);
+  Endpoint & operator = (Endpoint const &other);
+  bool operator == (Endpoint const &other) const;
+  bool operator < (Endpoint const &other) const;
   bool is_client () const;
 
   ACE_CString addr_;
@@ -42,8 +42,8 @@ public:
 class Transport
 {
 public:
-  Transport (const char *addr, bool is_client, size_t offset, const ACE_CString &time);
-  void close (size_t offset, const ACE_CString &time);
+  Transport (char const *addr, bool is_client, size_t offset, ACE_CString const &time);
+  void close (size_t offset, ACE_CString const &time);
 
   long handle_;
   Endpoint client_endpoint_;
@@ -62,20 +62,20 @@ class PeerProcess
 {
 public:
   static char *nextIdent(bool is_server);
-  PeerProcess (size_t offset, const ACE_CString &time, bool is_server);
+  PeerProcess (size_t offset, ACE_CString const &time, bool is_server);
 
   virtual ~PeerProcess ();
 
-  const char * id () const;
+  char const * id () const;
   void split_filename (char *buffer, size_t len) const;
 
   void set_owner (HostProcess *host);
   HostProcess *owner ();
 
   void match_hosts (Session *session);
-  void set_server_addr (const ACE_CString &addr);
-  const Endpoint &server_addr () const;
-  const Endpoint &last_client_addr () const;
+  void set_server_addr (ACE_CString const &addr);
+  Endpoint const &server_addr () const;
+  Endpoint const &last_client_addr () const;
 
   bool is_server () const;
   size_t offset () const;
@@ -84,14 +84,14 @@ public:
   Transport *last_transport ();
   Transport *find_transport (long handle);
 
-  bool match_local (const char *addr) const;
-  bool match_server_addr (const Endpoint &addr) const;
+  bool match_local (char const *addr) const;
+  bool match_server_addr (Endpoint const &addr) const;
 
   Invocation *new_invocation (size_t req_id, Thread *thr);
   Invocation *find_invocation (size_t req_id, long handle);
   Invocation *find_invocation_size (size_t len);
 
-  PeerObject *object_for(const char *oid, size_t len);
+  PeerObject *object_for(char const *oid, size_t len);
 
   virtual void dump_summary (ostream &strm);
   virtual void dump_object_detail (ostream &strm);

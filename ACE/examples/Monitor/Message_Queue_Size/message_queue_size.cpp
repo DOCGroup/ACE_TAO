@@ -29,7 +29,7 @@ public:
   int svc () override
   {
     /// Reconstruct the monitor's unique name using the queue's hex address.
-    const int nibbles = 2 * sizeof (ptrdiff_t);
+    int const nibbles = 2 * sizeof (ptrdiff_t);
     char buf[nibbles + 1];
     ACE_OS::sprintf (buf, "%p", this->addr_);
     buf[nibbles] = '\0';

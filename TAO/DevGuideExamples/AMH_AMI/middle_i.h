@@ -36,7 +36,7 @@ public:
   Middle_i &operator= (Middle_i const &) = delete;
   Middle_i &operator= (Middle_i &&) = delete;
 
-  char * get_the_answer (const char * question) override;
+  char * get_the_answer (char const * question) override;
 
 private:
   PortableServer::POA_var poa_;

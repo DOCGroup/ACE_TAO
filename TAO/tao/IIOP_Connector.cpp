@@ -48,6 +48,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IIOP_Connection_Handler_Array_Guard
 {
 public:
+  TAO_IIOP_Connection_Handler_Array_Guard &operator= (TAO_IIOP_Connection_Handler_Array_Guard const &) = delete;
+  TAO_IIOP_Connection_Handler_Array_Guard &operator= (TAO_IIOP_Connection_Handler_Array_Guard &&) = delete;
   TAO_IIOP_Connection_Handler_Array_Guard (TAO_IIOP_Connection_Handler **p, unsigned count);
   ~TAO_IIOP_Connection_Handler_Array_Guard ();
 
@@ -431,8 +433,8 @@ namespace TAO_IIOP
   class TList_Holder
   {
   public:
-    void operator= (const TList_Holder &) = delete;
-    TList_Holder (const TList_Holder &) = delete;
+    void operator= (TList_Holder const &) = delete;
+    TList_Holder (TList_Holder const &) = delete;
     TList_Holder (size_t count)
       : tlist_ (nullptr)
     {

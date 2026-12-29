@@ -9,7 +9,7 @@ TestAppBase::TestAppBase (char const *name)
 TestAppBase::~TestAppBase () = default;
 
 
-const char*
+char const*
 TestAppBase::name () const
 {
   return this->name_.c_str ();

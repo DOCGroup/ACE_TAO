@@ -13,8 +13,8 @@ const ACE_TCHAR *ior_output_file = ACE_TEXT ("test.ior");
 size_t number_of_servers = 300;
 size_t steps = 10;
 int n_threads = 10;
-std::unique_ptr<ACE_Barrier> barrier;
-CORBA::ORB_var orb;
+std::unique_ptr<ACE_Barrier> barrier {};
+CORBA::ORB_var orb {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

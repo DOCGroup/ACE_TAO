@@ -4,10 +4,10 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 
-const ACE_TCHAR *group_file = ACE_TEXT("group.ior");
-const ACE_TCHAR *group_ior = ACE_TEXT("file://group.ior");
+ACE_TCHAR const *group_file = ACE_TEXT("group.ior");
+ACE_TCHAR const *group_ior = ACE_TEXT("file://group.ior");
 
-const ACE_TCHAR *direct_obj_file = ACE_TEXT("direct_obj2.ior");
+ACE_TCHAR const *direct_obj_file = ACE_TEXT("direct_obj2.ior");
 
 int server_id = 1;
 int pong_delay = 0;
@@ -56,12 +56,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      const char *location1 = "MyLocation 1";
-      const char *location2 = "MyLocation 2";
-      const char *location3 = "MyLocation 3";
-      const char *location4 = "MyLocation 4";
-      const char *location5 = "MyLocation 5";
-      const char *location6 = "MyLocation 6";
+      char const *location1 = "MyLocation 1";
+      char const *location2 = "MyLocation 2";
+      char const *location3 = "MyLocation 3";
+      char const *location4 = "MyLocation 4";
+      char const *location5 = "MyLocation 5";
+      char const *location6 = "MyLocation 6";
 
       LB_server lb_server (argc, argv);
 
@@ -76,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else if (lb_server.get_object_group () == -1)
         return 1;
 
-      const char ** location = 0;
+      char const ** location = 0;
 
       switch (server_id)
       {

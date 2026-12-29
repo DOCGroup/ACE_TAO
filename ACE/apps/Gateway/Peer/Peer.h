@@ -204,6 +204,8 @@ template class ACE_Svc_Export ACE_Connector<Peer_Handler, ACE_SOCK_CONNECTOR>;
 class ACE_Svc_Export Peer_Connector : public ACE_Connector<Peer_Handler, ACE_SOCK_CONNECTOR>
 {
 public:
+  Peer_Connector &operator= (Peer_Connector const &) = delete;
+  Peer_Connector &operator= (Peer_Connector &&) = delete;
   /**
    * Initialize the @c Peer_Connector.
    * @note The arguments are
@@ -233,6 +235,8 @@ private:
 class ACE_Svc_Export Peer_Factory : public ACE_Service_Object
 {
 public:
+  Peer_Factory &operator= (Peer_Factory const &) = delete;
+  Peer_Factory &operator= (Peer_Factory &&) = delete;
   // = Dynamic initialization and termination hooks from <ACE_Service_Object>.
 
   /// Initialize the acceptor and connector.

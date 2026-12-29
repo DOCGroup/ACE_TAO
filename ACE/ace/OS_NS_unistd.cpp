@@ -58,13 +58,13 @@ ACE_OS::argv_to_string (int argc,
     return 0;
   }
 
-  size_t buf_len = 0;
+  size_t buf_len {};
 
   // Determine the length of the buffer.
 
   ACE_TCHAR **argv_p = argv;
 
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       // Account for environment variables.
       if (substitute_env_args
@@ -201,7 +201,7 @@ ACE_OS::argv_to_string (int argc,
   buf[0] = ACE_TEXT ('\0');
   ACE_TCHAR *end = buf;
 
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       end = ACE_OS::strecpy (end, argv_p[i]);
       if (argv_p[i] != argv[i])
@@ -404,7 +404,7 @@ ACE_OS::num_processors ()
 #elif defined (_SC_NPROCESSORS_CONF)
   return ::sysconf (_SC_NPROCESSORS_CONF);
 #elif defined (ACE_HAS_SYSCTL)
-  int num_processors = 0;
+  int num_processors {};
   int mib[2] = { CTL_HW, HW_NCPU };
   size_t len = sizeof (num_processors);
   if (::sysctl (mib, 2, &num_processors, &len, 0, 0) != -1)
@@ -428,7 +428,7 @@ ACE_OS::num_processors_online ()
 #if defined (ACE_WIN32)
   SYSTEM_INFO sys_info;
   ::GetSystemInfo (&sys_info);
-  long active_processors = 0;
+  long active_processors {};
   DWORD_PTR mask = sys_info.dwActiveProcessorMask;
   while (mask != 0)
     {
@@ -440,12 +440,12 @@ ACE_OS::num_processors_online ()
     }
   return active_processors;
 #elif defined (ACE_HAS_VXCPULIB)
-  long num_cpu = 0;
+  long num_cpu {};
   cpuset_t cpuset;
   CPUSET_ZERO (cpuset);
   cpuset = vxCpuEnabledGet();
   unsigned int const maxcpu = vxCpuConfiguredGet();
-  for (unsigned int i =0; i < maxcpu; ++i)
+  for (unsigned int i {}; i < maxcpu; ++i)
     {
       if (CPUSET_ISSET (cpuset, i))
         {
@@ -480,7 +480,7 @@ ACE_OS::read_n (ACE_HANDLE handle,
 {
   size_t temp {};
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
-  ssize_t n = 0;
+  ssize_t n {};
 
   for (bytes_transferred = 0;
        bytes_transferred < len;
@@ -511,7 +511,7 @@ ACE_OS::pread (ACE_HANDLE handle,
   ACE_OS_GUARD
 
   // Remember the original file pointer position
-  LONG original_high_position = 0;
+  LONG original_high_position {};
   DWORD original_low_position = ::SetFilePointer (handle,
                                                   0,
                                                   &original_high_position,
@@ -659,7 +659,7 @@ ACE_OS::pwrite (ACE_HANDLE handle,
   ACE_OS_GUARD
 
   // Remember the original file pointer position
-  LONG original_high_position = 0;
+  LONG original_high_position {};
   DWORD original_low_position = ::SetFilePointer (handle,
                                                   0,
                                                   &original_high_position,
@@ -886,7 +886,7 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
 
   ACE_TCHAR *ptr = buf;
 
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       // Skip whitespace..
       while (ACE_OS::ace_isspace (*ptr))

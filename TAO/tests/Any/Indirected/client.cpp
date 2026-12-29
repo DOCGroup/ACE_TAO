@@ -24,12 +24,12 @@ recursive_union_test ()
     CORBA::Any the_any, the_out_any;
 
     static CORBA::Short const test_short = 23901;
-    Test::RecursiveUnion3 foo3;
+    Test::RecursiveUnion3 foo3 {};
     foo3.a (test_short);
 
     the_any <<= foo3;
 
-    TAO_OutputCDR out;
+    TAO_OutputCDR out {};
 
     out << the_any;
 
@@ -75,18 +75,18 @@ recursive_union_test ()
   ACE_DEBUG ((LM_INFO,
               "* Marshaling -> demarshaling with external reference\n"));
   {
-    CORBA::TypeCode_var tc;
+    CORBA::TypeCode_var tc {};
 
     {
-      CORBA::Any the_any, the_out_any;
+      CORBA::Any the_any {}, the_out_any {};
 
       static CORBA::Short const test_short = 23901;
-      Test::RecursiveUnion3 foo3;
+      Test::RecursiveUnion3 foo3 {};
       foo3.a (test_short);
 
       the_any <<= foo3;
 
-      TAO_OutputCDR out;
+      TAO_OutputCDR out {};
 
       out << the_any;
 
@@ -148,15 +148,15 @@ recursive_union_test ()
   ACE_DEBUG ((LM_INFO,
               "* Marshaling -> demarshaling -> marshaling -> demarshaling\n"));
   {
-    CORBA::Any the_any, the_out_any, the_out_any2;
+    CORBA::Any the_any {}, the_out_any {}, the_out_any2 {};
 
     static CORBA::Short const test_short = 23901;
-    Test::RecursiveUnion3 foo3;
+    Test::RecursiveUnion3 foo3 {};
     foo3.a (test_short);
 
     the_any <<= foo3;
 
-    TAO_OutputCDR out;
+    TAO_OutputCDR out {};
 
     out << the_any;
 
@@ -192,7 +192,7 @@ recursive_union_test ()
                     "> Extracted any\n"));
       }
 
-    TAO_OutputCDR out2;
+    TAO_OutputCDR out2 {};
 
     out2 << the_out_any;
 

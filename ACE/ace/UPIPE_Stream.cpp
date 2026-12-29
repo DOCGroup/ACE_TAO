@@ -122,7 +122,7 @@ ACE_UPIPE_Stream::recv (char *buffer,
 {
   ACE_TRACE ("ACE_UPIPE_Stream::recv");
   // Index in buffer.
-  size_t bytes_read = 0;
+  size_t bytes_read {};
 
   while (bytes_read < n)
     if (this->mb_last_ != nullptr)
@@ -181,7 +181,7 @@ ACE_UPIPE_Stream::send_n (char const *buf,
   ACE_TRACE ("ACE_UPIPE_Stream::send_n");
 
   size_t bytes_written;
-  ssize_t len = 0;
+  ssize_t len {};
 
   for (bytes_written = 0; bytes_written < n; bytes_written += len)
     {
@@ -205,7 +205,7 @@ ACE_UPIPE_Stream::recv_n (char *buf,
 {
   ACE_TRACE ("ACE_UPIPE_Stream::recv_n");
   size_t bytes_read;
-  ssize_t len = 0;
+  ssize_t len {};
 
   for (bytes_read = 0; bytes_read < n; bytes_read += len)
     {

@@ -178,7 +178,7 @@ test_connect (ACE_Reactor &reactor,
 void
 test (ACE_Reactor_Impl *impl)
 {
-  size_t const nr_names = sizeof hosts / sizeof (char *);
+  size_t const nr_names = std::size (hosts);
   ACE_INET_Addr *addresses = new ACE_INET_Addr[nr_names];
   number_of_connections = 0;
 

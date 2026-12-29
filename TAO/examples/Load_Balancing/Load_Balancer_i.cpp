@@ -8,7 +8,7 @@
 #include "ace/OS_NS_time.h"
 
 void
-Object_Group_Factory_i::remove_group (const ACE_CString &id,
+Object_Group_Factory_i::remove_group (ACE_CString const &id,
                                       bool random)
 {
   // Remove the entry from the appropriate map of groups.

@@ -52,6 +52,9 @@ protected:
 private:
   /// This mutex protects the @c build_tree method from reentrance.
   static ACE_SYNCH_MUTEX parserMutex__;
+public:
+  ETCL_Interpreter &operator= (ETCL_Interpreter const &) = delete;
+  ETCL_Interpreter &operator= (ETCL_Interpreter &&) = delete;
 };
 
 /// Functions we need for parsing.

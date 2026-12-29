@@ -30,6 +30,8 @@ namespace TAO
       : public ACE_Service_Object
     {
     public:
+      Current_Loader &operator= (Current_Loader const &) = delete;
+      Current_Loader &operator= (Current_Loader &&) = delete;
       /// Initializes object when dynamic linking occurs.
       int init (int argc, ACE_TCHAR *argv[]) override;
 

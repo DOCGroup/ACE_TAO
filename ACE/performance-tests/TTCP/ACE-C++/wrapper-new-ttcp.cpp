@@ -217,7 +217,7 @@ int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   ACE_SOCK_Stream connection_stream;
-  int c;
+  int c {};
 
   printf("HZ = %d\n", HZ);
   if (argc < 2)
@@ -466,7 +466,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                            "ttcp"),
                           -1);
 
-      long ack;
+      long ack {};
       int send_result;
       while (nbuf--)
         {

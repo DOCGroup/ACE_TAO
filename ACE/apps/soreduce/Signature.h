@@ -38,7 +38,7 @@ public:
   void used ();
   int used_count() const;
 
-  const ACE_CString &name() const;
+  ACE_CString const &name() const;
 
   Signature *dup();
   void release();

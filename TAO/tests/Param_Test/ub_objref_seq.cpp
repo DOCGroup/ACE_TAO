@@ -82,7 +82,7 @@ Test_ObjRef_Sequence::init_parameters (Param_Test_ptr objref)
       this->in_.length (len);
       // now set each individual element
 
-      for (CORBA::ULong i = 0; i < this->in_.length (); ++i)
+      for (CORBA::ULong i {}; i < this->in_.length (); ++i)
         {
           // generate some arbitrary string to be filled into the ith location in
           // the sequence
@@ -188,8 +188,8 @@ Test_ObjRef_Sequence::print_values ()
 }
 
 CORBA::Boolean
-Test_ObjRef_Sequence::compare (const Param_Test::Coffee_Mix &s1,
-                               const Param_Test::Coffee_Mix &s2)
+Test_ObjRef_Sequence::compare (Param_Test::Coffee_Mix const &s1,
+                               Param_Test::Coffee_Mix const &s2)
 {
   try
     {
@@ -202,7 +202,7 @@ Test_ObjRef_Sequence::compare (const Param_Test::Coffee_Mix &s1,
           return false;
         }
 
-      for (CORBA::ULong i=0; i < s1.length (); ++i)
+      for (CORBA::ULong i {}; i < s1.length (); ++i)
         {
           Coffee_ptr vs1 = s1[i];
           Coffee_ptr vs2 = s2[i];
@@ -241,7 +241,7 @@ Test_ObjRef_Sequence::compare (const Param_Test::Coffee_Mix &s1,
 }
 
 void
-Test_ObjRef_Sequence::print_sequence (const Param_Test::Coffee_Mix &s)
+Test_ObjRef_Sequence::print_sequence (Param_Test::Coffee_Mix const &s)
 {
   ACE_DEBUG ((LM_DEBUG,
               "maximum = %d\n"
@@ -249,7 +249,7 @@ Test_ObjRef_Sequence::print_sequence (const Param_Test::Coffee_Mix &s)
               s.maximum (),
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
-  for (CORBA::ULong i=0; i < s.length (); ++i)
+  for (CORBA::ULong i {}; i < s.length (); ++i)
     {
       Coffee_ptr c = s[i];
       if (CORBA::is_nil (c))

@@ -21,7 +21,7 @@ ACE_ARGV_Queue_Entry_T<CHAR_TYPE>::ACE_ARGV_Queue_Entry_T (CHAR_TYPE const *arg,
 }
 
 template <typename CHAR_TYPE> ACE_INLINE
-ACE_ARGV_Queue_Entry_T<CHAR_TYPE>::ACE_ARGV_Queue_Entry_T (const ACE_ARGV_Queue_Entry_T<CHAR_TYPE> &entry)
+ACE_ARGV_Queue_Entry_T<CHAR_TYPE>::ACE_ARGV_Queue_Entry_T (ACE_ARGV_Queue_Entry_T<CHAR_TYPE> const &entry)
   : arg_(entry.arg_),
     quote_arg_(entry.quote_arg_)
 {
@@ -53,7 +53,7 @@ ACE_ARGV_T<CHAR_TYPE>::buf ()
       this->create_buf_from_queue ();
     }
 
-  return (const CHAR_TYPE *) this->buf_;
+  return (CHAR_TYPE const *) this->buf_;
 }
 
 /// Return the arguments in an entry-per-argument array
@@ -96,7 +96,7 @@ ACE_ARGV_T<CHAR_TYPE>::operator[] (size_t i)
       return nullptr;
     }
 
-  return (const CHAR_TYPE *) this->argv ()[i];
+  return (CHAR_TYPE const *) this->argv ()[i];
 }
 
 // Close versioned namespace, if enabled by the user.

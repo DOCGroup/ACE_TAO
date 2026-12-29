@@ -59,9 +59,9 @@ Quoter_Stock_Factory_i::load_stock_objects (
   }
 
   while (!cin.eof () && cin.peek () != EOF) {
-    const int max_symbol_length = 8;
+    int const max_symbol_length = 8;
     char symbol[max_symbol_length];
-    const int max_full_name_length = 64;
+    int const max_full_name_length = 64;
     char full_name[max_full_name_length];
     double price {};
 

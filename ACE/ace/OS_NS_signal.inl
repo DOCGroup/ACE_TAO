@@ -29,7 +29,7 @@ kill (pid_t pid, int signum)
 }
 
 ACE_INLINE int
-pthread_sigmask (int how, const sigset_t *nsp, sigset_t *osp)
+pthread_sigmask (int how, sigset_t const *nsp, sigset_t *osp)
 {
 #if defined (ACE_HAS_PTHREADS) && !defined (ACE_LACKS_PTHREAD_SIGMASK)
   int result;
@@ -228,7 +228,7 @@ signal (int signum, ACE_SignalHandler func)
 }
 
 ACE_INLINE int
-sigprocmask (int how, const sigset_t *nsp, sigset_t *osp)
+sigprocmask (int how, sigset_t const *nsp, sigset_t *osp)
 {
 #if defined (ACE_LACKS_SIGSET) || defined (ACE_LACKS_SIGSET_DEFINITIONS) || defined (ACE_LACKS_SIGPROCMASK)
   ACE_UNUSED_ARG (how);
@@ -241,7 +241,7 @@ sigprocmask (int how, const sigset_t *nsp, sigset_t *osp)
 }
 
 ACE_INLINE int
-sigsuspend (const sigset_t *s)
+sigsuspend (sigset_t const *s)
 {
 #if defined (ACE_HAS_SIGSUSPEND)
   sigset_t sigset;
@@ -259,7 +259,7 @@ sigsuspend (const sigset_t *s)
 }
 
 ACE_INLINE int
-raise (const int signum)
+raise (int const signum)
 {
 #if defined (ACE_LACKS_RAISE)
   ACE_UNUSED_ARG (signum);
