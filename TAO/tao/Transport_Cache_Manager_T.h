@@ -260,7 +260,7 @@ namespace TAO
 
 #if !defined(ACE_LACKS_QSORT)
     /// Used by qsort
-    static int cpscmp(const void* a, const void* b);
+    static int cpscmp(void const* a, void const* b);
 #endif
 
     using DESCRIPTOR_SET = HASH_MAP_ENTRY**;

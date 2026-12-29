@@ -23,7 +23,7 @@
 
 #if defined (ACE_HAS_THREADS) && !defined ACE_LACKS_ACCEPT
 
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
 // Number of client (user) threads
 static int opt_nconnections = 5;
@@ -395,7 +395,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   ACE_Profile_Timer timer;
   timer.start ();
-  const int status =
+  int const status =
     ACE_Reactor::instance ()->run_reactor_event_loop (run_limit);
   timer.stop ();
 

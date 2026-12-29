@@ -41,6 +41,8 @@ template <class ENTRY>
 class File_Parser
 {
 public:
+  File_Parser &operator= (File_Parser const &) = delete;
+  File_Parser &operator= (File_Parser &&) = delete;
   virtual ~File_Parser ();
 
   // Open or close the configured input file.

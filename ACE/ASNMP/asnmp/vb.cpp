@@ -52,7 +52,7 @@ Vb::Vb( Oid const &oid):  output_(0), iv_vb_oid_(oid), iv_vb_value_(0),
 }
 
 //---------------[ Vb::Vb( const Oid &oid, const SmiSyntax &val) ]-------
-Vb::Vb( Oid const &oid, SnmpSyntax const &val, const SmiUINT32 status):
+Vb::Vb( Oid const &oid, SnmpSyntax const &val, SmiUINT32 const status):
   output_(0), iv_vb_oid_(oid), iv_vb_value_(0), exception_status_(status)
 {
   // iv_vb_value_ = recast_smi_object(val);  // allocate and construct object
@@ -371,7 +371,7 @@ char const *Vb::to_string ()
 }
 
 /// Set the exception status.
-void set_exception_status( Vb *vb, const SmiUINT32 status)
+void set_exception_status( Vb *vb, SmiUINT32 const status)
 {
    vb->exception_status_ = status;
 }

@@ -72,7 +72,7 @@ loadNotify(ACE_Service_Config & service_config)
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("got EventChannelFactory\n")));
 
     // create an event channel
-    CosNotifyChannelAdmin::ChannelID id;
+    CosNotifyChannelAdmin::ChannelID id {};
 
     CosNotification::QoSProperties initialQos;
     CosNotification::AdminProperties initialAdmin;

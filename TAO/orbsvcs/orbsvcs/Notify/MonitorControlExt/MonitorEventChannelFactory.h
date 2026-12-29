@@ -27,6 +27,8 @@ class TAO_Notify_MC_Ext_Export TAO_MonitorEventChannelFactory
     public virtual POA_NotifyMonitoringExt::EventChannelFactory
 {
 public:
+  TAO_MonitorEventChannelFactory& operator= (TAO_MonitorEventChannelFactory const&) = delete;
+  TAO_MonitorEventChannelFactory& operator= (TAO_MonitorEventChannelFactory&&) = delete;
   /// Construct a named event channel factory and associate various
   /// statistic objects with it in the statistic registry
   TAO_MonitorEventChannelFactory (char const* name);

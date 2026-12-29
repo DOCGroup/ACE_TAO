@@ -35,7 +35,7 @@ struct mif_scheduler_traits
 
   struct Guid_Hash
   {
-    u_long operator () (const Guid_t& guid)
+    u_long operator () (Guid_t const& guid)
     {
       return guid;
     }

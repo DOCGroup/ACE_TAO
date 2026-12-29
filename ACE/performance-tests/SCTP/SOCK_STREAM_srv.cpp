@@ -49,6 +49,8 @@ using Stream_Ptr = std::unique_ptr<ACE_SOCK_Stream, Stream_Deleter>;
 // Own the connection until setup fails or the worker finishes.
 struct ArgStruct
 {
+  ArgStruct &operator= (ArgStruct const &) = delete;
+  ArgStruct &operator= (ArgStruct &&) = delete;
   Stream_Ptr stream;
   ACE_CDR::ULong numIters {};
 };

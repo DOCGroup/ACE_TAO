@@ -185,7 +185,7 @@ LB_server::remove_basic_member ()
 
       location[0].id = CORBA::string_dup ("MyLocation 1");
 
-      const char *loc = "MyLocation 1";
+      char const *loc = "MyLocation 1";
 
       this->lm_->remove_member (this->basic_object_group_.in (),
                                 location);
@@ -211,7 +211,7 @@ LB_server::remove_simple_member ()
 
       location[0].id = CORBA::string_dup ("MyLocation 1");
 
-      const char *loc = "MyLocation 1";
+      char const *loc = "MyLocation 1";
 
       this->lm_->remove_member (this->simple_object_group_.in (),
                                 location);
@@ -228,7 +228,7 @@ LB_server::remove_simple_member ()
 }
 
 int
-LB_server::register_basic_servant (Basic *servant, const char *loc)
+LB_server::register_basic_servant (Basic *servant, char const *loc)
 {
   try
     {
@@ -259,7 +259,7 @@ LB_server::register_basic_servant (Basic *servant, const char *loc)
 }
 
 int
-LB_server::register_simple_servant (Simple *servant, const char *loc)
+LB_server::register_simple_servant (Simple *servant, char const *loc)
 {
   try
     {

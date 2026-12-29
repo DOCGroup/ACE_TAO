@@ -49,17 +49,17 @@ public:
   void   t_flags (long flag);
   long   t_flags ();
 
-  void   supplier_port (const ACE_TCHAR *port);
-  const ACE_TCHAR  *supplier_port ();
+  void   supplier_port (ACE_TCHAR const *port);
+  ACE_TCHAR const  *supplier_port ();
 
-  void   consumer_port (const ACE_TCHAR *port);
-  const ACE_TCHAR  *consumer_port ();
+  void   consumer_port (ACE_TCHAR const *port);
+  ACE_TCHAR const  *consumer_port ();
 
-  void   supplier_file (const ACE_TCHAR *file);
-  const ACE_TCHAR  *supplier_file ();
+  void   supplier_file (ACE_TCHAR const *file);
+  ACE_TCHAR const  *supplier_file ();
 
-  void   consumer_file (const ACE_TCHAR *file);
-  const ACE_TCHAR  *consumer_file ();
+  void   consumer_file (ACE_TCHAR const *file);
+  ACE_TCHAR const  *consumer_file ();
 
   int    debug ();
   int    verbose ();
@@ -78,10 +78,10 @@ private:
   size_t        iterations_;            // Number of iterations to run the test program.
   int           debugging_;             // Extra debugging info.
   int           verbosity_;             // Extra verbose messages.
-  const ACE_TCHAR *consumer_port_;      // Port that the Consumer_Router is using.
-  const ACE_TCHAR *supplier_port_;      // Port that the Supplier_Router is using.
-  const ACE_TCHAR *consumer_file_;      // file that the Consumer_Router is using.
-  const ACE_TCHAR *supplier_file_;      // file that the Supplier_Router is using.
+  ACE_TCHAR const *consumer_port_;      // Port that the Consumer_Router is using.
+  ACE_TCHAR const *supplier_port_;      // Port that the Supplier_Router is using.
+  ACE_TCHAR const *consumer_file_;      // file that the Consumer_Router is using.
+  ACE_TCHAR const *supplier_file_;      // file that the Supplier_Router is using.
 };
 
 extern Options options;

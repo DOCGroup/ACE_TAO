@@ -81,7 +81,7 @@ namespace ACE
               friend class ACE_Singleton<Context, ACE_SYNCH::MUTEX>;
 
               //Context ();
-              Context (const Context&);
+              Context (Context const&);
 
               ACE_SSL_Context* ssl_ctx_;
               std::unique_ptr<ACE_SSL_Context> alloc_safe;

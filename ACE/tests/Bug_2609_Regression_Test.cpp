@@ -108,7 +108,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_2609_Regression_Test"));
 
-  int status = 0;
+  int status {};
 
 #if defined (ACE_HAS_THREADS) && !defined ACE_LACKS_ACCEPT
 

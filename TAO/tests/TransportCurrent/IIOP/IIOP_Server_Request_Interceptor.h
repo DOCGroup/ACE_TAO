@@ -97,12 +97,12 @@ namespace Test
         , host_ (host)
       {};
 
-      bool operator== (const struct EP &ep) const
+      bool operator== (struct EP const &ep) const
       {
         return (this->port_ == ep.port_) &&
           (std::strcmp (this->host_.in (), ep.host_.in ()) == 0);
       };
-      bool operator!= (const struct EP &ep) const
+      bool operator!= (struct EP const &ep) const
       {
         return !(this->operator== (ep));
       };

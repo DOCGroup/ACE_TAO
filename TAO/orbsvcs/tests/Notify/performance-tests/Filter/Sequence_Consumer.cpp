@@ -13,7 +13,7 @@
 
 // Data Section
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://supplier.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
 static CORBA::Boolean filter {};
 static unsigned int consumers = 2;
 static unsigned int batch_size = 10;
@@ -26,6 +26,8 @@ static unsigned int expected = 100;  // 100 sets of 10
 class Consumer_Client : public Notify_Test_Client
 {
 public:
+  Consumer_Client& operator= (Consumer_Client const&) = delete;
+  Consumer_Client& operator= (Consumer_Client&&) = delete;
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 

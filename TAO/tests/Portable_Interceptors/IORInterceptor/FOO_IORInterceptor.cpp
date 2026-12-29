@@ -45,7 +45,7 @@ FOO_IORInterceptor::establish_components (
   CORBA::ULong const maximum   = encoded_data->maximum ();
   CORBA::ULong const length = encoded_data->length ();
   CORBA::Octet * buffer  = encoded_data->get_buffer ();
-  const CORBA::Boolean release = 0;  // OctetSeq retains ownership.
+  CORBA::Boolean const release = 0;  // OctetSeq retains ownership.
 
   ACE_ASSERT (maximum > 1);  // Sanity check.
   ACE_ASSERT (length > 1);   // Sanity check.

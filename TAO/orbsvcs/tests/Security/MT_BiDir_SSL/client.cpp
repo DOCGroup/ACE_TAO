@@ -5,7 +5,7 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "Client_Task.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

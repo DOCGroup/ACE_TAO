@@ -166,13 +166,13 @@ Oid& Oid::operator=( Oid const &oid)
   if ( oid.smival.value.oid.len == 0)
      return *this;
 
-  const SmiLPOID srcOid = (SmiLPOID) &(oid.smival.value.oid);
+  SmiLPOID const srcOid = (SmiLPOID) &(oid.smival.value.oid);
   init_value(srcOid, oid.smival.value.oid.len);
   return *this;
 }
 
 /// Initialize this OID from another raw OID value.
-void Oid::init_value(const SmiLPOID srcOid, size_t len)
+void Oid::init_value(SmiLPOID const srcOid, size_t len)
 {
   // allocate some memory for the oid
   ACE_NEW(smival.value.oid.ptr, SmiUINT32[ len]);
@@ -370,7 +370,7 @@ void Oid::set_null() {
 // free up existing oid
 // make a new oid from string
 // delete allocated space
-Oid& Oid::operator+=( const unsigned long i)
+Oid& Oid::operator+=( unsigned long const i)
 {
   unsigned long n = (smival.value.oid.len * SNMPCHARSIZE)
     + ( smival.value.oid.len -1) + 1 + 4;
@@ -403,7 +403,7 @@ Oid& Oid::operator+=( const unsigned long i)
     }
   }
   else {
-    init_value((const unsigned long *)&i, (size_t)1);
+    init_value((unsigned long const *)&i, (size_t)1);
   }
 
   return *this;
@@ -594,7 +594,7 @@ int Oid::OidCopy( SmiLPOID srcOid, SmiLPOID dstOid, size_t& how_many_bytes)
 
 /// Compare the requested number of leftmost sub-identifiers.
 /// Returns 0 when equal, -1 when this OID is less, and 1 when greater.
-int Oid::left_comparison( const unsigned long n, Oid const &o) const
+int Oid::left_comparison( unsigned long const n, Oid const &o) const
 {
   unsigned long z;
   unsigned long len = n;

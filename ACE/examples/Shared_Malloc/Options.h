@@ -24,8 +24,8 @@ public:
   // Parse the arguments.
 
   // = Accessor methods.
-  const char *program_name ();
-  const char *slave_name ();
+  char const *program_name ();
+  char const *slave_name ();
   int debug ();
   int exec_slave ();
   size_t iteration_count ();

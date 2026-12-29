@@ -127,7 +127,7 @@ RTCP_BYE_Packet::RTCP_BYE_Packet(ACE_UINT32 *ssrc_list,
 RTCP_BYE_Packet::RTCP_BYE_Packet(char* buffer, int *len)
                  : RTCP_Packet(buffer)
 {
-  unsigned int index = 0;
+  unsigned int index {};
   unsigned int j;
 
   // The common part of the header is initialized in the parent.
@@ -200,7 +200,7 @@ RTCP_BYE_Packet::ssrc_list(ACE_UINT32 **ssrc_list, unsigned char &length)
 char const *
 RTCP_BYE_Packet::reason ()
 {
-  ACE_CString reason = (const char *)this->reason_;
+  ACE_CString reason = (char const *)this->reason_;
 
   return reason.c_str();
 }
@@ -294,7 +294,7 @@ RTCP_RR_Packet::RTCP_RR_Packet (char* buffer,
                                 int *len)
   :RTCP_Packet (buffer)
 {
-  unsigned int i = 0;
+  unsigned int i {};
   RR_Block *local_block_ptr = nullptr;
 
   this->rr_ = 0;
@@ -997,7 +997,7 @@ RTCP_SR_Packet::RTCP_SR_Packet (char* buffer,
                                 int *len)
                 : RTCP_Packet (buffer)
 {
-  unsigned int i = 0;
+  unsigned int i {};
   RR_Block *local_block_ptr = nullptr;
 
   this->rr_ = 0;
@@ -1081,7 +1081,7 @@ unsigned int RTCP_SR_Packet::packet_size ()
 
 void RTCP_SR_Packet::build_packet()
 {
-  int index = 0;
+  int index {};
   RR_Block *local_block_ptr;
 
   if (this->packet_data_)

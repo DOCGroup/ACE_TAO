@@ -3,8 +3,8 @@
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("middle.ior");
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT("middle.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int niterations = 10;
 
 int

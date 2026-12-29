@@ -81,7 +81,7 @@ TAO249_ServerRequest_Interceptor::receive_request (
           }
       }
   }
-catch (const CORBA::Exception& ex)
+catch (CORBA::Exception const& ex)
   {
     ACE_DEBUG ((LM_ERROR, "Unexpected (non regression) error - test failed\n"));
     ex._tao_print_exception (

@@ -14,6 +14,8 @@
 class Widget_Part
 {
 public:
+  Widget_Part &operator= (Widget_Part const &) = delete;
+  Widget_Part &operator= (Widget_Part &&) = delete;
   virtual ~Widget_Part ();
 
   /// Ask the part to print information about itself.

@@ -59,7 +59,7 @@ int testIterator()
   ACE_CString s1 ("Hello, World");
 
   // Use the advance () method to count number of characters.
-  size_t count = 0;
+  size_t count {};
   for (ACE_CString::ITERATOR iter (s1); !iter.done (); iter.advance ())
     {
       ++ count;
@@ -118,7 +118,7 @@ int testConstIterator()
   ACE_CString const s1 ("Hello, World");
 
   // Use the advance () method to count number of characters.
-  size_t count = 0;
+  size_t count {};
   for (ACE_CString::CONST_ITERATOR iter (s1); !iter.done (); iter.advance ())
     {
       ++count;
@@ -224,7 +224,7 @@ run_main (int, ACE_TCHAR *[])
     char const single_character = 'z';
     ACE_CString const single_character_string (single_character);
 
-    ACE_CString empty_string;
+    ACE_CString const empty_string;
     ACE_CString const zero_size_string (s1.c_str (), 0, nullptr, true);
 
     if (ACE_CString::npos == 0)
@@ -551,7 +551,7 @@ run_main (int, ACE_TCHAR *[])
     ACE_WCHAR_T const single_character = 'z';
     ACE_NS_WString const single_character_string (single_character);
 
-    ACE_NS_WString empty_string;
+    ACE_NS_WString const empty_string;
     ACE_NS_WString const zero_size_string (s1.c_str (), 0, nullptr);
 
     // Not equal comparisons. Error if they are equal

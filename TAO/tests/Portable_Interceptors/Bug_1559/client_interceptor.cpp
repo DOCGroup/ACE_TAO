@@ -6,9 +6,9 @@
 #include <cstring>
 
 const IOP::ServiceId service_id = 0xdeadbeef;
-const char *request_msg = "REQUEST message";
-const char *reply_msg = "REPLY message";
-const char *forward_msg = "FORWARD message";
+char const *request_msg = "REQUEST message";
+char const *reply_msg = "REPLY message";
+char const *forward_msg = "FORWARD message";
 int send_request_count {};
 int exception_count {};
 
@@ -101,8 +101,8 @@ Echo_Client_Request_Interceptor::send_request (
       IOP::ServiceContext_var const sc2 =
         ri->get_request_service_context (::service_id);
 
-      const char *buf2 =
-        reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
+      char const *buf2 =
+        reinterpret_cast<char const *> (sc2->context_data.get_buffer ());
 
       if (ACE_OS::strcmp (buf2, request_msg) != 0)
         {
@@ -139,8 +139,8 @@ Echo_Client_Request_Interceptor::send_request (
       // Check that the request service context can be retrieved.
       IOP::ServiceContext_var const sc2 = ri->get_request_service_context (::service_id);
 
-      const char *buf2 =
-        reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
+      char const *buf2 =
+        reinterpret_cast<char const *> (sc2->context_data.get_buffer ());
 
       if (ACE_OS::strcmp (buf2, forward_msg) != 0)
         {
@@ -186,8 +186,8 @@ Echo_Client_Request_Interceptor::receive_reply (
   // expected.
   IOP::ServiceContext_var const sc = ri->get_reply_service_context (::service_id);
 
-  const char *buf =
-    reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf =
+    reinterpret_cast<char const *> (sc->context_data.get_buffer ());
   ACE_DEBUG ((LM_DEBUG,
               "  Received reply service context: %C\n",
               buf));
@@ -202,8 +202,8 @@ Echo_Client_Request_Interceptor::receive_reply (
   // Check that no one has messed with the request service context.
   IOP::ServiceContext_var const sc2 = ri->get_request_service_context (::service_id);
 
-  const char *buf2 =
-    reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
+  char const *buf2 =
+    reinterpret_cast<char const *> (sc2->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf2, forward_msg) != 0)
     {
@@ -245,8 +245,8 @@ Echo_Client_Request_Interceptor::receive_other (
   // Check that no one has messed with the request service context.
   IOP::ServiceContext_var const sc = ri->get_request_service_context (::service_id);
 
-  const char *buf =
-    reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf =
+    reinterpret_cast<char const *> (sc->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf, request_msg) != 0)
     {
@@ -287,8 +287,8 @@ Echo_Client_Request_Interceptor::receive_exception (
   // expected.
   IOP::ServiceContext_var const sc = ri->get_reply_service_context (::service_id);
 
-  const char *buf =
-    reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf =
+    reinterpret_cast<char const *> (sc->context_data.get_buffer ());
   ACE_DEBUG ((LM_DEBUG,
               "  Received reply service context: %C\n",
               buf));
@@ -303,8 +303,8 @@ Echo_Client_Request_Interceptor::receive_exception (
   // Check that no one has messed with the request service context.
   IOP::ServiceContext_var const sc2 = ri->get_request_service_context (::service_id);
 
-  const char *buf2 =
-    reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
+  char const *buf2 =
+    reinterpret_cast<char const *> (sc2->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf2, forward_msg) != 0)
     {

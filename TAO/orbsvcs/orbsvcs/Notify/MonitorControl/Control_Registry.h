@@ -16,6 +16,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_MC_Export TAO_Control_Registry
 {
 public:
+  TAO_Control_Registry& operator= (TAO_Control_Registry const&) = delete;
+  TAO_Control_Registry& operator= (TAO_Control_Registry&&) = delete;
   /// Reusing NameList that comes from the TAO Monitor library.
   using NameList = Monitor::NameList;
 

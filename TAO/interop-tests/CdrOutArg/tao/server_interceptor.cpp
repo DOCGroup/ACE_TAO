@@ -4,8 +4,8 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
 
-const IOP::ServiceId service_id = 0xdeadbeef;
-const char *request_msg = "12345678";
+IOP::ServiceId const service_id = 0xdeadbeef;
+char const *request_msg = "12345678";
 
 
 Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor ()
@@ -40,8 +40,8 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   IOP::ServiceContext_var sc =
     ri->get_request_service_context (id);
 
-  const char *buf =
-    reinterpret_cast<const char *> (sc->context_data.get_buffer ());
+  char const *buf =
+    reinterpret_cast<char const *> (sc->context_data.get_buffer ());
 #if 0
   ACE_DEBUG ((LM_DEBUG,
               "  Received service context: %C\n",

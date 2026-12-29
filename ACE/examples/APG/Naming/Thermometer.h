@@ -7,7 +7,7 @@
 class Thermometer
 {
 public:
-  Thermometer (const char *addr)
+  Thermometer (char const *addr)
     : addr_(addr), threshold_(5)
   { }
 
@@ -25,7 +25,7 @@ public:
     return static_cast<float> (itemp);
   }
 
-  const char *address ()
+  char const *address ()
   {
     return this->addr_;
   }
@@ -38,7 +38,7 @@ public:
   }
 
 private:
-  const char *addr_;
+  char const *addr_;
   int threshold_;
 };
 

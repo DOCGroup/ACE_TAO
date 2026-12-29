@@ -317,7 +317,7 @@ CORBA::Any_out::Any_out (CORBA::Any_var &s)
 }
 
 ACE_INLINE
-CORBA::Any_out::Any_out (const CORBA::Any_out &s)
+CORBA::Any_out::Any_out (CORBA::Any_out const &s)
   : ptr_ (s.ptr_)
 {
 }

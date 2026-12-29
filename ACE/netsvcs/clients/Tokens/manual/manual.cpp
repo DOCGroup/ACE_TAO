@@ -54,10 +54,10 @@ private:
   void display_menu ();
 
   /// Get or make a proxy to <token> with a <tid> client id.
-  ACE_Token_Proxy *get_proxy (const char *tid, const char *token, char type);
+  ACE_Token_Proxy *get_proxy (char const *tid, char const *token, char type);
 
   /// Create a proxy to <token> with a <tid> client id.
-  ACE_Token_Proxy *create_proxy (const char *token, char type);
+  ACE_Token_Proxy *create_proxy (char const *token, char type);
 
   // = Mapping from tid to Token_Collection.
   /// COLLECTION maintains a mapping from tid to a collection.
@@ -74,7 +74,7 @@ private:
   /// A collection for each <tid>.
   COLLECTIONS collections_;
 
-  const char *server_host_;
+  char const *server_host_;
   int server_port_;
   int ignore_deadlock_;
   int debug_;
@@ -283,7 +283,7 @@ STDIN_Token::handle_exception (ACE_HANDLE fd)
 }
 
 ACE_Token_Proxy *
-STDIN_Token::get_proxy (const char *_tid, const char *token, char type)
+STDIN_Token::get_proxy (char const *_tid, char const *token, char type)
 {
   ACE_Token_Collection *proxy_collection;
 
@@ -333,7 +333,7 @@ STDIN_Token::get_proxy (const char *_tid, const char *token, char type)
 }
 
 ACE_Token_Proxy *
-STDIN_Token::create_proxy (const char *token, char type)
+STDIN_Token::create_proxy (char const *token, char type)
 {
   switch (type)
     {

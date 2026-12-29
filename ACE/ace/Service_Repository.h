@@ -252,7 +252,7 @@ private:
   bool valid () const;
 
 private:
-  ACE_Service_Repository_Iterator (const ACE_Service_Repository_Iterator&);
+  ACE_Service_Repository_Iterator (ACE_Service_Repository_Iterator const&);
 
   /// Reference to the Service Repository we are iterating over.
   ACE_Service_Repository &svc_rep_;

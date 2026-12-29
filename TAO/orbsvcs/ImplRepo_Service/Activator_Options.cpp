@@ -9,7 +9,7 @@
 #include "orbsvcs/Log_Macros.h"
 
 #if defined (ACE_WIN32)
-static const HKEY SERVICE_REG_ROOT = HKEY_LOCAL_MACHINE;
+static HKEY const SERVICE_REG_ROOT = HKEY_LOCAL_MACHINE;
 // This string must agree with the one used in Activator_NT_Service.h
 static ACE_TCHAR const *SERVICE_REG_PATH =
   ACE_TEXT ("SYSTEM\\CurrentControlSet\\Services\\TAOImRActivator\\Parameters");
@@ -249,7 +249,7 @@ int
 Activator_Options::save_registry_options()
 {
 #if defined (ACE_WIN32)
-  HKEY key = 0;
+  HKEY key {};
   // Create or open the parameters key
   LONG err = ACE_TEXT_RegCreateKeyEx (SERVICE_REG_ROOT,
                              SERVICE_REG_PATH,
@@ -306,7 +306,7 @@ int
 Activator_Options::load_registry_options ()
 {
 #if defined (ACE_WIN32)
-  HKEY key = 0;
+  HKEY key {};
   // Create or open the parameters key
   LONG err = ACE_TEXT_RegOpenKeyEx (SERVICE_REG_ROOT,
                              SERVICE_REG_PATH,

@@ -19,7 +19,7 @@ ETCL_Constraint::accept (ETCL_Constraint_Visitor * /* visitor */)
 }
 
 ETCL_Literal_Constraint::ETCL_Literal_Constraint (
-    const ETCL_Literal_Constraint & lit)
+    ETCL_Literal_Constraint const & lit)
   : ETCL_Constraint(),
     type_ (ACE_ETCL_UNKNOWN)
 {
@@ -78,7 +78,7 @@ ETCL_Literal_Constraint::expr_type () const
 }
 
 void
-ETCL_Literal_Constraint::operator= (const ETCL_Literal_Constraint& co)
+ETCL_Literal_Constraint::operator= (ETCL_Literal_Constraint const& co)
 {
   this->copy (co);
 }
@@ -412,7 +412,7 @@ ETCL_Literal_Constraint::widest_type (ETCL_Literal_Constraint const &rhs)
 }
 
 void
-ETCL_Literal_Constraint::copy (const ETCL_Literal_Constraint &lit)
+ETCL_Literal_Constraint::copy (ETCL_Literal_Constraint const &lit)
 {
   if (this->type_ == ACE_ETCL_STRING)
     {

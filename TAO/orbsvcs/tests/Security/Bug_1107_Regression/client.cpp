@@ -5,7 +5,7 @@
 #include "ace/SString.h"
 
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-const char *cert_file = "cacert.pem";
+char const *cert_file = "cacert.pem";
 
 int
 insecure_invocation_test (CORBA::ORB_ptr orb,

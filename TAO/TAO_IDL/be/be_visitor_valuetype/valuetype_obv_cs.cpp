@@ -48,7 +48,7 @@ be_visitor_valuetype_obv_cs::visit_valuetype (be_valuetype *node)
 
       *os << node->local_name () << " (" << be_idt << be_idt;
 
-      unsigned long index = 0;
+      unsigned long index {};
       this->gen_obv_init_constructor_args (node, index);
 
       *os << ")" << be_uidt << be_uidt << be_uidt_nl

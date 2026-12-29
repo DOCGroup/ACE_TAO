@@ -33,8 +33,8 @@ public:
   TestHandler & operator= (TestHandler const &) = delete;
   TestHandler & operator= (TestHandler &&) = delete;
 
-  int handle_timeout (const ACE_Time_Value &tv,
-                      const void *arg) override;
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg) override;
 
   bool trigger_in (ACE_Time_Value const &delay);
 
@@ -78,7 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          for (int i = 0; i < argc; ++i)
+          for (int i {}; i < argc; ++i)
             my_argv.add (argv[i]);
         }
 

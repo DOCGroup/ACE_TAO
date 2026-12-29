@@ -62,7 +62,7 @@ Process_Factory::create_new_process ()
 
   int process_has_started {};
   Test::Process_var the_process {};
-  for (int i = 0; i != 500 && !process_has_started; ++i)
+  for (int i {}; i != 500 && !process_has_started; ++i)
     {
       ACE_Time_Value interval (0, 10000);
       this->orb_->perform_work (interval);

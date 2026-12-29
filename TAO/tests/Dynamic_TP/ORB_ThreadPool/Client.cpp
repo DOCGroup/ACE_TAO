@@ -51,7 +51,7 @@ MT_Requestor::svc ()
   return 0;
 }
 
-const ACE_TCHAR *ior = ACE_TEXT("file://middle.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://middle.ior");
 bool do_shutdown {};
 CORBA::Short sec = 2;
 int num_threads = 1;

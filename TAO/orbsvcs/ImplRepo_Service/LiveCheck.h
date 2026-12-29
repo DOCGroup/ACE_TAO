@@ -153,7 +153,7 @@ class Locator_Export LiveEntry
   PortableServer::ServantBase_var callback_;
   int pid_;
 
-  static const int reping_msec_ [];
+  static int const reping_msec_ [];
   static int reping_limit_;
 };
 

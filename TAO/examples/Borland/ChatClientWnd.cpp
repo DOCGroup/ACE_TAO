@@ -1,4 +1,5 @@
 #include "pch.h"
+#include <memory>
 #pragma hdrstop
 #include "ChatClientWnd.h"
 #pragma package(smart_init)
@@ -65,7 +66,7 @@ __fastcall TChatClientWindow::TChatClientWindow (TComponent* Owner)
 }
 void __fastcall TChatClientWindow::ReadIOR (String filename)
 {
-  std::unique_ptr<TStringList> ior (new TStringList);
+  std::unique_ptr<TStringList> ior = std::make_unique<TStringList> ();
   ior->LoadFromFile (filename);
   ior_ = ior->Text;
 }

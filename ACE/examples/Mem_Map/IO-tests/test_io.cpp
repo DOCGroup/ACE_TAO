@@ -13,13 +13,13 @@
 #if !defined(ACE_WIN32)
 
 // Name of program.
-static const ACE_TCHAR *program_name;
+static ACE_TCHAR const *program_name;
 
 // Name of default input file.
-static const ACE_TCHAR *input_filename = ACE_TEXT ("/usr/dict/words");
+static ACE_TCHAR const *input_filename = ACE_TEXT ("/usr/dict/words");
 
 // Name of default output file.
-static const ACE_TCHAR *output_filename = ACE_TEXT ("/tmp/foo");
+static ACE_TCHAR const *output_filename = ACE_TEXT ("/tmp/foo");
 
 // Check if removing output file upon completion...
 static int remove_output = 1;

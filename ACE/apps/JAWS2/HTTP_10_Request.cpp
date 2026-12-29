@@ -84,7 +84,7 @@ JAWS_HTTP_10_Request::path (char const *uri_string)
             {
 #if !defined (ACE_WIN32) && !defined (VXWORKS)
               char pw_buf[BUFSIZ];
-              struct passwd pw_struct;
+              struct passwd pw_struct {};
               if (ACE_OS::getpwnam_r (buf, &pw_struct, pw_buf, sizeof (pw_buf))
                   == 0)
                 return;

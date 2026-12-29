@@ -29,6 +29,8 @@ namespace TAO_Notify
   class TAO_Notify_Serv_Export Topology_Saver
   {
   public:
+    Topology_Saver &operator= (Topology_Saver const &) = delete;
+    Topology_Saver &operator= (Topology_Saver &&) = delete;
     /// The destructor.
     virtual ~Topology_Saver ();
 

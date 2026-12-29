@@ -258,7 +258,7 @@ Initiator_Server::~Initiator_Server ()
     {
       this->orb_manager_.deactivate (this->str_.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Initiator_Server::~Initiator_Server");

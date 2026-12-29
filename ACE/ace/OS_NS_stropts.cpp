@@ -79,7 +79,7 @@ ACE_OS::ioctl (ACE_HANDLE socket,
     }
   else
     {
-      unsigned long dwBufferLen = 0;
+      unsigned long dwBufferLen {};
 
       // Query for the buffer size.
       int result = ::WSAIoctl ((ACE_SOCKET) socket,

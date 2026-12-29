@@ -27,7 +27,7 @@ ACE_SSL_SOCK_Connector::~ACE_SSL_SOCK_Connector ()
 
 int
 ACE_SSL_SOCK_Connector::ssl_connect (ACE_SSL_SOCK_Stream &new_stream,
-                                     const ACE_Time_Value *timeout)
+                                     ACE_Time_Value const *timeout)
 {
   SSL *ssl_session = new_stream.ssl ();
   if (ssl_session == nullptr)
@@ -199,9 +199,9 @@ ACE_SSL_SOCK_Connector::ssl_connect (ACE_SSL_SOCK_Stream &new_stream,
 
 int
 ACE_SSL_SOCK_Connector::connect (ACE_SSL_SOCK_Stream &new_stream,
-                                 const ACE_Addr &remote_sap,
-                                 const ACE_Time_Value *timeout,
-                                 const ACE_Addr &local_sap,
+                                 ACE_Addr const &remote_sap,
+                                 ACE_Time_Value const *timeout,
+                                 ACE_Addr const &local_sap,
                                  int reuse_addr,
                                  int flags,
                                  int perms)
@@ -272,10 +272,10 @@ ACE_SSL_SOCK_Connector::connect (ACE_SSL_SOCK_Stream &new_stream,
 
 int
 ACE_SSL_SOCK_Connector::connect (ACE_SSL_SOCK_Stream &new_stream,
-                                 const ACE_Addr &remote_sap,
+                                 ACE_Addr const &remote_sap,
                                  ACE_QoS_Params qos_params,
-                                 const ACE_Time_Value *timeout,
-                                 const ACE_Addr &local_sap,
+                                 ACE_Time_Value const *timeout,
+                                 ACE_Addr const &local_sap,
                                  ACE_Protocol_Info *protocolinfo,
                                  ACE_SOCK_GROUP g,
                                  u_long flags,
@@ -353,7 +353,7 @@ ACE_SSL_SOCK_Connector::connect (ACE_SSL_SOCK_Stream &new_stream,
 int
 ACE_SSL_SOCK_Connector::complete (ACE_SSL_SOCK_Stream &new_stream,
                                   ACE_Addr *remote_sap,
-                                  const ACE_Time_Value *tv)
+                                  ACE_Time_Value const *tv)
 {
   ACE_TRACE ("ACE_SSL_SOCK_Connector::complete");
 
@@ -401,9 +401,9 @@ ACE_SSL_SOCK_Connector::complete (ACE_SSL_SOCK_Stream &new_stream,
 
 ACE_SSL_SOCK_Connector::ACE_SSL_SOCK_Connector (
   ACE_SSL_SOCK_Stream &new_stream,
-  const ACE_Addr &remote_sap,
-  const ACE_Time_Value *timeout,
-  const ACE_Addr &local_sap,
+  ACE_Addr const &remote_sap,
+  ACE_Time_Value const *timeout,
+  ACE_Addr const &local_sap,
   int reuse_addr,
   int flags,
   int perms)
@@ -421,10 +421,10 @@ ACE_SSL_SOCK_Connector::ACE_SSL_SOCK_Connector (
 
 ACE_SSL_SOCK_Connector::ACE_SSL_SOCK_Connector (
   ACE_SSL_SOCK_Stream &new_stream,
-  const ACE_Addr &remote_sap,
+  ACE_Addr const &remote_sap,
   ACE_QoS_Params qos_params,
-  const ACE_Time_Value *timeout,
-  const ACE_Addr &local_sap,
+  ACE_Time_Value const *timeout,
+  ACE_Addr const &local_sap,
   ACE_Protocol_Info *protocolinfo,
   ACE_SOCK_GROUP g,
   u_long flags,

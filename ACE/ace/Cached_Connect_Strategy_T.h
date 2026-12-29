@@ -42,6 +42,8 @@ class ACE_Cached_Connect_Strategy_Ex
  : public ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>
 {
 public:
+  ACE_Cached_Connect_Strategy_Ex &operator= (ACE_Cached_Connect_Strategy_Ex const &) = delete;
+  ACE_Cached_Connect_Strategy_Ex &operator= (ACE_Cached_Connect_Strategy_Ex &&) = delete;
   ACE_Cached_Connect_Strategy_Ex () = delete;
   ACE_Cached_Connect_Strategy_Ex (
     CACHING_STRATEGY &caching_s,

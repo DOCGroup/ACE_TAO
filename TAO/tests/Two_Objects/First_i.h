@@ -12,6 +12,8 @@ class First_i
   : public virtual POA_Two_Objects_Test::First
 {
 public:
+  First_i & operator= (First_i const &) = delete;
+  First_i & operator= (First_i &&) = delete;
   // Ctor..
   First_i (CORBA::ORB_ptr orb, ACE_Auto_Event &two_way_done);
 

@@ -80,7 +80,7 @@ AsyncAccessManager::has_server (char const *s) const
 void
 AsyncAccessManager::report (char const *operation) const
 {
-  const Server_Info* si = info_.operator->();
+  Server_Info const* si = info_.operator->();
   ORBSVCS_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) AsyncAccessManager(%@:%@)::%C - Server <%C> pid <%d> lastpid <%d> status <%C> running <%d> waiters <%d>\n"),
                   this, si, operation, info_->ping_id (), info_->pid, this->prev_pid_, status_name (this->status_), this->is_running(), this->rh_list_.size()));
@@ -743,7 +743,7 @@ AsyncAccessManager::send_start_request ()
       return false;
     }
 
-  const Server_Info *startup = this->info_->active_info ();
+  Server_Info const *startup = this->info_->active_info ();
 
   if (startup->cmdline.length () == 0)
     {
@@ -815,7 +815,7 @@ AsyncAccessManager::_add_ref ()
 void
 AsyncAccessManager::_remove_ref ()
 {
-  int count = 0;
+  int count {};
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
     count = --this->refcount_;
@@ -863,7 +863,7 @@ ActivatorReceiver::start_server_excep (Messaging::ExceptionHolder *holder)
     {
       holder->raise_exception ();
     }
-  catch (const ImplementationRepository::CannotActivate &ca)
+  catch (ImplementationRepository::CannotActivate const &ca)
     {
       if (ImR_Locator_i::debug () > 1)
         {

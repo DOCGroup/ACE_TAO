@@ -33,11 +33,11 @@ struct DeviceState
 
 using StateMap = map<unsigned long, DeviceState>;
 
-const size_t MAXSTR = 32;       // Max len of string including NUL
+size_t const MAXSTR = 32;       // Max len of string including NUL
 
-const long MIN_TEMP = 40;      // 40 F ==  4.44 C
-const long MAX_TEMP = 90;      // 90 F == 32.22 C
-const long DFLT_TEMP = 68;     // 68 F == 20.00 C
+long const MIN_TEMP = 40;      // 40 F ==  4.44 C
+long const MAX_TEMP = 90;      // 90 F == 32.22 C
+long const DFLT_TEMP = 68;     // 68 F == 20.00 C
 
 static StateMap dstate;         // Map of known devices
 
@@ -147,7 +147,7 @@ vary_temp (long temp)
 class ThermostatInSameRoom
 {
 public:
-  ThermostatInSameRoom (const StateMap::iterator &pos):
+  ThermostatInSameRoom (StateMap::iterator const &pos):
     m_pos (pos) {}
   bool operator () (pair<unsigned long const, DeviceState> &p) const
   {
@@ -155,7 +155,7 @@ public:
       && p.second.location == m_pos->second.location;
   }
 private:
-  const StateMap::iterator & m_pos;
+  StateMap::iterator const & m_pos;
 };
 
 // actual_temp () is a helper function to determine the actual
@@ -173,7 +173,7 @@ private:
 
 static
 long
-actual_temp (const StateMap::iterator & pos)
+actual_temp (StateMap::iterator const & pos)
 {
   long sum {};
   long count {};
@@ -304,7 +304,7 @@ ICP_set (unsigned long id, char const *attr, void const *value)
 class ICP_Persist
 {
 public:
-  ICP_Persist (const char *file);
+  ICP_Persist (char const *file);
   ~ICP_Persist ();
   ICP_Persist (ICP_Persist const&) = delete;
   ICP_Persist (ICP_Persist&&) = delete;
@@ -317,7 +317,7 @@ private:
 // Read device state from a file and initialize the dstate map.
 
 ICP_Persist::
-ICP_Persist (const char *file)
+ICP_Persist (char const *file)
   : m_filename (file)
 {
   // Open input file, creating it if necessary.

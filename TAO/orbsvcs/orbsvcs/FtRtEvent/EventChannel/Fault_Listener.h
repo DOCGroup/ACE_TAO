@@ -17,6 +17,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_FTEC_Fault_Listener
 {
 public:
+  TAO_FTEC_Fault_Listener& operator=(TAO_FTEC_Fault_Listener const&) = delete;
+  TAO_FTEC_Fault_Listener& operator=(TAO_FTEC_Fault_Listener&&) = delete;
   virtual ~TAO_FTEC_Fault_Listener() = default;
   virtual void connection_closed()=0;
 };

@@ -63,7 +63,7 @@ Obj_Module::remove_extref()
 int
 Obj_Module::read_line (ACE_HANDLE src, ACE_Message_Block **buf)
 {
-  int eoln = 0;
+  int eoln {};
   //  ACE_Time_Value timeout (1,0);
   if (buf == 0 || *buf == nullptr) {
     char dummy;
@@ -138,7 +138,7 @@ Obj_Module::add_source(char const *p, int imports_only)
   int is_export = 1;
 
   while (eoln == 1) {
-    for (int i = 0; i < 10; ++i) {
+    for (int i {}; i < 10; ++i) {
       if (ACE_OS::read(pipe[0],&dummy,1) != 1) {
         eoln = 2;
         break;

@@ -25,6 +25,8 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 class Results
 {
 public:
+  Results &operator= (Results const &) = delete;
+  Results &operator= (Results &&) = delete;
   /// ctor
   Results () = default;
   ~Results ();

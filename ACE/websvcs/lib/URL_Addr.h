@@ -29,23 +29,23 @@ class ACE_WEBSVCS_Export ACE_URL_Addr : public ACE_Addr
 public:
   ACE_URL_Addr ();
 
-  ACE_URL_Addr (const ACE_URL_Addr& address);
+  ACE_URL_Addr (ACE_URL_Addr const& address);
 
-  ACE_URL_Addr& operator= (const ACE_URL_Addr& address);
+  ACE_URL_Addr& operator= (ACE_URL_Addr const& address);
   ~ACE_URL_Addr () override;
 
   /// Get the original URL
-  const ACE_TCHAR *get_url () const;
+  ACE_TCHAR const *get_url () const;
 
   /// Essentially the copy constructor.
-  int set (const ACE_URL_Addr& address);
+  int set (ACE_URL_Addr const& address);
 
   /**
    * Initializes from the scheme specific address, for instance: if
    * the address is an http URL it will initialize the address from
    * an string such as "www.dre.vanderbilt.edu/~schmidt/"
    */
-  virtual int string_to_addr (const ACE_TCHAR *address);
+  virtual int string_to_addr (ACE_TCHAR const *address);
 
   /**
    * Write the address in the scheme specific representation.
@@ -62,10 +62,10 @@ public:
 
   /// Create an address from a complete URL, such as "http://www/foo"
   /// or "ftp://ftp.here/get_this".
-  static ACE_URL_Addr* create_address (const ACE_TCHAR *url);
+  static ACE_URL_Addr* create_address (ACE_TCHAR const *url);
 
   /// Returns 1 if the URL scheme is recognized, 0 otherwise.
-  static bool known_scheme (const ACE_TCHAR *url);
+  static bool known_scheme (ACE_TCHAR const *url);
 
   /// Hash function
   u_long hash () const override;
@@ -147,23 +147,23 @@ public:
   ACE_HTTP_Addr ();
 
   /// Construct an HTTP URL from the host, path, query and port.
-  ACE_HTTP_Addr (const ACE_TCHAR *host_name,
-                 const ACE_TCHAR *path,
-                 const ACE_TCHAR *query = nullptr,
+  ACE_HTTP_Addr (ACE_TCHAR const *host_name,
+                 ACE_TCHAR const *path,
+                 ACE_TCHAR const *query = nullptr,
                  u_short port = ACE_DEFAULT_HTTP_PORT);
 
   /// Essentially the constructor above.
-  int set (const ACE_TCHAR *host_name,
-           const ACE_TCHAR *path,
-           const ACE_TCHAR *query = nullptr,
+  int set (ACE_TCHAR const *host_name,
+           ACE_TCHAR const *path,
+           ACE_TCHAR const *query = nullptr,
            u_short port = ACE_DEFAULT_HTTP_PORT);
 
-  ACE_HTTP_Addr (const ACE_HTTP_Addr &addr);
+  ACE_HTTP_Addr (ACE_HTTP_Addr const &addr);
 
-  ACE_HTTP_Addr& operator= (const ACE_HTTP_Addr &addr);
+  ACE_HTTP_Addr& operator= (ACE_HTTP_Addr const &addr);
 
   /// Essentially the copy constructor.
-  int set (const ACE_HTTP_Addr &addr);
+  int set (ACE_HTTP_Addr const &addr);
 
   ~ACE_HTTP_Addr () override;
 
@@ -176,16 +176,16 @@ public:
   ACE_INET_Addr get_inet_address () const;
 
   /// Get the name of the host.
-  const ACE_TCHAR *get_hostname () const;
+  ACE_TCHAR const *get_hostname () const;
 
   /// Get the port number.
   u_short get_port_number () const;
 
   /// Get the path component in the URL
-  const ACE_TCHAR *get_path () const;
+  ACE_TCHAR const *get_path () const;
 
   /// Get the query component in the URL
-  const ACE_TCHAR *get_query () const;
+  ACE_TCHAR const *get_query () const;
 
   /**
    * Create an address from a (possibly) relative URL, such as
@@ -198,11 +198,11 @@ public:
    * uses the same host:port; if it is an absolute path only the host
    * and port are used.
    */
-  ACE_URL_Addr* create_relative_address (const ACE_TCHAR *url) const;
+  ACE_URL_Addr* create_relative_address (ACE_TCHAR const *url) const;
 
   /// @name Address conversion and visitor methods
   /// @{
-  int string_to_addr (const ACE_TCHAR *address) override;
+  int string_to_addr (ACE_TCHAR const *address) override;
   int addr_to_string (ACE_TCHAR *s,
                       size_t size,
                       int flags = 0) const override;
@@ -247,37 +247,37 @@ public:
 
   /// Construct an FTP URL from the host_name, the path, the username
   /// and the password.
-  ACE_FTP_Addr (const ACE_TCHAR *host_name,
-                const ACE_TCHAR *path,
-                const ACE_TCHAR *user = nullptr,
-                const ACE_TCHAR *password = nullptr);
+  ACE_FTP_Addr (ACE_TCHAR const *host_name,
+                ACE_TCHAR const *path,
+                ACE_TCHAR const *user = nullptr,
+                ACE_TCHAR const *password = nullptr);
 
   /// Essentially the constructor above.
-  int set (const ACE_TCHAR *host_name,
-           const ACE_TCHAR *path,
-           const ACE_TCHAR *user = nullptr,
-           const ACE_TCHAR *password = nullptr);
+  int set (ACE_TCHAR const *host_name,
+           ACE_TCHAR const *path,
+           ACE_TCHAR const *user = nullptr,
+           ACE_TCHAR const *password = nullptr);
 
-  ACE_FTP_Addr (const ACE_FTP_Addr &addr);
+  ACE_FTP_Addr (ACE_FTP_Addr const &addr);
 
-  ACE_FTP_Addr& operator= (const ACE_FTP_Addr &addr);
+  ACE_FTP_Addr& operator= (ACE_FTP_Addr const &addr);
 
   /// Essentially the copy constructor.
-  int set (const ACE_FTP_Addr &addr);
+  int set (ACE_FTP_Addr const &addr);
 
   ~ACE_FTP_Addr () override;
 
   /// Get the host name component in the URL
-  const ACE_TCHAR *get_hostname () const;
+  ACE_TCHAR const *get_hostname () const;
 
   /// Get the username component in the URL
-  const ACE_TCHAR *get_user () const;
+  ACE_TCHAR const *get_user () const;
 
   /// Get the password component in the URL
-  const ACE_TCHAR *get_passwd () const;
+  ACE_TCHAR const *get_passwd () const;
 
   /// Get the path component in the URL
-  const ACE_TCHAR *get_path () const;
+  ACE_TCHAR const *get_path () const;
 
   /// Obtain the INET_Address implicit in the URL, can be used to
   /// obtain the host and the port.
@@ -285,7 +285,7 @@ public:
 
   /// @name Address conversion and visitor methods
   /// @{
-  int string_to_addr (const ACE_TCHAR *address) override;
+  int string_to_addr (ACE_TCHAR const *address) override;
   int addr_to_string (ACE_TCHAR *s,
                       size_t size,
                       int flags = 0) const override;
@@ -325,32 +325,32 @@ public:
   ACE_Mailto_Addr ();
 
   /// Construct an FTP URL from the host, path and headers.
-  ACE_Mailto_Addr (const ACE_TCHAR *user,
-                   const ACE_TCHAR *hostname,
-                   const ACE_TCHAR *headers = nullptr);
+  ACE_Mailto_Addr (ACE_TCHAR const *user,
+                   ACE_TCHAR const *hostname,
+                   ACE_TCHAR const *headers = nullptr);
 
   /// Essentially the constructor above.
-  int set (const ACE_TCHAR *user,
-           const ACE_TCHAR *hostname,
-           const ACE_TCHAR *headers = nullptr);
+  int set (ACE_TCHAR const *user,
+           ACE_TCHAR const *hostname,
+           ACE_TCHAR const *headers = nullptr);
 
-  ACE_Mailto_Addr (const ACE_Mailto_Addr &addr);
+  ACE_Mailto_Addr (ACE_Mailto_Addr const &addr);
 
-  ACE_Mailto_Addr& operator= (const ACE_Mailto_Addr &addr);
+  ACE_Mailto_Addr& operator= (ACE_Mailto_Addr const &addr);
 
   /// Essentially the copy constructor.
-  int set (const ACE_Mailto_Addr &addr);
+  int set (ACE_Mailto_Addr const &addr);
 
   ~ACE_Mailto_Addr () override;
 
   /// Get the username component in the URL
-  const ACE_TCHAR *get_user () const;
+  ACE_TCHAR const *get_user () const;
 
   /// Get the hostname component in the URL
-  const ACE_TCHAR *get_hostname () const;
+  ACE_TCHAR const *get_hostname () const;
 
   /// Get the headers as a single string
-  const ACE_TCHAR *get_headers () const;
+  ACE_TCHAR const *get_headers () const;
 
   // @@ TODO A mailto: URL can contain multiple headers, an iterator
   // over them would be a good idea. Similarly a method to *add*
@@ -358,7 +358,7 @@ public:
 
   /// @name Address conversion and visitor methods
   /// @{
-  int string_to_addr (const ACE_TCHAR *address) override;
+  int string_to_addr (ACE_TCHAR const *address) override;
   int addr_to_string (ACE_TCHAR *s,
                       size_t size,
                       int flags = 0) const override;

@@ -27,7 +27,7 @@
 #include "ace/OS_NS_ctype.h"
 
 //FUZZ: disable check_for_lack_ACE_OS
-static const char usage [] =
+static char const usage [] =
 "[[-?]\n"
 "                 -f <name of input data file>\n"
 "                 [-O[RBport] ORB port number]\n"
@@ -300,7 +300,7 @@ DualEC_Supplier::run_nav_thread (void *arg)
 
       CORBA::Any any;
 
-      long total_sent = 0;
+      long total_sent {};
 
       do
       {
@@ -380,7 +380,7 @@ DualEC_Supplier::run_weap_thread (void *arg)
 
       CORBA::Any any;
 
-      long total_sent = 0;
+      long total_sent {};
 
       do
       {

@@ -55,6 +55,8 @@ template <class T>
 class ACE_Event_Handler_T : public ACE_Event_Handler
 {
 public:
+  ACE_Event_Handler_T &operator= (ACE_Event_Handler_T const &) = delete;
+  ACE_Event_Handler_T &operator= (ACE_Event_Handler_T &&) = delete;
   /// @name Typedefs to simplify pointer-to-member-function registration
   /// @{
 

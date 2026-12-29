@@ -42,12 +42,12 @@ ValueDlg::ValueDlg(wxWindow* pParent, wxString& Name, u_int Value)
 
 ValueDlg::~ValueDlg() = default;
 
-const wxString& ValueDlg::GetName()
+wxString const& ValueDlg::GetName()
 {
   return m_Name;
 }
 
-const wxString& ValueDlg::GetStringValue()
+wxString const& ValueDlg::GetStringValue()
 {
   return m_Value;
 }

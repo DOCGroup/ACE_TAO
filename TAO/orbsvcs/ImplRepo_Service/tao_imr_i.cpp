@@ -207,7 +207,7 @@ TAO_IMR_Op::set_imr (ImplementationRepository::Administration_ptr imr)
 }
 
 void
-TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerInformation &info)
+TAO_IMR_Op::display_server_information (ImplementationRepository::ServerInformation const &info)
 {
   // Figure out what the activation string is.
   char const *act = "UNKNOWN STARTUP";
@@ -474,7 +474,7 @@ TAO_IMR_Op_Kill::print_usage ()
 int
 TAO_IMR_Op_Kill::parse (int argc, ACE_TCHAR **argv)
 {
-  int server_flag = 0;
+  int server_flag {};
 
   if (argc > 1 && argv[1][0] != '-')
   {
@@ -526,7 +526,7 @@ TAO_IMR_Op_Link::print_usage ()
 int
 TAO_IMR_Op_Link::parse (int argc, ACE_TCHAR **argv)
 {
-  int server_flag = 0;
+  int server_flag {};
 
   if (argc > 1 && argv[1][0] != '-')
   {
@@ -601,7 +601,7 @@ TAO_IMR_Op_List::print_usage ()
 int
 TAO_IMR_Op_List::parse (int argc, ACE_TCHAR **argv)
 {
-  int server_flag = 0;
+  int server_flag {};
 
   if (argc > 1 && argv[1][0] != '-')
   {
@@ -926,7 +926,7 @@ TAO_IMR_Op_Activate::run ()
                           this->server_name_.c_str ()));
         }
     }
-  catch (const ImplementationRepository::CannotActivate& ex)
+  catch (ImplementationRepository::CannotActivate const& ex)
     {
       if (!this->quiet_)
         {
@@ -937,7 +937,7 @@ TAO_IMR_Op_Activate::run ()
         }
       return TAO_IMR_Op::CANNOT_ACTIVATE;
     }
-  catch (const ImplementationRepository::NotFound&)
+  catch (ImplementationRepository::NotFound const&)
     {
       if (!this->quiet_)
         {
@@ -947,7 +947,7 @@ TAO_IMR_Op_Activate::run ()
         }
       return TAO_IMR_Op::NOT_FOUND;
     }
-  catch (const PortableServer::ForwardRequest&)
+  catch (PortableServer::ForwardRequest const&)
     {
       throw;
     }
@@ -1110,7 +1110,7 @@ TAO_IMR_Op_Kill::run ()
     {
       imrext->kill_server (this->server_name_.c_str(), static_cast<CORBA::Short> (this->signum_));
     }
-  catch (const ImplementationRepository::NotFound &)
+  catch (ImplementationRepository::NotFound const &)
     {
       if (!this->quiet_)
         {
@@ -1120,7 +1120,7 @@ TAO_IMR_Op_Kill::run ()
         }
       return TAO_IMR_Op::NOT_FOUND;
     }
-  catch (const ImplementationRepository::CannotComplete& ex)
+  catch (ImplementationRepository::CannotComplete const& ex)
     {
       if (!this->quiet_)
         {
@@ -1159,14 +1159,14 @@ TAO_IMR_Op_Link::run ()
     {
       imrext->link_servers (this->server_name_.c_str(), this->peers_);
     }
-  catch (const ImplementationRepository::NotFound &)
+  catch (ImplementationRepository::NotFound const &)
     {
       ORBSVCS_ERROR ((LM_ERROR,
                       "Could not find server <%C>.\n",
                       this->server_name_.c_str ()));
       return TAO_IMR_Op::NOT_FOUND;
     }
-  catch (const ImplementationRepository::CannotComplete& ex)
+  catch (ImplementationRepository::CannotComplete const& ex)
     {
       ORBSVCS_ERROR ((LM_ERROR,
                       "Cannot complete kill of <%C> reason <%C>\n",
@@ -1243,7 +1243,7 @@ TAO_IMR_Op_List::run ()
             }
         }
     }
-  catch (const ImplementationRepository::NotFound&)
+  catch (ImplementationRepository::NotFound const&)
     {
       ORBSVCS_ERROR ((LM_ERROR,
                       "Could not find server <%C>.\n",
@@ -1281,13 +1281,13 @@ TAO_IMR_Op_Remove::run ()
       ORBSVCS_DEBUG ((LM_DEBUG, "Successfully removed server <%C>\n",
         this->server_name_.c_str ()));
     }
-  catch (const ImplementationRepository::NotFound&)
+  catch (ImplementationRepository::NotFound const&)
     {
       ORBSVCS_ERROR ((LM_ERROR, "Could not find server <%C>.\n",
         this->server_name_.c_str ()));
       return TAO_IMR_Op::NOT_FOUND;
     }
-  catch (const ImplementationRepository::CannotComplete& cc)
+  catch (ImplementationRepository::CannotComplete const& cc)
     {
       ORBSVCS_ERROR ((LM_ERROR, "Could not complete forced removal of server <%C>. reason: %C\n",
                       this->server_name_.c_str (), cc.reason.in() ));
@@ -1329,7 +1329,7 @@ TAO_IMR_Op_Shutdown::run ()
                           this->server_name_.c_str ()));
         }
     }
-  catch (const ImplementationRepository::NotFound&)
+  catch (ImplementationRepository::NotFound const&)
     {
       if (!this->quiet_)
         {
@@ -1495,7 +1495,7 @@ TAO_IMR_Op_Register::run ()
 }
 
 void
-TAO_IMR_Op_List::display_server_information (const ImplementationRepository::ServerInformation &info)
+TAO_IMR_Op_List::display_server_information (ImplementationRepository::ServerInformation const &info)
 {
   char const *maybe = "";
   if (this->list_only_active_servers_)

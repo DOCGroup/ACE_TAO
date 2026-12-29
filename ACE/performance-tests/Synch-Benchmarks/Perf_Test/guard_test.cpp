@@ -9,6 +9,8 @@
 class ACE_Svc_Export Guard_Test : public Benchmark_Performance
 {
 public:
+  Guard_Test &operator= (Guard_Test const &) = delete;
+  Guard_Test &operator= (Guard_Test &&) = delete;
   enum
   {                             // svc.conf options
     TEST_ACE_GUARD,             // -g

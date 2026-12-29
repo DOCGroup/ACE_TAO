@@ -6,8 +6,8 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
 
-const char *request_msg = "The Echo_Client_Request_Interceptor request message";
-const char *reply_msg = "The Echo_Client_Request_Interceptor reply message";
+char const *request_msg = "The Echo_Client_Request_Interceptor request message";
+char const *reply_msg = "The Echo_Client_Request_Interceptor reply message";
 CORBA::ULong Echo_Client_Request_Interceptor::client_interceptor_check_ = 0;
 
 Echo_Client_Request_Interceptor::Echo_Client_Request_Interceptor ()
@@ -107,7 +107,7 @@ Echo_Client_Request_Interceptor::receive_reply (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      CORBA::Long param1, param2, result;
+      CORBA::Long param1 {}, param2 {}, result {};
       CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i++].argument >>= param1;

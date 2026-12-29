@@ -28,7 +28,7 @@ namespace ACE
                             false);
         }
 
-      int status = 0;
+      int status {};
 
       {
         ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, false);
@@ -58,8 +58,8 @@ namespace ACE
                             false);
         }
 
-      int status = 0;
-      Map::data_type mp = nullptr;
+      int status {};
+      Map::data_type mp {};
 
       {
         ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, false);
@@ -109,7 +109,7 @@ namespace ACE
     Monitor_Base*
     Monitor_Point_Registry::get (ACE_CString const& name) const
     {
-      Map::data_type mp = nullptr;
+      Map::data_type mp {};
 
       {
         ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, nullptr);
@@ -128,7 +128,7 @@ namespace ACE
     long
     Monitor_Point_Registry::constraint_id ()
     {
-      long retval = 0;
+      long retval {};
 
       {
         ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, -1);

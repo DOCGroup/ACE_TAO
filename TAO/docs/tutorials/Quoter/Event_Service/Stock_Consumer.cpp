@@ -25,7 +25,7 @@ Stock_Consumer::disconnect ()
 void
 Stock_Consumer::push (CORBA::Any const &data)
 {
-  const Quoter::Event *event {};
+  Quoter::Event const *event {};
   if ((data >>= event) == 0)
     return; // Invalid event
 

@@ -362,7 +362,7 @@ TAO_LB_LoadManager::register_load_monitor (
     throw CORBA::BAD_PARAM ();
   }
 
-  const CosLoadBalancing::LoadMonitor_var the_monitor =
+  CosLoadBalancing::LoadMonitor_var const the_monitor =
     CosLoadBalancing::LoadMonitor::_duplicate (load_monitor);
 
   ACE_GUARD (TAO_SYNCH_MUTEX,
@@ -653,7 +653,7 @@ TAO_LB_LoadManager::create_object (
 #if 0
 void
 TAO_LB_LoadManager::process_criteria (
-  const PortableGroup::Criteria & the_criteria)
+  PortableGroup::Criteria const & the_criteria)
 {
   // List of invalid criteria.  If this list has a length greater than
   // zero, then the PortableGroup::InvalidCriteria exception will

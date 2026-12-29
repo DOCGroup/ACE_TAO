@@ -68,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                message.inout ());
     }
   }
-  catch(const CORBA::Exception& ex)
+  catch(CORBA::Exception const& ex)
   {
     std::cerr << "Caught exception: " << ex << std::endl;
     return 1;

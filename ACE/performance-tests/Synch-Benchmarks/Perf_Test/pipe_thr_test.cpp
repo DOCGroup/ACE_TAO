@@ -10,6 +10,8 @@
 class ACE_Svc_Export Pipe_Thr_Test : public Benchmark_Performance
 {
 public:
+  Pipe_Thr_Test &operator= (Pipe_Thr_Test const &) = delete;
+  Pipe_Thr_Test &operator= (Pipe_Thr_Test &&) = delete;
   int init (int, ACE_TCHAR **) override;
   int svc () override;
 

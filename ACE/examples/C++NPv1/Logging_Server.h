@@ -15,6 +15,8 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class Logging_Server
 {
 public:
+  Logging_Server &operator= (Logging_Server const &) = delete;
+  Logging_Server &operator= (Logging_Server &&) = delete;
   // Template Method that runs logging server's event loop.
   virtual int run (int argc, char *argv[]);
 

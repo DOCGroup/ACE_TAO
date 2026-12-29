@@ -44,7 +44,7 @@ class FactoryDriver
   int parse_args (int argc, ACE_TCHAR *argv []);
 
   /// The name of the factory registered with the naming service.
-  const ACE_TCHAR *factoryName_;
+  ACE_TCHAR const *factoryName_;
 
   /// The name of the Child POA.
   char const* child_poa_name_;

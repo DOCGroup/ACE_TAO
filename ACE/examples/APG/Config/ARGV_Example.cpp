@@ -13,8 +13,8 @@
 // Listing 1 code/ch04
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  static const ACE_TCHAR options[] = ACE_TEXT (":f:h:");
-  static const ACE_TCHAR cmdline[] =
+  static ACE_TCHAR const options[] = ACE_TEXT (":f:h:");
+  static ACE_TCHAR const cmdline[] =
     ACE_TEXT ("-f /home/managed.cfg -h $HOSTNAME");
   ACE_ARGV cmdline_args (cmdline);
   ACE_Get_Opt cmd_opts (cmdline_args.argc (),

@@ -66,7 +66,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     std::cout << "Message was sent" << std::endl;
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "Caught a CORBA::Exception: " << ex << std::endl;
     return 1;
   }

@@ -13,7 +13,7 @@
 #include "ACEXML/common/FileCharStream.h"
 #include "ACEXML/common/XML_Util.h"
 
-XML_Backing_Store::XML_Backing_Store(const Options& opts,
+XML_Backing_Store::XML_Backing_Store(Options const& opts,
                                      CORBA::ORB_ptr orb,
                                      bool suppress_erase)
 : Locator_Repository(opts, orb),
@@ -35,14 +35,14 @@ XML_Backing_Store::persistent_remove (ACE_CString const& , bool )
 }
 
 int
-XML_Backing_Store::persistent_update(const Server_Info_Ptr& , bool )
+XML_Backing_Store::persistent_update(Server_Info_Ptr const& , bool )
 {
   // one big XML file, need to persist everything
   return persist();
 }
 
 int
-XML_Backing_Store::persistent_update(const Activator_Info_Ptr& , bool )
+XML_Backing_Store::persistent_update(Activator_Info_Ptr const& , bool )
 {
   // one big XML file, need to persist everything
   return persist();
@@ -94,7 +94,7 @@ namespace {
 }
 
 void
-XML_Backing_Store::persist (FILE* fp, const Server_Info& info, char const *tag_prepend, const NameValues& name_values)
+XML_Backing_Store::persist (FILE* fp, Server_Info const& info, char const *tag_prepend, NameValues const& name_values)
 {
   ACE_CString server_id = ACEXML_escape_cstring (info.server_id);
   ACE_CString pname = ACEXML_escape_cstring (info.poa_name);
@@ -171,9 +171,9 @@ XML_Backing_Store::persist (FILE* fp, const Server_Info& info, char const *tag_p
 
 void
 XML_Backing_Store::persist (FILE* fp,
-                            const Activator_Info& info,
+                            Activator_Info const& info,
                             char const *tag_prepend,
-                            const NameValues& name_values)
+                            NameValues const& name_values)
 {
   ACE_OS::fprintf (fp,"%s<%s", tag_prepend,
     Locator_XMLHandler::ACTIVATOR_INFO_TAG);
@@ -255,7 +255,7 @@ XML_Backing_Store::load_file (ACE_TString const& filename,
     {
       parser.parse (&input);
     }
-    catch ( const ACEXML_SAXParseException* sax_ex)
+    catch ( ACEXML_SAXParseException const* sax_ex)
     {
       ORBSVCS_ERROR ((LM_ERROR,
         ACE_TEXT ("Error during load of ImR persistence xml file (%s)."),
@@ -263,7 +263,7 @@ XML_Backing_Store::load_file (ACE_TString const& filename,
       sax_ex->print ();
       return -1;
     }
-    catch (const ACEXML_Exception& ex)
+    catch (ACEXML_Exception const& ex)
     {
       ORBSVCS_ERROR ((LM_ERROR,
         ACE_TEXT ("Error during load of ImR persistence xml file (%s)."),
@@ -284,7 +284,7 @@ XML_Backing_Store::repo_mode() const
 void
 XML_Backing_Store::load_server (Server_Info *info,
                                 bool server_started,
-                                const NameValues& )
+                                NameValues const& )
 {
   Server_Info_Ptr si (info);
 
@@ -295,7 +295,7 @@ XML_Backing_Store::load_server (Server_Info *info,
 
 void
 XML_Backing_Store::create_server (bool server_started,
-                                  const Server_Info_Ptr& si)
+                                  Server_Info_Ptr const& si)
 {
   if (!server_started || si->ior.is_empty ())
     {
@@ -315,7 +315,7 @@ void
 XML_Backing_Store::load_activator (ACE_CString const& activator_name,
                                    long token,
                                    ACE_CString const& ior,
-                                   const NameValues& )
+                                   NameValues const& )
 {
   Activator_Info *ai {};
   ACE_NEW (ai,

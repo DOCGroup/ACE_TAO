@@ -134,7 +134,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_T (
   // Initialize the "freelist," which uses negative values to
   // distinguish freelist elements from "pointers" into the <heap_>
   // array.
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
     {
       this->timer_ids_[i] = -1;
     }
@@ -213,7 +213,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_T (
   // Initialize the "freelist," which uses negative values to
   // distinguish freelist elements from "pointers" into the <heap_>
   // array.
-  for (size_t i = 0; i < this->max_size_; ++i)
+  for (size_t i {}; i < this->max_size_; ++i)
     {
       this->timer_ids_[i] = -1;
     }
@@ -255,7 +255,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::~ACE_Timer_Heap_T ()
       ACE_Unbounded_Set_Iterator<ACE_Timer_Node_T<TYPE> *>
         set_iterator (this->preallocated_node_set_);
 
-      for (ACE_Timer_Node_T<TYPE> **entry = nullptr;
+      for (ACE_Timer_Node_T<TYPE> **entry {};
            set_iterator.next (entry) !=0;
            set_iterator.advance ())
         {
@@ -272,7 +272,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::close ()
   size_t const current_size = this->cur_size_;
 
   // Clean up all the nodes still in the queue
-  for (size_t i = 0; i < current_size; ++i)
+  for (size_t i {}; i < current_size; ++i)
     {
       // Grab the event_handler and act, then delete the node before calling
       // back to the handler. Prevents a handler from trying to cancel_timer()
@@ -410,7 +410,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::dump () const
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nheap_ =\n")));
 
-  for (size_t i = 0; i < this->cur_size_; ++i)
+  for (size_t i {}; i < this->cur_size_; ++i)
     {
       ACELIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%d\n"),
@@ -420,7 +420,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::dump () const
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntimer_ids_ =\n")));
 
-  for (size_t j = 0; j < this->max_size_; ++j)
+  for (size_t j {}; j < this->max_size_; ++j)
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("%d\t%d\n"),
                 j,
@@ -847,7 +847,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (long timer_id,
         this->remove (static_cast<size_t> (timer_node_slot));
 
       // Call the close hooks.
-      int cookie = 0;
+      int cookie {};
 
       // cancel_type() called once per <type>.
       this->upcall_functor ().cancel_type (*this,
@@ -922,11 +922,11 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &type
 
   ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
 
-  int number_of_cancellations = 0;
+  int number_of_cancellations {};
 
   // Try to locate the ACE_Timer_Node that matches the timer_id.
 
-  for (size_t i = 0; i < this->cur_size_; )
+  for (size_t i {}; i < this->cur_size_; )
     {
       if (this->heap_[i]->get_type () == type)
         {
@@ -948,7 +948,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &type
     }
 
   // Call the close hooks.
-  int cookie = 0;
+  int cookie {};
 
   // cancel_type() called once per <type>.
   this->upcall_functor ().cancel_type (*this,
@@ -956,7 +956,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &type
                                        dont_call,
                                        cookie);
 
-  for (int j = 0;
+  for (int j {};
        j < number_of_cancellations;
        ++j)
     {

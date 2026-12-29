@@ -36,7 +36,7 @@ ACE_Array_Base<T>::ACE_Array_Base (typename ACE_Array_Base<T>::size_type size,
     {
       ACE_ALLOCATOR (this->array_,
                      static_cast<T *> (this->allocator_->malloc (size * sizeof (T))));
-      for (size_type i = 0; i < size; ++i)
+      for (size_type i {}; i < size; ++i)
         {
           new (std::addressof (array_[i])) T;
         }
@@ -62,7 +62,7 @@ ACE_Array_Base<T>::ACE_Array_Base (typename ACE_Array_Base<T>::size_type size,
     {
       ACE_ALLOCATOR (this->array_,
                      static_cast<T *> (this->allocator_->malloc (size * sizeof (T))));
-      for (size_type i = 0; i < size; ++i)
+      for (size_type i {}; i < size; ++i)
         {
           new (std::addressof (array_[i])) T (default_value);
         }
@@ -86,7 +86,7 @@ ACE_Array_Base<T>::ACE_Array_Base (ACE_Array_Base<T> const &s)
 
   ACE_ALLOCATOR (this->array_,
                  static_cast<T *> (this->allocator_->malloc (s.size () * sizeof (T))));
-  for (size_type i = 0; i < this->size (); ++i)
+  for (size_type i {}; i < this->size (); ++i)
     {
       new (std::addressof (this->array_[i])) T (s.array_[i]);
     }
@@ -133,7 +133,7 @@ ACE_Array_Base<T>::operator= (ACE_Array_Base<T> const &s)
 
           this->cur_size_ = s.size ();
 
-          for (size_type i = 0; i < this->size (); ++i)
+          for (size_type i {}; i < this->size (); ++i)
             {
               new (std::addressof (this->array_[i])) T (s.array_[i]);
             }
@@ -187,7 +187,7 @@ ACE_Array_Base<T>::max_size (typename ACE_Array_Base<T>::size_type new_size)
       ACE_ALLOCATOR_RETURN (tmp,
                             static_cast<T *> (this->allocator_->malloc (new_size * sizeof (T))),
                             -1);
-      for (size_type i = 0; i < this->cur_size_; ++i)
+      for (size_type i {}; i < this->cur_size_; ++i)
         {
           new (std::addressof (tmp[i])) T (this->array_[i]);
         }

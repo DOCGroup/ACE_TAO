@@ -10,7 +10,7 @@ TReceiverImplementation::TReceiverImplementation ()
 //---------------------------------------------------------------------------
 TReceiverImplementation::~TReceiverImplementation () = default;
 //---------------------------------------------------------------------------
-void TReceiverImplementation::message (const char* msg)
+void TReceiverImplementation::message (char const* msg)
 {
   ::PostMessage (ChatClientWindow->Handle,
                  WM_MESSAGE_RECEIVED,

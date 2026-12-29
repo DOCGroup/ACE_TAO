@@ -47,7 +47,7 @@ ACE_CDR::UShort Options_Manager::_usage = 0;
 ACE_CDR::UShort Options_Manager::_error = 0;
 ACE_TCHAR Options_Manager::__program_name[Options_Manager::string_len];
 ACE_CDR::Boolean Options_Manager::__initialized=0;
-const ACE_TCHAR* Options_Manager::_error_message;
+ACE_TCHAR const* Options_Manager::_error_message;
 
 
 Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * const opts_set)

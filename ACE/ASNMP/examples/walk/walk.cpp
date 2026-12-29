@@ -117,7 +117,7 @@ walkapp::walkapp(int argc, char *argv[]): valid_(0)
          break;
        }
 
-  Vb vb;                                  // construct a Vb object
+  Vb vb {};                                  // construct a Vb object
   if (req.valid ())
     {
       vb.set_oid (req); // set the Oid portion of the Vb

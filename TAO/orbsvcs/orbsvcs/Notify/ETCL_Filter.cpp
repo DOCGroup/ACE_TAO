@@ -398,7 +398,7 @@ TAO_Notify_ETCL_Filter::get_all_constraints ()
           // copy of the string. It wouldn't unless we coax it to use
           // the correct assignment operator.
           infoseq[index].constraint_expression =
-            static_cast<const CosNotifyFilter::ConstraintExp> (entry->int_id_->constr_expr);
+            static_cast<CosNotifyFilter::ConstraintExp const> (entry->int_id_->constr_expr);
 
           infoseq[index].constraint_id = entry->ext_id_;
         }
@@ -529,7 +529,7 @@ TAO_Notify_ETCL_Filter::save_persistent (TAO_Notify::Topology_Saver &saver)
     int index {};
     CONSTRAINT_EXPR_LIST::ITERATOR iterator (this->constraint_expr_list_);
 
-    for (CONSTRAINT_EXPR_LIST::ENTRY *entry = nullptr;
+    for (CONSTRAINT_EXPR_LIST::ENTRY *entry {};
       iterator.next (entry) != 0;
       iterator.advance (), ++index)
     {

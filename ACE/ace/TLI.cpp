@@ -32,7 +32,7 @@ ACE_TLI::ACE_TLI ()
 }
 
 ACE_HANDLE
-ACE_TLI::open (const char device[], int oflag, struct t_info *info)
+ACE_TLI::open (char const device[], int oflag, struct t_info *info)
 {
   ACE_TRACE ("ACE_TLI::open");
   if (oflag == 0)
@@ -49,7 +49,7 @@ ACE_TLI::~ACE_TLI ()
   ACE_TRACE ("ACE_TLI::~ACE_TLI");
 }
 
-ACE_TLI::ACE_TLI (const char device[], int oflag, struct t_info *info)
+ACE_TLI::ACE_TLI (char const device[], int oflag, struct t_info *info)
 {
   ACE_TRACE ("ACE_TLI::ACE_TLI");
   if (this->open (device, oflag, info) == ACE_INVALID_HANDLE)
@@ -83,7 +83,7 @@ int
 ACE_TLI::close ()
 {
   ACE_TRACE ("ACE_TLI::close");
-  int result = 0; // Geisler: result must be int
+  int result {}; // Geisler: result must be int
 
   if (this->get_handle () != ACE_INVALID_HANDLE)
     {

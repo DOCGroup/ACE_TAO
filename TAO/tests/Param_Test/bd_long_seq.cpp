@@ -40,7 +40,7 @@ Test_Bounded_Long_Sequence::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::Bounded_Long_Seq *tmp;
+  Param_Test::Bounded_Long_Seq const *tmp;
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::Bounded_Long_Seq (*tmp);
 
@@ -65,7 +65,7 @@ Test_Bounded_Long_Sequence::init_parameters (Param_Test_ptr)
   this->in_->length (len);
   this->inout_->length (len);
   // now set each individual element
-  for (CORBA::ULong i=0; i < this->in_->maximum (); ++i)
+  for (CORBA::ULong i {}; i < this->in_->maximum (); ++i)
     {
       this->in_[i] = i;
       this->inout_[i] = i+1; // different from in_
@@ -121,7 +121,7 @@ Test_Bounded_Long_Sequence::check_validity ()
     {
       flag = true; // assume all are equal
       // lengths are same. Now compare the contents
-      for (CORBA::ULong i=0; i < this->in_->length () && flag; ++i)
+      for (CORBA::ULong i {}; i < this->in_->length () && flag; ++i)
         {
           if (this->in_[i] != this->inout_[i] ||
               this->in_[i] != this->out_[i] ||

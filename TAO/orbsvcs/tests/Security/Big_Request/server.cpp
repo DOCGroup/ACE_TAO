@@ -7,12 +7,12 @@
 #include "ace/Task.h"
 
 ACE_TCHAR const *ior_output_file {};
-const char *cert_file = "cacert.pem";
+char const *cert_file = "cacert.pem";
 
 class OrbTask : public ACE_Task_Base
 {
 public:
-  OrbTask(const CORBA::ORB_ptr orb)
+  OrbTask(CORBA::ORB_ptr const orb)
       : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }

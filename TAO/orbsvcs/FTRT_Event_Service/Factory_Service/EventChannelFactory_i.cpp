@@ -92,7 +92,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   acceptor.get_local_addr(server_addr);
 
   ACE_Process_Options options;
-  ACE_TString str;
+  ACE_TString str {};
 
   char* pos = ACE_OS::strrchr(process_str, '/');
   if (pos != nullptr) { //

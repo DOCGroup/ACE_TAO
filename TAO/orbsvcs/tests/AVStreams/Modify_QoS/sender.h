@@ -12,12 +12,14 @@
 class Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 {
   public:
-  int get_callback (const char *flowname,
+  Sender_StreamEndPoint &operator= (Sender_StreamEndPoint const &) = delete;
+  Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
+  int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
   /// Set protocol object corresponding to the transport protocol
   /// chosen.
-  int set_protocol_object (const char *flowname,
+  int set_protocol_object (char const *flowname,
                            TAO_AV_Protocol_Object *object) override;
 
   /// The over-ridden modify_qos method to change the qos of the

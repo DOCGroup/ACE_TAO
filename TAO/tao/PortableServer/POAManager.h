@@ -52,6 +52,8 @@ class TAO_PortableServer_Export TAO_POA_Manager :
   friend class TAO_Object_Adapter;
 
 public:
+  TAO_POA_Manager &operator= (TAO_POA_Manager const &) = delete;
+  TAO_POA_Manager &operator= (TAO_POA_Manager &&) = delete;
   TAO_POA_Manager () = delete;
   void activate () override;
 

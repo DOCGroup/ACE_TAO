@@ -10,8 +10,7 @@ ACEXML_AttributesImpl::ACEXML_AttributesImpl (int size)
   this->attrs_.size (0);
 }
 
-ACEXML_AttributesImpl::ACEXML_AttributesImpl (const
-                                              ACEXML_AttributesImpl &attrs)
+ACEXML_AttributesImpl::ACEXML_AttributesImpl (ACEXML_AttributesImpl const &attrs)
   : ACEXML_Attributes (attrs),
     attrs_ (attrs.attrs_.size ())
 {

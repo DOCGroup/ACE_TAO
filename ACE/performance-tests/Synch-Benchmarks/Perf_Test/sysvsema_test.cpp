@@ -8,6 +8,8 @@
 class ACE_Svc_Export SYSVSema_Test : public Benchmark_Performance
 {
 public:
+  SYSVSema_Test &operator= (SYSVSema_Test const &) = delete;
+  SYSVSema_Test &operator= (SYSVSema_Test &&) = delete;
   int init (int, ACE_TCHAR *[]) override;
   int fini () override;
   int svc () override;

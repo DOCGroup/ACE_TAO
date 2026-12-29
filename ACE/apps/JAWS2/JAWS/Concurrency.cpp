@@ -119,7 +119,7 @@ JAWS_Concurrency_Base::svc_hook (JAWS_Data_Block *ts_db)
 {
   JAWS_TRACE ("JAWS_Concurrency_Base::svc_hook");
 
-  int result = 0;
+  int result {};
 
   JAWS_IO_Handler *handler {};      // Keeps the state of the task
   JAWS_Pipeline_Handler *task {};   // The task itself
@@ -269,7 +269,7 @@ JAWS_Thread_Pool_Task::make (long flags, int nthreads, int maxthreads)
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "JAWS_Thread_Pool_Task::activate"),
                       -1);
 
-  for (int i = 0; i < nthreads; ++i)
+  for (int i {}; i < nthreads; ++i)
     {
       JAWS_Thread_ID const thr_id(thr_names[i]);
       JAWS_IO_Handler *dummy {};
@@ -316,8 +316,8 @@ JAWS_Thread_Per_Task::svc_loop (JAWS_Data_Block *db)
 int
 JAWS_Thread_Per_Task::activate_hook ()
 {
-  const int force_active = 1;
-  const int nthreads = 1;
+  int const force_active = 1;
+  int const nthreads = 1;
 
   ACE_thread_t thr_name;
 
