@@ -41,6 +41,8 @@ class ClientORBInitializer :
   public virtual ::CORBA::LocalObject
 {
 public:
+  ClientORBInitializer &operator= (ClientORBInitializer const &) = delete;
+  ClientORBInitializer &operator= (ClientORBInitializer &&) = delete;
   /**
    * @name Methods Required by the ORBInitializer Interface
    *

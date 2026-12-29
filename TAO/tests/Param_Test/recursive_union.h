@@ -70,12 +70,12 @@ private:
                          Generator *gen,
                          CORBA::ULong level);
 
-  CORBA::Boolean deep_check (const Param_Test::Recursive_Union &in_union,
-                             const Param_Test::Recursive_Union &test_union);
+  CORBA::Boolean deep_check (Param_Test::Recursive_Union const &in_union,
+                             Param_Test::Recursive_Union const &test_union);
 
   /// helper functions for check_validity
-  CORBA::Boolean deep_check_nested (const Param_Test::nested_rec_union &in,
-                                    const Param_Test::nested_rec_union &test);
+  CORBA::Boolean deep_check_nested (Param_Test::nested_rec_union const &in,
+                                    Param_Test::nested_rec_union const &test);
 };
 
 #endif /* PARAM_TEST_RECURSIVE_UNION_H */

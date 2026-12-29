@@ -40,11 +40,11 @@ public:
   void Init (CORBA::ORB_var orb_);
 
   /// Lookup a name in the naming service (context, name)
-  CORBA::Object_var get_obj_from_name (const char *c_name,
-                                       const char *name);
+  CORBA::Object_var get_obj_from_name (char const *c_name,
+                                       char const *name);
 
   /// Bind a name in the concurrency context.
-  void bind_name (const char *n,
+  void bind_name (char const *n,
                   CORBA::Object_ptr obj);
 
   /// Gets the cc lock set factory which is common for all tests.

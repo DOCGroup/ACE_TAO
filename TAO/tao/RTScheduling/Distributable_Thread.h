@@ -11,6 +11,8 @@ class TAO_RTScheduler_Export TAO_DistributableThread
     public ::CORBA::LocalObject
 {
 public:
+  TAO_DistributableThread &operator= (TAO_DistributableThread const &) = delete;
+  TAO_DistributableThread &operator= (TAO_DistributableThread &&) = delete;
   TAO_DistributableThread () = default;
   ~TAO_DistributableThread () override = default;
 

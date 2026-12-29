@@ -13,7 +13,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
 
-static const char dll_prefix[] = "DLL:";
+static char const dll_prefix[] = "DLL:";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

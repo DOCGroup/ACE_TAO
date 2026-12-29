@@ -9,7 +9,7 @@
 #include "tao/Policy_ManagerC.h"
 
 PriorityBand_Setup::PriorityBand_Setup (CORBA::ORB_ptr orb,
-                                        const RTCORBA_Setup &rtcorba_setup)
+                                        RTCORBA_Setup const &rtcorba_setup)
 {
   CORBA::PolicyManager_var policy_manager =
     RIR_Narrow<CORBA::PolicyManager>::resolve (orb, "ORBPolicyManager");
@@ -17,7 +17,7 @@ PriorityBand_Setup::PriorityBand_Setup (CORBA::ORB_ptr orb,
   RTCORBA::RTORB_var rtorb =
     RIR_Narrow<RTCORBA::RTORB>::resolve (orb, "RTORB");
 
-  const RTCORBA::ThreadpoolLanes &lanes = rtcorba_setup.lanes ();
+  RTCORBA::ThreadpoolLanes const &lanes = rtcorba_setup.lanes ();
 
   RTCORBA::PriorityBands priority_bands (3); priority_bands.length (3);
   for (CORBA::ULong i = 0; i != lanes.length (); ++i)

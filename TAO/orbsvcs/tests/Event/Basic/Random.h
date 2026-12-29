@@ -118,6 +118,7 @@ RND_Supplier::RND_Supplier (int verbose)
 class RND_Driver
 {
 public:
+  RND_Driver &operator= (RND_Driver const &) = delete;
   RND_Driver ();
   RND_Driver (RND_Driver &&) = delete;
   RND_Driver &operator= (RND_Driver &&) = delete;
@@ -132,8 +133,7 @@ public:
   void event (RtecEventComm::Event const &e);
 
 private:
-  RND_Driver (const RND_Driver &);
-  RND_Driver& operator= (const RND_Driver &);
+  RND_Driver (RND_Driver const &);
 
 private:
   /// The main timer

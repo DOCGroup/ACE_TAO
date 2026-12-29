@@ -32,7 +32,7 @@ ACE_RAPI_Session::session_id () const
 
 /// Set the RAPI session id.
 ACE_INLINE void
-ACE_RAPI_Session::session_id (const int session_id)
+ACE_RAPI_Session::session_id (int const session_id)
 {
   this->session_id_ = session_id;
 }
@@ -62,7 +62,7 @@ ACE_RAPI_Session::flags () const
 
 /// Set the End Point Type (Sender/Receiver/Both).
 ACE_INLINE void
-ACE_RAPI_Session::flags (const ACE_End_Point_Type flags)
+ACE_RAPI_Session::flags (ACE_End_Point_Type const flags)
 {
   this->flags_ = flags;
 }
@@ -90,7 +90,7 @@ ACE_RAPI_Session::source_port () const
 
 /// Set the source port for this RAPI session.
 ACE_INLINE void
-ACE_RAPI_Session::source_port (const u_short &source_port)
+ACE_RAPI_Session::source_port (u_short const &source_port)
 {
   this->source_port_ = source_port;
 }
@@ -146,7 +146,7 @@ ACE_GQoS_Session::session_id () const
 
 /// Set the GQoS session id.
 ACE_INLINE void
-ACE_GQoS_Session::session_id (const int session_id)
+ACE_GQoS_Session::session_id (int const session_id)
 {
   this->session_id_ = session_id;
 }
@@ -169,7 +169,7 @@ ACE_GQoS_Session::flags () const
 
 /// Set the End Point Type (Sender/Receiver/Both).
 ACE_INLINE void
-ACE_GQoS_Session::flags (const ACE_End_Point_Type flags)
+ACE_GQoS_Session::flags (ACE_End_Point_Type const flags)
 {
   this->flags_ = flags;
 }
@@ -197,7 +197,7 @@ ACE_GQoS_Session::source_port () const
 
 /// Set the source port for this RAPI session.
 ACE_INLINE void
-ACE_GQoS_Session::source_port (const u_short &source_port)
+ACE_GQoS_Session::source_port (u_short const &source_port)
 {
   this->source_port_ = source_port;
 }

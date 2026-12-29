@@ -180,7 +180,7 @@ wchar_reference::assign_warray (short ,
 {
 }
 
-const ACE_OS::WChar *
+ACE_OS::WChar const *
 wchar_reference::get_except (short )
 {
   return nullptr;

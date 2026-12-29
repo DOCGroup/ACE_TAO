@@ -23,9 +23,9 @@ enum Priority_Setting
   AFTER_THREAD_CREATION = 1
 };
 
-static const ACE_TCHAR *ior = ACE_TEXT("file://ior");
-static const ACE_TCHAR *rates_file = ACE_TEXT("rates");
-static const ACE_TCHAR *invocation_priorities_file = ACE_TEXT("empty-file");
+static ACE_TCHAR const *ior = ACE_TEXT("file://ior");
+static ACE_TCHAR const *rates_file = ACE_TEXT("rates");
+static ACE_TCHAR const *invocation_priorities_file = ACE_TEXT("empty-file");
 static int shutdown_server = 0;
 static int do_dump_history = 0;
 static ACE_High_Res_Timer::global_scale_factor_type gsf = 0;
@@ -239,7 +239,7 @@ start_synchronization (test_ptr test,
                         prime_number);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -347,9 +347,9 @@ max_throughput (test_ptr test,
                 RTCORBA::PriorityMapping &priority_mapping,
                 CORBA::ULong &max_rate)
 {
-  CORBA::ULong calls_made = 0;
-  CORBA::Short CORBA_priority = 0;
-  CORBA::Short native_priority = 0;
+  CORBA::ULong calls_made {};
+  CORBA::Short CORBA_priority {};
+  CORBA::Short native_priority {};
 
   try
     {
@@ -390,7 +390,7 @@ max_throughput (test_ptr test,
           ++calls_made;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -694,7 +694,7 @@ Paced_Worker::svc ()
 
       this->print_stats (test_end);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -882,7 +882,7 @@ Continuous_Worker::svc ()
       this->print_stats (history,
                          test_end);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -976,7 +976,7 @@ Task::svc ()
       synchronizers.number_of_workers_ =
         rates.size () + continuous_workers;
 
-      CORBA::ULong max_rate = 0;
+      CORBA::ULong max_rate {};
       result =
         max_throughput (test.in (),
                         current.in (),
@@ -992,7 +992,7 @@ Task::svc ()
 
       ACE_Thread_Manager paced_workers_manager;
 
-      CORBA::ULong i = 0;
+      CORBA::ULong i {};
       Paced_Worker **paced_workers =
         new Paced_Worker *[rates.size ()];
 
@@ -1000,7 +1000,7 @@ Task::svc ()
            i < rates.size ();
            ++i)
         {
-          CORBA::Short priority = 0;
+          CORBA::Short priority {};
 
           if (invocation_priorities.size () == 0)
             {
@@ -1052,7 +1052,7 @@ Task::svc ()
                             -1);
         }
 
-      int force_active = 0;
+      int force_active {};
 
       if (priority_setting == AT_THREAD_CREATION)
         {
@@ -1156,7 +1156,7 @@ Task::svc ()
           test->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -1208,7 +1208,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

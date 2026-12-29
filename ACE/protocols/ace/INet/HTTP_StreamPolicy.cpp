@@ -26,7 +26,7 @@ namespace ACE
         char_type * buf,
         std::streamsize length)
       {
-        int n = 0;
+        int n {};
         if (this->count_ < this->length_)
         {
           if (this->count_ + length > this->length_)
@@ -47,7 +47,7 @@ namespace ACE
         char_type const * buf,
         std::streamsize length)
       {
-        int n = 0;
+        int n {};
         if (this->count_ < this->length_)
         {
           if ((this->count_ + length) > this->length_)

@@ -22,6 +22,8 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 class ECT_Driver
 {
 public:
+  ECT_Driver& operator= (ECT_Driver const&) = delete;
+  ECT_Driver& operator= (ECT_Driver&&) = delete;
   virtual ~ECT_Driver ();
 
   virtual void shutdown_consumer (void* consumer_cookie) = 0;

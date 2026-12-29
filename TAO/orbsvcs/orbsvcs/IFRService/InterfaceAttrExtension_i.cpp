@@ -61,8 +61,8 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
                                             holder);
   fifd->version = holder.fast_rep ();
 
-  CORBA::ULong i = 0;
-  CORBA::ULong j = 0;
+  CORBA::ULong i {};
+  CORBA::ULong j {};
   std::deque<ACE_Configuration_Section_Key> key_queue;
 
   // Store our section key for later restoration after we have
@@ -85,7 +85,7 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
                                           0,
                                           ops_key);
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
 
   if (status == 0)
     {

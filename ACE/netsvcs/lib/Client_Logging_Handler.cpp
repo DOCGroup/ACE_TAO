@@ -210,7 +210,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
 
   // Extract the byte-order and use helper methods to disambiguate
   // octet, booleans, and chars.
-  ACE_CDR::Boolean byte_order;
+  ACE_CDR::Boolean byte_order {};
   if (!(header_cdr >> ACE_InputCDR::to_boolean (byte_order)))
     {
       ACE_ERROR ((LM_ERROR,
@@ -222,7 +222,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
   header_cdr.reset_byte_order (byte_order);
 
   // Extract the length
-  ACE_CDR::ULong length;
+  ACE_CDR::ULong length {};
   if (!(header_cdr >> length))
     {
       ACE_ERROR ((LM_ERROR,

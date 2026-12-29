@@ -90,9 +90,9 @@ init_and_setup (int &argc,
 
 struct IORPublicationException
 {
-  static const unsigned int OK = 0;
-  static const unsigned int BAD_PARAM = 1;
-  static const unsigned int IO_FAILURE = 2;
+  static unsigned int const OK = 0;
+  static unsigned int const BAD_PARAM = 1;
+  static unsigned int const IO_FAILURE = 2;
 
   IORPublicationException (unsigned why, int errnoval = 0)
     : why_ (why), errnoval_ (errnoval) { }

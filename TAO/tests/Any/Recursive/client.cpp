@@ -16,7 +16,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -190,9 +190,9 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
   ACE_DEBUG ((LM_INFO,
               "Executing recursive union test\n"));
 
-  CORBA::Any the_any;
+  CORBA::Any the_any {};
 
-  Test::EnumUnion foo_enum;
+  Test::EnumUnion foo_enum {};
   static CORBA::Short const test_long = 23901;
 
   // First simple case, just an union with an enum as discriminator
@@ -202,14 +202,14 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
   ::perform_invocation<Test::EnumUnion> (hello, the_any);
 
   // Non-recursive member case.
-  Test::RecursiveUnion foo;
+  Test::RecursiveUnion foo {};
   foo.i (test_long);
 
   the_any <<= foo;
 
   ::perform_invocation<Test::RecursiveUnion> (hello, the_any);
 
-  Test::RecursiveUnion2 foo2;
+  Test::RecursiveUnion2 foo2 {};
   foo2.i (test_long);
 
   the_any <<= foo2;
@@ -217,7 +217,7 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
   ::perform_invocation<Test::RecursiveUnion2> (hello,
                                                the_any);
 
-  Test::RecursiveUnion3 foo3;
+  Test::RecursiveUnion3 foo3 {};
   foo3.a (test_long);
 
   the_any <<= foo3;
@@ -231,7 +231,7 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
 
 
   // Recursive member case.
-  Test::RecursiveUnionSeq seq;
+  Test::RecursiveUnionSeq seq {};
   seq.length (2);
   seq[0].i (37);
   seq[1].recursive_unions (Test::RecursiveUnionSeq ());
@@ -243,12 +243,12 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
   ::perform_invocation<Test::RecursiveUnion> (hello, the_any);
 
   // Recursive member case with no default member
-  Test::RecursiveUnionSeqNoDefault seqnodefault;
+  Test::RecursiveUnionSeqNoDefault seqnodefault {};
   seqnodefault.length (2);
   seqnodefault[0].a (37);
   seqnodefault[1].recursive_unions (Test::RecursiveUnionSeqNoDefault ());
 
-  Test::RecursiveUnionNoDefault foonodefault;
+  Test::RecursiveUnionNoDefault foonodefault {};
   foonodefault.recursive_unions (seqnodefault);
 
   the_any <<= foonodefault;
@@ -256,12 +256,12 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
   ::perform_invocation<Test::RecursiveUnionNoDefault> (hello, the_any);
 
   // Recursive member case with enum .
-  Test::VSortRecursiveUnionSeq vsortseq;
+  Test::VSortRecursiveUnionSeq vsortseq {};
   vsortseq.length (2);
   vsortseq[0].i (37);
   vsortseq[1].recursive_unions (Test::VSortRecursiveUnionSeq ());
 
-  Test::VSortRecursiveUnion vsort_foo;
+  Test::VSortRecursiveUnion vsort_foo {};
   vsort_foo.recursive_unions (vsortseq);
 
   the_any <<= vsort_foo;
@@ -269,14 +269,14 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
   ::perform_invocation<Test::VSortRecursiveUnion> (hello, the_any);
 
   // Non-recursive member case with enum .
-  Test::NonRecursiveUnionWithEnum val;
+  Test::NonRecursiveUnionWithEnum val {};
   the_any <<= val;
 
   ::perform_invocation<Test::NonRecursiveUnionWithEnum> (hello, the_any);
 
   // Non-recursive member case with recursive struct .
 
-  Test::NonRecursiveUnionWithStringStruct val2;
+  Test::NonRecursiveUnionWithStringStruct val2 {};
   the_any <<= val2;
 
   ::perform_invocation<Test::NonRecursiveUnionWithStringStruct> (hello, the_any);
@@ -414,7 +414,7 @@ struct Caller : public std::function<void(T)>
         f (orb.in (),
            hello.in ());
       }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
       {
         ex._tao_print_exception ("Exception thrown:");
 

@@ -9,6 +9,8 @@
 class ACE_Svc_Export Pipe_Proc_Test : public Benchmark_Performance
 {
 public:
+  Pipe_Proc_Test &operator= (Pipe_Proc_Test const &) = delete;
+  Pipe_Proc_Test &operator= (Pipe_Proc_Test &&) = delete;
   int init (int, ACE_TCHAR **) override;
   int svc () override;
 

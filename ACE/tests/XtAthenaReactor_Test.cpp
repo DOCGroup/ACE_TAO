@@ -42,20 +42,20 @@
 #  include /**/ <X11/Xaw/Box.h>
 #endif
 
-static void set_label(Widget w, const char *p)
+static void set_label(Widget w, char const *p)
 {
     XtVaSetValues (w, XtNlabel, p, static_cast<void *>(0));
 }
 #define LABEL_WIDGET labelWidgetClass
 #define BUTTON_WIDGET commandWidgetClass
 #define PRESS_ME_CALLBACK XtNcallback
-static Widget create_box(Widget parent, const char * name)
+static Widget create_box(Widget parent, char const * name)
 {
     return XtCreateWidget (const_cast<char *> (name), boxWidgetClass, parent, 0, 0);
 }
 
 // Port we listen on.
-static const u_short SERV_TCP_PORT = 6670;
+static u_short const SERV_TCP_PORT = 6670;
 
 // counter for events from "Press Me" button.
 static int count1 = 0;
@@ -159,7 +159,7 @@ class EV_handler : public ACE_Event_Handler
 {
 public:
   int handle_timeout (ACE_Time_Value const &,
-                              const void *arg) override
+                              void const *arg) override
   {
     char new_string[80];
     ACE_OS::snprintf (new_string, 80, "Events: [%d] [%d] [%d]",

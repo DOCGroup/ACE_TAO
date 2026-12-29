@@ -7,7 +7,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      const char *location1 = "MyLocation 1";
+      char const *location1 = "MyLocation 1";
 
       LB_server lb_server (argc, argv);
 

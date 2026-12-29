@@ -15,6 +15,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_FTRTEC_Export TAO_FTEC_Become_Primary_Listener
 {
 public:
+  TAO_FTEC_Become_Primary_Listener & operator= (TAO_FTEC_Become_Primary_Listener const &) = delete;
+  TAO_FTEC_Become_Primary_Listener & operator= (TAO_FTEC_Become_Primary_Listener &&) = delete;
   virtual ~TAO_FTEC_Become_Primary_Listener();
   virtual void become_primary () = 0;
 };

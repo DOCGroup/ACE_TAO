@@ -30,7 +30,7 @@ ACE_Node<T, C>::ACE_Node (ACE_Node<T, C> *n, int)
 }
 
 template <class T, class C>
-ACE_Node<T, C>::ACE_Node (const ACE_Node<T, C> &s)
+ACE_Node<T, C>::ACE_Node (ACE_Node<T, C> const &s)
   : next_ (s.next_),
     item_ (s.item_)
 {

@@ -156,6 +156,7 @@ class TAO_Export TAO_ORB_Core
                                          ACE_TCHAR *argv[],
                                          char const *);
 public:
+  TAO_ORB_Core &operator= (TAO_ORB_Core const &) = delete;
   TAO_ORB_Core () = delete;
   TAO_ORB_Core (char const* id, ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> g);
   TAO_ORB_Core (TAO_ORB_Core &&) = delete;
@@ -991,8 +992,7 @@ protected:
 private:
   /// The ORB Core should not be copied.
   /// @{
-  TAO_ORB_Core(const TAO_ORB_Core&);
-  void operator=(const TAO_ORB_Core&);
+  TAO_ORB_Core(TAO_ORB_Core const&);
   /// @}
 
   /// Obtain and cache the ior table object reference.

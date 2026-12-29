@@ -43,6 +43,8 @@ namespace Kokyu
     using DSRT_QoSDescriptor_t = typename DSRT_Scheduler_Traits::QoSDescriptor_t;
 
   public:
+    Sched_Ready_Queue &operator= (Sched_Ready_Queue const &) = delete;
+    Sched_Ready_Queue &operator= (Sched_Ready_Queue &&) = delete;
     /**
      * Given a guid, find an item in the priority queue.
      *

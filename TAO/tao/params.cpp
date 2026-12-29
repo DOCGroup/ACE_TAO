@@ -455,7 +455,7 @@ TAO_ORB_Parameters::invocation_retry_params ()
 }
 
 void
-TAO_ORB_Parameters::forward_on_exception_limit (const int ef, const int limit)
+TAO_ORB_Parameters::forward_on_exception_limit (int const ef, int const limit)
 {
   this->invocation_retry_params_.forward_on_exception_limit_[ef] = limit;
 }

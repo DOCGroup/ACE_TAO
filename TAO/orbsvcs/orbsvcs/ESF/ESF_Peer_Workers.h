@@ -28,6 +28,8 @@ template<class PROXY, class PEER>
 class TAO_ESF_Peer_Connected : public TAO_ESF_Worker<PROXY>
 {
 public:
+  TAO_ESF_Peer_Connected &operator= (TAO_ESF_Peer_Connected const &) = delete;
+  TAO_ESF_Peer_Connected &operator= (TAO_ESF_Peer_Connected &&) = delete;
   TAO_ESF_Peer_Connected (PEER *peer);
 
   void work (PROXY *proxy) override;

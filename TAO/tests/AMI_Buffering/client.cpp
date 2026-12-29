@@ -333,11 +333,11 @@ run_liveness_test (CORBA::ORB_ptr orb,
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
-  for (int j = 0; j != PAYLOAD_LENGTH; ++j)
+  for (int j {}; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
   int depth {};
-  for (int i = 0; i != liveness_test_iterations; ++i)
+  for (int i {}; i != liveness_test_iterations; ++i)
     {
       ami_buffering->sendc_receive_data (reply_handler,
                                          payload);
@@ -398,7 +398,7 @@ run_message_count (CORBA::ORB_ptr orb,
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
-  for (int j = 0; j != PAYLOAD_LENGTH; ++j)
+  for (int j {}; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
   // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
@@ -415,7 +415,7 @@ run_message_count (CORBA::ORB_ptr orb,
   Test::AMI_AMI_BufferingHandler_var const reply_handler = Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
   CORBA::ULong send_count {};
-  for (int i = 0; i != options.iterations; ++i)
+  for (int i {}; i != options.iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 
@@ -507,7 +507,7 @@ run_timeout (CORBA::ORB_ptr orb,
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
-  for (int j = 0; j != PAYLOAD_LENGTH; ++j)
+  for (int j {}; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
   // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
@@ -525,7 +525,7 @@ run_timeout (CORBA::ORB_ptr orb,
 
   CORBA::ULong send_count {};
   int retry_attempt {};
-  for (int i = 0; i != options.iterations; ++i)
+  for (int i {}; i != options.iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 
@@ -626,7 +626,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
-  for (int j = 0; j != PAYLOAD_LENGTH; ++j)
+  for (int j {}; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
   // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
@@ -644,7 +644,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
 
   CORBA::ULong send_count {};
   int retry_attempt {};
-  for (int i = 0; i != options.iterations; ++i)
+  for (int i {}; i != options.iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 
@@ -658,7 +658,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
                       i, initial_receive_count, send_count));
         }
       ACE_Time_Value const start = ACE_OS::gettimeofday ();
-      for (int j = 0; j != 20; ++j)
+      for (int j {}; j != 20; ++j)
         {
           ami_buffering->sendc_receive_data (reply_handler.in (),
                                              payload);
@@ -761,7 +761,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
   Test::AMI_AMI_BufferingHandler_var const reply_handler = Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
   CORBA::ULong bytes_sent {};
-  for (int i = 0; i != options.iterations; ++i)
+  for (int i {}; i != options.iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 

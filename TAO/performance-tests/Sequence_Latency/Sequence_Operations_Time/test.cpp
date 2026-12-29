@@ -6,8 +6,10 @@
 #include "ace/Log_Msg.h"
 
 
-const char * short_str = "abcdefghijklmnopqrstuvwxyz";
-const char * long_str = "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ";
+char const * short_str = "abcdefghijklmnopqrstuvwxyz";
+char const * long_str =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKL"
+  "MNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 bool use_csv = false;
 
@@ -214,7 +216,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       big_time_test(10, 10, 10, true);
       big_time_test(100, 1, 10, true);
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MAIN: Unexpected CORBA exception caught:");
       return 1;

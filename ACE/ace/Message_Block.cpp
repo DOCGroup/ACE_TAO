@@ -1312,7 +1312,7 @@ ACE_Message_Block::clone (Message_Flags mask) const
 
 // This is private.
 ACE_Message_Block &
-ACE_Message_Block::operator= (const ACE_Message_Block &)
+ACE_Message_Block::operator= (ACE_Message_Block const &)
 {
   ACE_TRACE ("ACE_Message_Block::operator=");
   return *this;

@@ -7,7 +7,7 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_stdio.h"
 
-const ACE_TCHAR *ior_file = ACE_TEXT("test.ior");
+ACE_TCHAR const *ior_file = ACE_TEXT("test.ior");
 
 CORBA::Short endpoint_port = 12345;
 int verbose = 0;

@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <iterator>
 #include "TS_Clerk_Handler.h"
 #include "ace/Lib_Find.h"
 #include "ace/Signal.h"
@@ -248,7 +249,7 @@ int
 ACE_TS_Clerk_Handler::recv_reply (ACE_Time_Request &reply)
 {
   ACE_TRACE ("ACE_TS_Clerk_Handler::recv_reply");
-  const int bytes_expected = reply.size ();
+  int const bytes_expected = reply.size ();
 
   // Since Time_Request messages are fixed size, read the entire
   // message in one go.
@@ -617,9 +618,7 @@ ACE_TS_Clerk_Processor::parse_args (int argc, ACE_TCHAR *argv[])
           break;
         case 'p':
           // Get the poolname
-          ACE_OS::strncpy (this->poolname_,
-                           get_opt.opt_arg (),
-                           sizeof this->poolname_ / sizeof (ACE_TCHAR));
+          ACE_OS::strncpy (this->poolname_, get_opt.opt_arg (), std::size (this->poolname_));
           break;
         case 'b':
           // Blocking semantics

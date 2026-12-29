@@ -2,7 +2,7 @@
 #include <memory>
 #include "ace/OS_NS_unistd.h"
 
-test_i::test_i (CORBA::ORB_ptr orb, const ACE_TCHAR *file_name)
+test_i::test_i (CORBA::ORB_ptr orb, ACE_TCHAR const *file_name)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     client_done_ (false),
     client_done_file_ (file_name)

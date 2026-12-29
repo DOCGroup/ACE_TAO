@@ -100,7 +100,7 @@ run (char *buf, size_t bufsize,
       ACE_High_Res_Timer writing;
       ACE_High_Res_Timer reading;
 
-      for (size_t i = 0; i < n; ++i)
+      for (size_t i {}; i < n; ++i)
         {
           writing.start_incr ();
           TAO_OutputCDR output;
@@ -176,7 +176,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Options options {};
 
       ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("qn:l:h:s:"));
-      int opt;
+      int opt {};
 
       while ((opt = get_opt ()) != EOF)
         {
@@ -227,7 +227,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Create a "big" buffer and fill it up.
       char* buf = new char[options.high];
       CORBA::Long const l = 0xdeadbeef;
-      for (int i = 0; i < options.high / static_cast<int> (sizeof (l)); ++i)
+      for (int i {}; i < options.high / static_cast<int> (sizeof (l)); ++i)
         {
           std::memcpy (buf + sizeof (l) * i, &l, sizeof (l));
         }

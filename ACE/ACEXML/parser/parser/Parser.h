@@ -88,7 +88,7 @@ public:
   /*
    * Parse an XML document from a system identifier (URI).
    */
-  void parse (const ACEXML_Char *systemId) override
+  void parse (ACEXML_Char const *systemId) override
     ;
 
   /// Allow an application to register a content event handler.

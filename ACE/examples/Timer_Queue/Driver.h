@@ -73,6 +73,8 @@ template <class TQ, class RECEIVER, class ACTION>
 class Timer_Queue_Test_Driver
 {
 public:
+  Timer_Queue_Test_Driver &operator= (Timer_Queue_Test_Driver const &) = delete;
+  Timer_Queue_Test_Driver &operator= (Timer_Queue_Test_Driver &&) = delete;
   virtual ~Timer_Queue_Test_Driver ();
 
   /// Breaks up the input string buffer into pieces and executes

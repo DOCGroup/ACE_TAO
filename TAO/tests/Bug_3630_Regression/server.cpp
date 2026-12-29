@@ -16,12 +16,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       extra[1] = ACE::strnew (ACE_TEXT ("TAO Conf File.conf"));
 
       std::vector<ACE_TCHAR *> largv (argc + extra_argc);
-      for (int i = 0; i < argc; ++i)
+      for (int i {}; i < argc; ++i)
         {
           largv[i] = argv[i];
         }
 
-      for (size_t i = 0; i < extra_argc; ++i)
+      for (size_t i {}; i < extra_argc; ++i)
         {
           largv[argc + i] = extra[i];
         }
@@ -52,11 +52,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       second_extra[0] = ACE::strnew (ACE_TEXT ("-ORBSvcConf"));
       second_extra[1] = ACE::strnew (ACE_TEXT ("TAO_Conf_File.conf"));
       std::vector<ACE_TCHAR *> second_largv (argc + extra_argc);
-      for (int i = 0; i < argc; ++i)
+      for (int i {}; i < argc; ++i)
         {
           second_largv[i] = argv[i];
         }
-      for (size_t i = 0; i < extra_argc; ++i)
+      for (size_t i {}; i < extra_argc; ++i)
         {
           second_largv[argc + i] = second_extra[i];
         }

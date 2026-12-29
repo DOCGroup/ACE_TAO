@@ -61,6 +61,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Command: public ACE_Message_Block
 {
 public:
+  Command &operator= (Command const &) = delete;
+  Command &operator= (Command &&) = delete;
   virtual int execute (Worker *) = 0;
 };
 

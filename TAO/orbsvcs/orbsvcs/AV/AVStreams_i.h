@@ -171,7 +171,7 @@ public:
   /// hash function for this mmdevice.
   u_long hash () const;
 
-  static const int hash_maximum_;
+  static int const hash_maximum_;
 protected:
   AVStreams::MMDevice_ptr mmdevice_;
 };

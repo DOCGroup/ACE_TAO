@@ -215,7 +215,7 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
                 char const *name = static_cast<char const *> (disc_val);
                 CORBA::ULong const count = tc->member_count ();
 
-                const char *member_name = nullptr;
+                char const *member_name = nullptr;
                 CORBA::ULong i {};
 
                 for (i = 0; i < count; ++i)

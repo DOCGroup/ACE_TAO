@@ -15,11 +15,11 @@
 #include "ace/OS_NS_stdio.h"
 
 // Files which have the IOR
-const ACE_TCHAR *first_ior = 0;
-const ACE_TCHAR *first_key = 0;
-const ACE_TCHAR *second_ior = 0;
-const ACE_TCHAR *second_key = 0;
-const ACE_TCHAR *ior_output_file = 0;
+ACE_TCHAR const *first_ior = 0;
+ACE_TCHAR const *first_key = 0;
+ACE_TCHAR const *second_ior = 0;
+ACE_TCHAR const *second_key = 0;
+ACE_TCHAR const *ior_output_file = 0;
 int shutdown_test = 0;
 int merged_test = 0;
 
@@ -229,7 +229,7 @@ Manager::run ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_ERROR_RETURN ((LM_DEBUG,
                          "Error in run\n"),

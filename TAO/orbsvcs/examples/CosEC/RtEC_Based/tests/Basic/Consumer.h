@@ -23,6 +23,8 @@
 class Consumer : public POA_CosEventComm::PushConsumer
 {
 public:
+  Consumer &operator= (Consumer const &) = delete;
+  Consumer &operator= (Consumer &&) = delete;
   /// This method connects the consumer to the EC.
   void open (CosEventChannelAdmin::EventChannel_ptr event_channel,
              CORBA::ORB_ptr orb);

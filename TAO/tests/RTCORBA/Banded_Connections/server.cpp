@@ -76,7 +76,7 @@ Test_i::test_method (CORBA::Boolean client_propagated,
       int index = -1;
       ACE_DEBUG ((LM_DEBUG,
                   "\nPriority Bands:\n"));
-      for (CORBA::ULong i = 0; i < this->bands_.length (); ++i)
+      for (CORBA::ULong i {}; i < this->bands_.length (); ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "%d) %d  %d\n",
@@ -193,7 +193,7 @@ get_priority_bands (RTCORBA::PriorityBands &bands, Server_Options const &options
 
   int result = 1;
   char* working_string = string;
-  for (CORBA::ULong i = 0; i < bands_length; ++i)
+  for (CORBA::ULong i {}; i < bands_length; ++i)
     {
       result = ::sscanf (working_string,
                          "%hd",
@@ -319,7 +319,7 @@ poa_creation_exception_test (PortableServer::POA_ptr root_poa,
       // should have been raised.
       ACE_DEBUG ((LM_DEBUG, "ERROR: no exception caught\n"));
     }
-  catch (const PortableServer::POA::InvalidPolicy&)
+  catch (PortableServer::POA::InvalidPolicy const&)
     {
       // Expected exception.
       ACE_DEBUG ((LM_DEBUG,

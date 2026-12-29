@@ -96,7 +96,7 @@ Server_Request_Interceptor::send_reply (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      Test::TestScenario scenario;
+      Test::TestScenario scenario {};
       CORBA::ULong const i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       if (paramlist[i].argument >>= scenario)
@@ -154,14 +154,14 @@ Server_Request_Interceptor::send_exception (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      Test::TestScenario scenario;
+      Test::TestScenario scenario {};
       CORBA::ULong const i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       if (paramlist[i].argument >>= scenario)
         {
           CORBA::Any_var exception;
           CORBA::TypeCode_var tc;
-          const char *id = 0;
+          char const *id = 0;
 
           switch (scenario)
             {

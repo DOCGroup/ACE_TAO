@@ -34,8 +34,8 @@ public:
   }
 };
 
-Quoter_Stock_i::Quoter_Stock_i (const char *symbol,
-                                const char *full_name,
+Quoter_Stock_i::Quoter_Stock_i (char const *symbol,
+                                char const *full_name,
                                 CORBA::Double price)
   : supplier_personality_ (*new MyTieStock (this, false))
 {

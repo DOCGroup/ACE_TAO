@@ -28,7 +28,7 @@ ACE_SOCK_Dgram::send (void const *buf,
 {
   ACE_TRACE ("ACE_SOCK_Dgram::send");
   sockaddr *saddr = (sockaddr *) addr.get_addr ();
-  int len = addr.get_size ();
+  int const len = addr.get_size ();
   return ACE_OS::sendto (this->get_handle (),
                          (char const *) buf,
                          n,
@@ -61,7 +61,7 @@ ACE_SOCK_Dgram::recv (void *buf,
 }
 
 ACE_INLINE ssize_t
-ACE_SOCK_Dgram::send (const iovec buffers[],
+ACE_SOCK_Dgram::send (iovec const buffers[],
                       int buffer_count,
                       size_t &number_of_bytes_sent,
                       int flags,
@@ -125,7 +125,7 @@ ACE_SOCK_Dgram::send (void const *buf,
   iovec buffer[1];
   buffer[0].iov_len = static_cast<u_long> (n);  // Betting on < 4G
   buffer[0].iov_base = (char *) const_cast<void *> (buf);
-  size_t number_of_bytes_sent = 0;
+  size_t number_of_bytes_sent {};
   return this->send (buffer,
                      1,
                      number_of_bytes_sent,
@@ -150,7 +150,7 @@ ACE_SOCK_Dgram::recv (void *buf,
   iovec buffer[1];
   buffer[0].iov_len = static_cast<u_long> (n);  // Betting on < 4G
   buffer[0].iov_base = (char *) buf;
-  size_t number_of_bytes_recvd = 0;
+  size_t number_of_bytes_recvd {};
   return this->recv (buffer,
                      1,
                      number_of_bytes_recvd,

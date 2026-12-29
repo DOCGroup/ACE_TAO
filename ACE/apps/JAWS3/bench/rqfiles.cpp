@@ -17,6 +17,8 @@ class HTTP_Sink_Svc_Handler
   : public ACE_Svc_Handler <ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
 public:
+  HTTP_Sink_Svc_Handler &operator= (HTTP_Sink_Svc_Handler const &) = delete;
+  HTTP_Sink_Svc_Handler &operator= (HTTP_Sink_Svc_Handler &&) = delete;
   //FUZZ: disable check_for_lack_ACE_OS
   int open (void *) override
   {
@@ -47,7 +49,7 @@ public:
   {
     int random_number;
     random_number  = (int) ((ACE_OS::rand () / (1.0 + RAND_MAX)) * number_of_urls);
-    const char *random_request = requests[random_number];
+    char const *random_request = requests[random_number];
     size_t random_request_length = ACE_OS::strlen (random_request);
     ssize_t result = 0;
     result = this->peer ().send_n (random_request, random_request_length);
@@ -141,6 +143,8 @@ class Signal_Handler
   : public ACE_Event_Handler
 {
 public:
+  Signal_Handler &operator= (Signal_Handler const &) = delete;
+  Signal_Handler &operator= (Signal_Handler &&) = delete;
   int handle_signal (int signo, siginfo_t *, ucontext_t *) override
   {
     switch (signo)
@@ -185,7 +189,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   char *website {};
   int number_of_requests = 0;
 
-  int c;
+  int c {};
   while ((c = options ()) != -1)
     {
       switch (c)
@@ -212,7 +216,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (filelist_name == 0)
     ACE_OS::abort ();
 
-  double rq_interval_sec;
+  double rq_interval_sec {};
   double rq_interval_usec;
   rq_interval_usec = 1000000 * ::modf (1/request_rate, std::addressof (rq_interval_sec));
   ACE_Time_Value tv (static_cast<long> (rq_interval_sec), static_cast<long> (rq_interval_usec));

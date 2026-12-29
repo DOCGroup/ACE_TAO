@@ -45,6 +45,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Service_Manager : public ACE_Service_Object
 {
 public:
+  ACE_Service_Manager &operator= (ACE_Service_Manager const &) = delete;
+  ACE_Service_Manager &operator= (ACE_Service_Manager &&) = delete;
   ACE_Service_Manager ();
 
   ~ACE_Service_Manager () override;

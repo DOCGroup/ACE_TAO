@@ -147,7 +147,7 @@ TAO_Default_Resource_Factory::TAO_Default_Resource_Factory ()
 
 TAO_Default_Resource_Factory::~TAO_Default_Resource_Factory ()
 {
-  const TAO_ProtocolFactorySetItor end = this->protocol_factories_.end ();
+  TAO_ProtocolFactorySetItor const end = this->protocol_factories_.end ();
 
   for (TAO_ProtocolFactorySetItor iterator =
          this->protocol_factories_.begin ();
@@ -726,7 +726,7 @@ TAO_Default_Resource_Factory::load_default_protocols ()
 int
 TAO_Default_Resource_Factory::init_protocol_factories ()
 {
-  const TAO_ProtocolFactorySetItor end = protocol_factories_.end ();
+  TAO_ProtocolFactorySetItor const end = protocol_factories_.end ();
   TAO_ProtocolFactorySetItor factory = protocol_factories_.begin ();
 
   if (factory == end)
@@ -736,7 +736,7 @@ TAO_Default_Resource_Factory::init_protocol_factories ()
 
   for (; factory != end; ++factory)
     {
-      const ACE_CString &name = (*factory)->protocol_name ();
+      ACE_CString const &name = (*factory)->protocol_name ();
       (*factory)->factory (
         ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (name.c_str ()));
       if ((*factory)->factory () == nullptr)

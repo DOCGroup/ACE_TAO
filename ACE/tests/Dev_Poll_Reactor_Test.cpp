@@ -210,7 +210,7 @@ int
 Server::handle_input (ACE_HANDLE /* handle */)
 {
   char buffer[BUFSIZ+1] = { 0 };    // Insure a trailing nul
-  ssize_t bytes_read = 0;
+  ssize_t bytes_read {};
 
   char * const begin = buffer;
   char * const end   = buffer + BUFSIZ;
@@ -385,7 +385,7 @@ public:
     int flags,
     int perms) override
   {
-    const int result = this->CONNECTOR::connect_svc_handler (handler,
+    int const result = this->CONNECTOR::connect_svc_handler (handler,
                                                              remote_addr,
                                                              timeout,
                                                              local_addr,
@@ -490,7 +490,7 @@ server_worker (void *p)
 {
   disable_signal (SIGPIPE, SIGPIPE);
 
-  const unsigned short port = *(static_cast<unsigned short *> (p));
+  unsigned short const port = *(static_cast<unsigned short *> (p));
 
   ACE_INET_Addr addr;
 
@@ -509,7 +509,7 @@ server_worker (void *p)
 
   TestAcceptor server;
 
-  int flags = 0;
+  int flags {};
   ACE_SET_BITS (flags, ACE_NONBLOCK);  // Enable non-blocking in the
                                        // Svc_Handlers.
 
@@ -560,7 +560,7 @@ run_main (int, ACE_TCHAR *[])
 
   TestConnector client;
 
-  int flags = 0;
+  int flags {};
   ACE_SET_BITS (flags, ACE_NONBLOCK);  // Enable non-blocking in the
                                        // Svc_Handlers.
 

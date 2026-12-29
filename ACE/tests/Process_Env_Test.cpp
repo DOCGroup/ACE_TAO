@@ -48,7 +48,7 @@ void thisproc_setenv (ACE_TCHAR const *name, ACE_TCHAR const *value, void *)
 int
 run_main (int, ACE_TCHAR*[])
 {
-  int test_status = 0;
+  int test_status {};
   ACE_START_TEST (ACE_TEXT ("Process_Env_Test"));
 
 #if defined (ACE_WIN32) && !defined (ACE_USES_WCHAR)

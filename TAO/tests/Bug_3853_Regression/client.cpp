@@ -11,10 +11,10 @@
 #include <iostream>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("client.ior");
-const ACE_TCHAR *server1_ior = ACE_TEXT("file://server1.ior");
-const ACE_TCHAR *server2_ior = ACE_TEXT("file://server2.ior");
-const ACE_TCHAR *server1_shutdown_ior = ACE_TEXT("file://server1_shutdown.ior");
-const ACE_TCHAR *server2_shutdown_ior = ACE_TEXT("file://server2_shutdown.ior");
+ACE_TCHAR const *server1_ior = ACE_TEXT("file://server1.ior");
+ACE_TCHAR const *server2_ior = ACE_TEXT("file://server2.ior");
+ACE_TCHAR const *server1_shutdown_ior = ACE_TEXT("file://server1_shutdown.ior");
+ACE_TCHAR const *server2_shutdown_ior = ACE_TEXT("file://server2_shutdown.ior");
 
 CORBA::ORB_var orb {};
 Demo::HelloWorld_var server1_shutdownObj {};
@@ -178,7 +178,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
   }
-  catch (const CORBA::Exception &e)
+  catch (CORBA::Exception const &e)
   {
     std::cerr << "Unexpected exception: " << e << std::endl;
     return 1;

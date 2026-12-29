@@ -121,7 +121,7 @@ JAWS_Server::open (JAWS_Pipeline_Handler *protocol,
         n = 1;
       }
 
-      for (int i = 0; i < n * this->ratio_ - n; ++i)
+      for (int i {}; i < n * this->ratio_ - n; ++i)
         db->task ()->put (db);
 
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO || ACE_HAS_AIO_CALLS */
@@ -143,7 +143,7 @@ void
 JAWS_Server::parse_args (int argc, ACE_TCHAR *argv[])
 {
   int c;
-  int t = 0;
+  int t {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT("t" "p:c:d:n:m:f:r:"));

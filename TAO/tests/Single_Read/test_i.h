@@ -17,7 +17,7 @@ class test_i : public POA_test
 {
 public:
   /// ctor.
-  test_i (CORBA::ORB_ptr orb, const ACE_TCHAR *file_name);
+  test_i (CORBA::ORB_ptr orb, ACE_TCHAR const *file_name);
   test_i (test_i const&) = delete;
   test_i (test_i&&) = delete;
   test_i& operator= (test_i const&) = delete;
@@ -34,7 +34,7 @@ private:
 
   CORBA::Boolean client_done_;
 
-  const ACE_TCHAR *client_done_file_;
+  ACE_TCHAR const *client_done_file_;
 };
 
 #endif /* TAO_SINGLE_READ_TEST_I_H*/

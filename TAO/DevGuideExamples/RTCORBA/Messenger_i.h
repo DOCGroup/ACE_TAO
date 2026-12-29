@@ -26,7 +26,7 @@ public:
   Messenger_i &operator= (Messenger_i const &) = delete;
   Messenger_i &operator= (Messenger_i &&) = delete;
 
-  CORBA::Boolean send_message(const char* user_name, const char* subject, char *&message) override;
+  CORBA::Boolean send_message(char const* user_name, char const* subject, char *&message) override;
 
 private:
   RTCORBA::Current_var rt_current_;

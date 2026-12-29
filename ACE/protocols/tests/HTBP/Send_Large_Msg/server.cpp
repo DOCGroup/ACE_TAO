@@ -12,9 +12,9 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/os_include/os_netdb.h"
 
-const size_t Send_Size = 4*1024;
-const size_t Loops = 10;
-const size_t Total_Size = Send_Size * Loops;
+size_t const Send_Size = 4*1024;
+size_t const Loops = 10;
+size_t const Total_Size = Send_Size * Loops;
 unsigned port = 8088;
 ACE_TCHAR const *notifier_file {};
 

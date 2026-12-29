@@ -17,6 +17,8 @@ static void end_reactor_event_loop (int, siginfo_t *, ucontext_t *)
 class Event_Handler : public ACE_Event_Handler
 {
 public:
+  Event_Handler &operator= (Event_Handler const &) = delete;
+  Event_Handler &operator= (Event_Handler &&) = delete;
   int handle_input (ACE_HANDLE handle) override;
   int handle_close (ACE_HANDLE,
                             ACE_Reactor_Mask) override;
@@ -62,7 +64,7 @@ Event_Handler::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Service_Config loggerd;
+  ACE_Service_Config const loggerd;
   Event_Handler handler;
   ACE_Sig_Adapter shutdown_handler (end_reactor_event_loop);
 

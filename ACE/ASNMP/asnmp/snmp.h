@@ -115,7 +115,7 @@ protected:
   int run_transaction (Pdu &pdu, UdpTarget &target, Snmp_Result *cb);
   int validate_args (Pdu const &pdu, UdpTarget const &target) const;
 
-  Snmp(const Snmp&);
+  Snmp(Snmp const&);
 
   /// io object
   ACE_SOCK_Dgram iv_snmp_session_;

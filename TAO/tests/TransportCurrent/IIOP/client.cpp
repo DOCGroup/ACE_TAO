@@ -29,7 +29,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("yt:n:k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -100,7 +100,7 @@ Worker::svc ()
 {
   try
     {
-      for (int i = 0; i < this->niterations_; ++i)
+      for (int i {}; i < this->niterations_; ++i)
         {
   // Minimum CORBA does not define Object::_request, so we're just
   // skipping the DII part in those cases.
@@ -233,7 +233,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client (%P|%t) Collected any threads\n")));
 
-      CORBA::Long result = 0;
+      CORBA::Long result {};
 
       // Verify enough interception points have been triggered
       if (cri->interceptions () != 2 *             // request & response

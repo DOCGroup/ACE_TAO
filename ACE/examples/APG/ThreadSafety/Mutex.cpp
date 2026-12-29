@@ -30,6 +30,8 @@ using MUTEX = ACE_Thread_Mutex;
 class Logger
 {
 public:
+  Logger &operator= (Logger const &) = delete;
+  Logger &operator= (Logger &&) = delete;
   void log (LogMessage *msg)
   {
     ACE_GUARD (MUTEX, mon, mutex_);

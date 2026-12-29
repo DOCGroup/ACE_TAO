@@ -248,6 +248,7 @@ private:
 class ACE_Export ACE_Log_Category
 {
 public:
+  ACE_Log_Category &operator= (ACE_Log_Category const &) = delete;
   /**
    * Initialize the logger with a name.
    *
@@ -281,8 +282,7 @@ private:
   friend class ACE_Log_Category_TSS;
 
   // disable copying
-  ACE_Log_Category(const ACE_Log_Category&);
-  ACE_Log_Category& operator = (const ACE_Log_Category&);
+  ACE_Log_Category(ACE_Log_Category const&);
 
   char const * name_;
   unsigned int id_ {};

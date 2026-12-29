@@ -16,12 +16,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Iteratively execute each service loaded in from the svc.conf
   // file.
 
-  for (const ACE_Service_Type *sr;
+  for (ACE_Service_Type const *sr;
        sri.next (sr) != 0; )
     {
       // This would greatly benefit from RTTI typesafe downcasting...
-      const ACE_Service_Type_Impl *type = sr->type ();
-      const void *obj = type->object ();
+      ACE_Service_Type_Impl const *type = sr->type ();
+      void const *obj = type->object ();
       ACE_Service_Object *so = static_cast<ACE_Service_Object *> (const_cast<void *> (obj));
       Benchmark_Base *bb = static_cast<Benchmark_Base *> (so);
 

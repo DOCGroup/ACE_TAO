@@ -135,6 +135,7 @@ private:
 class Peer_Router : public ACE_Task<ACE_SYNCH>
 {
 public:
+  Peer_Router &operator= (Peer_Router const &) = delete;
   Peer_Router (Peer_Router &&) = delete;
   Peer_Router &operator= (Peer_Router &&) = delete;
 
@@ -159,7 +160,6 @@ private:
 
   // = Prevent copies and pass-by-value.
   Peer_Router (Peer_Router const &);
-  void operator= (Peer_Router const &);
 };
 
 #endif /* _PEER_ROUTER_H */

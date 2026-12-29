@@ -64,7 +64,7 @@ run_main (int, ACE_TCHAR* [])
                     static_cast<ACE_TString>(sval1).c_str(), defstr));
       }
 
-      const ACE_TString strval(ACE_TEXT("-10.2"));
+      ACE_TString const strval(ACE_TEXT("-10.2"));
 
       ACE_Env_Value<ACE_TString> sval2 (ACE_TEXT ("TEST_VALUE_NEGATIVE"),
                                         defstr);

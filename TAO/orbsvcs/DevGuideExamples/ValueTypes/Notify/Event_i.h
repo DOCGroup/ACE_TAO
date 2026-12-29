@@ -68,6 +68,8 @@ class MyEventFactory
   : public virtual CORBA::ValueFactoryBase
 {
 public:
+  MyEventFactory &operator= (MyEventFactory const &) = delete;
+  MyEventFactory &operator= (MyEventFactory &&) = delete;
   CORBA::ValueBase * create_for_unmarshal () override
   {
     // It doesn't matter what values we construct it with

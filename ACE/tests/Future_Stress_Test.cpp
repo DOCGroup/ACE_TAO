@@ -32,7 +32,7 @@ struct Worker_Config
 
 ACE_THR_FUNC_RETURN worker (void* args)
 {
-  Worker_Config* config = static_cast<Worker_Config*>(args);
+  Worker_Config * const config = static_cast<Worker_Config *> (args);
   int const r = config->a + config->b * config->c;
   config->result.set(r);
 
@@ -49,7 +49,7 @@ ACE_THR_FUNC_RETURN runner (void* args)
   ACE_Time_Value* duration = static_cast<ACE_Time_Value*>(args);
   ACE_Countdown_Time timer(duration);
   timer.start();
-  uint64_t runNum = 0;
+  uint64_t runNum {};
   do
   {
     if( ++runNum % 5000 == 0 )

@@ -121,7 +121,7 @@ TAO_LB_LeastLoaded::push_loads (
         }
       else
         {
-          const CosLoadBalancing::Load eff_load =
+          CosLoadBalancing::Load const eff_load =
             {
               new_load.id,
               this->effective_load (0, new_load.value)

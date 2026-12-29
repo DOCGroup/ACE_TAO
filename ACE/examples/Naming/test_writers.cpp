@@ -16,7 +16,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                   1);
   ACE_Name_Options * const name_options = ns_ptr->name_options ();
 
-  const ACE_TCHAR *m_argv[] =
+  ACE_TCHAR const *m_argv[] =
   {
     ACE_TEXT("MyName"),
     ACE_TEXT("-cNODE_LOCAL"),

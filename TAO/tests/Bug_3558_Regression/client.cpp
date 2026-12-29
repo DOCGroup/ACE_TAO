@@ -94,7 +94,7 @@ test_server (void *arg)
                  server_nr,
                  orb->orb_core ()->lane_resources ().transport_cache ().current_size ()));
 
-      CORBA::String_var the_string = hello->get_string ();
+      CORBA::String_var const the_string = hello->get_string ();
 
       ACE_DEBUG ((LM_DEBUG,
                  ACE_TEXT ("%D Transport data after invocation to server %d: current size: %d\n"),

@@ -28,8 +28,8 @@ class Quoter_i: public POA_Stock::Quoter
 public:
   /// Constructor (use_LifeCycle_Service is true if the LifeCycle_Service should be used
   /// instead of the Quoter Generic_Factory
-  Quoter_i (const char *obj_name = "",
-            const unsigned char use_LifeCycle_Service = 0,
+  Quoter_i (char const *obj_name = "",
+            unsigned char const use_LifeCycle_Service = 0,
             PortableServer::POA_ptr poa_ptr = nullptr);
   ~Quoter_i () override;
   Quoter_i (Quoter_i const &) = delete;

@@ -40,6 +40,8 @@ class ServerRequestInterceptor
     public virtual ::CORBA::LocalObject
 {
 public:
+  ServerRequestInterceptor &operator= (ServerRequestInterceptor const &) = delete;
+  ServerRequestInterceptor &operator= (ServerRequestInterceptor &&) = delete;
   ServerRequestInterceptor ();
 
   /**

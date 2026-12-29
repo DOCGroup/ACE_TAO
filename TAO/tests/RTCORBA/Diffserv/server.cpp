@@ -46,8 +46,8 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-static const ACE_TCHAR *simple_servant_ior_file = ACE_TEXT("simple_servant.ior");
-static const ACE_TCHAR *diffserv_servant_ior_file = ACE_TEXT("diffserv_servant.ior");
+static ACE_TCHAR const *simple_servant_ior_file = ACE_TEXT("simple_servant.ior");
+static ACE_TCHAR const *diffserv_servant_ior_file = ACE_TEXT("diffserv_servant.ior");
 struct Server_Options
 {
   RTCORBA::Priority corba_priority {RTCORBA::minPriority};

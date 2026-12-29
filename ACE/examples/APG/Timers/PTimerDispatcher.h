@@ -10,6 +10,8 @@ class PCB;
 class PTimer_Dispatcher
 {
 public:
+  PTimer_Dispatcher &operator= (PTimer_Dispatcher const &) = delete;
+  PTimer_Dispatcher &operator= (PTimer_Dispatcher &&) = delete;
   void wait_for_event ();
 
   long schedule (PCB *cb,

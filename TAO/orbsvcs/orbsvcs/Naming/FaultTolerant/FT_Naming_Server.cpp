@@ -636,7 +636,7 @@ TAO_FT_Naming_Server::fini ()
         {
           this->replicator_->stop ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Ignore
         }

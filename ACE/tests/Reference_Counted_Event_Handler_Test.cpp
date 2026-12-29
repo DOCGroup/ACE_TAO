@@ -17,7 +17,7 @@
 #include "ace/ACE.h"
 #include <memory>
 
-static const char message[] = "abcdefghijklmnopqrstuvwxyz";
+static char const message[] = "abcdefghijklmnopqrstuvwxyz";
 static constexpr int message_size = 26;
 static int test_select_reactor = 1;
 static int test_tp_reactor = 1;
@@ -203,8 +203,8 @@ Reference_Counted_Event_Handler::remove_reference ()
 void
 reference_counted_event_handler_test_1 (ACE_Reactor *reactor)
 {
-  int events = 0;
-  int result = 0;
+  int events {};
+  int result {};
 
   Reference_Counted_Event_Handler *handler =
     new Reference_Counted_Event_Handler (events);
@@ -303,8 +303,8 @@ reference_counted_event_handler_test_1 (ACE_Reactor *reactor)
 void
 reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
 {
-  int events = 0;
-  int result = 0;
+  int events {};
+  int result {};
   ACE_Time_Value const one_second (1);
 
   if (test_find)
@@ -631,8 +631,8 @@ Simple_Event_Handler::handle_close (ACE_HANDLE handle,
 void
 simple_event_handler (ACE_Reactor *reactor)
 {
-  int events = 0;
-  int result = 0;
+  int events {};
+  int result {};
   ACE_Time_Value const one_second (1);
 
   if (test_find)
@@ -937,7 +937,7 @@ Closed_In_Upcall_Event_Handler::remove_reference ()
 void
 closed_in_upcall_event_handler (ACE_Reactor *reactor)
 {
-  int events = 0;
+  int events {};
 
   if (test_io)
     {
@@ -1117,7 +1117,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n\nTesting Select Reactor....\n\n")));
 
-      test<ACE_Select_Reactor> test;
+      test<ACE_Select_Reactor> const test;
       ACE_UNUSED_ARG (test);
     }
 
@@ -1125,7 +1125,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n\nTesting TP Reactor....\n\n")));
 
-      test<ACE_TP_Reactor> test;
+      test<ACE_TP_Reactor> const test;
       ACE_UNUSED_ARG (test);
     }
 
@@ -1149,7 +1149,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\n\nTesting ACE_Dev_Poll_Reactor....\n\n")));
 
-      test<ACE_Dev_Poll_Reactor> test;
+      test<ACE_Dev_Poll_Reactor> const test;
       ACE_UNUSED_ARG (test);
     }
 

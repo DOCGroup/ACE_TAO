@@ -59,8 +59,8 @@ CC_naming_service::Instance ()
 }
 
 CORBA::Object_var
-CC_naming_service::get_obj_from_name (const char *c_name,
-                                      const char *name)
+CC_naming_service::get_obj_from_name (char const *c_name,
+                                      char const *name)
 {
   ACE_DEBUG ((LM_DEBUG, "C: %s, N: %s\n", c_name, name));
   CORBA::Object_var obj;
@@ -98,7 +98,7 @@ CC_naming_service::get_obj_from_name (const char *c_name,
 }
 
 void
-CC_naming_service::bind_name (const char *n,
+CC_naming_service::bind_name (char const *n,
                               CORBA::Object_ptr obj)
 {
   ACE_DEBUG ((LM_DEBUG, "CC_Client::bind_name\n"));
