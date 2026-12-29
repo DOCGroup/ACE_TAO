@@ -104,7 +104,7 @@ public:
 
   /// This method is not intended to be called by clients of this class,
   /// it is public only by necessity.
-  virtual int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr);
+  virtual int handle_signal (int signum, siginfo_t * = {}, ucontext_t * = {});
 
   using Callback_Map = std::map<Cookie, CALLBACK_TYPE *>;
 

@@ -50,7 +50,7 @@ public:
                    ACE_Allocator * = nullptr);
 
   /// Read from an open HANDLE.
-  ACE_Read_Buffer (ACE_HANDLE handle, bool close_on_delete = false, ACE_Allocator * = nullptr);
+  ACE_Read_Buffer (ACE_HANDLE handle, bool close_on_delete = false, ACE_Allocator * = {});
   /// Closes the FILE *.
   ~ACE_Read_Buffer ();
 

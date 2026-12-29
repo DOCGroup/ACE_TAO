@@ -62,7 +62,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 class Svc_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH>
 {
 public:
-  explicit Svc_Handler (ACE_Reactor *reactor = nullptr);
+  explicit Svc_Handler (ACE_Reactor *reactor = {});
   Svc_Handler (Svc_Handler const &) = delete;
   Svc_Handler (Svc_Handler &&) = delete;
   Svc_Handler &operator= (Svc_Handler const &) = delete;

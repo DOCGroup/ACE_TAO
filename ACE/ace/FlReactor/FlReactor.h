@@ -40,7 +40,7 @@ class ACE_FlReactor_Export ACE_FlReactor : public ACE_Select_Reactor
 public:
   ACE_FlReactor &operator = (ACE_FlReactor const &) = delete;
   ACE_FlReactor &operator = (ACE_FlReactor &&) = delete;
-  ACE_FlReactor (size_t size = DEFAULT_SIZE, bool restart = false, ACE_Sig_Handler * = nullptr);
+  ACE_FlReactor (size_t size = DEFAULT_SIZE, bool restart = false, ACE_Sig_Handler * = {});
   ~ACE_FlReactor () override;
 
   // = Timer operations.

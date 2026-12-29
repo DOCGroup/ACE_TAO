@@ -47,7 +47,7 @@ public:
   TAO_UIPMC_Connection_Handler (TAO_UIPMC_Connection_Handler &&) = delete;
   TAO_UIPMC_Connection_Handler & operator= (TAO_UIPMC_Connection_Handler const &) = delete;
   TAO_UIPMC_Connection_Handler & operator= (TAO_UIPMC_Connection_Handler &&) = delete;
-  TAO_UIPMC_Connection_Handler (ACE_Thread_Manager *t = nullptr);
+  TAO_UIPMC_Connection_Handler (ACE_Thread_Manager *t = {});
 
   /// Constructor. arg parameter is used by the Acceptor to pass the
   /// protocol configuration properties for this connection.

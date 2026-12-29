@@ -23,31 +23,31 @@ public:
   void send ( ACE_HANDLE handle
             , ACE_Message_Block *mb
             , JAWS_Event_Completer *completer
-            , void *act = nullptr);
+            , void *act = {});
 
   void recv ( ACE_HANDLE handle
             , ACE_Message_Block *mb
             , JAWS_Event_Completer *completer
-            , void *act = nullptr);
+            , void *act = {});
 
   void transmit ( ACE_HANDLE handle
                 , ACE_HANDLE source
                 , JAWS_Event_Completer *completer
                 , void *act = nullptr
                 , ACE_Message_Block *header = nullptr
-                , ACE_Message_Block *trailer = nullptr);
+                , ACE_Message_Block *trailer = {});
 
   void send ( ACE_HANDLE handle
             , ACE_Message_Block *mb
             , JAWS_Event_Completer *completer
             , ACE_Time_Value const &tv
-            , void *act = nullptr);
+            , void *act = {});
 
   void recv ( ACE_HANDLE handle
             , ACE_Message_Block *mb
             , JAWS_Event_Completer *completer
             , ACE_Time_Value const &tv
-            , void *act = nullptr);
+            , void *act = {});
 
   void transmit ( ACE_HANDLE handle
                 , ACE_HANDLE source
@@ -55,7 +55,7 @@ public:
                 , ACE_Time_Value const &tv
                 , void *act = nullptr
                 , ACE_Message_Block *header = nullptr
-                , ACE_Message_Block *trailer = nullptr);
+                , ACE_Message_Block *trailer = {});
 };
 
 #endif /* JAWS_ASYNCH_IO_H */

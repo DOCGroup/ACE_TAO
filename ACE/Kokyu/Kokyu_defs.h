@@ -116,7 +116,7 @@ namespace Kokyu
   class Kokyu_Export Dispatch_Command
   {
   public:
-    Dispatch_Command(bool dont_delete = false, ACE_Allocator *allocator = nullptr);
+    Dispatch_Command(bool dont_delete = false, ACE_Allocator *allocator = {});
     Dispatch_Command (Dispatch_Command const &) = delete;
     Dispatch_Command (Dispatch_Command &&) = delete;
     Dispatch_Command &operator= (Dispatch_Command const &) = delete;

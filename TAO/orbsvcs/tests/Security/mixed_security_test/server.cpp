@@ -37,7 +37,7 @@
 // Init/setup exception
 struct RirFailedException
 {
-  explicit RirFailedException (char const *token = nullptr) : token_ (token) { }
+  explicit RirFailedException (char const *token = {}) : token_ (token) { }
   char const *token_;
 };
 

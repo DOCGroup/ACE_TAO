@@ -21,7 +21,7 @@ public:
   /// ctor
   AMI_Test_i (CORBA::ORB_ptr orb,
                        CORBA::Long in_l = 0,
-                       char const *in_str = nullptr,
+                       char const *in_str = {},
                        bool check_params = false);
   AMI_Test_i (AMI_Test_i const &) = delete;
   AMI_Test_i (AMI_Test_i &&) = delete;

@@ -105,8 +105,8 @@ public:
    */
   ACE_Timer_Heap_T (size_t size,
                              bool preallocated = false,
-                             FUNCTOR *upcall_functor = nullptr,
-                             ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist = nullptr,
+                             FUNCTOR *upcall_functor = {},
+                             ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist = {},
                              TIME_POLICY const &time_policy = TIME_POLICY());
 
   /**

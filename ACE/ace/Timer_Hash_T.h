@@ -179,8 +179,8 @@ public:
    * FUNCTOR will be created.
    */
   ACE_Timer_Hash_T (size_t table_size,
-                             FUNCTOR *upcall_functor = nullptr,
-                             ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist = nullptr,
+                             FUNCTOR *upcall_functor = {},
+                             ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist = {},
                              TIME_POLICY const &time_policy = TIME_POLICY());
 
   /**

@@ -553,7 +553,7 @@ public:
   Server_Service_Handler *make_handler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int accept (size_t bytes_to_read = 0, const void *act = nullptr);
+  virtual int accept (size_t bytes_to_read = 0, const void *act = {});
   //FUZZ: enable check_for_lack_ACE_OS
 
   void handle_accept (ACE_Asynch_Accept::Result const &result) override;

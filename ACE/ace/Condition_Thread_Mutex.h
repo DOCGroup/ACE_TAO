@@ -52,7 +52,7 @@ public:
   ACE_Condition &operator= (ACE_Condition &&) = delete;
   ACE_Condition () = delete;
   /// Initialize the condition variable.
-  ACE_Condition (ACE_Thread_Mutex &m, ACE_TCHAR const *name = nullptr, void *arg = nullptr);
+  ACE_Condition (ACE_Thread_Mutex &m, ACE_TCHAR const *name = {}, void *arg = {});
 
   /// Initialize the condition variable.
   ACE_Condition (ACE_Thread_Mutex &m,

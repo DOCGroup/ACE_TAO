@@ -906,7 +906,7 @@ private:
 
 #   if defined (ACE_HAS_THREAD_SPECIFIC_STORAGE)
   /// Location of current thread's TSS array.
-  static void **tss_base (void* ts_storage[] = nullptr, u_int *ts_created = nullptr);
+  static void **tss_base (void* ts_storage[] = {}, u_int *ts_created = {});
 #   else  /* ! ACE_HAS_THREAD_SPECIFIC_STORAGE */
   /// Location of current thread's TSS array.
   static void **&tss_base ();

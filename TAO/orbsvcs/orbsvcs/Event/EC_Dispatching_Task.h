@@ -108,11 +108,11 @@ public:
 #ifdef ACE_WIN32_VC14
   // Work around for Connect #2869042 Bugzilla #4215
   TAO_EC_Dispatching_Task (
-    ACE_Thread_Manager *thr_manager, TAO_EC_Queue_Full_Service_Object *queue_full_service_object = nullptr);
+    ACE_Thread_Manager *thr_manager, TAO_EC_Queue_Full_Service_Object *queue_full_service_object = {});
   TAO_EC_Dispatching_Task ();
 #else
   TAO_EC_Dispatching_Task (
-    ACE_Thread_Manager *thr_manager = nullptr, TAO_EC_Queue_Full_Service_Object *queue_full_service_object = nullptr);
+    ACE_Thread_Manager *thr_manager = {}, TAO_EC_Queue_Full_Service_Object *queue_full_service_object = {});
 #endif
 
   /// Process the events in the queue.
@@ -142,7 +142,7 @@ public:
   TAO_EC_Dispatch_Command (ACE_Allocator *mb_allocator = nullptr);
 
   /// Constructor, it assumes ownership of the data block
-  TAO_EC_Dispatch_Command (ACE_Data_Block*, ACE_Allocator *mb_allocator = nullptr);
+  TAO_EC_Dispatch_Command (ACE_Data_Block*, ACE_Allocator *mb_allocator = {});
   ~TAO_EC_Dispatch_Command () override;
   TAO_EC_Dispatch_Command (TAO_EC_Dispatch_Command const&) = delete;
   TAO_EC_Dispatch_Command (TAO_EC_Dispatch_Command&&) = delete;

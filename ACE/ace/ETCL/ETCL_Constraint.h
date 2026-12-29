@@ -181,7 +181,7 @@ private:
 class ACE_ETCL_Export ETCL_Union_Pos : public ETCL_Constraint
 {
 public:
-  ETCL_Union_Pos (ETCL_Constraint *union_value = nullptr, ETCL_Constraint *component = nullptr);
+  ETCL_Union_Pos (ETCL_Constraint *union_value = {}, ETCL_Constraint *component = {});
   ~ETCL_Union_Pos () override;
   ETCL_Union_Pos (ETCL_Union_Pos const &) = delete;
   ETCL_Union_Pos (ETCL_Union_Pos &&) = delete;
@@ -201,7 +201,7 @@ private:
 class ACE_ETCL_Export ETCL_Component_Pos : public ETCL_Constraint
 {
 public:
-  ETCL_Component_Pos (ETCL_Constraint *integer = nullptr, ETCL_Constraint *component = nullptr);
+  ETCL_Component_Pos (ETCL_Constraint *integer = {}, ETCL_Constraint *component = {});
   ~ETCL_Component_Pos () override;
   ETCL_Component_Pos (ETCL_Component_Pos const &) = delete;
   ETCL_Component_Pos (ETCL_Component_Pos &&) = delete;
@@ -221,7 +221,7 @@ private:
 class ACE_ETCL_Export ETCL_Component_Assoc : public ETCL_Constraint
 {
 public:
-  ETCL_Component_Assoc (ETCL_Constraint *identifier = nullptr, ETCL_Constraint *component = nullptr);
+  ETCL_Component_Assoc (ETCL_Constraint *identifier = {}, ETCL_Constraint *component = {});
   ~ETCL_Component_Assoc () override;
   ETCL_Component_Assoc (ETCL_Component_Assoc const &) = delete;
   ETCL_Component_Assoc (ETCL_Component_Assoc &&) = delete;
@@ -241,7 +241,7 @@ private:
 class ACE_ETCL_Export ETCL_Component_Array : public ETCL_Constraint
 {
 public:
-  ETCL_Component_Array (ETCL_Constraint *integer = nullptr, ETCL_Constraint *component = nullptr);
+  ETCL_Component_Array (ETCL_Constraint *integer = {}, ETCL_Constraint *component = {});
   ~ETCL_Component_Array () override;
   ETCL_Component_Array (ETCL_Component_Array const &) = delete;
   ETCL_Component_Array (ETCL_Component_Array &&) = delete;
@@ -276,7 +276,7 @@ private:
 class ACE_ETCL_Export ETCL_Component : public ETCL_Constraint
 {
 public:
-  ETCL_Component (ETCL_Constraint *identifier = nullptr, ETCL_Constraint *component = nullptr);
+  ETCL_Component (ETCL_Constraint *identifier = {}, ETCL_Constraint *component = {});
   ~ETCL_Component () override;
   ETCL_Component (ETCL_Component const &) = delete;
   ETCL_Component (ETCL_Component &&) = delete;
@@ -414,7 +414,7 @@ class ACE_ETCL_Export ETCL_Preference : public ETCL_Constraint
 {
 public:
   ETCL_Preference () = default;
-  ETCL_Preference (int type, ETCL_Constraint *subexpr = nullptr);
+  ETCL_Preference (int type, ETCL_Constraint *subexpr = {});
   ~ETCL_Preference () override;
   ETCL_Preference (ETCL_Preference const &) = delete;
   ETCL_Preference (ETCL_Preference &&) = delete;

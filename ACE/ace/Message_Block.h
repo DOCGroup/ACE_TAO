@@ -133,7 +133,7 @@ public:
    */
   ACE_Message_Block (ACE_Data_Block *data_block,
                               Message_Flags flags = 0,
-                              ACE_Allocator *message_block_allocator = nullptr);
+                              ACE_Allocator *message_block_allocator = {});
 
   /**
    * Create an ACE_Message_Block that refers to @a data without
@@ -169,15 +169,15 @@ public:
    */
   ACE_Message_Block (size_t size,
                               ACE_Message_Type type = MB_DATA,
-                              ACE_Message_Block *cont = nullptr,
-                              char const *data = nullptr,
-                              ACE_Allocator *allocator_strategy = nullptr,
-                              ACE_Lock *locking_strategy = nullptr,
+                              ACE_Message_Block *cont = {},
+                              char const *data = {},
+                              ACE_Allocator *allocator_strategy = {},
+                              ACE_Lock *locking_strategy = {},
                               unsigned long priority = ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY,
                               ACE_Time_Value const &execution_time = ACE_Time_Value::zero,
                               ACE_Time_Value const &deadline_time = ACE_Time_Value::max_time,
-                              ACE_Allocator *data_block_allocator = nullptr,
-                              ACE_Allocator *message_block_allocator = nullptr);
+                              ACE_Allocator *data_block_allocator = {},
+                              ACE_Allocator *message_block_allocator = {});
 
   /**
    * A copy constructor. This constructor is a bit different. If the
