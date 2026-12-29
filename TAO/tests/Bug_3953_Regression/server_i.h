@@ -18,7 +18,7 @@ public:
 
   bool exception () const;
 private:
-  int quiet_;
+  bool quiet_ {};
   // Be quiet.
 
   /// Pointer to the client.
