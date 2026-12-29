@@ -40,7 +40,7 @@ Load_Balancer::Object_Group_ptr
 Object_Group_Factory_i::make_group (bool random,
                                     char const * id)
 {
-  std::string group_id (id);
+  std::string group_id (id != nullptr ? id : "");
 
   // Check to make sure we don't already have a group with the same
   // <id>.
@@ -108,7 +108,7 @@ Object_Group_Factory_i::make_group (bool random,
 Load_Balancer::Object_Group_ptr
 Object_Group_Factory_i::resolve (char const * id)
 {
-  std::string group_id (id);
+  std::string group_id (id != nullptr ? id : "");
   Load_Balancer::Object_Group_var group;
 
   if (rr_groups_.find (group_id, group) == -1
@@ -173,7 +173,7 @@ Object_Group_Factory_i::random_groups ()
 
 Object_Group_i::Object_Group_i (char const * id,
                                 Object_Group_Factory_i *my_factory)
-  : id_ (id),
+  : id_ (id != nullptr ? id : ""),
     my_factory_ (my_factory)
 {
 }
@@ -236,7 +236,7 @@ Object_Group_i::bind (Load_Balancer::Member const & member)
 void
 Object_Group_i::unbind (char const * id)
 {
-  std::string member_id (id);
+  std::string member_id (id != nullptr ? id : "");
 
   // Code below works if list and hash map states are consistent,
   // which is the case unless the system experienced major problems,
@@ -268,7 +268,7 @@ CORBA::Object_ptr
 Object_Group_i::resolve_with_id (char const * id)
 {
   CORBA::Object_var obj;
-  std::string member_id (id);
+  std::string member_id (id != nullptr ? id : "");
 
   if (members_.find (member_id, obj) == -1)
   {
@@ -415,7 +415,7 @@ RR_Object_Group::resolve ()
 void
 RR_Object_Group::unbind (char const *id)
 {
-  std::string member_id (id);
+  std::string member_id (id != nullptr ? id : "");
 
   // Check to make sure we have it.
   if (members_.find (member_id) == -1)

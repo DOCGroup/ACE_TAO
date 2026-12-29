@@ -57,8 +57,8 @@ Foo_i::op5()
 CORBA::Boolean
 Foo_i::op6 (char const * user_name, char *& message)
 {
-  std::string result (message);
-  result += user_name;
+  std::string result (message != nullptr ? message : "");
+  result += user_name != nullptr ? user_name : "";
   CORBA::String_var replacement = CORBA::string_dup (result.c_str ());
   CORBA::string_free (message);
   message = replacement._retn ();

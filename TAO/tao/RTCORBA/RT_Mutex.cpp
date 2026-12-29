@@ -80,7 +80,7 @@ TAO_RT_Mutex::name () const
 ///////////////////////////////////////////////////////////////////////////////
 #if (TAO_HAS_NAMED_RT_MUTEXES == 1)
 TAO_Named_RT_Mutex::TAO_Named_RT_Mutex (char const *name)
-  : name_ (name)
+  : name_ (name != nullptr ? name : "")
 {
 }
 

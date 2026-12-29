@@ -1,6 +1,10 @@
 #include "tao/ORB.h"
 #include "tao/Object.h"
 #include "tao/SystemException.h"
+#include "tao/params.h"
+#include "tao/ORB_Core.h"
+#include <cstring>
+#include <string>
 
 #include "ace/Log_Msg.h"
 
@@ -11,6 +15,73 @@
 static constexpr char IOR[] =
 "IOR:010000001600000049444c3a43756269745f466163746f72793a312e30000000010000000000000090000000010102cd14000000616e647572696c2e6563652e7563692e6564750057fecdcd2d00000014010f004e5550000000130000000001000000006368696c645f706f61000000000001000000666163746f7279cdcdcd03000000000000000800000001cdcdcd004f4154010000001400000001cdcdcd01000100000000000901010000000000004f41540400000001cd0000";
 
+namespace
+{
+  bool test_nullable_names ()
+  {
+    TAO_ORB_Parameters parameters;
+    struct Parameter_Name
+    {
+      void (TAO_ORB_Parameters::*set) (char const *);
+      char const *(TAO_ORB_Parameters::*get) () const;
+    };
+    Parameter_Name const parameter_names[] = {
+      {&TAO_ORB_Parameters::collocation_resolver_name, &TAO_ORB_Parameters::collocation_resolver_name},
+      {&TAO_ORB_Parameters::protocols_hooks_name, &TAO_ORB_Parameters::protocols_hooks_name},
+      {&TAO_ORB_Parameters::thread_lane_resources_manager_factory_name,
+       &TAO_ORB_Parameters::thread_lane_resources_manager_factory_name},
+      {&TAO_ORB_Parameters::dynamic_thread_pool_config_name, &TAO_ORB_Parameters::dynamic_thread_pool_config_name},
+      {&TAO_ORB_Parameters::stub_factory_name, &TAO_ORB_Parameters::stub_factory_name},
+      {&TAO_ORB_Parameters::poa_factory_name, &TAO_ORB_Parameters::poa_factory_name},
+      {&TAO_ORB_Parameters::endpoint_selector_factory_name, &TAO_ORB_Parameters::endpoint_selector_factory_name}
+    };
+    for (Parameter_Name const &entry : parameter_names)
+      {
+        (parameters.*entry.set) ("configured");
+        if (std::strcmp ((parameters.*entry.get) (), "configured") != 0)
+          {
+            return false;
+          }
+        (parameters.*entry.set) (nullptr);
+        if (*(parameters.*entry.get) () != '\0')
+          {
+            return false;
+          }
+      }
+    parameters.default_init_ref (nullptr);
+    CORBA::String_var const initial_reference = parameters.default_init_ref ();
+    if (*initial_reference.in () != '\0')
+      {
+        return false;
+      }
+
+    struct Adapter_Name
+    {
+      void (*set) (char const *);
+      char const *(*get) ();
+    };
+    Adapter_Name const adapter_names[] = {
+      {&TAO_ORB_Core::dynamic_adapter_name, &TAO_ORB_Core::dynamic_adapter_name},
+      {&TAO_ORB_Core::ifr_client_adapter_name, &TAO_ORB_Core::ifr_client_adapter_name},
+      {&TAO_ORB_Core::typecodefactory_adapter_name, &TAO_ORB_Core::typecodefactory_adapter_name},
+      {&TAO_ORB_Core::iorinterceptor_adapter_factory_name, &TAO_ORB_Core::iorinterceptor_adapter_factory_name},
+      {&TAO_ORB_Core::valuetype_adapter_factory_name, &TAO_ORB_Core::valuetype_adapter_factory_name}
+    };
+    for (Adapter_Name const &entry : adapter_names)
+      {
+        std::string const original_name (entry.get ());
+        entry.set (nullptr);
+        bool const cleared = *entry.get () == '\0';
+        entry.set (original_name.c_str ());
+        if (!cleared)
+          {
+            return false;
+          }
+      }
+    return true;
+  }
+}
+
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -18,6 +89,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
+      if (!test_nullable_names ())
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Nullable string setter test failed\n")), 1);
+        }
+
       constexpr char orbid[] = "mighty_orb";
 
       CORBA::ORB_ptr my_orb {};

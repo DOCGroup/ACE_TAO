@@ -1348,6 +1348,11 @@ TAO_TypeCodeFactory_i::valid_name (char const *name)
 CORBA::Boolean
 TAO_TypeCodeFactory_i::valid_id (char const *id)
 {
+  if (id == nullptr)
+    {
+      return false;
+    }
+
   std::string const safety (id);
 
   std::string::size_type const pos = safety.find (':');

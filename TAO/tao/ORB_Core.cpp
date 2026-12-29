@@ -1486,7 +1486,8 @@ TAO_ORB_Core::fini ()
 void
 TAO_ORB_Core::set_resource_factory (char const *resource_factory_name)
 {
-  TAO_ORB_Core_Static_Resources::instance ()->resource_factory_name_ = resource_factory_name;
+  TAO_ORB_Core_Static_Resources::instance ()->resource_factory_name_ =
+    resource_factory_name != nullptr ? resource_factory_name : "";
 }
 
 void
@@ -1508,7 +1509,7 @@ TAO_ORB_Core::set_gui_resource_factory (TAO::GUIResource_Factory *gui_resource_f
 void
 TAO_ORB_Core::dynamic_adapter_name (char const *name)
 {
-  TAO_ORB_Core_Static_Resources::instance ()->dynamic_adapter_name_ = name;
+  TAO_ORB_Core_Static_Resources::instance ()->dynamic_adapter_name_ = name != nullptr ? name : "";
 }
 
 char const *
@@ -1520,7 +1521,7 @@ TAO_ORB_Core::dynamic_adapter_name ()
 void
 TAO_ORB_Core::ifr_client_adapter_name (char const *name)
 {
-  TAO_ORB_Core_Static_Resources::instance ()->ifr_client_adapter_name_ = name;
+  TAO_ORB_Core_Static_Resources::instance ()->ifr_client_adapter_name_ = name != nullptr ? name : "";
 }
 
 char const *
@@ -1532,7 +1533,7 @@ TAO_ORB_Core::ifr_client_adapter_name ()
 void
 TAO_ORB_Core::typecodefactory_adapter_name (char const *name)
 {
-  TAO_ORB_Core_Static_Resources::instance ()->typecodefactory_adapter_name_ = name;
+  TAO_ORB_Core_Static_Resources::instance ()->typecodefactory_adapter_name_ = name != nullptr ? name : "";
 }
 
 char const *
@@ -1544,7 +1545,7 @@ TAO_ORB_Core::typecodefactory_adapter_name ()
 void
 TAO_ORB_Core::iorinterceptor_adapter_factory_name (char const *name)
 {
-  TAO_ORB_Core_Static_Resources::instance ()->iorinterceptor_adapter_factory_name_ = name;
+  TAO_ORB_Core_Static_Resources::instance ()->iorinterceptor_adapter_factory_name_ = name != nullptr ? name : "";
 }
 
 char const *
@@ -1556,7 +1557,7 @@ TAO_ORB_Core::iorinterceptor_adapter_factory_name ()
 void
 TAO_ORB_Core::valuetype_adapter_factory_name (char const *name)
 {
-  TAO_ORB_Core_Static_Resources::instance ()->valuetype_adapter_factory_name_ = name;
+  TAO_ORB_Core_Static_Resources::instance ()->valuetype_adapter_factory_name_ = name != nullptr ? name : "";
 }
 
 char const *
@@ -1762,7 +1763,7 @@ TAO_ORB_Core::set_network_priority_protocols_hooks (
   // Is synchronization necessary?
   TAO_ORB_Core_Static_Resources::instance ()->
     network_priority_protocols_hooks_name_ =
-      network_priority_protocols_hooks_name;
+      network_priority_protocols_hooks_name != nullptr ? network_priority_protocols_hooks_name : "";
 }
 
 void

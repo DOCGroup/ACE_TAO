@@ -2459,7 +2459,7 @@ TAO_StreamEndPoint::set_key (char const *flow_name,
       this->key_ = the_key;
       CORBA::Any PublicKey;
       PublicKey <<= the_key;
-      std::string const PublicKey_property = std::string (flow_name) + "_PublicKey";
+      std::string const PublicKey_property = std::string (flow_name != nullptr ? flow_name : "") + "_PublicKey";
       this->define_property (PublicKey_property.c_str (), PublicKey);
     }
   catch (CORBA::Exception const &ex)
@@ -2956,7 +2956,7 @@ TAO_VDev::set_format (char const *flowName,
           ORBSVCS_ERROR ((LM_ERROR, "TAO_VDev::set_format: flowName or format_name is null\n"));
           return;
         }
-      std::string const format_property = std::string (flowName) + "_currFormat";
+      std::string const format_property = std::string (flowName != nullptr ? flowName : "") + "_currFormat";
       CORBA::Any format;
       format <<= format_name;
       this->define_property (format_property.c_str (), format);
@@ -2980,7 +2980,7 @@ TAO_VDev::set_dev_params (char const *flowName, CosPropertyService::Properties c
           ORBSVCS_ERROR ((LM_ERROR, "TAO_VDev::set_dev_params:flowName is null\n"));
           return;
         }
-      std::string const devParams_property = std::string (flowName) + "_devParams";
+      std::string const devParams_property = std::string (flowName != nullptr ? flowName : "") + "_devParams";
       CORBA::Any devParams;
       devParams <<= new_params;
       this->define_property (devParams_property.c_str (), devParams);
