@@ -573,7 +573,7 @@ Object_Group_i::Object_Group_i (char const *id, PortableServer::POA_ptr poa)
   :poa_ (PortableServer::POA::_duplicate (poa)),
    member_id_list_ (0),
    members_ (0),
-   id_ (id),
+   id_ (id != nullptr ? id : ""),
    allocator_ (0)
 {
   if (!this->allocator_)

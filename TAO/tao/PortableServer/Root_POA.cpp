@@ -2495,7 +2495,7 @@ void
 TAO_Root_POA::ort_adapter_factory_name (char const *name)
 {
   TAO_POA_Static_Resources::instance ()->ort_adapter_factory_name_ =
-    name;
+    name != nullptr ? name : "";
 }
 
 CORBA::Policy_ptr
@@ -2519,7 +2519,7 @@ TAO_Root_POA::ort_adapter_factory_name ()
 void
 TAO_Root_POA::imr_client_adapter_name (char const *name)
 {
-  TAO_POA_Static_Resources::instance ()->imr_client_adapter_name_ = name;
+  TAO_POA_Static_Resources::instance ()->imr_client_adapter_name_ = name != nullptr ? name : "";
 }
 
 char const *
