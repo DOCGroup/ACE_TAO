@@ -392,7 +392,7 @@ Heartbeat_Application::push (RtecEventComm::EventSet const &events)
   for (CORBA::ULong i {}; i < events.length (); ++i)
     {
       // Figure out heartbeat source.
-      const u_char * buffer = events[i].data.payload.get_buffer ();
+      u_char const * buffer = events[i].data.payload.get_buffer ();
       pid_t pid = *((pid_t*) buffer);
       char * host = (char*) buffer + sizeof (pid);
 

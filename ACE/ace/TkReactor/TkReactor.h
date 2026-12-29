@@ -28,6 +28,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_TkReactor_Export ACE_TkReactorID
 {
 public:
+  ACE_TkReactorID &operator = (ACE_TkReactorID const &) = delete;
+  ACE_TkReactorID &operator = (ACE_TkReactorID &&) = delete;
   /// Underlying handle.
   ACE_HANDLE handle_ {};
 
@@ -53,6 +55,7 @@ public:
 class ACE_TkReactor_Export ACE_TkReactor : public ACE_Select_Reactor
 {
 public:
+  ACE_TkReactor &operator = (ACE_TkReactor const &) = delete;
   ACE_TkReactor (size_t size = DEFAULT_SIZE,
                  bool restart = false,
                  ACE_Sig_Handler * = nullptr);
@@ -119,8 +122,7 @@ private:
   static void InputCallbackProc (ClientData cd, int mask);
 
   /// Deny access since member-wise won't work...
-  ACE_TkReactor (const ACE_TkReactor &);
-  ACE_TkReactor &operator = (const ACE_TkReactor &);
+  ACE_TkReactor (ACE_TkReactor const &);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

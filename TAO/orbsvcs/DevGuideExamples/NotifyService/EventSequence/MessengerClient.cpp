@@ -3,7 +3,7 @@
 #include <iostream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://Messenger.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://Messenger.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -41,7 +41,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (parse_args (argc, argv) != 0)
       return 1;
 
-    CORBA::Object_var obj = orb->string_to_object(ior);
+    CORBA::Object_var const obj = orb->string_to_object (ior);
     if (CORBA::is_nil(obj.in())) {
       std::cerr << "Nil Messenger reference" << std::endl;
       return 1;
@@ -62,7 +62,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       "OCI's Distribution of TAO",
       message.inout ());
   }
-  catch(const CORBA::Exception& ex)
+  catch(CORBA::Exception const& ex)
   {
     std::cerr << ex << std::endl;
     return 1;

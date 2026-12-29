@@ -76,6 +76,8 @@ private:
 class ExitMethod : public ACE_Method_Request
 {
 public:
+  ExitMethod &operator= (ExitMethod const &) = delete;
+  ExitMethod &operator= (ExitMethod &&) = delete;
   int call () override
   {
     // Cause exit.
@@ -131,6 +133,8 @@ class HA_ControllerAgentProxy
 {
   // This acts as a Proxy to the controller impl object.
 public:
+  HA_ControllerAgentProxy &operator = (HA_ControllerAgentProxy const &) = delete;
+  HA_ControllerAgentProxy &operator = (HA_ControllerAgentProxy &&) = delete;
   ACE_Future<int> status_update ()
   {
     ACE_TRACE ("HA_ControllerAgentProxy::status_update");

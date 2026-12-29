@@ -77,18 +77,18 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 
 void
-test_octet_seq (const CORBA::Object_var object)
+test_octet_seq (CORBA::Object_var const object)
 {
   ACE_Sample_History history (niterations);
 
   Test::octet_load ol (sz);
   ol.length (sz);
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
   for (int i = 0; i < niterations; ++i)
     {
-      ACE_hrtime_t start = ACE_OS::gethrtime ();
-      Test::Timestamp start_time = static_cast <Test::Timestamp> (start);
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
+      Test::Timestamp const start_time = static_cast<Test::Timestamp> (start);
 
       CORBA::Request_var request =
         object->_request ("test_octet_method");
@@ -127,7 +127,7 @@ test_octet_seq (const CORBA::Object_var object)
 }
 
 void
-test_long_seq (const CORBA::Object_var object)
+test_long_seq (CORBA::Object_var const object)
 {
   ACE_Sample_History history (niterations);
 
@@ -176,7 +176,7 @@ test_long_seq (const CORBA::Object_var object)
 }
 
 void
-test_short_seq (const CORBA::Object_var object)
+test_short_seq (CORBA::Object_var const object)
 {
   ACE_Sample_History history (niterations);
 
@@ -225,7 +225,7 @@ test_short_seq (const CORBA::Object_var object)
 }
 
 void
-test_char_seq (const CORBA::Object_var object)
+test_char_seq (CORBA::Object_var const object)
 {
   ACE_Sample_History history (niterations);
 
@@ -274,7 +274,7 @@ test_char_seq (const CORBA::Object_var object)
 }
 
 void
-test_double_seq (const CORBA::Object_var object)
+test_double_seq (CORBA::Object_var const object)
 {
   ACE_Sample_History history (niterations);
 

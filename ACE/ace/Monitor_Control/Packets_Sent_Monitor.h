@@ -69,7 +69,7 @@ namespace ACE
       void clear_i () override;
 
     private:
-      static const char* default_name_;
+      static char const* default_name_;
     };
   }
 }

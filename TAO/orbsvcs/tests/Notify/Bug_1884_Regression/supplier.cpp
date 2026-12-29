@@ -5,6 +5,8 @@ namespace CosNotifyCommImpl
   class StructuredPushSupplier : public virtual POA_CosNotifyComm::StructuredPushSupplier
   {
   public:
+    StructuredPushSupplier& operator= (StructuredPushSupplier const&) = delete;
+    StructuredPushSupplier& operator= (StructuredPushSupplier&&) = delete;
     void disconnect_structured_push_supplier () override
     {};
     void subscription_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override

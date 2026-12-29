@@ -3,7 +3,7 @@
 #include "ace/OS_NS_unistd.h"
 
 Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
-  const char* name,
+  char const* name,
   unsigned int expected,
   Notify_Test_Client& client)
   : name_ (name),

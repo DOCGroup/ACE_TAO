@@ -15,7 +15,7 @@
 #include "tao/Strategies/advanced_resource.h"
 
 // Name of file contains ior.
-static const ACE_TCHAR *IOR = ACE_TEXT ("file://ior");
+static ACE_TCHAR const *IOR = ACE_TEXT ("file://ior");
 
 // Number of client threads.
 static int number_of_client_threads = 3;

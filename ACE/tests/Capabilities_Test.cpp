@@ -26,13 +26,13 @@ load_config ()
                         1);
     }
 
-  int b = 0;
+  int b {};
   caps.getval (ACE_TEXT ("bool"), b);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("bool = %d\n"),
               b));
 
-  int n = 0;
+  int n {};
   caps.getval (ACE_TEXT ("integer"), n);
 
   ACE_DEBUG ((LM_DEBUG,

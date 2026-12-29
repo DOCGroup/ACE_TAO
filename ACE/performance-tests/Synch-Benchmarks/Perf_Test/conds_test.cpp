@@ -7,6 +7,8 @@
 class ACE_Svc_Export Cond_Signal_Test : public Benchmark_Performance
 {
 public:
+  Cond_Signal_Test &operator= (Cond_Signal_Test const &) = delete;
+  Cond_Signal_Test &operator= (Cond_Signal_Test &&) = delete;
   int svc () override;
 
 private:

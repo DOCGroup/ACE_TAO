@@ -124,6 +124,8 @@ private:
 class HTTP_Handler_Factory
 {
 public:
+  HTTP_Handler_Factory &operator= (HTTP_Handler_Factory const &) = delete;
+  HTTP_Handler_Factory &operator= (HTTP_Handler_Factory &&) = delete;
   virtual ~HTTP_Handler_Factory () = default;
 
   /// This creates a new HTTP_Handler

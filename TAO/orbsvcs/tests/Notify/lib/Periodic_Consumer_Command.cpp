@@ -39,8 +39,8 @@ TAO_Notify_Tests_Periodic_Consumer_Command::init (ACE_Arg_Shifter& arg_shifter)
           this->name_ = ACE_TEXT_ALWAYS_CHAR(arg_shifter.get_current ());
           arg_shifter.consume_arg ();
 
-          int is_relay = 0;
-          int is_direct = 0;
+          int is_relay {};
+          int is_direct {};
           ACE_CString relay_destination;
 
           if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Relay")) == 0)

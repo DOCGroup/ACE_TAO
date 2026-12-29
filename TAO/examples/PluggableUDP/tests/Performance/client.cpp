@@ -17,7 +17,7 @@
 #include "tao/Strategies/advanced_resource.h"
 
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 ACE_UINT32 burst_messages = 1000;
 
 unsigned char performance_test = 0;

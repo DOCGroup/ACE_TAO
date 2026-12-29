@@ -34,7 +34,7 @@ ACE_TCHAR const usage[] =
 using QUEUE = ACE_Message_Queue_Ex<User_Class, ACE_NULL_SYNCH>;
 
 static constexpr int MAX_MESSAGES = 10000;
-static const char test_message[] = "ACE_Message_Queue_Ex Test Message";
+static char const test_message[] = "ACE_Message_Queue_Ex Test Message";
 
 static int max_messages = MAX_MESSAGES;
 static int chain_limit = 4;
@@ -101,7 +101,7 @@ struct Send_Messages
   {
   }
 
-  int create_messages (const char test_message[])
+  int create_messages (char const test_message[])
   {
     int const limit = this->number_of_messages_ / this->chain_limit_;
     ACE_NEW_RETURN (this->send_block_,
@@ -133,7 +133,7 @@ struct Send_Messages
   ~Send_Messages ()
   {
     int j, i = 0;
-    int limit = this->number_of_messages_ / this->chain_limit_;
+    int const limit = this->number_of_messages_ / this->chain_limit_;
     for (; i < limit; ++i)
       {
         User_Class *&temp1 = this->send_block_[i];
@@ -182,7 +182,7 @@ struct Receive_Messages
 static int
 single_thread_performance_test ()
 {
-  const char test_message[] =
+  char const test_message[] =
     "ACE_Message_Queue_Ex Test Message";
   ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue_Ex<ACE_NULL_SYNCH>, single thread");
@@ -201,7 +201,7 @@ single_thread_performance_test ()
                   User_Class *[max_messages],
                   -1);
 
-  int i = 0;
+  int i {};
 
   for (i = 0; i < max_messages; ++i)
     {
@@ -429,7 +429,7 @@ performance_test ()
   Queue_Wrapper queue_wrapper;
   ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue_Ex<ACE_SYNCH>");
-  int i = 0;
+  int i {};
 
   // Create the messages.  Allocate off the heap in case messages is
   // large relative to the amount of stack space available.  Allocate
@@ -587,7 +587,7 @@ MQ_Ex_N_Tester::sender (void *args)
 
 int basic_queue_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
 {
-    int status = 0;
+    int status {};
     if (!q.is_empty ())
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("New queue is not empty!\n")));
@@ -621,7 +621,7 @@ int basic_queue_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
 
 int queue_priority_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
 {
-  int status = 0;
+  int status {};
   if (!q.is_empty ())
   {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Prio test queue not empty\n")), 1);
@@ -767,7 +767,7 @@ class Queue_Ex_Iterator_No_Lock
 
 int queue_iterator_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
 {
-  int status = 0;
+  int status {};
   if (!q.is_empty ())
   {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Iterator test queue not empty\n")), 1);
@@ -798,7 +798,7 @@ int queue_iterator_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
   User_Class* b {};
   {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, aGuard, q.lock (), 1);
-    int counter = 0;
+    int counter {};
     for (Queue_Ex_Iterator_No_Lock iterator (q);
          iterator.next (b);
          iterator.advance ())
@@ -857,7 +857,7 @@ run_main (int argc, ACE_TCHAR *argv[])
         }
     }
 
-  int status = 0;
+  int status {};
 
   // Be sure that the a timed out get sets the error code properly.
   ACE_Message_Queue_Ex<User_Class, ACE_SYNCH> q1;

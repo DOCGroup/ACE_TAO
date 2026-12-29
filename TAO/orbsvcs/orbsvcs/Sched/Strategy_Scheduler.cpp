@@ -208,7 +208,7 @@ ACE_Strategy_Scheduler::assign_subpriorities (
   // Advance the static subpriority level.
   ++static_subpriority_level;
 
-  u_int i,j;
+  u_int i {},j {};
   // Traverse ordered dispatch entry array, assigning priority
   // (array is sorted from highest to lowest priority).
   for (i = 1; i < count; ++i)

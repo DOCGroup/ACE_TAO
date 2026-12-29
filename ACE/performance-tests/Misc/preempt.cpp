@@ -295,7 +295,7 @@ static int
 get_options (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("fh:l:n:p:y?"));
-  int opt;
+  int opt {};
   while ((opt = get_opt ()) != EOF) {
     switch (opt) {
     case 'f':
@@ -372,7 +372,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 #if defined (ACE_HAS_THREADS) || !defined (ACE_LACKS_FORK)
 
-  u_int i;
+  u_int i {};
 
   if (get_options (argc, argv))
   {

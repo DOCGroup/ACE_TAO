@@ -73,7 +73,7 @@ namespace ACE
       for (int i = 1; i <= ifcount; ++i)
       {
         int name[6];
-        struct ifmibdata ifmd;
+        struct ifmibdata ifmd {};
         size_t len = sizeof (ifmd);
 
         name[0] = CTL_NET;

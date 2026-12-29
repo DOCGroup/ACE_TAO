@@ -4,7 +4,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/Task.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
 
 class MT_Task : public ACE_Task_Base
 {
@@ -128,7 +128,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ServantBase_var owner_transfer2 (two_impl);
       PortableServer::ServantBase_var owner_transfer3 (three_impl);
 
-      CORBA::PolicyList policies;  // Empty policy list.
+      CORBA::PolicyList const policies;  // Empty policy list.
 
       PortableServer::POA_var const first_poa = root_poa->create_POA ("first POA", poa_manager.in (), policies);
 

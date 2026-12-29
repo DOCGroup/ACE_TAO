@@ -7,10 +7,10 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR* factory1_file = ACE_TEXT ("factory1.ior");
-const ACE_TCHAR* factory2_file = ACE_TEXT ("factory2.ior");
-const ACE_TCHAR* factory3_file = ACE_TEXT ("factory3.ior");
-const ACE_TCHAR* direct_obj2_file = ACE_TEXT ("direct_obj2.ior");
+ACE_TCHAR const* factory1_file = ACE_TEXT ("factory1.ior");
+ACE_TCHAR const* factory2_file = ACE_TEXT ("factory2.ior");
+ACE_TCHAR const* factory3_file = ACE_TEXT ("factory3.ior");
+ACE_TCHAR const* direct_obj2_file = ACE_TEXT ("direct_obj2.ior");
 
 int pong_delay = 0;
 

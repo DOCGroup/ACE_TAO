@@ -27,11 +27,11 @@ public:
 
   /// Insert copies of the key and data and return the inserted data, or
   /// nullptr on error. If the key already exists, return its existing data.
-  DATA * insert (const KEY &k, const DATA &d);
+  DATA * insert (KEY const &k, DATA const &d);
 
   /// Remove and destroy the item for key k. Return 1 if removed, 0 if not
   /// found, or -1 on error.
-  int remove (const KEY &k);
+  int remove (KEY const &k);
 
   /// Destroy all keys and associated data.
   void clear ();
@@ -56,7 +56,7 @@ template <class KEY, class DATA>
 class JAWS_Assoc_Array_Iterator
 {
 public:
-  JAWS_Assoc_Array_Iterator (const JAWS_Assoc_Array<KEY, DATA> &aa);
+  JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array<KEY, DATA> const &aa);
   ~JAWS_Assoc_Array_Iterator ();
   JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array_Iterator &&) = delete;
   JAWS_Assoc_Array_Iterator &operator= (JAWS_Assoc_Array_Iterator &&) = delete;
@@ -73,11 +73,11 @@ public:
 private:
   // declare private and do not define: explicitly
   // prevent assignment and copy construction of iterators
-  JAWS_Assoc_Array_Iterator (const JAWS_Assoc_Array_Iterator<KEY, DATA> &);
-  void operator= (const JAWS_Assoc_Array_Iterator<KEY, DATA> &);
+  JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array_Iterator<KEY, DATA> const &);
+  void operator= (JAWS_Assoc_Array_Iterator<KEY, DATA> const &);
 
 private:
-  const JAWS_Assoc_Array<KEY, DATA> &aa_;
+  JAWS_Assoc_Array<KEY, DATA> const &aa_;
 
   /// Index of the current item.
   int i_;

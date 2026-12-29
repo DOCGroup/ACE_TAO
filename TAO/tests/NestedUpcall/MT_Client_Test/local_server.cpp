@@ -219,7 +219,7 @@ MT_Server::run ()
                            "MT_Server::run"),
                           -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("MT_Server::run");
       return -1;

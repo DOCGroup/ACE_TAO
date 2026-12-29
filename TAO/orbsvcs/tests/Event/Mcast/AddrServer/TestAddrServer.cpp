@@ -4,8 +4,8 @@
 #include "tao/SystemException.h"
 #include <cstring>
 
-TestAddrServer_i::TestAddrServer_i (const ACE_INET_Addr& addr,
-                                    const ACE_INET_Addr& addr6)
+TestAddrServer_i::TestAddrServer_i (ACE_INET_Addr const& addr,
+                                    ACE_INET_Addr const& addr6)
 {
   this->addr_ = addr;
   this->addr6_ = addr6;

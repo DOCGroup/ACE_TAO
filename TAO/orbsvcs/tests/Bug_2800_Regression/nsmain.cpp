@@ -86,10 +86,10 @@ int TestTask::svc ()
 
     // Get reference to Root POA
     CORBA::Object_var obj = orb_->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
     // Activate POA Manager
-    PortableServer::POAManager_var mgr = poa->the_POAManager();
+    PortableServer::POAManager_var const mgr = poa->the_POAManager ();
     mgr->activate ();
 
     // Find the Naming Service
@@ -111,7 +111,7 @@ int TestTask::svc ()
       obj = root->resolve (name);
       example_nc = CosNaming::NamingContext::_narrow (obj.in ());
     }
-    catch (const CosNaming::NamingContext::NotFound&)
+    catch (CosNaming::NamingContext::NotFound const&)
     {
       example_nc = root->bind_new_context (name);
     }
@@ -122,7 +122,7 @@ int TestTask::svc ()
 
     // Create an object
     Hello servant (orb_.in ());
-    PortableServer::ObjectId_var oid = poa->activate_object(std::addressof (servant));
+    PortableServer::ObjectId_var const oid = poa->activate_object (std::addressof (servant));
     obj = poa->id_to_reference (oid.in ());
     root->rebind (name, obj.in ());
 
@@ -144,9 +144,9 @@ int TestTask::svc ()
 
     // Create shutdown server
     NsShutdown shutdown_servant (orb_.in ());
-    PortableServer::ObjectId_var shutdown_oid = poa->activate_object(std::addressof (shutdown_servant));
+    PortableServer::ObjectId_var const shutdown_oid = poa->activate_object (std::addressof (shutdown_servant));
     obj = poa->id_to_reference (shutdown_oid.in ());
-    CORBA::String_var ior = orb_->object_to_string (obj.in ());
+    CORBA::String_var const ior = orb_->object_to_string (obj.in ());
 
     output_file= ACE_OS::fopen (ior_shutdown_file, "w");
     if (output_file == 0)

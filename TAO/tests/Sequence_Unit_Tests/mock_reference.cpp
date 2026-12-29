@@ -69,7 +69,7 @@ TAO::Objref_Traits<mock_reference>::nil ()
 }
 
 CORBA::Boolean
-TAO::Objref_Traits<mock_reference>::marshal (const mock_reference_ptr, TAO_OutputCDR &)
+TAO::Objref_Traits<mock_reference>::marshal (mock_reference_ptr const, TAO_OutputCDR &)
 {
   mock_reference::marshal_calls ();
   return true;

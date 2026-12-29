@@ -28,7 +28,7 @@ void report_exception ()
   {
     ex._tao_print_exception ("CORBA Exception raised:");
   }
-  catch (char const *msg)
+  catch (char const * const msg)
   {
     ACE_ERROR ((LM_ERROR, "Exception (char const*) raised: %s\n", msg));
   }

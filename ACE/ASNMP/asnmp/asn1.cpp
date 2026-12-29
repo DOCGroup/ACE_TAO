@@ -1595,7 +1595,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
   int       len, four;
   u_char community[256];
   int community_length = 256;
-  struct variable_list *vp = 0;
+  struct variable_list *vp {};
   oid       objid[MAX_NAME_LEN], *op;
 
   // authenticates message and returns length if valid

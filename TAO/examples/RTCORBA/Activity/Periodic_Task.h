@@ -27,6 +27,8 @@ class Task_Stats;
 class Periodic_Task : public ACE_Task <ACE_SYNCH>
 {
  public:
+  Periodic_Task &operator= (Periodic_Task const &) = delete;
+  Periodic_Task &operator= (Periodic_Task &&) = delete;
   Periodic_Task ();
   ~Periodic_Task () override;
 

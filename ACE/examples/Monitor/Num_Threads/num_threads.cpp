@@ -9,6 +9,8 @@
 class Worker : public ACE_Task_Base
 {
 public:
+  Worker &operator= (Worker const &) = delete;
+  Worker &operator= (Worker &&) = delete;
   int svc () override
   {
     ACE_OS::sleep (5);
@@ -22,6 +24,8 @@ public:
 class Monitor_Checker : public ACE_Task_Base
 {
 public:
+  Monitor_Checker &operator= (Monitor_Checker const &) = delete;
+  Monitor_Checker &operator= (Monitor_Checker &&) = delete;
   int svc () override
   {
     /// Get an instance of the MC service singleton.

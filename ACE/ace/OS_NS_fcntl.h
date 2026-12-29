@@ -47,7 +47,7 @@ namespace ACE_OS {
                    LPSECURITY_ATTRIBUTES sa = 0);
 #if defined (ACE_HAS_WCHAR)
   extern ACE_Export
-  ACE_HANDLE open (const wchar_t *filename,
+  ACE_HANDLE open (wchar_t const *filename,
                    int mode,
                    mode_t perms = ACE_DEFAULT_OPEN_PERMS,
                    LPSECURITY_ATTRIBUTES sa = 0);

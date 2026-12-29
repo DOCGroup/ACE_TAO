@@ -11,7 +11,7 @@
 #include <memory>
 
 size_t
-ACE_WString_Helper::encode (void *buf, const ACE_WString &wstr)
+ACE_WString_Helper::encode (void *buf, ACE_WString const &wstr)
 {
   ACE_UINT16 *wptr = (ACE_UINT16 *) buf;
   size_t i;

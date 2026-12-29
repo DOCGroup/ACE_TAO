@@ -10,6 +10,8 @@
 class MyTimerHandler : public ACE_Event_Handler
 {
 public:
+  MyTimerHandler &operator= (MyTimerHandler const &) = delete;
+  MyTimerHandler &operator= (MyTimerHandler &&) = delete;
   int handle_timeout (ACE_Time_Value const &current_time,
                       void const * = nullptr) override
   {

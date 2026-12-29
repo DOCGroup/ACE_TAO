@@ -18,6 +18,8 @@
 class Gadget_Part
 {
 public:
+  Gadget_Part &operator= (Gadget_Part const &) = delete;
+  Gadget_Part &operator= (Gadget_Part &&) = delete;
   virtual ~Gadget_Part ();
 
   /// Ask the part to print information about itself.

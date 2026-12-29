@@ -49,9 +49,9 @@ public:
   TAO_Notify_ProxyPushSupplier &operator= (TAO_Notify_ProxyPushSupplier const &) = delete;
   TAO_Notify_ProxyPushSupplier &operator= (TAO_Notify_ProxyPushSupplier &&) = delete;
 
-  const char * get_proxy_type_name () const override;
+  char const * get_proxy_type_name () const override;
 
-  void load_attrs (const TAO_Notify::NVPList& attrs) override;
+  void load_attrs (TAO_Notify::NVPList const& attrs) override;
   void validate () override;
   virtual void configure (TAO_Notify_ConsumerAdmin &admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 

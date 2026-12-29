@@ -192,7 +192,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       int nIP_TTL = 25;
       char achInBuf [BUFSIZ];
-      u_long dwBytes;
+      u_long dwBytes {};
 
       // Should this be abstracted into QoS objects ?? Doesnt seem to have
       // to do anything directly with QoS.

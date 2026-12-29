@@ -61,7 +61,7 @@ public:
 
   Text_Input_Device_Wrapper (ACE_Thread_Manager *input_task_mgr,
                              size_t read_length,
-                             const char* text,
+                             char const* text,
                              int logging = 0);
   ~Text_Input_Device_Wrapper () override;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper const &) = delete;
@@ -86,7 +86,7 @@ private:
   size_t read_length_;
 
   /// Text to "read" into the buffer.
-  const char *text_;
+  char const *text_;
 
   /// Index into the string.
   size_t index_ {};
@@ -206,7 +206,7 @@ public:
 
 private:
   /// How many microseconds are in a second.
-  const int usecs_;
+  int const usecs_;
 
   /// The bounded packet relay.
   Bounded_Packet_Relay *relay_ {};

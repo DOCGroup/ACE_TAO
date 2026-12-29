@@ -45,7 +45,7 @@ void showRecords ()
   {
     MALLOC_LIFO_ITERATOR iter (*g_allocator);
 
-    for (void *temp = nullptr; iter.next (temp) != 0; iter.advance ())
+    for (void *temp {}; iter.next (temp) != 0; iter.advance ())
       {
         Record *record =
           reinterpret_cast<Record *> (temp);

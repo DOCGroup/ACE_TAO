@@ -492,6 +492,8 @@ public:
 class AnInterceptor : public PortableInterceptor::ServerRequestInterceptor
 {
 public:
+  AnInterceptor & operator= (AnInterceptor const &) = delete;
+  AnInterceptor & operator= (AnInterceptor &&) = delete;
   char *name () override
   {
     return const_cast<char *>("");
@@ -644,7 +646,7 @@ public:
     else if (arg >>= arr)
     {
       ACE_DEBUG( (LM_INFO, "MyArray (") );
-      for (CORBA::ULong a_idx = 0; a_idx < 2; ++a_idx)
+      for (CORBA::ULong a_idx {}; a_idx < 2; ++a_idx)
         {
           CORBA::ULong const length = arr[a_idx].length ();
           ACE_DEBUG( (LM_INFO, "[%u].length () == %u  ", a_idx, length));

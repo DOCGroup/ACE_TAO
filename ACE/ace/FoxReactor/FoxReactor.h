@@ -33,10 +33,12 @@ class ACE_FoxReactor_Export ACE_FoxReactor : public FXObject, public ACE_Select_
 {
   FXDECLARE(ACE_FoxReactor)
 public:
+  ACE_FoxReactor (ACE_FoxReactor const &) = delete;
+  ACE_FoxReactor (ACE_FoxReactor &&) = delete;
+  ACE_FoxReactor &operator = (ACE_FoxReactor const &) = delete;
+  ACE_FoxReactor &operator = (ACE_FoxReactor &&) = delete;
   ACE_FoxReactor (FXApp *a = nullptr, size_t size = DEFAULT_SIZE, bool restart = false, ACE_Sig_Handler * = nullptr);
   ~ACE_FoxReactor () override;
-  ACE_FoxReactor (ACE_FoxReactor &&) = delete;
-  ACE_FoxReactor &operator = (ACE_FoxReactor &&) = delete;
 
   void fxapplication (FXApp *a);
 
@@ -90,10 +92,6 @@ private:
   void reset_timeout ();
 
   FXApp *fxapp {};
-
-  /// Deny access since member-wise won't work...
-  ACE_FoxReactor (const ACE_FoxReactor &);
-  ACE_FoxReactor &operator = (const ACE_FoxReactor &);
 };
 
 #include /**/ "ace/post.h"

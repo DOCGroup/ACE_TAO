@@ -7,6 +7,8 @@
 class Connection_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
 public:
+  Connection_Handler &operator= (Connection_Handler const &) = delete;
+  Connection_Handler &operator= (Connection_Handler &&) = delete;
   // Initialize the <Connection_Handler> and make it an Active Object.
   int open (void *) override;
 

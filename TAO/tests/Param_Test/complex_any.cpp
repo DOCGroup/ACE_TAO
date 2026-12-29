@@ -11,8 +11,8 @@
 #include "complex_any.h"
 #include "tao/debug.h"
 
-const int LEVEL_2_LENGTH = 5;
-const int LEVEL_3_LENGTH = 3;
+int const LEVEL_2_LENGTH = 5;
+int const LEVEL_3_LENGTH = 3;
 
 //               Test_Complex_Any
 
@@ -85,9 +85,9 @@ Test_Complex_Any::reset_parameters ()
   level2_seq.length (LEVEL_2_LENGTH);
   level3_seq.length (LEVEL_3_LENGTH);
 
-  for (int j = 0; j < LEVEL_2_LENGTH; ++j)
+  for (int j {}; j < LEVEL_2_LENGTH; ++j)
     {
-      for (int i = 0; i < LEVEL_3_LENGTH; ++i)
+      for (int i {}; i < LEVEL_3_LENGTH; ++i)
         {
           Param_Test::level4 level4_struct;
 
@@ -228,7 +228,7 @@ Test_Complex_Any::comp_engine (CORBA::AnySeq const *level2_in_seq,
       return false;
     }
 
-  for (CORBA::ULong i = 0; i < level2_in_seq->length (); ++i)
+  for (CORBA::ULong i {}; i < level2_in_seq->length (); ++i)
     {
       CORBA::AnySeq const *level3_in_seq {};
       CORBA::AnySeq const *level3_test_seq {};

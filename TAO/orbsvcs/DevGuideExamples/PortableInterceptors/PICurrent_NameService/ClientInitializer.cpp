@@ -29,7 +29,7 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
   }
 
   // Resolve the Messenger object
-  CosNaming::Name name;
+  CosNaming::Name name {};
   name.length (1);
   name[0].id = CORBA::string_dup ("Messenger");
   CORBA::Object_var obj = CORBA::Object::_nil();

@@ -13,14 +13,14 @@
 class TemperatureSensor
 {
 public:
-  TemperatureSensor (const char *location)
+  TemperatureSensor (char const *location)
     : location_(location),
       count_(0),
       temperature_(0.0)
     // ...
   { }
 
-  const char *location () const
+  char const *location () const
   {
     return this->location_;
   }
@@ -37,7 +37,7 @@ public:
   }
 
 private:
-  const char *location_;
+  char const *location_;
   int count_ {};
   float temperature_ {};
   // ...
@@ -102,6 +102,8 @@ private:
 class SigintHandler : public ACE_Event_Handler
 {
 public:
+  SigintHandler &operator= (SigintHandler const &) = delete;
+  SigintHandler &operator= (SigintHandler &&) = delete;
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     if (signum == SIGINT)

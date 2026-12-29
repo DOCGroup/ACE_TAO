@@ -4,8 +4,8 @@
 #include "ace/SString.h"
 #include "testC.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-const char *cert_file = "cacert.pem";
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+char const *cert_file = "cacert.pem";
 
 CORBA::Boolean call_shutdown {};
 int wait_time = 10;

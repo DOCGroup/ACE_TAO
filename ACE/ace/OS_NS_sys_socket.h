@@ -116,7 +116,7 @@ namespace ACE_OS
    */
   extern ACE_Export
   int connect (ACE_HANDLE handle,
-               const sockaddr *addr,
+               sockaddr const *addr,
                int addrlen,
                ACE_QoS_Params const &qos_params);
 
@@ -146,7 +146,7 @@ namespace ACE_OS
   /// Joins a leaf node into a QoS-enabled multi-point session.
   extern ACE_Export
   ACE_HANDLE join_leaf (ACE_HANDLE socket,
-                        const sockaddr *name,
+                        sockaddr const *name,
                         int namelen,
                         ACE_QoS_Params const &qos_params);
 
@@ -213,7 +213,7 @@ namespace ACE_OS
 
   ACE_NAMESPACE_INLINE_FUNCTION
   ssize_t sendmsg (ACE_HANDLE handle,
-                   const struct msghdr *msg,
+                   struct msghdr const *msg,
                    int flags);
 
 #if !defined ACE_LACKS_RECVMSG && defined ACE_HAS_WINSOCK2 && ACE_HAS_WINSOCK2
@@ -229,30 +229,30 @@ namespace ACE_OS
                   char const *buf,
                   size_t len,
                   int flags,
-                  const struct sockaddr *addr,
+                  struct sockaddr const *addr,
                   int addrlen);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   ssize_t sendto (ACE_HANDLE handle,
-                  const iovec *buffers,
+                  iovec const *buffers,
                   int buffer_count,
                   size_t &number_of_bytes_sent,
                   int flags,
-                  const struct sockaddr *addr,
+                  struct sockaddr const *addr,
                   int addrlen,
                   ACE_OVERLAPPED *overlapped,
                   ACE_OVERLAPPED_COMPLETION_FUNC func);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   ssize_t sendv (ACE_HANDLE handle,
-                 const iovec *iov,
+                 iovec const *iov,
                  int iovcnt);
 
   /// internal function used by sendv when an ENOBUFS condition
   /// requires a buffer to do a partial send
   extern ACE_Export
   ssize_t sendv_partial_i (ACE_HANDLE handle,
-                           const iovec *iov,
+                           iovec const *iov,
                            int iovcnt);
 
   /// Manipulate the options associated with a socket.

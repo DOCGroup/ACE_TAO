@@ -52,6 +52,8 @@ private:
 class Distributer_Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
+  Distributer_Receiver_StreamEndPoint &operator= (Distributer_Receiver_StreamEndPoint const &) = delete;
+  Distributer_Receiver_StreamEndPoint &operator= (Distributer_Receiver_StreamEndPoint &&) = delete;
   // Create a receiver application callback.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
@@ -69,6 +71,8 @@ private:
 class Distributer_Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 {
 public:
+  Distributer_Sender_StreamEndPoint &operator= (Distributer_Sender_StreamEndPoint const &) = delete;
+  Distributer_Sender_StreamEndPoint &operator= (Distributer_Sender_StreamEndPoint &&) = delete;
   /// Create the application callback and return its handle to
   /// AVStreams for further application callbacks.
   int get_callback (char const *flowname,

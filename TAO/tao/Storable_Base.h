@@ -93,7 +93,7 @@ namespace TAO
     /// Returns 0 on success, otherwise EOF
     virtual int sync () = 0;
 
-    virtual Storable_Base& operator << (const ACE_CString&) = 0;
+    virtual Storable_Base& operator << (ACE_CString const&) = 0;
     virtual Storable_Base& operator >> (ACE_CString&) = 0;
     virtual Storable_Base& operator << (ACE_UINT32 ) = 0;
     virtual Storable_Base& operator >> (ACE_UINT32 &) = 0;
@@ -131,10 +131,10 @@ namespace TAO
   {
   public:
     Storable_Exception () = delete;
-    Storable_Exception (const ACE_CString & file_name);
+    Storable_Exception (ACE_CString const & file_name);
     virtual ~Storable_Exception ();
 
-    const ACE_CString & get_file_name () const;
+    ACE_CString const & get_file_name () const;
 
   private:
     ACE_CString file_name_;
@@ -147,7 +147,7 @@ namespace TAO
   public:
     Storable_Read_Exception () = delete;
     Storable_Read_Exception (Storable_Base::Storable_State state,
-                             const ACE_CString & file_name);
+                             ACE_CString const & file_name);
 
     Storable_Base::Storable_State get_state () const;
 
@@ -162,7 +162,7 @@ namespace TAO
   public:
     Storable_Write_Exception () = delete;
     Storable_Write_Exception (Storable_Base::Storable_State state,
-                              const ACE_CString & file_name);
+                              ACE_CString const & file_name);
 
     Storable_Base::Storable_State get_state () const;
 

@@ -87,7 +87,7 @@ TAO::FT_FaultDetectorFactory_i::~FT_FaultDetectorFactory_i ()
 void TAO::FT_FaultDetectorFactory_i::shutdown_i ()
 {
   // assume mutex is locked
-  for (size_t nDetector = 0; nDetector < this->detectors_.size(); ++nDetector)
+  for (size_t nDetector {}; nDetector < this->detectors_.size(); ++nDetector)
   {
     Fault_Detector_i * detector = this->detectors_[nDetector];
     if (detector != nullptr)
@@ -201,7 +201,7 @@ int TAO::FT_FaultDetectorFactory_i::idle (int & result)
 
 int TAO::FT_FaultDetectorFactory_i::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
   // Use the ROOT POA for now
@@ -434,7 +434,7 @@ void TAO::FT_FaultDetectorFactory_i::change_properties (
 
   ::TAO::PG_Property_Set decoder(property_set);
 
-  TimeBase::TimeT value = 0;
+  TimeBase::TimeT value {};
   if( TAO::find (decoder, FT::FT_FAULT_MONITORING_INTERVAL, value) )
   {
     // note: these should be unsigned long, but
@@ -512,7 +512,7 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
     missingParameterName = ::FT::FT_MONITORABLE;
   }
 
-  FT::FTDomainId domain_id = nullptr;
+  FT::FTDomainId domain_id {};
   // note the cast in the next line makes ANY >>= work.
   char const * domain_id_string {};
   if (::TAO::find (decoder, ::FT::FT_DOMAIN_ID, domain_id_string) )
@@ -545,7 +545,7 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
 //    missingParameterName = ::FT::FT_LOCATION;
   }
 
-  PortableGroup::TypeId object_type = nullptr;
+  PortableGroup::TypeId object_type {};
   char const * object_type_string {};
   if (::TAO::find (decoder, ::FT::FT_TYPE_ID, object_type_string))
   {

@@ -32,7 +32,7 @@ ACEXML_Debug_Attribute_Builder::getName ()
 }
 
 int
-ACEXML_Debug_Attribute_Builder::setAttType (const ATT_TYPE type)
+ACEXML_Debug_Attribute_Builder::setAttType (ATT_TYPE const type)
 {
   if (this->type_ == ERROR_TYPE)
     {
@@ -52,7 +52,7 @@ ACEXML_Debug_Attribute_Builder::insertList (ACEXML_Char const *n)
 }
 
 int
-ACEXML_Debug_Attribute_Builder::setDefault (const DEFAULT_DECL def,
+ACEXML_Debug_Attribute_Builder::setDefault (DEFAULT_DECL const def,
                                             ACEXML_Char const *value)
 {
   this->default_decl_ = def;

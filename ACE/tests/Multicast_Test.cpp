@@ -58,7 +58,7 @@ static constexpr int MCT_ITERATIONS = 10;
 static constexpr int MCT_GROUPS = 5;
 static constexpr int MCT_MIN_GROUPS = 2;
 
-static const char MCT_START_GROUP[] = "239.255.0.1";
+static char const MCT_START_GROUP[] = "239.255.0.1";
 static constexpr int MCT_START_PORT = 16000;
 
 static constexpr size_t MAX_STRING_SIZE = 200;
@@ -110,7 +110,7 @@ public:
   int debug () const { return this->debug_;}
   void dump () const;
   int groups () const { return this->groups_;}
-  const ACE_INET_Addr group_start () const { return this->group_start_;}
+  ACE_INET_Addr const group_start () const { return this->group_start_;}
   u_long role () const { return this->role_;}
   int iterations () const { return this->iterations_;}
   int ttl () const { return this->ttl_;}

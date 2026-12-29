@@ -64,17 +64,17 @@ public:
     // CORBA methods
 
     void push_structured_events (
-        const CosNotification::EventBatch & notifications) override;
+        CosNotification::EventBatch const & notifications) override;
 
   void disconnect_sequence_push_consumer () override;
 
    void offer_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed) override;
+        CosNotification::EventTypeSeq const & added,
+        CosNotification::EventTypeSeq const & removed) override;
 
 private:
-  StubBatchConsumer (const StubBatchConsumer & rhs);
-  StubBatchConsumer & operator = (const StubBatchConsumer & rhs);
+  StubBatchConsumer (StubBatchConsumer const & rhs);
+  StubBatchConsumer & operator = (StubBatchConsumer const & rhs);
 
   /////////////////////////
   // Implementation methods

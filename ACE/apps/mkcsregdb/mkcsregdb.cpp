@@ -38,7 +38,7 @@ public:
   void write_dummy_entry ();
   void fail (char const *msg);
 private:
-  static const char * tags_[];
+  static char const * tags_[];
   static int max_line_;
   int count_;
   int in_entry_;

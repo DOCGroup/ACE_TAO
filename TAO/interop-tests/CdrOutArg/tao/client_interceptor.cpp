@@ -6,7 +6,7 @@
 #include <cstring>
 
 constexpr IOP::ServiceId service_id = 0xdeadbeef;
-const char *request_msg = "12345678";
+char const *request_msg = "12345678";
 
 Echo_Client_Request_Interceptor::
 Echo_Client_Request_Interceptor (char const *id)
@@ -79,8 +79,8 @@ Echo_Client_Request_Interceptor::send_request (
   IOP::ServiceContext_var sc2 =
     ri->get_request_service_context (::service_id);
 
-  const char *buf2 =
-    reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
+  char const *buf2 =
+    reinterpret_cast<char const *> (sc2->context_data.get_buffer ());
 
   if (ACE_OS::strcmp (buf2, request_msg) != 0)
     {

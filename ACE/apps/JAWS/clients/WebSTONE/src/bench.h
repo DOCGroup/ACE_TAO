@@ -183,7 +183,7 @@ typedef struct stats {
 
 extern void stats_init(stats_t *);
 extern stats_t * text_to_stats(char *);
-extern char * stats_to_text(const stats_t *);
+extern char * stats_to_text(stats_t const *);
 
 typedef struct page_stats {
     rqst_stats_t        rs;
@@ -194,7 +194,7 @@ typedef struct page_stats {
 
 extern void page_stats_init(page_stats_t *);
 extern page_stats_t * text_to_page_stats(char *);
-extern char * page_stats_to_text(const page_stats_t *);
+extern char * page_stats_to_text(page_stats_t const *);
 
 /* THIS STRUCTURE DEFINES A PAGE. */
 typedef struct page_list {
@@ -223,9 +223,9 @@ extern void rqstat_times(rqst_stats_t *rs, rqst_timer_t *rt);
 
 /* routines in errexit.c */
 
-void errexit(const char *, ...);
-extern int returnerr(const char *, ...);
-extern int d_printf(const char *, ...);
+void errexit(char const *, ...);
+extern int returnerr(char const *, ...);
+extern int d_printf(char const *, ...);
 extern char *neterrstr();
 
 /* routines in get.c */
@@ -234,21 +234,21 @@ extern int  get(char *loc, NETPORT port, char *url, rqst_timer_t *timer);
 
 /* routines in parse_file_list.c */
 
-extern int count_file_list(const char *url_list_file);
-extern void parse_file_list (const char *url_list_file, page_list_t *page_list,
+extern int count_file_list(char const *url_list_file);
+extern void parse_file_list (char const *url_list_file, page_list_t *page_list,
                  long int *num_of_pages, long int *num_of_files);
 extern long int load_percent(page_list_t *page_list, long int number_of_pages);
 
 /* routines in statistics.c (formerly statistics.h) */
 
-extern double   mean(const double, const int);
-extern double   variance(const double, const double, const int);
-extern double   stddev(const double, const double, const int);
+extern double   mean(double const, int const);
+extern double   variance(double const, double const, int const);
+extern double   stddev(double const, double const, int const);
 
 /* routines in timefunc.c (formerly timefunc.h) */
 
 extern double   timevaldouble(struct timeval *);
-extern void     doubletimeval(const double, struct timeval *);
+extern void     doubletimeval(double const, struct timeval *);
 
 extern void     addtime(struct timeval *, struct timeval *);
 extern void     compdifftime(struct timeval *, struct timeval *, struct timeval *);
@@ -260,7 +260,7 @@ extern void     stddevtime(struct timeval *, double, int, struct timeval *);
 
 extern void     sqtime(struct timeval *, struct timeval *);
 
-extern double   thruputpersec(const double, struct timeval *);
+extern double   thruputpersec(double const, struct timeval *);
 
 /* routines in webclient.c */
 

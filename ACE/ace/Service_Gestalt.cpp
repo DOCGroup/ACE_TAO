@@ -73,7 +73,7 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
   // Lookup without ignoring suspended services. Making sure
   // not to ignore any inactive services, since those may be forward
   // declarations
-  size_t slot = 0;
+  size_t slot {};
   int const ret = this->repo_.find_i (this->name_, slot, &tmp, false);
 
   // We inserted it (as inactive), so we expect to find it, right?
@@ -462,7 +462,7 @@ ACE_Service_Gestalt::initialize (ACE_TCHAR const *svc_name,
 #endif
 
   ACE_Service_Type const *srp {};
-  for (int i = 0; this->find (svc_name, &srp) == -1 && i < 2; ++i)
+  for (int i {}; this->find (svc_name, &srp) == -1 && i < 2; ++i)
     //  if (this->repo_->find (svc_name, &srp) == -1)
     {
       ACE_Static_Svc_Descriptor const *assd =
@@ -785,7 +785,7 @@ ACE_Service_Gestalt::process_directive_i (ACE_Static_Svc_Descriptor const &ssd,
   // constructor in ACE_Service_Type. Note that, in cases where we are
   // called from a static initializer which is part of a DLL, there is
   // not enough information about the actuall DLL in this context.
-  ACE_DLL tmp_dll;
+  ACE_DLL const tmp_dll;
 
   ACE_NEW_RETURN (service_type,
                   ACE_Service_Type (ssd.name_,
@@ -914,7 +914,7 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
    * @TODO: Test with ACE_USES_CLASSIC_SVC_CONF turned off!
    */
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
-  int result = 0;
+  int result {};
 
   {
     std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const configuration_file (
@@ -1042,7 +1042,7 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
                              bool ignore_debug_flag)
 {
   ACE_TRACE ("ACE_Service_Gestalt::open_i");
-  int result = 0;
+  int result {};
   ACE_Log_Msg *log_msg = ACE_LOG_MSG;
 
   this->no_static_svcs_ = ignore_static_svcs;
@@ -1212,7 +1212,7 @@ ACE_Service_Gestalt::is_opened ()
 int
 ACE_Service_Gestalt::process_commandline_directives ()
 {
-  int result = 0;
+  int result {};
   if (this->svc_queue_ != nullptr)
     {
       ACE_TString *sptr {};
@@ -1331,7 +1331,7 @@ ACE_Service_Gestalt::process_directives (bool )
     }
 
   ACE_TString *sptr {};
-  int failed = 0;
+  int failed {};
 
   // Iterate through all the svc.conf files.
   for (ACE_SVC_QUEUE_ITERATOR iter (*this->svc_conf_file_queue_);

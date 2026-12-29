@@ -13,7 +13,7 @@
 #include "orbsvcs/FaultTolerance/FT_IOGR_Property.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
 
-const ACE_TCHAR *ior_file {};
+ACE_TCHAR const *ior_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -58,7 +58,7 @@ add_ft_prop (CORBA::ORB_ptr o,
   ft_tag_component.component_version.minor = (CORBA::Octet) 0;
 
   // Domain id
-  const char *id = "version_testing";
+  char const *id = "version_testing";
   ft_tag_component.group_domain_id = id;
 
   // Object group id

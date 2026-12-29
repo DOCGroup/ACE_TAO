@@ -42,7 +42,7 @@
 static int iterations = 10;
 
 static constexpr size_t worker_threads = 2;
-static const char * default_message = "ACE RULES";
+static char const * default_message = "ACE RULES";
 static constexpr size_t default_high_water_mark = 20;
 static constexpr size_t default_low_water_mark = 10;
 static constexpr int watermark_iterations = 2 * default_high_water_mark;

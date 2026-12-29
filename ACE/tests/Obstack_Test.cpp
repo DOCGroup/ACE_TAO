@@ -13,7 +13,7 @@ int run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Obstack_Test"));
 
-  int errors = 0;
+  int errors {};
   // For this test, the length of the ACE_Obstack must be larger than
   // both of these strings, but less than their sum.
   ACE_TCHAR const str1[] = ACE_TEXT ("Mary had a little lamb.");

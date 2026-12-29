@@ -353,7 +353,7 @@ ImR_Locator_i::shutdown (bool wait_for_completion)
   this->orb_->shutdown (wait_for_completion);
 }
 
-const Options *
+Options const *
 ImR_Locator_i::opts () const
 {
   return this->opts_;
@@ -673,7 +673,7 @@ ImR_Locator_i::activate_server_by_name (char const *name, bool manual_start, ImR
 }
 
 void
-ImR_Locator_i::activate_server_by_info (const Server_Info_Ptr &si,
+ImR_Locator_i::activate_server_by_info (Server_Info_Ptr const &si,
                                         ImR_ResponseHandler *rh)
 {
   UpdateableServerInfo info (this->repository_, si, true);
@@ -749,7 +749,7 @@ void
 ImR_Locator_i::add_or_update_server
 (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
  char const *server,
- const ImplementationRepository::StartupOptions &options)
+ ImplementationRepository::StartupOptions const &options)
 {
   if (this->opts_->readonly ())
     {
@@ -870,7 +870,7 @@ ImR_Locator_i::link_servers
 }
 
 bool
-ImR_Locator_i::kill_server_i (const Server_Info_Ptr &si,
+ImR_Locator_i::kill_server_i (Server_Info_Ptr const &si,
                               CORBA::Short signum,
                               CORBA::Exception *& ex)
 {
@@ -939,7 +939,7 @@ ImR_Locator_i::kill_server
 }
 
 void
-ImR_Locator_i::remove_server_i (const Server_Info_Ptr &info)
+ImR_Locator_i::remove_server_i (Server_Info_Ptr const &info)
 {
   if (debug_ > 1)
   {
@@ -1125,7 +1125,7 @@ ImR_Locator_i::findPOA (char const *name)
 }
 
 bool
-ImR_Locator_i::shutdown_server_i (const Server_Info_Ptr &si,
+ImR_Locator_i::shutdown_server_i (Server_Info_Ptr const &si,
                                   CORBA::Exception *&ex_ret,
                                   bool force)
 {

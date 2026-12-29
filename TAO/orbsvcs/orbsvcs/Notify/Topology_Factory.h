@@ -31,6 +31,8 @@ namespace TAO_Notify
   class TAO_Notify_Serv_Export Topology_Factory : public ACE_Service_Object
   {
   public:
+    Topology_Factory &operator= (Topology_Factory const &) = delete;
+    Topology_Factory &operator= (Topology_Factory &&) = delete;
     /// Create a Saver.
     /// \return a pointer to a Topology_Saver which must be deleted
     /// by the caller.

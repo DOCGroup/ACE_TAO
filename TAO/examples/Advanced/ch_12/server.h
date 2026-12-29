@@ -30,6 +30,7 @@ class Controller_impl;
 class Thermometer_impl : public virtual POA_CCS::Thermometer
 {
 public:
+  Thermometer_impl& operator= (Thermometer_impl const&) = delete;
   // CORBA attributes
   CCS::ModelType model () override;
   CCS::AssetType asset_num () override;
@@ -54,14 +55,14 @@ private:
   void set_loc (char const *new_loc);
 
   // Copy and assignment not supported
-  Thermometer_impl (const Thermometer_impl &);
-  void operator= (const Thermometer_impl &);
+  Thermometer_impl (Thermometer_impl const &);
 };
 
 class Thermostat_impl : public virtual POA_CCS::Thermostat,
                         public virtual Thermometer_impl
 {
 public:
+  Thermostat_impl& operator= (Thermostat_impl const&) = delete;
   // CORBA operations
   CCS::TempType get_nominal () override;
   CCS::TempType set_nominal (CCS::TempType new_temp) override;
@@ -77,13 +78,13 @@ private:
   CCS::TempType set_nominal_temp (CCS::TempType new_temp);
 
   // Copy and assignment not supported
-  Thermostat_impl (const Thermostat_impl &);
-  void operator= (const Thermostat_impl &);
+  Thermostat_impl (Thermostat_impl const &);
 };
 
 class Controller_impl : public virtual POA_CCS::Controller
 {
 public:
+  Controller_impl& operator= (Controller_impl const&) = delete;
   // CORBA operations
   CCS::Controller::ThermometerSeq* list () override;
   void
@@ -118,8 +119,7 @@ private:
   CORBA::String_var m_asset_file;
 
   // Copy and assignment not supported
-  Controller_impl (const Controller_impl &);
-  void operator= (const Controller_impl &);
+  Controller_impl (Controller_impl const &);
 
   // Function object for the find_if algorithm to search for
   // devices by location and model string.
@@ -154,6 +154,7 @@ class DeviceLocator_impl :
     public virtual PortableServer::ServantLocator
 {
 public:
+  DeviceLocator_impl& operator= (DeviceLocator_impl const&) = delete;
   DeviceLocator_impl (Controller_impl * ctrl);
   DeviceLocator_impl (DeviceLocator_impl&&) = delete;
   DeviceLocator_impl& operator= (DeviceLocator_impl&&) = delete;
@@ -175,13 +176,12 @@ private:
   using EvictorQueue = list<Thermometer_impl *>;
   using ActiveObjectMap = map<CCS::AssetType, EvictorQueue::iterator>;
 
-  static const unsigned int           MAX_EQ_SIZE;// = 100;
+  static unsigned int const           MAX_EQ_SIZE;// = 100;
   EvictorQueue m_eq;
   ActiveObjectMap m_aom;
 
   // Copy and assignment not supported
-  DeviceLocator_impl (const DeviceLocator_impl &);
-  void operator= (const DeviceLocator_impl &);
+  DeviceLocator_impl (DeviceLocator_impl const &);
 };
 
 #endif

@@ -22,6 +22,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_CEC_DynamicImplementationServer : public TAO_DynamicImplementation
 {
 public:
+  TAO_CEC_DynamicImplementationServer &operator= (TAO_CEC_DynamicImplementationServer const &) = delete;
+  TAO_CEC_DynamicImplementationServer &operator= (TAO_CEC_DynamicImplementationServer &&) = delete;
   TAO_CEC_DynamicImplementationServer (PortableServer::POA_ptr poa,
                                        TAO_CEC_TypedProxyPushConsumer *typed_pp_consumer,
                                        TAO_CEC_TypedEventChannel *typed_event_channel);

@@ -52,7 +52,7 @@ public:
 
   /// This function is passed to qsort to perform the comparison
   /// between login names for two friends.
-  static int name_compare (const void *, const void *);
+  static int name_compare (void const *, void const *);
 
 protected:
   Protocol_Record **current_ptr_ {};
@@ -61,7 +61,7 @@ protected:
   Protocol_Record *protocol_record_;
   Protocol_Record **sorted_record_;
 
-  const char *buffer_;
+  char const *buffer_;
   int buffer_size_;
 };
 

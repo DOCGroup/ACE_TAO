@@ -4,16 +4,16 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_sys_time.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int test_sync_with_target    = 0;
 int test_sync_with_server    = 0;
 int test_sync_with_transport = 0;
 int test_sync_none           = 0;
 int iterations = 500;
 
-const int ALIVE     = 0;
-const int DESTROYED = 1;
-const int SHUTDOWN  = 2;
+int const ALIVE     = 0;
+int const DESTROYED = 1;
+int const SHUTDOWN  = 2;
 int server_status = ALIVE;
 
 int successful_calls {};

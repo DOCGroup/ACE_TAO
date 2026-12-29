@@ -393,7 +393,7 @@ TAO_OutStream::operator<< (std::string const &str)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (const ACE_CDR::UShort num)
+TAO_OutStream::operator<< (ACE_CDR::UShort const num)
 {
   this->flush_pending_whitespace ();
   std::fprintf (this->fp_,
@@ -405,7 +405,7 @@ TAO_OutStream::operator<< (const ACE_CDR::UShort num)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (const ACE_CDR::Short num)
+TAO_OutStream::operator<< (ACE_CDR::Short const num)
 {
   this->flush_pending_whitespace ();
   std::fprintf (this->fp_,
@@ -417,7 +417,7 @@ TAO_OutStream::operator<< (const ACE_CDR::Short num)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (const ACE_CDR::ULong num)
+TAO_OutStream::operator<< (ACE_CDR::ULong const num)
 {
   this->flush_pending_whitespace ();
   std::fprintf (this->fp_,
@@ -429,7 +429,7 @@ TAO_OutStream::operator<< (const ACE_CDR::ULong num)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (const ACE_CDR::Long num)
+TAO_OutStream::operator<< (ACE_CDR::Long const num)
 {
   this->flush_pending_whitespace ();
   std::fprintf (this->fp_,
@@ -441,7 +441,7 @@ TAO_OutStream::operator<< (const ACE_CDR::Long num)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (const ACE_CDR::ULongLong num)
+TAO_OutStream::operator<< (ACE_CDR::ULongLong const num)
 {
   this->flush_pending_whitespace ();
   std::fprintf (this->fp_,
@@ -453,7 +453,7 @@ TAO_OutStream::operator<< (const ACE_CDR::ULongLong num)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (const ACE_CDR::LongLong num)
+TAO_OutStream::operator<< (ACE_CDR::LongLong const num)
 {
   this->flush_pending_whitespace ();
   std::fprintf (this->fp_,

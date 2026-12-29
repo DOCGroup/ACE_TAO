@@ -125,7 +125,7 @@ cancellation (ACE_Timer_Queue &timer_queue,
               int second_timer,
               int dont_call_handle_close)
 {
-  int result = 0;
+  int result {};
 
   int expected_number_of_handle_close_calls = -1;
 
@@ -281,8 +281,8 @@ void
 expire (ACE_Timer_Queue &timer_queue,
         Expire_Function expire_function)
 {
-  int events = 0;
-  int result = 0;
+  int events {};
+  int result {};
 
   Reference_Counted_Event_Handler *handler =
     new Reference_Counted_Event_Handler (1);
@@ -424,8 +424,8 @@ Simple_Event_Handler::handle_close (ACE_HANDLE handle,
 void
 simple (ACE_Timer_Queue &timer_queue)
 {
-  int events = 0;
-  int result = 0;
+  int events {};
+  int result {};
   long timer_id = -1;
 
   {

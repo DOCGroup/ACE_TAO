@@ -101,8 +101,8 @@ public:
   ACE_Service_Type &operator= (ACE_Service_Type const &) = delete;
   ACE_Service_Type &operator= (ACE_Service_Type &&) = delete;
 
-  const ACE_TCHAR *name () const;
-  void name (const ACE_TCHAR *);
+  ACE_TCHAR const *name () const;
+  void name (ACE_TCHAR const *);
 
   ACE_Service_Type_Impl const *type () const;
   void type (ACE_Service_Type_Impl const *, bool active = true);
@@ -135,7 +135,7 @@ public:
 
 private:
   /// Humanly readible name of svc.
-  const ACE_TCHAR *name_;
+  ACE_TCHAR const *name_;
 
   /// Pointer to C++ object that implements the svc.
   ACE_Service_Type_Impl const *type_;

@@ -163,7 +163,7 @@ DT_Test::svc ()
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
 
   ACE_Service_Config::static_svcs ()->insert (std::addressof (ace_svc_desc_MIF_DT_Creator));
 

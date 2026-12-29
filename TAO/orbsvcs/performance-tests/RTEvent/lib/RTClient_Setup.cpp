@@ -15,7 +15,7 @@
 
 RTClient_Setup::RTClient_Setup (int use_rt_corba,
                                 CORBA::ORB_ptr orb,
-                                const RT_Class &rt_class,
+                                RT_Class const &rt_class,
                                 int nthreads)
   : use_rt_corba_ (use_rt_corba)
   , syncscope_setup_ (orb)

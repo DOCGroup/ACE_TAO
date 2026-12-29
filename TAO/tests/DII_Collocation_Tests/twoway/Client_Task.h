@@ -28,8 +28,8 @@ public:
   CORBA::ULong error_count () const;
 
 private:
-  const ACE_TCHAR *input_;
-  const ACE_TCHAR *simple_test_input_;
+  ACE_TCHAR const *input_;
+  ACE_TCHAR const *simple_test_input_;
 
   CORBA::ORB_var corb_;
   CORBA::ULong error_count_ {};

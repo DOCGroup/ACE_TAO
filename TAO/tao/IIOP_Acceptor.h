@@ -38,6 +38,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_IIOP_Acceptor : public TAO_Acceptor
 {
 public:
+  TAO_IIOP_Acceptor &operator= (TAO_IIOP_Acceptor const &) = delete;
+  TAO_IIOP_Acceptor &operator= (TAO_IIOP_Acceptor &&) = delete;
   TAO_IIOP_Acceptor ();
 
   ~TAO_IIOP_Acceptor () override;
@@ -190,7 +192,6 @@ protected:
                              CORBA::Short priority);
 
 private:
-  void operator= (TAO_IIOP_Acceptor const &);
   TAO_IIOP_Acceptor (TAO_IIOP_Acceptor const &);
 
 protected:

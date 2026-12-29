@@ -14,7 +14,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG((LM_DEBUG, "Start of Client\n"));
       // Initialise ORB.
       //
-      CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Find the Interface Repository.
       //
@@ -104,7 +104,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Create the operation, called "f".
       //
       ACE_DEBUG((LM_DEBUG, ". create_operation\n"));
-      CORBA::OperationDef_var operation =
+      CORBA::OperationDef_var const operation =
          intface->create_operation( "IDL:interface865/f:1.0",
                                       "f",
                                       "1.0",

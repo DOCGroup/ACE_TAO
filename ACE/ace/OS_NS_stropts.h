@@ -128,14 +128,14 @@ namespace ACE_OS {
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int putmsg (ACE_HANDLE handle,
-              const struct strbuf *ctl,
-              const struct strbuf *data,
+              struct strbuf const *ctl,
+              struct strbuf const *data,
               int flags);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int putpmsg (ACE_HANDLE handle,
-               const struct strbuf *ctl,
-               const struct strbuf *data,
+               struct strbuf const *ctl,
+               struct strbuf const *data,
                int band,
                int flags);
 } /* namespace ACE_OS */

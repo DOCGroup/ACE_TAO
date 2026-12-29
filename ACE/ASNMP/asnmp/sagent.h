@@ -69,7 +69,7 @@ protected:
   ~sagent() override;
 
 private:
-  sagent(const sagent&);
+  sagent(sagent const&);
   Pdu pdu_;                     // current input pdu
   UdpTarget tgt_;               //  addr & com strs
 };

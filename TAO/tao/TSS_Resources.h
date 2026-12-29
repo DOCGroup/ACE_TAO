@@ -40,6 +40,7 @@ namespace TAO
 class TAO_Export TAO_TSS_Resources
 {
 public:
+  TAO_TSS_Resources &operator= (TAO_TSS_Resources const &) = delete;
   TAO_TSS_Resources ();
   ~TAO_TSS_Resources ();
   TAO_TSS_Resources (TAO_TSS_Resources &&) = delete;
@@ -51,8 +52,7 @@ public:
 private:
   /// Do not copy TSS resources
   //@{
-  TAO_TSS_Resources (const TAO_TSS_Resources&);
-  void operator= (const TAO_TSS_Resources&);
+  TAO_TSS_Resources (TAO_TSS_Resources const&);
   //@}
 
 public:

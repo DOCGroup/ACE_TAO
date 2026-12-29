@@ -50,6 +50,7 @@ public:
 class TAO_ECG_UDP_Request_Entry
 {
 public:
+  TAO_ECG_UDP_Request_Entry& operator= (TAO_ECG_UDP_Request_Entry const&) = delete;
   enum {
     ECG_DEFAULT_FRAGMENT_BUFSIZ = 8
   };
@@ -84,8 +85,7 @@ public:
   char* fragment_buffer (CORBA::ULong fragment_offset);
 
 private:
-  TAO_ECG_UDP_Request_Entry (const TAO_ECG_UDP_Request_Entry & rhs);
-  TAO_ECG_UDP_Request_Entry& operator= (const TAO_ECG_UDP_Request_Entry & rhs);
+  TAO_ECG_UDP_Request_Entry (TAO_ECG_UDP_Request_Entry const & rhs);
 
 private:
   /// This attributes should remain constant in all the fragments, used
@@ -244,6 +244,8 @@ struct TAO_ECG_CDR_Message_Receiver::Mcast_Header
 class TAO_ECG_CDR_Message_Receiver::Requests
 {
 public:
+  Requests& operator= (Requests const&) = delete;
+  Requests& operator= (Requests&&) = delete;
   Requests ();
   ~Requests ();
 
@@ -266,8 +268,7 @@ private:
   void purge_requests (CORBA::ULong purge_first,
                        CORBA::ULong purge_last);
 
-  Requests & operator= (const Requests &rhs);
-  Requests (const Requests &rhs);
+  Requests (Requests const &rhs);
 
 private:
   /// Array, used in a circular fashion, that stores partially received

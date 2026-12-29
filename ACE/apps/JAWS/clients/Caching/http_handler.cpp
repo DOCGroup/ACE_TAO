@@ -10,7 +10,7 @@
 #include "ace/Filecache.h"
 #include "http_handler.h"
 
-HTTP_Handler::HTTP_Handler (const char * path)
+HTTP_Handler::HTTP_Handler (char const * path)
 {
   // How long is the request going to be?
   this->request_[0] = '\0';
@@ -26,7 +26,7 @@ HTTP_Handler::HTTP_Handler (const char * path)
                      path);
 
   // Find the filename.
-  const char *last = ACE_OS::strrchr (path, '/');
+  char const *last = ACE_OS::strrchr (path, '/');
 
   if (last == nullptr)
     last = path;
@@ -159,14 +159,14 @@ HTTP_Handler::svc ()
   return 0;
 }
 
-const char *
+char const *
 HTTP_Handler::filename () const
 {
   return this->filename_;
 }
 
 int
-HTTP_Connector::connect (const char * url)
+HTTP_Connector::connect (char const * url)
 {
   char host[BUFSIZ];
   u_short port {};
@@ -198,7 +198,7 @@ HTTP_Connector::connect (const char * url)
 
 // extract the main components of a URL
 int
-HTTP_Connector::parseurl (const char *url,
+HTTP_Connector::parseurl (char const *url,
                           char *host,
                           u_short *port,
                           char *path)

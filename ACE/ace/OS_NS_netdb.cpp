@@ -60,7 +60,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 
     result = Netbios (&ncb);
 
-    for(int i = 0; i < lenum.length; ++i)
+    for(int i {}; i < lenum.length; ++i)
       {
         std::memset (&ncb, 0, sizeof(ncb));
         ncb.ncb_command  = NCBRESET;
@@ -137,7 +137,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
   }
 
 # ifdef ACE_LACKS_IOCTL
-  int info = 0;
+  int info {};
   if (ACE_OS::posix_devctl (handle, SIOCGIFHWADDR, &ifr, sizeof ifr, &info) < 0)
 # else
   if (ACE_OS::ioctl (handle/*s*/, SIOCGIFHWADDR, &ifr) < 0)
@@ -182,7 +182,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 
   // find first eligible device
   struct ifreq* ifr {};
-  for (int i=0; i< numif ;++i)
+  for (int i {}; i< numif ;++i)
     {
       ifr = &ifr_buf[i];
 
@@ -347,8 +347,8 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
 {
   hostent entry;
   ACE_HOSTENT_DATA buffer;
-  int herr = 0;
-  const hostent *host = ACE_OS::gethostbyname_r (name, &entry, buffer, &herr);
+  int herr {};
+  hostent const *host = ACE_OS::gethostbyname_r (name, &entry, buffer, &herr);
 
   if (host == nullptr)
     {
@@ -378,7 +378,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
         }
     }
 
-  size_t n = 0;
+  size_t n {};
   for (char **addr = host->h_addr_list; *addr; ++addr, ++n) /*empty*/;
 
 # ifdef ACE_HAS_ALLOC_HOOKS
@@ -402,7 +402,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
       return EAI_MEMORY;
     }
 
-  for (size_t i = 0; i < n; ++i)
+  for (size_t i {}; i < n; ++i)
     {
       (*result)[i].ai_family = AF_INET;
       (*result)[i].ai_addrlen = sizeof (sockaddr_in);
@@ -435,7 +435,7 @@ ACE_OS::freeaddrinfo_emulation (addrinfo *result)
 
 #ifdef ACE_LACKS_GETNAMEINFO
 int
-ACE_OS::getnameinfo_emulation (const sockaddr *saddr, ACE_SOCKET_LEN saddr_len,
+ACE_OS::getnameinfo_emulation (sockaddr const *saddr, ACE_SOCKET_LEN saddr_len,
                                char *host, ACE_SOCKET_LEN host_len)
 {
   if (saddr_len != sizeof (sockaddr_in) || saddr->sa_family != AF_INET)

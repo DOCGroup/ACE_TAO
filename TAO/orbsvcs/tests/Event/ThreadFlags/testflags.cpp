@@ -60,7 +60,7 @@ struct ThreadFlagsTest
   ExpectedValues which_results_to_check_;
 };
 
-ThreadFlagsTest::ThreadFlagsTest (const char* sym,
+ThreadFlagsTest::ThreadFlagsTest (char const* sym,
                                   How assign,
                                   ExpectedValues ev,
                                   ExpectedValues which_check)
@@ -101,10 +101,10 @@ ThreadFlagsTest::runtest (ExpectedValues& results)
 }
 
 // Common things to pass for 'which_check'
-static const ExpectedValues CHECK_ALL(1, 1, 1);
-static const ExpectedValues ONLY_FLAGS(1, 0, 0);
+static ExpectedValues const CHECK_ALL(1, 1, 1);
+static ExpectedValues const ONLY_FLAGS(1, 0, 0);
 // ExpectedValues set indicating the default values
-static const ExpectedValues DEFAULTS(0, 0, 0);
+static ExpectedValues const DEFAULTS(0, 0, 0);
 
 void
 print_results (int how, ExpectedValues expected, ExpectedValues actuals)

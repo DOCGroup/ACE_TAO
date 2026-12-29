@@ -3,7 +3,7 @@
 #include "HelloC.h"
 #include "ace/Log_Msg.h"
 
-extern const ACE_TCHAR *server2_ior;
+extern ACE_TCHAR const *server2_ior;
 extern CORBA::ORB_var orb;
 
 int isRecursive = 0;

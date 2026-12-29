@@ -106,23 +106,23 @@ class TAO_AV_Export TAO_SFP_Base
 {
 public:
   /// Default arguments passed to the ORB.
-  static const char TAO_SFP_ORB_ARGUMENTS[];
+  static char const TAO_SFP_ORB_ARGUMENTS[];
 
   /// SFP magic numbers.
-  static const char TAO_SFP_MAGIC_NUMBER[];
-  static const char TAO_SFP_FRAGMENT_MAGIC_NUMBER[];
-  static const char TAO_SFP_START_MAGIC_NUMBER[];
-  static const char TAO_SFP_CREDIT_MAGIC_NUMBER[];
-  static const char TAO_SFP_STARTREPLY_MAGIC_NUMBER[];
+  static char const TAO_SFP_MAGIC_NUMBER[];
+  static char const TAO_SFP_FRAGMENT_MAGIC_NUMBER[];
+  static char const TAO_SFP_START_MAGIC_NUMBER[];
+  static char const TAO_SFP_CREDIT_MAGIC_NUMBER[];
+  static char const TAO_SFP_STARTREPLY_MAGIC_NUMBER[];
 
   // SFP version 1.0
-  static const unsigned char TAO_SFP_MAJOR_VERSION;
-  static const unsigned char TAO_SFP_MINOR_VERSION;
+  static unsigned char const TAO_SFP_MAJOR_VERSION;
+  static unsigned char const TAO_SFP_MINOR_VERSION;
 
   // lengths of various SFP headers
-  static const unsigned char TAO_SFP_FRAME_HEADER_LEN;
-  static const unsigned char TAO_SFP_MESSAGE_SIZE_OFFSET;
-  static const unsigned char TAO_SFP_FRAGMENT_SIZE_OFFSET;
+  static unsigned char const TAO_SFP_FRAME_HEADER_LEN;
+  static unsigned char const TAO_SFP_MESSAGE_SIZE_OFFSET;
+  static unsigned char const TAO_SFP_FRAGMENT_SIZE_OFFSET;
   static u_int frame_header_len;
   static u_int start_reply_len;
   static u_int start_len;
