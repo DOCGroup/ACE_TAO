@@ -34,8 +34,8 @@ ACE_OS::inet_aton (char const *host_name, struct in_addr *addr)
     {
       return 0;
     }
-  ACE_UINT32 ip = 0;
-  int part = 0;
+  ACE_UINT32 ip {};
+  int part {};
   for (char const *dot; *host_name; host_name = *dot ? dot + 1 : dot, ++part)
     {
       if (part > 3)
@@ -48,7 +48,7 @@ ACE_OS::inet_aton (char const *host_name, struct in_addr *addr)
           dot = host_name + std::strlen (host_name);
         }
       char *last;
-      const unsigned long n = std::strtoul (host_name, &last, 0);
+      unsigned long const n = std::strtoul (host_name, &last, 0);
       if (last != dot)
         {
           return 0;

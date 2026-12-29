@@ -337,7 +337,7 @@ ACE_Dev_Poll_Reactor_Notify::dispatch_notify (ACE_Notification_Buffer &buffer)
   // pointer we've been passed.
   if (buffer.eh_ != nullptr)
     {
-      int result = 0;
+      int result {};
 
       // Guard the handler's refcount. Recall that when the notify
       // was queued, the refcount was incremented, so it need not be
@@ -498,7 +498,7 @@ ACE_Dev_Poll_Reactor::Handler_Repository::unbind_all ()
   ACE_TRACE ("ACE_Dev_Poll_Reactor::Handler_Repository::unbind_all");
 
   // Unbind all of the event handlers; similar to remove_handler() on all.
-  for (int handle = 0;
+  for (int handle {};
        handle < this->max_size_;
        ++handle)
     {
@@ -735,7 +735,7 @@ ACE_Dev_Poll_Reactor::open (size_t size,
   this->timer_queue_ = tq;
   this->notify_handler_ = notify;
 
-  int result = 0;
+  int result {};
 
   // Allows the signal handler to be overridden.
   if (this->signal_handler_ == nullptr)
@@ -894,7 +894,7 @@ ACE_Dev_Poll_Reactor::close ()
 
   ACE_MT (ACE_GUARD_RETURN (ACE_Dev_Poll_Reactor_Token, mon, this->token_, -1));
 
-  int result = 0;
+  int result {};
 
   if (this->poll_fd_ != ACE_INVALID_HANDLE)
     {
@@ -1088,7 +1088,7 @@ ACE_Dev_Poll_Reactor::handle_events_i (ACE_Time_Value *max_wait_time,
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::handle_events_i");
 
-  int result = 0;
+  int result {};
 
   // Poll for events
   //
@@ -1212,9 +1212,9 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
   ACE_UINT32 const err_event = EPOLLHUP | EPOLLERR;
 #else
   const short out_event = POLLOUT;
-  const short exc_event = POLLPRI;
-  const short in_event  = POLLIN;
-  const short err_event = 0;              // No known bits for this
+  short const exc_event = POLLPRI;
+  short const in_event  = POLLIN;
+  short const err_event {};              // No known bits for this
 #endif /* ACE_HAS_EVENT_POLL */
 
 #if defined (ACE_HAS_EVENT_POLL)
@@ -1260,7 +1260,7 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
       // Going to access handler repo, so lock it. If the lock is
       // unobtainable, something is very wrong so bail out.
       Event_Tuple *info {};
-      ACE_Reactor_Mask disp_mask = 0;
+      ACE_Reactor_Mask disp_mask {};
       ACE_Event_Handler *eh {};
       int (ACE_Event_Handler::*callback)(ACE_HANDLE) = nullptr;
 #ifndef ACE_HAS_DEV_POLL
@@ -1352,7 +1352,7 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
 #endif /* ACE_HAS_DEV_POLL */
       }     // End scope for ACE_GUARD holding repo lock
 
-      int status = 0;   // gets callback status, below.
+      int status {};   // gets callback status, below.
 
       // Dispatch notifies directly. The notify dispatcher locates a
       // notification then releases the token prior to dispatching it.
@@ -1659,7 +1659,7 @@ ACE_Dev_Poll_Reactor::register_handler (ACE_Sig_Set const &sigset,
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::register_handler");
 
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
 
@@ -1792,7 +1792,7 @@ ACE_Dev_Poll_Reactor::remove_handler (ACE_Sig_Set const &sigset)
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::remove_handler");
 
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
 
@@ -1868,7 +1868,7 @@ ACE_Dev_Poll_Reactor::suspend_handlers ()
 
   size_t const len = this->handler_rep_.max_size ();
 
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       Event_Tuple *info = this->handler_rep_.find (i);
       if (info != nullptr && !info->suspended && this->suspend_handler_i (i) != 0)
@@ -1991,7 +1991,7 @@ ACE_Dev_Poll_Reactor::resume_handlers ()
 
   size_t const len = this->handler_rep_.max_size ();
 
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       Event_Tuple *info = this->handler_rep_.find (i);
       if (info != nullptr && info->suspended && this->resume_handler_i (i) != 0)
@@ -2201,7 +2201,7 @@ ACE_Dev_Poll_Reactor::notify (ACE_Event_Handler *eh,
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::notify");
 
-  ssize_t n = 0;
+  ssize_t n {};
 
   // Pass over both the Event_Handler *and* the mask to allow the
   // caller to dictate which Event_Handler method the receiver
@@ -2601,7 +2601,7 @@ ACE_Dev_Poll_Reactor::reactor_mask_to_poll_event (ACE_Reactor_Mask mask)
     return POLLREMOVE;
 #endif /* ACE_HAS_EVENT_POLL */
 
-  short events = 0;
+  short events {};
 
   // READ, ACCEPT, and CONNECT flag will place the handle in the
   // read set.
@@ -2652,7 +2652,7 @@ ACE_Dev_Poll_Reactor::Token_Guard::acquire_quietly (ACE_Time_Value *max_wait)
   ACE_TRACE ("ACE_Dev_Poll_Reactor::Token_Guard::acquire_quietly");
 
   // Acquire the token but don't ping any waiters; just queue up politely.
-  int result = 0;
+  int result {};
   if (max_wait)
     {
       ACE_Time_Value tv = ACE_OS::gettimeofday ();
@@ -2694,7 +2694,7 @@ ACE_Dev_Poll_Reactor::Token_Guard::acquire (ACE_Time_Value *max_wait)
 
   // Try to grab the token.  If someone if already there, don't wake
   // them up, just queue up in the thread pool.
-  int result = 0;
+  int result {};
   if (max_wait)
     {
       ACE_Time_Value tv = ACE_OS::gettimeofday ();

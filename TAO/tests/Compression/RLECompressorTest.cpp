@@ -139,7 +139,7 @@ TAO::RLECompression Ratio = 0.352185 : 1
 */
 
 // constants for Test256
-const ACE_Byte test256_array[] = {
+ACE_Byte const test256_array[] = {
     '0',0,0,0,0,0,0,0,0,0,0,0,0,0,0,'0',
     0,'1',0,0,0,0,0,0,0,0,0,0,0,0,'1',0,
     0,0,'2',0,0,0,0,0,0,0,0,0,0,'2',0,0,
@@ -424,7 +424,7 @@ static int test129A_compressor (::Compression::Compressor_var const& compressor)
             ACE_TEXT("ERROR: nil Compressor.\n")),-1);
     }
 
-    const std::unique_ptr<ACE_Byte[]> buff_129(new ACE_Byte[BUFF_129_SIZE]);
+    std::unique_ptr<ACE_Byte[]> const buff_129(new ACE_Byte[BUFF_129_SIZE]);
 
     ACE_OS::memset(buff_129.get(), 0, BUFF_129_SIZE);  // Set Buffer to zero.
 
@@ -487,7 +487,7 @@ static int test129B_compressor (::Compression::Compressor_var const& compressor)
             ACE_TEXT("ERROR: nil Compressor.\n")),-1);
     }
 
-    const std::unique_ptr<ACE_Byte[]> buff_129(new ACE_Byte[BUFF_129_SIZE]);
+    std::unique_ptr<ACE_Byte[]> const buff_129(new ACE_Byte[BUFF_129_SIZE]);
 
     ACE_OS::memset(buff_129.get(), 0, BUFF_129_SIZE);  // Set Buffer to zero.
 

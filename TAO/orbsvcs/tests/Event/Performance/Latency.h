@@ -22,6 +22,8 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class EC_Latency_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
+  EC_Latency_Consumer& operator= (EC_Latency_Consumer const &) = delete;
+  EC_Latency_Consumer& operator= (EC_Latency_Consumer&&) = delete;
   EC_Latency_Consumer (ACE_Sample_History *history,
                        TAO_SYNCH_MUTEX *mutex,
                        int message_count);

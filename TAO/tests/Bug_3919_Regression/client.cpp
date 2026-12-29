@@ -172,6 +172,9 @@ nested_recursive_typecode_test (CORBA::ORB_ptr /* orb */, Test::Hello_ptr hello)
 template <typename T>
 struct Caller : public std::function<void(T)>
 {
+  Caller (Caller const &) = default;
+  Caller &operator= (Caller const &) = delete;
+  Caller &operator= (Caller &&) = delete;
   Caller (CORBA::ORB_ptr o, Test::Hello_ptr h)
     : orb (CORBA::ORB::_duplicate (o))
     , hello (Test::Hello::_duplicate (h))

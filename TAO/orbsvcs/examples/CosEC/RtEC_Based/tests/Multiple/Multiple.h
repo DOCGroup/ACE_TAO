@@ -50,7 +50,7 @@ class Multiple
   CosEventChannelAdmin::EventChannel_ptr cos_ec_;
 
   /// The name with which to locate the Event Service.
-  const ACE_TCHAR *service_name_;
+  ACE_TCHAR const *service_name_;
 
  private:
   /// initializes the ORB.

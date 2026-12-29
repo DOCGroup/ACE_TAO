@@ -61,7 +61,7 @@ void Address::trim_white_space( char * ptr)
 }
 
 //TM: this is not used nor needed, remove?
-unsigned char& Address::operator[]( const int position)
+unsigned char& Address::operator[]( int const position)
 {
   if ( position < MAX_ADDR_SZ)
     {
@@ -893,7 +893,7 @@ SnmpSyntax *UdpAddress::clone() const
   return (SnmpSyntax *) new UdpAddress(*this);
 }
 
-void UdpAddress::set_port( const unsigned short p)
+void UdpAddress::set_port( unsigned short const p)
 {
   unsigned short port_nbo = htons(p);
   std::memcpy (&address_buffer[IPV4LEN], &port_nbo, 2);
@@ -1703,7 +1703,7 @@ int IpxSockAddress::parse_address( char const *inaddr)
    return IpxAddress::parse_address( buffer);
 }
 
-void IpxSockAddress::set_socket( const unsigned short s)
+void IpxSockAddress::set_socket( unsigned short const s)
 {
   unsigned short sock_nbo = htons(s);
   std::memcpy (&address_buffer[IPXLEN], &sock_nbo, 2);
@@ -2717,7 +2717,7 @@ char AppleTalkAddress::get_host_address() const
   return address_buffer[2];
 }
 
-void AppleTalkAddress::set_host_address(const char host)
+void AppleTalkAddress::set_host_address(char const host)
 {
   address_buffer[2] = host;
 }
@@ -2729,7 +2729,7 @@ short AppleTalkAddress::get_net_address() const
   return net;
 }
 
-void AppleTalkAddress::set_net_address(const short atknet)
+void AppleTalkAddress::set_net_address(short const atknet)
 {
   std::memcpy (address_buffer, &atknet, APPLETKLEN - 1);
 }

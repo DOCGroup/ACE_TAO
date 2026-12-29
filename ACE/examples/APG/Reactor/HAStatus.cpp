@@ -11,6 +11,8 @@
 class ClientAcceptor : public ACE_Event_Handler
 {
 public:
+  ClientAcceptor &operator= (ClientAcceptor const &) = delete;
+  ClientAcceptor &operator= (ClientAcceptor &&) = delete;
   ~ClientAcceptor () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -42,6 +44,8 @@ protected:
 class ClientService : public ACE_Event_Handler
 {
 public:
+  ClientService &operator= (ClientService const &) = delete;
+  ClientService &operator= (ClientService &&) = delete;
   ACE_SOCK_Stream &peer () { return this->sock_; }
 
   //FUZZ: disable check_for_lack_ACE_OS

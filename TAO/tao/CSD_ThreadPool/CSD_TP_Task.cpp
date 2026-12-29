@@ -43,7 +43,7 @@ int
 TAO::CSD::TP_Task::open(void* args)
 {
   Thread_Counter num = 1;
-  Thread_Counter* tmp = static_cast<Thread_Counter*> (args);
+  Thread_Counter * const tmp = static_cast<Thread_Counter*> (args);
 
   if (tmp == nullptr)
     {

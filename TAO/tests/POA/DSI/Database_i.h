@@ -80,13 +80,13 @@ public:
 
     Database::Entry_ptr create_entry (char const *key,
                                       char const *entry_type,
-                                      const Database::NVPairSequence &initial_attributes) override;
+                                      Database::NVPairSequence const &initial_attributes) override;
 
     Database::Entry_ptr find_entry (char const *key,
                                     char const *entry_type) override;
 
-    void destroy_entry (const char *key,
-                        const char *entry_type) override;
+    void destroy_entry (char const *key,
+                        char const *entry_type) override;
 
     void shutdown () override;
 
@@ -115,8 +115,8 @@ public:
     Employee (Employee &&) = delete;
     Employee &operator= (Employee &&) = delete;
 
-    const char *name () const;
-    void name (const char* name);
+    char const *name () const;
+    void name (char const* name);
 
     CORBA::Long id () const;
     void id (CORBA::Long id);

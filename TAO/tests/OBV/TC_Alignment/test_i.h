@@ -10,18 +10,30 @@
 
 class tcOffset1_i : public OBV_obvmod::tcOffset1
 {
+public:
+  tcOffset1_i& operator= (tcOffset1_i const&) = delete;
+  tcOffset1_i& operator= (tcOffset1_i&&) = delete;
 };
 
 class tcOffset3_i : public OBV_obvmod::tcOffset003
 {
+public:
+  tcOffset3_i& operator= (tcOffset3_i const&) = delete;
+  tcOffset3_i& operator= (tcOffset3_i&&) = delete;
 };
 
 class tcOffset5_i : public OBV_obvmod::tcOffset00005
 {
+public:
+  tcOffset5_i& operator= (tcOffset5_i const&) = delete;
+  tcOffset5_i& operator= (tcOffset5_i&&) = delete;
 };
 
 class tcOffset7_i : public OBV_obvmod::tcOffset0000007
 {
+public:
+  tcOffset7_i& operator= (tcOffset7_i const&) = delete;
+  tcOffset7_i& operator= (tcOffset7_i&&) = delete;
 };
 
 class test_i : public virtual POA_test

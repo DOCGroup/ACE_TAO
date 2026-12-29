@@ -247,7 +247,7 @@ Server::activate_low_servants ()
   // e.g.: orignal endpoint:    iiop://foobar:10001
   //       random endpoint      iiop://
 
-  const ACE_TCHAR protocol_delimiter[] = ACE_TEXT("://");
+  ACE_TCHAR const protocol_delimiter[] = ACE_TEXT("://");
 
   ACE_TCHAR *addr = ACE_OS::strstr (GLOBALS::instance ()->endpoint,
                                     protocol_delimiter);

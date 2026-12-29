@@ -19,7 +19,7 @@ std::array<std::string, 2> priority_names =
 
 std::string t (std::uint32_t prop)
 {
-  std::uint32_t log = 0;
+  std::uint32_t log {};
 
   for (; prop > 1; ++log)
     {

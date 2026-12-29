@@ -15,9 +15,9 @@
 #include "ace/OS_NS_fcntl.h"
 
 // Files which have the IOR
-const ACE_TCHAR *first_ior = 0;
-const ACE_TCHAR *second_ior = 0;
-const ACE_TCHAR *ior_output_file = 0;
+ACE_TCHAR const *first_ior = 0;
+ACE_TCHAR const *second_ior = 0;
+ACE_TCHAR const *ior_output_file = 0;
 
 // Reference to the IOR manipulator
 TAO_IOP::TAO_IOR_Manipulation_var iorm = 0;
@@ -195,7 +195,7 @@ Manager::run ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_ERROR_RETURN ((LM_DEBUG,
                          "Error in run\n"),

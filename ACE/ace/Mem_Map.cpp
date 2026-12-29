@@ -105,7 +105,7 @@ ACE_Mem_Map::map_it (ACE_HANDLE handle,
       bool extend_backing_store = false;
 
       // File length requested by user
-      ACE_OFF_T requested_file_length = 0;
+      ACE_OFF_T requested_file_length {};
 
       // Check <length_request>
       if (length_request == static_cast<size_t> (-1))
@@ -153,7 +153,7 @@ ACE_Mem_Map::map_it (ACE_HANDLE handle,
       if (extend_backing_store)
         {
           // Remember than write increases the size by one.
-          ACE_OFF_T null_byte_position = 0;
+          ACE_OFF_T null_byte_position {};
           if (requested_file_length > 0)
             {
               // This will make the file size <requested_file_length>

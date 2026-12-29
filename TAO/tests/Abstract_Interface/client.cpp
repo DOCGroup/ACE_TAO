@@ -63,7 +63,7 @@ dump_node (BaseNode* bn, int indent, Options const &options)
       return;
     }
 
-  StringNode* sn = StringNode::_downcast (bn);
+  StringNode * const sn = StringNode::_downcast (bn);
 
   if (options.debug)
     {

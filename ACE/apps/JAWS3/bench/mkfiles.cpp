@@ -120,7 +120,7 @@ gammln (float xx)
 static float
 poidev (float xm)
 {
-  static const double PI = 3.141592654;
+  static double const PI = 3.141592654;
   static float sq, alxm, g, oldm = -1.0;
   float em, t, y, fem;
 

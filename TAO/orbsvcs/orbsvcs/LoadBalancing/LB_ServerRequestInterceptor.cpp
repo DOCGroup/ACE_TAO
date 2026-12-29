@@ -138,7 +138,7 @@ TAO_LB_ServerRequestInterceptor::send_other (
       // A location forward occurs when the LoadManager informs the
       // LoadAlert object that its member is overloaded, for example.
 
-      const PortableInterceptor::ReplyStatus status =
+      PortableInterceptor::ReplyStatus const status =
         ri->reply_status ();
 
       if (status == PortableInterceptor::LOCATION_FORWARD)

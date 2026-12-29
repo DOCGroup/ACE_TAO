@@ -412,7 +412,7 @@ public:
     int flags,
     int perms) override
   {
-    const int result = this->CONNECTOR::connect_svc_handler (handler,
+    int const result = this->CONNECTOR::connect_svc_handler (handler,
                                                              remote_addr,
                                                              timeout,
                                                              local_addr,
@@ -510,7 +510,7 @@ run_main (int, ACE_TCHAR *[])
 
   TestConnector client;
 
-  int flags = 0;
+  int flags {};
   ACE_SET_BITS (flags, ACE_NONBLOCK);  // Enable non-blocking in the
                                        // Svc_Handlers.
 

@@ -81,7 +81,7 @@ Sig_List::add (Sig_List const &other)
 }
 
 void
-Sig_List::remove (const Signature &s)
+Sig_List::remove (Signature const &s)
 {
   for (int i = 0; i < size_; i++)
     if (array_[i] && array_[i]->name() == s.name()) {

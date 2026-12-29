@@ -45,7 +45,7 @@ public:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  const char *myname_;
+  char const *myname_;
 
   /// ID of the ORB where this interceptor was created, usually from ORBInitInfo.
   CORBA::String_var orb_id_;

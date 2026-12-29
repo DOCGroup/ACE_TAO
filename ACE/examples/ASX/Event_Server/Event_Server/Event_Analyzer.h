@@ -20,6 +20,8 @@
 class Event_Analyzer : public ACE_Task<ACE_SYNCH>
 {
 public:
+  Event_Analyzer &operator= (Event_Analyzer const &) = delete;
+  Event_Analyzer &operator= (Event_Analyzer &&) = delete;
   int open (void *a = nullptr) override;
   int close (u_long flags = 0) override;
 

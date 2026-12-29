@@ -12,7 +12,7 @@
 
 namespace
 {
-  const char *forty_bytes = "1234567890123456789012345678901234567890";
+  char const *forty_bytes = "1234567890123456789012345678901234567890";
 }
 
 struct SupplierTask : ACE_Task_Base

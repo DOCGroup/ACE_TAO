@@ -13,6 +13,8 @@ using JAWS_CONCURRENCY_TASK = ACE_Task<ACE_SYNCH>;
 class JAWS_Export JAWS_Concurrency_Impl : public JAWS_CONCURRENCY_TASK
 {
 public:
+  JAWS_Concurrency_Impl &operator= (JAWS_Concurrency_Impl const &) = delete;
+  JAWS_Concurrency_Impl &operator= (JAWS_Concurrency_Impl &&) = delete;
   virtual ~JAWS_Concurrency_Impl () = default;
 
   virtual int putq (JAWS_Protocol_Handler *ph) = 0;

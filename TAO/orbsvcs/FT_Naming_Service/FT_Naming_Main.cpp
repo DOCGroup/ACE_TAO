@@ -54,7 +54,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     {
       naming_service.run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("NamingService"));
       return 1;

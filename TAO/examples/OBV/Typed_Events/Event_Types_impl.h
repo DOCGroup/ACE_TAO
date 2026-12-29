@@ -137,6 +137,8 @@ class Temperature_factory : public CORBA::ValueFactoryBase
   friend class Temperature;
 
 public:
+  Temperature_factory& operator= (Temperature_factory const&) = delete;
+  Temperature_factory& operator= (Temperature_factory&&) = delete;
   // create (...) would go here
 
 protected:
@@ -177,6 +179,8 @@ class Position_factory : public CORBA::ValueFactoryBase
   friend class Position;
 
 public:
+  Position_factory& operator= (Position_factory const&) = delete;
+  Position_factory& operator= (Position_factory&&) = delete;
   // create (...) would go here
 
 protected:
@@ -209,6 +213,8 @@ class Log_Msg_factory : public CORBA::ValueFactoryBase
   friend class Log_Msg;
 
 public:
+  Log_Msg_factory& operator= (Log_Msg_factory const&) = delete;
+  Log_Msg_factory& operator= (Log_Msg_factory&&) = delete;
   // create (...) would go here
 
 protected:
@@ -258,6 +264,9 @@ protected:
 
 private:
   TAO_OBV_CREATE_RETURN_TYPE (Event_List_Link)  create_for_unmarshal () override;
+public:
+  Event_List_Link_factory& operator= (Event_List_Link_factory const&) = delete;
+  Event_List_Link_factory& operator= (Event_List_Link_factory&&) = delete;
 };
 
 // The event list itself.   ----------------------------------
@@ -303,6 +312,9 @@ protected:
 
 private:
   TAO_OBV_CREATE_RETURN_TYPE (Event_List)  create_for_unmarshal () override;
+public:
+  Event_List_factory& operator= (Event_List_factory const&) = delete;
+  Event_List_factory& operator= (Event_List_factory&&) = delete;
 };
 
 class Event_List_Iterator
@@ -370,6 +382,9 @@ class Temperature_Criterion_factory : public CORBA::ValueFactoryBase
 private:
   ~Temperature_Criterion_factory () override = default;
   TAO_OBV_CREATE_RETURN_TYPE (Temperature_Criterion) create_for_unmarshal () override;
+public:
+  Temperature_Criterion_factory& operator= (Temperature_Criterion_factory const&) = delete;
+  Temperature_Criterion_factory& operator= (Temperature_Criterion_factory&&) = delete;
 };
 
 class Position_Criterion_impl :
@@ -403,6 +418,9 @@ protected:
 
 private:
   TAO_OBV_CREATE_RETURN_TYPE (Position_Criterion)  create_for_unmarshal () override;
+public:
+  Position_Criterion_factory& operator= (Position_Criterion_factory const&) = delete;
+  Position_Criterion_factory& operator= (Position_Criterion_factory&&) = delete;
 };
 
 class Log_Msg_Criterion_impl : public virtual OBV_Log_Msg_Criterion,
@@ -432,6 +450,9 @@ protected:
 
 private:
   TAO_OBV_CREATE_RETURN_TYPE (Log_Msg_Criterion)  create_for_unmarshal () override;
+public:
+  Log_Msg_Criterion_factory& operator= (Log_Msg_Criterion_factory const&) = delete;
+  Log_Msg_Criterion_factory& operator= (Log_Msg_Criterion_factory&&) = delete;
 };
 
 class Criterion_List_impl : public virtual OBV_Criterion_List,

@@ -119,7 +119,7 @@ WxSelectNSDialog::WxSelectNSDialog( wxWindow* parent)
   config = heap;
 #endif
   ACE_Configuration_Section_Key section = config->root_section();
-  int index = 0;
+  int index {};
   ACE_TString name;
   ACE_Configuration::VALUETYPE type;
   while(config->enumerate_values( section, index, name, type) == 0) {

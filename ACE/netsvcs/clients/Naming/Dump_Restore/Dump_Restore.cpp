@@ -303,9 +303,9 @@ Dump_Restore::set_host (ACE_TCHAR const *hostname,
 
 int
 Dump_Restore::doit (Dump_Restore::Operation_Type op,
-                    const char *name,
-                    const char *value,
-                    const char *type)
+                    char const *name,
+                    char const *value,
+                    char const *type)
 {
   int result = -1;
 
@@ -354,11 +354,11 @@ Dump_Restore::populate (Dump_Restore::Operation_Type op)
            )
         {
           char *name = 0;
-          const char *actual_name = 0;
+          char const *actual_name = 0;
           char *value = 0;
-          const char *actual_value = 0;
+          char const *actual_value = 0;
           char *type = 0;
-          const char *actual_type = 0;
+          char const *actual_type = 0;
 
           switch (state)
             {
@@ -412,9 +412,9 @@ Dump_Restore::populate (Dump_Restore::Operation_Type op)
 }
 
 int
-Dump_Restore::bind (const char *key,
-                    const char *value,
-                    const char *type)
+Dump_Restore::bind (char const *key,
+                    char const *value,
+                    char const *type)
 {
   int const result = ns_context_->bind (key, value, type);
   if (result == -1)
@@ -437,7 +437,7 @@ Dump_Restore::bind (const char *key,
 }
 
 int
-Dump_Restore::unbind (const char *key)
+Dump_Restore::unbind (char const *key)
 {
   int const result = ns_context_->unbind (key);
 
@@ -452,9 +452,9 @@ Dump_Restore::unbind (const char *key)
 }
 
 int
-Dump_Restore::rebind (const char *key,
-                      const char *value,
-                      const char *type)
+Dump_Restore::rebind (char const *key,
+                      char const *value,
+                      char const *type)
 {
   if (ns_context_->rebind (key,
                            value,

@@ -137,7 +137,7 @@ class ACE_Svc_Export ACE_URL_Offer
 {
 public:
   /// Create an offer.
-  ACE_URL_Offer (const size_t size = 1, char const *url = nullptr);
+  ACE_URL_Offer (size_t const size = 1, char const *url = nullptr);
 
   /// Copy ctor.
   ACE_URL_Offer (ACE_URL_Offer const &o);

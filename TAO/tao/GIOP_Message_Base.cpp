@@ -1339,7 +1339,7 @@ TAO_GIOP_Message_Base::make_send_locate_reply (TAO_Transport *transport,
 int
 TAO_GIOP_Message_Base::send_error (TAO_Transport *transport)
 {
-  const char error_message [TAO_GIOP_MESSAGE_HEADER_LEN] =
+  char const error_message [TAO_GIOP_MESSAGE_HEADER_LEN] =
   {
     // The following works on non-ASCII platforms, such as MVS (which
     // uses EBCDIC).
@@ -1438,7 +1438,7 @@ TAO_GIOP_Message_Base::
   // static CORBA::Octet
   // I hate this in every method. Till the time I figure out a way
   // around I will have them here hanging around.
-  const char close_message [TAO_GIOP_MESSAGE_HEADER_LEN] =
+  char const close_message [TAO_GIOP_MESSAGE_HEADER_LEN] =
   {
     // The following works on non-ASCII platforms, such as MVS (which
     // uses EBCDIC).

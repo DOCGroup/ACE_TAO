@@ -18,7 +18,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:k:"));
-  int c;
+  int c {};
 
   proc_mode_str.set (ACE_TEXT("LOCAL_AND_REMOTE"));
 

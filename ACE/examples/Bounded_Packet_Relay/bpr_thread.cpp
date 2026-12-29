@@ -18,7 +18,7 @@ using THREAD_BOUNDED_PACKET_RELAY_DRIVER = Bounded_Packet_Relay_Driver<Thread_Ti
 using INPUT_CALLBACK = ACE_Command_Callback<Bounded_Packet_Relay, Bounded_Packet_Relay::ACTION>;
 
 // A snippet from Andrew Marvell (Oliver Cromwell's poet laureate)
-static const char input_text [] =
+static char const input_text [] =
 "But ever at my back I hear\n"
 " Time's winged chariot hurrying near.";
 

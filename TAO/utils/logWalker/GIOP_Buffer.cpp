@@ -4,9 +4,9 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
 
-static const char *size_leadin_1_5 = "GIOP v1."; //"x msg, ";
+static char const *size_leadin_1_5 = "GIOP v1."; //"x msg, ";
 static size_t leadin_len_1_5 = 15;
-static const char *size_leadin_1_6 = "GIOP message v1."; //2, ";
+static char const *size_leadin_1_6 = "GIOP message v1."; //2, ";
 static size_t leadin_len_1_6 = 19;
 
 
@@ -136,7 +136,7 @@ GIOP_Buffer::GIOP_Buffer()
 {
 }
 
-GIOP_Buffer::GIOP_Buffer(const char *text,
+GIOP_Buffer::GIOP_Buffer(char const *text,
                          size_t offset,
                          Thread *thread,
                          Invocation *owner)
@@ -167,13 +167,13 @@ GIOP_Buffer::GIOP_Buffer(const char *text,
     payload_start_ (nullptr),
     payload_size_ (0)
 {
-  const char *size_str = std::strstr (text, size_leadin);
+  char const *size_str = std::strstr (text, size_leadin);
   if (size_str != nullptr)
     {
       size_str += leadin_len; //ACE_OS::strlen (size_leadin);
       //      size_str += 3;
       this->expected_size_ = std::strtol (size_str, nullptr, 10);
-      const char *id = std::strchr (size_str, '[') + 1;
+      char const *id = std::strchr (size_str, '[') + 1;
       this->expected_req_id_ = std::strtol (id, nullptr, 10);
     }
   this->sending_ = ACE_OS::strstr(text,"send") ? 0 : 1;
@@ -193,11 +193,11 @@ GIOP_Buffer::owner ()
 }
 
 void
-GIOP_Buffer::init_buf (const char *text, size_t offset)
+GIOP_Buffer::init_buf (char const *text, size_t offset)
 {
   // GIOP message -  HEXDUMP
   this->log_offset_ = offset;
-  const char *size_str = std::strstr (text, "HEXDUMP ") + 8;
+  char const *size_str = std::strstr (text, "HEXDUMP ") + 8;
   this->buffer_size_ = std::strtol (size_str, nullptr, 10);
   this->payload_size_ = this->buffer_size_ - 12;
   size_str = std::strstr (text, "showing first ");
@@ -221,7 +221,7 @@ GIOP_Buffer::~GIOP_Buffer()
 }
 
 int
-GIOP_Buffer::add_octets (const char *text, size_t offset)
+GIOP_Buffer::add_octets (char const *text, size_t offset)
 {
   if (this->octets_ == nullptr)
     {
@@ -229,7 +229,7 @@ GIOP_Buffer::add_octets (const char *text, size_t offset)
       return 0;
     }
 
-  const char *c = text;
+  char const *c = text;
   char *err;
   for (int count {};
        count < 16 && this->cur_size() < this->buffer_size_;
@@ -346,19 +346,19 @@ GIOP_Buffer::thread ()
   return this->thr_;
 }
 
-const ACE_Time_Value &
+ACE_Time_Value const &
 GIOP_Buffer::time () const
 {
   return this->time_;
 }
 
 void
-GIOP_Buffer::time (const ACE_Time_Value &t)
+GIOP_Buffer::time (ACE_Time_Value const &t)
 {
   this->time_ = t;
 }
 
-const ACE_CString &
+ACE_CString const &
 GIOP_Buffer::preamble () const
 {
   return this->preamble_;
@@ -542,7 +542,7 @@ GIOP_Buffer::parse_header ()
   return true;
 }
 
-const char *
+char const *
 GIOP_Buffer::target_oid (size_t &len)
 {
   if (this->octets_ == nullptr)
@@ -564,7 +564,7 @@ GIOP_Buffer::target_oid (size_t &len)
   return this->oid_;
 }
 
-const char *
+char const *
 GIOP_Buffer::operation ()
 {
   if (octets_ == nullptr)

@@ -210,7 +210,7 @@ inline int write(FILE* f, void* b, int a) {
 inline int fprintf(FILE* s, char const* f, ...) {
   va_list argp;
   va_start(argp, f);
-  const int r = _io_vfprintf(s, f, argp);
+  int const r = _io_vfprintf(s, f, argp);
   va_end (argp);
   return r;
 }
@@ -286,7 +286,7 @@ inline int ioctl(FILE* f, unsigned int r, void* p)
 inline int printf(char const* f, ...) {
   va_list argp;
   va_start(argp, f);
-  const int r = _io_vprintf(f, argp);
+  int const r = _io_vprintf(f, argp);
   va_end (argp);
   return r;
 }
@@ -296,7 +296,7 @@ inline int printf(char const* f, ...) {
 inline int sprintf(char* s, char const* f, ...) {
   va_list argp;
   va_start(argp, f);
-  const int r = _io_vsprintf(s, f, argp);
+  int const r = _io_vsprintf(s, f, argp);
   va_end (argp);
   return r;
 }

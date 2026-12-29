@@ -8,9 +8,9 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_sys_socket.h"
 
-const ssize_t Send_Size = 4*1024;
+ssize_t const Send_Size = 4*1024;
 constexpr size_t Loops = 10;
-const size_t Total_Size = Send_Size * Loops;
+size_t const Total_Size = Send_Size * Loops;
 ACE_TCHAR const * remote_host {};
 ACE_TCHAR const * config_file {};
 unsigned remote_port = 8088;

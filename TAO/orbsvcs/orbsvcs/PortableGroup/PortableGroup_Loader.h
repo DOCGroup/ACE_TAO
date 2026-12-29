@@ -34,6 +34,8 @@ class TAO_PortableGroup_Export TAO_PortableGroup_Loader
   : public ACE_Service_Object
 {
 public:
+  TAO_PortableGroup_Loader & operator= (TAO_PortableGroup_Loader const &) = delete;
+  TAO_PortableGroup_Loader & operator= (TAO_PortableGroup_Loader &&) = delete;
   TAO_PortableGroup_Loader ();
 
   /// Initialize the PortableGroup loader hooks.

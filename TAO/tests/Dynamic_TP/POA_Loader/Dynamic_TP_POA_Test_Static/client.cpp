@@ -4,12 +4,12 @@
 #include "ace/Mutex.h"
 #include "ace/OS_NS_strings.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://server.ior");
 int client_num = 1;
 int report_exception = 1;
 bool is_shutdown {};
 int num_threads = 1;
-const ACE_TCHAR *test = ACE_TEXT("");
+ACE_TCHAR const *test = ACE_TEXT("");
 int goal {};
 
 int

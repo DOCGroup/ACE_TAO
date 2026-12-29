@@ -18,7 +18,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   xmlns.declarePrefix (ACE_TEXT ("xc"),
                       ACE_TEXT ("http://www.purl.org/dc#"));
 
-  ACEXML_Char const *lName, *uri;
+  ACEXML_Char const *lName {}, *uri {};
   ACEXML_Char const * const n1 = ACE_TEXT ("p");
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("*** Checking processName:\n")));

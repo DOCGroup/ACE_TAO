@@ -53,7 +53,7 @@ namespace ACE
       void clear_i () override;
 
     private:
-      static const char* default_name_;
+      static char const* default_name_;
 
 #if defined (ACE_LINUX)
       char buf_[1024];

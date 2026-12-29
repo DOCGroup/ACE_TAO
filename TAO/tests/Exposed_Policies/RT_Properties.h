@@ -19,7 +19,7 @@ public:
   RT_Properties ();
   ~RT_Properties () = default;
 
-  static RT_Properties * read_from (const ACE_TCHAR *file_name);
+  static RT_Properties * read_from (ACE_TCHAR const *file_name);
 
   // -- Accessor Methods --
   void priority (RTCORBA::Priority priority);
@@ -28,8 +28,8 @@ public:
   void priority_bands (RTCORBA::PriorityBands const &priority_bands);
   RTCORBA::PriorityBands const& priority_bands ();
 
-  void ior_source (const ACE_TCHAR *s);
-  const ACE_TCHAR* ior_source ();
+  void ior_source (ACE_TCHAR const *s);
+  ACE_TCHAR const* ior_source ();
 
 private:
   RTCORBA::Priority priority_;

@@ -52,7 +52,7 @@ public:
   /*
    * Look up the value of a feature.
    */
-  int getFeature (const ACEXML_Char *name) override;
+  int getFeature (ACEXML_Char const *name) override;
 
   /// Look up the value of a property.
   void * getProperty (ACEXML_Char const *name) override;
@@ -66,7 +66,7 @@ public:
   /*
    * Set the state of a feature.
    */
-  void setFeature (const ACEXML_Char *name, int boolean_value) override;
+  void setFeature (ACEXML_Char const *name, int boolean_value) override;
 
   /// Set the value of a property.
   void setProperty (ACEXML_Char const *name, void *value) override;
@@ -104,7 +104,7 @@ public:
   /*
    * Receive notification of character data.
    */
-  void characters (const ACEXML_Char *ch,
+  void characters (ACEXML_Char const *ch,
                    size_t start,
                    size_t length) override;
 
@@ -119,7 +119,7 @@ public:
   /*
    * End the scope of a prefix-URI mapping.
    */
-  void endPrefixMapping (const ACEXML_Char *prefix) override;
+  void endPrefixMapping (ACEXML_Char const *prefix) override;
 
   /// Receive notification of ignorable whitespace in element content.
   void ignorableWhitespace (ACEXML_Char const *ch,
@@ -148,8 +148,8 @@ public:
   /*
    * Begin the scope of a prefix-URI Namespace mapping.
    */
-  void startPrefixMapping (const ACEXML_Char *prefix,
-                           const ACEXML_Char *uri) override;
+  void startPrefixMapping (ACEXML_Char const *prefix,
+                           ACEXML_Char const *uri) override;
 
   /// Receive notification of a notation declaration event.
   void notationDecl (ACEXML_Char const *name,

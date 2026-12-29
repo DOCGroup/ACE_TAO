@@ -11,6 +11,8 @@
 class MyTimerHandler : public ACE_Event_Handler
 {
 public:
+  MyTimerHandler &operator= (MyTimerHandler const &) = delete;
+  MyTimerHandler &operator= (MyTimerHandler &&) = delete;
   int handle_timeout (ACE_Time_Value const &current_time,
                       void const * = nullptr) override
   {
@@ -30,6 +32,8 @@ public:
 class SigintHandler : public ACE_Event_Handler
 {
 public:
+  SigintHandler &operator= (SigintHandler const &) = delete;
+  SigintHandler &operator= (SigintHandler &&) = delete;
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     if (signum == SIGINT)

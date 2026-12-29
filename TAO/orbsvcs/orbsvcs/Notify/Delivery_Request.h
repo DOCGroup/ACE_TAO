@@ -43,6 +43,7 @@ using Routing_Slip_Ptr = ACE_Strong_Bound_Ptr<Routing_Slip, TAO_SYNCH_MUTEX>;
 class TAO_Notify_Serv_Export Delivery_Request
 {
 public:
+  Delivery_Request& operator= (Delivery_Request const&) = delete;
   /// Normal constructor
   /// \param routing_slip the routing slip that owns this Delivery Request.
   /// \param request_id an id that identifies this Delivery Request to the Routing Slip.
@@ -102,17 +103,16 @@ public:
   void dispatch (TAO_Notify_ProxySupplier * proxy_supplier, bool filter);
 
   // Meaningless, but needed by ACE_Vector on some platforms (gcc2.x LynxOS)
-  bool operator == (const Delivery_Request & rhs) const;
+  bool operator == (Delivery_Request const & rhs) const;
   // Meaningless, but needed by ACE_Vector on some platforms
-  bool  operator != (const Delivery_Request & rhs) const;
+  bool  operator != (Delivery_Request const & rhs) const;
 
 private:
   /// No null constructor.
   Delivery_Request ();
   /// No copy constructor.
-  Delivery_Request (const Delivery_Request & rhs);
+  Delivery_Request (Delivery_Request const & rhs);
   /// no assignment operator
-  Delivery_Request & operator = (const Delivery_Request & rhs);
 
 private:
   Routing_Slip_Ptr routing_slip_;

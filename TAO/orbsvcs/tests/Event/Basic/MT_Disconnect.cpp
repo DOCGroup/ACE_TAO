@@ -163,8 +163,8 @@ Task::run_iteration ()
 
   deactivate_servant (&consumer_0);
 
-  CORBA::ULong count_0 = 0;
-  CORBA::ULong count_1 = 0;
+  CORBA::ULong count_0 {};
+  CORBA::ULong count_1 {};
   if (use_callbacks)
     {
       count_0 += iterations;

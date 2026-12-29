@@ -58,7 +58,7 @@ DllORB::init (int argc, ACE_TCHAR* argv[])
           // (dangling) references to instances of objects created by this
           // module and destroyed by this object when it is dynamically
           // unloaded.
-          int const register_with_object_manager = 0;
+          int const register_with_object_manager {};
           TAO_Singleton_Manager * p_tsm = TAO_Singleton_Manager::instance ();
           int const result = p_tsm->init (register_with_object_manager);
 
@@ -113,7 +113,7 @@ DllORB::init (int argc, ACE_TCHAR* argv[])
 
       mv_poaManager_->activate ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("DllORB::init: ");
     return -1;

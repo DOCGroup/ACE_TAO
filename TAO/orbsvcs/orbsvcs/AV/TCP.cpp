@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <iterator>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/TCP.h"
 #include "orbsvcs/AV/AVStreams_i.h"
@@ -51,9 +52,9 @@ TAO_AV_TCP_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *)
   // friends.
 
   iovec iov[ACE_IOV_MAX];
-  int iovcnt = 0;
-  ssize_t n = 0;
-  ssize_t nbytes = 0;
+  int iovcnt {};
+  ssize_t n {};
+  ssize_t nbytes {};
 
   for (ACE_Message_Block const *i = mblk;
        i != nullptr;
@@ -679,7 +680,7 @@ TAO_AV_TCP_Flow_Handler::open (void * /*arg*/)
 
   ACE_TCHAR server[MAXHOSTNAMELEN + 16] {};
 
-  (void) addr.addr_to_string (server, sizeof (server));
+  (void) addr.addr_to_string (server, std::size (server));
 
   if (TAO_debug_level > 0)
     if (TAO_debug_level > 0)

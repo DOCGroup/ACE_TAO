@@ -119,7 +119,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       supplier_1->connect (supplier_admin_.in ());
 
       // operations:
-      CosNotification::StructuredEvent event;
+      CosNotification::StructuredEvent event {};
 
       // EventHeader
 

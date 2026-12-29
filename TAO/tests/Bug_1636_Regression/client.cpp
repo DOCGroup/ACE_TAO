@@ -15,11 +15,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     DynamicAny::DynAnyFactory_var daf =
       DynamicAny::DynAnyFactory::_narrow (obj.in());
 
-    UnionIecs::S_i_num s_num;
+    UnionIecs::S_i_num s_num {};
     s_num.type_num = UnionIecs::E_type_num_called_party_number;
     s_num.nature = 5;
 
-    UnionIecs::S_num num1;
+    UnionIecs::S_num num1 {};
     num1.num (s_num);
     CORBA::Any MyAny1;
     MyAny1 <<= num1;
@@ -33,7 +33,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "...done\n"));
 
-    UnionIecs::S_num num2;
+    UnionIecs::S_num num2 {};
     num2._default ();
     CORBA::Any MyAny2;
     MyAny2 <<= num2;

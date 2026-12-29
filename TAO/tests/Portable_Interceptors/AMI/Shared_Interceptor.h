@@ -7,9 +7,9 @@
 #include "tao/IOPC.h"
 
 // Unreserved (and probably unwanted) ServiceId
-const IOP::ServiceId service_id = 0xdeadbeef;
+IOP::ServiceId const service_id = 0xdeadbeef;
 
 inline constexpr char magic_cookie[] = "Magic Cookie";
-const CORBA::ULong magic_cookie_len = sizeof(magic_cookie);
+CORBA::ULong const magic_cookie_len = sizeof(magic_cookie);
 
 #endif /* Shared_Interceptor__h_ */

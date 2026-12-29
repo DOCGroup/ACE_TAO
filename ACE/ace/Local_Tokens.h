@@ -201,8 +201,8 @@ using ACE_TPQ_ENTRY = ACE_TSS<ACE_TPQ_Entry>;
 class ACE_Export ACE_TSS_TPQ_Entry : public ACE_TPQ_ENTRY
 {
 public:
-  ACE_TSS_TPQ_Entry (const ACE_TSS_TPQ_Entry &) = delete;
-  void operator= (const ACE_TSS_TPQ_Entry &) = delete;
+  ACE_TSS_TPQ_Entry (ACE_TSS_TPQ_Entry const &) = delete;
+  void operator= (ACE_TSS_TPQ_Entry const &) = delete;
   /// These are passed to the constructor of ACE_TPQ_Entry in
   /// make_TSS_TYPE
   ACE_TSS_TPQ_Entry (ACE_Token_Proxy const *proxy,

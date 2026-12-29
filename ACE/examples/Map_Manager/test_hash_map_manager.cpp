@@ -7,7 +7,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/os_include/os_assert.h"
 
-const int MAX_KEY_LEN = 1000;
+int const MAX_KEY_LEN = 1000;
 
 using MAP_MANAGER = ACE_Hash_Map_Manager<ACE_TString, ACE_TString, ACE_SYNCH_RW_MUTEX>;
 

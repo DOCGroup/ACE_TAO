@@ -116,7 +116,7 @@ namespace ACE_OS {
    * Convert string to integer
    */
   ACE_NAMESPACE_INLINE_FUNCTION
-  int atoi (const wchar_t *s);
+  int atoi (wchar_t const *s);
 # endif /* ACE_HAS_WCHAR */
 
   /*
@@ -130,7 +130,7 @@ namespace ACE_OS {
    */
 # if defined (ACE_HAS_WCHAR)
   ACE_NAMESPACE_INLINE_FUNCTION
-  long atol (const wchar_t *s);
+  long atol (wchar_t const *s);
 # endif /* ACE_HAS_WCHAR */
 
   /*
@@ -144,7 +144,7 @@ namespace ACE_OS {
    */
 # if defined (ACE_HAS_WCHAR)
   ACE_NAMESPACE_INLINE_FUNCTION
-  double atof (const wchar_t *s);
+  double atof (wchar_t const *s);
 # endif /* ACE_HAS_WCHAR */
 
   // atop not in spec
@@ -159,7 +159,7 @@ namespace ACE_OS {
    * Convert string to pointer
    */
   ACE_NAMESPACE_INLINE_FUNCTION
-  void *atop (const wchar_t *s);
+  void *atop (wchar_t const *s);
 # endif /* ACE_HAS_WCHAR */
 
   ACE_NAMESPACE_INLINE_FUNCTION
@@ -183,7 +183,7 @@ namespace ACE_OS {
 
 #   if defined (ACE_HAS_WCHAR) && defined (ACE_WIN32)
   ACE_NAMESPACE_INLINE_FUNCTION
-  wchar_t *getenv (const wchar_t *symbol);
+  wchar_t *getenv (wchar_t const *symbol);
 #   endif /* ACE_HAS_WCHAR && ACE_WIN32 */
 
   // not in spec
@@ -253,7 +253,7 @@ namespace ACE_OS {
   /// a certain memory leak to copy and transform wchar_t to char for
   /// emulating this, so it's not attempted.
   ACE_NAMESPACE_INLINE_FUNCTION
-  int putenv (const wchar_t *string);
+  int putenv (wchar_t const *string);
 #endif /* ACE_HAS_WCHAR && ACE_WIN32 */
 
   ACE_NAMESPACE_INLINE_FUNCTION
@@ -286,7 +286,7 @@ namespace ACE_OS {
 
 #  if defined (ACE_HAS_WCHAR)
   ACE_NAMESPACE_INLINE_FUNCTION
-  wchar_t *realpath (const wchar_t *file_name, wchar_t *resolved_name);
+  wchar_t *realpath (wchar_t const *file_name, wchar_t *resolved_name);
 #  endif /* ACE_HAS_WCHAR */
 
   // exit_hook and set_exit_hook not in spec
@@ -311,7 +311,7 @@ namespace ACE_OS {
 #if defined (ACE_HAS_WCHAR) && !defined (ACE_LACKS_WCSTOD)
   /// Converts a string to a double value (wchar_t version).
   ACE_NAMESPACE_INLINE_FUNCTION
-  double strtod (const wchar_t *s, wchar_t **endptr);
+  double strtod (wchar_t const *s, wchar_t **endptr);
 #endif /* ACE_HAS_WCHAR && !ACE_LACKS_WCSTOD */
 
   /// Converts a string to a long value (char version).
@@ -321,11 +321,11 @@ namespace ACE_OS {
 #if defined (ACE_HAS_WCHAR)
   /// Converts a string to a long value (wchar_t version).
   ACE_NAMESPACE_INLINE_FUNCTION
-  long strtol (const wchar_t *s, wchar_t **ptr, int base);
+  long strtol (wchar_t const *s, wchar_t **ptr, int base);
 
 #if defined (ACE_LACKS_WCSTOL)
   extern ACE_Export
-  long wcstol_emulation (const wchar_t *nptr, wchar_t **endptr, int base);
+  long wcstol_emulation (wchar_t const *nptr, wchar_t **endptr, int base);
 #endif /* ACE_LACKS_WCSTOL */
 
 #endif /* ACE_HAS_WCHAR */
@@ -337,11 +337,11 @@ namespace ACE_OS {
 #if defined (ACE_HAS_WCHAR)
   /// Converts a string to an unsigned long value (wchar_t version).
   ACE_NAMESPACE_INLINE_FUNCTION
-  unsigned long strtoul (const wchar_t *s, wchar_t **ptr, int base);
+  unsigned long strtoul (wchar_t const *s, wchar_t **ptr, int base);
 
 #if defined (ACE_LACKS_WCSTOUL)
   extern ACE_Export
-  unsigned long wcstoul_emulation (const wchar_t *nptr,
+  unsigned long wcstoul_emulation (wchar_t const *nptr,
                                    wchar_t **endptr,
                                    int base);
 #endif /* ACE_LACKS_WCSTOUL */
@@ -362,11 +362,11 @@ namespace ACE_OS {
 #if defined (ACE_HAS_WCHAR)
   /// Converts a string to a signed 64 bit int value (wchar_t version).
   ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_INT64 strtoll (const wchar_t *s, wchar_t **ptr, int base);
+  ACE_INT64 strtoll (wchar_t const *s, wchar_t **ptr, int base);
 
 #if defined (ACE_LACKS_WCSTOLL)
   extern ACE_Export
-  ACE_INT64 wcstoll_emulation (const wchar_t *nptr,
+  ACE_INT64 wcstoll_emulation (wchar_t const *nptr,
              wchar_t **endptr,
              int base);
 #endif /* ACE_LACKS_WCSTOLL */
@@ -387,11 +387,11 @@ namespace ACE_OS {
 #if defined (ACE_HAS_WCHAR)
   /// Converts a string to a unsigned 64 bit int value (wchar_t version).
   ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_UINT64 strtoull (const wchar_t *s, wchar_t **ptr, int base);
+  ACE_UINT64 strtoull (wchar_t const *s, wchar_t **ptr, int base);
 
 #if defined (ACE_LACKS_WCSTOULL)
   extern ACE_Export
-  ACE_UINT64 wcstoull_emulation (const wchar_t *nptr,
+  ACE_UINT64 wcstoull_emulation (wchar_t const *nptr,
          wchar_t **endptr,
          int base);
 #endif /* ACE_LACKS_WCSTOULL */

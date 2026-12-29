@@ -53,8 +53,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Create object instances
       // This portion of the test was given by Petr Tuma and am just
       // leaving it alone -- Bala
-      ServerSequence_var      vServers;
-      ServerSequence_var      vAddition;
+      ServerSequence_var      vServers {};
+      ServerSequence_var      vAddition {};
 
       CORBA::ULong iStep;
       CORBA::ULong iSize, iOldSize, iAddSize;

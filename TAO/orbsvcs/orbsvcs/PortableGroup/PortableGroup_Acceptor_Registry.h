@@ -39,6 +39,8 @@ namespace CORBA
 class TAO_PortableGroup_Export TAO_PortableGroup_Acceptor_Registry
 {
 public:
+  TAO_PortableGroup_Acceptor_Registry &operator= (TAO_PortableGroup_Acceptor_Registry const &) = delete;
+  TAO_PortableGroup_Acceptor_Registry &operator= (TAO_PortableGroup_Acceptor_Registry &&) = delete;
   /**
    * @struct Entry
    *
@@ -79,8 +81,7 @@ protected:
 private:
   // The acceptor registry should not be copied.
   TAO_PortableGroup_Acceptor_Registry (
-    const TAO_PortableGroup_Acceptor_Registry&);
-  void operator= (const TAO_PortableGroup_Acceptor_Registry&);
+    TAO_PortableGroup_Acceptor_Registry const&);
 
 private:
   /// List of acceptors that are currently open.

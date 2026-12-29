@@ -61,7 +61,7 @@ public:
   TimeTicks &operator= (TimeTicks const &uli);
 
   /// overloaded assignment
-  TimeTicks& operator=( const unsigned long int i);
+  TimeTicks& operator=( unsigned long int const i);
 
   /// otherwise, behave like an unsigned long
   operator unsigned long();

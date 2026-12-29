@@ -143,7 +143,7 @@ public:
   SmiUINT32 get_syntax() override = 0;
 
   /// for non const [], allows reading and writing
-  unsigned char& operator[]( const int position);
+  unsigned char& operator[]( int const position);
 
   /// get a printable ASCII value
   char const *to_string() override = 0;
@@ -300,7 +300,7 @@ public:
   int next (IpAddress &addr);
 
 private:
-  Address_Iter(const Address_Iter&);
+  Address_Iter(Address_Iter const&);
   int valid_;                  // ctor status
   int count_ {};                   // number of addresses
   char **entry_;                // ptr to current address
@@ -352,7 +352,7 @@ public:
   virtual operator char const *() const;
 
   /// set the port number
-  void set_port( const unsigned short p);
+  void set_port( unsigned short const p);
 
   /// get the port number
   unsigned short get_port() const;
@@ -556,13 +556,13 @@ public:
   char get_host_address() const;
 
   /// set the host part of the address
-  void set_host_address(const char);
+  void set_host_address(char const);
 
   /// get the 2 byte atk network address
   short get_net_address() const;
 
   /// set the host 2 byte atk  network address
-  void set_net_address(const short atknet);
+  void set_net_address(short const atknet);
 
   /// const char * operator overloaded for streaming output
   virtual operator char const *() const;
@@ -677,7 +677,7 @@ public:
   SnmpSyntax *clone() const override;
 
   /// set the socket number
-  void set_socket( const unsigned short s);
+  void set_socket( unsigned short const s);
 
   /// get the socket number
   unsigned short get_socket() const;

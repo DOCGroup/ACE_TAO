@@ -112,15 +112,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       for (int j = 0; j < 100; ++j)
         {
-          ACE_hrtime_t start = 0;
+          ACE_hrtime_t start {};
           (void) roundtrip->test_method (start, number);
         }
 
       ACE_Sample_History history (niterations);
 
-      const float usecs = 1.0 / rate * 1e6;
+      float const usecs = 1.0 / rate * 1e6;
 
-      ACE_Time_Value tv (0, static_cast<const long> (usecs));
+      ACE_Time_Value tv (0, static_cast<long const> (usecs));
 
       // const timespec ts = tv;
 

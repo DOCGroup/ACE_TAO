@@ -26,7 +26,7 @@ static ACE_TCHAR const *CONFIG_PID = ACE_TEXT("Pid");
 static ACE_TCHAR const WIN32_REG_KEY[] = ACE_TEXT ("Software\\TAO\\ImplementationRepository");
 #endif
 
-Config_Backing_Store::Config_Backing_Store (const Options& opts,
+Config_Backing_Store::Config_Backing_Store (Options const& opts,
                                             CORBA::ORB_ptr orb,
                                             ACE_Configuration& config)
 : Locator_Repository (opts, orb),
@@ -44,7 +44,7 @@ namespace {
                          ACE_CString &value)
   {
     ACE_TString tmp;
-    const int ret = config.get_string_value (key, name, tmp);
+    int const ret = config.get_string_value (key, name, tmp);
     if (ret == 0)
       {
         value = ACE_TEXT_ALWAYS_CHAR (tmp.c_str ());
@@ -68,7 +68,7 @@ void Config_Backing_Store::loadActivators ()
     config_.open_section (config_.root_section (), ACTIVATORS_ROOT_KEY, false, root);
   if (err == 0)
     {
-      int index = 0;
+      int index {};
       ACE_TString name;
       while (config_.enumerate_sections (root, index, name) == 0)
         {
@@ -103,10 +103,10 @@ Config_Backing_Store::loadServers ()
     config_.open_section (config_.root_section (), SERVERS_ROOT_KEY, false, root);
   if (err == 0)
     {
-      int index = 0;
+      int index {};
       ACE_TString name;
       Server_Info *si {};
-      u_int tmp_int = 0;
+      u_int tmp_int {};
       ACE_CString tmp;
 
       while (config_.enumerate_sections (root, index, name) == 0)
@@ -216,7 +216,7 @@ static int get_key (ACE_Configuration& cfg, ACE_CString const& name,
 }
 
 int
-Config_Backing_Store::persistent_update (const Server_Info_Ptr& info, bool )
+Config_Backing_Store::persistent_update (Server_Info_Ptr const& info, bool )
 {
   ACE_Configuration_Section_Key key;
   int err = get_key(this->config_, info->key_name_, SERVERS_ROOT_KEY, key);
@@ -254,7 +254,7 @@ Config_Backing_Store::persistent_update (const Server_Info_Ptr& info, bool )
 }
 
 int
-Config_Backing_Store::persistent_update (const Activator_Info_Ptr& info, bool )
+Config_Backing_Store::persistent_update (Activator_Info_Ptr const& info, bool )
 {
   ACE_Configuration_Section_Key key;
   int err = get_key (this->config_, info->name, ACTIVATORS_ROOT_KEY, key);
@@ -295,7 +295,7 @@ Config_Backing_Store::init_repo (PortableServer::POA_ptr )
   return 0;
 }
 
-Heap_Backing_Store::Heap_Backing_Store (const Options& opts,
+Heap_Backing_Store::Heap_Backing_Store (Options const& opts,
                                         CORBA::ORB_ptr orb)
 : Config_Backing_Store (opts, orb, heap_),
   filename_ (opts.persist_file_name())
@@ -336,7 +336,7 @@ static HKEY setup_registry (bool const start_clean)
 }
 #endif
 
-Registry_Backing_Store::Registry_Backing_Store(const Options& opts,
+Registry_Backing_Store::Registry_Backing_Store(Options const& opts,
                                                CORBA::ORB_ptr orb)
 #if defined (ACE_WIN32) && !defined (ACE_LACKS_WIN32_REGISTRY)
 : Config_Backing_Store(opts, orb, win32registry_),

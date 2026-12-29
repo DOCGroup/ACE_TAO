@@ -23,6 +23,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_MC_Export Timestamp_Monitor : public Monitor_Base
 {
 public:
+  Timestamp_Monitor& operator= (Timestamp_Monitor const&) = delete;
+  Timestamp_Monitor& operator= (Timestamp_Monitor&&) = delete;
   Timestamp_Monitor (char const *name);
 };
 

@@ -25,6 +25,8 @@ struct Options
 class Marker
 {
  public:
+  Marker &operator= (Marker const &) = delete;
+  Marker &operator= (Marker &&) = delete;
   void accumulate_into (ACE_Throughput_Stats &throughput) const
     {
       // Accumulate the throughput statistics into <throughput>

@@ -1,5 +1,6 @@
 // MMAP_Memory_Pool.cpp
 #include "ace/MMAP_Memory_Pool.h"
+#include <iterator>
 #include "ace/OS_NS_sys_mman.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
@@ -204,9 +205,7 @@ ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
     }
   else
     {
-      ACE_OS::strsncpy (this->backing_store_name_,
-                        backing_store_name,
-                        (sizeof this->backing_store_name_ / sizeof (ACE_TCHAR)));
+      ACE_OS::strsncpy (this->backing_store_name_, backing_store_name, (std::size (this->backing_store_name_)));
     }
 
 #if !defined (ACE_WIN32)
@@ -248,7 +247,7 @@ ACE_MMAP_Memory_Pool::commit_backing_store_name (size_t rounded_bytes,
   // this->write_each_page == 1) or just once (if
   // this->write_each_page == 0).
 
-  for (size_t cur_block = 0;
+  for (size_t cur_block {};
        cur_block < rounded_bytes;
        cur_block += seek_len)
     {

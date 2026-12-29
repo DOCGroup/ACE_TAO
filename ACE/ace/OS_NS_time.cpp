@@ -16,7 +16,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 char *
-ACE_OS::asctime_r (const struct tm *t, char *buf, size_t buflen)
+ACE_OS::asctime_r (struct tm const *t, char *buf, size_t buflen)
 {
   ACE_OS_TRACE ("ACE_OS::asctime_r");
 
@@ -57,7 +57,7 @@ ACE_OS::asctime_r (const struct tm *t, char *buf, size_t buflen)
 }
 
 ACE_TCHAR *
-ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, size_t buflen)
+ACE_OS::ctime_r (time_t const *t, ACE_TCHAR *buf, size_t buflen)
 {
   ACE_OS_TRACE ("ACE_OS::ctime_r");
 
@@ -158,7 +158,7 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, size_t buflen)
 }
 
 struct tm *
-ACE_OS::localtime_r (const time_t *t, struct tm *res)
+ACE_OS::localtime_r (time_t const *t, struct tm *res)
 {
   ACE_OS_TRACE ("ACE_OS::localtime_r");
 #if defined (ACE_HAS_TR24731_2005_CRT)
@@ -199,8 +199,8 @@ ACE_OS::mktime (struct tm *t)
 char *
 ACE_OS::strptime_emulation (char const *buf, char const *format, struct tm *tm)
 {
-  int bi = 0;
-  int fi = 0;
+  int bi {};
+  int fi {};
   bool percent = false;
 
   if (!buf || !format)

@@ -97,8 +97,8 @@ private:
 
   int argc_;
   ACE_TCHAR **argv_;
-  const char *filename_;
-  const char *address_;
+  char const *filename_;
+  char const *address_;
 
   TAO_Naming_Client my_naming_client_;
   FILE *fp_;

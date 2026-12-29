@@ -1017,7 +1017,7 @@ protected:
   /// If this struct's fd is ACE_INVALID_HANDLE, the rest is indeterminate.
   /// If the fd is good, the event is one that's been retrieved by
   /// epoll_wait() but not yet processed.
-  struct epoll_event event_;
+  struct epoll_event event_ {};
 
 #else
   /// The pollfd array that `/dev/poll' will feed its results to.

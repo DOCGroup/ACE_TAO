@@ -161,7 +161,7 @@ remove_offer (char const *type, CORBA::ULong id)
 
 template <class LOCK_TYPE> int
 TAO_Offer_Database<LOCK_TYPE>::
-remove_offer (const CosTrading::OfferId offer_id)
+remove_offer (CosTrading::OfferId const offer_id)
 {
   char* stype {};
   CORBA::ULong index;
@@ -179,7 +179,7 @@ remove_offer (const CosTrading::OfferId offer_id)
 
 template <class LOCK_TYPE> CosTrading::Offer*
 TAO_Offer_Database<LOCK_TYPE>::
-lookup_offer (const CosTrading::OfferId offer_id,
+lookup_offer (CosTrading::OfferId const offer_id,
               char*& type_name)
 {
   CORBA::ULong index;
@@ -196,7 +196,7 @@ lookup_offer (const CosTrading::OfferId offer_id,
 
 template <class LOCK_TYPE> CosTrading::Offer*
 TAO_Offer_Database<LOCK_TYPE>::
-lookup_offer (const CosTrading::OfferId offer_id)
+lookup_offer (CosTrading::OfferId const offer_id)
 {
   char* type_name;
   CORBA::ULong index;
@@ -277,7 +277,7 @@ TAO_Offer_Database<LOCK_TYPE>::retrieve_all_offer_ids ()
 
 template <class LOCK_TYPE> void
 TAO_Offer_Database<LOCK_TYPE>::
-parse_offer_id (const CosTrading::OfferId offer_id,
+parse_offer_id (CosTrading::OfferId const offer_id,
                 char*&service_type,
                 CORBA::ULong& id)
 {

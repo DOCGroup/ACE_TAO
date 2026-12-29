@@ -84,9 +84,9 @@ Session::add_process (HostProcess *proc)
 }
 
 void
-Session::alternate_address (const char *addrspec)
+Session::alternate_address (char const *addrspec)
 {
-  const char *equal = std::strchr (addrspec, '=');
+  char const *equal = std::strchr (addrspec, '=');
   if (equal == nullptr)
   {
     return;
@@ -97,8 +97,8 @@ Session::alternate_address (const char *addrspec)
 }
 
 bool
-Session::is_equivalent (const ACE_CString &primary,
-                        const ACE_CString &alternate)
+Session::is_equivalent (ACE_CString const &primary,
+                        ACE_CString const &alternate)
 {
   ACE_CString const test(primary);
   ACE_CString alt;
@@ -110,9 +110,9 @@ Session::is_equivalent (const ACE_CString &primary,
 }
 
 void
-Session::default_service (const char *addrspec)
+Session::default_service (char const *addrspec)
 {
-   const char *equal = std::strchr (addrspec, '=');
+   char const *equal = std::strchr (addrspec, '=');
   if (equal == nullptr)
   {
     return;
@@ -144,7 +144,7 @@ Session::find_process (long pid)
 }
 
 HostProcess *
-Session::find_host_i (const Endpoint &endpoint, bool server)
+Session::find_host_i (Endpoint const &endpoint, bool server)
 {
   for (Processes::ITERATOR i (this->processes_); !i.done(); i.advance())
     {
@@ -162,7 +162,7 @@ Session::find_host_i (const Endpoint &endpoint, bool server)
 }
 
 HostProcess *
-Session::find_host (const Endpoint &endpoint, bool server)
+Session::find_host (Endpoint const &endpoint, bool server)
 {
   HostProcess * const result = find_host_i (endpoint, server);
   if (result != nullptr)
@@ -181,14 +181,14 @@ Session::find_host (const Endpoint &endpoint, bool server)
 }
 
 void
-Session::make_dir (const char *dirname, bool split)
+Session::make_dir (char const *dirname, bool split)
 {
   this->base_dir_ = dirname;
   this->split_details_ = split;
 }
 
 void
-Session::outfile (const char *o)
+Session::outfile (char const *o)
 {
   this->outfile_ = o;
 }
@@ -206,7 +206,7 @@ Session::has_outfile ()
 }
 
 ostream *
-Session::stream_for ( ostream *oldstream, HostProcess *hp, const char *sub, const char *detail)
+Session::stream_for ( ostream *oldstream, HostProcess *hp, char const *sub, char const *detail)
 {
   if (this->has_dir())
     {

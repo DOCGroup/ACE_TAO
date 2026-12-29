@@ -44,7 +44,7 @@ int Close_Handler::close(u_long )
 int
 run_test (int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
   bool close_called = false;
   Close_Handler* close_handler {};
   ACE_NEW_RETURN(close_handler, Close_Handler (&close_called), -1);

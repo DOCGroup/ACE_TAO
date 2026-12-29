@@ -12,6 +12,8 @@
 class Pong_Recv_Callback : public TAO_AV_Callback
 {
 public:
+  Pong_Recv_Callback &operator= (Pong_Recv_Callback const &) = delete;
+  Pong_Recv_Callback &operator= (Pong_Recv_Callback &&) = delete;
   int handle_stop () override;
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info = nullptr,

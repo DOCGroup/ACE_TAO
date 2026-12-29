@@ -6,7 +6,7 @@
 #include <stack>
 #include <deque>
 
-Thread::Thread (long tid, const char *alias, size_t offset)
+Thread::Thread (long tid, char const *alias, size_t offset)
   : id_(tid),
     alias_ (alias),
     max_depth_ (0),
@@ -27,7 +27,7 @@ Thread::Thread (long tid, const char *alias, size_t offset)
 }
 
 void
-Thread::add_time (const ACE_CString &time)
+Thread::add_time (ACE_CString const &time)
 {
   if (time.length())
     {
@@ -62,12 +62,12 @@ Thread::peek_new_connection () const
 }
 
 void
-Thread::pending_local_addr (const ACE_CString &addr)
+Thread::pending_local_addr (ACE_CString const &addr)
 {
   this->pending_local_addr_ = addr;
 }
 
-const ACE_CString &
+ACE_CString const &
 Thread::pending_local_addr () const
 {
   return this->pending_local_addr_;
@@ -139,7 +139,7 @@ Thread::id () const
   return this->id_;
 }
 
-const ACE_CString &
+ACE_CString const &
 Thread::alias () const
 {
   return this->alias_;
@@ -353,7 +353,7 @@ Thread::dump_invocations (ostream &strm)
 }
 
 void
-Thread::dump_incidents (ostream &strm, const ACE_Time_Value& relstart)
+Thread::dump_incidents (ostream &strm, ACE_Time_Value const& relstart)
 {
   if (this->nested_ == 0)
   {

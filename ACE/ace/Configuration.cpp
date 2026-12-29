@@ -191,7 +191,7 @@ bool
 ACE_Configuration::operator== (ACE_Configuration const & rhs) const
 {
   bool rc = true;
-  int sectionIndex = 0;
+  int sectionIndex {};
   ACE_TString sectionName;
   ACE_Configuration *nonconst_this = const_cast<ACE_Configuration*> (this);
   ACE_Configuration &nonconst_rhs  = const_cast<ACE_Configuration&> (rhs);
@@ -226,7 +226,7 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
       else
         {
           // Well the sections match
-          int         valueIndex = 0;
+          int         valueIndex {};
           ACE_TString valueName;
           VALUETYPE   valueType;
           VALUETYPE   rhsType;
@@ -789,7 +789,7 @@ ACE_Configuration_Win32Registry::get_string_value (ACE_Configuration_Section_Key
 
   // Get the size of the binary data from windows
   int errnum;
-  DWORD buffer_length = 0;
+  DWORD buffer_length {};
   DWORD type;
   if ((errnum = ACE_TEXT_RegQueryValueEx (base_key,
                                           t_name,
@@ -891,7 +891,7 @@ ACE_Configuration_Win32Registry::get_binary_value (
 
   // Get the size of the binary data from windows
   int errnum;
-  DWORD buffer_length = 0;
+  DWORD buffer_length {};
   DWORD type;
   if ((errnum = ACE_TEXT_RegQueryValueEx (base_key,
                                           t_name,
@@ -950,7 +950,7 @@ ACE_Configuration_Win32Registry::find_value (ACE_Configuration_Section_Key const
       return -1;
     }
 
-  DWORD buffer_length=0;
+  DWORD buffer_length {};
   DWORD type;
   int result=ACE_TEXT_RegQueryValueEx (base_key,
                                        t_name,
@@ -1208,7 +1208,7 @@ ACE_Configuration_Section_IntId::free (ACE_Allocator *alloc)
   alloc->free ((void *) (section_hash_map_));
 }
 
-ACE_Configuration_Section_Key_Heap::ACE_Configuration_Section_Key_Heap (const ACE_TCHAR* path)
+ACE_Configuration_Section_Key_Heap::ACE_Configuration_Section_Key_Heap (ACE_TCHAR const* path)
   : path_ (nullptr),
     value_iter_ (nullptr),
     section_iter_ (nullptr)
@@ -1395,7 +1395,7 @@ ACE_Configuration_Heap::add_section (ACE_Configuration_Section_Key const & base,
 
   // See if this section already exists
   ACE_Configuration_ExtId const SubSectionExtId (sub_section);
-  int ignored = 0;
+  int ignored {};
 
   if (!IntId.section_hash_map_->find (SubSectionExtId, ignored, allocator_))
     {
@@ -1542,7 +1542,7 @@ ACE_Configuration_Heap::open_section (ACE_Configuration_Section_Key const & base
 
   result = base;
 
-  for (ACE_TCHAR const* separator = nullptr;
+  for (ACE_TCHAR const* separator {};
        (separator = ACE_OS::strchr (sub_section, ACE_TEXT ('\\'))) != nullptr;
        )
     {
@@ -1652,7 +1652,7 @@ ACE_Configuration_Heap::remove_section (ACE_Configuration_Section_Key const & ke
           return -1;
         }
 
-      int index = 0;
+      int index {};
       ACE_TString name;
       while (!enumerate_sections (recursive_section, index, name))
         {

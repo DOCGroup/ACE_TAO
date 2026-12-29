@@ -23,6 +23,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_UTF8_Encoding_Converter: public ACE_Encoding_Converter
 {
 public:
+  ACE_UTF8_Encoding_Converter &operator= (ACE_UTF8_Encoding_Converter const &) = delete;
+  ACE_UTF8_Encoding_Converter &operator= (ACE_UTF8_Encoding_Converter &&) = delete;
   /// Allocate the converter to be used by the from_utf8() method based
   /// on the size of the native wide character.
   ACE_UTF8_Encoding_Converter ();

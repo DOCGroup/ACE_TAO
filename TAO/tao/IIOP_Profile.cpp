@@ -34,7 +34,7 @@ TAO_IIOP_Profile::~TAO_IIOP_Profile ()
     }
 }
 
-const char TAO_IIOP_Profile::object_key_delimiter_ = '/';
+char const TAO_IIOP_Profile::object_key_delimiter_ = '/';
 
 char
 TAO_IIOP_Profile::object_key_delimiter () const
@@ -280,7 +280,7 @@ TAO_IIOP_Profile::parse_string_i (char const *ior)
 
   if (ACE_OS::strcmp (this->endpoint_.host_.in (), "") == 0)
     {
-      ACE_INET_Addr host_addr;
+      ACE_INET_Addr const host_addr;
 
       char tmp_host [MAXHOSTNAMELEN + 1];
 

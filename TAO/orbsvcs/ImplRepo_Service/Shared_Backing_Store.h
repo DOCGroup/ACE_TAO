@@ -57,7 +57,7 @@ public:
 
   enum ExtraParams { REPO_TYPE = 0, REPO_ID = 1 };
 
-  Shared_Backing_Store (const Options& opts,
+  Shared_Backing_Store (Options const& opts,
                         CORBA::ORB_ptr orb,
                         ImR_Locator_i *loc_impl);
 
@@ -81,7 +81,7 @@ public:
   ///        were reported for the server
   void load_server (Server_Info *info,
                     bool server_started,
-                    const NameValues& extra_params) override;
+                    NameValues const& extra_params) override;
 
   /// create the Activator_Info activator object
   /// @param activator_name the Activator_Info name
@@ -92,7 +92,7 @@ public:
   void load_activator (ACE_CString const& activator_name,
                        long token,
                        ACE_CString const& ior,
-                       const NameValues& extra_params) override;
+                       NameValues const& extra_params) override;
 
   void notify_remote_access (char const *id, ImplementationRepository::AAM_Status s) override;
 
@@ -102,7 +102,7 @@ public:
   int report_ior(PortableServer::POA_ptr imr_poa) override;
 
   void gen_ior (char*& ft_imr_ior);
-  void updates_available (const ImplementationRepository::UpdateInfoSeq& info,
+  void updates_available (ImplementationRepository::UpdateInfoSeq const& info,
                           bool missed);
   void process_updates ();
 
@@ -115,10 +115,10 @@ protected:
   int init_repo(PortableServer::POA_ptr imr_poa) override;
 
   /// perform server persistent update
-  int persistent_update(const Server_Info_Ptr& info, bool add) override;
+  int persistent_update(Server_Info_Ptr const& info, bool add) override;
 
   /// perform activator persistent update
-  int persistent_update(const Activator_Info_Ptr& info, bool add) override;
+  int persistent_update(Activator_Info_Ptr const& info, bool add) override;
 
   /// perform persistent remove
   int persistent_remove(ACE_CString const& name, bool activator) override;
@@ -137,7 +137,7 @@ private:
   /// map management helper functions
   void bind_unique_id (ACE_CString const& key,
                        UniqueIdMap& unique_ids,
-                       const UniqueId& id);
+                       UniqueId const& id);
 
   void find_unique_id (ACE_CString const &key,
                        UniqueIdMap &unique_ids,
@@ -150,7 +150,7 @@ private:
                          UniqueId& uid);
 
   void verify_unique_id (ACE_CString const& key,
-                         const XML_Backing_Store::NameValues& extra_params,
+                         XML_Backing_Store::NameValues const& extra_params,
                          UniqueIdMap& unique_ids);
 
 private:
@@ -171,19 +171,19 @@ private:
     /// @param servers a map of servers currently in the repo
     /// @param activators a map of activators currently in the repo
     LocatorListings_XMLHandler(ACE_TString const& dir,
-                               const Locator_Repository::SIMap& servers,
-                               const Locator_Repository::AIMap& activators);
+                               Locator_Repository::SIMap const& servers,
+                               Locator_Repository::AIMap const& activators);
 
     /// provide implementation for handling a new XML element
-    void startElement (const ACEXML_Char* namespaceURI,
-                       const ACEXML_Char* localName,
-                       const ACEXML_Char* qName,
+    void startElement (ACEXML_Char const* namespaceURI,
+                       ACEXML_Char const* localName,
+                       ACEXML_Char const* qName,
                        ACEXML_Attributes* attrs) override;
 
     /// provide implementation for handling terminating an XML element
-    void endElement (const ACEXML_Char* namespaceURI,
-                     const ACEXML_Char* localName,
-                     const ACEXML_Char* qName) override;
+    void endElement (ACEXML_Char const* namespaceURI,
+                     ACEXML_Char const* localName,
+                     ACEXML_Char const* qName) override;
 
     /// remove the servers and activators that were in the repo but not
     /// in the listings file (this does nothing if existing servers and
@@ -245,7 +245,7 @@ private:
   /// the path and filename for the listings file
   ACE_TString const listing_file_;
   /// the imr type of this Shared_Backing_Store
-  const Options::ImrType imr_type_;
+  Options::ImrType const imr_type_;
   /// the current type of sync needed by the repo
   SyncType sync_needed_;
   /// the server and activator files that need to be updated for

@@ -23,7 +23,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:c:k:o"));
-  int c;
+  int c {};
 
   server_proc_mode_str.set (ACE_TEXT("LOCAL_AND_REMOTE"));
   client_proc_mode_str.set (ACE_TEXT("LOCAL_AND_REMOTE"));

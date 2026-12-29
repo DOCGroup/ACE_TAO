@@ -27,7 +27,7 @@
 
 #include "ace/os_include/os_limits.h"
 
-static const char usage [] =
+static char const usage [] =
 "[-? |\n"
 "            [-c <consumers> [4]]\n"
 "            [-d directly connect all consumers/suppliers\n"

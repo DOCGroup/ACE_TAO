@@ -112,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const root = PortableServer::POA::_narrow (obj.in ());
 
-      PortableServer::POAManager_var pm = root->the_POAManager();
+      PortableServer::POAManager_var const pm = root->the_POAManager ();
       pm->activate();
       bool got_reply {};
       Messaging::ReplyHandler_var callback = new DII_ReplyHandler(got_reply);

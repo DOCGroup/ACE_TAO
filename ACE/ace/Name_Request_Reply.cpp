@@ -238,7 +238,7 @@ ACE_Name_Request::encode (void *&buf)
 
   size_t const nv_data_len = (this->transfer_.name_len_ + this->transfer_.value_len_) / sizeof (ACE_WCHAR_T);
 
-  for (size_t i = 0; i < nv_data_len; ++i)
+  for (size_t i {}; i < nv_data_len; ++i)
     {
       this->transfer_.data_[i] =
         static_cast<ACE_WCHAR_T> (ACE_HTONS (this->transfer_.data_[i]));
@@ -248,7 +248,7 @@ ACE_Name_Request::encode (void *&buf)
   this->transfer_.block_forever_ = ACE_HTONL (this->transfer_.block_forever_);
   this->transfer_.usec_timeout_  = ACE_HTONL (this->transfer_.usec_timeout_);
 #if defined (ACE_LITTLE_ENDIAN)
-  ACE_UINT64 secs = this->transfer_.sec_timeout_;
+  ACE_UINT64 const secs = this->transfer_.sec_timeout_;
   ACE_CDR::swap_8 ((char const *)&secs, (char *)&this->transfer_.sec_timeout_);
 #endif
   this->transfer_.length_ = ACE_HTONL (this->transfer_.length_);
@@ -271,7 +271,7 @@ ACE_Name_Request::decode ()
   this->transfer_.block_forever_ = ACE_NTOHL (this->transfer_.block_forever_);
   this->transfer_.usec_timeout_  = ACE_NTOHL (this->transfer_.usec_timeout_);
 #if defined (ACE_LITTLE_ENDIAN)
-  ACE_UINT64 secs = this->transfer_.sec_timeout_;
+  ACE_UINT64 const secs = this->transfer_.sec_timeout_;
   ACE_CDR::swap_8 ((char const *)&secs, (char *)&this->transfer_.sec_timeout_);
 #endif
   this->transfer_.length_ = ACE_NTOHL (this->transfer_.length_);
@@ -282,7 +282,7 @@ ACE_Name_Request::decode ()
 
   size_t const nv_data_len = (this->transfer_.name_len_ + this->transfer_.value_len_) / sizeof (ACE_WCHAR_T);
 
-  for (size_t i = 0; i < nv_data_len; ++i)
+  for (size_t i {}; i < nv_data_len; ++i)
     {
       this->transfer_.data_[i] =
         static_cast<ACE_WCHAR_T> (ACE_NTOHS (this->transfer_.data_[i]));

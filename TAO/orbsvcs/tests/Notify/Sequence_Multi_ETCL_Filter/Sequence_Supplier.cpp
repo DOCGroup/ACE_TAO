@@ -17,7 +17,7 @@
 #include <memory>
 
 // Data Section
-const int PER_BATCH = 16;
+int const PER_BATCH = 16;
 static TAO_Notify_Tests_SequencePushSupplier* supplier_1 = 0;
 static int num_batches = 6;  // 6 sets of 16
 static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");

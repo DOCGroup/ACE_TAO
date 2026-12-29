@@ -5,7 +5,7 @@
 #include "Server_ORBInitializer.h"
 #include "tao/ORBInitializer_Registry.h"
 
-const ACE_TCHAR * ior_file {};
+ACE_TCHAR const * ior_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

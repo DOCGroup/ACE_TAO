@@ -82,7 +82,7 @@ public:
 
   /// test for fixed structures
   Param_Test::Fixed_Struct
-  test_fixed_struct (const Param_Test::Fixed_Struct &s1,
+  test_fixed_struct (Param_Test::Fixed_Struct const &s1,
                      Param_Test::Fixed_Struct &s2,
                      Param_Test::Fixed_Struct_out s3) override;
 
@@ -92,7 +92,7 @@ public:
       CORBA::LongSeq & s2,
       CORBA::LongSeq_out s3) override;
   Param_Test::Bounded_Long_Seq * test_bounded_long_sequence (
-      const Param_Test::Bounded_Long_Seq & s1,
+      Param_Test::Bounded_Long_Seq const & s1,
       Param_Test::Bounded_Long_Seq & s2,
       Param_Test::Bounded_Long_Seq_out s3) override;
   CORBA::ShortSeq * test_short_sequence (
@@ -100,7 +100,7 @@ public:
       CORBA::ShortSeq & s2,
       CORBA::ShortSeq_out s3) override;
   Param_Test::Bounded_Short_Seq * test_bounded_short_sequence (
-          const Param_Test::Bounded_Short_Seq & s1,
+          Param_Test::Bounded_Short_Seq const & s1,
       Param_Test::Bounded_Short_Seq & s2,
       Param_Test::Bounded_Short_Seq_out s3) override;
   CORBA::StringSeq * test_strseq (
@@ -108,7 +108,7 @@ public:
       CORBA::StringSeq & s2,
       CORBA::StringSeq_out s3) override;
   Param_Test::Bounded_StrSeq * test_bounded_strseq (
-      const Param_Test::Bounded_StrSeq & s1,
+      Param_Test::Bounded_StrSeq const & s1,
       Param_Test::Bounded_StrSeq & s2,
       Param_Test::Bounded_StrSeq_out s3) override;
   CORBA::WStringSeq * test_wstrseq (
@@ -116,35 +116,35 @@ public:
       CORBA::WStringSeq & ws2,
       CORBA::WStringSeq_out ws3) override;
   Param_Test::Bounded_WStrSeq * test_bounded_wstrseq (
-      const Param_Test::Bounded_WStrSeq & ws1,
+      Param_Test::Bounded_WStrSeq const & ws1,
       Param_Test::Bounded_WStrSeq & ws2,
       Param_Test::Bounded_WStrSeq_out ws3) override;
   Param_Test::StructSeq * test_struct_sequence (
-      const Param_Test::StructSeq & s1,
+      Param_Test::StructSeq const & s1,
       Param_Test::StructSeq & s2,
       Param_Test::StructSeq_out s3) override;
   Param_Test::PathSpec * test_unbounded_struct_sequence (
-      const Param_Test::PathSpec & s1,
+      Param_Test::PathSpec const & s1,
       Param_Test::PathSpec & s2,
       Param_Test::PathSpec_out s3) override;
   Param_Test::Bounded_StructSeq * test_bounded_struct_sequence (
-      const Param_Test::Bounded_StructSeq & s1,
+      Param_Test::Bounded_StructSeq const & s1,
       Param_Test::Bounded_StructSeq & s2,
       Param_Test::Bounded_StructSeq_out s3) override;
   Param_Test::ArraySeq * test_array_sequence (
-      const Param_Test::ArraySeq & s1,
+      Param_Test::ArraySeq const & s1,
       Param_Test::ArraySeq & s2,
       Param_Test::ArraySeq_out s3) override;
   Param_Test::Bounded_ArraySeq * test_bounded_array_sequence (
-      const Param_Test::Bounded_ArraySeq & s1,
+      Param_Test::Bounded_ArraySeq const & s1,
       Param_Test::Bounded_ArraySeq & s2,
       Param_Test::Bounded_ArraySeq_out s3) override;
   Param_Test::Coffee_Mix * test_coffe_mix (
-      const Param_Test::Coffee_Mix & s1,
+      Param_Test::Coffee_Mix const & s1,
       Param_Test::Coffee_Mix & s2,
       Param_Test::Coffee_Mix_out s3) override;
   Param_Test::Bounded_Coffee_Mix * test_bounded_coffe_mix (
-      const Param_Test::Bounded_Coffee_Mix & s1,
+      Param_Test::Bounded_Coffee_Mix const & s1,
       Param_Test::Bounded_Coffee_Mix & s2,
       Param_Test::Bounded_Coffee_Mix_out s3) override;
   CORBA::AnySeq * test_anyseq (
@@ -154,24 +154,24 @@ public:
 
   /// test for variable structs
   Param_Test::Var_Struct *
-  test_var_struct (const Param_Test::Var_Struct &s1,
+  test_var_struct (Param_Test::Var_Struct const &s1,
                    Param_Test::Var_Struct &s2,
                    Param_Test::Var_Struct_out s3) override;
 
   /// test for nested structs
   Param_Test::Nested_Struct *
-  test_nested_struct (const Param_Test::Nested_Struct &s1,
+  test_nested_struct (Param_Test::Nested_Struct const &s1,
                       Param_Test::Nested_Struct &s2,
                       Param_Test::Nested_Struct_out s3) override;
 
   /// test for recursive structs
   Param_Test::Recursive_Struct *
-    test_recursive_struct (const Param_Test::Recursive_Struct &rs1,
+    test_recursive_struct (Param_Test::Recursive_Struct const &rs1,
                            Param_Test::Recursive_Struct &rs2,
                            Param_Test::Recursive_Struct_out rs3) override;
 
   Param_Test::Objref_Struct *
-  test_objref_struct (const Param_Test::Objref_Struct &s1,
+  test_objref_struct (Param_Test::Objref_Struct const &s1,
                       Param_Test::Objref_Struct &s2,
                       Param_Test::Objref_Struct_out s3) override;
 
@@ -198,13 +198,13 @@ public:
 
   /// test for fixed size arrays
   Param_Test::Fixed_Array_slice *
-  test_fixed_array (const Param_Test::Fixed_Array a1,
+  test_fixed_array (Param_Test::Fixed_Array const a1,
                     Param_Test::Fixed_Array a2,
                     Param_Test::Fixed_Array_out a3) override;
 
   /// test for arrays of variable types
   Param_Test::Var_Array_slice *
-  test_var_array (const Param_Test::Var_Array a1,
+  test_var_array (Param_Test::Var_Array const a1,
                   Param_Test::Var_Array a2,
                   Param_Test::Var_Array_out a3) override;
 
@@ -213,17 +213,17 @@ public:
                                CORBA::ULong_out s3) override;
 
   Param_Test::Big_Union*
-    test_big_union (const Param_Test::Big_Union& u1,
+    test_big_union (Param_Test::Big_Union const& u1,
                     Param_Test::Big_Union& u2,
                     Param_Test::Big_Union_out u3) override;
 
   Param_Test::Small_Union
-    test_small_union (const Param_Test::Small_Union& u1,
+    test_small_union (Param_Test::Small_Union const& u1,
                       Param_Test::Small_Union& u2,
                       Param_Test::Small_Union_out u3) override;
 
   Param_Test::Recursive_Union*
-    test_recursive_union (const Param_Test::Recursive_Union& ru1,
+    test_recursive_union (Param_Test::Recursive_Union const& ru1,
                           Param_Test::Recursive_Union& ru2,
                           Param_Test::Recursive_Union_out ru3) override;
 
@@ -234,7 +234,7 @@ public:
 
   // Test for multi dimensional arrays
   Param_Test::Multdim_Array_slice *
-  test_multdim_array (const Param_Test::Multdim_Array,
+  test_multdim_array (Param_Test::Multdim_Array const,
                       Param_Test::Multdim_Array ,
                       Param_Test::Multdim_Array_out) override;
 

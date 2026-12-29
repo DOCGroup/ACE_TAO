@@ -6,13 +6,15 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("server.ior");
-const char *upper_ior = "corbaloc::127.10.100.4:34999/bogus";
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("server.ior");
+char const *upper_ior = "corbaloc::127.10.100.4:34999/bogus";
 CORBA::ORB_var orb_;
 
 class Worker : public ACE_Task_Base
 {
 public:
+  Worker& operator= (Worker const&) = delete;
+  Worker& operator= (Worker&&) = delete;
   int svc () override
   {
     ACE_DEBUG ((LM_INFO, "(%P|%t) Running ORB in a separate thread\n"));

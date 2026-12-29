@@ -34,7 +34,7 @@ int TAO::Object_Group_Creator::set_factory_registry (PortableGroup::FactoryRegis
 
 int TAO::Object_Group_Creator::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
   if (CORBA::is_nil (this->registry_.in ()))
@@ -100,7 +100,7 @@ int TAO::Object_Group_Creator::init (CORBA::ORB_ptr orb)
 
 int TAO::Object_Group_Creator::unregister_role (char const *role)
 {
-  int result = 0;
+  int result {};
   ACE_ERROR ( (LM_INFO,
     "%T %n (%P|%t) Object_Group_Creator: Unregistering all factories for %s\n",
     role
@@ -116,7 +116,7 @@ int TAO::Object_Group_Creator::create_detector_for_replica (
   PortableGroup::ObjectGroupId group_id,
   PortableGroup::Location const & location)
 {
-  int result = 0;
+  int result {};
 
   if (this->have_replication_manager_)
   {
@@ -134,7 +134,7 @@ int TAO::Object_Group_Creator::create_detector_for_replica (
         value <<= monitorable;
         encoder.add (::FT::FT_MONITORABLE, value);
 
-        FT::FTDomainId domain_id = 0;
+        FT::FTDomainId domain_id {};
         value <<= domain_id;
         encoder.add (::FT::FT_DOMAIN_ID, value);
 
@@ -231,7 +231,7 @@ CORBA::Object_ptr TAO::Object_Group_Creator::create_group (char const *role, int
 {
   CORBA::Object_var group = CORBA::Object::_nil ();
 
-  PortableGroup::ObjectGroupId group_id = 0;
+  PortableGroup::ObjectGroupId group_id {};
   CORBA::String_var type_id;
   ::PortableGroup::FactoryInfos_var infos = this->registry_->list_factories_by_role (role, type_id);
 
@@ -325,8 +325,8 @@ CORBA::Object_ptr TAO::Object_Group_Creator::create_group (char const *role, int
           ////////////////////////////////////
           // Somewhat of a hack
           // guess at role of factory creation id
-          CORBA::ULong ulong_id = 0;
-          CORBA::Long long_id = 0;
+          CORBA::ULong ulong_id {};
+          CORBA::Long long_id {};
           if (factory_creation_id >>= ulong_id)
           {
             // ok

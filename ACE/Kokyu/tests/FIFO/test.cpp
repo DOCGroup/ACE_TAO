@@ -108,7 +108,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv)
 
   MyCommand cmd1(1), cmd2(2), cmd3(3);
 
-  Kokyu::QoSDescriptor qos1, qos2, qos3;
+  Kokyu::QoSDescriptor qos1 {}, qos2 {}, qos3 {};
 
   qos1.preemption_priority_ = 2;
   ACE_DEBUG ((LM_DEBUG, "Priority of command1 is %d\n",
