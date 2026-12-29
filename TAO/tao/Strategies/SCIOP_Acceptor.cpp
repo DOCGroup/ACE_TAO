@@ -872,7 +872,7 @@ TAO_SCIOP_Acceptor::parse_multiple_hostnames (char const *hostnames,
   // Count the number of hostnames separated by "+"
   size_t num_hostnames {};
   char *last = nullptr;
-  const char* hostname = ACE_OS::strtok_r (hostnames_copy, "+", &last);
+  char const* hostname = ACE_OS::strtok_r (hostnames_copy, "+", &last);
 
   while (hostname != nullptr) {
     ++num_hostnames;

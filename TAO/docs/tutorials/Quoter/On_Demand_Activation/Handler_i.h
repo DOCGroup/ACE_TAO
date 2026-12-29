@@ -21,7 +21,7 @@ public:
   void get_symbol (char const *) override;
   void get_symbol_excep (::Messaging::ExceptionHolder *) override;
 
-  void get_full_name (const char *) override;
+  void get_full_name (char const *) override;
   void get_full_name_excep (::Messaging::ExceptionHolder *) override;
 
   void price (double) override;

@@ -21,6 +21,8 @@
 class Magazine
 {
 public:
+  Magazine &operator= (Magazine const &) = delete;
+  Magazine &operator= (Magazine &&) = delete;
   /// No-op virtual destructor.
   virtual ~Magazine () = default;
 

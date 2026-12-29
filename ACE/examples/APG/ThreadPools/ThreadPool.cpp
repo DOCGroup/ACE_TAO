@@ -19,6 +19,8 @@ class Worker;
 class IManager
 {
 public:
+  IManager &operator= (IManager const &) = delete;
+  IManager &operator= (IManager &&) = delete;
   virtual ~IManager () = default;
 
   virtual int return_to_work (Worker *worker) = 0;

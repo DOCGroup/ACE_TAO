@@ -63,7 +63,7 @@ int dscp [] =
     IPDSFIELD_DSCP_EF
   };
 
-const char *dscp_char[]=
+char const *dscp_char[]=
   {
     "Normal",
     "CS1",

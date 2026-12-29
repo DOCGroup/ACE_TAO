@@ -13,7 +13,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       int orig_argc = argc;
       ACE_TCHAR **orig_argv = new ACE_TCHAR*[argc];
-      for (int i = 0; i < argc; ++i)
+      for (int i {}; i < argc; ++i)
         {
           orig_argv[i] = argv[i];
         }

@@ -26,6 +26,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Reactive_MEM_IO : public ACE_MEM_SAP
 {
 public:
+  ACE_Reactive_MEM_IO &operator= (ACE_Reactive_MEM_IO const &) = delete;
+  ACE_Reactive_MEM_IO &operator= (ACE_Reactive_MEM_IO &&) = delete;
   ACE_Reactive_MEM_IO ();
   ~ACE_Reactive_MEM_IO () override;
 
@@ -160,6 +162,8 @@ private:
 class ACE_Export ACE_MEM_IO : public ACE_SOCK
 {
 public:
+  ACE_MEM_IO &operator= (ACE_MEM_IO const &) = delete;
+  ACE_MEM_IO &operator= (ACE_MEM_IO &&) = delete;
   ACE_MEM_IO ();
   ~ACE_MEM_IO ();
 

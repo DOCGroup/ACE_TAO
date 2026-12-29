@@ -1,7 +1,7 @@
 #include "PeerObject.h"
 #include "Invocation.h"
 
-PeerObject::PeerObject (long id, const char *name, PeerProcess *)
+PeerObject::PeerObject (long id, char const *name, PeerProcess *)
   :ident_(id)
   ,name_(name)
    // ,parent_(parent)

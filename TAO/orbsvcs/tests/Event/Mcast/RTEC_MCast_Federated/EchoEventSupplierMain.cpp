@@ -25,7 +25,7 @@
 #include <fstream>
 
 const RtecEventComm::EventSourceID MY_SOURCE_ID  = ACE_ES_EVENT_SOURCE_ANY + 1;
-const RtecEventComm::EventType     MY_EVENT_TYPE = ACE_ES_EVENT_UNDEFINED + 1;
+RtecEventComm::EventType const     MY_EVENT_TYPE = ACE_ES_EVENT_UNDEFINED + 1;
 
 // Initialize the ORB.
 
@@ -215,12 +215,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Create the appropriate event handler and register it with the reactor
     std::unique_ptr<ACE_Event_Handler> eh;
     if (mcast) {
-      std::unique_ptr<TAO_ECG_Mcast_EH> mcast_eh(new TAO_ECG_Mcast_EH (receiver.in()));
+      std::unique_ptr<TAO_ECG_Mcast_EH> mcast_eh = std::make_unique<TAO_ECG_Mcast_EH> (receiver.in ());
       mcast_eh->reactor (orb->orb_core ()->reactor ());
       mcast_eh->open (ec.in ());
       eh.reset (mcast_eh.release());
     } else {
-      std::unique_ptr<TAO_ECG_UDP_EH> udp_eh (new TAO_ECG_UDP_EH (receiver.in()));
+      std::unique_ptr<TAO_ECG_UDP_EH> udp_eh = std::make_unique<TAO_ECG_UDP_EH> (receiver.in ());
       udp_eh->reactor (orb->orb_core ()->reactor ());
       ACE_INET_Addr local_addr (listenport);
       if (udp_eh->open (local_addr) == -1)

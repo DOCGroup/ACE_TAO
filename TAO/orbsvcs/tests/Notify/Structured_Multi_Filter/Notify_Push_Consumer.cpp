@@ -3,7 +3,7 @@
 #include "Notify_Test_Client.h"
 #include "tao/debug.h"
 
-Notify_Push_Consumer::Notify_Push_Consumer (const char* name,
+Notify_Push_Consumer::Notify_Push_Consumer (char const* name,
                                             int sent,
                                             NS_FilterType consumerFilter,
                                             NS_FilterType supplierFilter,

@@ -100,6 +100,7 @@ namespace TAO
       MemberMapMutex>;
 
   public:
+    PG_Object_Group &operator= (PG_Object_Group const &) = delete;
     /**
      * @@TODO DOC
      */
@@ -264,8 +265,7 @@ namespace TAO
 
   private:
     PG_Object_Group ();
-    PG_Object_Group (const PG_Object_Group & rhs);
-    PG_Object_Group & operator = (const PG_Object_Group & rhs);
+    PG_Object_Group (PG_Object_Group const & rhs);
 
 
     /////////////////

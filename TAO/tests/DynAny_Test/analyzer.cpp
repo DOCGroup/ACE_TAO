@@ -29,7 +29,7 @@
       { \
         ACE_DEBUG ((LM_DEBUG, "length = %u\n", len)); \
       } \
-    for (CORBA::ULong i = 0; i < len; ++i) \
+    for (CORBA::ULong i {}; i < len; ++i) \
       { \
         CORBA::CT b = seq[i]; \
         tab (level_); \
@@ -57,7 +57,7 @@ void DynAnyAnalyzer::tab (int t)
 {
   if (debug_)
     {
-      for (int i = 0 ; i < t ; ++i)
+      for (int i {}; i < t ; ++i)
         {
           ACE_DEBUG ((LM_DEBUG, "\t"));
         }
@@ -196,7 +196,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
         CORBA::ULong const len =
           dup->length ();
 
-        for (CORBA::ULong i = 0 ; i < len; ++i)
+        for (CORBA::ULong i {}; i < len; ++i)
           {
             tab (level_);
 

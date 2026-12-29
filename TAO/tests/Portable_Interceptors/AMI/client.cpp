@@ -13,7 +13,7 @@ struct Options
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
 };
 static int exit_status {};
-const unsigned long ITERATIONS = 100;
+unsigned long const ITERATIONS = 100;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)

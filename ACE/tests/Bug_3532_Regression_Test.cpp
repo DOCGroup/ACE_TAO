@@ -16,7 +16,7 @@ run_main (int, ACE_TCHAR *[])
     ACE_START_TEST (ACE_TEXT ("Bug_3532_Regression_Test"));
 
     char Buffer[10];
-    int result = 0;
+    int result {};
 
     // Write a ASCII file with one byte (no BOM)
     Buffer[0] = 'T';

@@ -76,6 +76,8 @@ using TAO_CEC_ProxyPullSupplier_Collection = TAO_ESF_Proxy_Collection<TAO_CEC_Pr
 class TAO_Event_Serv_Export TAO_CEC_Factory : public ACE_Service_Object
 {
 public:
+  TAO_CEC_Factory &operator= (TAO_CEC_Factory const &) = delete;
+  TAO_CEC_Factory &operator= (TAO_CEC_Factory &&) = delete;
   /// destructor...
   ~TAO_CEC_Factory () override;
 

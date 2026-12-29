@@ -7,7 +7,7 @@
 #include <iostream>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("");
-const ACE_TCHAR *shutdown_ior_output_file = ACE_TEXT("");
+ACE_TCHAR const *shutdown_ior_output_file = ACE_TEXT("");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -51,7 +51,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    CORBA::Object_var poa_object =  orb->resolve_initial_references ("RootPOA");
+    CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var rootPOA =  PortableServer::POA::_narrow (poa_object.in ());
     PortableServer::POAManager_var poa_manager =  rootPOA->the_POAManager ();
 
@@ -87,7 +87,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         i < policies.length ();
         ++i)
     {
-      CORBA::Policy_ptr policy = policies[i];
+      CORBA::Policy_ptr const policy = policies[i];
       policy->destroy ();
     }
 
@@ -118,7 +118,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Demo_HelloWorld_i * hello = new Demo_HelloWorld_i(orb.in());
 
         // Get the Object ID.
-        PortableServer::ObjectId_var oid =  PortableServer::string_to_ObjectId ("hello");
+        PortableServer::ObjectId_var const oid = PortableServer::string_to_ObjectId ("hello");
         demoPOA->activate_object_with_id (oid.in (),  hello);
 
         // Create an object reference.
@@ -142,7 +142,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     rootPOA->destroy (1, 1);
     orb->destroy ();
   }
-  catch (const CORBA::Exception &e)
+  catch (CORBA::Exception const &e)
   {
     std::cerr << "Unexpected exception: " << e << std::endl;
     return 1;

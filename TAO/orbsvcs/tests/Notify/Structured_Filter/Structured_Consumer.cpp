@@ -17,11 +17,13 @@ static int numEvents = 90;
 static Notify_Push_Consumer* consumer = 0;
 static bool useFilter = false;
 
-static const char* GRAMMAR = "TCL";
+static char const* GRAMMAR = "TCL";
 
 class Consumer_Client : public Notify_Test_Client
 {
 public:
+  Consumer_Client& operator= (Consumer_Client const&) = delete;
+  Consumer_Client& operator= (Consumer_Client&&) = delete;
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 

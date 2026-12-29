@@ -5,7 +5,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Protocol_Item::TAO_Protocol_Item (const ACE_CString &name)
+TAO_Protocol_Item::TAO_Protocol_Item (ACE_CString const &name)
   : name_ (name),
     factory_ (nullptr),
     factory_owner_ (0)
@@ -18,7 +18,7 @@ TAO_Protocol_Item::~TAO_Protocol_Item ()
     delete this->factory_;
 }
 
-const ACE_CString &
+ACE_CString const &
 TAO_Protocol_Item::protocol_name ()
 {
   return this->name_;

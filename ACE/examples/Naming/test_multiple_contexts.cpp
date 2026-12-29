@@ -30,7 +30,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                    ACE_TEXT("-b%ld"),
                    ACE_DEFAULT_BASE_ADDR_1);
 
-  const ACE_TCHAR *m_argv[] =
+  ACE_TCHAR const *m_argv[] =
   {
     ACE_TEXT("MyName1"),
     ACE_TEXT("-cNODE_LOCAL"),
@@ -42,7 +42,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_OS::sprintf (address_arg2,
                    ACE_TEXT("-b%ld"),
                    ACE_DEFAULT_BASE_ADDR_2);
-  const ACE_TCHAR *n_argv[] =
+  ACE_TCHAR const *n_argv[] =
   {
     ACE_TEXT("MyName2"),
     ACE_TEXT("-cNODE_LOCAL"),

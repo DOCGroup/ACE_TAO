@@ -14,7 +14,7 @@ class Notify_Test_Client;
 class Notify_Sequence_Push_Consumer: public TAO_Notify_Tests_SequencePushConsumer
 {
 public:
-  Notify_Sequence_Push_Consumer (const char* name,
+  Notify_Sequence_Push_Consumer (char const* name,
                                  unsigned int low,
                                  unsigned int high,
                                  Notify_Test_Client& client);

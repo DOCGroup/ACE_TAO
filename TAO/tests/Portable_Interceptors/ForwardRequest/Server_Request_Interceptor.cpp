@@ -142,7 +142,7 @@ Server_Request_Interceptor::send_exception (
 {
   CORBA::Any_var exception = ri->sending_exception ();
   CORBA::TypeCode_var tc = exception->type ();
-  const char *id = tc->id ();
+  char const *id = tc->id ();
 
   CORBA::OBJECT_NOT_EXIST nonexist_exception;
 

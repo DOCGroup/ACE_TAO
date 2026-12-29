@@ -96,8 +96,8 @@ inline bool tao_valid_std_string_length (std::size_t length, ACE_CDR::ULong boun
 class TAO_Export TAO_OutputCDR : public ACE_OutputCDR
 {
 public:
-  TAO_OutputCDR (const TAO_OutputCDR&rhs) = delete;
-  TAO_OutputCDR& operator= (const TAO_OutputCDR&) = delete;
+  TAO_OutputCDR (TAO_OutputCDR const&rhs) = delete;
+  TAO_OutputCDR& operator= (TAO_OutputCDR const&) = delete;
   TAO_OutputCDR (TAO_OutputCDR &&) = delete;
   TAO_OutputCDR &operator= (TAO_OutputCDR &&) = delete;
   /// For reading from a output CDR stream.

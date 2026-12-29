@@ -85,7 +85,7 @@ namespace ACE_OS
 
 #if defined (ACE_HAS_WCHAR)
   ACE_NAMESPACE_INLINE_FUNCTION
-  int lstat (const wchar_t *,
+  int lstat (wchar_t const *,
              ACE_stat *);
 #endif /* ACE_HAS_WCHAR */
 
@@ -95,7 +95,7 @@ namespace ACE_OS
 
 #if defined (ACE_HAS_WCHAR)
   ACE_NAMESPACE_INLINE_FUNCTION
-  int mkdir (const wchar_t *path,
+  int mkdir (wchar_t const *path,
              mode_t mode = ACE_DEFAULT_DIR_PERMS);
 #endif /* ACE_HAS_WCHAR */
 
@@ -108,7 +108,7 @@ namespace ACE_OS
 
 #if defined (ACE_HAS_WCHAR)
   ACE_NAMESPACE_INLINE_FUNCTION
-  int stat (const wchar_t *file, ACE_stat *);
+  int stat (wchar_t const *file, ACE_stat *);
 #endif /* ACE_HAS_WCHAR */
 
   ACE_NAMESPACE_INLINE_FUNCTION

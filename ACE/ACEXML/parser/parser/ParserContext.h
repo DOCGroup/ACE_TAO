@@ -54,8 +54,8 @@ public:
   virtual void setLocator(ACEXML_LocatorImpl* locator);
 
 private:
-  ACEXML_Parser_Context (const ACEXML_Parser_Context& src);
-  ACEXML_Parser_Context& operator= (const ACEXML_Parser_Context& src);
+  ACEXML_Parser_Context (ACEXML_Parser_Context const& src);
+  ACEXML_Parser_Context& operator= (ACEXML_Parser_Context const& src);
 
   /// Current input char stream.
   ACEXML_InputSource *instream_;

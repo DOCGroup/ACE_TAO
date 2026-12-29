@@ -17,7 +17,7 @@ run_main (int, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_2975_Regression_Test"));
 
-  int ret = 0;
+  int ret {};
 
   ACE_ARGV args;
   args.add (argv[0], true);

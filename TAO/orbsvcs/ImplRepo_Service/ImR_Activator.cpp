@@ -122,7 +122,7 @@ run_service_command (Activator_Options& opts)
   if (opts.service_command () == Activator_Options::SC_INSTALL ||
     opts.service_command () == Activator_Options::SC_INSTALL_NO_LOCATOR)
       {
-        const DWORD MAX_PATH_LENGTH = 4096;
+        DWORD const MAX_PATH_LENGTH = 4096;
         ACE_TCHAR pathname[MAX_PATH_LENGTH];
 
         DWORD length = ACE_TEXT_GetModuleFileName(0, pathname, MAX_PATH_LENGTH);

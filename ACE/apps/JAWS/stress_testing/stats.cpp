@@ -32,7 +32,7 @@ void Stats::print(char *message) {
 }
 
 
-int comp(const void *a, const void *b) {
+int comp(void const *a, void const *b) {
   Init_Fini_t *A = (Init_Fini_t *)a;
   Init_Fini_t *B = (Init_Fini_t *)b;
 

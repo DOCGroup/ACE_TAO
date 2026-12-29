@@ -90,7 +90,7 @@ join_object_group (CORBA::ORB_ptr orb, CosLoadBalancing::LoadManager_ptr lm, Por
   catch (CosNaming::NamingContext::NotFound const &)
     {
       // Object group not created.  Create one.
-      const char repository_id[] = "IDL:Test/Roundtrip:1.0";
+      char const repository_id[] = "IDL:Test/Roundtrip:1.0";
 
       PortableGroup::Criteria criteria (1);
       criteria.length (1);

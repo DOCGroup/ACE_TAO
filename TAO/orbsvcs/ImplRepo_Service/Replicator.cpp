@@ -59,7 +59,7 @@ UPN_i::register_replica
   seq_num = this->owner_.seq_num_;
 }
 
-Replicator::Replicator (Shared_Backing_Store &repo, const Options& opts)
+Replicator::Replicator (Shared_Backing_Store &repo, Options const& opts)
   : me_ (),
     peer_ (),
     seq_num_ (0),
@@ -338,7 +338,7 @@ Replicator::send_registration (char *&imr_ior)
                                     imr_ior,
                                     this->replica_seq_num_);
     }
-  catch (const ImplementationRepository::InvalidPeer& ip)
+  catch (ImplementationRepository::InvalidPeer const& ip)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
         ACE_TEXT("Error: Replicator::send_registration invalid ImR replica because %C\n"),

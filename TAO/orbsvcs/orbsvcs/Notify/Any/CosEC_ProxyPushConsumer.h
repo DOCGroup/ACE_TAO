@@ -36,6 +36,8 @@ class TAO_Notify_Serv_Export TAO_Notify_CosEC_ProxyPushConsumer
   friend class TAO_Notify_Builder;
 
 public:
+  TAO_Notify_CosEC_ProxyPushConsumer &operator= (TAO_Notify_CosEC_ProxyPushConsumer const &) = delete;
+  TAO_Notify_CosEC_ProxyPushConsumer &operator= (TAO_Notify_CosEC_ProxyPushConsumer &&) = delete;
   TAO_Notify_CosEC_ProxyPushConsumer ();
   ~TAO_Notify_CosEC_ProxyPushConsumer () override;
 
@@ -47,7 +49,7 @@ public:
 protected:
   ///= CosNotifyChannelAdmin::ProxyPushConsumer methods
 
-  void push (const CORBA::Any & data) override;
+  void push (CORBA::Any const & data) override;
 
   void connect_push_supplier (CosEventComm::PushSupplier_ptr push_supplier) override;
 

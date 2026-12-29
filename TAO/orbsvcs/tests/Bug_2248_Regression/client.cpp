@@ -14,12 +14,12 @@
 #include "ace/OS_NS_unistd.h"
 
 // Files which have the IOR
-const ACE_TCHAR *first_ior = 0;
-const ACE_TCHAR *first_key = 0;
-const ACE_TCHAR *second_ior = 0;
-const ACE_TCHAR *second_key = 0;
-const ACE_TCHAR *first_iogr_file = 0;
-const ACE_TCHAR *second_iogr_file = 0;
+ACE_TCHAR const *first_ior = 0;
+ACE_TCHAR const *first_key = 0;
+ACE_TCHAR const *second_ior = 0;
+ACE_TCHAR const *second_key = 0;
+ACE_TCHAR const *first_iogr_file = 0;
+ACE_TCHAR const *second_iogr_file = 0;
 
 int sleep_delay = 15; //seconds
 
@@ -235,7 +235,7 @@ Manager::set_properties (TAO_IOP::TAO_IOR_Manipulation_ptr iorm,
   ft_tag_component.component_version.minor = static_cast<CORBA::Octet> (0);
 
   // Domain id
-  const char *id = "iogr_testing";
+  char const *id = "iogr_testing";
   ft_tag_component.group_domain_id = id;
 
   // Object group id
@@ -270,7 +270,7 @@ Manager::run ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_ERROR_RETURN ((LM_DEBUG,
                          "Error in run\n"),

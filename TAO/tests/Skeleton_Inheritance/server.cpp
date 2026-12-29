@@ -4,7 +4,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("test.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -66,7 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      ::Skeleton_Inheritance::Interface_3_var if_3 =
+      ::Skeleton_Inheritance::Interface_3_var const if_3 =
         ::Skeleton_Inheritance::Interface_3::_narrow (object.in ());
 
       CORBA::String_var const ior = orb->object_to_string (if_3.in ());

@@ -27,6 +27,8 @@ private:
   ACE_SOCK_Stream logging_peer_;
 
 public:
+  Logging_Client &operator= (Logging_Client const &) = delete;
+  Logging_Client &operator= (Logging_Client &&) = delete;
   ACE_SOCK_Stream &peer () { return logging_peer_; }
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -74,7 +76,7 @@ public:
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   u_short const logger_port = argc > 1 ? ACE_OS::atoi (argv[1]) : 0;
-  const char *logger_host =
+  char const *logger_host =
     argc > 2 ? argv[2] : ACE_DEFAULT_SERVER_HOST;
   int result {};
 

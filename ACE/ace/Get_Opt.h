@@ -36,8 +36,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Get_Opt
 {
 public:
-  ACE_Get_Opt (const ACE_Get_Opt &) = delete;
-  ACE_Get_Opt &operator= (const ACE_Get_Opt &) = delete;
+  ACE_Get_Opt (ACE_Get_Opt const &) = delete;
+  ACE_Get_Opt &operator= (ACE_Get_Opt const &) = delete;
   ACE_Get_Opt (ACE_Get_Opt &&) = delete;
   ACE_Get_Opt &operator= (ACE_Get_Opt &&) = delete;
   /// Mutually exclusive ordering values.
@@ -176,7 +176,7 @@ public:
 
 #else
 private:
-  void ACE_Get_Opt_Init (const ACE_TCHAR *optstring);
+  void ACE_Get_Opt_Init (ACE_TCHAR const *optstring);
 public:
   ACE_Get_Opt (int argc,
                ACE_TCHAR **argv,

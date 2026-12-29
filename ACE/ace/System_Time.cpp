@@ -1,4 +1,5 @@
 #include "ace/System_Time.h"
+#include <iterator>
 #include "ace/MMAP_Memory_Pool.h"
 #include "ace/Malloc_T.h"
 #include "ace/Null_Mutex.h"
@@ -42,9 +43,7 @@ ACE_System_Time::ACE_System_Time (ACE_TCHAR const *poolname)
     }
   else
     {
-      ACE_OS::strsncpy (this->poolname_,
-                        poolname,
-                        (sizeof this->poolname_ / sizeof (ACE_TCHAR)));
+      ACE_OS::strsncpy (this->poolname_, poolname, (std::size (this->poolname_)));
     }
 
   ACE_NEW (this->shmem_,

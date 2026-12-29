@@ -37,10 +37,10 @@ static unsigned int __stdcall test_control (void *param);
 static unsigned int __stdcall peer_svc (void *peer_p);
 static unsigned int __stdcall run_test (void *test_p);
 
-static const char *format_errmsg (unsigned int errcode, const char *prefix);
+static char const *format_errmsg (unsigned int errcode, char const *prefix);
 
 // Logging information
-static const char *LogName = "acetao.log";
+static char const *LogName = "acetao.log";
 static HANDLE logf = INVALID_HANDLE_VALUE;
 
 BOOL APIENTRY DllMain( HANDLE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved)
@@ -71,7 +71,7 @@ public:
 
   HANDLE handle () { return this->thr_handle_; }
   int run ();
-  const char *start (const char *name);
+  char const *start (char const *name);
   bool status (int *exit_status);
   int wait ();
   void kill ();
@@ -108,7 +108,7 @@ private:
   int command ();
 
   // Send a reply string to the peer.
-  int reply (const char *msg);
+  int reply (char const *msg);
 
   SOCKET handle_;
   Test test_;
@@ -137,7 +137,7 @@ Peer::command ()
   // The protocol exchanges with the peer are execpted to be lock-step
   // request-reply command lines, so we can make assumptions about a complete
   // line being available to make life easier.
-  const int MAX_RECV = 1024;
+  int const MAX_RECV = 1024;
   char line[MAX_RECV], *p;
   p = &line[0];
   int count = 0, len = 0;
@@ -191,7 +191,7 @@ Peer::command ()
           return -1;
         }
       // start() pulls apart the rest of the command line...
-      const char *errmsg = this->test_.start (test);
+      char const *errmsg = this->test_.start (test);
       if (errmsg == nullptr)
         {
           this->reply ("OK\n");
@@ -243,7 +243,7 @@ Peer::command ()
           return -1;
         }
       struct _stat info;
-      const char *msg {};
+      char const *msg {};
       bool found = false;
       while (secs > 0)
         {
@@ -329,7 +329,7 @@ Peer::command ()
 }
 
 int
-Peer::reply (const char *msg)
+Peer::reply (char const *msg)
 {
   int len = (int)strlen (msg);    // size_t -> int
   return send (this->handle_, msg, len, 0) > 0 ? 0 : -1;
@@ -368,15 +368,15 @@ Test::run ()
   return 0;
 }
 
-const char *
-Test::start (const char *name)
+char const *
+Test::start (char const *name)
 {
   if (this->running_)
     {
       return "Already running\n";
     }
 
-  const char *msg {};
+  char const *msg {};
 
   // Reset test status to not inadvertantly report a previous test.
   this->status_ = -1;
@@ -595,10 +595,10 @@ run_test (void *test_p)
 }
 
 // Format a Windows system or Winsock error message given an error code.
-static const char *
-format_errmsg (unsigned int errcode, const char *prefix)
+static char const *
+format_errmsg (unsigned int errcode, char const *prefix)
 {
-  static const size_t errmsgsize = 1024;
+  static size_t const errmsgsize = 1024;
   static char errmsg[errmsgsize];
 
   sprintf (errmsg, "%s: ", prefix);

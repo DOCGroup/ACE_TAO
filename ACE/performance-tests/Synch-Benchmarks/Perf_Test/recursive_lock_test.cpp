@@ -8,6 +8,8 @@
 class ACE_Svc_Export Recursive_Lock_Test : public Benchmark_Performance
 {
 public:
+  Recursive_Lock_Test &operator= (Recursive_Lock_Test const &) = delete;
+  Recursive_Lock_Test &operator= (Recursive_Lock_Test &&) = delete;
   int svc () override;
 
 private:

@@ -15,13 +15,13 @@
 
 #if defined (ACE_HAS_THREADS)
 
-static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
+static char const ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
 
 // Global message count.
 static int message_count = 0;
 
 // Make the queue be capable of being *very* large.
-static const long max_queue = LONG_MAX;
+static long const max_queue = LONG_MAX;
 
 // The consumer dequeues a message from the ACE_Message_Queue, writes
 // the message to the stderr stream, and deletes the message.  The
@@ -38,7 +38,7 @@ consumer (void *args)
   // To suppress ghs warning about unused local variable
   // "cur_priority".
 
-  int local_count = 0;
+  int local_count {};
 
   // Keep looping, reading a message out of the queue, until we get a
   // message with a length == 0, which signals us to quit.

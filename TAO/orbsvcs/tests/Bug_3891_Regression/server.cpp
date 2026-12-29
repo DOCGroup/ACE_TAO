@@ -8,6 +8,9 @@
 
 class Hello : public virtual POA_Test::Hello
 {
+public:
+  Hello &operator= (Hello const &) = delete;
+  Hello &operator= (Hello &&) = delete;
 };
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

@@ -9,7 +9,7 @@
 #include <fstream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *output_file = ACE_TEXT ("MessengerConsumer.ready");
+ACE_TCHAR const *output_file = ACE_TEXT ("MessengerConsumer.ready");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -95,7 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Boolean allow_borrowing {};
 
       // Create the thread-pool.
-      RTCORBA::ThreadpoolId threadpool_id =
+      RTCORBA::ThreadpoolId const threadpool_id =
         rt_orb->create_threadpool_with_lanes (stacksize,
                 lanes,
                 allow_borrowing,

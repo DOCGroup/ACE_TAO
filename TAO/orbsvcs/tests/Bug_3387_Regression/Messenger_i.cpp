@@ -24,8 +24,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
 
   CosNotifyChannelAdmin::ChannelID id;
-  CosNotification::QoSProperties initial_qos;
-  CosNotification::AdminProperties initial_admin;
+  CosNotification::QoSProperties const initial_qos;
+  CosNotification::AdminProperties const initial_admin;
 
   CosNotifyChannelAdmin::EventChannel_var const ec = notify_factory->create_channel (initial_qos, initial_admin, id);
 

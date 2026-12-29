@@ -58,6 +58,9 @@ namespace ACE
       HQUERY query_ {};
       HCOUNTER counter_ {};
       PDH_STATUS status_;
+    public:
+      Windows_Monitor &operator= (Windows_Monitor const &) = delete;
+      Windows_Monitor &operator= (Windows_Monitor &&) = delete;
     };
   }
 }

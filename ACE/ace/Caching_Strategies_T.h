@@ -104,6 +104,8 @@ class ACE_Caching_Strategy_Adapter
   : public ACE_Caching_Strategy<ATTRIBUTES, CACHING_UTILITY>
 {
 public:
+  ACE_Caching_Strategy_Adapter &operator= (ACE_Caching_Strategy_Adapter const &) = delete;
+  ACE_Caching_Strategy_Adapter &operator= (ACE_Caching_Strategy_Adapter &&) = delete;
   ACE_Caching_Strategy_Adapter (IMPLEMENTATION *implementation = nullptr,
                                 bool delete_implementation = false);
   ~ACE_Caching_Strategy_Adapter () override;

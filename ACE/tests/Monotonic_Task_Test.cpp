@@ -267,7 +267,7 @@ run_main (int , ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Monotonic_Task_Test"));
 
-  int status = 0;
+  int status {};
 
 #  if defined (ACE_HAS_THREADS)
   MyTask my_task;

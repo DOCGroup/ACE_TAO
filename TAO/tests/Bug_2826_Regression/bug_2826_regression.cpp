@@ -8,6 +8,8 @@ namespace
 class Foo_i : public virtual POA_foo
 {
 public:
+  Foo_i &operator= (Foo_i const &) = delete;
+  Foo_i &operator= (Foo_i &&) = delete;
   void check () override
   {
     ACE_DEBUG ((LM_DEBUG, "(%P|%t) checking\n"));
@@ -90,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POA_var const fooPoa = rootPOA->create_POA ("FOO_POA", poaMgr.in (), policies);
 
-      for (CORBA::ULong i = 0; i < policies.length (); ++i)
+      for (CORBA::ULong i {}; i < policies.length (); ++i)
         {
           policies[i]->destroy ();
         }

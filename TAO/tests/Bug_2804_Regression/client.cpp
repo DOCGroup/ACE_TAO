@@ -13,7 +13,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -46,7 +46,7 @@ perform_invocation (Test::Hello_ptr hello,
 {
   // Execute more than once to help verify that mutable recursive
   // TypeCode state is managed correctly.
-  for (unsigned int n = 0; n < 2; ++n)
+  for (unsigned int n {}; n < 2; ++n)
     {
       CORBA::Any_var my_any =
         hello->get_any (the_any);
@@ -88,7 +88,7 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
   CORBA::Any the_any;
 
   // new variant
-  Test::NonRecursiveUnionWithStringStruct3 val3;
+  Test::NonRecursiveUnionWithStringStruct3 const val3 {};
   the_any <<= val3;
 
   ::perform_invocation<Test::NonRecursiveUnionWithStringStruct3> (hello,
@@ -105,6 +105,9 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
 template <typename T>
 struct Caller : public std::function<void(T)>
 {
+  Caller (Caller const &) = default;
+  Caller &operator= (Caller const &) = delete;
+  Caller &operator= (Caller &&) = delete;
   Caller (CORBA::ORB_ptr o, Test::Hello_ptr h)
     : orb (CORBA::ORB::_duplicate (o))
     , hello (Test::Hello::_duplicate (h))

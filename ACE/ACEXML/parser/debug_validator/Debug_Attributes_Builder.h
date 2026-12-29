@@ -42,7 +42,7 @@ public:
   /**
    * Set the attribute type.
    */
-  int setAttType (const ATT_TYPE type) override;
+  int setAttType (ATT_TYPE const type) override;
 
   /**
    * Insert an element for NOTATION or ENUMERATION type attribute.
@@ -52,7 +52,7 @@ public:
   /**
    * Set default attribute declaration.
    */
-  int setDefault (const DEFAULT_DECL def, ACEXML_Char const *value) override;
+  int setDefault (DEFAULT_DECL const def, ACEXML_Char const *value) override;
 
   /**
    * Check validity of the current attribute definition being built.

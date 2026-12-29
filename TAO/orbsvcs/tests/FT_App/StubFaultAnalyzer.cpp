@@ -16,7 +16,7 @@ StubFaultAnalyzer::StubFaultAnalyzer ()
 
 int StubFaultAnalyzer::parse_args (int argc, ACE_TCHAR * argv[])
 {
-  int optionError = 0;
+  int optionError {};
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:r:d:n:"));
   int c;
   while ((c = get_opts ()) != -1)
@@ -99,7 +99,7 @@ int StubFaultAnalyzer::parse_args (int argc, ACE_TCHAR * argv[])
  */
 int StubFaultAnalyzer::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
   //////////////////////////////////////////
   // resolve reference to detector factory
@@ -145,7 +145,7 @@ int StubFaultAnalyzer::init (CORBA::ORB_ptr orb)
     size_t replicaCount = this->replicaIORs.size();
     for(size_t nRep = 0; result == 0 && nRep < replicaCount; ++nRep)
     {
-      const char * iorName = this->replicaIORs[nRep];
+      char const * iorName = this->replicaIORs[nRep];
       CORBA::Object_var rep_obj = this->orb_->string_to_object(iorName);
       FT::PullMonitorable_var replica = FT::PullMonitorable::_narrow(rep_obj.in ());
       if (CORBA::is_nil(replica.in ()))
@@ -168,7 +168,7 @@ int StubFaultAnalyzer::init (CORBA::ORB_ptr orb)
         value <<= replica.in ();
         encoder.add(::FT::FT_MONITORABLE, value);
 
-        FT::FTDomainId domain_id = 0;
+        FT::FTDomainId domain_id {};
         value <<= domain_id;
         encoder.add(::FT::FT_DOMAIN_ID, value);
 
@@ -182,7 +182,7 @@ int StubFaultAnalyzer::init (CORBA::ORB_ptr orb)
         value <<= object_type;
         encoder.add(::FT::FT_TYPE_ID, value);
 
-        FT::ObjectGroupId group_id = 0;
+        FT::ObjectGroupId group_id {};
         value <<= group_id;
         encoder.add(::FT::FT_GROUP_ID, value);
 
@@ -247,7 +247,7 @@ int StubFaultAnalyzer::fini ()
 int StubFaultAnalyzer::idle(int & result)
 {
   ACE_UNUSED_ARG(result);
-  int quit = 0;
+  int quit {};
 
   if (this->replicas_.size() == this->faultConsumer_.notifications())
   {

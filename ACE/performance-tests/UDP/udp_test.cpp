@@ -28,8 +28,8 @@ static constexpr u_short DEFPORT = 5050;
 static constexpr int MAXPKTSZ = 65536;
 static constexpr int DEFPKTSZ = 64;
 static constexpr int DEFITERATIONS = 1000;
-static const int DEFINTERVAL = 1000; // 1000 usecs.
-static const int DEFWINDOWSZ = 10; // 10 microsecond.
+static int const DEFINTERVAL = 1000; // 1000 usecs.
+static int const DEFWINDOWSZ = 10; // 10 microsecond.
 static char SendBuf[MAXPKTSZ];
 static char RxBuf[MAXPKTSZ];
 static ACE_TCHAR **cmd {};

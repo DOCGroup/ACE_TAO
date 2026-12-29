@@ -176,7 +176,7 @@ struct StrSeq_Converter
   {
   }
 
-  void operator () (const std::string &str)
+  void operator () (std::string const &str)
   {
     this->seq_[pos_++] = str.c_str ();
   }
@@ -198,7 +198,7 @@ struct Stock_Publisher
     sn_->names (stocks);
   }
 
-  void operator () (const StockDistributor_i::CookieMap::value_type &item)
+  void operator () (StockDistributor_i::CookieMap::value_type const &item)
   {
     try
       {

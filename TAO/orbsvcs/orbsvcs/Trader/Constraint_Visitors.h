@@ -214,8 +214,8 @@ private:
 class TAO_Trading_Serv_Export TAO_Constraint_Evaluator : public TAO_Constraint_Visitor
 {
 public:
-  TAO_Constraint_Evaluator (const TAO_Constraint_Evaluator&) = delete;
-  TAO_Constraint_Evaluator& operator= (const TAO_Constraint_Evaluator&) = delete;
+  TAO_Constraint_Evaluator (TAO_Constraint_Evaluator const&) = delete;
+  TAO_Constraint_Evaluator& operator= (TAO_Constraint_Evaluator const&) = delete;
   TAO_Constraint_Evaluator (TAO_Constraint_Evaluator&&) = delete;
   TAO_Constraint_Evaluator& operator= (TAO_Constraint_Evaluator&&) = delete;
   TAO_Constraint_Evaluator ();

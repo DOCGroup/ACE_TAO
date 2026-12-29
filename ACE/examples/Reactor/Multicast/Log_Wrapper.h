@@ -35,7 +35,7 @@ public:
   };
   /// @}
 
-  int open (const int port, char const* mcast_addr);
+  int open (int const port, char const* mcast_addr);
   // Subscribe to a given UDP multicast group
 
   /// Sends a string to the logger.

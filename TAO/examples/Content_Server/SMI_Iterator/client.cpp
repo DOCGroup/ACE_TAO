@@ -202,7 +202,7 @@ int external_viewer (char const *content_type,
 
   if (ACE_OS::strcasecmp (content_type, "text/html") == 0)
     {
-      const char lynx[] = "lynx";
+      char const lynx[] = "lynx";
       if (length <= sizeof (lynx))
         return -1;
       else
@@ -211,7 +211,7 @@ int external_viewer (char const *content_type,
   else if (ACE_OS::strcasecmp (content_type,
                                "text/plain") == 0)
     {
-      const char more[] = "more";
+      char const more[] = "more";
       if (length <= sizeof (more))
         return -1;
       else
@@ -220,7 +220,7 @@ int external_viewer (char const *content_type,
   else if (ACE_OS::strcasecmp (content_type,
                                "application/postscript") == 0)
     {
-      const char ghostview[] = "ghostview";
+      char const ghostview[] = "ghostview";
       if (length <= sizeof (ghostview))
         return -1;
       else
@@ -229,7 +229,7 @@ int external_viewer (char const *content_type,
   else if (ACE_OS::strcasecmp (content_type,
                                "application/pdf") == 0)
     {
-      const char acroread[] = "acroread";
+      char const acroread[] = "acroread";
       if (length <= sizeof (acroread))
         return -1;
       else
@@ -244,7 +244,7 @@ int external_viewer (char const *content_type,
            || ACE_OS::strcasecmp (content_type,
                                   "image/png") == 0)
     {
-      const char xv[] = "xv";
+      char const xv[] = "xv";
       if (length <= sizeof (xv))
         return -1;
       else

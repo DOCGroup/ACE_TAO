@@ -11,7 +11,7 @@
 #define HELLO_CALL_NUMBER       100
 
 const ACE_TCHAR *uipmc_url = 0;
-const ACE_TCHAR *client_uipmc_url = 0;
+ACE_TCHAR const *client_uipmc_url = 0;
 
 void
 test_sleep (int microsec)
@@ -25,7 +25,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("u:c:"));
-  const unsigned char full_success = 0x03;
+  unsigned char const full_success = 0x03;
   unsigned char success = 0;
 
   do

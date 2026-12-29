@@ -32,7 +32,7 @@ Server_Peer::callme (Test::Peer_ptr callback, CORBA::ULong max_depth, Test::Payl
     {
       callback->crash ();
     }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
     {
     }
 
@@ -40,7 +40,7 @@ Server_Peer::callme (Test::Peer_ptr callback, CORBA::ULong max_depth, Test::Payl
   }
   else if (max_depth > 0)
   {
-    Test::Peer_var me = this->_this ();
+    Test::Peer_var const me = this->_this ();
 
     Test::Payload extra_data (this->payload_size_);
     extra_data.length (this->payload_size_);

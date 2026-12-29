@@ -118,7 +118,7 @@ Child::test ()
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("testing base exception\n")));
 
-  std::unique_ptr<Base> base_excep (new Base ());
+  std::unique_ptr<Base> base_excep = std::make_unique<Base> ();
   try
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("throwing base exception\n")));
@@ -129,7 +129,7 @@ Child::test ()
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("caught base\n")));
   }
 
-  std::unique_ptr<Derived> derived_excep (new Derived ());
+  std::unique_ptr<Derived> derived_excep = std::make_unique<Derived> ();
   try
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("throwing derived exception\n")));
@@ -140,7 +140,7 @@ Child::test ()
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("caught derived\n")));
   }
 
-  std::unique_ptr<Derived> derived_excep_base (new Derived ());
+  std::unique_ptr<Derived> derived_excep_base = std::make_unique<Derived> ();
   try
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("throwing derived exception\n")));

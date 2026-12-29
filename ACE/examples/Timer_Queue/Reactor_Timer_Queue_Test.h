@@ -141,6 +141,8 @@ private:
 class Reactor_Timer_Handler : public ACE_Event_Handler
 {
 public:
+  Reactor_Timer_Handler &operator= (Reactor_Timer_Handler const &) = delete;
+  Reactor_Timer_Handler &operator= (Reactor_Timer_Handler &&) = delete;
   /// Hook method that is called by the reactor when a timer expires.
   /// It prints the timer ID and the time it expired.
   int handle_timeout (ACE_Time_Value const &tv,

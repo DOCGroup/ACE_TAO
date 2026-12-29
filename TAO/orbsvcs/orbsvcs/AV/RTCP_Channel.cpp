@@ -62,7 +62,7 @@ RTCP_Channel_In::updateStatistics(RTP_Packet* dataPkt)
   // Get the current time.
   current_time = ACE_OS::gettimeofday ();
 
-  unsigned int samples_per_sec;
+  unsigned int samples_per_sec {};
   double samples_per_usec;
 
 

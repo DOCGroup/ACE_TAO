@@ -9,6 +9,8 @@ class ORB_Initializer : public virtual PortableInterceptor::ORBInitializer,
                         public virtual ::CORBA::LocalObject
 {
 public:
+  ORB_Initializer & operator = (ORB_Initializer const &) = delete;
+  ORB_Initializer & operator = (ORB_Initializer &&) = delete;
   void
   pre_init (PortableInterceptor::ORBInitInfo_ptr) override
   {

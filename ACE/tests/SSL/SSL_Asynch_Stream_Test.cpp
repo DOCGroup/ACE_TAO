@@ -54,7 +54,7 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-  void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result) override;
+  void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result) override;
 
 private:
   size_t                  msgs_sent_;
@@ -76,7 +76,7 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-  void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result) override;
+  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
 
 private:
   size_t                  msgs_rcvd_;
@@ -88,7 +88,7 @@ class Server_Acceptor : public ACE_Event_Handler
 {
 public:
   //FUZZ: disable check_for_lack_ACE_OS
-  int open (const ACE_INET_Addr &listen_addr);
+  int open (ACE_INET_Addr const &listen_addr);
   //FUZZ: enable check_for_lack_ACE_OS
 
   // Get the I/O handle.
@@ -107,7 +107,7 @@ private:
 // Accepting end point.  This is actually "localhost:10010", but some
 // platform couldn't resolve the name so we use the IP address
 // directly here.
-static const ACE_TCHAR *rendezvous = \
+static ACE_TCHAR const *rendezvous = \
   ACE_DEFAULT_SERVER_HOST ACE_TEXT (":") ACE_DEFAULT_SERVER_PORT_STR;
 
 // Total number of proactor threads.
@@ -123,7 +123,7 @@ static size_t cli_req_no = ACE_MAX_THREADS;
 static int req_delay = 0;
 
 // This is the string sent from client to server.
-static const char *test_string = "SSL_Asynch_Stream_Test!";
+static char const *test_string = "SSL_Asynch_Stream_Test!";
 
 // Function to remove signals from the signal mask.
 static int
@@ -255,7 +255,7 @@ Client_Handler::open (ACE_HANDLE handle)
 
 void
 Client_Handler::handle_write_stream
-  (const ACE_Asynch_Write_Stream::Result &result)
+  (ACE_Asynch_Write_Stream::Result const &result)
 {
   if (!result.success ())
     {
@@ -358,7 +358,7 @@ Server_Handler::open (ACE_HANDLE handle)
 
 void
 Server_Handler::handle_read_stream
-  (const ACE_Asynch_Read_Stream::Result &result)
+  (ACE_Asynch_Read_Stream::Result const &result)
 {
   if (!result.success ())
     {
@@ -421,7 +421,7 @@ Server_Handler::handle_read_stream
 }
 
 int
-Server_Acceptor::open (const ACE_INET_Addr &listen_addr)
+Server_Acceptor::open (ACE_INET_Addr const &listen_addr)
 {
   if (this->acceptor_.open (listen_addr) == -1)
     {

@@ -51,7 +51,7 @@ Receiver_Callback::Receiver_Callback ()
 }
 
 void
-Receiver_Callback::flowname (const char* flow_name)
+Receiver_Callback::flowname (char const* flow_name)
 {
   this->flowname_ = flow_name;
 

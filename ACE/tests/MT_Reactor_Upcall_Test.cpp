@@ -27,7 +27,7 @@ int number_of_event_loop_threads = 3;
 int number_of_messages = 10;
 int sleep_time_in_msec = 100;
 int lock_upcall = 1;
-static const char *message = "Hello there!";
+static char const *message = "Hello there!";
 
 class Guard
 {

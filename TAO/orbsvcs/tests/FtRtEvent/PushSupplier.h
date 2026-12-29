@@ -49,7 +49,7 @@ private:
   CORBA::ULong seq_no_ {};
   ReactorTask reactor_task_;
   RtecEventChannelAdmin::ProxyPushConsumer_var consumer_ {};
-  PushSupplier_impl(const PushSupplier_impl&);
-  bool operator==(const PushSupplier_impl&);
+  PushSupplier_impl(PushSupplier_impl const&);
+  bool operator==(PushSupplier_impl const&);
 };
 #endif

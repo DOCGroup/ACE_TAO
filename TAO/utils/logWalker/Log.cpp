@@ -26,7 +26,7 @@ Log::Log (Session &session)
 }
 
 bool
-Log::process_file (const ACE_TCHAR *filename, const char *alias)
+Log::process_file (ACE_TCHAR const *filename, char const *alias)
 {
   ACE_DEBUG ((LM_DEBUG,"Processing log file %C\n",
               filename));
@@ -217,7 +217,7 @@ Log::handle_msg_octets ()
       if (inv != nullptr)
         {
           size_t len {};
-          const char *oid = this->dump_target_->target_oid(len);
+          char const *oid = this->dump_target_->target_oid(len);
           if (oid != nullptr)
           {
             inv->set_target (oid, len);
@@ -576,7 +576,7 @@ Log::parse_cleanup_queue_i ()
         }
       inv->set_octets (mtype == 0, target);
       size_t len {};
-      const char *oid = target->target_oid(len);
+      char const *oid = target->target_oid(len);
       if (mtype == 0 && len > 0)
       {
         inv->set_target (oid, len);
@@ -700,7 +700,7 @@ Log::parse_handler_open_i (bool is_ssl)
 
   pp->ssl (is_ssl);
 
-  const ACE_CString &local_addr = this->thr_->pending_local_addr();
+  ACE_CString const &local_addr = this->thr_->pending_local_addr();
   if (local_addr.length() > 0 )
     {
       // ACE_DEBUG ((LM_DEBUG,"%d: handler_open: local addr = %s, pp is server = %d\n",
@@ -1014,7 +1014,7 @@ Log::parse_notify_object_i ()
 void
 Log::get_timestamp ()
 {
-  const char *time_tok = ACE_OS::strchr (this->line_,'@');
+  char const *time_tok = ACE_OS::strchr (this->line_,'@');
   size_t len = static_cast<size_t> (time_tok - this->line_);
 
   if (time_tok != 0 && len < 28 )

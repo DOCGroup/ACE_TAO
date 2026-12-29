@@ -8,7 +8,7 @@
 #include "tao/debug.h"
 
 void
-show_tp_config (const ACE_CString &name, const TAO_DTP_Definition &entry)
+show_tp_config (ACE_CString const &name, TAO_DTP_Definition const &entry)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Config set for %C:\n"), name.c_str()));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  Initial threads: %d:\n"), entry.init_threads_));
@@ -58,7 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Now iterate through the repository and attempt to find sample POA configurations
 
-  const ACE_TCHAR *poa_list [] =
+  ACE_TCHAR const *poa_list [] =
     { ACE_TEXT ("MyPOA"),  // should find this one
       ACE_TEXT ("POA2"),  // shouldn't find this one
       ACE_TEXT ("MyPOA3"),  // should find this one

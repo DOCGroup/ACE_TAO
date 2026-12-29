@@ -13,7 +13,7 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-typedef const struct strbuf *ACE_STRBUF_TYPE;
+typedef struct strbuf const *ACE_STRBUF_TYPE;
 
 ACE_INLINE
 ACE_Str_Buf::ACE_Str_Buf (void *b, int l, int max)
@@ -138,8 +138,8 @@ ACE_OS::isastream (ACE_HANDLE handle)
 }
 
 ACE_INLINE int
-ACE_OS::putmsg (ACE_HANDLE handle, const struct strbuf *ctl,
-                const struct strbuf *data, int flags)
+ACE_OS::putmsg (ACE_HANDLE handle, struct strbuf const *ctl,
+                struct strbuf const *data, int flags)
 {
   ACE_OS_TRACE ("ACE_OS::putmsg");
 #if defined (ACE_HAS_STREAM_PIPES)
@@ -167,7 +167,7 @@ ACE_OS::putmsg (ACE_HANDLE handle, const struct strbuf *ctl,
     {
       // This is the hard case.
       char *buf;
-      const auto alloc {static_cast<unsigned int> (ctl->len) + static_cast<unsigned int> (data->len)};
+      unsigned int const alloc {static_cast<unsigned int> (ctl->len) + static_cast<unsigned int> (data->len)};
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_ALLOCATOR_RETURN (buf, static_cast<char*> (ACE_Allocator::instance ()->malloc (alloc)), -1);
 #else
@@ -189,8 +189,8 @@ ACE_OS::putmsg (ACE_HANDLE handle, const struct strbuf *ctl,
 
 ACE_INLINE int
 ACE_OS::putpmsg (ACE_HANDLE handle,
-                 const struct strbuf *ctl,
-                 const struct strbuf *data,
+                 struct strbuf const *ctl,
+                 struct strbuf const *data,
                  int band,
                  int flags)
 {

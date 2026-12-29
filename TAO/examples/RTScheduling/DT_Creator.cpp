@@ -15,8 +15,8 @@ DT_Creator::dt_task_init (ACE_Arg_Shifter& arg_shifter)
 {
   static int dt_index = 0;
   time_t start_time = 0;
-  int load = 0;
-  int iter = 0;
+  int load {};
+  int iter {};
   int importance = 0;
   char *job_name {};
   int dist = 0;

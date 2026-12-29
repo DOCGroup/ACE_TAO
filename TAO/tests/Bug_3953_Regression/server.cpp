@@ -9,7 +9,7 @@
 static int quiet {};
 // The test is quiet...
 
-static const ACE_TCHAR *ior_file = ACE_TEXT ("test.ior");
+static ACE_TCHAR const *ior_file = ACE_TEXT ("test.ior");
 // File of file to which the ior is written
 
 static int number_of_threads = 1;

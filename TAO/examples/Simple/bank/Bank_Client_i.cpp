@@ -73,7 +73,7 @@ Bank_Client_i::check_accounts ()
 void
 Bank_Client_i::test_for_same_name ()
 {
-  const char *name = "Name";
+  char const *name = "Name";
   constexpr CORBA::Float initial_bal = 0.00;
 
   Bank::Account_var acct_id1 = client_->open (name,
@@ -91,8 +91,8 @@ Bank_Client_i::test_for_same_name ()
 void
 Bank_Client_i::test_for_different_name ()
 {
-  const char *name1 = "Name1";
-  const char *name2 = "Name2";
+  char const *name1 = "Name1";
+  char const *name2 = "Name2";
 
   constexpr CORBA::Float initial_bal = 0.0;
 
@@ -113,7 +113,7 @@ void
 Bank_Client_i::test_for_overdraft ()
 {
   constexpr CORBA::Float initial_bal = 100.0;
-  const char *name = "Name";
+  char const *name = "Name";
   Bank::Account_var acct_id = client_->open (name, initial_bal);
   acct_id->deposit (100.00);
 

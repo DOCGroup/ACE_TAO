@@ -59,7 +59,7 @@ namespace ACE
           return;
         }
 
-      struct ifaddrs *ifa, *ifap;
+      struct ifaddrs *ifa {}, *ifap {};
 
       if (getifaddrs (&ifap) < 0)
         {
@@ -80,14 +80,14 @@ namespace ACE
           p = ifa->ifa_name;
 
 #if defined (__OpenBSD__)
-          struct ifreq ifdr;
+          struct ifreq ifdr {};
 #else
-          struct ifdatareq ifdr;
+          struct ifdatareq ifdr {};
 #endif
           memset (&ifdr, 0, sizeof (ifdr));
 
 #if defined (__OpenBSD__)
-          struct if_data if_data;
+          struct if_data if_data {};
           ifdr.ifr_data = reinterpret_cast<caddr_t> (&if_data);
           strncpy (ifdr.ifr_name, ifa->ifa_name, IFNAMSIZ-1);
 #else

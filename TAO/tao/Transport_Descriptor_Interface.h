@@ -40,6 +40,8 @@ class TAO_Endpoint;
 class TAO_Export TAO_Transport_Descriptor_Interface
 {
 public:
+  TAO_Transport_Descriptor_Interface &operator= (TAO_Transport_Descriptor_Interface const &) = delete;
+  TAO_Transport_Descriptor_Interface &operator= (TAO_Transport_Descriptor_Interface &&) = delete;
   virtual ~TAO_Transport_Descriptor_Interface ();
 
   /// This call allocates and copies the contents of this class and

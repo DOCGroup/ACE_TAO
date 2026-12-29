@@ -20,10 +20,10 @@ static constexpr u_long INDENTATION_LEVEL = 3;
 // Prototypes
 static int print_naming_context (ACE_Registry::Naming_Context &naming_context,
                                  u_long indentation);
-static void print_object (const ACE_TString &name,
+static void print_object (ACE_TString const &name,
                           u_long indentation);
 static void print_context (ACE_Registry::Naming_Context &parent,
-                           const ACE_TString &name,
+                           ACE_TString const &name,
                            u_long indentation);
 static void indent (u_long indentation);
 
@@ -93,7 +93,7 @@ print_naming_context (ACE_Registry::Naming_Context &naming_context,
 
 // Print an object with <name>
 static void
-print_object (const ACE_TString &name,
+print_object (ACE_TString const &name,
               u_long indentation)
 {
   // Set indentation
@@ -104,7 +104,7 @@ print_object (const ACE_TString &name,
 // Print an context with <name> and <parent>
 static void
 print_context (ACE_Registry::Naming_Context &parent,
-               const ACE_TString &name,
+               ACE_TString const &name,
                u_long indentation)
 {
   // Set indentation

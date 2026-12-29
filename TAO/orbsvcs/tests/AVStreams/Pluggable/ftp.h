@@ -106,12 +106,12 @@ private:
   ACE_TCHAR **argv_;
 
   /// File from which data is read.
-  const char *filename_;
+  char const *filename_;
 
   /// Address of the ftp client host machine or a multicast address - Default is
   /// UDP multicast addess
-  const char *address_;
-  const char *peer_addr_str_;
+  char const *address_;
+  char const *peer_addr_str_;
 
   /// The Naming Service client.
   TAO_Naming_Client my_naming_client_;

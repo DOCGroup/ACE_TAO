@@ -94,7 +94,7 @@ struct Timer_Queues
   ACE_Timer_Queue *queue_;
   // Pointer to the subclass of <ACE_Timer_Queue> that we're testing.
 
-  const char *name_;
+  char const *name_;
   // Name of the Queue that we're testing.
 };
 

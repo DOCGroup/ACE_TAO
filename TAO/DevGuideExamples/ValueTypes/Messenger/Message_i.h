@@ -48,6 +48,8 @@ class MessageFactory
   : public virtual CORBA::ValueFactoryBase
 {
 public:
+  MessageFactory &operator= (MessageFactory const &) = delete;
+  MessageFactory &operator= (MessageFactory &&) = delete;
   static void register_new_factory (CORBA::ORB &orb);
 
 private:

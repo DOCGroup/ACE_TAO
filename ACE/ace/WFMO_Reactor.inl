@@ -704,7 +704,7 @@ ACE_INLINE int
 ACE_WFMO_Reactor::suspend_handlers ()
 {
   bool error = false;
-  int result = 0;
+  int result {};
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, this->lock_, -1);
 
   // First suspend all current handles
@@ -726,7 +726,7 @@ ACE_WFMO_Reactor::suspend_handlers ()
     }
 
   // Then suspend all to_be_added_handles
-  for (size_t i = 0;
+  for (size_t i {};
        i < this->handler_rep_.handles_to_be_added_ && !error;
        ++i)
     {
@@ -804,11 +804,11 @@ ACE_INLINE int
 ACE_WFMO_Reactor::resume_handlers ()
 {
   bool error = false;
-  int result = 0;
+  int result {};
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, this->lock_, -1);
 
   bool changes_required = false;
-  for (size_t i = 0;
+  for (size_t i {};
        i < this->handler_rep_.suspended_handles_ && !error;
        ++i)
     {
@@ -822,7 +822,7 @@ ACE_WFMO_Reactor::resume_handlers ()
     }
 
   // Then resume all to_be_added_handles
-  for (size_t i = 0;
+  for (size_t i {};
         i < this->handler_rep_.handles_to_be_added_ && !error;
         ++i)
     {
@@ -995,7 +995,7 @@ ACE_WFMO_Reactor::register_handler (ACE_Sig_Set const &sigset,
                                     ACE_Event_Handler *new_sh,
                                     ACE_Sig_Action *new_disp)
 {
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)
@@ -1028,7 +1028,7 @@ ACE_WFMO_Reactor::remove_handler (int signum,
 ACE_INLINE int
 ACE_WFMO_Reactor::remove_handler (ACE_Sig_Set const &sigset)
 {
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)

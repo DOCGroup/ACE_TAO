@@ -56,10 +56,10 @@ public:
   int remove_simple_member ();
 
   /// register the basic servants with the object group.
-  int register_basic_servant (Basic *servant, const char *loc);
+  int register_basic_servant (Basic *servant, char const *loc);
 
   /// register the simple servants with the object group.
-  int register_simple_servant (Simple *servant, const char *loc);
+  int register_simple_servant (Simple *servant, char const *loc);
 
   /// for servants to register to the initialised ORB.
   CORBA::ORB_ptr orb ();

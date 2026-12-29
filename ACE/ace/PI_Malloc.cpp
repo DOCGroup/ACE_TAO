@@ -116,7 +116,7 @@ ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node (char const *name,
   }
 }
 
-ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node (const ACE_Name_Node &)
+ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node (ACE_Name_Node const &)
 {
   ACE_TRACE ("ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node");
   ACE_ASSERT (0); // not implemented!
@@ -147,12 +147,12 @@ ACE_PI_Control_Block::ACE_Name_Node::dump () const
   ACE_TRACE ("ACE_PI_Control_Block::ACE_Name_Node::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT("pointer = %x"), (const char *) this->pointer_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT("pointer = %x"), (char const *) this->pointer_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT("\nnext_ = %x"), (ACE_Name_Node *) this->next_));
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT("\nname_ = (%x, %s)"),
-              (const char *) this->name_,
-              (const char *) this->name_));
+              (char const *) this->name_,
+              (char const *) this->name_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT("\n")));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */

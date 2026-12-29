@@ -103,7 +103,7 @@ ACE_SOCK_SEQPACK_Acceptor::accept (ACE_SOCK_SEQPACK_Association &new_association
 {
   ACE_TRACE ("ACE_SOCK_SEQPACK_Acceptor::accept");
 
-  int in_blocking_mode = 0;
+  int in_blocking_mode {};
   if (this->shared_accept_start (timeout,
                                  restart,
                                  in_blocking_mode) == -1)
@@ -116,7 +116,7 @@ ACE_SOCK_SEQPACK_Acceptor::accept (ACE_SOCK_SEQPACK_Association &new_association
       // pointer if we want to ignore the client's address.
       int *len_ptr {};
       sockaddr *addr {};
-      int len = 0;
+      int len {};
 
       if (remote_addr != nullptr)
         {
@@ -163,7 +163,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Addr const &local_sap,
                                 int backlog)
 {
   ACE_TRACE ("ACE_SOCK_SEQPACK_Acceptor::shared_open");
-  int error = 0;
+  int error {};
 
 #if defined (ACE_HAS_IPV6)
   ACE_ASSERT (protocol_family == PF_INET || protocol_family == PF_INET6);
@@ -253,7 +253,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
                                         int backlog)
 {
   ACE_TRACE ("ACE_SOCK_SEQPACK_Acceptor::shared_open");
-  int error = 0;
+  int error {};
 
   // TODO: Add multi-address support to IPV6
 #if defined (ACE_HAS_IPV6)
@@ -395,7 +395,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
                 }
 
                 // copy only the sockaddrs that we need to bindx
-                for (size_t i = 0; i < num_addresses - 1; ++i)
+                for (size_t i {}; i < num_addresses - 1; ++i)
                 {
                   ACE_OS::memcpy(&(local_sockaddr[i]), &(local_inet_addrs[i + 1]), sizeof(sockaddr_in));
                 }

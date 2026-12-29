@@ -68,8 +68,8 @@ private:
                   CORBA::ULong level);
 
   /// helper function for check_validity
-  CORBA::Boolean deep_check (const Param_Test::Recursive_Struct &in_struct,
-                             const Param_Test::Recursive_Struct &test_struct);
+  CORBA::Boolean deep_check (Param_Test::Recursive_Struct const &in_struct,
+                             Param_Test::Recursive_Struct const &test_struct);
 };
 
 #endif /* PARAM_TEST_RECURSIVE_STRUCT_H */

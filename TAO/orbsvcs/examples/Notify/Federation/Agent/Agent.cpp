@@ -247,15 +247,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Create the channel.
     //
-    QoSProperties qosp;
-    AdminProperties ap;
-    ChannelID id;
+    QoSProperties qosp {};
+    AdminProperties ap {};
+    ChannelID id {};
 
     EventChannel_var channel (factory->create_channel (qosp, ap, id));
 
     // Find which space craft we are on.
     //
-    ACE_INET_Addr addr;
+    ACE_INET_Addr addr {};
     ACE_TCHAR const *space_craft_name = 0;
 
     if (argc < 3)

@@ -26,6 +26,8 @@ extern Test_Export int test_variable;
 class Test_Export test_class
 {
 public:
+  test_class &operator= (test_class const &) = delete;
+  test_class &operator= (test_class &&) = delete;
   int method ();
 };
 

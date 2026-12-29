@@ -58,7 +58,7 @@ ACE_Thread::spawn_n (ACE_thread_t thread_ids[],
                      char const *thr_name[])
 {
   ACE_TRACE ("ACE_Thread::spawn_n");
-  size_t i = 0;
+  size_t i {};
 
   for (i = 0; i < n; ++i)
     {

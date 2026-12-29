@@ -32,7 +32,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::Object_var obj = naming_context->resolve(name);
 
-    CosNotifyChannelAdmin::EventChannelFactory_var notify_factory =
+    CosNotifyChannelAdmin::EventChannelFactory_var const notify_factory =
       CosNotifyChannelAdmin::EventChannelFactory::_narrow(obj.in());
 
     if (CORBA::is_nil(notify_factory.in())) {
@@ -56,7 +56,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
       CosNotifyChannelAdmin::AND_OP;
 
-    CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
+    CosNotifyChannelAdmin::ConsumerAdmin_var const consumer_admin =
       ec->new_for_consumers(ifgop,
                             adminid);
 
@@ -114,15 +114,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       servant->_this();
     */
 
-    PortableServer::ObjectId_var oid = poa->activate_object(servant.in());
-    CORBA::Object_var consumer_obj = poa->id_to_reference(oid.in());
-    CosNotifyComm::StructuredPushConsumer_var consumer =
+    PortableServer::ObjectId_var const oid = poa->activate_object (servant.in ());
+    CORBA::Object_var const consumer_obj = poa->id_to_reference (oid.in ());
+    CosNotifyComm::StructuredPushConsumer_var const consumer =
       CosNotifyComm::StructuredPushConsumer::_narrow(consumer_obj.in());
 
 
     CosNotifyChannelAdmin::ProxyID consumeradmin_proxy_id;
 
-    CosNotifyChannelAdmin::ProxySupplier_var proxy_supplier =
+    CosNotifyChannelAdmin::ProxySupplier_var const proxy_supplier =
       consumer_admin->obtain_notification_push_supplier(
                                    CosNotifyChannelAdmin::STRUCTURED_EVENT,
                                    consumeradmin_proxy_id);
@@ -140,14 +140,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     supplier_proxy->connect_structured_push_consumer(consumer.in());
 
-    PortableServer::POAManager_var poa_manager = poa->the_POAManager();
+    PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
 
     poa_manager->activate();
 
     orb->run();
     orb->destroy ();
    }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << ex << std::endl;
     return 1;
   }

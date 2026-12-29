@@ -31,7 +31,7 @@ public:
   Stock_Database (u_int rate = 1);
 
   /// @param file The name of a file to read initial stocks and values from.
-  Stock_Database (const char *file, u_int rate = 1);
+  Stock_Database (char const *file, u_int rate = 1);
 
   using Init_Map = std::map<std::string, unsigned int>;
 
@@ -56,7 +56,7 @@ public:
    * Removes a callback from the notification queue.
    * @returns false if the provided cookie is not found.
    */
-  bool remove_callback (const Cookie &);
+  bool remove_callback (Cookie const &);
 
   /// Raised if an invalid stock name is requested.
   class Invalid_Stock {};
@@ -83,7 +83,7 @@ public:
    * @param name The name of the stock.
    * @return A StockInfo object.
    */
-  StockInfo get_stock_info (const char *name);
+  StockInfo get_stock_info (char const *name);
 
   /**
    * This function is used to calculate the new high, low and last values

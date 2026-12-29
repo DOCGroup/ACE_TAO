@@ -42,7 +42,7 @@ run_main (int, ACE_TCHAR *[])
 
   ACE_START_TEST (ACE_TEXT ("Object_Manager_Test"));
 
-  u_int errors = 0;
+  u_int errors {};
 
   // If hook1 never gets called, this will show up as a memory leak.
   ACE_NEW_RETURN (ip,

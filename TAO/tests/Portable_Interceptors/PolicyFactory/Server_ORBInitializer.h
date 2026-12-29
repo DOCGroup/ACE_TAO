@@ -37,6 +37,8 @@ class Server_ORBInitializer
     public virtual ::CORBA::LocalObject
 {
 public:
+  Server_ORBInitializer &operator= (Server_ORBInitializer const &) = delete;
+  Server_ORBInitializer &operator= (Server_ORBInitializer &&) = delete;
   /**
    * @name Methods Required by the ORBInitializer Interface
    *

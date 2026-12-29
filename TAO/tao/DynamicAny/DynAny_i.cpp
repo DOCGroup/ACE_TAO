@@ -427,7 +427,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
         CORBA::ULong const bound =
           unaliased_tc->length ();
 
-        char const* rhs_v, *lhs_v;
+        char const* rhs_v {}, *lhs_v {};
         CORBA::Boolean rstatus, lstatus;
 
         if (bound == 0)
@@ -460,7 +460,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
         CORBA::ULong const bound = unaliased_tc->length ();
 
-        CORBA::WChar const* rhs_v, *lhs_v;
+        CORBA::WChar const* rhs_v {}, *lhs_v {};
         CORBA::Boolean rstatus, lstatus;
 
         if (bound == 0)

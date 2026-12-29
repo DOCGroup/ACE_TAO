@@ -72,7 +72,7 @@ TAO_WstringDef_i::bound ()
 CORBA::ULong
 TAO_WstringDef_i::bound_i ()
 {
-  u_int retval = 0;
+  u_int retval {};
   this->repo_->config ()->get_integer_value (this->section_key_,
                                              ACE_TEXT("bound"),
                                              retval);

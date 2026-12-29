@@ -30,6 +30,8 @@ class Push_Iterator_Factory_i :
   virtual public POA_Web_Server::Iterator_Factory
 {
 public:
+  Push_Iterator_Factory_i& operator= (Push_Iterator_Factory_i const&) = delete;
+  Push_Iterator_Factory_i& operator= (Push_Iterator_Factory_i&&) = delete;
   /**
    * This registration method passes a @c Callback that the Web server
    * uses to ``push'' data associated with @a pathname one ``chunk'' at
@@ -44,7 +46,7 @@ public:
                          Web_Server::Metadata_Type &metadata);
 
   /// Set the type of file content in the metadata structure.
-  int content_type (const char *filename,
+  int content_type (char const *filename,
                     Web_Server::Metadata_Type &metadata);
 
 private:

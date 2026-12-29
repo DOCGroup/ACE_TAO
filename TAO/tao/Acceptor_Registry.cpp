@@ -36,7 +36,7 @@ size_t
 TAO_Acceptor_Registry::endpoint_count ()
 {
   size_t count {};
-  const TAO_AcceptorSetIterator end = this->end ();
+  TAO_AcceptorSetIterator const end = this->end ();
 
   for (TAO_AcceptorSetIterator i = this->begin (); i != end; ++i)
     {
@@ -134,7 +134,7 @@ TAO_Acceptor_Registry::open (TAO_ORB_Core *orb_core,
        endpts.next (ep) != 0;
        endpts.advance ())
     {
-      const ACE_CString &iop = (*ep);
+      ACE_CString const &iop = (*ep);
 
       // IOP://address1,address2
       //    ^ slot
@@ -168,7 +168,7 @@ TAO_Acceptor_Registry::open (TAO_ORB_Core *orb_core,
         orb_core->protocol_factories ()->end ();
 
       // extract the protocol prefix
-      const ACE_CString prefix (iop.substring (0, slot));
+      ACE_CString const prefix (iop.substring (0, slot));
 
       for (TAO_ProtocolFactorySetItor factory =
              orb_core->protocol_factories ()->begin ();
@@ -221,7 +221,7 @@ TAO_Acceptor_Registry::open (TAO_ORB_Core *orb_core,
        endpoints.next (endpoint) != 0;
        endpoints.advance ())
     {
-      const ACE_CString &iop = (*endpoint);
+      ACE_CString const &iop = (*endpoint);
 
       // IOP://address1,address2
       //    ^ slot
@@ -244,7 +244,7 @@ TAO_Acceptor_Registry::open (TAO_ORB_Core *orb_core,
             CORBA::COMPLETED_NO);
         }
 
-      const ACE_CString prefix (iop.substring (0, slot));
+      ACE_CString const prefix (iop.substring (0, slot));
 
       // @@ We could move the protocol factory loop to the outermost
       //    level but for now we leave it inside the endpoint loop
@@ -616,7 +616,7 @@ TAO_Acceptor_Registry::open_default_i (TAO_ORB_Core *orb_core,
 int
 TAO_Acceptor_Registry::close_all ()
 {
-  const TAO_AcceptorSetIterator end = this->end ();
+  TAO_AcceptorSetIterator const end = this->end ();
 
   for (TAO_AcceptorSetIterator i = this->begin (); i != end; ++i)
     {

@@ -53,10 +53,10 @@ class ACE_Export ACE_ATM_Addr : public ACE_Addr
 {
 public:
   /// Constants used for ATM options.
-  static const long LINE_RATE;
-  static const int OPT_FLAGS_CPID;
-  static const int OPT_FLAGS_PMP;
-  static const int DEFAULT_SELECTOR;
+  static long const LINE_RATE;
+  static int const OPT_FLAGS_CPID;
+  static int const OPT_FLAGS_PMP;
+  static int const DEFAULT_SELECTOR;
 
   ACE_ATM_Addr (u_char selector = DEFAULT_SELECTOR);
 
@@ -68,7 +68,7 @@ public:
    * is vendor specific (FORE systems). May need to change when other
    * vendors are supported.
    */
-  ACE_ATM_Addr (const ATM_Addr *,
+  ACE_ATM_Addr (ATM_Addr const *,
                 u_char selector = DEFAULT_SELECTOR);
 
   /**
@@ -95,7 +95,7 @@ public:
    * structure. This is vendor specific (FORE systems). May need to
    * change when other vendors are supported.
    */
-  int set (const ATM_Addr *,
+  int set (ATM_Addr const *,
            u_char selector = DEFAULT_SELECTOR);
 
   /**
