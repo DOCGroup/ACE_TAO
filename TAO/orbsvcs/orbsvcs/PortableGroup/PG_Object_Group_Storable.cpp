@@ -566,7 +566,9 @@ TAO::PG_Object_Group_Storable::write (TAO::Storable_Base & stream)
 {
   stream.rewind ();
 
-  std::string group_name = PG_Object_Group::get_name ();
+  // The initial persistent write happens before the group is named.
+  char const * const name = PG_Object_Group::get_name ();
+  std::string const group_name (name != nullptr ? name : "");
   stream << group_name;
   stream << this->distribute_;
   stream << this->role_;
