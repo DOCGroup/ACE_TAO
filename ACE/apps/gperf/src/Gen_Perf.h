@@ -35,7 +35,7 @@
 class Gen_Perf
 {
 public:
-  Gen_Perf ();
+  Gen_Perf () = default;
 
   Gen_Perf (Gen_Perf const &) = delete;
   Gen_Perf (Gen_Perf &&) = delete;
@@ -65,7 +65,7 @@ private:
   int fewest_collisions {};
 
   /// Number of keywords processed without a collision.
-  int num_done;
+  int num_done {1};
 
   /// Disjoint union.
   std::unique_ptr<char[]> union_set {};

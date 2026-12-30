@@ -145,9 +145,14 @@ Options::key_sort (char *base, int len)
       for (curr = i + 1, tmp = base[curr];
            curr > 0 && tmp >= base[curr - 1];
            --curr)
-        if ((base[curr] = base[curr - 1]) == tmp)
-          // Oh no, a duplicate!!!
-          return 0;
+        {
+          base[curr] = base[curr - 1];
+          if (base[curr] == tmp)
+            {
+              // Oh no, a duplicate!!!
+              return 0;
+            }
+        }
 
       base[curr] = static_cast<char> (tmp);
     }
@@ -521,8 +526,8 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         case 'k':
           {
             int const BAD_VALUE = -1;
-            int value;
-            Iterator expand (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()),
+            std::string const key_positions (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()));
+            Iterator expand (key_positions.c_str (),
                              1,
                              MAX_KEY_POS - 1,
                              WORD_END,
@@ -536,6 +541,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
               }
             else
               {
+                int value;
                 char *l_key_pos;
 
                 for (l_key_pos = key_positions_.data ();

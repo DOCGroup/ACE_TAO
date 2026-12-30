@@ -32,8 +32,7 @@
 // number of items in the hash table, else there's trouble!!!
 
 Hash_Table::Hash_Table (size_t s)
-  : size_ (ACE_POW (s)),
-    collisions_ (0)
+  : size_ (ACE_POW (s))
 {
   if (this->size_ == 0)
     {
@@ -63,13 +62,15 @@ Hash_Table::~Hash_Table ()
                   "keysig"));
 
       for (int i = static_cast<int> (this->size_ - 1); i >= 0; --i)
-        if (this->table_[i])
-          {
-            ACE_DEBUG ((LM_DEBUG,
+        {
+          if (this->table_[i])
+            {
+              ACE_DEBUG ((LM_DEBUG,
                           "%8d, %*C, %C\n",
                           i, keysig_width, this->table_[i]->keysig.c_str (),
                           this->table_[i]->key.c_str ()));
-          }
+            }
+        }
       ACE_DEBUG ((LM_DEBUG,
                   "end dumping hash table\n\n"));
     }
