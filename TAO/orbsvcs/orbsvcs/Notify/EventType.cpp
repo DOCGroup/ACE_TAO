@@ -49,7 +49,6 @@ TAO_Notify_EventType::TAO_Notify_EventType (CosNotification::EventType const& ev
 }
 
 TAO_Notify_EventType::TAO_Notify_EventType (TAO_Notify_EventType const &event_type) = default;
-
 TAO_Notify_EventType::~TAO_Notify_EventType () = default;
 
 void
