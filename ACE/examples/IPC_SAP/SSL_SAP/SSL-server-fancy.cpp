@@ -7,9 +7,9 @@
 #include "ace/Singleton.h"
 #include "ace/Profile_Timer.h"
 #include "ace/Get_Opt.h"
+#include "ace/Handle_Set.h"
 #include "ace/Truncate.h"
 #include "ace/OS_NS_sys_select.h"
-#include "ace/Handle_Set.h"
 
 #include "ace/SSL/SSL_SOCK_Acceptor.h"
 
@@ -160,22 +160,22 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
 
   for (int c; (c = getopt ()) != -1; )
     {
-      //FUZZ: enable check_for_lack_ACE_OS
-      switch (c)
-        {
-        case 'p':
-          this->port_ = ACE_OS::atoi (getopt.opt_arg ());
-          break;
-        case 'r':
-          this->reply_message_len_ = ACE_OS::atoi (getopt.opt_arg ());
-          break;
-        case 'v':
-          this->verbose_ = 1;
-          break;
-        default:
+  //FUZZ: enable check_for_lack_ACE_OS
+    switch (c)
+      {
+      case 'p':
+        this->port_ = ACE_OS::atoi (getopt.opt_arg ());
+        break;
+      case 'r':
+        this->reply_message_len_ = ACE_OS::atoi (getopt.opt_arg ());
+        break;
+      case 'v':
+        this->verbose_ = 1;
+        break;
+      default:
           ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) usage: %n [-p <port>] [-v]")), -1);
         }
-    }
+      }
 
   return 0;
 }
@@ -552,9 +552,14 @@ Handler_Factory::handle_events ()
     return -1;
   }
 
+  ACE_HANDLE const twoway_handle = this->twoway_acceptor_.get_handle ();
+  ACE_HANDLE const oneway_handle = this->oneway_acceptor_.get_handle ();
   ACE_Handle_Set handles;
-  handles.set_bit (this->twoway_acceptor_.get_handle ());
-  handles.set_bit (this->oneway_acceptor_.get_handle ());
+  if (handles.set_bit_checked (twoway_handle) == -1
+      || handles.set_bit_checked (oneway_handle) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "set_bit_checked"), -1);
+    }
 
   // Performs the iterative server activities.
 
@@ -563,12 +568,8 @@ Handler_Factory::handle_events ()
       ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
       ACE_Handle_Set temp = handles;
 
-      int const result =
-        ACE_OS::select (temp.select_width (),
-                        temp,
-                        nullptr,
-                        nullptr,
-                        timeout);
+      int const select_width = handles.select_width ();
+      int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
       if (result == -1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -582,11 +583,11 @@ Handler_Factory::handle_events ()
         }
       else
         {
-          if (temp.is_set (this->twoway_acceptor_.get_handle ()))
+          if (temp.is_set_checked (twoway_handle) == 1)
             {
               this->create_handler (this->twoway_acceptor_, &Handler_Factory::make_twoway_handler, "twoway");
             }
-          if (temp.is_set (this->oneway_acceptor_.get_handle ()))
+          if (temp.is_set_checked (oneway_handle) == 1)
             {
               this->create_handler (this->oneway_acceptor_, &Handler_Factory::make_oneway_handler, "oneway");
             }

@@ -8,8 +8,6 @@
 #include "ace/Truncate.h"
 #include <memory>
 
-#include <algorithm>
-
 #include <openssl/err.h>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -70,9 +68,9 @@ namespace ACE
 
         ACE_Time_Value t;
         if (timeout != nullptr)
-        {
-          t = *timeout;   // Need a non-const copy.
-        }
+          {
+            t = *timeout;   // Need a non-const copy.
+          }
 
         // Take into account the time between each select() call below.
         ACE_Countdown_Time countdown ((timeout == nullptr ? nullptr : std::addressof (t)));
@@ -96,13 +94,11 @@ namespace ACE
                 break;                    // Done
 
               case SSL_ERROR_WANT_WRITE:
-                wr_handle.set_bit (handle);
-                status = 1;               // Wait for more activity
+                status = wr_handle.set_bit_checked (handle) == 0 ? 1 : -1;
                 break;
 
               case SSL_ERROR_WANT_READ:
-                rd_handle.set_bit (handle);
-                status = 1;               // Wait for more activity
+                status = rd_handle.set_bit_checked (handle) == 0 ? 1 : -1;
                 break;
 
               case SSL_ERROR_ZERO_RETURN:
@@ -130,11 +126,13 @@ namespace ACE
                     status = 1;               // Wait for more activity
                     if (SSL_want_write (ssl))
                       {
-                        wr_handle.set_bit (handle);
+                        if (wr_handle.set_bit_checked (handle) == -1)
+                          status = -1;
                       }
                     else if (SSL_want_read (ssl))
                       {
-                        rd_handle.set_bit (handle);
+                        if (rd_handle.set_bit_checked (handle) == -1)
+                          status = -1;
                       }
                     else
                       {
@@ -159,8 +157,13 @@ namespace ACE
                 ACE_ASSERT (rd_handle.num_set () == 1 || wr_handle.num_set () == 1);
 
                 // Block indefinitely if timeout pointer is zero.
-                status = ACE::select ((std::max) (rd_handle.select_width (),
-                                                  wr_handle.select_width ()),
+                int select_width = rd_handle.select_width ();
+                int const write_width = wr_handle.select_width ();
+                if (select_width < write_width)
+                  {
+                    select_width = write_width;
+                  }
+                status = ACE::select (select_width,
                                       std::addressof (rd_handle),
                                       std::addressof (wr_handle),
                                       nullptr,
@@ -199,9 +202,9 @@ namespace ACE
         INET_TRACE ("SSL_Proxy_Connector::connect");
 
         if (new_stream.get_handle () != ACE_INVALID_HANDLE)
-        {
-          return -1;    // SSL already connected, somebody made a mistake here
-        }
+          {
+            return -1;    // SSL already connected, somebody made a mistake here
+          }
 
         // Set the handle from the established proxy connection in the
         // SSL_SOCK_Stream.

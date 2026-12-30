@@ -1257,11 +1257,11 @@ ACE_OS::rw_unlock (ACE_rwlock_t *rw)
 
   if (rw->ref_count_ > 0) // Releasing a reader.
     {
-      --rw->ref_count_;
+    --rw->ref_count_;
     }
   else if (rw->ref_count_ == -1) // Releasing a writer.
     {
-      rw->ref_count_ = 0;
+    rw->ref_count_ = 0;
     }
   else
     {
@@ -1698,7 +1698,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
     {
       if (errno != EEXIST)    /* already exists OK else ERR */
         {
-          return -1;
+        return -1;
         }
       // check if this is a real FIFO, not just some other existing file
       ACE_stat fs;
@@ -1713,10 +1713,10 @@ ACE_OS::sema_init (ACE_sema_t *s,
           return -1;
         }
     }
-  else
-    {
-      creator = true; // remember we created it for initialization at end
-    }
+    else
+      {
+        creator = true; // remember we created it for initialization at end
+      }
 
   // for processshared semaphores remember who we are to be able to remove
   // the FIFO when we're done with it
@@ -2109,8 +2109,8 @@ ACE_OS::sema_trywait (ACE_sema_t *s)
       return -1;
   else
     {
-      // got the semaphore
-      return 0;
+    // got the semaphore
+    return 0;
     }
 #   elif defined (ACE_INTEGRITY)
   return ::TryToObtainSemaphore (*s) == Success ? 0 : -1;
@@ -2208,7 +2208,7 @@ ACE_OS::sema_wait (ACE_sema_t *s, ACE_Time_Value &tv)
   ACE_OSCALL (::sem_timedwait (s->sema_, &ts), int, rc);
   if (rc == -1 && errno == ETIMEDOUT)
     {
-      errno = ETIME;  /* POSIX returns ETIMEDOUT but we need ETIME */
+    errno = ETIME;  /* POSIX returns ETIMEDOUT but we need ETIME */
     }
   return rc;
 #   elif !defined (ACE_DISABLE_POSIX_SEM_TIMEOUT_EMULATION)
@@ -2277,7 +2277,10 @@ ACE_OS::sema_wait (ACE_sema_t *s, ACE_Time_Value &tv)
     {
       ACE_Handle_Set  fds_;
 
-      fds_.set_bit (s->fd_[0]);
+      if (fds_.set_bit_checked (s->fd_[0]) == -1)
+        {
+          return -1;
+        }
       if ((rc = ACE_OS::select (ACE_Handle_Set::MAXSIZE, fds_, 0, 0, timeout)) != 1)
         {
           if (rc == 0 || errno != EAGAIN)

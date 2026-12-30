@@ -17,6 +17,7 @@
 #include "ace/Acceptor.h"
 #include "ace/Handle_Set.h"
 #include "ace/Connector.h"
+#include "ace/Countdown_Time.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_sys_wait.h"
 #include "ace/OS_NS_unistd.h"
@@ -331,11 +332,11 @@ Svc_Handler::send_data ()
             this->send(all, ACE_TEXT ("identifying threshold"), true, true);
           if (thresholdActualSend <= static_cast<ssize_t>(tryThreshold)/2 + 1)
             {
-              if (shift <= 1)
-                {
-                  break;
-                }
-              else
+            if (shift <= 1)
+              {
+                break;
+              }
+            else
               {
                 // try and identify the threshold more closely
                 shift /= 2;
@@ -345,8 +346,8 @@ Svc_Handler::send_data ()
             }
           else if ((shift < startShift) && (shift > 1))
             {
-              // already narrowing in on value
-              shift /= 2;
+            // already narrowing in on value
+            shift /= 2;
             }
 
           tryThreshold = (tryThreshold << shift) | trailingMask;
@@ -641,11 +642,11 @@ Svc_Handler::send (IovecGuard& iovec_array,
 
   if (expected_num_messages > 1)
     {
-      // need to indicate that the message is restarting
-      if (this->send(RESTART_CHAR, send_desc) < 1)
-        {
-          return -1;
-        }
+    // need to indicate that the message is restarting
+    if (this->send(RESTART_CHAR, send_desc) < 1)
+      {
+        return -1;
+      }
     }
 
   ssize_t actual_send_status;
@@ -839,9 +840,13 @@ Svc_Handler::recv_data ()
   for (;;)
     {
       if (!this->wait_for_completion(READX))
-        ACE_ERROR ((LM_ERROR,
+        {
+          ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) %p\n"),
                       ACE_TEXT ("select")));
+          new_stream.close ();
+          return;
+        }
       else
         {
           for ( ;
@@ -894,7 +899,7 @@ Svc_Handler::recv_data ()
                     }
 
                   if (std::memcmp (partOfBufferStart, &(expectedBuffer[expChar - START_CHAR]),
-                                   partOfBufferEnd - partOfBufferStart) != 0)
+                                  partOfBufferEnd - partOfBufferStart) != 0)
                     {
                       badData = true;
                     }
@@ -969,16 +974,36 @@ Svc_Handler::wait_for_completion(Direction direction)
   ACE_SOCK_Stream &new_stream = this->peer ();
 
   ACE_Handle_Set handle_set;
-  handle_set.set_bit (new_stream.get_handle ());
-
+  ACE_HANDLE const handle = new_stream.get_handle ();
+  if (handle_set.set_bit_checked (handle) == -1)
+    {
+      return false;
+    }
   // Since we're in non-blocking mode we need to use <select> to
   // avoid busy waiting.
   int const select_width = handle_set.select_width ();
+  ACE_Time_Value timeout (DEFAULT_TIME_VALUE);
+  ACE_Countdown_Time countdown (std::addressof (timeout));
 
-  int result =
-   (direction == READX) ?
-    ACE_OS::select (select_width, handle_set, nullptr, nullptr, &DEFAULT_TIME_VALUE) :
-    ACE_OS::select (select_width, nullptr, handle_set, nullptr, &DEFAULT_TIME_VALUE);
+  int result;
+  do
+    {
+      handle_set.reset ();
+      if (handle_set.set_bit_checked (handle) == -1)
+        {
+          return false;
+        }
+      result =
+        (direction == READX) ?
+        ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (timeout)) :
+        ACE_OS::select (select_width, nullptr, handle_set, nullptr, std::addressof (timeout));
+      if (result == -1 && errno == EINTR)
+        {
+          countdown.update ();
+        }
+    }
+  while (result == -1 && errno == EINTR);
+
   return result != -1;
 }
 
@@ -1136,7 +1161,7 @@ spawn_threads (ACCEPTOR *acceptor,
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("maximum wait time of %Lu msec exceeded\n"),
-                      max_wait.msec ()));
+                                 max_wait.msec ()));
         }
       else
         {

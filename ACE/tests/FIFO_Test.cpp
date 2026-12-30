@@ -55,7 +55,7 @@ client (void *arg)
       char big[big_size];
       for (size_t i = 0; i < big_size; ++i)
         {
-          big[i] = (i % 2) ? 0x05 : 0x0A;  // Make nice pattern in blown stack
+        big[i] = (i % 2) ? 0x05 : 0x0A;  // Make nice pattern in blown stack
         }
       expect = static_cast <ssize_t> (big_size);
       send_count = fifo.send (big, big_size);
@@ -107,7 +107,13 @@ server (void *arg)
   errno = 0;
   ACE_Handle_Set h;
   ACE_Time_Value delay (10);
-  h.set_bit (fifo->get_handle ());
+  if (h.set_bit_checked (fifo->get_handle ()) == -1)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) server %p\n"),
+                  ACE_TEXT ("set_bit_checked")));
+      return nullptr;
+    }
   if (ACE::select (h.select_width (), h, &delay) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) server %p\n"),

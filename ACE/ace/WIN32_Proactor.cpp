@@ -26,9 +26,9 @@ public:
   ACE_WIN32_Wakeup_Completion (
     ACE_Handler::Proxy_Ptr &handler_proxy,
     void const *act = {},
-    ACE_HANDLE event = ACE_INVALID_HANDLE,
-    int priority = 0,
-    int signal_number = ACE_SIGRTMIN);
+                               ACE_HANDLE event = ACE_INVALID_HANDLE,
+                               int priority = 0,
+                               int signal_number = ACE_SIGRTMIN);
 
   virtual ~ACE_WIN32_Wakeup_Completion ();
 
@@ -71,7 +71,7 @@ ACE_WIN32_Proactor::~ACE_WIN32_Proactor ()
 ACE_Asynch_Pseudo_Task &
 ACE_WIN32_Proactor::get_asynch_pseudo_task ()
 {
-  return this->pseudo_task_;
+  return *this->pseudo_task_;
 }
 
 int

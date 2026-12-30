@@ -356,7 +356,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
           || options.getegid () != (gid_t) -1)
         {
           if (ACE_OS::setregid (options.getrgid (), options.getegid ()) == -1)
-            {
+          {
 #if !defined (ACE_HAS_THREADS)
               // We can't emit this log message because ACELIB_ERROR(), etc.
               // will invoke async signal unsafe functions, which results
@@ -365,7 +365,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
                              ACE_TEXT ("%p.\n"),
                              ACE_TEXT ("ACE_Process::spawn: setregid failed.")));
 #endif
-            }
+          }
         }
 # endif /* ACE_LACKS_SETREGID */
 
@@ -375,7 +375,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
           || options.geteuid () != (uid_t) -1)
         {
           if (ACE_OS::setreuid (options.getruid (), options.geteuid ()) == -1)
-            {
+          {
 #if !defined (ACE_HAS_THREADS)
               // We can't emit this log message because ACELIB_ERROR(), etc.
               // will invoke async signal unsafe functions, which results
@@ -384,7 +384,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
                              ACE_TEXT ("%p.\n"),
                              ACE_TEXT ("ACE_Process::spawn: setreuid failed.")));
 #endif
-            }
+          }
         }
 # endif /* ACE_LACKS_SETREUID */
 
@@ -493,10 +493,10 @@ ACE_Process::spawn (ACE_Process_Options &options)
             // context of the context before doing an <execvp>.
             for (size_t i {}; procenv[i] != nullptr; ++i)
               {
-                if (ACE_OS::putenv (procenv[i]) != 0)
-                  {
-                    return ACE_INVALID_PID;
-                  }
+              if (ACE_OS::putenv (procenv[i]) != 0)
+                {
+                  return ACE_INVALID_PID;
+                }
               }
 
             // Now the forked process has both inherited variables and
@@ -654,9 +654,9 @@ ACE_Process::wait (ACE_Time_Value const &tv,
     {
       pid_t const retv = ACE_OS::waitpid (this->child_id_, &this->exit_code_, WNOHANG);
       if (status != nullptr)
-      {
-        *status = this->exit_code_;
-      }
+        {
+          *status = this->exit_code_;
+        }
 
       return retv;
     }
@@ -685,14 +685,14 @@ ACE_Process::wait (ACE_Time_Value const &tv,
                              &this->exit_code_,
                              WNOHANG);
       if (status != nullptr)
-      {
-        *status = this->exit_code_;
-      }
+        {
+          *status = this->exit_code_;
+        }
 
       if (pid > 0 || pid == ACE_INVALID_PID)
-      {
-        break;          // Got a child or an error - all done
-      }
+        {
+          break;          // Got a child or an error - all done
+        }
 
       // pid 0, nothing is ready yet, so wait.
       // Do a sleep (only this thread sleeps) til something
@@ -1084,15 +1084,15 @@ ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
           va_end (argp);
           if (retval == -1)
             {
-              // vsprintf is failed.
-              return -1;
-            }
+            // vsprintf is failed.
+            return -1;
+        }
         }
       else
         {
-          // vsnprintf is failed.
-          return -1;
-        }
+        // vsnprintf is failed.
+        return -1;
+    }
     }
 
   // Append the string to our environment buffer.
@@ -1292,11 +1292,11 @@ ACE_Process_Options::command_line (ACE_TCHAR const *const argv[])
           if (cur_len > command_line_buf_len_)
             {
               ACELIB_ERROR_RETURN ((LM_ERROR,
-                                    ACE_TEXT ("ACE_Process:command_line: ")
-                                    ACE_TEXT ("command line is ")
+                                 ACE_TEXT ("ACE_Process:command_line: ")
+                                 ACE_TEXT ("command line is ")
                                     ACE_TEXT ("longer than %B\n"),
-                                    command_line_buf_len_),
-                                   1);
+                                 command_line_buf_len_),
+                                1);
             }
 
           ACE_OS::strcat (command_line_buf_, ACE_TEXT (" "));
@@ -1399,7 +1399,7 @@ ACE_Process_Options::command_line_argv ()
       unsigned int x {};
       do
         {
-          command_line_argv_[x] = parser.next ();
+        command_line_argv_[x] = parser.next ();
         }
       while (command_line_argv_[x] != nullptr
              // subtract one for the ending zero.
@@ -1416,8 +1416,7 @@ ACE_Process_Options::command_line_argv ()
 int
 ACE_Process_Options::pass_handle (ACE_HANDLE h)
 {
-  this->handles_passed_.set_bit (h);
-  return 0;
+  return this->handles_passed_.set_bit_checked (h);
 }
 
 // Get a copy of the handles the ACE_Process_Options duplicated
