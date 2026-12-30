@@ -113,19 +113,20 @@ string normalizePath (string const &dir, char delim, bool toLower)
                   j = curDir.length();
                 }
 
+              int const root_delimiter = j >= 3 && buffer[1] == ':' && buffer[2] == delim ? 2 : 0;
               int k = j;
 
-              for (; k > 0 && buffer[k] != delim; k--)
+              for (; k > root_delimiter && buffer[k] != delim; k--)
                 {
                   // No action.
                 }
 
-              if (k > 0)
+              if (k > root_delimiter)
                 {
                   --k;
                 }
 
-              for (; k > 0 && buffer[k] != delim; k--)
+              for (; k > root_delimiter && buffer[k] != delim; k--)
                 {
                   // No action.
                 }
