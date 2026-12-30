@@ -452,6 +452,7 @@ ACE_TS_Clerk_Processor::fini ()
   if (this->timer_id_ != -1)
   {
     ACE_Reactor::instance ()->cancel_timer (this->timer_id_);
+    this->timer_id_ = -1;
   }
 
   // Destroy all the handlers
@@ -469,8 +470,15 @@ ACE_TS_Clerk_Processor::fini ()
       (*handler)->destroy (); // Will trigger a delete
     }
 
-  // Remove the backing store
-  this->shmem_->remove ();
+  this->handler_set_.reset ();
+
+  // Remove the backing store if allocation completed.
+  if (this->shmem_ != nullptr)
+    {
+      this->shmem_->remove ();
+      delete this->shmem_;
+      this->shmem_ = nullptr;
+    }
 
   ACE_Connector <ACE_TS_Clerk_Handler, ACE_SOCK_CONNECTOR>::fini ();
 
@@ -492,6 +500,7 @@ ACE_TS_Clerk_Processor::init (int argc, ACE_TCHAR *argv[])
   // options.
   if (this->parse_args (argc, argv) == -1)
     {
+      this->fini ();
       return -1;
     }
 

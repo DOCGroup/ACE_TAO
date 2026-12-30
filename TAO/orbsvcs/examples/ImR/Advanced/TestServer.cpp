@@ -163,7 +163,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
         }
     }
 
-  if (j > 0 && buffer[j - 1] == delim)
+  if (j > 1 && buffer[j - 1] == delim && !(j == 3 && buffer[1] == ':'))
     {
       --j;
     }
