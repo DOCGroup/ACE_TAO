@@ -12,7 +12,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // singleton token manager
-ACE_Token_Manager *ACE_Token_Manager::token_manager_ = 0;
+ACE_Token_Manager *ACE_Token_Manager::token_manager_ {};
 
 ACE_Token_Manager::ACE_Token_Manager ()
 {

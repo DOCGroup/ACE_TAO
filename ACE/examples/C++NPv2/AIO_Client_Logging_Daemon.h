@@ -50,7 +50,7 @@ class AIO_Output_Handler
   : public ACE_Task<ACE_NULL_SYNCH>,
     public ACE_Service_Handler {
 public:
-  AIO_Output_Handler () : can_write_ (0) {}
+  AIO_Output_Handler () : can_write_ (false) {}
   ~AIO_Output_Handler () override;
   AIO_Output_Handler (AIO_Output_Handler const &) = delete;
   AIO_Output_Handler (AIO_Output_Handler &&) = delete;
@@ -124,7 +124,7 @@ public:
 protected:
   // Hook method called on timer expiration - retry connect
   void handle_time_out
-    (ACE_Time_Value const&, void const *) override;
+    (ACE_Time_Value const &, void const *) override;
 
   /// Template method to create a new handler
   AIO_Output_Handler *make_handler () override

@@ -30,7 +30,7 @@ public:
   void init (CORBA::ORB_var& orb);
 
   /// Resolve Notification
-  CosNotifyChannelAdmin::EventChannelFactory_ptr notify_factory ();
+  CosNotifyChannelAdmin::EventChannelFactory_ptr notify_factory () const;
 
   /// @name Public data
   /// @{

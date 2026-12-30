@@ -108,7 +108,7 @@ TAO_Codeset_Descriptor::add_translator (ACE_TCHAR const *name)
 }
 
 TAO_Codeset_Descriptor::Translator_Node *
-TAO_Codeset_Descriptor::translators ()
+TAO_Codeset_Descriptor::translators () const
 {
   return this->trans_base_;
 }

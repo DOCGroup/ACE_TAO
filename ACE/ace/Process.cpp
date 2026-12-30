@@ -354,9 +354,9 @@ ACE_Process::spawn (ACE_Process_Options &options)
 # if !defined (ACE_LACKS_SETREGID)
       if (options.getrgid () != (gid_t) -1
           || options.getegid () != (gid_t) -1)
-        if (ACE_OS::setregid (options.getrgid (),
-                              options.getegid ()) == -1)
-          {
+        {
+          if (ACE_OS::setregid (options.getrgid (), options.getegid ()) == -1)
+            {
 #if !defined (ACE_HAS_THREADS)
               // We can't emit this log message because ACELIB_ERROR(), etc.
               // will invoke async signal unsafe functions, which results
@@ -365,16 +365,17 @@ ACE_Process::spawn (ACE_Process_Options &options)
                              ACE_TEXT ("%p.\n"),
                              ACE_TEXT ("ACE_Process::spawn: setregid failed.")));
 #endif
-          }
+            }
+        }
 # endif /* ACE_LACKS_SETREGID */
 
 # if !defined (ACE_LACKS_SETREUID)
       // Set user and group id's.
       if (options.getruid () != (uid_t) -1
           || options.geteuid () != (uid_t) -1)
-        if (ACE_OS::setreuid (options.getruid (),
-                              options.geteuid ()) == -1)
-          {
+        {
+          if (ACE_OS::setreuid (options.getruid (), options.geteuid ()) == -1)
+            {
 #if !defined (ACE_HAS_THREADS)
               // We can't emit this log message because ACELIB_ERROR(), etc.
               // will invoke async signal unsafe functions, which results
@@ -383,7 +384,8 @@ ACE_Process::spawn (ACE_Process_Options &options)
                              ACE_TEXT ("%p.\n"),
                              ACE_TEXT ("ACE_Process::spawn: setreuid failed.")));
 #endif
-          }
+            }
+        }
 # endif /* ACE_LACKS_SETREUID */
 
       this->child (ACE_OS::getppid ());
@@ -490,10 +492,12 @@ ACE_Process::spawn (ACE_Process_Options &options)
             // Add the new environment variables to the environment
             // context of the context before doing an <execvp>.
             for (size_t i {}; procenv[i] != nullptr; ++i)
-              if (ACE_OS::putenv (procenv[i]) != 0)
-                {
-                  return ACE_INVALID_PID;
-                }
+              {
+                if (ACE_OS::putenv (procenv[i]) != 0)
+                  {
+                    return ACE_INVALID_PID;
+                  }
+              }
 
             // Now the forked process has both inherited variables and
             // the user's supplied variables.
@@ -596,7 +600,7 @@ ACE_Process::wait (ACE_Time_Value const &tv,
 #elif defined(ACE_LACKS_UNIX_SIGNALS)
   if (tv == ACE_Time_Value::zero)
     {
-      pid_t retv =
+      pid_t const retv =
         ACE_OS::waitpid (this->child_id_,
                          &this->exit_code_,
                          WNOHANG);
@@ -622,13 +626,13 @@ ACE_Process::wait (ACE_Time_Value const &tv,
   pid_t pid {};
   ACE_Time_Value sleeptm (1);    // 1 msec
   if (sleeptm > tv)              // if sleeptime > waittime
+    {
       sleeptm = tv;
+    }
   ACE_Time_Value tmo (tv);       // Need one we can change
   for (ACE_Countdown_Time time_left (std::addressof (tmo)); tmo > ACE_Time_Value::zero ; time_left.update ())
     {
-      pid = ACE_OS::waitpid (this->getpid (),
-                             &this->exit_code_,
-                             WNOHANG);
+      pid = ACE_OS::waitpid (this->getpid (), &this->exit_code_, WNOHANG);
       if (status != 0)
         {
           *status = this->exit_code_;
@@ -650,9 +654,9 @@ ACE_Process::wait (ACE_Time_Value const &tv,
     {
       pid_t const retv = ACE_OS::waitpid (this->child_id_, &this->exit_code_, WNOHANG);
       if (status != nullptr)
-        {
-          *status = this->exit_code_;
-        }
+      {
+        *status = this->exit_code_;
+      }
 
       return retv;
     }
@@ -681,14 +685,14 @@ ACE_Process::wait (ACE_Time_Value const &tv,
                              &this->exit_code_,
                              WNOHANG);
       if (status != nullptr)
-        {
-          *status = this->exit_code_;
-        }
+      {
+        *status = this->exit_code_;
+      }
 
       if (pid > 0 || pid == ACE_INVALID_PID)
-        {
-          break;          // Got a child or an error - all done
-        }
+      {
+        break;          // Got a child or an error - all done
+      }
 
       // pid 0, nothing is ready yet, so wait.
       // Do a sleep (only this thread sleeps) til something
@@ -843,8 +847,7 @@ ACE_Process_Options::ACE_Process_Options (bool inherit_environment,
   ACE_ALLOCATOR (command_line_buf_,
                  static_cast<ACE_TCHAR*>(ACE_Allocator::instance()->malloc(sizeof(ACE_TCHAR) * command_line_buf_len)));
 #else
-  ACE_NEW (command_line_buf_,
-           ACE_TCHAR[command_line_buf_len]);
+  ACE_NEW (command_line_buf_, ACE_TCHAR[command_line_buf_len]);
 #endif /* ACE_HAS_ALLOC_HOOKS */
   command_line_buf_[0] = '\0';
   process_name_[0] = '\0';
@@ -890,7 +893,7 @@ ACE_Process_Options::inherit_environment ()
     {
       return;
     }
-  environment_inherited_ = 1;
+  environment_inherited_ = true;
 
   // Get the existing environment.
   ACE_TCHAR *existing_environment {};
@@ -1080,17 +1083,20 @@ ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
           retval = ACE_OS::vsprintf (safe_stack_buf.get (), safe_newformat.get (), argp);
           va_end (argp);
           if (retval == -1)
-            // vsprintf is failed.
-            return -1;
+            {
+              // vsprintf is failed.
+              return -1;
+            }
         }
       else
-        // vsnprintf is failed.
-        return -1;
+        {
+          // vsnprintf is failed.
+          return -1;
+        }
     }
 
   // Append the string to our environment buffer.
-  if (this->setenv_i (safe_stack_buf.get (),
-                      ACE_OS::strlen (safe_stack_buf.get ())) == -1)
+  if (this->setenv_i (safe_stack_buf.get (), ACE_OS::strlen (safe_stack_buf.get ())) == -1)
   {
     return -1;
   }
@@ -1141,7 +1147,7 @@ ACE_Process_Options::set_handles (ACE_HANDLE std_in,
                                   ACE_HANDLE std_out,
                                   ACE_HANDLE std_err)
 {
-  this->set_handles_called_ = 1;
+  this->set_handles_called_ = true;
 #if defined (ACE_WIN32)
 
   // Tell the new process to use our std handles.
@@ -1231,7 +1237,7 @@ ACE_Process_Options::release_handles ()
       stdout_ = ACE_INVALID_HANDLE;
       stderr_ = ACE_INVALID_HANDLE;
 #endif /* ACE_WIN32 */
-      set_handles_called_ = 0;
+      set_handles_called_ = false;
     }
 }
 
@@ -1286,11 +1292,11 @@ ACE_Process_Options::command_line (ACE_TCHAR const *const argv[])
           if (cur_len > command_line_buf_len_)
             {
               ACELIB_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("ACE_Process:command_line: ")
-                                 ACE_TEXT ("command line is ")
-                                 ACE_TEXT ("longer than %d\n"),
-                                 command_line_buf_len_),
-                                1);
+                                    ACE_TEXT ("ACE_Process:command_line: ")
+                                    ACE_TEXT ("command line is ")
+                                    ACE_TEXT ("longer than %B\n"),
+                                    command_line_buf_len_),
+                                   1);
             }
 
           ACE_OS::strcat (command_line_buf_, ACE_TEXT (" "));
@@ -1392,7 +1398,9 @@ ACE_Process_Options::command_line_argv ()
 
       unsigned int x {};
       do
-        command_line_argv_[x] = parser.next ();
+        {
+          command_line_argv_[x] = parser.next ();
+        }
       while (command_line_argv_[x] != nullptr
              // subtract one for the ending zero.
              && ++x < max_command_line_args_ - 1);

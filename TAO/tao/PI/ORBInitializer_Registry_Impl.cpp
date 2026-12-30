@@ -16,8 +16,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO::ORBInitializer_Registry::ORBInitializer_Registry () = default;
-
 int
 TAO::ORBInitializer_Registry::init (int, ACE_TCHAR *[])
 {
@@ -76,9 +74,10 @@ TAO::ORBInitializer_Registry::fini ()
       --i;
       if (TAO_debug_level > 8)
         {
-          TAOLIB_DEBUG((LM_DEBUG, ACE_TEXT("TAO (%P|%t) - ORBInitializer_Registry::fini clearing %d @%@\n"),
-            i, this->initializers_[i].operator->()
-            ));
+          TAOLIB_DEBUG ((LM_DEBUG,
+                         ACE_TEXT ("TAO (%P|%t) - ORBInitializer_Registry::fini clearing %B @%@\n"),
+                         i,
+                         this->initializers_[i].operator->()));
         }
       this->initializers_[i] = PortableInterceptor::ORBInitializer::_nil();
     }
@@ -107,9 +106,10 @@ TAO::ORBInitializer_Registry::register_orb_initializer (
       // Add the given ORBInitializer to the sequence.
       if (TAO_debug_level > 8)
         {
-          TAOLIB_DEBUG((LM_DEBUG, ACE_TEXT("TAO (%P|%t) - ORBInitializer_Registry::register_orb_initializer %d @%@\n"),
-            cur_len, init
-            ));
+          TAOLIB_DEBUG ((LM_DEBUG,
+                         ACE_TEXT ("TAO (%P|%t) - ORBInitializer_Registry::register_orb_initializer %B @%@\n"),
+                         cur_len,
+                         init));
         }
 
       this->initializers_[cur_len] =

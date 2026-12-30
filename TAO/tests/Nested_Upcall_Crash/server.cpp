@@ -21,7 +21,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options);
 class Sleeper : public ACE_Event_Handler
 {
 public:
-  Sleeper(CORBA::ORB_ptr orb);
+  explicit Sleeper (CORBA::ORB_ptr orb);
   Sleeper (Sleeper const &) = delete;
   Sleeper (Sleeper &&) = delete;
   Sleeper &operator= (Sleeper const &) = delete;
@@ -85,15 +85,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       1);
       PortableServer::ServantBase_var owner_transfer(impl);
 
-      PortableServer::ObjectId_var id =
+      PortableServer::ObjectId_var const id =
         root_poa->activate_object (impl);
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      Test::Peer_var peer =
+      Test::Peer_var const peer =
         Test::Peer::_narrow (object_act.in ());
 
-      CORBA::String_var ior =
+      CORBA::String_var const ior =
         orb->object_to_string (peer.in ());
 
       // If the ior_output_file exists, output the ior to it
@@ -107,10 +107,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
       Sleeper sleeper (orb.in ());
-
       ACE_Time_Value const interval (0, 500000);
       ACE_Reactor *const reactor = orb->orb_core ()->reactor ();
-      reactor->schedule_timer(std::addressof (sleeper), 0, interval, interval);
+      reactor->schedule_timer(std::addressof (sleeper), nullptr, interval, interval);
 
       // ACE_Time_Value run_time(600, 0);
       // orb->run (run_time);
@@ -131,7 +130,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:s:b:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:b:"));
   int c;
 
   while ((c = get_opts ()) != -1)

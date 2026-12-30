@@ -10,7 +10,7 @@ usage (char const *message)
   //
   // Mayur: It makes the newline stand out
 
-  static char const * usage =
+  static constexpr char usage[] =
     "invoke as: st_server -o <ior_output_file>\n"
     "-s <sleep_time (in microseconds)>\n";
 

@@ -9,7 +9,7 @@ ACE_TCHAR const *ior_output_file {};
 class Service_Shutdown_Functor : public Shutdown_Functor
 {
 public:
-  Service_Shutdown_Functor (CORBA::ORB_ptr orb)
+  explicit Service_Shutdown_Functor (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
@@ -100,7 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
             if (!output_file)
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "SERVER (%P): Cannot open output file "
+                                 ACE_TEXT ("SERVER (%P): Cannot open output file ")
                                  "for writing IOR: %s",
                                  ior_output_file),
                                 1);
@@ -108,13 +108,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
 
           ACE_DEBUG ((LM_DEBUG,
-                      "SERVER (%P): Activated as file://%s\n",
+                      ACE_TEXT ("SERVER (%P): Activated as file://%s\n"),
                       ior_output_file));
         }
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "SERVER (%P): Activated as <%s>\n",
+                      ACE_TEXT ("SERVER (%P): Activated as <%C>\n"),
                       ior.in ()));
         }
 

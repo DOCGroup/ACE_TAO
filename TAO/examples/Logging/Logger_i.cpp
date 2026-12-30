@@ -37,14 +37,13 @@ Logger_Factory_i::make_logger (char const *name)
       delete result;
       throw CORBA::UNKNOWN ();
     }
-  else
-    // Logger of name <name> already bound.  <result> is set
-    // appropriately by <find>.  So do nothing.
-    if (TAO_debug_level > 0)
-      {
-        ACE_DEBUG ((LM_DEBUG,
-                    "\nLogger name already bound"));
-      }
+  else if (TAO_debug_level > 0)
+    {
+      // Logger of name <name> already bound.  <result> is set
+      // appropriately by <find>.  So do nothing.
+      ACE_DEBUG ((LM_DEBUG,
+                  "\nLogger name already bound"));
+    }
 
   // <_this> is an performance hit here, but apparently if the object
   // is already registered with the POA, it will ignore the second
@@ -132,9 +131,7 @@ Logger_i::logv (Logger::Log_Record const &log_rec,
   // code. Since Logger::Log_Priority enum tags don't cleanly map to
   // ACE_Log_Priority tags, <priority_conversion> is used to coerce
   // the mapping.
-  ACE_Log_Record rec (this->priority_conversion (log_rec.type),
-                      ACE_Time_Value (log_rec.time),
-                      log_rec.app_id);
+  ACE_Log_Record rec (priority_conversion (log_rec.type), ACE_Time_Value (log_rec.time), log_rec.app_id);
 
   // Create a temporary buffer for manipulating the logging message,
   // adding additional space for formatting characters..
@@ -163,11 +160,9 @@ Logger_i::logv (Logger::Log_Record const &log_rec,
 
   ACE_OS::strncpy (namebuf, ACE_TEXT_CHAR_TO_TCHAR(addy.get_host_addr ()), MAXHOSTNAMELEN);
 
-  u_long const verb_level = this->verbosity_conversion (verbosity);
+  u_long const verb_level = verbosity_conversion (verbosity);
 
-  rec.print (namebuf,
-             verb_level,
-             stderr);
+  rec.print (namebuf, verb_level, stderr);
   // Print out the logging message to stderr with the given level of
   // verbosity
 }

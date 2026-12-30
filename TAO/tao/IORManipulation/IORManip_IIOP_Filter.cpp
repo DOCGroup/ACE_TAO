@@ -151,7 +151,7 @@ TAO_IORManip_IIOP_Filter::fill_profile_info (TAO_Profile *profile, TAO_IORManip_
       char host[host_length] = "";
       if (profile->endpoint ()->addr_to_string (host, host_length) != -1)
         {
-          char* delim = std::strchr (host, ':');
+          char * delim = std::strchr (host, ':');
           if (delim != nullptr)
             {
               *delim = '\0';

@@ -116,7 +116,7 @@ TAO_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
   std::memcpy (&gu_id, serv_cxt->context_data.get_buffer (), sizeof (gu_id));
 
   ACE_DEBUG ((LM_DEBUG,
-              "The Guid is %d\n",
+              "The Guid is %B\n",
               gu_id));
 
   RTScheduling::Current::IdType* guid;

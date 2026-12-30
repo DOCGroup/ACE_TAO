@@ -48,7 +48,7 @@ Random_File::size () const
 }
 
 bool
-Random_File::open(ACE_TCHAR const* filename, size_t block_size)
+Random_File::open (ACE_TCHAR const *filename, size_t const block_size)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, false);
   this->block_size_ = block_size;
@@ -59,9 +59,8 @@ Random_File::open(ACE_TCHAR const* filename, size_t block_size)
     if (DEBUG_LEVEL > 8)
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
-          ACE_TEXT ("(%P|%t) Opening file %s\n")
-          , filename
-          ));
+                        ACE_TEXT ("(%P|%t) Opening file %s\n"),
+                        filename));
       }
     ACE_HANDLE const handle = ACE_OS::open (filename, O_CREAT | O_RDWR | O_BINARY, ACE_DEFAULT_FILE_PERMS);
 
@@ -86,16 +85,15 @@ Random_File::open(ACE_TCHAR const* filename, size_t block_size)
 }
 
 bool
-Random_File::write(size_t const block_number, void* buf, bool atomic)
+Random_File::write (size_t const block_number, void * const buf, bool const atomic)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, false);
   if (DEBUG_LEVEL > 8)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("(%P|%t) Write block %B %c\n"),
-        block_number,
-        (atomic ? '*' : ' ')
-        ));
+                      ACE_TEXT ("(%P|%t) Write block %B %c\n"),
+                      block_number,
+                      (atomic ? '*' : ' ')));
     }
   bool result = this->seek(block_number);
   if (result)
@@ -124,15 +122,14 @@ Random_File::write(size_t const block_number, void* buf, bool atomic)
 }
 
 bool
-Random_File::read(size_t const block_number, void* buf)
+Random_File::read (size_t const block_number, void * const buf)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, false);
   if (DEBUG_LEVEL > 8)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("(%P|%t) Read block %B\n"),
-        block_number
-        ));
+                      ACE_TEXT ("(%P|%t) Read block %B\n"),
+                      block_number));
     }
   bool result = this->seek(block_number);
   if (result)
@@ -156,7 +153,7 @@ Random_File::seek (size_t const block_number)
 }
 
 bool
-Random_File::sync()
+Random_File::sync () const
 {
   bool result = false;
   result = (0 == ACE_OS::fsync(this->get_handle()));

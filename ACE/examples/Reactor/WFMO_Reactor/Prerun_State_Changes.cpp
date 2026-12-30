@@ -22,6 +22,7 @@ class Event_Handler : public ACE_Event_Handler
 public:
   Event_Handler &operator= (Event_Handler const &) = delete;
   Event_Handler &operator= (Event_Handler &&) = delete;
+
   int handle_close (ACE_HANDLE handle, ACE_Reactor_Mask mask) override
     {
       ACE_UNUSED_ARG(mask);

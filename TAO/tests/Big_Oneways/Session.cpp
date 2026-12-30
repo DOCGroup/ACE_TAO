@@ -71,7 +71,7 @@ Session::svc ()
     {
       ACE_ERROR ((LM_ERROR,
                           "(%P|%t) ERROR: Session::svc, "
-                          "send %d messages out of %d\n",
+                          "send %u messages out of %u\n",
                           i, message_count_));
       ex._tao_print_exception ("Session::svc - ");
       return -1;
@@ -120,9 +120,9 @@ Session::start (Test::Session_List const &other_sessions)
       {
         try
           {
-            if (this->task_.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1) != -1)
+            if (this->task_.activate (THR_NEW_LWP | THR_JOINABLE, 1, true) != -1)
               {
-                this->running_ = 1;
+                this->running_ = true;
                 ++this->active_thread_count_;
               }
           }
@@ -164,7 +164,7 @@ Session::receive_payload (Test::Payload const &the_payload)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: (%P|%t) Session::receive_payload, "
-                  "unexpected payload size (%d != %d)\n",
+                  "unexpected payload size (%u != %u)\n",
                   the_payload.length (), this->payload_size_));
     }
 
@@ -173,14 +173,14 @@ Session::receive_payload (Test::Payload const &the_payload)
     --this->expected_messages_;
 
 #if 0
-    int verbose = 0;
+    bool verbose = false;
     verbose = this->expected_messages_ % 500 == 0;
     if (this->expected_messages_ < 500)
       verbose = (this->expected_messages_ % 100 == 0);
     if (this->expected_messages_ < 100)
       verbose = (this->expected_messages_ % 10 == 0);
     if (this->expected_messages_ < 5)
-      verbose = 1;
+      verbose = true;
 
     if (verbose)
       {
@@ -211,15 +211,15 @@ Session::destroy ()
   poa->deactivate_object (oid.in ());
 }
 
-int
+bool
 Session::more_work () const
 {
   if (this->expected_messages_ > 0
       || this->active_thread_count_ > 0
       || this->running_ == 0)
-    return 1;
+    return true;
 
-  return 0;
+  return false;
 }
 
 void

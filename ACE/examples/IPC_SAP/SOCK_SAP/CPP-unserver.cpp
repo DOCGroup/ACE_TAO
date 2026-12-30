@@ -12,7 +12,7 @@
 #if !defined (ACE_LACKS_UNIX_DOMAIN_SOCKETS)
 
 // Are we running verbosely?
-static int verbose = 1;
+static bool verbose = true;
 
 // Entry point into the server task.
 

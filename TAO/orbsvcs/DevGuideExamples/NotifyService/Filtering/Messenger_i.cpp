@@ -16,14 +16,14 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       CORBA::Object_var poa_obj = orb->resolve_initial_references("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());
 
-      CORBA::Object_var naming_obj =
+      CORBA::Object_var const naming_obj =
         orb_->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil(naming_obj.in())) {
         std::cerr << "Unable to find naming service" << std::endl;
       }
 
-      CosNaming::NamingContext_var naming_context =
+      CosNaming::NamingContext_var const naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
 
       CosNaming::Name name (1);
@@ -44,9 +44,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       CosNotification::AdminProperties initial_admin {};
 
       CosNotifyChannelAdmin::EventChannel_var ec =
-        notify_factory->create_channel (initial_qos,
-                                        initial_admin,
-                                        id);
+        notify_factory->create_channel (initial_qos, initial_admin, id);
 
       if (CORBA::is_nil (ec.in())) {
         std::cerr << "Unable to crete event channel" << std::endl;
@@ -58,7 +56,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       naming_context->rebind(name, ec.in());
 
       CosNotifyChannelAdmin::AdminID adminid;
-      CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
+      CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
         CosNotifyChannelAdmin::AND_OP;
 
       CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin =
@@ -85,7 +83,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
       consumer_proxy_ =
         CosNotifyChannelAdmin::StructuredProxyPushConsumer::
-        _narrow(proxy_consumer.in());
+        _narrow(proxy_consumer.in ());
 
       if (CORBA::is_nil (consumer_proxy_.in())) {
         std::cerr << "Unable to find structured proxy push consumer" << std::endl;
@@ -98,9 +96,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   }
 }
 
-
 // Implementation skeleton destructor
-Messenger_i::~Messenger_i () = default;
 
 CORBA::Boolean Messenger_i::send_message (
     char const * user_name,

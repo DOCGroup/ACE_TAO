@@ -17,7 +17,7 @@ class test_i :
   public virtual POA_test
 {
 public:
-  test_i (PortableServer::POA_ptr poa);
+  explicit test_i (PortableServer::POA_ptr poa);
   ~test_i () override;
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
@@ -106,7 +106,7 @@ class Servant_Activator :
   public PortableServer::ServantActivator
 {
 public:
-  Servant_Activator (PortableServer::POA_ptr poa);
+  explicit Servant_Activator (PortableServer::POA_ptr poa);
   Servant_Activator (Servant_Activator const &) = delete;
   Servant_Activator (Servant_Activator &&) = delete;
   Servant_Activator &operator= (Servant_Activator const &) = delete;
@@ -145,8 +145,7 @@ Servant_Activator::incarnate (PortableServer::ObjectId const &,
 
   this->poa_->deactivate_object (this->id_.in ());
 
-  int result =
-    global_object_activator->activate ();
+  int result = global_object_activator->activate ();
   ACE_ASSERT (result != -1);
 
   ACE_Time_Value timeout (5);
@@ -216,10 +215,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[current_length++] =
         root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
 
-      PortableServer::POA_var child_poa =
-        root_poa->create_POA ("child",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var child_poa = root_poa->create_POA ("child", poa_manager.in (), policies);
 
       Servant_Activator servant_activator (child_poa.in ());
       child_poa->set_servant_manager (&servant_activator);

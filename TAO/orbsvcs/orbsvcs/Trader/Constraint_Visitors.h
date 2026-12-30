@@ -329,7 +329,7 @@ private:
 
   /// Determine if sequence contains @a element, a literal of the same
   /// simple type as @c sequence_type. Return true in this eventuality.
-  CORBA::Boolean sequence_does_contain (CORBA::Any* sequence,
+  CORBA::Boolean sequence_does_contain (CORBA::Any const *sequence,
                                         TAO_Literal_Constraint& element);
 
 protected:

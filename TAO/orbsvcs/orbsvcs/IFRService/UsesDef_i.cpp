@@ -76,12 +76,9 @@ TAO_UsesDef_i::interface_type_i ()
   this->repo_->config ()->get_string_value (this->section_key_,
                                             "base_type",
                                             holder);
-  this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (),
-                                            holder.fast_rep (),
-                                            holder);
+  this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (), holder.fast_rep (), holder);
   CORBA::Object_var obj =
-    TAO_IFR_Service_Utils::path_to_ir_object (holder,
-                                              this->repo_);
+    TAO_IFR_Service_Utils::path_to_ir_object (holder, this->repo_);
 
   return CORBA::InterfaceDef::_narrow (obj.in ());
 }
@@ -107,8 +104,7 @@ TAO_UsesDef_i::interface_type_i (CORBA::InterfaceDef_ptr interface_type)
       return;
     }
 
-  char const *tmp =
-    TAO_IFR_Service_Utils::reference_to_path (interface_type);
+  char const *tmp = TAO_IFR_Service_Utils::reference_to_path (interface_type);
 
   ACE_Configuration_Section_Key new_key;
   this->repo_->config ()->expand_path (this->repo_->root_key (),

@@ -1,4 +1,5 @@
 #include "TestS.h"
+#include <string>
 #include <memory>
 
 #include "tao/Strategies/advanced_resource.h"
@@ -51,8 +52,8 @@ struct ORBTask : ACE_Task_Base
       }
     catch (...)
       {
-        ACE_ERROR ((LM_ERROR, ACE_TEXT ("ERROR unknown exception caught ")
-                              ACE_TEXT ("from ORB::run\n")));
+        ACE_ERROR ((LM_ERROR,
+                    ACE_TEXT ("ERROR unknown exception caught from ORB::run\n")));
       }
     return 1;
   }
@@ -113,7 +114,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (options.client_ior_file)
         {
-          ACE_CString ior ("file://");
+          std::string ior ("file://");
           ior += ACE_TEXT_ALWAYS_CHAR (options.client_ior_file);
           CORBA::Object_var obj = orb->string_to_object (ior.c_str ());
           Test::Hello_var const hello = Test::Hello::_narrow (obj);
@@ -136,8 +137,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (...)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("ERROR unknown exception ")
-                            ACE_TEXT ("caught in main\n")));
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ERROR unknown exception caught in main\n")));
     }
   return 1;
 }

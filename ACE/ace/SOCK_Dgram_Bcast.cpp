@@ -163,13 +163,15 @@ ACE_SOCK_Dgram_Bcast::mk_broadcast (ACE_TCHAR const *host_name)
           return -1;
         }
       else
-        std::memcpy (&host_addr.sin_addr.s_addr,
+        {
+          std::memcpy (&host_addr.sin_addr.s_addr,
 # ifdef ACE_HOSTENT_H_ADDR
-                    hp->ACE_HOSTENT_H_ADDR,
+                       hp->ACE_HOSTENT_H_ADDR,
 # else
-                    hp->h_addr,
+                       hp->h_addr,
 # endif
-                    hp->h_length);
+                       hp->h_length);
+        }
     }
 
 #if !defined (__QNX__) && !defined (__FreeBSD__) && !defined(__NetBSD__) && !defined (ACE_VXWORKS) && !defined(__APPLE__)
@@ -222,9 +224,9 @@ ACE_SOCK_Dgram_Bcast::mk_broadcast (ACE_TCHAR const *host_name)
               || ACE::debug ())
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT("warning %p: sa_family: %d\n"),
-                          ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: Not AF_INET"),
-                          ifr->ifr_addr.sa_family));
+                             ACE_TEXT("warning %p: sa_family: %d\n"),
+                             ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: Not AF_INET"),
+                             ifr->ifr_addr.sa_family));
             }
           continue;
         }

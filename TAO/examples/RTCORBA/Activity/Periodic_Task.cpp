@@ -76,11 +76,13 @@ Periodic_Task::init_task (ACE_Arg_Shifter& arg_shifter)
         }
       else
         {
-          ACE_DEBUG ((LM_DEBUG, "parse Task unknown option %s\n",
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("parse Task unknown option %s\n"),
                       arg_shifter.get_current ()));
           if (TAO_debug_level > 0)
-            ACE_DEBUG ((LM_DEBUG, "name %s, priority %d, period %duS, exec_time %duS, phase %duS, iter %d, load %d\n",
-                        name_.c_str (), task_priority_, period_, exec_time_, phase_, iter_, load_));
+            ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("name %C, priority %d, period %LuuS, ")
+                      ACE_TEXT ("exec_time %LuuS, phase %LduS, iter %d, load %d\n"),
+                      name_.c_str (), task_priority_, period_, exec_time_, phase_, iter_, load_));
           break;
         }
     }
@@ -88,7 +90,7 @@ Periodic_Task::init_task (ACE_Arg_Shifter& arg_shifter)
 }
 
 char const *
-Periodic_Task::job ()
+Periodic_Task::job () const
 {
   return name_.c_str ();
 }
@@ -100,7 +102,7 @@ Periodic_Task::job (Job_ptr job)
 }
 
 void
-Periodic_Task::dump_stats (ACE_TCHAR* msg)
+Periodic_Task::dump_stats (ACE_TCHAR const *msg)
 {
   ACE_TCHAR buf[BUFSIZ];
   ACE_OS::sprintf (buf, ACE_TEXT("%s%s"), name_.c_str (), ACE_TEXT(".dat"));

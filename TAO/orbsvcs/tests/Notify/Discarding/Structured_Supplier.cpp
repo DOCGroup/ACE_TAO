@@ -30,7 +30,7 @@ static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 class sig_i : public POA_sig
 {
 public:
-  sig_i(CORBA::ORB_ptr orb)
+  explicit sig_i (CORBA::ORB_ptr orb)
     : orb_ (orb)
     , started_(false)
   {
@@ -78,6 +78,7 @@ class Supplier_Client : public Notify_Test_Client
 public:
   Supplier_Client& operator= (Supplier_Client const&) = delete;
   Supplier_Client& operator= (Supplier_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
@@ -95,7 +96,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
       use_deadline_ordering = 1;
 #if !defined (ACE_HAS_TIMED_MESSAGE_BLOCKS)
       ACE_ERROR_RETURN ((LM_ERROR,
-        "This order policy requires timed message "
+        ACE_TEXT ("This order policy requires timed message ")
         "blocks.\nPlease #define "
         "ACE_HAS_TIMED_MESSAGE_BLOCKS in your "
         "config.h\n"), -1);
@@ -216,13 +217,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      CosNotifyChannelAdmin::SupplierAdmin_var admin =
-        create_supplieradmin (ec.in ());
-      ACE_ASSERT (!CORBA::is_nil (admin.in ()));
+          CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
+          ACE_ASSERT (!CORBA::is_nil (admin.in ()));
 
       create_suppliers (admin.in (), client.root_poa ());
 
-      sig_impl->wait_for_startup ();
+          sig_impl->wait_for_startup ();
 
       ACE_DEBUG((LM_DEBUG, "1 supplier sending %d events...\n", num_events));
       for (int i {}; i < num_events; ++i)
@@ -232,7 +232,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
       ACE_DEBUG((LM_DEBUG, "\nSupplier sent %d events.\n", num_events));
 
-      sig_impl->wait_for_completion ();
+          sig_impl->wait_for_completion ();
 
       ACE_OS::unlink (ior_output_file);
 
@@ -242,10 +242,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   }
   catch (CORBA::Exception const& e)
-  {
-    e._tao_print_exception ("Error: ");
-    status = 1;
-  }
+    {
+      e._tao_print_exception ("Error: ");
+      status = 1;
+    }
 
   return status;
 }

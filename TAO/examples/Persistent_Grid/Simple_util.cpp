@@ -151,7 +151,7 @@ Client<InterfaceObj, Var>::Client ()
 // Reads the Server ior from a file
 
 template <class InterfaceObj, class Var> int
-Client<InterfaceObj, Var>::read_ior (ACE_TCHAR *filename)
+Client<InterfaceObj, Var>::read_ior (ACE_TCHAR const *filename)
 {
   // Open the file for reading.
   ACE_HANDLE const f_handle = ACE_OS::open (filename, 0);
@@ -167,7 +167,7 @@ Client<InterfaceObj, Var>::read_ior (ACE_TCHAR *filename)
 
   if (data == 0)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to read ior: %p\n"),
+                       "Unable to read ior: %m\n"),
                       -1);
 
   this->ior_ = ACE_OS::strdup (data);
@@ -205,7 +205,7 @@ Client<InterfaceObj, Var>::parse_args ()
                             -1);
         break;
       case 'x': // read the flag for shutting down
-        this->shutdown_ = 1;
+        this->shutdown_ = true;
         break;
       }
 
@@ -264,7 +264,7 @@ Client<InterfaceObj, Var>::init (char const * /*name*/,
 }
 
 template <class InterfaceObj, class Var> int
-Client<InterfaceObj, Var>::shutdown ()
+Client<InterfaceObj, Var>::shutdown () const
 {
   // Returns the shutdown flag.
   return shutdown_;

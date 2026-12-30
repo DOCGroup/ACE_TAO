@@ -78,7 +78,7 @@ int test_two_allocators ()
   ACE_Dynamic_Cached_Allocator<ACE_Null_Mutex> table_alloc_small (1, chunk_size * chunks - 1);
   ACE_Cached_Allocator<HASH_STRING_MAP::ENTRY, ACE_Null_Mutex> entry_alloc (chunks);
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing hash map manager with %d elements...\n"), chunks));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing hash map manager with %B elements...\n"), chunks));
 
   HASH_STRING_MAP hash;
 
@@ -182,34 +182,35 @@ run_test ()
 
   // Check the <bind> operation.
   for (i = 0; string_table[i].key_ != nullptr; ++i)
-    if (hash.bind (string_table[i].key_,
-                   string_table[i].value_) == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p failed for %s\n"),
-                           ACE_TEXT ("bind"),
-                           string_table[i].key_), -1);
-      }
+    {
+      if (hash.bind (string_table[i].key_, string_table[i].value_) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p failed for %s\n"),
+                             ACE_TEXT ("bind"),
+                             string_table[i].key_), -1);
+        }
+    }
 
   ACE_TCHAR const *entry {};
 
   // Check the <find> operation.
   for (i = 0; string_table[i].key_ != nullptr; ++i)
-    if (hash.find (string_table[i].key_,
-                   entry) == 0)
-      {
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("`%s' found `%s'\n"),
-                    string_table[i].key_,
-                    entry));
-      }
-    else
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("`%s' not found\n"),
-                           string_table[i].key_),
-                          -1);
-      }
+    {
+      if (hash.find (string_table[i].key_, entry) == 0)
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("`%s' found `%s'\n"),
+                      string_table[i].key_,
+                      entry));
+        }
+      else
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("`%s' not found\n"),
+                             string_table[i].key_), -1);
+        }
+    }
 
   // Check the <trybind> operation.
   {
@@ -239,7 +240,7 @@ run_test ()
          hash_iter.advance ())
       {
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("iterating (%d): [%s, %s]\n"),
+                    ACE_TEXT ("iterating (%B): [%s, %s]\n"),
                     i,
                     entry->ext_id_,
                     entry->int_id_));
@@ -257,7 +258,7 @@ run_test ()
          hash_iter.advance ())
       {
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("const iterating (%d): [%s, %s]\n"),
+                    ACE_TEXT ("const iterating (%B): [%s, %s]\n"),
                     i,
                     entry->ext_id_,
                     entry->int_id_));
@@ -269,21 +270,22 @@ run_test ()
 
   // Check the <find> operation again.
   for (i = 0; string_table[i].key_ != nullptr; ++i)
-    if (hash.find (string_table[i].key_,
-                   entry) == 0)
-      {
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("`%s' found `%s'\n"),
-                    string_table[i].key_,
-                    entry));
-      }
-    else if (i != 2)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("`%s' not found\n"),
-                           string_table[i].key_),
-                          -1);
-      }
+    {
+      if (hash.find (string_table[i].key_, entry) == 0)
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("`%s' found `%s'\n"),
+                      string_table[i].key_,
+                      entry));
+        }
+      else if (i != 2)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("`%s' not found\n"),
+                             string_table[i].key_),
+                            -1);
+        }
+    }
 
   // Let's test the iterator backwards.
   {
@@ -295,7 +297,7 @@ run_test ()
          hash_iter.advance ())
       {
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("iterating (%d): [%s, %s]\n"),
+                    ACE_TEXT ("iterating (%B): [%s, %s]\n"),
                     i,
                     entry->ext_id_,
                     entry->int_id_));
@@ -313,14 +315,15 @@ run_test ()
 
   // Redo the <bind> operations.
   for (i = 0; string_table[i].key_ != nullptr; ++i)
-    if (hash.bind (string_table[i].key_,
-                   string_table[i].value_) != 0)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p failed for %s\n"),
-                           ACE_TEXT ("bind"),
-                           string_table[i].key_), -1);
-      }
+    {
+      if (hash.bind (string_table[i].key_, string_table[i].value_) != 0)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p failed for %s\n"),
+                             ACE_TEXT ("bind"),
+                             string_table[i].key_), -1);
+        }
+    }
 
   ace_test_allocator.dump ();
 

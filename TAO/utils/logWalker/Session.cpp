@@ -33,7 +33,7 @@ Session::~Session ()
 }
 
 bool
-Session::set_tao_version (ACE_TCHAR *str)
+Session::set_tao_version (ACE_TCHAR const *str)
 {
   if (ACE_OS::strncmp(str, ACE_TEXT("1.5"), 3)== 0)
     {
@@ -72,13 +72,13 @@ Session::add_process (HostProcess *proc)
   if (processes_.bind(proc->pid(),proc) != 0)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Session::add_process could not bind pid %d\n",
+                  "Session::add_process could not bind pid %Ld\n",
                   proc->pid()));
     }
   if (procs_by_name_.bind(proc->proc_name(), proc) != 0)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Session::add_process could not bind procname %s\n",
+                  "Session::add_process could not bind procname %C\n",
                   proc->proc_name().c_str()));
     }
 }
@@ -194,13 +194,13 @@ Session::outfile (char const *o)
 }
 
 bool
-Session::has_dir ()
+Session::has_dir () const
 {
   return this->base_dir_.length() > 0;
 }
 
 bool
-Session::has_outfile ()
+Session::has_outfile () const
 {
   return this->outfile_.length() > 0;
 }

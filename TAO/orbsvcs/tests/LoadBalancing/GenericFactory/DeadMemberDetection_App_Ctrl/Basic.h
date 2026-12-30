@@ -17,7 +17,7 @@ class Basic
   : public virtual POA_Test::Basic
 {
 public:
-  Basic (int server_id);
+  explicit Basic (int server_id);
   Basic (CORBA::Object_ptr object_group,
          CosLoadBalancing::LoadManager_ptr lm,
          CORBA::ORB_ptr orb,

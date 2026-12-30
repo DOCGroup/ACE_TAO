@@ -59,8 +59,10 @@ been_signalled (ACE_thread_t const t_id,
   for (u_int i = 0; i < n_threads; ++i)
     {
       if (ACE_OS::thr_equal (signalled[i], t_id))
-        // Already signalled.
-        return 1;
+        {
+          // Already signalled.
+          return 1;
+        }
 
       if (update  &&
           unused_slot == n_threads  &&
@@ -72,8 +74,10 @@ been_signalled (ACE_thread_t const t_id,
     }
 
   if (update  &&  unused_slot < n_threads)
-    // Update the array using the first unused_slot.
-    signalled[unused_slot] = t_id;
+    {
+      // Update the array using the first unused_slot.
+      signalled[unused_slot] = t_id;
+    }
 
   return 0;
 }
@@ -338,8 +342,10 @@ run_main (int, ACE_TCHAR *[])
           ACE_OS::snprintf (thread_name[i], 32, ACE_TEXT ("thread%u"), i);
         }
       else
-        // Pass an ACE_thread_t pointer of 0 for the last thread name.
-        thread_name[n_threads - 1] = 0;
+        {
+          // Pass an ACE_thread_t pointer of 0 for the last thread name.
+          thread_name[n_threads - 1] = 0;
+        }
 
       stack_size[i] = 40000;
     }
@@ -457,8 +463,8 @@ run_main (int, ACE_TCHAR *[])
       if (errno == ETIME)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
-                                 max_wait.msec ()));
+                      ACE_TEXT ("maximum wait time of %Lu msec exceeded\n"),
+                      max_wait.msec ()));
         }
       else
         {

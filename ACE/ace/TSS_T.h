@@ -19,7 +19,7 @@
 // 'ACE_TSS_GET()->xyz_ = value', so the macro would have been too
 // complicated.
 # if defined (ACE_HAS_THREADS) && (defined (ACE_HAS_THREAD_SPECIFIC_STORAGE) || defined (ACE_HAS_TSS_EMULATION))
-#   define ACE_TSS_TYPE(T) ACE_TSS< T >
+#   define ACE_TSS_TYPE(T) ACE_TSS<T>
 #   define ACE_TSS_GET(I, T) ((I)->operator T * ())
 # else
 #   define ACE_TSS_TYPE(T) T

@@ -60,8 +60,7 @@ class TestSupplier
 : public POA_CosEventComm::PushSupplier
 , public ACE_Event_Handler
 {
-  int num_events_;
-
+  int const num_events_;
   CosEventChannelAdmin::SupplierAdmin_var admin_ {};
   CosEventChannelAdmin::ProxyPushConsumer_var consumer_ {};
   PortableServer::ObjectId_var id_ {};
@@ -88,7 +87,7 @@ public:
     CORBA::Object_var obj =
         this->orb_->string_to_object (ec_ior);
 
-    ACE_DEBUG((LM_DEBUG, "TestSupplier: string_to_object from %s\n", ec_ior));
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("TestSupplier: string_to_object from %s\n"), ec_ior));
 
     CosNotifyChannelAdmin::EventChannel_var ec
       = CosNotifyChannelAdmin::EventChannel::_unchecked_narrow (obj.in ());
@@ -97,7 +96,7 @@ public:
     obj = admin_->obtain_push_consumer();
     consumer_ = CosEventChannelAdmin::ProxyPushConsumer::_unchecked_narrow(obj.in());
     id_ = poa->activate_object(this);
-    obj = poa->id_to_reference(id_.in());
+    obj = poa->id_to_reference(id_.in ());
     CosEventComm::PushSupplier_var const supplier = CosEventComm::PushSupplier::_unchecked_narrow(obj.in());
 
     consumer_->connect_push_supplier (supplier.in ());
@@ -159,7 +158,7 @@ public:
       std::cout << "Supplier Disconnecting..." << std::endl;
       consumer_->disconnect_push_consumer ();
       disconnect_self ();
-      orb_->shutdown(0);
+      orb_->shutdown(false);
       std::cout << "Supplier Disconnected." << std::endl;
     } catch (CORBA::Exception const & e) {
       std::cerr <<  "TestSupplier::disconnect() exception: " << e << std::endl;
@@ -213,7 +212,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
     notify_ior += ACE_TEXT_ALWAYS_CHAR (port);
     notify_ior += "/NotifyEventChannelFactory";
 
-    obj = orb->string_to_object(notify_ior.c_str());
+    obj = orb->string_to_object(notify_ior.c_str ());
     CosNotifyChannelAdmin::EventChannelFactory_var ecf
       = CosNotifyChannelAdmin::EventChannelFactory::_narrow(obj.in());
     if (CORBA::is_nil(ecf.in()))
@@ -243,7 +242,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
 
     event_ = nullptr;
 
-    poa->destroy(1, 1);
+    poa->destroy(true, true);
     orb->destroy ();
 
     return 0;

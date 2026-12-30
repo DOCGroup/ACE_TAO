@@ -30,7 +30,7 @@ public:
   HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
 
-  int update_device (int device_id, char *commands);
+  int update_device (int device_id, char const *commands);
 
 private:
   ACE_Task_Base *owner_;
@@ -39,7 +39,7 @@ private:
 HA_Device_Repository::HA_Device_Repository () = default;
 
 int
-HA_Device_Repository::update_device (int, char *)
+HA_Device_Repository::update_device (int, char const *)
 {
   return 0;
 }

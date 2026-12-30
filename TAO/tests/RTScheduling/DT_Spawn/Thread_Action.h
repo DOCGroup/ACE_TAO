@@ -2,6 +2,7 @@
 #define Thread_Action_H
 
 #include "tao/RTScheduling/RTScheduler.h"
+#include <string>
 #include "ace/Log_Msg.h"
 #include <cstring>
 #include "ace/OS_NS_string.h"
@@ -10,7 +11,7 @@
 class Data
 {
  public:
-  ACE_CString data;
+  std::string data;
   RTScheduling::Current_var current;
 };
 
@@ -41,14 +42,14 @@ Test_Thread_Action::_cxx_do (CORBA::VoidData data)
   std::memcpy (&count, id->get_buffer (), id->length ());
 
   ACE_DEBUG ((LM_DEBUG,
-              "The spawned DT Guid is %d\n",
+              "The spawned DT Guid is %B\n",
               count));
 
   RTScheduling::Current::NameList_var segment_name_list =
     tmp->current->current_scheduling_segment_names ();
 
   ACE_DEBUG ((LM_DEBUG,
-              "Segment Names for DT %d:\n",
+              "Segment Names for DT %B:\n",
               count));
 
   for (unsigned int i = 0; i < segment_name_list->length (); i++)

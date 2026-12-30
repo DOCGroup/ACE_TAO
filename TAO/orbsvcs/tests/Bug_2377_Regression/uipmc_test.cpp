@@ -14,9 +14,9 @@ const ACE_TCHAR *uipmc_url = 0;
 ACE_TCHAR const *client_uipmc_url = 0;
 
 void
-test_sleep (int microsec)
+test_sleep (int const microsec)
 {
-  ACE_Time_Value tv (microsec / 1000000, microsec % 1000000);
+  ACE_Time_Value const tv (microsec / 1000000, microsec % 1000000);
 
   ACE_OS::sleep (tv);
 }
@@ -36,12 +36,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
       if (c == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " -u <url>"
-                           " -c <client_url>"
-                           "\n",
+                           ACE_TEXT ("usage:  %s -u <url> -c <client_url>\n"),
                            argv [0]),
-                           -1);
+                          -1);
 
       switch (c)
         {
@@ -93,7 +90,7 @@ public:
   }
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   ACE_Manual_Event &me_;
 };
 
@@ -171,7 +168,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (root_poa.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Panic: nil RootPOA\n"),
+                             ACE_TEXT (" (%P|%t) Panic: nil RootPOA\n")),
                              1);
         }
 
@@ -204,8 +201,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var const client_id = root_poa->create_id_for_reference (client_miop_ref.in ());
 
       // activate Hello Object
-      root_poa->activate_object_with_id (id.in (),
-                                         hello_impl);
+      root_poa->activate_object_with_id (id.in (), hello_impl);
 
       // create Hello reference
       Test::Hello_var const hello = Test::Hello::_unchecked_narrow (client_miop_ref.in ());
@@ -215,7 +211,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         ACE_Manual_Event me;
         ORBThread orb_thr (orb.in (), me, ACE_Thread_Manager::instance ());
-        orb_thr.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1);
+        orb_thr.activate (THR_NEW_LWP | THR_JOINABLE, 1, true);
         me.wait ();
 
         // start clients
@@ -234,7 +230,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (logger.report_statistics () == HELLO_CALL_NUMBER)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "\n (%P|%t) No single call got through to the server\n"),
+                           ACE_TEXT ("\n (%P|%t) No single call got through to the server\n")),
                            3);
 
       root_poa->destroy (true, true);
@@ -248,6 +244,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "\n (%P|%t) uipmc_test is successful..\n"));
+              ACE_TEXT ("\n (%P|%t) uipmc_test is successful..\n")));
   return 0;
 }

@@ -9,10 +9,10 @@
 
 #if defined (ACE_HAS_STREAM_PIPES)
 
-static ACE_TCHAR *program_name {};
+static ACE_TCHAR const * program_name {};
 
 // debug state on or off
-static int debug {};
+static bool debug {};
 
 static ACE_TCHAR const *rendezvous_spipe = ACE_TEXT ("/tmp/foo_spipe");
 
@@ -80,10 +80,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (mmap (cp) == -1)
   //FUZZ: enable check_for_lack_ACE_OS
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("mmap")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("mmap")),
+                        -1);
+    }
 
   // Next, send the file's contents.
 

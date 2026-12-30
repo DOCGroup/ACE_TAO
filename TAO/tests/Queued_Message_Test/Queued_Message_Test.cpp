@@ -24,7 +24,7 @@ create_new_message ()
   ACE_Message_Block mb (block_size);
   mb.wr_ptr (block_size);
 
-  return new TAO_Asynch_Queued_Message (&mb, TAO_ORB_Core_instance (), nullptr, nullptr, 1);
+  return new TAO_Asynch_Queued_Message (&mb, TAO_ORB_Core_instance (), nullptr, nullptr, true);
 }
 
 /// Add a new message at the tail of the queue.
@@ -88,7 +88,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
   ACE_UINT32 const seed = ACE_CU64_TO_CU32(current_hrtime);
   ACE_OS::srand (seed);
 
-  ACE_DEBUG ((LM_DEBUG, "Running test SEED = %d\n", seed));
+  ACE_DEBUG ((LM_DEBUG, "Running test SEED = %u\n", seed));
 
   TAO_Queued_Message *head {};
   TAO_Queued_Message *tail {};

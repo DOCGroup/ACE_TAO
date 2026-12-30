@@ -40,7 +40,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Client : public ACE_Task_Base
 {
 public:
-  Client (CORBA::ORB_ptr server);
+  explicit Client (CORBA::ORB_ptr const server);
   Client (Client const &) = delete;
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;
@@ -66,7 +66,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Set round-trip timeout
       constexpr int timeout_secs = 5;
-
       CORBA::Object_var const obj = orb->resolve_initial_references ("ORBPolicyManager");
       CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (obj.in ());
 
@@ -144,7 +143,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-Client::Client (CORBA::ORB_ptr orb)
+Client::Client (CORBA::ORB_ptr const orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -157,7 +156,7 @@ Client::svc ()
       ACE_OS::sleep (2);
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Shutting down ORB\n"));
-      orb_->shutdown (true);
+      this->orb_->shutdown (true);
     }
   catch (CORBA::Exception const &)
     {

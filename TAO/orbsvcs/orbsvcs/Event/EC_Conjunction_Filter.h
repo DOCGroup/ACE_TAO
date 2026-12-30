@@ -51,19 +51,14 @@ public:
   virtual ChildrenIterator begin () const override;
   virtual ChildrenIterator end () const override;
   virtual int size () const override;
-  virtual int filter (RtecEventComm::EventSet const& event,
-                      TAO_EC_QOS_Info& qos_info) override;
-  virtual int filter_nocopy (RtecEventComm::EventSet& event,
-                             TAO_EC_QOS_Info& qos_info) override;
-  virtual void push (RtecEventComm::EventSet const& event,
-                     TAO_EC_QOS_Info& qos_info) override;
-  virtual void push_nocopy (RtecEventComm::EventSet& event,
-                            TAO_EC_QOS_Info& qos_info) override;
+  virtual int filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info) override;
+  virtual int filter_nocopy (RtecEventComm::EventSet& event, TAO_EC_QOS_Info& qos_info) override;
+  virtual void push (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info) override;
+  virtual void push_nocopy (RtecEventComm::EventSet& event, TAO_EC_QOS_Info& qos_info) override;
   virtual void clear () override;
   virtual CORBA::ULong max_event_size () const override;
-  virtual int can_match (RtecEventComm::EventHeader const& header) const override;
-  virtual int add_dependencies (RtecEventComm::EventHeader const& header,
-                                TAO_EC_QOS_Info const &qos_info) override;
+  virtual int can_match (RtecEventComm::EventHeader const &header) const override;
+  virtual int add_dependencies (RtecEventComm::EventHeader const &header, TAO_EC_QOS_Info const &qos_info) override;
 
   using Word = unsigned int;
 

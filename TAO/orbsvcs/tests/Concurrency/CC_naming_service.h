@@ -48,7 +48,7 @@ public:
                   CORBA::Object_ptr obj);
 
   /// Gets the cc lock set factory which is common for all tests.
-  CosConcurrencyControl::LockSetFactory_var get_lock_set_factory ();
+  CosConcurrencyControl::LockSetFactory_var get_lock_set_factory () const;
 
   /// The naming service object is a singleton
   static CC_naming_service *Instance();

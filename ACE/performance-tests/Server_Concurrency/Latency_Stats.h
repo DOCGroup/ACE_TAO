@@ -3,9 +3,9 @@ class Latency_Stats
 public:
   Latency_Stats ();
 
-  void dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const* sub_test);
+  void dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const *sub_test) const;
 
-  void sample (ACE_hrtime_t sample);
+  void sample (ACE_hrtime_t const sample);
 
   /// Merge another latency sample set into this one.
   void accumulate (Latency_Stats const &stats);
@@ -30,7 +30,7 @@ Latency_Stats::Latency_Stats ()
 }
 
 inline void
-Latency_Stats::sample (ACE_hrtime_t sample)
+Latency_Stats::sample (ACE_hrtime_t const sample)
 {
   this->sum_  += sample;
   this->sum2_ += sample * sample;
@@ -51,8 +51,7 @@ Latency_Stats::sample (ACE_hrtime_t sample)
 }
 
 inline void
-Latency_Stats::dump_results (ACE_TCHAR const *test_name,
-                             ACE_TCHAR const *sub_test)
+Latency_Stats::dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const *sub_test) const
 {
   if (this->n_ < 1)
     {
@@ -112,7 +111,7 @@ class Throughput_Stats
 public:
   Throughput_Stats ();
 
-  void dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const* sub_test);
+  void dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const *sub_test) const;
 
   /// Record one received event.
   void sample ();
@@ -158,8 +157,7 @@ Throughput_Stats::accumulate (Throughput_Stats const &rhs)
 }
 
 inline void
-Throughput_Stats::dump_results (ACE_TCHAR const *test_name,
-                                ACE_TCHAR const *subtest)
+Throughput_Stats::dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const *subtest) const
 {
   if (this->n_ == 0)
     {

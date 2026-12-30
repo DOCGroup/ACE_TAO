@@ -27,8 +27,6 @@ Options::Options ()
 {
 }
 
-Options::~Options () = default;
-
 void Options::print_results ()
 {
   ACE_Profile_Timer::ACE_Elapsed_Time et;
@@ -157,21 +155,21 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         break;
       default:
         ACE_OS::fprintf (stderr, "%s\n"
-                              "\t[-b] (THR_BOUND)\n"
-                              "\t[-C consumer file]\n"
-                              "\t[-c consumer port]\n"
-                              "\t[-d] (enable debugging)\n"
-                              "\t[-H high water mark]\n"
-                              "\t[-i number of test iterations]\n"
-                              "\t[-L low water mark]\n"
-                              "\t[-M] message size\n"
-                              "\t[-n] (THR_NEW_LWP)\n"
-                              "\t[-q max queue size]\n"
-                              "\t[-S supplier file]\n"
-                              "\t[-s supplier port]\n"
-                              "\t[-t number of threads]\n"
-                              "\t[-v] (verbose)\n",
-                              ACE_TEXT_ALWAYS_CHAR (argv[0]));
+                                "\t[-b] (THR_BOUND)\n"
+                                "\t[-C consumer file]\n"
+                                "\t[-c consumer port]\n"
+                                "\t[-d] (enable debugging)\n"
+                                "\t[-H high water mark]\n"
+                                "\t[-i number of test iterations]\n"
+                                "\t[-L low water mark]\n"
+                                "\t[-M] message size\n"
+                                "\t[-n] (THR_NEW_LWP)\n"
+                                "\t[-q max queue size]\n"
+                                "\t[-S supplier file]\n"
+                                "\t[-s supplier port]\n"
+                                "\t[-t number of threads]\n"
+                                "\t[-v] (verbose)\n",
+                                ACE_TEXT_ALWAYS_CHAR (argv[0]));
         ACE_OS::exit (1);
           /* NOTREACHED */
         break;

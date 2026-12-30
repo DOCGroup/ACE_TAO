@@ -9,7 +9,7 @@ class Service
   : public virtual POA_Test::Service
 {
 public:
-  Service (CORBA::ORB_ptr orb);
+  explicit Service (CORBA::ORB_ptr orb);
   Service (Service const &) = delete;
   Service (Service &&) = delete;
   Service &operator= (Service const &) = delete;
@@ -19,7 +19,7 @@ public:
   /**
    * In case of failure this exposes any incomplete runs.
    */
-  void dump_results ();
+  void dump_results () const;
 
   // = The skeleton methods
   void run_test (Test::Callback_ptr callback) override;

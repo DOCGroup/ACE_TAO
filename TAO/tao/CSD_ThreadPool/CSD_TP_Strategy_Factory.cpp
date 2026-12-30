@@ -16,7 +16,7 @@ TAO::CSD::TP_Strategy_Factory::init (int argc,
 {
   ACE_TRACE ("TAO::CSD::TP_Strategy_Factory::init");
 
-  static int initialized {};
+  static bool initialized {};
 
   // Only allow initialization once.
   if (initialized)
@@ -24,7 +24,7 @@ TAO::CSD::TP_Strategy_Factory::init (int argc,
     return 0;
   }
 
-  initialized = 1;
+  initialized = true;
   TAO_CSD_Strategy_Repository *repo =
     ACE_Dynamic_Service<TAO_CSD_Strategy_Repository>::instance
       (ACE_TEXT ("TAO_CSD_Strategy_Repository"));
@@ -55,7 +55,7 @@ TAO::CSD::TP_Strategy_Factory::init (int argc,
       if (ACE_OS::strcasecmp (argv[curarg],
                               ACE_TEXT("-CSDtp")) == 0)
         {
-          ACE_CString poa_name;
+          std::string poa_name;
           unsigned long num_threads = 1;
           bool serialize_servants = true;
 

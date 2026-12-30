@@ -73,6 +73,7 @@ class Supplier_Client : public Notify_Test_Client
 public:
   Supplier_Client& operator= (Supplier_Client const&) = delete;
   Supplier_Client& operator= (Supplier_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
@@ -204,8 +205,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
             }
 
-          CosNotifyChannelAdmin::SupplierAdmin_var admin =
-            create_supplieradmin (ec.in ());
+          CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
           if (!CORBA::is_nil (admin.in ()))
             {
               create_suppliers (admin.in (), client.root_poa ());

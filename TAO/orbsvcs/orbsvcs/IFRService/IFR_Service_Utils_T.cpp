@@ -116,9 +116,7 @@ TAO_IFR_Generic_Utils<T>::set_initializers (
                   initializers[i].members[j].name.in ()
                 );
               arg_path =
-                TAO_IFR_Service_Utils::reference_to_path (
-                    initializers[i].members[j].type_def.in ()
-                  );
+                TAO_IFR_Service_Utils::reference_to_path (initializers[i].members[j].type_def.in () );
               config->set_string_value (arg_key,
                                         ACE_TEXT("arg_path"),
                                         arg_path);
@@ -181,9 +179,7 @@ TAO_IFR_Strseq_Utils<T_strseq> ::fill_string_seq (
   for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      config->get_string_value (section_key,
-                                stringified,
-                                holder);
+      config->get_string_value (section_key, stringified, holder);
       seq[i] = holder.fast_rep ();
     }
 }
@@ -220,10 +216,7 @@ TAO_Port_Desc_Seq_Utils<T_desc_seq>::port_descriptions (
   for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      config->open_section (sub_key,
-                            stringified,
-                            false,
-                            desc_key);
+      config->open_section (sub_key, stringified, false, desc_key);
 
       config->get_string_value (desc_key,
                                 "name",
@@ -250,14 +243,9 @@ TAO_Port_Desc_Seq_Utils<T_desc_seq>::port_descriptions (
       config->get_string_value (desc_key,
                                 "base_type",
                                 holder);
-      TAO_Port_Desc_Seq_Utils<T_desc_seq>::port_base_type (desc_seq,
-                                                           holder,
-                                                           i);
+      TAO_Port_Desc_Seq_Utils<T_desc_seq>::port_base_type (desc_seq, holder, i);
 
-      TAO_Port_Desc_Seq_Utils<T_desc_seq>::get_is_multiple (desc_seq,
-                                                            config,
-                                                            desc_key,
-                                                            i);
+      TAO_Port_Desc_Seq_Utils<T_desc_seq>::get_is_multiple (desc_seq, config, desc_key, i);
     }
 }
 
@@ -274,9 +262,7 @@ TAO_Port_Desc_Seq_Utils<T_desc_seq>::get_is_multiple (
 
 template<typename T_desc_seq>
 void
-TAO_Port_Desc_Seq_Utils<T_desc_seq>::port_base_type (T_desc_seq &desc_seq,
-                                                     ACE_TString &holder,
-                                                     CORBA::ULong index)
+TAO_Port_Desc_Seq_Utils<T_desc_seq>::port_base_type (T_desc_seq &desc_seq, ACE_TString &holder, CORBA::ULong index)
 {
   desc_seq[index].interface_type = holder.fast_rep ();
 }

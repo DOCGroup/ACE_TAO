@@ -111,7 +111,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int retrycount = 10;
   for (int i {}; i < 3; i++)
     {
-      ACE::HTBP::Channel *ch = session.outbound();
+      ACE::HTBP::Channel * const ch = session.outbound();
       ACE_OS::sprintf (buffer,"Do you hear me? %d",i);
       n = stream.send (buffer,ACE_OS::strlen(buffer)+1);
       if (n == -1)
@@ -122,7 +122,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Client: ")
-                  ACE_TEXT("send returned %d\n"),n));
+                  ACE_TEXT("send returned %b\n"),n));
 
       retrycount = 10;
       while ((n = ch->recv_ack()) == -1
@@ -138,7 +138,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Client: ")
-                  ACE_TEXT("After wait for ack, n = %d, retry = %d\n"),
+                  ACE_TEXT("After wait for ack, n = %b, retry = %d\n"),
                   n,retrycount,ACE_ERRNO_GET));
 
       retrycount = 10;
@@ -187,7 +187,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) Client: ")
-              ACE_TEXT("send returned %d\n"),n));
+              ACE_TEXT("send returned %b\n"),n));
 
   retrycount = 10;
   while (ch &&

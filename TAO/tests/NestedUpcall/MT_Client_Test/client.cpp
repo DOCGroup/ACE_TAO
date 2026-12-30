@@ -47,7 +47,7 @@ MT_Client::MT_Client ()
 // Reads the Object A IOR from a file
 
 int
-MT_Client::read_ior (ACE_TCHAR *filename)
+MT_Client::read_ior (ACE_TCHAR const *filename)
 {
   // Open the file for reading.
   ACE_HANDLE const f_handle = ACE_OS::open (filename, 0);
@@ -309,8 +309,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           delete server;
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "CLIENT ERROR: Unable to activate "
-                             "MT_Server_Task.\n"),
+                             "CLIENT ERROR: Unable to activate MT_Server_Task.\n"),
                             -1);
         }
 
@@ -323,9 +322,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (i = 0; i < threads; i++)
         if (clients[i]->activate () != 0)
           ACE_ERROR_RETURN ((LM_ERROR,
-                      "CLIENT ERROR: Unable to activate "
-                      "MT_Client_Task.\n"),
-                     -1);  // @@ Memory leak!
+                                 "CLIENT ERROR: Unable to activate MT_Client_Task.\n"),
+                                -1);  // @@ Memory leak!
 
       result = ACE_Thread_Manager::instance ()->wait ();
 

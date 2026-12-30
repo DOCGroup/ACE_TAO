@@ -36,22 +36,17 @@ ServerRequest_Interceptor2 ();
 /// Return the name of this ServerRequestinterceptor.
 char * name () override;
 
-void destroy () override;
+  void destroy () override;
 
-void receive_request_service_contexts (
-  PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-void receive_request (
-    PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-void send_reply (
-    PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-void send_exception (
-    PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-void send_other (
-    PortableInterceptor::ServerRequestInfo_ptr ri) override;
+void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 //@}
 
 static CORBA::Boolean has_ft_request_sc_;

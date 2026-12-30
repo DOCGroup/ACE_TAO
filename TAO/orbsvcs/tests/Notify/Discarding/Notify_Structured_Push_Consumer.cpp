@@ -58,13 +58,13 @@ Notify_Structured_Push_Consumer::push_structured_event (
   ACE_DEBUG ((LM_DEBUG, "-"));
 
   ++this->count_;
-  if (this->count_ > max_events_per_consumer_ + 1)
-  {
-    this->client_.consumer_done (this);
-    ACE_ERROR ((LM_ERROR,
-      ACE_TEXT ("Structured Consumer (%P|%t): ERROR: too ")
-      ACE_TEXT ("many events received (%d).\n"), this->count_));
-  }
+  if (this->count_ > this->max_events_per_consumer_ + 1)
+    {
+      this->client_.consumer_done (this);
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Structured Consumer (%P|%t): ERROR: too ")
+                  ACE_TEXT ("many events received (%d).\n"), this->count_));
+    }
 
   ACE_ASSERT (std::strcmp (event.header.variable_header[0].name.in (), "Id") == 0);
   CORBA::Any v = event.header.variable_header[0].value;
@@ -73,10 +73,10 @@ Notify_Structured_Push_Consumer::push_structured_event (
 
   // Force the notify service to queue events
   if (this->count_ == 1)
-  {
-    ACE_OS::sleep (2);
-    first_ = id;
-  }
+    {
+      ACE_OS::sleep (2);
+      this->first_ = id;
+    }
 
   // @@ The priority header isn't making it through the notify service.
   //n = event.header.variable_header[1].name;
@@ -106,20 +106,20 @@ Notify_Structured_Push_Consumer::push_structured_event (
     }
   }
   else if (discard_policy_ == CosNotification::LifoOrder)
-  {
-    expected = count_;
-  }
+    {
+      expected = this->count_;
+    }
   else
     {
       ACE_ERROR ((LM_ERROR, "Error: Unexpected discard policy.\n"));
       return;
     }
 
-  if (id != expected && count_ != 1)
-  {
-    ACE_DEBUG ((LM_DEBUG, "Error: Expected %d, ", expected));
-    this->client_.consumer_done (this);
-  }
+  if (id != expected && this->count_ != 1)
+    {
+      ACE_DEBUG ((LM_DEBUG, "Error: Expected %d, ", expected));
+      this->client_.consumer_done (this);
+    }
 
   ACE_DEBUG ((LM_DEBUG, "received %d\n", id));
 

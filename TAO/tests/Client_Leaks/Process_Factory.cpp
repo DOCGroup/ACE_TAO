@@ -8,8 +8,8 @@ Process_Factory::Process_Factory (CORBA::ORB_ptr orb)
 {
 }
 
-int
-Process_Factory::shutdown_received ()
+bool
+Process_Factory::shutdown_received () const
 {
   return this->shutdown_received_;
 }
@@ -60,7 +60,7 @@ Process_Factory::create_new_process ()
       throw Test::Spawn_Failed ();
     }
 
-  int process_has_started {};
+  bool process_has_started {};
   Test::Process_var the_process {};
   for (int i {}; i != 500 && !process_has_started; ++i)
     {
@@ -102,6 +102,6 @@ Process_Factory::noop ()
 void
 Process_Factory::shutdown ()
 {
-  this->shutdown_received_ = 1;
+  this->shutdown_received_ = true;
   this->orb_->shutdown (false);
 }

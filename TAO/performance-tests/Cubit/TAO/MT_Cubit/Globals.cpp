@@ -45,8 +45,7 @@ Globals::parse_args (int argc, ACE_TCHAR *argv[])
                         opts.opt_arg ());
         break;
       case 'e':
-        ACE_OS::strcpy (endpoint,
-                        opts.opt_arg ());
+        ACE_OS::strcpy (endpoint, opts.opt_arg ());
         break;
       case 't':
         num_of_objs = ACE_OS::atoi (opts.opt_arg ());
@@ -166,9 +165,9 @@ MT_Priority::get_low_priority (u_int num_low_priority,
              (policy, ACE_SCOPE_THREAD);
            priority_iterator.more ();
            priority_iterator.next ())
-      {
-        ++this->num_priorities_;
-      }
+    {
+          ++this->num_priorities_;
+    }
 
       // 1 priority is exclusive for the high priority client.
       --this->num_priorities_;

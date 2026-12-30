@@ -217,7 +217,7 @@ TAO_Notify_Tests_RT_POA_Command::execute_i ()
 
       LOOKUP_MANAGER->resolve (poa, this->POA_name_.c_str ());
 
-      poa->destroy (1,0);
+      poa->destroy (true, false);
 
       ACE_DEBUG ((LM_DEBUG, "Destroyed RT POA %s\n", this->POA_name_.c_str ()));
     }

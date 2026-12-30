@@ -146,7 +146,7 @@ public:
     ACE_TRACE ("Slave::Slave");
   }
 
-  int doWork ()
+  int doWork () const
   {
     ACE_TRACE ("Slave::doWork");
 
@@ -169,18 +169,18 @@ public:
   }
 // Listing 4
 
-  void showWho ()
+  void showWho () const
   {
     ACE_TRACE ("Slave::showWho");
 #if !defined (ACE_LACKS_PWD_FUNCTIONS)
     passwd *pw = ::getpwuid (ACE_OS::geteuid ());
     ACE_DEBUG ((LM_INFO,
-                ACE_TEXT ("(%P) Running this process as:%s\n"),
+                ACE_TEXT ("(%P) Running this process as:%C\n"),
                 pw->pw_name));
 #endif
   }
 
-  ACE_TCHAR* readLine (ACE_TCHAR* str)
+  ACE_TCHAR *readLine (ACE_TCHAR *str) const
   {
     ACE_TRACE ("Slave::readLine");
 
@@ -210,7 +210,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc > 1)   // Slave mode
     {
-      Slave s;
+      Slave const s;
       return s.doWork ();
     }
 

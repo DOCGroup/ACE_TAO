@@ -6,6 +6,10 @@ USER VISIBLE CHANGES BETWEEN TAO-4.0.8 and TAO-4.0.9
   above 127 are emitted correctly, and fully covered int8/uint8 unions no
   longer generate CDR calls to a nonexistent _default() method.
 
+. PG_Object_Group::get_name() and its storable override now return
+  std::optional<std::string>: std::nullopt indicates an unnamed group, while
+  an assigned name is returned as an owned copy, including an empty name.
+
 . TAO skeleton argument storage for basic and special-basic argument, return,
   and out values is now value-initialized, preventing indeterminate scalar
   values from reaching marshaling code.

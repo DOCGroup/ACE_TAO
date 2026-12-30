@@ -23,7 +23,7 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
   ACE_UNUSED_ARG (sigUSR2);
 
   pid_t const pid = ACE_OS::fork ();
-  ACE_Log_Msg::instance ()->sync (argv[0]);  // Make %P|%t work right
+  ACE_Log_Msg::instance ()->sync (argv [0]);  // Make %P|%t work right
 
   if (pid == 0)
     {
@@ -40,8 +40,8 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) parent using ACE_Service_Config, pid=%d\n"), pid));
     ACE_Service_Config serviceConfig;
 
-    ACE_TCHAR signum[64] {};
-    ACE_OS::sprintf (signum, ACE_TEXT ("%d"), SIGUSR1);
+      ACE_TCHAR signum[64] {};
+      ACE_OS::sprintf (signum, ACE_TEXT ("%d"), SIGUSR1);
 
       ACE_ARGV args;
       args.add (argv [0]);
@@ -89,12 +89,10 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
         }
       else if (result != 0)
         {
-        ACE_DEBUG ((
-          LM_INFO,
-          ACE_TEXT ("(%P|%t) run_event_loop failed (%s, %d)\n"),
-          ACE_OS::strerror (ACE_OS::last_error ()),
-          ACE_OS::last_error ()
-        ));
+        ACE_DEBUG ((LM_INFO,
+                          ACE_TEXT ("(%P|%t) run_event_loop failed (%s, %d)\n"),
+                          ACE_OS::strerror (ACE_OS::last_error ()),
+                          ACE_OS::last_error ()));
         }
       }
 

@@ -15,6 +15,7 @@
 #define TAO_SCHEDULING_SERVICE_H
 
 #include "tao/Utils/ORB_Manager.h"
+#include <string>
 #include "orbsvcs/Sched/Reconfig_Scheduler.h"
 #if defined (TAO_USES_STRATEGY_SCHEDULER)
 #include "orbsvcs/Sched/Strategy_Scheduler.h"
@@ -34,7 +35,7 @@
 class TAO_Scheduling_Service
 {
 public:
-  TAO_Scheduling_Service ();
+  TAO_Scheduling_Service () = default;
 
   /// Constructor taking the command-line arguments.
   TAO_Scheduling_Service (int argc, ACE_TCHAR * argv[]);
@@ -50,7 +51,7 @@ public:
   /// Run the TAO_Scheduling_Service.
   int run ();
 
-  ~TAO_Scheduling_Service ();
+  ~TAO_Scheduling_Service () = default;
 
 private:
   using CONFIG_SCHED_TYPE = ACE_Config_Scheduler;
@@ -76,7 +77,7 @@ private:
   ACE_CString pid_file_name_;
 
   /// Name used to register the service.
-  ACE_CString service_name_ {"ScheduleService"};
+  std::string service_name_ {"ScheduleService"};
 
   /// Type of scheduler with which to instantiate the service.
   Scheduler_Type scheduler_type_ {CONFIG};

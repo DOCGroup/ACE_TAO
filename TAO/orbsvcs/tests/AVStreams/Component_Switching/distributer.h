@@ -20,7 +20,7 @@
 class Signal_Handler : public ACE_Event_Handler
 {
 public:
-  Signal_Handler ();
+  Signal_Handler () = default;
   Signal_Handler (Signal_Handler const &) = delete;
   Signal_Handler &operator= (Signal_Handler const &) = delete;
   Signal_Handler (Signal_Handler &&) = delete;

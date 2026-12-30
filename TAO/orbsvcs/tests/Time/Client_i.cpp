@@ -82,9 +82,7 @@ Client_i::test_for_new_universal_time ()
 
   try
     {
-      CosTime::UTO_var UTO_server = this->clerk_->new_universal_time (time,
-                                                                      inaccuracy,
-                                                                      tdf);
+      CosTime::UTO_var UTO_server = this->clerk_->new_universal_time (time, inaccuracy, tdf);
 
       ACE_ASSERT (UTO_server->time () == 999999999);
       ACE_ASSERT (UTO_server->inaccuracy () == 9999);
@@ -150,8 +148,7 @@ Client_i::test_for_new_interval ()
 
   try
     {
-      CosTime::TIO_var TIO_server = this->clerk_->new_interval (lower,
-                                                                upper);
+      CosTime::TIO_var TIO_server = this->clerk_->new_interval (lower, upper);
 
       ACE_ASSERT ((TIO_server->time_interval ()).lower_bound == 666666666);
       ACE_ASSERT ((TIO_server->time_interval ()).upper_bound == 999999999);
@@ -169,7 +166,7 @@ Client_i::test_for_new_interval ()
 /// Reads the Time Service server IOR from a file.
 
 int
-Client_i::read_ior (ACE_TCHAR *filename)
+Client_i::read_ior (ACE_TCHAR const *filename)
 {
   // Open the file for reading.
   ACE_HANDLE const f_handle = ACE_OS::open (filename, 0);
@@ -187,8 +184,8 @@ Client_i::read_ior (ACE_TCHAR *filename)
 
   if (data == 0)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       "[CLIENT] Process/Thread Id : (%P/%t) Unable to read ior: %p\n"),
-                      -1);
+                         ACE_TEXT ("[CLIENT] Process/Thread Id : (%P/%t) Unable to read ior: %m\n")),
+                        -1);
 
   this->ior_ = ACE_OS::strdup (data);
   ior_buffer.alloc ()->free (data);
@@ -235,7 +232,7 @@ Client_i::parse_args ()
        case '?':
        default:
          ACE_ERROR_RETURN ((LM_ERROR,
-                            "usage:  %s"
+                            ACE_TEXT ("usage:  %s")
                            " [-d]"
                             " [-n loopcount]"
                             " [-f ior-file]"
@@ -367,8 +364,7 @@ Client_i::init (int argc, ACE_TCHAR **argv)
                                  this->ior_),
                                 -1);
             }
-          this->clerk_ =
-            CosTime::TimeService::_narrow (server_object.in ());
+          this->clerk_ = CosTime::TimeService::_narrow (server_object.in ());
 
           ACE_DEBUG ((LM_DEBUG,
                       "[CLIENT] Process/Thread Id : (%P/%t) Using the IOR provided\n"));

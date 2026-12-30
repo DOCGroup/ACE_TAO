@@ -56,9 +56,8 @@ protected:
   ~TAO_Notify_ThreadPool_Supplier () override = default;
 
   // = NotifySubscribe
-  void subscription_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const& removed) override;
+  void subscription_change (CosNotification::EventTypeSeq const& added,
+                            CosNotification::EventTypeSeq const& removed) override;
 
   // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;

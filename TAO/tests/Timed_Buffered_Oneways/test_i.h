@@ -24,10 +24,7 @@ public:
   test_i & operator= (test_i &&) = delete;
 
   // = The test interface methods.
-  void method (CORBA::ULong request_number,
-               CORBA::Long start_time,
-               test::data const &,
-               CORBA::ULong work) override;
+  void method (CORBA::ULong request_number, CORBA::Long start_time, test::data const &, CORBA::ULong work) override;
 
   void flush () override;
 
@@ -35,7 +32,7 @@ public:
 
 private:
   /// The ORB.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif /* TAO_TIMED_BUFFERED_ONEWAYS_TEST_I_H */

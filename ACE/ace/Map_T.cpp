@@ -265,9 +265,7 @@ template <class KEY, class VALUE, class IMPLEMENTATION, class ITERATOR, class RE
 ACE_Map_Impl<KEY, VALUE, IMPLEMENTATION, ITERATOR, REVERSE_ITERATOR, ENTRY>::rbegin_impl ()
 {
   ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE>> *temp {};
-  ACE_NEW_RETURN (temp,
-                  reverse_iterator_impl (this->implementation_.rbegin ()),
-                  nullptr);
+  ACE_NEW_RETURN (temp, reverse_iterator_impl (this->implementation_.rbegin ()), nullptr);
   return temp;
 }
 
@@ -775,7 +773,8 @@ template <class T, class KEY, class VALUE, class HASH_KEY, class COMPARE_KEYS> i
 ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS>::compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const
 {
   ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<T, KEY, VALUE, HASH_KEY, COMPARE_KEYS> const &rhs_local
-    = dynamic_cast<ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter< T, KEY, VALUE, HASH_KEY, COMPARE_KEYS> const &> (rhs);
+    = dynamic_cast<ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<
+        T, KEY, VALUE, HASH_KEY, COMPARE_KEYS> const &> (rhs);
 
   return this->implementation_ == rhs_local.implementation_;
 }

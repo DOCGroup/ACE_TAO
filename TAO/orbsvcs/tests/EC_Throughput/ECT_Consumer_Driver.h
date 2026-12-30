@@ -29,10 +29,8 @@ public:
   ECT_Consumer_Driver& operator= (ECT_Consumer_Driver const&) = delete;
   ECT_Consumer_Driver& operator= (ECT_Consumer_Driver&&) = delete;
 
-  enum {
-    MAX_CONSUMERS = 16
-    // Maximum number of consumers.
-  };
+  // Maximum number of consumers.
+  static constexpr int MAX_CONSUMERS {16};
 
   /// Connect to the named services, receive events, and print results.
   int run (int argc, ACE_TCHAR* argv[]);

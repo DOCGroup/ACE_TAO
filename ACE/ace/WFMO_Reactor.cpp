@@ -28,10 +28,10 @@ ACE_WFMO_Reactor_Handler_Repository::open (size_t size)
   if (size > MAXIMUM_WAIT_OBJECTS)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%d exceeds MAXIMUM_WAIT_OBJECTS (%d)\n"),
-                         size,
-                         MAXIMUM_WAIT_OBJECTS),
-                        -1);
+                            ACE_TEXT ("%B exceeds MAXIMUM_WAIT_OBJECTS (%d)\n"),
+                            size,
+                            MAXIMUM_WAIT_OBJECTS),
+                           -1);
     }
 
   // Dynamic allocation
@@ -319,11 +319,15 @@ ACE_WFMO_Reactor_Handler_Repository::remove_handler_i (size_t slot,
     }
   // Normal event entries.
   else if (ACE_BIT_ENABLED (to_be_removed_masks, ACE_Event_Handler::DONT_CALL))
-    // Preserve DONT_CALL
-    to_be_removed_masks = ACE_Event_Handler::DONT_CALL;
+    {
+      // Preserve DONT_CALL
+      to_be_removed_masks = ACE_Event_Handler::DONT_CALL;
+    }
   else
-    // Make sure that the <to_be_removed_masks> is the NULL_MASK
-    to_be_removed_masks = ACE_Event_Handler::NULL_MASK;
+    {
+      // Make sure that the <to_be_removed_masks> is the NULL_MASK
+      to_be_removed_masks = ACE_Event_Handler::NULL_MASK;
+    }
 
   // If this event was marked for suspension, undo the suspension flag
   // and reduce the to be suspended count.
@@ -387,11 +391,15 @@ ACE_WFMO_Reactor_Handler_Repository::remove_suspended_handler_i (size_t slot,
     }
   // Normal event entries.
   else if (ACE_BIT_ENABLED (to_be_removed_masks, ACE_Event_Handler::DONT_CALL))
-    // Preserve DONT_CALL
-    to_be_removed_masks = ACE_Event_Handler::DONT_CALL;
+    {
+      // Preserve DONT_CALL
+      to_be_removed_masks = ACE_Event_Handler::DONT_CALL;
+    }
   else
-    // Make sure that the <to_be_removed_masks> is the NULL_MASK
-    to_be_removed_masks = ACE_Event_Handler::NULL_MASK;
+    {
+      // Make sure that the <to_be_removed_masks> is the NULL_MASK
+      to_be_removed_masks = ACE_Event_Handler::NULL_MASK;
+    }
 
   // If this event was marked for resumption, undo the resumption flag
   // and reduce the to be resumed count.
@@ -454,11 +462,15 @@ ACE_WFMO_Reactor_Handler_Repository::remove_to_be_added_handler_i (size_t slot,
     }
   // Normal event entries.
   else if (ACE_BIT_ENABLED (to_be_removed_masks, ACE_Event_Handler::DONT_CALL))
-    // Preserve DONT_CALL
-    to_be_removed_masks = ACE_Event_Handler::DONT_CALL;
+    {
+      // Preserve DONT_CALL
+      to_be_removed_masks = ACE_Event_Handler::DONT_CALL;
+    }
   else
-    // Make sure that the <to_be_removed_masks> is the NULL_MASK
-    to_be_removed_masks = ACE_Event_Handler::NULL_MASK;
+    {
+      // Make sure that the <to_be_removed_masks> is the NULL_MASK
+      to_be_removed_masks = ACE_Event_Handler::NULL_MASK;
+    }
 
   // If this event was marked for suspension, undo the suspension flag
   // and reduce the to be suspended count.
@@ -917,9 +929,10 @@ ACE_WFMO_Reactor_Handler_Repository::make_changes_in_suspension_infos ()
               // removed slot.  Reset the end and decrement the number
               // of suspended handles.
               if (i < last_valid_slot)
-                // Struct copy
-                this->current_suspended_info_[i] =
-                  this->current_suspended_info_[last_valid_slot];
+                {
+                  // Struct copy
+                  this->current_suspended_info_[i] = this->current_suspended_info_[last_valid_slot];
+                }
               this->current_suspended_info_[last_valid_slot].reset ();
               --this->suspended_handles_;
             }
@@ -1063,16 +1076,16 @@ ACE_WFMO_Reactor_Handler_Repository::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Max size = %d\n"),
+              ACE_TEXT ("Max size = %B\n"),
               this->max_size_));
 
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Current info table\n\n")));
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("\tSize = %d\n"),
-              this->max_handlep1_));
+              ACE_TEXT ("\tSize = %B\n"),
+              static_cast<size_t> (this->max_handlep1_)));
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("\tHandles to be suspended = %d\n"),
+              ACE_TEXT ("\tHandles to be suspended = %B\n"),
               this->handles_to_be_suspended_));
 
   for (i = 0; i < this->max_handlep1_; ++i)
@@ -1084,7 +1097,7 @@ ACE_WFMO_Reactor_Handler_Repository::dump () const
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("To-be-added info table\n\n")));
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("\tSize = %d\n"),
+              ACE_TEXT ("\tSize = %B\n"),
               this->handles_to_be_added_));
 
   for (i = 0; i < this->handles_to_be_added_; ++i)
@@ -1096,10 +1109,10 @@ ACE_WFMO_Reactor_Handler_Repository::dump () const
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Suspended info table\n\n")));
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("\tSize = %d\n"),
+              ACE_TEXT ("\tSize = %B\n"),
               this->suspended_handles_));
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("\tHandles to be resumed = %d\n"),
+              ACE_TEXT ("\tHandles to be resumed = %B\n"),
               this->handles_to_be_resumed_));
 
   for (i = 0; i < this->suspended_handles_; ++i)
@@ -1109,7 +1122,7 @@ ACE_WFMO_Reactor_Handler_Repository::dump () const
               ACE_TEXT ("\n")));
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Total handles to be deleted = %d\n"),
+              ACE_TEXT ("Total handles to be deleted = %B\n"),
               this->handles_to_be_deleted_));
 
   ACELIB_DEBUG ((LM_DEBUG,
@@ -1148,7 +1161,7 @@ ACE_WFMO_Reactor::ACE_WFMO_Reactor (ACE_Sig_Handler *sh,
     open_for_business_ (false),
     deactivated_ (0)
 {
-  if (this->open (ACE_WFMO_Reactor::DEFAULT_SIZE, 0, sh, tq, 0, notify) == -1)
+  if (this->open (ACE_WFMO_Reactor::DEFAULT_SIZE, false, sh, tq, 0, notify) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
                      ACE_TEXT ("%p\n"),
@@ -1181,7 +1194,7 @@ ACE_WFMO_Reactor::ACE_WFMO_Reactor (size_t size,
 {
   ACE_UNUSED_ARG (unused);
 
-  if (this->open (size, 0, sh, tq, 0, notify) == -1)
+  if (this->open (size, false, sh, tq, 0, notify) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
                      ACE_TEXT ("%p\n"),
@@ -1595,7 +1608,7 @@ ACE_WFMO_Reactor_Handler_Repository::modify_network_events_i (ACE_HANDLE io_hand
                                                               int operation)
 {
   long *modified_network_events = &new_network_events;
-  int found = 0;
+  bool found = false;
   size_t i;
 
   // First go through the current entries
@@ -1660,7 +1673,7 @@ ACE_Event_Handler *
 ACE_WFMO_Reactor_Handler_Repository::handler (ACE_HANDLE handle,
                                               long &existing_masks)
 {
-  int found = 0;
+  bool found = false;
   size_t i {};
   ACE_Event_Handler *event_handler {};
   existing_masks = 0;
@@ -1749,44 +1762,57 @@ ACE_WFMO_Reactor_Handler_Repository::handler (ACE_HANDLE handle,
 
   if (found &&
       ACE_BIT_ENABLED (user_masks, ACE_Event_Handler::WRITE_MASK))
-    if (!ACE_BIT_ENABLED (existing_masks, FD_WRITE))
-      {
-        found = false;
-      }
+    {
+      if (!ACE_BIT_ENABLED (existing_masks, FD_WRITE))
+        {
+          found = false;
+        }
+    }
 
   if (found &&
       ACE_BIT_ENABLED (user_masks, ACE_Event_Handler::EXCEPT_MASK))
-    if (!ACE_BIT_ENABLED (existing_masks, FD_OOB))
-      {
-        found = false;
-      }
+    {
+      if (!ACE_BIT_ENABLED (existing_masks, FD_OOB))
+        {
+          found = false;
+        }
+    }
 
   if (found &&
       ACE_BIT_ENABLED (user_masks, ACE_Event_Handler::ACCEPT_MASK))
-    if (!ACE_BIT_ENABLED (existing_masks, FD_ACCEPT))
-      {
-        found = false;
-      }
+    {
+      if (!ACE_BIT_ENABLED (existing_masks, FD_ACCEPT))
+        {
+          found = false;
+        }
+    }
 
   if (found &&
       ACE_BIT_ENABLED (user_masks, ACE_Event_Handler::CONNECT_MASK))
-    if (!ACE_BIT_ENABLED (existing_masks, FD_CONNECT))
-      {
-        found = false;
-      }
+    {
+      if (!ACE_BIT_ENABLED (existing_masks, FD_CONNECT))
+        {
+          found = false;
+        }
+    }
 
   if (found &&
       ACE_BIT_ENABLED (user_masks, ACE_Event_Handler::QOS_MASK))
-    if (!ACE_BIT_ENABLED (existing_masks, FD_QOS))
-      {
-        found = false;
-      }
+    {
+      if (!ACE_BIT_ENABLED (existing_masks, FD_QOS))
+        {
+          found = false;
+        }
+    }
+
   if (found &&
       ACE_BIT_ENABLED (user_masks, ACE_Event_Handler::GROUP_QOS_MASK))
-    if (!ACE_BIT_ENABLED (existing_masks, FD_GROUP_QOS))
-      {
-        found = false;
-      }
+    {
+      if (!ACE_BIT_ENABLED (existing_masks, FD_GROUP_QOS))
+        {
+          found = false;
+        }
+    }
 
   if (found &&
       user_event_handler)
@@ -1972,13 +1998,16 @@ ACE_WFMO_Reactor::expire_timers ()
 {
   // If "owner" thread
   if (ACE_Thread::self () == this->owner_)
-
-    // expire all pending timers.
-    return this->timer_queue_->expire ();
+    {
+      // expire all pending timers.
+      return this->timer_queue_->expire ();
+    }
 
   else
-    // Nothing to expire
-    return 0;
+    {
+      // Nothing to expire
+      return 0;
+    }
 }
 
 int
@@ -2041,8 +2070,10 @@ ACE_WFMO_Reactor::dispatch_handles (DWORD wait_status)
           dispatch_slot += wait_status - WAIT_OBJECT_0;
         }
       else
-        // Otherwise, a handle was abandoned.
-        dispatch_slot += wait_status - WAIT_ABANDONED_0;
+        {
+          // Otherwise, a handle was abandoned.
+          dispatch_slot += wait_status - WAIT_ABANDONED_0;
+        }
 
       // Dispatch handler
       if (this->dispatch_handler (dispatch_slot, max_handlep1) == -1)
@@ -2108,8 +2139,10 @@ ACE_WFMO_Reactor::dispatch_handler (DWORD slot,
         }
     }
   else
-    // The handle was scheduled for deletion, so we will skip it.
-    return 0;
+    {
+      // The handle was scheduled for deletion, so we will skip it.
+      return 0;
+    }
 }
 
 int
@@ -2403,8 +2436,10 @@ ACE_WFMO_Reactor::update_state ()
             // Make necessary changes to the handler repository
             this->handler_rep_.make_changes ();
           if (this->new_owner ())
-            // Update the owner
-            this->change_owner ();
+            {
+              // Update the owner
+              this->change_owner ();
+            }
           // Turn off <wakeup_all_threads_>
           this->wakeup_all_threads_.reset ();
           // Let everyone know that it is ok to go ahead
@@ -2413,16 +2448,20 @@ ACE_WFMO_Reactor::update_state ()
           this->change_state_thread_ = 0;
         }
       else if (this->active_threads_ == 0)
-        // This thread did not get a chance to become the change
-        // thread. If it is the last one out, it will wakeup the
-        // change thread
-        this->waiting_to_change_state_.signal ();
+        {
+          // This thread did not get a chance to become the change
+          // thread. If it is the last one out, it will wakeup the
+          // change thread
+          this->waiting_to_change_state_.signal ();
+        }
     }
   // This is if we were woken up explicitily by the user and there are
   // no state changes required.
   else if (this->active_threads_ == 0)
-    // Turn off <wakeup_all_threads_>
-    this->wakeup_all_threads_.reset ();
+    {
+      // Turn off <wakeup_all_threads_>
+      this->wakeup_all_threads_.reset ();
+    }
 
   return 0;
 }
@@ -2539,9 +2578,11 @@ ACE_WFMO_Reactor_Notify::handle_signal (int signum, siginfo_t *siginfo, ucontext
       if (this->message_queue_.dequeue_head (mb, &zero_timeout) == -1)
         {
           if (errno == EWOULDBLOCK)
-            // We've reached the end of the processing, return
-            // normally.
-            return 0;
+            {
+              // We've reached the end of the processing, return
+              // normally.
+              return 0;
+            }
           else
             {
               return -1; // Something weird happened...
@@ -2587,7 +2628,7 @@ ACE_WFMO_Reactor_Notify::handle_signal (int signum, siginfo_t *siginfo, ucontext
                   break;
                 default:
                   ACELIB_ERROR ((LM_ERROR,
-                              ACE_TEXT ("invalid mask = %d\n"),
+                              ACE_TEXT ("invalid mask = %Lu\n"),
                               buffer->mask_));
                   break;
                 }

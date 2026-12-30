@@ -15,15 +15,13 @@ extern CORBA::Short TEST_SECOND;
 
 #define ERROR_COUNT(message)                                                 \
 { error_count_ ++;                                                           \
-  ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)%s - failed error_count = %u\n"),    \
-                       message, error_count_));                              \
+  ACE_DEBUG((LM_DEBUG, ACE_TEXT ("(%P|%t)%s - failed error_count = %u\n"), \
+              message, error_count_));                              \
 }
 
 // Implementation skeleton constructor
-Test_Simple_Test_i::Test_Simple_Test_i () = default;
 
 // Implementation skeleton destructor
-Test_Simple_Test_i::~Test_Simple_Test_i () = default;
 
 void Test_Simple_Test_i::test_method (::CORBA::ULong & error_count)
 {

@@ -222,7 +222,7 @@ void
 StockDistributor_i::operator () (std::vector <std::string> &stocks)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "*** message: transmitting data to the StockNameConsumer, got %i stocks\n",
+              "*** message: transmitting data to the StockNameConsumer, got %B stocks\n",
               stocks.size ()));
 
   // Convert the stocks into a stringseq
@@ -233,7 +233,6 @@ StockDistributor_i::operator () (std::vector <std::string> &stocks)
                  stocks.end (),
                  StrSeq_Converter (corba_stocks));
 
-
   ACE_READ_GUARD (ACE_RW_Thread_Mutex, g, lock_);
   std::for_each (this->subscribers_list_.begin (),
                  this->subscribers_list_.end (),
@@ -242,10 +241,8 @@ StockDistributor_i::operator () (std::vector <std::string> &stocks)
 }
 
 // Implementation skeleton constructor
-StockQuoter_i::StockQuoter_i () = default;
 
 // Implementation skeleton destructor
-StockQuoter_i::~StockQuoter_i () = default;
 
 ::Stock::StockInfo *
 StockQuoter_i::get_stock_info (char const * stock_name)

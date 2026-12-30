@@ -379,9 +379,10 @@ namespace TAO {
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
     for(CORBA::ULong i {}; i < new_length; ++i) {
-      if (!(strm >> buffer[i])) {
-        return false;
-      }
+      if (!(strm >> buffer[i]))
+        {
+          return false;
+        }
     }
     tmp.swap(target);
     return true;
@@ -471,9 +472,10 @@ namespace TAO {
                  true);
     typename sequence::value_type * buffer = tmp.get_buffer();
     for(CORBA::ULong i {}; i < new_length; ++i) {
-      if (!(strm >> buffer[i])) {
-        return false;
-      }
+      if (!(strm >> buffer[i]))
+        {
+          return false;
+        }
     }
     tmp.swap(target);
     return true;
@@ -664,9 +666,10 @@ namespace TAO {
   template <typename stream, typename charT, CORBA::ULong MAX, CORBA::ULong BD_STR_MAX>
   bool marshal_sequence(stream & strm, TAO::bounded_bd_string_sequence <charT, MAX, BD_STR_MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (length > source.maximum () || !(strm << length)) {
-      return false;
-    }
+    if (length > source.maximum () || !(strm << length))
+      {
+        return false;
+      }
     for(CORBA::ULong i {}; i < length; ++i) {
       if (source[i].in () != nullptr &&
           ACE_OS::strlen (source[i]) > source.bd_string_maximum ()) {
@@ -681,7 +684,8 @@ namespace TAO {
   }
 
   template <typename stream, typename object_t, typename object_t_var, CORBA::ULong MAX>
-  bool marshal_sequence(stream & strm, TAO::bounded_object_reference_sequence<object_t, object_t_var, MAX> const & source) {
+  bool marshal_sequence(
+    stream & strm, TAO::bounded_object_reference_sequence<object_t, object_t_var, MAX> const &source) {
     using object_type =
       typename TAO::bounded_object_reference_sequence<object_t, object_t_var, MAX>::object_type;
     ::CORBA::ULong const length = source.length ();

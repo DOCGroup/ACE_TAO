@@ -64,11 +64,11 @@ int
 ICP_online(unsigned long id)
 {
     // Look for id in state map.
-    StateMap::iterator pos = dstate.find(id);
+    StateMap::const_iterator pos = dstate.find(id);
     if (pos != dstate.end ())
-      {
-        return -1;                      // Already exists
-      }
+        {
+            return -1;                      // Already exists
+        }
 
     // Fill in state.
     DeviceState ds {};
@@ -92,11 +92,11 @@ int
 ICP_offline(unsigned long id)
 {
     // Look for id in state map
-    StateMap::iterator pos = dstate.find(id);
+    StateMap::const_iterator pos = dstate.find(id);
     if (pos == dstate.end ())
-      {
-        return -1;                      // No such device
-      }
+        {
+            return -1;                      // No such device
+        }
     dstate.erase (id);
     return 0;
 }
@@ -132,13 +132,13 @@ vary_temp (long temp)
             delta = 1;
         }
     else
-      {
-        delta = 0;
-      }
+        {
+            delta = 0;
+        }
     if (ACE_OS::rand () % 2)
-      {
-        delta = -delta;
-      }
+        {
+            delta = -delta;
+        }
     return temp + delta;
 }
 
@@ -148,7 +148,7 @@ vary_temp (long temp)
 class ThermostatInSameRoom {
 public:
             ThermostatInSameRoom(
-                StateMap::iterator const & pos
+                StateMap::const_iterator const & pos
             ) : m_pos(pos) {}
     bool    operator()(
                 pair<unsigned long const, DeviceState> & p) const
@@ -160,7 +160,7 @@ public:
                 );
             }
 private:
-    StateMap::iterator const & m_pos;
+    StateMap::const_iterator const & m_pos;
 };
 
 // actual_temp() is a helper function to determine the actual
@@ -178,11 +178,11 @@ private:
 
 static
 long
-actual_temp(StateMap::iterator const & pos)
+actual_temp(StateMap::const_iterator const & pos)
 {
     long sum {};
     long count {};
-    StateMap::iterator where = std::find_if(
+    StateMap::const_iterator where = std::find_if(
                                     dstate.begin(), dstate.end(),
                                     ThermostatInSameRoom(pos)
                                );
@@ -223,11 +223,11 @@ int
 ICP_get (unsigned long   id, char const *    attr, void *          value, size_t          len)
 {
     // Look for id in state map
-    StateMap::iterator pos = dstate.find(id);
+    StateMap::const_iterator pos = dstate.find(id);
     if (pos == dstate.end ())
-      {
-        return -1;                      // No such device
-      }
+        {
+            return -1;                      // No such device
+        }
 
     // Depending on the attribute, return the
     // corresponding piece of state.
@@ -268,9 +268,9 @@ ICP_set (unsigned long id, char const *attr, void const *value)
     // Look for id in state map
     StateMap::iterator pos = dstate.find (id);
     if (pos == dstate.end ())
-      {
-        return -1;                      // No such device
-      }
+        {
+            return -1;                      // No such device
+        }
 
     // Change either location or nominal temp, depending on attr.
     if (std::strcmp (attr, "location") == 0) {

@@ -60,12 +60,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
         case '?':
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "usage:  %s "
-                             "-h <hostname> "
-                             "-p <port> "
-                             "\n",
-                             argv [0]),
-                            -1);
+                           "usage:  %s "
+                           "-h <hostname> "
+                           "-p <port> "
+                           "\n",
+                           argv [0]),
+                          -1);
         }
     // Indicates successful parsing of the command line
     return 0;
@@ -78,7 +78,7 @@ ACE_TCHAR address_servant[1000];
   try {
     CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-    if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
@@ -94,10 +94,10 @@ ACE_TCHAR address_servant[1000];
 
     mgr->activate();
 
-    ACE_OS::sprintf (address_servant, ACE_TEXT ("corbaloc:iiop:%s:%s/Adder"), hostname, port);
+      ACE_OS::sprintf (address_servant, ACE_TEXT ("corbaloc:iiop:%s:%s/Adder"), hostname, port);
 
     // Resolve Adder Reference
-    obj = orb->string_to_object(ACE_TEXT_ALWAYS_CHAR(address_servant));
+    obj = orb->string_to_object(ACE_TEXT_ALWAYS_CHAR (address_servant));
     AMI_test::adder_var adder = AMI_test::adder::_narrow(obj.in ());
 
     AdderCallback cb_servant(orb.in ());

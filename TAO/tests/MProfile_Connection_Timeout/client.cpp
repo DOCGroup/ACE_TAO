@@ -46,7 +46,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 }
 
 CORBA::ULongLong
-run_test (Simple_Server_ptr server);
+run_test (Simple_Server_ptr const server);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -97,7 +97,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policy_current->set_policy_overrides (policy_list,
                                             CORBA::ADD_OVERRIDE);
 
-
       for (CORBA::ULong l {};
            l != policy_list.length ();
            ++l)
@@ -111,7 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
                              options.primary_ior),
                             1);
         }
@@ -139,7 +138,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 CORBA::ULongLong
-run_test (Simple_Server_ptr server)
+run_test (Simple_Server_ptr const server)
 {
   return server->remote_call ();
 }

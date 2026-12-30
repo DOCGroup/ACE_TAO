@@ -23,7 +23,7 @@ Server_ORBInitializer::post_init (
 }
 
 Echo_Server_Request_Interceptor *
-Server_ORBInitializer::server_interceptor ()
+Server_ORBInitializer::server_interceptor () const
 {
   return this->server_interceptor_;
 }

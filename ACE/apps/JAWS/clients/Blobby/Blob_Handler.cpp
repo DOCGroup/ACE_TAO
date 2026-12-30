@@ -6,13 +6,12 @@
 #include <memory>
 
 // Empty constructor for compliance with new Connector behavior.
-ACE_Blob_Handler::ACE_Blob_Handler () = default;
 
 // Always use this constructor
 ACE_Blob_Handler::ACE_Blob_Handler (ACE_Message_Block * mb,
                                     size_t length,
                                     size_t offset,
-                                    ACE_TCHAR *filename) :
+                                    ACE_TCHAR const *filename) :
   mb_ (mb),
   length_ (length),
   offset_ (offset),
@@ -68,7 +67,7 @@ ACE_Blob_Handler::receive_reply ()
 // used to retrieve the number of bytes read/written by the
 // last operation on the Blob
 int
-ACE_Blob_Handler::byte_count ()
+ACE_Blob_Handler::byte_count () const
 {
   return bytecount_;
 }
@@ -76,12 +75,10 @@ ACE_Blob_Handler::byte_count ()
 ACE_Blob_Reader::ACE_Blob_Reader (ACE_Message_Block * mb,
                                   size_t length,
                                   size_t offset,
-                                  ACE_TCHAR *filename,
+                                  ACE_TCHAR const *filename,
                                   char const *request_prefix,
                                   char const *request_suffix) :
-  ACE_Blob_Handler (mb, length, offset, filename),
-  request_prefix_ (request_prefix),
-  request_suffix_ (request_suffix)
+  ACE_Blob_Handler (mb, length, offset, filename), request_prefix_ (request_prefix), request_suffix_ (request_suffix)
 {
 }
 
@@ -253,12 +250,10 @@ ACE_Blob_Reader::receive_reply ()
 ACE_Blob_Writer::ACE_Blob_Writer (ACE_Message_Block * mb,
                                   size_t length,
                                   size_t offset,
-                                  ACE_TCHAR *filename,
+                                  ACE_TCHAR const *filename,
                                   char const *request_prefix,
                                   char const *request_suffix) :
-  ACE_Blob_Handler (mb, length, offset, filename),
-  request_prefix_ (request_prefix),
-  request_suffix_ (request_suffix)
+  ACE_Blob_Handler (mb, length, offset, filename), request_prefix_ (request_prefix), request_suffix_ (request_suffix)
 {
 }
 

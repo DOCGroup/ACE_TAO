@@ -97,8 +97,8 @@ client (void *)
                                         ACE_DEFAULT_SERVER_HOST)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  "(%P) %p\n",
-                  "Socket open"));
+                  ACE_TEXT ("(%P) %p\n"),
+                  ACE_TEXT ("Socket open")));
     }
 
   if (stream.send (4,
@@ -108,14 +108,14 @@ client (void *)
                    ACE_OS::strlen (buf) + 1) == -1)
 
     ACE_ERROR ((LM_ERROR,
-                "(%P) %p\n",
-                "Socket send"));
+                ACE_TEXT ("(%P) %p\n"),
+                ACE_TEXT ("Socket send")));
 
   if (stream.close () == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  "(%P) %p\n",
-                  "Socket close"));
+                  ACE_TEXT ("(%P) %p\n"),
+                  ACE_TEXT ("Socket close")));
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -186,8 +186,8 @@ public:
     if (ret != sizeof (int))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P) %p\n",
-                           "read header"),
+                           ACE_TEXT ("(%P) %p\n"),
+                           ACE_TEXT ("read header")),
                           -1);
       }
 
@@ -197,8 +197,8 @@ public:
     if (ret != (int) ntohl (head))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P) %p\n",
-                           "read message"),
+                           ACE_TEXT ("(%P) %p\n"),
+                           ACE_TEXT ("read message")),
                           -1);
       }
     ACE_DEBUG ((LM_DEBUG,
@@ -295,8 +295,8 @@ run_main (int argc, ACE_TCHAR *argv[])
                      std::addressof (r)) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "open"),
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")),
                         -1);
     }
 

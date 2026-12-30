@@ -121,7 +121,7 @@ Thread_Pool::start ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) thread activation ")
-                  ACE_TEXT ("failed after %u threads\n"),
+                  ACE_TEXT ("failed after %Lu threads\n"),
                   this->total_threads ()));
       this->failed_ = true;
     }
@@ -188,7 +188,7 @@ run_main (int, ACE_TCHAR *[])
 #if defined (ACE_HAS_THREADS)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) will try to start and kill up")
-              ACE_TEXT (" to %u threads sequentially\n"),
+              ACE_TEXT (" to %Lu threads sequentially\n"),
               MAX_THREAD));
   int const initial_pool_size = 50;
 
@@ -214,7 +214,7 @@ run_main (int, ACE_TCHAR *[])
       if (PRINT_DEBUG_MSGS)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("%u total threads\n"),
+                      ACE_TEXT ("%Lu total threads\n"),
                       thread_pool.total_threads ()));
         }
 
@@ -227,8 +227,8 @@ run_main (int, ACE_TCHAR *[])
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("%u total threads successfully started and died;")
-              ACE_TEXT (" expected %u.\n"),
+              ACE_TEXT ("%Lu total threads successfully started and died;")
+              ACE_TEXT (" expected %Lu.\n"),
               thread_pool.total_threads (),
               MAX_THREAD));
 #else

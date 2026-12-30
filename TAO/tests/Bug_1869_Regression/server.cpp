@@ -59,13 +59,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
     AdderServant servant;
 
     // Create an id
-    PortableServer::ObjectId_var oid =
+    PortableServer::ObjectId_var const oid =
       PortableServer::string_to_ObjectId ("Adder");
 
     // Activate the object (with id)
-    persistentPOA->activate_object_with_id(oid.in(), std::addressof (servant));
+    persistentPOA->activate_object_with_id(oid.in (), std::addressof (servant));
 
-    CORBA::Object_var ref = persistentPOA->id_to_reference(oid.in());
+    CORBA::Object_var ref = persistentPOA->id_to_reference(oid.in ());
     CORBA::String_var iors = orb->object_to_string(ref.in());
 
     CORBA::Object_var tobj = orb->resolve_initial_references("IORTable");

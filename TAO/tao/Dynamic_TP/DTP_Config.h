@@ -7,6 +7,7 @@
 #ifndef TAO_DYNAMIC_TP_CONFIG_H
 #define TAO_DYNAMIC_TP_CONFIG_H
 #include /**/ "ace/pre.h"
+#include <string>
 
 #include "tao/orbconf.h"
 
@@ -66,14 +67,13 @@ public:
   int init (int argc, ACE_TCHAR* []) override;
 
   /// initializes the supplied set value with the configuration associated with the name, or returns false.
-  bool find (ACE_CString const& name, TAO_DTP_Definition &entry);
+  bool find (std::string const &name, TAO_DTP_Definition &entry);
 
-  int bind (ACE_CString const& name, TAO_DTP_Definition &entry);
-  int rebind (ACE_CString const& name, TAO_DTP_Definition &entry);
+  int bind (std::string const &name, TAO_DTP_Definition &entry);
+  int rebind (std::string const &name, TAO_DTP_Definition &entry);
 
  private:
-  using Registry =
-    ACE_RB_Tree<ACE_CString, TAO_DTP_Definition, ACE_Less_Than<ACE_CString>, ACE_Null_Mutex>;
+  using Registry = ACE_RB_Tree<std::string, TAO_DTP_Definition, ACE_Less_Than<std::string>, ACE_Null_Mutex>;
   Registry registry_;
 };
 
@@ -101,7 +101,7 @@ public:
 private:
   int parse_long (int &curarg, int argc, ACE_TCHAR* argv[], ACE_TCHAR const *match, long &value);
   int parse_bool (int &curarg, int argc, ACE_TCHAR* argv[], ACE_TCHAR const *match, bool &value);
-  int parse_string (int &curarg, int argc, ACE_TCHAR* argv[], ACE_TCHAR const *match, ACE_TCHAR *&value);
+  int parse_string (int &curarg, int argc, ACE_TCHAR* argv[], ACE_TCHAR const *match, ACE_TCHAR const *&value);
   void report_option_value_error (ACE_TCHAR const *option_name, ACE_TCHAR const *option_value);
 };
 

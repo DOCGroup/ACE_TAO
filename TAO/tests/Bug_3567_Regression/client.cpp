@@ -198,7 +198,7 @@ public:
   {
   }
 
-  A::AMI_Test_var ami_test_var_;
+  A::AMI_Test_var ami_test_var_ {};
 };
 
 int
@@ -299,8 +299,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
 
-      root_poa->destroy (true,  // ethernalize objects
-                         false); // wait for completion
+      root_poa->destroy (true, false); // wait for completion
 
       orb->destroy ();
     }

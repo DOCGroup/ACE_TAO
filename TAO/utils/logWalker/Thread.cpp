@@ -109,8 +109,8 @@ Thread::exit_wait (PeerProcess *pp, size_t linenum)
   while (old != pp)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Line %d, Ending an invocation to peer %s, but most recent started"
-                  " is to peer %s\n", linenum, pp->id(), old->id()));
+                  "Line %B, Ending an invocation to peer %C, but most recent started"
+                  " is to peer %C\n", linenum, pp->id(), old->id()));
       //      this->pending_.push(old);
       if (this->pending_.pop(old) == -1)
       {
@@ -214,7 +214,7 @@ Thread::swap_target ()
     {
       if (target_dup_ == nullptr)
         {
-          ACE_ERROR ((LM_ERROR, "Thread::swap_target, target_dup_ == 0\n"));
+          ACE_ERROR ((LM_ERROR, "Thread::swap_target, target_dup_ == nullptr\n"));
         }
       else
         {

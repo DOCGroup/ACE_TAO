@@ -51,7 +51,7 @@ MessageLog::~MessageLog ()
 }
 
 void
-MessageLog::register_message_send (int message_num)
+MessageLog::register_message_send (int const message_num)
 {
   ACE_GUARD (ACE_Mutex, ace_mon, this->mutex_);
   if (0 <= message_num && message_num < this->expected_)
@@ -66,13 +66,13 @@ MessageLog::register_message_send (int message_num)
   if (!this->supress_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "%02d>>; ",
+                  ACE_TEXT ("%02d>>; "),
                   message_num));
     }
 }
 
 void
-MessageLog::register_message_recv (int message_num)
+MessageLog::register_message_recv (int const message_num)
 {
   ACE_GUARD (ACE_Mutex, ace_mon, this->mutex_);
   if (0 <= message_num && message_num < this->expected_)
@@ -87,13 +87,13 @@ MessageLog::register_message_recv (int message_num)
   if (!this->supress_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "%02d<<; ",
+                  ACE_TEXT ("%02d<<; "),
                   message_num));
     }
 }
 
 int
-MessageLog::report_statistics ()
+MessageLog::report_statistics () const
 {
   int i;
   int lmco {};
@@ -105,21 +105,21 @@ MessageLog::report_statistics ()
       if (this->sent_[i] > 1 && !this->supress_)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "\nSENT message <<< %d >>> %d times",
+                      ACE_TEXT ("\nSENT message <<< %d >>> %d times"),
                       i, this->sent_[i]));
         }
 
       if (this->rcvd_[i] > 1 && !this->supress_)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "\nRECEIVED message <<< %d >>> %d times",
+                      ACE_TEXT ("\nRECEIVED message <<< %d >>> %d times"),
                       i, this->rcvd_[i]));
         }
 
       if (this->sent_[i] != this->rcvd_[i] && !this->supress_)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "\nLOST message <<< %d >>> %d times",
+                      ACE_TEXT ("\nLOST message <<< %d >>> %d times"),
                       i, this->sent_[i] - this->rcvd_[i]));
         }
     }
@@ -127,13 +127,13 @@ MessageLog::report_statistics ()
   if (this->overdoseS_ != 0 && !this->supress_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "\nSent more than expected."));
+                  ACE_TEXT ("\nSent more than expected.")));
     }
 
   if (this->overdoseR_ != 0 && !this->supress_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "\nReceived more than expected."));
+                  ACE_TEXT ("\nReceived more than expected.")));
     }
 
   return lmco;

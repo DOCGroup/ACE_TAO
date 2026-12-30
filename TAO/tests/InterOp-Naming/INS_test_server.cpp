@@ -9,7 +9,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Server_i server;
 
   ACE_DEBUG ((LM_DEBUG,
-              "\n\tINS test server\n\n"));
+              ACE_TEXT ("\n\tINS test server\n\n")));
 
   try
     {

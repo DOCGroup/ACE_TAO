@@ -7,7 +7,7 @@ Service::Service (CORBA::ORB_ptr orb)
 }
 
 void
-Service::dump_results ()
+Service::dump_results () const
 {
   if (this->test_count_ == 0)
     {

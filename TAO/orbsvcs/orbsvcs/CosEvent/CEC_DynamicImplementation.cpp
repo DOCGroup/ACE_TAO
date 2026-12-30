@@ -144,7 +144,7 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
     }
 
   CORBA::Any result_any;
-  CORBA::Any::from_boolean from_boolean (result);
+  CORBA::Any::from_boolean const from_boolean (result);
   result_any <<= from_boolean;
 
   request->set_result (result_any);

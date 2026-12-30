@@ -182,7 +182,9 @@ TAO_IIOP_Profile::parse_string_i (char const *ior)
       else
         {
           if (cp_pos_a[1] == ':')    // Look for a port
-            cp_pos = cp_pos_a + 1;
+            {
+              cp_pos = cp_pos_a + 1;
+            }
           else
             {
               cp_pos = nullptr;
@@ -559,28 +561,25 @@ TAO_IIOP_Profile::to_string () const
               tmp = tmp.substr (0, pos + 1);
               tmp[pos] = '\0';
             }
-          ACE_OS::sprintf (buf + std::strlen(buf),
-                  "%s:%c.%c@[%s]:%d",
-                  ::the_prefix,
-                  digits [this->version_.major],
-                  digits [this->version_.minor],
-                  tmp.c_str (),
-                  endp->port ());
+          ACE_OS::sprintf (buf + std::strlen (buf),
+                        "%s:%c.%c@[%s]:%d",
+                        ::the_prefix,
+                        digits [this->version_.major],
+                        digits [this->version_.minor],
+                        tmp.c_str (),
+                        endp->port ());
         }
       else
 #endif
-      ACE_OS::sprintf (buf + std::strlen(buf),
-              "%s:%c.%c@%s:%d",
-              ::the_prefix,
-              digits [this->version_.major],
-              digits [this->version_.minor],
-              endp->host (),
-              endp->port ());
+      ACE_OS::sprintf (buf + std::strlen (buf),
+                        "%s:%c.%c@%s:%d",
+                        ::the_prefix,
+                        digits [this->version_.major],
+                        digits [this->version_.minor],
+                        endp->host (),
+                        endp->port ());
   }
-  ACE_OS::sprintf (buf + std::strlen(buf),
-          "%c%s",
-          this->object_key_delimiter_,
-          key.in ());
+  ACE_OS::sprintf (buf + std::strlen (buf), "%c%s", this->object_key_delimiter_, key.in ());
 
   return buf;
 }
@@ -611,12 +610,14 @@ TAO_IIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
     {
       ACE_CString tmp;
       size_t const len = pos - host;
-      tmp.set (this->endpoint_.host (), len, 1);
+      tmp.set (this->endpoint_.host (), len, true);
       encap.write_string (tmp.c_str ());
     }
   else
 #endif /* ACE_HAS_IPV6 */
-  encap.write_string (this->endpoint_.host ());
+    {
+      encap.write_string (this->endpoint_.host ());
+    }
 
   // UNSIGNED SHORT port number
   encap.write_ushort (this->endpoint_.port ());
@@ -673,7 +674,7 @@ TAO_IIOP_Profile::encode_alternate_endpoints ()
           (pos = std::strchr (host = endpoint->host (), '%')) != nullptr)
         {
           ACE_CString tmp;
-          size_t len = pos - host;
+          size_t const len = pos - host;
           tmp.set (endpoint->host (), len, 1);
           if (!(out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER))
               || !(out_cdr << tmp.c_str ())
@@ -757,7 +758,7 @@ TAO_IIOP_Profile::encode_endpoints ()
             {
               // Don't publish scopeid if included.
               ACE_CString tmp (endpoint->host ());
-              ACE_CString::size_type pos = tmp.find('%');
+              ACE_CString::size_type const pos = tmp.find('%');
               if (pos != ACE_CString::npos)
                 {
                   tmp = tmp.substr (0, pos + 1);

@@ -41,7 +41,7 @@ public:
   /// @name Option accessors
   /// @{
   /// Determine if an option is enabled.
-  int enabled (int option) const;
+  bool enabled (int option) const;
 
   /**
    * Our acceptor port number, i.e., the one that we passively listen

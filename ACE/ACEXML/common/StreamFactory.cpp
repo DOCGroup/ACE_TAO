@@ -13,7 +13,7 @@ ACEXML_StreamFactory::create_stream (ACEXML_Char const *uri)
 {
   if (uri == nullptr)
   {
-    return 0;
+    return nullptr;
   }
   ACEXML_FileCharStream* fstream = 0;
   ACEXML_HttpCharStream* hstream = 0;

@@ -82,7 +82,7 @@ Consumer_Router::svc ()
     if (this->put_next (mb) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%t) put_next failed in %s\n"),
-                         this->name ()), -1);
+                           this->name ()), -1);
     }
 
   return 0;

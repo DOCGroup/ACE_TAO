@@ -235,7 +235,8 @@ ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const * s, typename ACE_String_B
       ACE_CHAR_T *t {};
 
       ACE_ALLOCATOR_RETURN (t,
-        static_cast<ACE_CHAR_T *> (this->allocator_->malloc (new_buf_len * sizeof (ACE_CHAR_T))), *this);
+                            static_cast<ACE_CHAR_T *> (
+                              this->allocator_->malloc (new_buf_len * sizeof (ACE_CHAR_T))), *this);
 
       // Copy memory from old string into new string.
       std::memcpy (t, this->rep_, this->len_ * sizeof (ACE_CHAR_T));
@@ -492,10 +493,12 @@ ACE_String_Base<ACE_CHAR_T>::rfind (
   // Do not change to prefix operator!  Proper operation of this loop
   // depends on postfix decrement behavior.
   for (size_type i = pos; i-- != 0; )
-    if (this->rep_[i] == c)
-      {
-        return i;
-      }
+    {
+      if (this->rep_[i] == c)
+        {
+          return i;
+        }
+    }
 
   return ACE_String_Base<ACE_CHAR_T>::npos;
 }

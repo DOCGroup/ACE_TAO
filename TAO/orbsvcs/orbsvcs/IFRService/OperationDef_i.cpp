@@ -101,9 +101,7 @@ TAO_OperationDef_i::result_def_i ()
                                             "result",
                                             result_path);
 
-  CORBA::Object_var obj =
-    TAO_IFR_Service_Utils::path_to_ir_object (result_path,
-                                              this->repo_);
+  CORBA::Object_var obj = TAO_IFR_Service_Utils::path_to_ir_object (result_path, this->repo_);
 
   return CORBA::IDLType::_narrow (obj.in ());
 }
@@ -165,10 +163,7 @@ TAO_OperationDef_i::params_i ()
           ACE_Configuration_Section_Key param_key;
           char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
           status =
-            this->repo_->config ()->open_section (params_key,
-                                                  stringified,
-                                                  false,
-                                                  param_key);
+            this->repo_->config ()->open_section (params_key, stringified, false, param_key);
 
           if (status == 0)
             {
@@ -218,9 +213,7 @@ TAO_OperationDef_i::params_i ()
                                                 "type_path",
                                                 type_path);
 
-      TAO_IDLType_i *impl =
-        TAO_IFR_Service_Utils::path_to_idltype (type_path,
-                                                this->repo_);
+      TAO_IDLType_i *impl = TAO_IFR_Service_Utils::path_to_idltype (type_path, this->repo_);
 
       // We have an undefined interface
       if (impl == nullptr)
@@ -282,10 +275,7 @@ TAO_OperationDef_i::params_i (CORBA::ParDescriptionSeq const &params)
     {
       ACE_Configuration_Section_Key param_key;
       char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      this->repo_->config ()->open_section (params_key,
-                                            stringified,
-                                            true,
-                                            param_key);
+      this->repo_->config ()->open_section (params_key, stringified, true, param_key);
 
       this->repo_->config ()->set_string_value (param_key,
                                                 "name",
@@ -476,15 +466,9 @@ TAO_OperationDef_i::exceptions_i ( )
       ACE_TString field_name, type_path;
       ACE_Configuration::VALUETYPE type;
 
-      while (this->repo_->config ()->enumerate_values (excepts_key,
-                                                       index++,
-                                                       field_name,
-                                                       type)
-              == 0)
+      while (this->repo_->config ()->enumerate_values (excepts_key, index++, field_name, type) == 0)
         {
-          this->repo_->config ()->get_string_value (excepts_key,
-                                                    field_name.c_str (),
-                                                    type_path);
+          this->repo_->config ()->get_string_value (excepts_key, field_name.c_str (), type_path);
 
           path_queue.push_back (type_path);
         }
@@ -493,9 +477,7 @@ TAO_OperationDef_i::exceptions_i ( )
   CORBA::ULong size = static_cast<CORBA::ULong> (path_queue.size ());
 
   CORBA::ExceptionDefSeq *ed_seq {};
-  ACE_NEW_THROW_EX (ed_seq,
-                    CORBA::ExceptionDefSeq (size),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (ed_seq, CORBA::ExceptionDefSeq (size), CORBA::NO_MEMORY ());
 
   ed_seq->length (size);
 

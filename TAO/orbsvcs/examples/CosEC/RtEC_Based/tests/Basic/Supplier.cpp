@@ -1,7 +1,7 @@
 #include "Supplier.h"
 
 void
-Supplier::open (CosEventChannelAdmin::EventChannel_ptr event_channel)
+Supplier::open (CosEventChannelAdmin::EventChannel_ptr const event_channel)
 {
   this->supplier_admin_ =
     event_channel->for_suppliers ();

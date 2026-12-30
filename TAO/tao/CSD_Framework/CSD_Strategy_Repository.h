@@ -7,6 +7,7 @@
 #define TAO_CSD_STRATEGY_FACTORY_H
 
 #include /**/ "ace/pre.h"
+#include <string>
 
 #include "tao/CSD_Framework/CSD_FW_Export.h"
 #include "tao/CSD_Framework/CSD_FrameworkC.h"
@@ -41,18 +42,17 @@ public:
   int init (int argc, ACE_TCHAR ** argv) override;
 
   /// Factory method used to create a CSD_Strategy object.
-  CSD_Framework::Strategy_ptr find (ACE_CString const &poa_name);
+  CSD_Framework::Strategy_ptr find (std::string const &poa_name);
 
-  int add_strategy (ACE_CString const &poa_name,
-                    CSD_Framework::Strategy_ptr strategy);
+  int add_strategy (std::string const &poa_name, CSD_Framework::Strategy_ptr strategy);
 
 private:
-  struct Strategy_Node {
-    Strategy_Node(ACE_CString const &poa_name,
-                  CSD_Framework::Strategy_ptr strategy);
+  struct Strategy_Node
+  {
+    Strategy_Node (std::string const &poa_name, CSD_Framework::Strategy_ptr strategy);
     ~Strategy_Node ();
     void add_node (Strategy_Node *);
-    Strategy_Node *find(ACE_CString const &name);
+    Strategy_Node *find(std::string const &name);
 
   public:
     Strategy_Node (Strategy_Node const &) = delete;
@@ -61,7 +61,7 @@ private:
     Strategy_Node &operator= (Strategy_Node &&) = delete;
 
   public:
-    ACE_CString poa_name_;
+    std::string poa_name_;
     CSD_Framework::Strategy_var strategy_;
     Strategy_Node *next_ {};
   };

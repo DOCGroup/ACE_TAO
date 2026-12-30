@@ -68,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (root_poa.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Panic: nil RootPOA\n"),
+                             ACE_TEXT (" (%P|%t) Panic: nil RootPOA\n")),
                              1);
         }
 
@@ -94,8 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->string_to_object (multicast_url.in ());
 
       // create id
-      PortableServer::ObjectId_var id =
-        root_poa->create_id_for_reference (miop_ref.in ());
+      PortableServer::ObjectId_var id = root_poa->create_id_for_reference (miop_ref.in ());
 
       // activate Hello Object
       root_poa->activate_object_with_id (id.in (),
@@ -104,7 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var ior =
         orb->object_to_string (miop_ref.in ());
 
-      ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Activated as <%C>\n"), ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != 0)
@@ -115,7 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot open output file for writing IOR: %s",
+                                 ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                                  ior_output_file),
                                  1);
             }
@@ -133,7 +132,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (logger.report_statistics () == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "\n (%P|%t) ERROR: No single call got through to the server\n"),
+                           ACE_TEXT ("\n (%P|%t) ERROR: No single call got through to the server\n")),
                            3);
     }
   catch (CORBA::Exception const &ex)
@@ -143,6 +142,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "\n (%P|%t) server finished successfully..\n"));
+              ACE_TEXT ("\n (%P|%t) server finished successfully..\n")));
   return 0;
 }

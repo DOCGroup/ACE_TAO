@@ -36,7 +36,7 @@ ACE_FoxReactor::~ACE_FoxReactor () = default;
 
 void ACE_FoxReactor::fxapplication (FXApp *a)
 {
-   fxapp=a;
+  this->fxapp = a;
 }
 
 // This is just the <wait_for_multiple_events> from ace/Reactor.cpp
@@ -129,7 +129,9 @@ long ACE_FoxReactor::onFileEvents (FXObject * /* ob */, FXSelector se, void *han
   return 1;
 }
 
-long ACE_FoxReactor::onTimerEvents (FXObject * /* ob */, FXSelector /* sel */, void * /* handle */)
+long ACE_FoxReactor::onTimerEvents (FXObject * /* ob */,
+                                   FXSelector /* sel */,
+                                   void * /* handle */)
 {
   // Deal with any timer events
   ACE_Select_Reactor_Handle_Set handle_set;
@@ -181,7 +183,7 @@ ACE_FoxReactor::register_handler_i (ACE_HANDLE handle,
 
   if (condition != 0)
     {
-     fxapp->addInput(handle, condition, this, 0);
+      this->fxapp->addInput (handle, condition, this, 0);
     }
   return 0;
 }
@@ -246,13 +248,12 @@ ACE_FoxReactor::remove_handler_i (ACE_Handle_Set const &handles, ACE_Reactor_Mas
 void
 ACE_FoxReactor::reset_timeout ()
 {
-  ACE_Time_Value *max_wait_time =
-    this->timer_queue_->calculate_timeout (0);
+  ACE_Time_Value const *max_wait_time = this->timer_queue_->calculate_timeout (0);
 
   if (max_wait_time != nullptr)
     {
       float const t = max_wait_time->sec () + max_wait_time->usec () / 1000000.0F;
-      fxapp->addTimeout (this, 0, t*1000);
+      this->fxapp->addTimeout (this, 0, t * 1000);
     }
 }
 

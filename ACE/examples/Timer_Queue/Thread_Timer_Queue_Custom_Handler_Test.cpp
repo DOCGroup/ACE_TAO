@@ -37,12 +37,14 @@ int
 Custom_Handler_Input_Task::svc ()
 {
   for (;;)
-    // call back to the driver's implementation on how to read and
-    // parse input.
-    if (this->driver_.get_next_request () == -1)
-      {
-        break;
-      }
+    {
+      // call back to the driver's implementation on how to read and
+      // parse input.
+      if (this->driver_.get_next_request () == -1)
+        {
+          break;
+        }
+    }
 
   // we are done.
   this->queue_->deactivate ();
@@ -70,9 +72,7 @@ Custom_Handler_Input_Task::add_timer (void *argument)
   int id = queue_->schedule (h, nullptr, expire_at);
 
   if (id == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "schedule failed"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "schedule failed"), -1);
 
   // We store the id into the handler, this is only used to produce
   // nicer messages.
@@ -202,21 +202,15 @@ Thread_Timer_Queue_Custom_Handler_Test::init ()
 
   if (this->input_task_.activate () == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "cannot activate input task"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "cannot activate input task"), -1);
   }
   else if (this->timer_queue_.activate () == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "cannot activate timer queue"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "cannot activate timer queue"), -1);
   }
   else if (ACE_Thread_Manager::instance ()->wait () == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "wait on Thread_Manager failed"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "wait on Thread_Manager failed"), -1);
   }
   return 0;
 }

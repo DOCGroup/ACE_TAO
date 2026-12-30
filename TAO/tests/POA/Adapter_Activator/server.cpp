@@ -347,8 +347,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return write_result;
       }
 
-      first_poa->destroy (1,
-                          1);
+      first_poa->destroy (true, true);
 
       poa_manager->activate ();
 

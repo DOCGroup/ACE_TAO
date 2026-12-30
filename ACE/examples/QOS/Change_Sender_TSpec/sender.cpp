@@ -143,8 +143,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       // A QoS session is defined by the 3-tuple [DestAddr, DestPort,
       // Protocol]. Initialize the QoS session.
-      if (qos_session->open (mult_addr,
-                             IPPROTO_UDP) == -1)
+      if (qos_session->open (mult_addr, IPPROTO_UDP) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Error in opening the QoS session\n"),
@@ -184,8 +183,8 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                                      | ACE_FLAG_MULTIPOINT_D_LEAF,
                                      qos_session) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Error in subscribe\n"),
-                          -1);
+                             "Error in subscribe\n"),
+                            -1);
       else
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -207,8 +206,10 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                          &dwBytes, // bytes returned.
                          nullptr, // Overlapped.
                          nullptr) == -1) // Func.
-        ACE_ERROR ((LM_ERROR,
-                    "Error in Multicast scope ACE_OS::ioctl()\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "Error in Multicast scope ACE_OS::ioctl()\n"));
+        }
       else
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -228,8 +229,10 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                          &dwBytes, // bytes returned.
                          nullptr, // Overlapped.
                          nullptr) == -1) // Func.
-        ACE_ERROR ((LM_ERROR,
-                    "Error in Loopback ACE_OS::ioctl()\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "Error in Loopback ACE_OS::ioctl()\n"));
+        }
       else
         {
           ACE_DEBUG ((LM_DEBUG,

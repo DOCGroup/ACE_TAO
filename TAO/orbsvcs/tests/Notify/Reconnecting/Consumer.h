@@ -64,8 +64,7 @@ public:
       CosNotification::EventTypeSeq const & added,
       CosNotification::EventTypeSeq const & removed) override;
 
-  void push_structured_events (
-        CosNotification::EventBatch const & notifications) override;
+  void push_structured_events (CosNotification::EventBatch const& notifications) override;
 
   void disconnect_sequence_push_consumer () override;
 
@@ -129,7 +128,7 @@ private:
 class ReconnectionCallback_i : public virtual POA_NotifyExt::ReconnectionCallback
 {
 public:
-  ReconnectionCallback_i (Consumer_Main & consumer_main);
+  explicit ReconnectionCallback_i (Consumer_Main& consumer_main);
   ~ReconnectionCallback_i () override;
   ReconnectionCallback_i (ReconnectionCallback_i const&) = delete;
   ReconnectionCallback_i (ReconnectionCallback_i&&) = delete;

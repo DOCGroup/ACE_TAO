@@ -63,12 +63,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
      name.length (1);
      name[0].id = CORBA::string_dup ("MessengerService");
 
-     rootNC->rebind(name, messenger.in());
+     rootNC->rebind(name, messenger.in ());
 
-     CORBA::String_var str = orb->object_to_string (messenger.in());
-     std::ofstream iorFile (ACE_TEXT_ALWAYS_CHAR(ior_output_file));
-     iorFile << str.in () << std::endl;
-     iorFile.close ();
+     CORBA::String_var str = orb->object_to_string (messenger.in ());
+     std::ofstream ior_file (ACE_TEXT_ALWAYS_CHAR (ior_output_file));
+     ior_file << str.in () << std::endl;
+     ior_file.close ();
      std::cout << "IOR written to file " << ior_output_file << std::endl;
 
      // Accept requests
@@ -80,6 +80,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
- return 0;
+  return 0;
 }
 

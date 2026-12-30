@@ -15,7 +15,7 @@ Basic::Basic (CORBA::Object_ptr object_group,
 }
 
 CORBA::Short
-Basic::number ()
+Basic::number () const
 {
   return this->number_;
 }

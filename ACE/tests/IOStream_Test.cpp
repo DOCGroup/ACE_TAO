@@ -98,12 +98,14 @@ operator>> (ACE_SOCK_IOStream & stream, qchar *buf)
 
   // if we don't have a quote, append until we see space
   if (c != '"')
-    for (*buf++ = c;
-         stream.get (c) && !ACE_OS::ace_isspace (c);
-         *buf++ = c)
-      {
-        continue;
-      }
+    {
+      for (*buf++ = c;
+           stream.get (c) && !ACE_OS::ace_isspace (c);
+           *buf++ = c)
+        {
+          continue;
+        }
+    }
   else
     for (; stream.get (c) && c != '"'; *buf++ = c)
       if (c == '\\')
@@ -153,7 +155,7 @@ operator<< (ostream &stream, qchar *buf)
 // the server.
 
 static ACE_THR_FUNC_RETURN
-client (void *arg = 0)
+client (void *arg)
 {
   ACE_UNUSED_ARG (arg);
 
@@ -270,7 +272,7 @@ client (void *arg = 0)
 // begin a two-way conversation.
 
 static ACE_THR_FUNC_RETURN
-server (void *arg = 0)
+server (void *arg)
 {
   // We don't _need_ to dynamically allocate the ACE_SOCK_IOStream.
   // But if we don't, it doesn't get destroyed on some platforms,

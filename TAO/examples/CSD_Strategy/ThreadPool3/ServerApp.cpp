@@ -119,7 +119,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
         throw TestException ();
       }
 
-    ACE_OS::fprintf(ior_file.get (), "%s", ior.in ());
+    ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
   }
 
   // Activate the POA Manager
@@ -168,7 +168,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
   ACE_OS::sleep (2);
 
   // Tear-down the root poa and orb.
-  root_poa->destroy(1, 1);
+  root_poa->destroy (true, true);
   orb->destroy ();
 
   return 0;
@@ -228,7 +228,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-ServerApp::usage_statement()
+ServerApp::usage_statement () const
 {
   ACE_ERROR ((LM_ERROR,
              "Usage:  %s [options]\n\n"
