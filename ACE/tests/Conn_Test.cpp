@@ -121,8 +121,8 @@ Svc_Handler::send_data ()
     if (this->peer ().send_n (c, 1) == -1)
       {
         ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("send_n")));
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("send_n")));
       }
 }
 
@@ -144,8 +144,8 @@ Svc_Handler::recv_data ()
       // avoid busy waiting.
       if (ACE_OS::select (handle_set.select_width (), handle_set) == -1)
         ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("select")));
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("select")));
       else
         {
           char c;
@@ -192,8 +192,8 @@ Svc_Handler::recv_data ()
                 }
               else
                 ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("(%P|%t) %p\n"),
-                            ACE_TEXT ("recv_n")));
+                              ACE_TEXT ("(%P|%t) %p\n"),
+                              ACE_TEXT ("recv_n")));
             }
         }
     }
@@ -444,7 +444,7 @@ server (void *arg)
 {
 #if defined (VXWORKS)
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) server stack size is %u\n"),
+              ACE_TEXT ("(%P|%t) server stack size is %B\n"),
               ACE_OS::thr_min_stack ()));
 #endif /* VXWORKS */
 
@@ -564,13 +564,15 @@ spawn_processes (ACCEPTOR *acceptor,
   client (static_cast<void *> (server_addr));
 
   for (i = 0; i < n_servers; ++i)
-    // Shutdown the servers.
-    if (ACE_OS::kill (children[i], SIGTERM) == -1)
-      {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p for %d\n"),
-                    ACE_TEXT ("kill"), children[i]));
-      }
+    {
+      // Shutdown the servers.
+      if (ACE_OS::kill (children[i], SIGTERM) == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p for %d\n"),
+                      ACE_TEXT ("kill"), children[i]));
+        }
+    }
 
   pid_t child;
 
@@ -683,8 +685,8 @@ spawn_threads (ACCEPTOR *acceptor,
       if (errno == ETIME)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
-                                 max_wait.msec ()));
+                      ACE_TEXT ("maximum wait time of %Lu msec exceeded\n"),
+                      max_wait.msec ()));
         }
       else
         {
@@ -718,19 +720,21 @@ run_main (int argc, ACE_TCHAR *argv[])
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("c:i:s:"));
   for (int c; (c = getopt ()) != -1; )
-    //FUZZ: enable check_for_lack_ACE_OS
-    switch (c)
-      {
-      case 'c':
-        n_clients = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'i':
-        n_client_iterations = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 's':
-        n_servers = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      }
+    {
+      //FUZZ: enable check_for_lack_ACE_OS
+      switch (c)
+        {
+        case 'c':
+          n_clients = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'i':
+          n_client_iterations = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 's':
+          n_servers = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        }
+    }
 
 #ifndef ACE_LACKS_ACCEPT
   // Acceptor

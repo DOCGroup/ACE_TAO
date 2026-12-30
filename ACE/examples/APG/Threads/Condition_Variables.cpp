@@ -16,13 +16,13 @@ public:
   HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
 
-  int is_free ()
+  bool is_free () const
     { return (this->owner_ == 0); }
 
-  int is_owner (ACE_Task_Base* tb)
+  bool is_owner (ACE_Task_Base* tb) const
     { return (this->owner_ == tb); }
 
-  ACE_Task_Base *get_owner ()
+  ACE_Task_Base *get_owner () const
     { return this->owner_; }
 
   void set_owner (ACE_Task_Base *owner)

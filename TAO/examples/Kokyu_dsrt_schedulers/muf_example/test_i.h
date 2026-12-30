@@ -22,7 +22,7 @@ public:
   Simple_Server_i (CORBA::ORB_ptr orb,
                    RTScheduling::Current_ptr current,
                    Task_Stats&,
-                   int);
+                   bool);
   Simple_Server_i (Simple_Server_i const &) = delete;
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
   Simple_Server_i (Simple_Server_i &&) = delete;
@@ -38,7 +38,7 @@ private:
   CORBA::ORB_var orb_;
   RTScheduling::Current_var current_;
   Task_Stats &task_stats_;
-  int enable_yield_;
+  bool enable_yield_;
 };
 
 #if defined(__ACE_INLINE__)

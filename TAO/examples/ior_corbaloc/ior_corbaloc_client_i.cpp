@@ -29,7 +29,7 @@ IOR_corbaloc_Client_i::run ()
       if (CORBA::is_nil (factory.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference is nil for: %s\n",
+                             ACE_TEXT ("Object reference is nil for: %s\n"),
                              corbaloc_url_.c_str() ),
                             1);
         }
@@ -40,7 +40,7 @@ IOR_corbaloc_Client_i::run ()
       if (ret_value != 0)
         {
         ACE_DEBUG ((LM_DEBUG,
-                    "The server has not been contacted. Error!!\n",
+                    ACE_TEXT ("The server has not been contacted. Error!!\n"),
                     0));
         }
     }
@@ -69,11 +69,11 @@ IOR_corbaloc_Client_i::init (int &argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if(argc < 2){
-              ACE_DEBUG((LM_DEBUG, "\nUsage:\n  %s [corbaloc URL for NameService]\n", argv[0]));
+              ACE_DEBUG((LM_DEBUG, ACE_TEXT ("\nUsage:\n  %s [corbaloc URL for NameService]\n"), argv[0]));
               ACE_OS::exit(-1);
       }
 
-      corbaloc_url_ = argv[1];
+      this->corbaloc_url_ = argv[1];
 
       // Get a reference to the Naming Service
       CORBA::Object_var const naming_context_object = orb->string_to_object (corbaloc_url_.c_str());
@@ -81,7 +81,7 @@ IOR_corbaloc_Client_i::init (int &argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (naming_context_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot resolve Naming Service\n : client"),
+                             ACE_TEXT ("Cannot resolve Naming Service\n : client")),
                             -1);
         }
 
@@ -92,7 +92,7 @@ IOR_corbaloc_Client_i::init (int &argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (this->naming_context_.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot narrow Naming Service\n :client"),
+                             ACE_TEXT ("Cannot narrow Naming Service\n :client")),
                             -1);
         }
     }

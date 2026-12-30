@@ -12,7 +12,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE::timestamp (day_and_time,
                   sizeof day_and_time);
 
-  ACE_DEBUG ((LM_DEBUG, "%s", day_and_time));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s"), day_and_time));
 
   return 0;
 }

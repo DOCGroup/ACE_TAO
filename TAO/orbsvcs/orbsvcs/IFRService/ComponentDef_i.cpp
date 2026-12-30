@@ -423,10 +423,7 @@ CORBA::ComponentIR::ComponentDef_ptr
 TAO_ComponentDef_i::base_component_i ()
 {
   ACE_TString base_path;
-  int status =
-    this->repo_->config ()->get_string_value (this->section_key_,
-                                              ACE_TEXT("base_component"),
-                                              base_path);
+  int status = this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT("base_component"), base_path);
 
   if (status != 0)
     {
@@ -460,8 +457,7 @@ TAO_ComponentDef_i::base_component_i (CORBA::ComponentIR::ComponentDef_ptr base_
       return;
     }
 
-  char const *base_path =
-    TAO_IFR_Service_Utils::reference_to_path (base_component);
+  char const *base_path = TAO_IFR_Service_Utils::reference_to_path (base_component);
 
   // Get the servant's key into the temporary key holder, because
   // the name clash checker for base components is static, and has
@@ -533,11 +529,7 @@ TAO_ComponentDef_i::create_uses (char const *id,
 
   this->update_key ();
 
-  return this->create_uses_i (id,
-                              name,
-                              version,
-                              interface_type,
-                              is_multiple);
+  return this->create_uses_i (id, name, version, interface_type, is_multiple);
 }
 
 CORBA::ComponentIR::UsesDef_ptr

@@ -119,7 +119,8 @@ Accept_Handler::handle_input (ACE_HANDLE h)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("(%P|%t) Server Accept_Handler::handle_input, ")
-                         ACE_TEXT ("unknown handle %H\n") ,h),
+                         ACE_TEXT ("unknown handle %H\n"),
+                         h),
                         -1);
     }
   int result = (*ch)->pre_recv();

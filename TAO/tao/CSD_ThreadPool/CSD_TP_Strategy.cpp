@@ -66,7 +66,8 @@ TAO::CSD::TP_Strategy::poa_deactivated_event_i()
 }
 
 TAO::CSD::Strategy_Base::DispatchResult
-TAO::CSD::TP_Strategy::dispatch_remote_request_i (TAO_ServerRequest &server_request,
+TAO::CSD::TP_Strategy::dispatch_remote_request_i (
+  TAO_ServerRequest &server_request,
   PortableServer::ObjectId const &object_id,
   PortableServer::POA_ptr poa,
   char const *operation,
@@ -109,7 +110,8 @@ TAO::CSD::TP_Strategy::dispatch_remote_request_i (TAO_ServerRequest &server_requ
 }
 
 TAO::CSD::Strategy_Base::DispatchResult
-TAO::CSD::TP_Strategy::dispatch_collocated_request_i (TAO_ServerRequest &server_request,
+TAO::CSD::TP_Strategy::dispatch_collocated_request_i (
+  TAO_ServerRequest &server_request,
   PortableServer::ObjectId const &object_id,
   PortableServer::POA_ptr poa,
   char const *operation,

@@ -13,8 +13,8 @@ TAO_Service_Context_Registry::process_service_contexts (
   for (CORBA::ULong index {};
        index != sc.length ();
        ++index)
-  {
-    IOP::ServiceContext const &context = sc[index];
+    {
+      IOP::ServiceContext const &context = sc[index];
 
     iterator const handler_iter = this->registry_.find (context.context_id);
 
@@ -73,7 +73,7 @@ TAO_Service_Context_Registry::bind (IOP::ServiceId id, TAO_Service_Context_Handl
 TAO_Service_Context_Handler *
 TAO_Service_Context_Registry::operator[] (IOP::ServiceId id)
 {
-  return registry_[id];
+  return this->registry_[id];
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

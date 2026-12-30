@@ -15,13 +15,13 @@ recursive_union_test ()
   bool rc = true;
 
   ACE_DEBUG ((LM_INFO,
-              "Executing recursive union test\n"));
+              ACE_TEXT ("Executing recursive union test\n")));
 
 
   ACE_DEBUG ((LM_INFO,
-              "* Simple marshaling -> demarshaling\n"));
+              ACE_TEXT ("* Simple marshaling -> demarshaling\n")));
   {
-    CORBA::Any the_any, the_out_any;
+    CORBA::Any the_any {}, the_out_any {};
 
     static CORBA::Short const test_short = 23901;
     Test::RecursiveUnion3 foo3 {};
@@ -54,7 +54,7 @@ recursive_union_test ()
     if (TAO_debug_level >= 1)
       {
         ACE_DEBUG ((LM_INFO,
-                    "> Extracting any\n"));
+                    ACE_TEXT ("> Extracting any\n")));
       }
 
     in >> the_out_any;
@@ -62,18 +62,18 @@ recursive_union_test ()
     if (TAO_debug_level >= 1)
       {
         ACE_DEBUG ((LM_INFO,
-                    "> Extracted any\n"));
+                    ACE_TEXT ("> Extracted any\n")));
       }
   }
   // Any's typecode out of scope
   if (TAO_debug_level >= 1)
     {
       ACE_DEBUG ((LM_INFO,
-                  "> Any destructed\n"));
+                  ACE_TEXT ("> Any destructed\n")));
     }
 
   ACE_DEBUG ((LM_INFO,
-              "* Marshaling -> demarshaling with external reference\n"));
+              ACE_TEXT ("* Marshaling -> demarshaling with external reference\n")));
   {
     CORBA::TypeCode_var tc {};
 
@@ -111,7 +111,7 @@ recursive_union_test ()
       if (TAO_debug_level >= 1)
         {
           ACE_DEBUG ((LM_INFO,
-                      "> Extracting any\n"));
+                      ACE_TEXT ("> Extracting any\n")));
         }
 
       in >> the_out_any;
@@ -127,14 +127,14 @@ recursive_union_test ()
       if (TAO_debug_level >= 1)
         {
           ACE_DEBUG ((LM_INFO,
-                      "> Extracted any and stored external reference to Indirected_Type typecode\n"));
+                      ACE_TEXT ("> Extracted any and stored external reference to Indirected_Type typecode\n")));
         }
     }
     // Any's typecode out of scope
     if (TAO_debug_level >= 1)
       {
         ACE_DEBUG ((LM_INFO,
-                    "> Any destructed\n"));
+                    ACE_TEXT ("> Any destructed\n")));
       }
   }
   // referenced recursive typecode out of scope
@@ -142,11 +142,11 @@ recursive_union_test ()
   if (TAO_debug_level >= 1)
     {
       ACE_DEBUG ((LM_INFO,
-                  "> External Indirected_Type typecode reference destructed\n"));
+                  ACE_TEXT ("> External Indirected_Type typecode reference destructed\n")));
     }
 
   ACE_DEBUG ((LM_INFO,
-              "* Marshaling -> demarshaling -> marshaling -> demarshaling\n"));
+              ACE_TEXT ("* Marshaling -> demarshaling -> marshaling -> demarshaling\n")));
   {
     CORBA::Any the_any {}, the_out_any {}, the_out_any2 {};
 
@@ -181,7 +181,7 @@ recursive_union_test ()
     if (TAO_debug_level >= 1)
       {
         ACE_DEBUG ((LM_INFO,
-                    "> Extracting any\n"));
+                    ACE_TEXT ("> Extracting any\n")));
       }
 
     in >> the_out_any;
@@ -189,7 +189,7 @@ recursive_union_test ()
     if (TAO_debug_level >= 1)
       {
         ACE_DEBUG ((LM_INFO,
-                    "> Extracted any\n"));
+                    ACE_TEXT ("> Extracted any\n")));
       }
 
     TAO_OutputCDR out2 {};
@@ -229,7 +229,7 @@ recursive_union_test ()
     if (TAO_debug_level >= 1)
       {
         ACE_DEBUG ((LM_INFO,
-                    "> Re-extracting any\n"));
+                    ACE_TEXT ("> Re-extracting any\n")));
       }
 
     in2 >> the_out_any2;
@@ -237,13 +237,13 @@ recursive_union_test ()
     if (TAO_debug_level >= 1)
       {
         ACE_DEBUG ((LM_INFO,
-                    "> Re-extracted any\n"));
+                    ACE_TEXT ("> Re-extracted any\n")));
       }
 
     if (!the_out_any._tao_get_typecode ()->equal (the_out_any2._tao_get_typecode ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  "extracted recursive typecodes differ\n"));
+                  ACE_TEXT ("extracted recursive typecodes differ\n")));
       rc = false;
     }
   }
@@ -251,7 +251,7 @@ recursive_union_test ()
   if (TAO_debug_level >= 1)
     {
       ACE_DEBUG ((LM_INFO,
-                  "> Anys destructed\n"));
+                  ACE_TEXT ("> Anys destructed\n")));
     }
 
   return rc;

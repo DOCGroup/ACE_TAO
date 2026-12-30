@@ -234,7 +234,7 @@ namespace ACE
           };
       }
 
-    URL_Base::TURLFactoryMap* URL_Base::factories_ = 0;
+    URL_Base::TURLFactoryMap* URL_Base::factories_ {};
 
     URL_Base::Factory::Factory () = default;
 

@@ -31,8 +31,8 @@ namespace Kokyu
 
   protected:
     ACE_hthread_t thr_handle_ {};
-    Guid_t guid_;
-    DSRT_QoSDescriptor qos_;
+    Guid_t const guid_;
+    DSRT_QoSDescriptor const qos_;
     ACE_Time_Value insertion_time_;
 
   public:
@@ -44,19 +44,19 @@ namespace Kokyu
     DSRT_Dispatch_Item &operator= (DSRT_Dispatch_Item &&) = delete;
 
     /// Get the guid.
-    Guid_t guid ();
+    Guid_t guid () const;
 
     /// Get the associated qos value.
-    DSRT_QoSDescriptor qos ();
+    DSRT_QoSDescriptor qos () const;
 
     /// Get the thread handle.
-    ACE_hthread_t thread_handle ();
+    ACE_hthread_t thread_handle () const;
 
     /// Set the thread handle.
-    void thread_handle (ACE_hthread_t &handle);
+    void thread_handle (ACE_hthread_t const &handle);
 
     /// Get the insertion time.
-    ACE_Time_Value insertion_time ();
+    ACE_Time_Value insertion_time () const;
 
     /// Set the insertion time.
     void insertion_time (ACE_Time_Value const &);
@@ -75,8 +75,8 @@ namespace Kokyu
   public:
     explicit DSRT_Dispatch_Item_var (DSRT_Dispatch_Item<DSRT_Scheduler_Traits> *p = nullptr);
 
-    DSRT_Dispatch_Item_var (
-         DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> const &r);
+    DSRT_Dispatch_Item_var (DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> const &r);
+    DSRT_Dispatch_Item_var &operator= (DSRT_Dispatch_Item_var const &) = default;
   };
 }
 

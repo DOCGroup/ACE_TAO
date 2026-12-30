@@ -81,8 +81,8 @@ Test_AnySeq::init_parameters (Param_Test_ptr objref)
             s = gen->gen_short ();
                   if (TAO_debug_level > 0)
                     {
-                      ACE_DEBUG ((LM_DEBUG,
-                                  "setting short = %d\n", s));
+                ACE_DEBUG ((LM_DEBUG,
+                            "setting short = %d\n", s));
                     }
             this->in_[i] <<= s;
             this->inout_[i] <<= 0; // different from in_
@@ -314,8 +314,8 @@ void
 Test_AnySeq::print_sequence (CORBA::AnySeq const &s)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %u\n"
+              "length = %u\n",
               s.maximum (),
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));

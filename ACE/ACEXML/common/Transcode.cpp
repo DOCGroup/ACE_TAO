@@ -105,9 +105,9 @@ ACEXML_Transcoder::ucs42utf16 (ACEXML_UCS4 src,
       }
 
       if (src >= 0xD800 && src < 0xE000)
-        {
-          return ACEXML_NON_UNICODE;     // Surrogates are not valid unicode value
-        }
+      {
+        return ACEXML_NON_UNICODE;     // Surrogates are not valid unicode value
+      }
 
       *dst = static_cast<ACEXML_UTF16> (src);
       return 1;
@@ -256,9 +256,7 @@ ACEXML_Transcoder::utf162ucs4 (ACEXML_UTF16 const *src,
           return ACEXML_END_OF_SOURCE;
         }
 
-      return ACEXML_Transcoder::surrogate2ucs4 (*src,
-                                                *(src+1),
-                                                dst);
+      return ACEXML_Transcoder::surrogate2ucs4 (*src, *(src+1), dst);
     }
   else
     {
@@ -328,7 +326,9 @@ ACEXML_Transcoder::utf16s2utf8s (ACEXML_UTF16 const *src,
 
   size_t src_len = 1;
   for (ACEXML_UTF16 const *p = src; *p++ != 0; ++src_len)
-    ;
+    {
+      ;
+    }
 
   size_t total_len = 0;
   int forward;

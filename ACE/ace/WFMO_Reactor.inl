@@ -67,7 +67,7 @@ ACE_WFMO_Reactor_Handler_Repository::Common_Info::dump () const
               this->io_entry_));
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Event Handler = %d\n"),
+              ACE_TEXT ("Event Handler = %@\n"),
               this->event_handler_));
 
   ACELIB_DEBUG ((LM_DEBUG,
@@ -87,7 +87,7 @@ ACE_WFMO_Reactor_Handler_Repository::Common_Info::dump () const
               this->delete_entry_));
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Close Masks = %d\n"),
+              ACE_TEXT ("Close Masks = %Lu\n"),
               this->close_masks_));
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
@@ -409,9 +409,11 @@ ACE_WFMO_Reactor_Handler_Repository::unbind (ACE_HANDLE handle,
                                      changes_required);
 
   if (changes_required)
-    // Wake up all threads in WaitForMultipleObjects so that they can
-    // reconsult the handle set
-    this->wfmo_reactor_.wakeup_all_threads ();
+    {
+      // Wake up all threads in WaitForMultipleObjects so that they can
+      // reconsult the handle set
+      this->wfmo_reactor_.wakeup_all_threads ();
+    }
 
   return result;
 }
@@ -666,9 +668,11 @@ ACE_WFMO_Reactor::suspend_handler (ACE_HANDLE handle)
                                           changes_required);
 
   if (changes_required)
-    // Wake up all threads in WaitForMultipleObjects so that they can
-    // reconsult the handle set
-    this->wakeup_all_threads ();
+    {
+      // Wake up all threads in WaitForMultipleObjects so that they can
+      // reconsult the handle set
+      this->wakeup_all_threads ();
+    }
 
   return result;
 }
@@ -765,9 +769,11 @@ ACE_WFMO_Reactor::resume_handler (ACE_HANDLE handle)
     this->handler_rep_.resume_handler_i (handle, changes_required);
 
   if (changes_required)
-    // Wake up all threads in WaitForMultipleObjects so that they can
-    // reconsult the handle set
-    this->wakeup_all_threads ();
+    {
+      // Wake up all threads in WaitForMultipleObjects so that they can
+      // reconsult the handle set
+      this->wakeup_all_threads ();
+    }
 
   return result;
 }

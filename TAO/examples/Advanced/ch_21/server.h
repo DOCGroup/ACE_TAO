@@ -49,9 +49,9 @@ public:
 
 private:
     // Helper functions
-    CCS::ModelType  get_model();
-    CCS::TempType   get_temp();
-    CCS::LocType    get_loc();
+    CCS::ModelType get_model () const;
+    CCS::TempType get_temp () const;
+    CCS::LocType get_loc () const;
     void set_loc (char const *new_loc);
 
     ACE_Mutex    m_count_mutex;
@@ -78,7 +78,7 @@ public:
 
 private:
     // Helper functions
-    CCS::TempType   get_nominal_temp();
+    CCS::TempType get_nominal_temp () const;
     CCS::TempType set_nominal_temp (CCS::TempType new_temp);
 
     // Copy and assignment not supported
@@ -140,7 +140,7 @@ private:
                 ICP_get (anum, "model", buf, sizeof (buf));
                 break;
             default:
-                assert(0);  // Precondition violation
+                assert(false);  // Precondition violation
             }
             return std::strcmp (buf, m_str) == 0;
         }
@@ -154,17 +154,15 @@ class DeviceLocator_impl :
     public virtual PortableServer::ServantLocator {
 public:
     DeviceLocator_impl& operator= (DeviceLocator_impl const&) = delete;
-    DeviceLocator_impl(Controller_impl * ctrl);
+    DeviceLocator_impl(Controller_impl *ctrl);
     DeviceLocator_impl (DeviceLocator_impl&&) = delete;
     DeviceLocator_impl& operator= (DeviceLocator_impl&&) = delete;
 
     PortableServer::Servant
-                preinvoke(
-                    PortableServer::ObjectId const & oid,
-                    PortableServer::POA_ptr          /* poa */ ,
-                    char const *operation,
-                    void * &                         /* cookie */
-                ) override;
+                preinvoke(PortableServer::ObjectId const& oid,
+               PortableServer::POA_ptr /*poa*/,
+               char const *operation,
+               void *& /*cookie*/) override;
 
     void
                 postinvoke(

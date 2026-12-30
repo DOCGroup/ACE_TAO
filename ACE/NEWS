@@ -1,6 +1,9 @@
 USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
 ====================================================
 
+. Fixed ACE_Log_Msg long integer conversions (%Ld, %Lu, %Lx and %Lo)
+  to read long or unsigned long arguments without truncation.
+
 . ACE_THR_FUNC_RETURN_ERROR provides the native thread error return value
   corresponding to -1 for both integer and pointer thread return types.
 

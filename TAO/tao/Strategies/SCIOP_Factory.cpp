@@ -1,4 +1,5 @@
 #include "tao/Strategies/SCIOP_Factory.h"
+#include <string>
 #include "tao/Strategies/SCIOP_Acceptor.h"
 #include "tao/Strategies/SCIOP_Connector.h"
 #include "ace/OS_NS_strings.h"
@@ -17,7 +18,7 @@ TAO_SCIOP_Protocol_Factory::TAO_SCIOP_Protocol_Factory ()
 }
 
 int
-TAO_SCIOP_Protocol_Factory::match_prefix (ACE_CString const &prefix)
+TAO_SCIOP_Protocol_Factory::match_prefix (std::string const &prefix)
 {
   // Check for the proper prefix for this protocol.
   return (ACE_OS::strcasecmp (prefix.c_str (), ::prefix_) == 0);

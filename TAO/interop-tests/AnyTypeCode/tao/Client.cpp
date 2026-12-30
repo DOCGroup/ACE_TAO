@@ -95,7 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
     }
-  catch  (CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%P initialization caught %s.\n"), ex._name()),
@@ -120,7 +120,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       str = test->do_union (any);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%P Union test 3 returned %s\n"), str.in()));
     }
-  catch  (CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%P Union test caught %s.\n"), ex._name()));
@@ -146,7 +146,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT ("%P Valuetype test returned %s\n"),
                   str.in()));
     }
-  catch  (CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%P Valuetype test caught %s.\n"), ex._name()));
@@ -196,7 +196,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT ("%P struct test returned %s\n"),
                   str.in()));
     }
-  catch  (CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%P struct test caught %s.\n"), ex._name()));

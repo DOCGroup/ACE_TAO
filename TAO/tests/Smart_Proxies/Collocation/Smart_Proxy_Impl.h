@@ -24,7 +24,7 @@ class MY_Stub_Export Smart_Diamond_Top_Proxy
   : public virtual Diamond::TAO_Diamond_Top_Smart_Proxy_Base
 {
 public:
-  Smart_Diamond_Top_Proxy (Diamond::Top_ptr proxy);
+  explicit Smart_Diamond_Top_Proxy (Diamond::Top_ptr proxy);
   Smart_Diamond_Top_Proxy (Smart_Diamond_Top_Proxy const &) = delete;
   Smart_Diamond_Top_Proxy (Smart_Diamond_Top_Proxy &&) = delete;
   Smart_Diamond_Top_Proxy &operator= (Smart_Diamond_Top_Proxy const &) = delete;

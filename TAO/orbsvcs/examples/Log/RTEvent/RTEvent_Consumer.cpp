@@ -119,8 +119,8 @@ Consumer::push (RtecEventComm::EventSet const& events)
   this->event_count_ ++;
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Consumer (%P|%t): %d log generated events received\n",
-                  this->event_count_));
+              ACE_TEXT ("Consumer (%P|%t): %u log generated events received\n"),
+              this->event_count_));
 }
 
 void

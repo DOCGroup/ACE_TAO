@@ -64,7 +64,7 @@ public:
   TimeTicks& operator=( unsigned long int const i);
 
   /// otherwise, behave like an unsigned long
-  operator unsigned long();
+  operator unsigned long() const;
 
 protected:
   /// for storing printed form

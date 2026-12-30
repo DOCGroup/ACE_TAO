@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <string>
 #include "orbsvcs/Naming/Naming_Server.h"
 
 // Placing the include of Messaging.h at this point
@@ -204,9 +205,9 @@ TAO_Naming_Server::parse_args (int argc,
 #endif /* CORBA_E_MICRO */
 
   // Make sure only one persistence option is specified
-  int f_opt_used = 0;
-  int u_opt_used = 0;
-  int r_opt_used = 0;
+  bool f_opt_used = false;
+  bool u_opt_used = false;
+  bool r_opt_used = false;
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -249,24 +250,24 @@ TAO_Naming_Server::parse_args (int argc,
         break;
       case 'f':
         this->persistence_dir_ = get_opts.opt_arg ();
-        f_opt_used = 1;
+        f_opt_used = true;
         break;
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT)
       case 'r':
-        this->use_redundancy_ = 1;
-        this->use_storable_context_ = 1;
+        this->use_redundancy_ = true;
+        this->use_storable_context_ = true;
         this->persistence_dir_ = get_opts.opt_arg ();
-        r_opt_used = 1;
+        r_opt_used = true;
         break;
       case 'u':
-        this->use_storable_context_ = 1;
+        this->use_storable_context_ = true;
         this->persistence_dir_ = get_opts.opt_arg ();
-        u_opt_used = 1;
+        u_opt_used = true;
         break;
 #endif /* TAO_HAS_MINIMUM_POA == 0 */
 #endif /* !CORBA_E_MICRO */
       case 'z':
-        this->use_round_trip_timeout_ = 1;
+        this->use_round_trip_timeout_ = true;
         this->round_trip_timeout_ = (int)1.0e7 * ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
@@ -496,7 +497,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           // of this Reader and Writer, let's just take something off the
           // command line for now.
           TAO::Storable_Factory* pf {};
-          ACE_CString directory (ACE_TEXT_ALWAYS_CHAR (persistence_location));
+          std::string directory (ACE_TEXT_ALWAYS_CHAR (persistence_location));
           ACE_NEW_RETURN (pf, TAO::Storable_FlatFileFactory (directory), -1);
           std::unique_ptr<TAO::Storable_Factory> persFactory(pf);
 
@@ -718,9 +719,9 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
                                               ACE_DEFAULT_MULTICAST_ADDR,
 #endif /* ACE_HAS_IPV6 */
                                               TAO_SERVICEID_NAMESERVICE) == -1)
-                {
-                  return -1;
-                }
+              {
+                return -1;
+              }
             }
 
           // Register event handler for the ior multicast.
@@ -968,10 +969,10 @@ TAO_Naming_Server::write(size_t ndx) const
         if (TAO_debug_level > 0)
           {
             ORBSVCS_ERROR ((LM_ERROR,
-                            ACE_TEXT("Unable to open %C for writing:(%u) %p\n"),
-                            b->filename_.c_str(),
-                            ACE_ERRNO_GET,
-                            ACE_TEXT("IOR_Bundle::write")));
+                          ACE_TEXT("Unable to open %C for writing:(%u) %p\n"),
+                          b->filename_.c_str(),
+                          ACE_ERRNO_GET,
+                          ACE_TEXT("IOR_Bundle::write")));
           }
         return -1;
       }

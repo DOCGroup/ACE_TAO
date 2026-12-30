@@ -70,10 +70,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       cout << "Type Codes are not equivalent" << endl;
     }
 
-    DynAny_var da_struct = daf->create_dyn_any_from_type_code (tc_struct.in());
+    DynAny_var da_struct = daf->create_dyn_any_from_type_code (tc_struct.in ());
 
     try {
-      DynAny_var da_struct_alias = daf->create_dyn_any_from_type_code (tc_struct_alias.in());
+      DynAny_var da_struct_alias = daf->create_dyn_any_from_type_code (tc_struct_alias.in ());
     } catch (CORBA::UNKNOWN const &) {
       cout << "CORBA::UNKNOWN exception when calling create_dyn_any_from_type_code (tc_struct_alias)" << endl;
     }
@@ -84,10 +84,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       cout << "CORBA::UNKNOWN exception when calling create_dyn_any (any_struct_alias)" << endl;
     }
 
-    DynAny_var da_union = daf->create_dyn_any_from_type_code (tc_union.in());
+    DynAny_var da_union = daf->create_dyn_any_from_type_code (tc_union.in ());
 
     try {
-      DynAny_var da_union_alias = daf->create_dyn_any_from_type_code (tc_union_alias.in());
+      DynAny_var da_union_alias = daf->create_dyn_any_from_type_code (tc_union_alias.in ());
     } catch (CORBA::UNKNOWN const &) {
       cout << "CORBA::UNKNOWN exception when calling create_dyn_any_from_type_code (tc_union_alias)" << endl;
     }

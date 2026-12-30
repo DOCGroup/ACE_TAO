@@ -205,7 +205,7 @@ Worker::svc ()
           if (!this->done_)
             {
               ++ this->num_received_ex_;
-              received_ex_kind_ |= TAO::FOE_OBJECT_NOT_EXIST;
+              this->received_ex_kind_ |= TAO::FOE_OBJECT_NOT_EXIST;
             }
         }
       catch (CORBA::COMM_FAILURE const &)
@@ -214,7 +214,7 @@ Worker::svc ()
           if (!this->done_)
             {
               ++ this->num_received_ex_;
-              received_ex_kind_ |= TAO::FOE_COMM_FAILURE;
+              this->received_ex_kind_ |= TAO::FOE_COMM_FAILURE;
             }
         }
       catch (CORBA::TRANSIENT const &)
@@ -223,7 +223,7 @@ Worker::svc ()
           if (!this->done_)
             {
               ++ this->num_received_ex_;
-              received_ex_kind_ |= TAO::FOE_TRANSIENT;
+              this->received_ex_kind_ |= TAO::FOE_TRANSIENT;
             }
         }
       catch (CORBA::INV_OBJREF const &)
@@ -232,7 +232,7 @@ Worker::svc ()
           if (!this->done_)
             {
               ++ this->num_received_ex_;
-              received_ex_kind_ |= TAO::FOE_INV_OBJREF;
+              this->received_ex_kind_ |= TAO::FOE_INV_OBJREF;
             }
         }
     }

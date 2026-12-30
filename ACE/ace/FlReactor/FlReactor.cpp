@@ -249,7 +249,7 @@ ACE_FlReactor::fl_io_proc (FD fd, void* reactor)
 }
 
 void
-ACE_FlReactor::fl_timeout_proc (void* reactor)
+ACE_FlReactor::fl_timeout_proc (void *const reactor)
 {
   ACE_FlReactor *const self = static_cast<ACE_FlReactor *> (reactor);
 
@@ -400,13 +400,11 @@ ACE_FlReactor::schedule_timer (ACE_Event_Handler *event_handler,
 }
 
 int
-ACE_FlReactor::cancel_timer (ACE_Event_Handler *handler,
-                             int dont_call_handle_close)
+ACE_FlReactor::cancel_timer (ACE_Event_Handler *handler, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_FlReactor::cancel_timer");
 
-  if (ACE_Select_Reactor::cancel_timer (handler,
-                                        dont_call_handle_close) == -1)
+  if (ACE_Select_Reactor::cancel_timer (handler, dont_call_handle_close) == -1)
     {
       return -1;
     }
@@ -418,15 +416,11 @@ ACE_FlReactor::cancel_timer (ACE_Event_Handler *handler,
 }
 
 int
-ACE_FlReactor::cancel_timer (long timer_id,
-                             void const **arg,
-                             int dont_call_handle_close)
+ACE_FlReactor::cancel_timer (long timer_id, void const **arg, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_FlReactor::cancel_timer");
 
-  if (ACE_Select_Reactor::cancel_timer (timer_id,
-                                        arg,
-                                        dont_call_handle_close) == -1)
+  if (ACE_Select_Reactor::cancel_timer (timer_id, arg, dont_call_handle_close) == -1)
     {
       return -1;
     }

@@ -28,7 +28,7 @@ class TAO_Notify_Serv_Export TAO_Notify_PushConsumer : public TAO_Notify_Consume
 public:
   TAO_Notify_PushConsumer &operator= (TAO_Notify_PushConsumer const &) = delete;
   TAO_Notify_PushConsumer &operator= (TAO_Notify_PushConsumer &&) = delete;
-  TAO_Notify_PushConsumer (TAO_Notify_ProxySupplier* proxy);
+  TAO_Notify_PushConsumer (TAO_Notify_ProxySupplier *proxy);
   ~TAO_Notify_PushConsumer () override;
 
   /// Init

@@ -225,7 +225,7 @@ Worker_Task::svc ()
             }
 
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) in iteration %d, length = %B, prio = %d, text = \"%*s\"\n"),
+                      ACE_TEXT ("(%t) in iteration %d, length = %B, prio = %Lu, text = \"%*s\"\n"),
                       count,
                       length,
                       mb->msg_priority (),

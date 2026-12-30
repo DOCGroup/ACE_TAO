@@ -52,7 +52,7 @@ IOR_corbaname_Client_i::run ()
       if (CORBA::is_nil (factory.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil\n",
+                             ACE_TEXT ("Object reference <%s> is nil\n"),
                              this->argv_[1]),
                             1);
         }
@@ -63,7 +63,7 @@ IOR_corbaname_Client_i::run ()
       if (!ret_value)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "The server has been successfully contacted.\n",
+                      ACE_TEXT ("The server has been successfully contacted.\n"),
                       0));
         }
     }
@@ -100,7 +100,7 @@ IOR_corbaname_Client_i::init (int argc, ACE_TCHAR **argv)
       // retrieved
       if (this->argc_ < 2)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "%s: Address of naming context not specified\n",
+                           ACE_TEXT ("%s: Address of naming context not specified\n"),
                            this->argv_[0]),
                            -1);
     }

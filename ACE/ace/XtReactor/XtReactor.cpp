@@ -219,7 +219,7 @@ ACE_XtReactor::register_handler_i (ACE_HANDLE handle,
       return -1;
     }
 
-  synchronize_XtInput (handle);
+  this->synchronize_XtInput (handle);
   return 0;
 }
 
@@ -246,7 +246,7 @@ ACE_XtReactor::remove_handler_i (ACE_HANDLE handle,
       return -1;
     }
 
-  synchronize_XtInput (handle);
+  this->synchronize_XtInput (handle);
   return 0;
 }
 
@@ -270,7 +270,7 @@ ACE_XtReactor::suspend_i (ACE_HANDLE handle)
       return -1;
     }
 
-  synchronize_XtInput (handle);
+  this->synchronize_XtInput (handle);
   return 0;
 }
 
@@ -286,7 +286,7 @@ ACE_XtReactor::resume_i (ACE_HANDLE handle)
       return -1;
     }
 
-  synchronize_XtInput (handle);
+  this->synchronize_XtInput (handle);
   return 0;
 }
 
@@ -309,7 +309,7 @@ ACE_XtReactor::synchronize_XtInput (ACE_HANDLE handle)
   if (*XtID)
     ::XtRemoveInput ((*XtID)->id_);
 
-  int const condition = compute_Xt_condition (handle);
+  int const condition = this->compute_Xt_condition (handle);
 
   if (condition == 0) // No input handler needed.
     {
@@ -352,7 +352,9 @@ ACE_XtReactor::compute_Xt_condition (ACE_HANDLE handle)
   int const mask = this->bit_ops (handle, 0, this->wait_set_, ACE_Reactor::GET_MASK);
 
   if (mask == -1) // No active mask.
+    {
     return 0;
+    }
 
  int condition {};
 
@@ -452,8 +454,7 @@ ACE_XtReactor::schedule_timer (ACE_Event_Handler *event_handler,
 }
 
 int
-ACE_XtReactor::cancel_timer (ACE_Event_Handler *handler,
-                             int dont_call_handle_close)
+ACE_XtReactor::cancel_timer (ACE_Event_Handler *handler, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_XtReactor::cancel_timer");
 
@@ -470,15 +471,11 @@ ACE_XtReactor::cancel_timer (ACE_Event_Handler *handler,
 }
 
 int
-ACE_XtReactor::cancel_timer (long timer_id,
-                             void const **arg,
-                             int dont_call_handle_close)
+ACE_XtReactor::cancel_timer (long timer_id, void const **arg, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_XtReactor::cancel_timer");
 
-  if (ACE_Select_Reactor::cancel_timer (timer_id,
-                                        arg,
-                                        dont_call_handle_close) == -1)
+  if (ACE_Select_Reactor::cancel_timer (timer_id, arg, dont_call_handle_close) == -1)
     {
       return -1;
     }

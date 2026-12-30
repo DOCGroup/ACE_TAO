@@ -27,7 +27,7 @@ public:
   HostProcess *find_host (Endpoint const &endpoint, bool server);
   void reconcile ();
 
-  static bool set_tao_version (ACE_TCHAR *str);
+  static bool set_tao_version (ACE_TCHAR const *str);
   static long tao_version ();
   static void alternate_address (char const *string);
   static bool is_equivalent (ACE_CString const &primary,
@@ -37,8 +37,8 @@ public:
   void make_dir (char const * ,bool );
   void outfile (char const * );
 
-  bool has_dir ();
-  bool has_outfile ();
+  bool has_dir () const;
+  bool has_outfile () const;
 
   void dump ();
   ostream * stream_for (ostream *old,

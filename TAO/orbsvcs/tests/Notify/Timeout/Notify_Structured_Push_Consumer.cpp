@@ -71,7 +71,7 @@ Notify_Structured_Push_Consumer::push_structured_event (
 
   if (this->count_ >= this->expected_)
   {
-    ACE_DEBUG ((LM_DEBUG, "\nConsumer received %u events.\n", count_));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer received %u events.\n", this->count_));
     this->client_.consumer_done (this);
   }
   ACE_OS::sleep (sl);

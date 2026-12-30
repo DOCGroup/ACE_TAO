@@ -271,9 +271,7 @@ public:
     tmp.length_ = rhs.length_;
     if (rhs.mb_ == nullptr)
       {
-        ACE_OS::memcpy (tmp.buffer_,
-                        rhs.buffer_,
-                        rhs.length_);
+        ACE_OS::memcpy (tmp.buffer_, rhs.buffer_, rhs.length_);
       }
     else
       {

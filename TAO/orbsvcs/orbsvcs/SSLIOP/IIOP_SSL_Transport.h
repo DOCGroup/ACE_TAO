@@ -51,7 +51,7 @@ namespace TAO
   public:
     IIOP_SSL_Transport (IIOP_SSL_Connection_Handler *handler,
                         TAO_ORB_Core *orb_core);
-    ~IIOP_SSL_Transport () override;
+    ~IIOP_SSL_Transport () override = default;
 
     /** @name Overridden Template Methods
      *

@@ -121,8 +121,7 @@ public:
   using difference_type = typename container_type::difference_type;
   /// @}
 
-  ACE_Unbounded_Set_Ex_Const_Iterator (ACE_Unbounded_Set_Ex<T, C> const &s,
-                                       bool end = false);
+  ACE_Unbounded_Set_Ex_Const_Iterator (ACE_Unbounded_Set_Ex<T, C> const &s, bool end = false);
 
   /// @name Iteration methods
   /// @{

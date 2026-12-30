@@ -87,9 +87,9 @@ TAO_DTP_POA_Strategy::poa_activated_event_i (TAO_ORB_Core& orb_core)
           if (!config_repo->find (this->dynamic_tp_config_name_, config_entry))
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy - ")
-                          ACE_TEXT ("warning: config not found...using ")
-                          ACE_TEXT ("defaults!\n")));
+                         ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy - ")
+                         ACE_TEXT ("warning: config not found...using ")
+                         ACE_TEXT ("defaults!\n")));
             }
           this->set_dtp_config (config_entry);
           //this->dtp_task_.set_init_pool_threads(config_entry.init_threads_);
@@ -122,8 +122,7 @@ TAO_DTP_POA_Strategy::dispatch_remote_request_i
                               char const *                    operation,
                               PortableServer::Servant         servant)
 {
-  TAO::CSD::TP_Servant_State::HandleType const servant_state =
-                        this->get_servant_state (servant);
+  TAO::CSD::TP_Servant_State::HandleType const servant_state = this->get_servant_state (servant);
 
   // Handle the one ways that are SYNC_WITH_SERVER and not collocated.
   // before queuing the request and thus avoid delaying the client.
@@ -171,8 +170,7 @@ TAO_DTP_POA_Strategy::dispatch_collocated_request_i
                               char const *                    operation,
                               PortableServer::Servant         servant)
 {
-  TAO::CSD::TP_Servant_State::HandleType const servant_state =
-                        this->get_servant_state (servant);
+  TAO::CSD::TP_Servant_State::HandleType const servant_state = this->get_servant_state (servant);
 
   bool const is_sync_with_server = server_request.sync_with_server ();
   bool const is_synchronous = server_request.response_expected ();
@@ -321,7 +319,7 @@ TAO_DTP_POA_Strategy::get_servant_state (PortableServer::Servant servant)
 }
 
 void
-TAO_DTP_POA_Strategy::set_dtp_config (TAO_DTP_Definition &tp_config)
+TAO_DTP_POA_Strategy::set_dtp_config (TAO_DTP_Definition const &tp_config)
 {
   if (tp_config.min_threads_ <= 0)
     {

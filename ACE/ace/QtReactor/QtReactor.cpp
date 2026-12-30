@@ -18,7 +18,7 @@ ACE_QtReactor::ACE_QtReactor (QApplication *qapp,
     qapp_(qapp),
     qtime_ (0)
 {
-    reopen_notification_pipe();
+  this->reopen_notification_pipe ();
 }
 
 // Must be called with lock held
@@ -38,7 +38,7 @@ ACE_QtReactor::ACE_QtReactor (size_t size,
     qtime_ (0)
 
 {
-    reopen_notification_pipe();
+  this->reopen_notification_pipe ();
 }
 
 void ACE_QtReactor::reopen_notification_pipe ()
@@ -55,7 +55,7 @@ void ACE_QtReactor::reopen_notification_pipe ()
   // notification handler in the constructor of the QtReactor.
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
-    if ( initialized_ )
+  if (this->initialized_)
     {
       this->notify_handler_->close ();
 
@@ -111,7 +111,7 @@ void
 ACE_QtReactor::qapplication (QApplication *qapp)
 {
   // reparent QSocketNotifiers and QTimer
-  qapp_ = qapp ;
+  this->qapp_ = qapp;
 }
 
 void
@@ -439,16 +439,14 @@ ACE_QtReactor::destroy_notifiers_for_handle (ACE_HANDLE handle)
   if ((this->read_notifier_.find (handle,
                                   qsock_notifier) != -1))
     {
-      this->read_notifier_.unbind (handle,
-                                   qsock_notifier);
+      this->read_notifier_.unbind (handle, qsock_notifier);
       delete qsock_notifier;
     }
 
   if ((this->write_notifier_.find (handle,
                                    qsock_notifier) != -1))
     {
-      this->write_notifier_.unbind (handle,
-                                    qsock_notifier);
+      this->write_notifier_.unbind (handle, qsock_notifier);
       delete qsock_notifier;
     }
 
@@ -456,8 +454,7 @@ ACE_QtReactor::destroy_notifiers_for_handle (ACE_HANDLE handle)
   if ((this->exception_notifier_.find (handle,
                                        qsock_notifier) != -1))
     {
-      this->exception_notifier_.unbind (handle,
-                                        qsock_notifier);
+      this->exception_notifier_.unbind (handle, qsock_notifier);
       delete qsock_notifier;
     }
 }
@@ -487,9 +484,7 @@ ACE_QtReactor::register_handler_i (ACE_HANDLE handle, ACE_Event_Handler *handler
 }
 
 int
-ACE_QtReactor::register_handler_i (ACE_Handle_Set const &handles,
-                                   ACE_Event_Handler *handler,
-                                   ACE_Reactor_Mask mask)
+ACE_QtReactor::register_handler_i (ACE_Handle_Set const &handles, ACE_Event_Handler *handler, ACE_Reactor_Mask mask)
 {
   return ACE_Select_Reactor::register_handler_i (handles,
                                                  handler,
@@ -533,8 +528,7 @@ ACE_QtReactor::reset_timeout ()
 
   if (max_wait_time)
   {
-    ACE_NEW (this->qtime_,
-             QTimer);
+    ACE_NEW (this->qtime_, QTimer);
 
     QObject::connect (qtime_,
                       SIGNAL (timeout ()),
@@ -542,10 +536,10 @@ ACE_QtReactor::reset_timeout ()
                       SLOT (timeout_event ()));
 
 #if QT_VERSION >= 0x040000
-    qtime_->setSingleShot (1);
-    qtime_->start(max_wait_time->msec());
+      this->qtime_->setSingleShot (true);
+      this->qtime_->start (max_wait_time->msec ());
 #else
-    qtime_->start(max_wait_time->msec(), 1);
+      this->qtime_->start (max_wait_time->msec (), true);
 #endif
     }
 }
@@ -557,10 +551,7 @@ ACE_QtReactor::schedule_timer (ACE_Event_Handler *handler,
                                ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_QtReactor::schedule_timer");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token,
-                            ace_mon,
-                            this->token_,
-                            -1));
+  ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
 
   long result;
   if ((result = ACE_Select_Reactor::schedule_timer(handler,
@@ -578,13 +569,11 @@ ACE_QtReactor::schedule_timer (ACE_Event_Handler *handler,
 }
 
 int
-ACE_QtReactor::cancel_timer (ACE_Event_Handler *handler,
-                             int dont_call_handle_close)
+ACE_QtReactor::cancel_timer (ACE_Event_Handler *handler, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_QtReactor::cancel_timer");
 
-  if (ACE_Select_Reactor::cancel_timer (handler,
-                                        dont_call_handle_close) == -1)
+  if (ACE_Select_Reactor::cancel_timer (handler, dont_call_handle_close) == -1)
     {
       return -1;
     }
@@ -653,9 +642,7 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
 
 // mbrudka: who needs wait_for_multiple_events? It seems it's cargo load now!
 int
-ACE_QtReactor::wait_for_multiple_events (
-  ACE_Select_Reactor_Handle_Set &handle_set,
-  ACE_Time_Value *max_wait_time)
+ACE_QtReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_set, ACE_Time_Value *max_wait_time)
 {
   ACE_TRACE ("ACE_QtReactor::wait_for_multiple_events");
 
@@ -668,9 +655,7 @@ ACE_QtReactor::wait_for_multiple_events (
     handle_set.wr_mask_ = this->wait_set_.wr_mask_;
     handle_set.ex_mask_ = this->wait_set_.ex_mask_;
 
-    nfound = QtWaitForMultipleEvents (width,
-                                      handle_set,
-                                      max_wait_time);
+    nfound = QtWaitForMultipleEvents (width, handle_set, max_wait_time);
   } while (nfound == -1 && this->handle_error () > 0);
 
   if (nfound > 0)

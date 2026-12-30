@@ -52,9 +52,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                            "K_%05d_%05d",
                            (int) ACE_OS::getpid (),
                            l);
-          ACE_OS::sprintf (val,
-                           "Val%05d",
-                           l);
+          ACE_OS::sprintf (val, "Val%05d", l);
           i = ns_ptr->bind (key,
                             val,
                             type);

@@ -14,7 +14,7 @@
 class Monitor_Checker : public ACE_Task_Base
 {
 private:
-  void *addr_;
+  void const * const addr_;
 
 public:
   Monitor_Checker (void *addr)

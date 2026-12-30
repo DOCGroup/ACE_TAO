@@ -58,13 +58,10 @@ protected:
   PortableServer::POA_ptr _default_POA () override;
 
   // = NotifyPublish method
-  void offer_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const& removed) override;
+  void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
   // = StructuredPushSupplier methods
-  void push_structured_event (
-        CosNotification::StructuredEvent const & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 
   void disconnect_structured_push_consumer () override;
 

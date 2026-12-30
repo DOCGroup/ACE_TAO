@@ -73,9 +73,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       StructuredEventConsumer_i  servant (orb);
 
-      PortableServer::ObjectId_var objectId = poa->activate_object (std::addressof (servant));
+      PortableServer::ObjectId_var const object_id = poa->activate_object (std::addressof (servant));
 
-      CORBA::Object_var consumer_obj = poa->id_to_reference (objectId.in ());
+      CORBA::Object_var consumer_obj = poa->id_to_reference (object_id.in ());
 
       CosNotifyComm::StructuredPushConsumer_var const consumer =
         CosNotifyComm::StructuredPushConsumer::_narrow (consumer_obj.in ());
@@ -84,13 +84,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CosNotifyChannelAdmin::ProxySupplier_var const proxy_supplier =
         consumer_admin->obtain_notification_push_supplier (
-                                  CosNotifyChannelAdmin::STRUCTURED_EVENT,
-                                  consumeradmin_proxy_id);
+          CosNotifyChannelAdmin::STRUCTURED_EVENT, consumeradmin_proxy_id);
 
       supplier_proxy = CosNotifyChannelAdmin::StructuredProxyPushSupplier::
-        _narrow(proxy_supplier.in());
+        _narrow(
+        proxy_supplier.in ());
 
-      supplier_proxy->connect_structured_push_consumer(consumer.in());
+      supplier_proxy->connect_structured_push_consumer(consumer.in ());
 
 
 
@@ -111,7 +111,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 
       PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
-
       poa_manager->activate ();
 
       ACE_Time_Value run_time (12);
@@ -151,7 +150,7 @@ printf("in consumerStop\n");
       return 1;
     }
 
-   orb->shutdown(0);
+   orb->shutdown(false);
    return 0;
 }
 

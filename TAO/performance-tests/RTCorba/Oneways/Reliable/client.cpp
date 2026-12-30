@@ -356,13 +356,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
         buffering_queue_size = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
-      case 'w':
-        work = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
+        case 'w':
+          work = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
 
-      case 'x':
-        shutdown_server = 1;
-        break;
+        case 'x':
+          shutdown_server = 1;
+          break;
 
       case '?':
       default:
@@ -373,17 +373,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
   if (error)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "usage:  %s "
-                         "-k <ior> "
-                         "-s <payload size> "
-                         "-p <payload based test> "
-                         "-i <# of iterations> "
-                         "-t <none|transport|server|target|twoway> "
-                         "-l <orb|thread|object> "
-                         "-m <message count> "
-                         "-w <# of server loops> "
-                         "-x shutdown server "
-                         "\n",
+                       "usage:  %s "
+                       "-k <ior> "
+                       "-s <payload size> "
+                       "-p <payload based test> "
+                       "-i <# of iterations> "
+                       "-t <none|transport|server|target|twoway> "
+                       "-l <orb|thread|object> "
+                       "-m <message count> "
+                       "-w <# of server loops> "
+                       "-x shutdown server "
+                       "\n",
                          argv [0]),
                         -1);
     }

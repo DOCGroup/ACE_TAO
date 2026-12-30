@@ -35,7 +35,7 @@ namespace CosNotifyCommImpl
     void offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
     {};
 
-    bool received_events ()
+    bool received_events () const
     {
       return this->received_;
     };

@@ -38,6 +38,7 @@ static char const usage [] =
 
 static int received {};
 
+
 int
 Demo_Consumer::open_consumer (RtecEventChannelAdmin::EventChannel_ptr ec,
                               char const *my_name)

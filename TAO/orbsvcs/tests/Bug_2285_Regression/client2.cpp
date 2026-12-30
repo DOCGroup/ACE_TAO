@@ -73,16 +73,13 @@ make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
   TAO_FT_IOGR_Property iogr_prop (ft_tag_component);
 
   // Set the property
-  CORBA::Boolean retval = iorm->set_property (&iogr_prop,
-                                              new_ref.in ());
+  CORBA::Boolean retval = iorm->set_property (&iogr_prop, new_ref.in ());
 
   // Set the primary
   // See we are setting the second ior as the primary
   if (retval != 0)
     {
-      retval = iorm->set_primary (&iogr_prop,
-                                  refs[0].in (),
-                                  new_ref.in ());
+      retval = iorm->set_primary (&iogr_prop, refs[0].in (), new_ref.in ());
     }
 
   return new_ref._retn ();
@@ -103,8 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Get a ref to the IORManipulation object
       CORBA::Object_var IORM =
-        orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                         nullptr);
+        orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
       // Narrow
       iorm =
@@ -125,13 +121,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           CORBA::Object_var const tmp = orb->string_to_object(ior);
 
-          servers[i] =
-            Test::Hello::_narrow (tmp.in ());
+          servers[i] = Test::Hello::_narrow (tmp.in ());
 
           if (CORBA::is_nil (servers[i].in ()))
             {
               ACE_ERROR_RETURN ((LM_DEBUG,
-                                  "Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n",
+                                  ACE_TEXT ("Test failed - Not regression - Unexpected Nil Test::Hello reference "
+                                            "<%s>\n"),
                                   ior),
                                   1);
             }
@@ -148,12 +144,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           last_server = hello_iogr->drop_down_dead ();
           // If the call 'succeeds' the server has identified a regression.
           result = 1;
-          ACE_DEBUG ((LM_ERROR, "Error: REGRESSION identified by server %u. Test Failed !!\n", last_server));
+          ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Error: REGRESSION identified by server %u. Test Failed !!\n"), last_server));
         }
       catch (CORBA::COMM_FAILURE const &)
         {
           // We can't use the word exception for fear of upsetting the build log parser
-          ACE_DEBUG ((LM_DEBUG, "Client caught one of those things that is normally used to indicate a problem ("
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("Client caught one of those things that is normally used to indicate a problem (")
                       "although it doesn't in this case) and which we cannot name because the autobuild "
                       "script will think we have a problem if we do mention the word. No problem !\n"));
         }
@@ -181,11 +178,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (result)
     {
-      ACE_DEBUG ((LM_ERROR, "Error: REGRESSION identified!!!\n"));
+      ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Error: REGRESSION identified!!!\n")));
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "Test passed !!!\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Test passed !!!\n")));
     }
   return result;
 }

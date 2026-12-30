@@ -30,7 +30,7 @@ namespace ACE
     {
     public:
       Environment (ACE_Configuration *config = nullptr,
-                   int using_registry = 0,
+                   bool using_registry = false,
                    ACE_TCHAR const* persistent_file = nullptr);
       ~Environment ();
       Environment (Environment const&) = delete;
@@ -77,7 +77,7 @@ namespace ACE
 
     private:
       /// Open config, set sections etc
-      int initialize (int use_registry, ACE_TCHAR const* persistent_file);
+      int initialize (bool use_registry, ACE_TCHAR const* persistent_file);
 
       /// Open an ACE_Configuration of the appropriate type.
       int open_registry_config ();

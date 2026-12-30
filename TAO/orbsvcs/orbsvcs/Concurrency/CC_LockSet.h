@@ -101,7 +101,7 @@ public:
   /// @name Debugging methods
   /// @{
   /// Dump the state of the object to stdout
-  void dump ();
+  void dump () const;
 
   /// @}
 private:
@@ -114,7 +114,7 @@ private:
   void Init ();
 
   /// Returns true if the held lock and the requested lock are compatible
-  CORBA::Boolean compatible (CC_LockModeEnum mr);
+  CORBA::Boolean compatible (CC_LockModeEnum mr) const;
 
   /// The _i functions below ensure atomic access to the lock set state.
   /// They acquire a thread lock to maintain consistency. Their return

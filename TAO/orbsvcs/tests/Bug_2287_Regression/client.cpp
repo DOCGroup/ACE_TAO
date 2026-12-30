@@ -54,7 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n",
+                             ACE_TEXT ("Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n"),
                              ior),
                             1);
         }
@@ -65,13 +65,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           hello->throw_location_forward ();
 
-          ACE_DEBUG ((LM_ERROR, "REGRESSION - Test has failed !!!\n"));
+          ACE_DEBUG ((LM_ERROR, ACE_TEXT ("REGRESSION - Test has failed !!!\n")));
           result = 1;
         }
       catch (CORBA::TRANSIENT const& my_ex)
         {
           ACE_UNUSED_ARG (my_ex);
-          ACE_DEBUG ((LM_DEBUG, "Client catches a TRANSIENT, as expected. No problem !\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client catches a TRANSIENT, as expected. No problem !\n")));
         }
 
       hello->shutdown ();
@@ -87,11 +87,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (result)
     {
-      ACE_DEBUG ((LM_ERROR, "Error: REGRESSION identified!!!\n"));
+      ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Error: REGRESSION identified!!!\n")));
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "Test passed !!!\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Test passed !!!\n")));
     }
   return result;
 }

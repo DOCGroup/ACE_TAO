@@ -20,9 +20,9 @@ public:
     ACE_FILE_IO *file = 0;
     if (connector.connect (*file, dest) == -1)
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("create file")),
-                        0);
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("create file")),
+                          0);
 
     // Convert audio data to printable text
 
@@ -35,9 +35,9 @@ public:
     ACE_FILE_IO *file = 0;
     if (connector.connect (*file, dest) == -1)
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("create file")),
-                        0);
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("create file")),
+                          0);
 
     // Extract audio data from video file and convert to printable text
     return file;

@@ -175,15 +175,15 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
           return -1;
         }
 
-      sh = nullptr;
+          sh = nullptr;
 
-      // Cycle it once again..
-    }
-    else if ((state_result == -1) && (errno == ETIME))
-    {
-      // Found!!!
-      // Set the flag
-      found = 1;
+          // Cycle it once again..
+        }
+      else if ((state_result == -1) && (errno == ETIME))
+        {
+          // Found!!!
+          // Set the flag
+          found = 1;
 
           // Tell the <svc_handler> that it should prepare itself for
           // being recycled.
@@ -626,7 +626,7 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
       sh = entry->int_id_.first ();
 
       // Is the connection clean?
-      int state_result= ACE::handle_ready (sh->peer ().get_handle (),
+      int const state_result= ACE::handle_ready (sh->peer ().get_handle (),
                                            &ACE_Time_Value::zero,
                                            true, // read ready
                                            false, // write ready
@@ -690,8 +690,10 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
 
       // Check limit again.
       if (this->connection_cache_.current_size () >= this->max_size_)
-        // still too much!
-        return -1;
+        {
+          // still too much!
+          return -1;
+        }
 
       // OK, we have room now...
     }

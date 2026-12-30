@@ -61,7 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n",
+                             ACE_TEXT ("Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n"),
                              ior),
                             1);
         }
@@ -76,7 +76,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          ACE_DEBUG ((LM_DEBUG, "Request made on a plain IOR has no FT_REQUEST service context. This is OK.\n" ));
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("Request made on a plain IOR has no FT_REQUEST service context. This is OK.\n") ));
         }
 
       // Now repeat the test (for the converse result) with an IOGR
@@ -89,7 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n",
+                             ACE_TEXT ("Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n"),
                              iogr),
                             1);
         }
@@ -99,12 +100,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (! hello->has_ft_request_service_context ())
         {
-          ACE_DEBUG ((LM_ERROR, "ERROR - REGRESSION - Request made on an IOGR has no FT_REQUEST service context.\n" ));
+          ACE_DEBUG ((LM_ERROR,
+                      ACE_TEXT ("ERROR - REGRESSION - Request made on an IOGR has no FT_REQUEST service context.\n") ));
           result = 1;
         }
       else
         {
-          ACE_DEBUG ((LM_DEBUG, "Request made on an IOGR has a FT_REQUEST service context. This is OK.\n" ));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Request made on an IOGR has a FT_REQUEST service context. This is OK.\n") ));
         }
 
       hello->shutdown ();
@@ -120,11 +122,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (result)
     {
-      ACE_DEBUG ((LM_ERROR, "Error: REGRESSION identified!!!\n"));
+      ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Error: REGRESSION identified!!!\n")));
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "Test passed !!!\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Test passed !!!\n")));
     }
   return result;
 }

@@ -10,6 +10,7 @@ class Foo_i : public virtual POA_foo
 public:
   Foo_i &operator= (Foo_i const &) = delete;
   Foo_i &operator= (Foo_i &&) = delete;
+
   void check () override
   {
     ACE_DEBUG ((LM_DEBUG, "(%P|%t) checking\n"));
@@ -17,7 +18,7 @@ public:
 };
 
 int
-vc_check (foo_ptr ff, bool active = true)
+vc_check (foo_ptr ff, bool const active = true)
 {
   try
     {

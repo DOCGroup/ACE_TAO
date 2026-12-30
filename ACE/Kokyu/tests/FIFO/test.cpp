@@ -12,8 +12,8 @@ int parse_args (int argc, ACE_TCHAR *argv[]);
 class MyCommand : public Kokyu::Dispatch_Command
 {
 public:
-  MyCommand(int i)
-    :Kokyu::Dispatch_Command(1),id_(i)
+  explicit MyCommand (int i)
+    : Kokyu::Dispatch_Command (true), id_ (i)
   {
   }
   MyCommand (MyCommand const &) = delete;
@@ -42,9 +42,9 @@ int MyCommand::execute ()
       return 0;
     }
     ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("getprio failed")),
-                      -1);
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("getprio failed")),
+                        -1);
   }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -81,10 +81,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv)
   attrs.sched_policy (sched_policy);
 
   hi_prio = ACE_Sched_Params::priority_max (sched_policy);
-  me_prio = ACE_Sched_Params::previous_priority (sched_policy,
-                                                 hi_prio);
-  lo_prio = ACE_Sched_Params::previous_priority (sched_policy,
-                                                 me_prio);
+  me_prio = ACE_Sched_Params::previous_priority (sched_policy, hi_prio);
+  lo_prio = ACE_Sched_Params::previous_priority (sched_policy, me_prio);
 
   config_info[0].preemption_priority_ = 1;
   config_info[0].thread_priority_ = hi_prio;
@@ -111,15 +109,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv)
   Kokyu::QoSDescriptor qos1 {}, qos2 {}, qos3 {};
 
   qos1.preemption_priority_ = 2;
-  ACE_DEBUG ((LM_DEBUG, "Priority of command1 is %d\n",
+  ACE_DEBUG ((LM_DEBUG, "Priority of command1 is %Ld\n",
               qos1.preemption_priority_));
 
   qos2.preemption_priority_ = 3;
-  ACE_DEBUG ((LM_DEBUG, "Priority of command2 is %d\n",
+  ACE_DEBUG ((LM_DEBUG, "Priority of command2 is %Ld\n",
               qos2.preemption_priority_));
 
   qos3.preemption_priority_ = 1;
-  ACE_DEBUG ((LM_DEBUG, "Priority of command3 is %d\n",
+  ACE_DEBUG ((LM_DEBUG, "Priority of command3 is %Ld\n",
               qos3.preemption_priority_));
 
   if (disp->dispatch (&cmd1, qos1) == -1 ||

@@ -18,7 +18,7 @@ class Options
 {
 public:
   Options ();
-  ~Options ();
+  ~Options () = default;
   Options (Options const &) = delete;
   Options (Options &&) = delete;
   Options &operator= (Options const &) = delete;
@@ -29,40 +29,40 @@ public:
   void   start_timer ();
 
   void   thr_count (size_t count);
-  size_t thr_count ();
+  size_t thr_count () const;
 
   void   initial_queue_length (size_t length);
-  size_t initial_queue_length ();
+  size_t initial_queue_length () const;
 
   void   high_water_mark (size_t size);
-  size_t high_water_mark ();
+  size_t high_water_mark () const;
 
   void   low_water_mark (size_t size);
-  size_t low_water_mark ();
+  size_t low_water_mark () const;
 
   void   message_size (size_t size);
-  size_t message_size ();
+  size_t message_size () const;
 
   void   iterations (size_t n);
-  size_t iterations ();
+  size_t iterations () const;
 
   void   t_flags (long flag);
-  long   t_flags ();
+  long   t_flags () const;
 
   void   supplier_port (ACE_TCHAR const *port);
-  ACE_TCHAR const  *supplier_port ();
+  ACE_TCHAR const  *supplier_port () const;
 
   void   consumer_port (ACE_TCHAR const *port);
-  ACE_TCHAR const  *consumer_port ();
+  ACE_TCHAR const  *consumer_port () const;
 
   void   supplier_file (ACE_TCHAR const *file);
-  ACE_TCHAR const  *supplier_file ();
+  ACE_TCHAR const  *supplier_file () const;
 
   void   consumer_file (ACE_TCHAR const *file);
-  ACE_TCHAR const  *consumer_file ();
+  ACE_TCHAR const  *consumer_file () const;
 
-  int    debug ();
-  int    verbose ();
+  bool debug () const;
+  bool verbose () const;
 
   void   print_results ();
 

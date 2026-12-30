@@ -219,8 +219,7 @@ DT_Creator::register_synch_obj ()
         "Synch Name %C\n\n",
         synch_name.c_str ()));
 
-  ACE_NEW (synch_,
-     Synch_i);
+  ACE_NEW (synch_, Synch_i);
 
   Synch_var synch = synch_->_this ();
 
@@ -232,11 +231,9 @@ DT_Creator::register_synch_obj ()
 int
 DT_Creator::activate_root_poa ()
 {
-  CORBA::Object_var object =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var object = this->orb_->resolve_initial_references ("RootPOA");
 
-  PortableServer::POA_var root_poa =
-    PortableServer::POA::_narrow (object.in ());
+  PortableServer::POA_var root_poa = PortableServer::POA::_narrow (object.in ());
 
   PortableServer::POAManager_var poa_manager =
     root_poa->the_POAManager ();
@@ -264,8 +261,7 @@ DT_Creator::activate_poa_list ()
 
       object = this->orb_->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var root_poa = PortableServer::POA::_narrow (object.in ());
 
       for (int i = 0; i < poa_count_; ++i)
         {
@@ -313,11 +309,9 @@ DT_Creator::activate_job_list ()
 
       id = host_poa->activate_object (job);
 
-      CORBA::Object_var server =
-        host_poa->id_to_reference (id.in ());
+      CORBA::Object_var server = host_poa->id_to_reference (id.in ());
 
-      CORBA::String_var ior =
-        orb_->object_to_string (server.in ());
+      CORBA::String_var ior = orb_->object_to_string (server.in ());
 
       ACE_CString const &job_name = job->name ();
 
@@ -367,19 +361,17 @@ DT_Creator::activate_schedule ()
         CORBA::Policy_var policy =
     job->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
 
-        RTCORBA::PriorityModelPolicy_var priority_policy =
-    RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
+        RTCORBA::PriorityModelPolicy_var priority_policy = RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
         if (CORBA::is_nil (priority_policy.in ()))
           {
-            ACE_DEBUG ((LM_DEBUG,
-                  "ERROR: Priority Model Policy not exposed!\n"));
+      ACE_DEBUG ((LM_DEBUG,
+            "ERROR: Priority Model Policy not exposed!\n"));
           }
         else
     {
                   /*
-      RTCORBA::PriorityModel priority_model =
-        priority_policy->priority_model ();
+      RTCORBA::PriorityModel priority_model = priority_policy->priority_model ();
 
       if (priority_model == RTCORBA::CLIENT_PROPAGATED)
         ACE_DEBUG ((LM_DEBUG,
@@ -403,8 +395,7 @@ DT_Creator::activate_schedule ()
 int
 DT_Creator::resolve_naming_service ()
 {
-  CORBA::Object_var naming_obj =
-    this->orb_->resolve_initial_references ("NameService");
+  CORBA::Object_var naming_obj = this->orb_->resolve_initial_references ("NameService");
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
@@ -414,8 +405,7 @@ DT_Creator::resolve_naming_service ()
                         -1);
     }
 
-  this->naming_ =
-    CosNaming::NamingContextExt::_narrow (naming_obj.in ());
+  this->naming_ = CosNaming::NamingContextExt::_narrow (naming_obj.in ());
 
   return 0;
 }

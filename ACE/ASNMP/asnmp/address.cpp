@@ -539,9 +539,9 @@ int IpAddress::addr_to_friendly()
   in_addr ipAddr;
   long const result = ACE_OS::inet_addr(to_string());
   if (result == -1)
-    {
-      return -1;    // expected a dotted quad!
-    }
+  {
+    return -1;    // expected a dotted quad!
+  }
 
   ipAddr.s_addr = result;
 
@@ -570,8 +570,10 @@ int IpAddress::resolve_to_hostname(in_addr const& quad_addr, char *hostname)
   std::memset (&buffer, 0, sizeof (ACE_HOSTENT_DATA));
 
   // reverse lookup (requires in-addr.arpa to be setup in DNS
-  if (ACE_OS::gethostbyaddr_r(reinterpret_cast<char const *> (std::addressof (quad_addr.s_addr)), IPV4LEN,
-                          AF_INET, &lookupResult, buffer, &loc_errno)) {
+  if (ACE_OS::gethostbyaddr_r (
+        reinterpret_cast<char const *> (std::addressof (quad_addr.s_addr)),
+        IPV4LEN,
+        AF_INET, &lookupResult, buffer, &loc_errno)) {
     // verify right type of record
     if (lookupResult.h_addrtype == AF_INET &&
         lookupResult.h_length == IPV4LEN) {
@@ -603,9 +605,9 @@ int IpAddress::resolve_to_address(char const *hostname, in_addr& quad_addr)
         return 0;
      }
     else
-      {
-        return -1;  // wrong address size
-      }
+    {
+      return -1;  // wrong address size
+    }
    }
    return loc_errno;
 }
@@ -691,7 +693,7 @@ int Address_Iter::valid() const
   return (valid_ == 1);
 }
 
-int Address_Iter::how_many_addresses()
+int Address_Iter::how_many_addresses() const
 {
   return count_;
 }
@@ -724,9 +726,9 @@ int Address_Iter::query_dns (char const *hostname)
       return 0;
     }
     else
-      {
-        return -1;  // wrong address size
-      }
+    {
+      return -1;  // wrong address size
+    }
   }
   return loc_errno;
 }
@@ -885,10 +887,11 @@ int UdpAddress::parse_address( char const *inaddr)
     {
       std::strcpy (buffer, inaddr);
     }
-  else {
-    valid_flag = 0;
-    return 0;
-  }
+  else
+    {
+      valid_flag = 0;
+      return 0;
+    }
   // look for port info @ the end of the string
   // port can be delineated by a ':' or a '/'
   // if neither are present then just treat it
@@ -932,9 +935,9 @@ unsigned short UdpAddress::get_port() const
     return ntohs(port_nbo);
   }
   else
-    {
-      return 0;                   // don't use uninitialized memory
-    }
+  {
+    return 0;                   // don't use uninitialized memory
+  }
 }
 
 addr_type UdpAddress::get_type() const
@@ -1021,9 +1024,9 @@ NetbiosAddress::NetbiosAddress( char const *inaddr,  nb_service svc)
 int NetbiosAddress::parse_address(char const *address)
 {
   if (std::strlen (address) > NETBIOSLEN)
-    {
-      return 0; // invalid
-    }
+  {
+    return 0; // invalid
+  }
 
   if (ACE_OS::strncmp(address, "IBM", 3) == 0)
      return 0;   // invalid
@@ -1380,13 +1383,13 @@ int IpxAddress::parse_address( char const *inaddr)
   str1= ( unsigned char *) temp;
 
   // check len of the network portion
-  if ( std::strlen(reinterpret_cast<char const *> (str1)) != 8)
+  if (std::strlen (reinterpret_cast<char const *> (str1)) != 8)
   {
     return 0;
   }
 
   // check len of mac portion
-  if ( std::strlen( reinterpret_cast<char const *> (str2)) != 12)
+  if (std::strlen (reinterpret_cast<char const *> (str2)) != 12)
   {
     return 0;
   }
@@ -1395,38 +1398,46 @@ int IpxAddress::parse_address( char const *inaddr)
   // check out the net id
   tmp = str1;
   while( *tmp != 0)
-    if (((*tmp >= '0') && (*tmp <= '9'))||   // good 0-9
-        ((*tmp >= 'a') && (*tmp <= 'f')))    // or a-f
-      ++tmp;
-    else
-      {
-        return 0;
-      }
+    {
+      if (((*tmp >= '0') && (*tmp <= '9'))||   // good 0-9
+          ((*tmp >= 'a') && (*tmp <= 'f')))    // or a-f
+        {
+          ++tmp;
+        }
+      else
+        {
+          return 0;
+        }
+    }
 
   // check out the MAC address
   tmp = str2;
   while( *tmp != 0)
-    if (((*tmp >= '0') && (*tmp <= '9'))||   // good 0-9
-        ((*tmp >= 'a') && (*tmp <= 'f')))    // or a-f
-      ++tmp;
-    else
-      {
-        return 0;
-      }
+    {
+      if (((*tmp >= '0') && (*tmp <= '9'))||   // good 0-9
+          ((*tmp >= 'a') && (*tmp <= 'f')))    // or a-f
+        {
+          ++tmp;
+        }
+      else
+        {
+          return 0;
+        }
+    }
 
   // convert to target string
   tmp = str1;
   while ( *tmp != 0)
   {
-  if (( *tmp >= '0') && ( *tmp <= '9'))
-    {
-      *tmp = *tmp - (char unsigned )'0';
-    }
-  else
-    {
-      *tmp = *tmp - (char unsigned) 'a' + (char unsigned) 10;
-    }
-  ++tmp;
+    if (( *tmp >= '0') && ( *tmp <= '9'))
+      {
+        *tmp = *tmp - (char unsigned )'0';
+      }
+    else
+      {
+        *tmp = *tmp - (char unsigned) 'a' + (char unsigned) 10;
+      }
+    ++tmp;
   }
 
   // network id portion
@@ -1438,15 +1449,15 @@ int IpxAddress::parse_address( char const *inaddr)
   tmp = str2;
   while ( *tmp != 0)
   {
-  if (( *tmp >= '0') && ( *tmp <= '9'))
-    {
-      *tmp = *tmp - (char unsigned) '0';
-    }
-  else
-    {
-      *tmp = *tmp - (char unsigned) 'a'+ (char unsigned) 10;
-    }
-  ++tmp;
+    if (( *tmp >= '0') && ( *tmp <= '9'))
+      {
+        *tmp = *tmp - (char unsigned) '0';
+      }
+    else
+      {
+        *tmp = *tmp - (char unsigned) 'a'+ (char unsigned) 10;
+      }
+    ++tmp;
   }
 
   address_buffer[4] = (str2[0]*16)  + str2[1];
@@ -1742,9 +1753,9 @@ unsigned short IpxSockAddress::get_socket() const
     return ntohs(sock_nbo);
   }
   else
-    {
-      return 0; // don't use uninitialized memory
-    }
+  {
+    return 0; // don't use uninitialized memory
+  }
 }
 
 addr_type IpxSockAddress::get_type() const
@@ -1923,7 +1934,7 @@ int MacAddress::parse_address( char const *inaddr)
   temp[i] = 0;
 
   // convert to lower
-  for(z=0;z<std::strlen(temp);++z)
+  for(z=0;z<std::strlen (temp);++z)
     {
       temp[z] = ACE_OS::ace_tolower( temp[z]);
     }
@@ -1931,27 +1942,31 @@ int MacAddress::parse_address( char const *inaddr)
   // check out the MAC address
   tmp = ( unsigned char *) temp;
   while( *tmp != 0)
-    if (((*tmp >= '0') && (*tmp <= '9'))||   // good 0-9
-        ((*tmp >= 'a') && (*tmp <= 'f')))    // or a-f
-      ++tmp;
-    else
-      {
-        return 0;
-      }
+    {
+      if (((*tmp >= '0') && (*tmp <= '9'))||   // good 0-9
+          ((*tmp >= 'a') && (*tmp <= 'f')))    // or a-f
+        {
+          ++tmp;
+        }
+      else
+        {
+          return 0;
+        }
+    }
 
   // convert to target string
   tmp = (unsigned char *) temp;
   while ( *tmp != 0)
   {
-  if (( *tmp >= '0') && ( *tmp <= '9'))
-    {
-      *tmp = *tmp - (char unsigned )'0';
-    }
-  else
-    {
-      *tmp = *tmp - (char unsigned) 'a' + (char unsigned) 10;
-    }
-  ++tmp;
+    if (( *tmp >= '0') && ( *tmp <= '9'))
+      {
+        *tmp = *tmp - (char unsigned )'0';
+      }
+    else
+      {
+        *tmp = *tmp - (char unsigned) 'a' + (char unsigned) 10;
+      }
+    ++tmp;
   }
 
   address_buffer[0] =  (temp[0]*16) + temp[1];
@@ -2581,9 +2596,9 @@ void DecNetAddress::format_output()
 int DecNetAddress::parse_address( char const *address)
 {
  if (std::strlen (address) > DECNETLEN)
-   {
-     return 0; // invalid
-   }
+ {
+   return 0; // invalid
+ }
 
   std::memset (address_buffer, 0, DECNETLEN);
   std::memcpy (address_buffer, address, DECNETLEN);
@@ -2726,9 +2741,9 @@ void AppleTalkAddress::format_output()
 int AppleTalkAddress::parse_address( char const *address)
 {
  if (std::strlen (address) > APPLETKLEN)
-   {
-     return 0; // invalid
-   }
+ {
+   return 0; // invalid
+ }
 
   std::memset (address_buffer, 0, APPLETKLEN);
   std::memcpy (address_buffer, address, APPLETKLEN);

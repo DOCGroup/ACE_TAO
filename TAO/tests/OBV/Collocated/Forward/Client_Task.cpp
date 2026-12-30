@@ -180,19 +180,18 @@ Client_Task::svc ()
   return result;
 }
 
-int
+bool
 Client_Task::is_equal_tree (TreeController *tree1, TreeController *tree2)
 {
   return is_equal_node (tree1->root (), tree2->root ());
 }
 
-
-int
+bool
 Client_Task::is_equal_node (BaseNode *node1, BaseNode *node2)
 {
   int ret_val = 0;
   if (!(node1 || node2))
-    return 1;
+    return true;
   if (node1 && node2)
     {
       StringNode * const sn1 = StringNode::_downcast (node1);
@@ -204,14 +203,14 @@ Client_Task::is_equal_node (BaseNode *node1, BaseNode *node2)
         }
       if (!(sn1 || sn2))
       {
-        ret_val = 1;
+        ret_val = true;
       }
       return (ret_val &&
               is_equal_node (node1->left (), node2->left ()) &&
               is_equal_node (node1->right (), node2->right ()));
     }
 
-  return 0;
+  return false;
 }
 
 void
@@ -229,15 +228,15 @@ Client_Task::dump_node (BaseNode *bn, int indent)
   StringNode * const sn = StringNode::_downcast (bn);
   if (sn != nullptr)
   {
-    ACE_DEBUG ((LM_DEBUG, "%x <StringNode> %s\n",
-               bn,
-               sn->name ()));
+    ACE_DEBUG ((LM_DEBUG, "%@ <StringNode> %s\n",
+                  bn,
+                  sn->name ()));
   }
   else
   {
     ACE_DEBUG ((LM_DEBUG,
-                "%x <BaseNode>\n",
-                bn));
+                  "%@ <BaseNode>\n",
+                  bn));
   }
 
   dump_node (bn->left (), indent + 1);
@@ -248,12 +247,12 @@ void
 Client_Task::dump_tree (TreeController *tc)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) start tree dump <%x>\n",
+              "(%P|%t) start tree dump <%@>\n",
               tc));
 
   dump_node (tc->root (), 1);
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) end tree dump <%x>\n",
+              "(%P|%t) end tree dump <%@>\n",
               tc));
 }

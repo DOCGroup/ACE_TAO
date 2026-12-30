@@ -35,7 +35,7 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
   CORBA::Object_var obj = CORBA::Object::_nil();
   while ( CORBA::is_nil( obj.in() ) ) {
     try {
-      obj = root->resolve( name );
+      obj = root->resolve(name);
     } catch (CosNaming::NamingContext::NotFound const &) {
       // Sleep for a second and try again
       ACE_OS::sleep (1);

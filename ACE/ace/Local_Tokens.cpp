@@ -998,8 +998,10 @@ ACE_RW_Token::notify_new_owner (ACE_TPQ_Entry *old_owner)
   if (this->owner ()->proxy ()->type () == ACE_RW_Token::READER)
     {
       if (old_owner->proxy ()->type () == ACE_RW_Token::READER)
-        // the owners already know that they're owners
-        return;
+        {
+          // the owners already know that they're owners
+          return;
+        }
 
       // The current owner is a reader and the previous owner was a
       // writer, so notify all waiting readers up to the first writer.
@@ -1010,14 +1012,18 @@ ACE_RW_Token::notify_new_owner (ACE_TPQ_Entry *old_owner)
            iterator.advance ())
         {
           if (temp->proxy ()->type () == WRITER)
-            // We've gone through all the readers.
-            break;
+            {
+              // We've gone through all the readers.
+              break;
+            }
 
           temp->proxy ()->token_acquired (temp);
         }
     }
   else // writer
-    this->owner ()->proxy ()->token_acquired (this->owner ());
+    {
+      this->owner ()->proxy ()->token_acquired (this->owner ());
+    }
 }
 
 int
@@ -1055,8 +1061,10 @@ ACE_RW_Token::owners (OWNER_STACK &stack,
            iterator.advance ())
         {
           if (temp->proxy ()->type () == WRITER)
-            // We've gone through all the readers.
-            break;
+            {
+              // We've gone through all the readers.
+              break;
+            }
 
           stack.push (temp);
 
@@ -1229,9 +1237,11 @@ ACE_Token_Proxy::~ACE_Token_Proxy ()
   ACE_TRACE ("ACE_Token_Proxy::~ACE_Token_Proxy");
 
   if (token_ != nullptr)
-    // notify token manager that we are done with it so it can
-    // free it if necessary
-    ACE_Token_Manager::instance ()->release_token (token_);
+    {
+      // notify token manager that we are done with it so it can
+      // free it if necessary
+      ACE_Token_Manager::instance ()->release_token (token_);
+    }
 }
 
 int

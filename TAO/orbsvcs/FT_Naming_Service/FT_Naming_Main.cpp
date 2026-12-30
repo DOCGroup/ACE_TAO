@@ -10,7 +10,7 @@
 class Naming_Svc_Shutdown : public Shutdown_Functor
 {
 public:
-  Naming_Svc_Shutdown (TAO_FT_Naming_Service& ns);
+  Naming_Svc_Shutdown (TAO_FT_Naming_Service & ns);
 
   void operator() (int which_signal) override;
 private:
@@ -47,8 +47,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
   if (naming_service.init (argc, argv) == -1)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Failed to start the Naming Service.\n")),
-                        1);
+                             ACE_TEXT ("Failed to start the Naming Service.\n")),
+                            1);
     }
   try
     {

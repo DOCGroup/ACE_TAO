@@ -28,7 +28,7 @@ gen_wstring (CORBA::ULong max_length)
 }
 
 int
-verify_data (Foo::Bar *original, Foo::Bar const *extracted)
+verify_data (Foo::Bar const *const original, Foo::Bar const *const extracted)
 {
   if (!original || !extracted)
   {
@@ -70,7 +70,7 @@ verify_data (Foo::Bar *original, Foo::Bar const *extracted)
 }
 
 int
-test_codec (IOP::Codec_ptr codec)
+test_codec (IOP::Codec_ptr const codec)
 {
 
   // Test values to be placed in the test structure.

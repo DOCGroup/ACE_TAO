@@ -42,7 +42,7 @@ public:
   TAO_Endpoint_Acceptor_Filter &operator= (TAO_Endpoint_Acceptor_Filter const &) = delete;
   TAO_Endpoint_Acceptor_Filter (TAO_Endpoint_Acceptor_Filter &&) = delete;
   TAO_Endpoint_Acceptor_Filter &operator= (TAO_Endpoint_Acceptor_Filter &&) = delete;
-  TAO_Endpoint_Acceptor_Filter (EndpointPolicy::EndpointList const& eps);
+  TAO_Endpoint_Acceptor_Filter (EndpointPolicy::EndpointList const &eps);
 
   /// Populate @a mprofile with endpoints match the POAManager endpoint
   /// policy.

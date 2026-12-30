@@ -8,7 +8,7 @@ class Event_impl : public virtual OBV_Event,
                    public virtual CORBA::DefaultValueRefCountBase
 {
  public:
-  Event_impl ();
+  Event_impl () = default;
   Event_impl (CORBA::Long value);
   ~Event_impl () override = default;
   Event_impl (Event_impl const&) = delete;

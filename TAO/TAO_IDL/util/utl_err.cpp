@@ -289,7 +289,7 @@ idl_error_header (UTL_Error::ErrorCode c, long lineno, std::string const& filena
   long const line_number = lineno == -1 ? idl_global->lineno () : lineno;
   idl_global->err ()->last_error_lineno = line_number;
   ACE_ERROR ((LM_ERROR,
-              "Error - %C: \"%C\", line %d: %C",
+              "Error - %C: \"%C\", line %Ld: %C",
               idl_global->prog_name ().c_str (),
               filename.c_str (),
               line_number,
@@ -313,7 +313,7 @@ idl_warning_header (UTL_Error::ErrorCode c, long lineno, std::string const& file
   long const line_number = lineno == -1 ? idl_global->lineno () : lineno;
   idl_global->err ()->last_warning_lineno = lineno;
   ACE_ERROR ((LM_WARNING,
-              "Warning - %C: \"%C\", line %d: %C",
+              "Warning - %C: \"%C\", line %Ld: %C",
               idl_global->prog_name ().c_str (),
               filename.c_str (),
               line_number,
@@ -734,7 +734,7 @@ UTL_Error::syntax_error (IDL_GlobalData::ParseState ps)
                     idl_global->lineno (),
                     idl_global->filename ());
   ACE_ERROR ((LM_ERROR,
-              "%C\n",
+              ACE_TEXT ("%C\n"),
               message.c_str ()));
 
   // Better to bail here than to increment the error count and
@@ -748,7 +748,7 @@ UTL_Error::error0 (UTL_Error::ErrorCode c)
 {
   idl_error_header (c);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -759,7 +759,7 @@ UTL_Error::error1 (UTL_Error::ErrorCode c,
   ACE_ERROR ((LM_ERROR, " - "));
   d->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -773,7 +773,7 @@ UTL_Error::error2 (UTL_Error::ErrorCode c,
               ", "));
   d2->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -791,7 +791,7 @@ UTL_Error::error3 (UTL_Error::ErrorCode c,
               ", "));
   d3->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -811,7 +811,7 @@ UTL_Error::warning3 (UTL_Error::ErrorCode c,
                   ", "));
       d3->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
       ACE_ERROR ((LM_WARNING,
-                  "\n"));
+                  ACE_TEXT ("\n")));
     }
 }
 
@@ -839,7 +839,7 @@ UTL_Error::lookup_error (UTL_ScopedName *n)
   idl_error_header (EIDL_LOOKUP_ERROR);
   n->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -849,7 +849,7 @@ UTL_Error::lookup_warning (UTL_ScopedName *n)
     {
       idl_warning_header (EIDL_LOOKUP_ERROR);
       n->dump (*ACE_DEFAULT_LOG_STREAM);
-      ACE_ERROR ((LM_ERROR, "\n"));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("\n")));
     }
 }
 
@@ -859,7 +859,7 @@ UTL_Error::version_number_error (std::string const& n)
 {
   idl_error_header (EIDL_ILLEGAL_VERSION);
   ACE_ERROR ((LM_ERROR,
-              "%C\n",
+              ACE_TEXT ("%C\n"),
               n.c_str ()));
 }
 
@@ -868,7 +868,7 @@ UTL_Error::version_syntax_error (std::string const& msg)
 {
   idl_error_header (EIDL_ILLEGAL_VERSION);
   ACE_ERROR ((LM_ERROR,
-              "%C\n",
+              ACE_TEXT ("%C\n"),
               msg.c_str ()));
 }
 
@@ -878,7 +878,7 @@ UTL_Error::version_reset_error ()
 {
   idl_error_header (EIDL_VERSION_RESET);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report a reset of the id a second time to a different string.
@@ -912,7 +912,7 @@ UTL_Error::inheritance_fwd_error (UTL_ScopedName *n,
     }
 
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -925,7 +925,7 @@ UTL_Error::inheritance_error (UTL_ScopedName *n,
               " attempts to inherit from "));
   d->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report an attempt to support an interface which was only
@@ -942,7 +942,7 @@ UTL_Error::supports_fwd_error (UTL_ScopedName *n,
               " cannot support forward declared interface "));
   f->local_name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -955,7 +955,7 @@ UTL_Error::supports_error (UTL_ScopedName *n,
               " attempts to support "));
   d->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report illegal inheritance from non-abstract valuetype or interface.
@@ -971,7 +971,7 @@ UTL_Error::abstract_inheritance_error (UTL_ScopedName *v,
               " attempts to inherit from nonabstract type: "));
   i->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report illegal component or home support of local interface.
@@ -987,7 +987,7 @@ UTL_Error::unconstrained_interface_expected (UTL_ScopedName *c,
               " attempts to support a local interface: "));
   i->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -1004,7 +1004,7 @@ UTL_Error::concrete_supported_inheritance_error (UTL_ScopedName *v,
               " interface: "));
   i->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report an error while evaluating an expression.
@@ -1016,7 +1016,7 @@ UTL_Error::eval_error (AST_Expression *v)
                     v->file_name ());
   v->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report an error while evaluating an expression.
@@ -1026,7 +1026,7 @@ UTL_Error::incompatible_type_error (AST_Expression *v)
   idl_error_header (EIDL_INCOMPATIBLE_TYPE);
   v->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -1040,7 +1040,7 @@ UTL_Error::incompatible_disc_error (AST_Decl *d,
   (sn != nullptr
     ? sn->dump (*ACE_DEFAULT_LOG_STREAM)
     : e->dump (*ACE_DEFAULT_LOG_STREAM));
-  ACE_ERROR ((LM_ERROR, "\n"));
+  ACE_ERROR ((LM_ERROR, ACE_TEXT ("\n")));
 }
 
 // Report a situation where a constant was expected but we
@@ -1056,7 +1056,7 @@ UTL_Error::constant_expected (UTL_ScopedName *n,
               " bound to "));
   d->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -1065,7 +1065,7 @@ UTL_Error::interface_expected (AST_Decl *d)
   idl_error_header (EIDL_INTERFACE_EXPECTED);
   d->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -1074,7 +1074,7 @@ UTL_Error::template_module_expected (AST_Decl *d)
   idl_error_header (EIDL_TMPL_MODULE_EXPECTED);
   d->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report a situation where an value type was expected but we got
@@ -1086,7 +1086,7 @@ UTL_Error::valuetype_expected (AST_Decl *d)
   idl_error_header (EIDL_VALUETYPE_EXPECTED);
   d->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -1095,7 +1095,7 @@ UTL_Error::abstract_expected (AST_Decl *d)
   idl_error_header (EIDL_ABSTRACT_EXPECTED);
   d->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report a situation where an abstract type was expected but we got
@@ -1108,7 +1108,7 @@ UTL_Error::eventtype_expected (AST_Decl *d)
   idl_error_header (EIDL_EVENTTYPE_EXPECTED);
   d->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report a situation where an enumerator was expected but we
@@ -1126,7 +1126,7 @@ UTL_Error::enum_val_expected (AST_Union *u,
               union_name.c_str ()));
   l->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report a situation where an enumerator was received but we
@@ -1148,7 +1148,7 @@ UTL_Error::enum_val_lookup_failure (AST_Union *u,
               enum_name.c_str ()));
   n->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report clash between declared and referenced indentifiers.
@@ -1225,7 +1225,7 @@ UTL_Error::ambiguous (UTL_Scope *s,
               " vs. "));
   l->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report a forward declared struct or union which was never defined.
@@ -1235,7 +1235,7 @@ UTL_Error::fwd_decl_not_defined (AST_Type *d)
   idl_error_header (EIDL_DECL_NOT_DEFINED, d);
   d->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report lookup in undefined forward declared but undefined interface.
@@ -1251,7 +1251,7 @@ UTL_Error::fwd_decl_lookup (AST_Interface *d,
               " in undefined forward declared interface "));
   d->local_name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 // Report a redefinition inside its own scope.
@@ -1265,7 +1265,7 @@ UTL_Error::redefinition_in_scope (AST_Decl *d,
               ", "));
   s->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -1283,14 +1283,14 @@ UTL_Error::not_a_type (AST_Decl *d)
     }
 
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
 UTL_Error::fixed_unsupported (AST_Fixed *d)
 {
   idl_error_header (EIDL_FIXED_UNSUPPORTED, d);
-  ACE_ERROR ((LM_ERROR, "\n"));
+  ACE_ERROR ((LM_ERROR, ACE_TEXT ("\n")));
 }
 
 void
@@ -1306,7 +1306,7 @@ UTL_Error::local_remote_mismatch (AST_Decl *l,
               " used in remote operation "));
   r->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   ACE_ERROR ((LM_ERROR,
-              "\n"));
+              ACE_TEXT ("\n")));
 }
 
 void
@@ -1314,7 +1314,7 @@ UTL_Error::illegal_primary_key (AST_Decl *d)
 {
   idl_error_header (EIDL_ILLEGAL_PRIMARY_KEY, d);
   d->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
-  ACE_ERROR ((LM_ERROR, "\n"));
+  ACE_ERROR ((LM_ERROR, ACE_TEXT ("\n")));
 }
 
 void
@@ -1323,7 +1323,7 @@ UTL_Error::duplicate_param_id (UTL_ScopedName *n)
   idl_error_header (EIDL_DUPLICATE_T_PARAM);
   ACE_ERROR ((LM_ERROR, " - "));
   n->dump (*ACE_DEFAULT_LOG_STREAM);
-  ACE_ERROR ((LM_ERROR, "\n"));
+  ACE_ERROR ((LM_ERROR, ACE_TEXT ("\n")));
 }
 
 void
@@ -1364,7 +1364,7 @@ UTL_Error::scope_masking_error (AST_Decl *masked,
     }
 
   ACE_ERROR ((LM_ERROR,
-              ACE_TEXT ("line %d but hidden by local \""),
+              ACE_TEXT ("line %Ld but hidden by local \""),
               masked->line ()));
 
   ACE_ERROR ((LM_ERROR,
@@ -1389,7 +1389,7 @@ UTL_Error::scope_masking_error (AST_Decl *masked,
     }
 
   ACE_ERROR ((LM_ERROR,
-              ACE_TEXT ("line %d ?\n"),
+              ACE_TEXT ("line %Ld ?\n"),
               masking->line ()));
 }
 
@@ -1406,14 +1406,14 @@ UTL_Error::anonymous_type_diagnostic ()
       if (idl_global->print_warnings ())
         {
           idl_warning_header (EIDL_ANONYMOUS_WARNING);
-          ACE_ERROR ((LM_WARNING, "\n"));
+          ACE_ERROR ((LM_WARNING, ACE_TEXT ("\n")));
         }
     }
   else
     {
       idl_error_header (idl_global->explicit_anon_type_diagnostic () ?
         EIDL_ANONYMOUS_EXPLICIT_ERROR : EIDL_ANONYMOUS_ERROR);
-      ACE_ERROR ((LM_ERROR, "\n"));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("\n")));
     }
 }
 
@@ -1423,7 +1423,7 @@ UTL_Error::template_scope_ref_not_aliased (AST_Decl *d)
   idl_error_header (EIDL_TEMPLATE_NOT_ALIASED, d);
   ACE_ERROR ((LM_ERROR, " - "));
   d->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
-  ACE_ERROR ((LM_ERROR, "\n"));
+  ACE_ERROR ((LM_ERROR, ACE_TEXT ("\n")));
 }
 
 void
@@ -1487,7 +1487,7 @@ UTL_Error::invalid_annotation_param_error (
   decl->name ()->dump (*ACE_DEFAULT_LOG_STREAM);
   if (!is_builtin)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT (" declared in \"%C\" on line %d"),
+      ACE_ERROR ((LM_ERROR, ACE_TEXT (" declared in \"%C\" on line %Ld"),
         filename.c_str (), get_lineno (decl)));
     }
   ACE_ERROR ((LM_ERROR, ACE_TEXT ("\n")));
@@ -1510,7 +1510,7 @@ UTL_Error::invalid_annotation_param_type (
   if (!is_builtin)
     {
       ACE_ERROR ((LM_ERROR,
-        ACE_TEXT (" declared in \"%C\" on line %d"),
+        ACE_TEXT (" declared in \"%C\" on line %Ld"),
         filename.c_str (), get_lineno (member)));
     }
   ACE_ERROR ((LM_ERROR, ACE_TEXT (" can not be set to ")));

@@ -36,10 +36,10 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
                 threadCnt = num;
               as.consume_arg ();
             }
-        else
-        {
-          as.ignore_arg ();
-        }
+          else
+          {
+            as.ignore_arg ();
+          }
         }
 
       if (failPrePostInit_ < 3)

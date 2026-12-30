@@ -17,11 +17,11 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
 
   this->hostname_ = ACE_TEXT ("www.cs.wustl.edu");
   this->uri_ = ACE_TEXT ("index.html");
-  this->recurse_ = 0;
-  this->debug_ = 0;
+  this->recurse_ = false;
+  this->debug_ = false;
   this->timeout_.sec (ACE_DEFAULT_TIMEOUT);
   this->url_filter_ = nullptr;
-  this->verbose_ = 0;
+  this->verbose_ = false;
   this->order_ = ACE_TEXT ("FIFO");
   this->port_no_ = ACE_DEFAULT_HTTP_PORT;
 
@@ -68,8 +68,8 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
           else
             {
               ACE_ERROR ((LM_ERROR,
-                          ACE_TEXT ("invalid URL %s\n"),
-                          getopt.opt_arg ()));
+                            ACE_TEXT ("invalid URL %s\n"),
+                            getopt.opt_arg ()));
             }
         }
         break;
@@ -86,10 +86,10 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         break;
       default:
         ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("usage: %n [-d] [-f filter] [-h hostname]")
-                    ACE_TEXT (" [-l handle-limit] [-r] [-t timeout] [-u URI]")
-                    ACE_TEXT (" [-v]\n%a"),
-                    1));
+                      ACE_TEXT ("usage: %n [-d] [-f filter] [-h hostname]")
+                      ACE_TEXT (" [-l handle-limit] [-r] [-t timeout] [-u URI]")
+                      ACE_TEXT (" [-v]\n%a"),
+                      1));
           /* NOTREACHED */
       }
 
@@ -102,7 +102,7 @@ Options::port_no () const
   return this->port_no_;
 }
 
-int
+bool
 Options::recurse () const
 {
   return this->recurse_;
@@ -114,13 +114,13 @@ Options::timeout () const
   return std::addressof (this->timeout_);
 }
 
-int
+bool
 Options::debug () const
 {
   return this->debug_;
 }
 
-int
+bool
 Options::verbose () const
 {
   return this->verbose_;
@@ -174,7 +174,7 @@ Options::visitor (URL_Visitor *v)
 }
 
 int
-Options::handle_limit ()
+Options::handle_limit () const
 {
   return this->handle_limit_;
 }

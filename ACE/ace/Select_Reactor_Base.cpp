@@ -578,7 +578,7 @@ ACE_Select_Reactor_Notify::dump () const
   ACE_TRACE ("ACE_Select_Reactor_Notify::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("select_reactor_ = %x"), this->select_reactor_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("select_reactor_ = %@"), this->select_reactor_));
   this->notification_pipe_.dump ();
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -858,7 +858,7 @@ ACE_Select_Reactor_Notify::dispatch_notify (ACE_Notification_Buffer &buffer)
         default:
           // Should we bail out if we get an invalid mask?
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("invalid mask = %d\n"),
+                      ACE_TEXT ("invalid mask = %Lu\n"),
                       buffer.mask_));
         }
 

@@ -40,8 +40,8 @@ public:
   trapapp &operator= (trapapp const &) = delete;
   trapapp &operator= (trapapp &&) = delete;
   trapapp (int argc, char **argv); // process command line args
-  int valid() const;             // verify transaction can proceed
-  int run();                     //  issue transaction
+  bool valid () const;            // verify transaction can proceed
+  int run ();                     // issue transaction
   static void usage ();           // operator help message
 
 private:
@@ -53,7 +53,7 @@ private:
   OctetStr community_;
   Snmp snmp_;
   UdpTarget target_;
-  int valid_;
+  bool valid_ {};
 };
 
 // main entry point
@@ -68,9 +68,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 1;
 }
 
-int trapapp::valid() const
+bool trapapp::valid () const
 {
- return valid_;
+  return this->valid_;
 }
 trapapp::trapapp(int argc, char *argv[]): valid_(0)
 {
@@ -78,7 +78,9 @@ trapapp::trapapp(int argc, char *argv[]): valid_(0)
    Oid ent {}, trap {}; // user specified values
 
    if (argc < 2) // hostname mandatory
-     return;
+     {
+       return;
+     }
 
    address_ = argv[argc - 1];
    if ( !address_.valid()) {
@@ -120,22 +122,22 @@ trapapp::trapapp(int argc, char *argv[]): valid_(0)
        pdu_.set_notify_enterprise (def_ent_oid);
      }
 
-  if (trap.valid ())
-    {
-      pdu_.set_notify_id (trap); // set the id of the trap
-    }
-  else
-    {
-      pdu_.set_notify_id (coldStart); // set the id of the trap
-    }
+   if (trap.valid ())
+     {
+       pdu_.set_notify_id (trap); // set the id of the trap
+     }
+   else
+     {
+       pdu_.set_notify_id (coldStart); // set the id of the trap
+     }
 
-  Oid const detail_oid ("1.3.6.1.4.1.11.2.16.2");
-  OctetStr const detail_value ("SNMP++ Trap Send Test");
-  Vb vb (detail_oid, detail_value);
-  pdu_ += vb;
+   Oid const detail_oid ("1.3.6.1.4.1.11.2.16.2");
+   OctetStr const detail_value ("SNMP++ Trap Send Test");
+   Vb vb (detail_oid, detail_value);
+   pdu_ += vb;
 
-  pdu_.get_notify_id (oid_); // store for later use
-  valid_ = 1;
+   pdu_.get_notify_id (oid_); // store for later use
+   this->valid_ = true;
 }
 
 void trapapp::usage ()

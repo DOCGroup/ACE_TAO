@@ -28,12 +28,12 @@ public:
   int close(u_long) override;
 
 private:
-  bool validate_connection ();
+  bool validate_connection () const;
 
-  CORBA::ORB_var orb_;
-  Foo_var foo_;
-  Callback_var callback_;
-  bool collocated_;
+  CORBA::ORB_var orb_ {};
+  Foo_var foo_ {};
+  Callback_var callback_ {};
+  bool const collocated_;
 };
 
 #endif

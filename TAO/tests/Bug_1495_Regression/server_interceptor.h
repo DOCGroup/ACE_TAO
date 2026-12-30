@@ -25,7 +25,7 @@ public:
   Echo_Server_Request_Interceptor ();
   // cotr.
 
-  Echo_Server_Request_Interceptor (CORBA::Object_ptr forward_location);
+  explicit Echo_Server_Request_Interceptor (CORBA::Object_ptr forward_location);
 
   ~Echo_Server_Request_Interceptor () override = default;
 

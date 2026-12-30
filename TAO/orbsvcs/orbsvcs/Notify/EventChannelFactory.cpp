@@ -373,9 +373,9 @@ TAO_Notify_EventChannelFactory::load_child (ACE_CString const &type, CORBA::Long
     if (DEBUG_LEVEL)
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
-          ACE_TEXT ("(%P|%t) EventChannelFactory reload channel %d\n")
-          , static_cast<int> (id)
-          ));
+                        ACE_TEXT ("(%P|%t) EventChannelFactory reload channel %d\n")
+                        , static_cast<int> (id)
+                        ));
       }
 
     TAO_Notify_Builder* bld = TAO_Notify_PROPERTIES::instance()->builder();

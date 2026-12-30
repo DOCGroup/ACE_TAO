@@ -19,9 +19,6 @@ TAO249_ServerRequest_Interceptor2::TAO249_ServerRequest_Interceptor2 ()
 {
 }
 
-TAO249_ServerRequest_Interceptor2::~TAO249_ServerRequest_Interceptor2 () = default;
-
-
 char *
 TAO249_ServerRequest_Interceptor2::name ()
 {
@@ -53,12 +50,12 @@ TAO249_ServerRequest_Interceptor2::receive_request (
   }
 
   try
-  {
-    IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
+    {
+      IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
 
       TAO_InputCDR cdr (reinterpret_cast<char const *> (sc->context_data.get_buffer ()), sc->context_data.length ());
 
-    CORBA::Boolean byte_order {};
+      CORBA::Boolean byte_order {};
 
       if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
       {
@@ -96,7 +93,9 @@ TAO249_ServerRequest_Interceptor2::receive_request (
 
     if (last_exp_time != ftrsc.expiration_time)
       {
-        ACE_DEBUG ((LM_DEBUG, "Test Failed - REGRESSION !!! Different expiration times used on consecutive retries of the same op!!\n"));
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("Test Failed - REGRESSION !!! Different expiration times used on consecutive retries of "
+                              "the same op!!\n")));
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Previous expiration: %Q\n"), last_exp_time));
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Current expiration : %Q\n"), ftrsc.expiration_time));
         return;
@@ -109,19 +108,19 @@ TAO249_ServerRequest_Interceptor2::receive_request (
     if (last_exp_time <= the_seventies)
       {
         ACE_DEBUG ((LM_ERROR, "Test Failed - REGRESSION !!! Expiration time is in wrong format - it is before 1970 A.D. !!\n"));
-        ACE_DEBUG ((LM_DEBUG, "Expiration time: %Q\n", last_exp_time));
-        ACE_DEBUG ((LM_DEBUG, "1970 A.D.      : %Q\n", the_seventies));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Expiration time: %Q\n"), last_exp_time));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("1970 A.D.      : %Q\n"), the_seventies));
         return;
       }
     else if ( last_exp_time > (the_seventies * 2))
       {
         ACE_DEBUG ((LM_ERROR, "Test Failed - REGRESSION !!! Expiration time is garbage - it is after 2358 A.D. !!\n"));
-        ACE_DEBUG ((LM_DEBUG, "Expiration time: %Q\n", last_exp_time));
-        ACE_DEBUG ((LM_DEBUG, "2358 A.D.      : %Q\n", (the_seventies * 2)));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Expiration time: %Q\n"), last_exp_time));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("2358 A.D.      : %Q\n"), (the_seventies * 2)));
         return;
       }
 
-    TimeBase::TimeT now = get_now ();
+    TimeBase::TimeT const now = get_now ();
 
     if (now > last_exp_time)
       {
@@ -134,7 +133,9 @@ TAO249_ServerRequest_Interceptor2::receive_request (
             ACE_OS::fclose (no_more_retries);
 
             // There has already been an attempt after the last server passed the expiration time
-            ACE_DEBUG ((LM_ERROR, "Test Failed - REGRESSION !!! Client ORB is still retrying after the expiration time!!\n"));
+            ACE_DEBUG ((LM_ERROR,
+                        ACE_TEXT ("Test Failed - REGRESSION !!! Client ORB is still retrying after the expiration "
+                                  "time!!\n")));
             ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Expiration time  : %Q\n"), last_exp_time));
             ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Previous attempt : %Q\n"), last_expired_attempt));
             ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Time now         : %Q\n"), now));
@@ -160,7 +161,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
   }
 catch (CORBA::Exception const& ex)
   {
-    ACE_DEBUG ((LM_ERROR, "Unexpected (non regression problem) error - test failed\n"));
+    ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Unexpected (non regression problem) error - test failed\n")));
     ex._tao_print_exception (
       "Exception in TAO249_ServerRequest_Interceptor2::receive_request\n");
     throw;

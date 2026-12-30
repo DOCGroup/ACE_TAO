@@ -119,7 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // convert that into the right IDL structure:
       ACE_INET_Addr udp_addr (udp_mcast_address);
       ACE_DEBUG ((LM_DEBUG,
-                  "Multicast address is: %s\n",
+                  ACE_TEXT ("Multicast address is: %s\n"),
                   udp_mcast_address));
       RtecUDPAdmin::UDP_Addr addr {};
       addr.ipaddr = udp_addr.get_ip_address ();
@@ -324,9 +324,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "[-m udp_mcast_address]"
-                           "\n",
+                           ACE_TEXT ("usage:  %s [-m udp_mcast_address]\n"),
                            argv[0]),
                           -1);
       }

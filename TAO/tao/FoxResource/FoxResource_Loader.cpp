@@ -6,7 +6,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-  FoxResource_Loader::FoxResource_Loader (FXApp *app)
+  FoxResource_Loader::FoxResource_Loader (FXApp * const app)
   {
     FoxResource_Factory *tmp = nullptr;
 

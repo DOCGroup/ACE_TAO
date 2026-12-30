@@ -89,10 +89,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         RTCORBA::ServerProtocolPolicy_var const policy2 =
           RTCORBA::ServerProtocolPolicy::_narrow (policy.in ());
 
-        RTCORBA::ProtocolList_var protocols1 =
-          policy1->protocols ();
-        RTCORBA::ProtocolList_var protocols2 =
-          policy2->protocols ();
+        RTCORBA::ProtocolList_var const protocols1 = policy1->protocols ();
+        RTCORBA::ProtocolList_var const protocols2 = policy2->protocols ();
 
         ACE_ASSERT (protocols1->length () == protocols2->length ());
       }

@@ -266,7 +266,9 @@ CosEC_ServantBase::init_SupplierQOS (RtecBase::handle_t supp_handle,
       tok = ACE_OS::strtok (source_type_pairs, c);
       if (tok == nullptr) // error
         {
-          ACE_DEBUG ((LM_DEBUG, "error parsing source,event pairs for SupplierQOS, defaulting to source id = 1, eventid = ACE_ES_EVENT_ANY"));
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("error parsing source,event pairs for SupplierQOS, ")
+                      ACE_TEXT ("defaulting to source id = 1, eventid = ACE_ES_EVENT_ANY")));
 
           supplier_qos.insert (1,
                                ACE_ES_EVENT_ANY,
@@ -336,16 +338,17 @@ CosEC_ServantBase::init_ConsumerQOS (RtecBase::handle_t cons_handle,
                                     cons_handle);
         }
       else
-        do
-          {
-            int const type_val = ACE_OS::atoi (tok);
-            ACE_DEBUG ((LM_DEBUG, "consumer_qos::insert_type (%d)\n",
-                        type_val));
-            consumer_qos.insert_type (type_val,
-                                      cons_handle);
-            tok = ACE_OS::strtok (nullptr, c);
-          }
-        while (tok != nullptr);
+        {
+          do
+            {
+              int const type_val = ACE_OS::atoi (tok);
+              ACE_DEBUG ((LM_DEBUG, "consumer_qos::insert_type (%d)\n",
+                          type_val));
+              consumer_qos.insert_type (type_val, cons_handle);
+              tok = ACE_OS::strtok (nullptr, c);
+            }
+          while (tok != nullptr);
+        }
     }
 
   // repeat for source ids..
@@ -366,16 +369,17 @@ CosEC_ServantBase::init_ConsumerQOS (RtecBase::handle_t cons_handle,
                                       cons_handle);
         }
       else
-        do
-          {
-            int const source_val = ACE_OS::atoi (tok);
-            ACE_DEBUG ((LM_DEBUG, "consumer_qos::insert_source (%d)\n",
-                        source_val));
-            consumer_qos.insert_type (source_val,
-                                      cons_handle);
-            tok = ACE_OS::strtok (nullptr, c);
-          }
-        while (tok != nullptr);
+        {
+          do
+            {
+              int const source_val = ACE_OS::atoi (tok);
+              ACE_DEBUG ((LM_DEBUG, "consumer_qos::insert_source (%d)\n",
+                          source_val));
+              consumer_qos.insert_type (source_val, cons_handle);
+              tok = ACE_OS::strtok (nullptr, c);
+            }
+          while (tok != nullptr);
+        }
     }
 }
 

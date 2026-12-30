@@ -173,7 +173,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::ACE_Thread_Timer_Queue_Adapter (ACE_Th
     active_ (true), // Assume that we start in active mode.
     thr_id_ (ACE_OS::NULL_thread)
 {
-  if (timer_queue_ == 0)
+  if (this->timer_queue_ == nullptr)
     {
       ACE_NEW (this->timer_queue_,
                TQ);

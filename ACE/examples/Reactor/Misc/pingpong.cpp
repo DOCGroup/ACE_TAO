@@ -50,7 +50,7 @@
 class Ping_Pong : public ACE_Test_and_Set<ACE_Null_Mutex, sig_atomic_t>
 {
 public:
-  Ping_Pong (char b[], ACE_HANDLE f);
+  Ping_Pong (char const b[], ACE_HANDLE f);
   Ping_Pong (Ping_Pong const &) = delete;
   Ping_Pong (Ping_Pong &&) = delete;
   Ping_Pong &operator= (Ping_Pong const &) = delete;
@@ -75,7 +75,7 @@ private:
   // Open handle.
 };
 
-Ping_Pong::Ping_Pong (char b[], ACE_HANDLE f)
+Ping_Pong::Ping_Pong (char const b[], ACE_HANDLE f)
   : buflen_ (std::strlen (b) + 1 + (2 * sizeof (int))),
     pid_ (ACE_OS::getpid ()),
     handle_ (f)
@@ -126,9 +126,7 @@ Ping_Pong::handle_input (ACE_HANDLE)
               *(int *) (this->buf_ + sizeof (int)),
               this->buf_ + (2 * sizeof (int))));
 #else
-  ssize_t n = ACE::recv (this->handle_,
-                         this->buf_,
-                         this->buflen_);
+  ssize_t n = ACE::recv (this->handle_, this->buf_, this->buflen_);
   if (n == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -196,7 +194,7 @@ Ping_Pong::handle_timeout (ACE_Time_Value const &, void const *)
 }
 
 // Contains the string to "pingpong" back and forth...
-static ACE_TCHAR *string_name {};
+static ACE_TCHAR const *string_name {};
 
 // Wait for 10 seconds and then shut down.
 static ACE_Time_Value const SHUTDOWN_TIME (10);
@@ -233,12 +231,14 @@ run_svc (ACE_HANDLE handle)
   // Main event loop (one per process).
 
   while (callback->is_set () == 0)
-    if (reactor.handle_events () == -1)
-      {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("%p\n"),
-                    ACE_TEXT ("handle_events")));
-      }
+    {
+      if (reactor.handle_events () == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("handle_events")));
+        }
+    }
 }
 
 #if defined (ACE_WIN32)

@@ -389,7 +389,7 @@ protected:
   void inherit_environment ();
 
   /// Ensures once only call to inherit environment.
-  int environment_inherited_;
+  bool environment_inherited_ {};
 
   ACE_TEXT_STARTUPINFO startup_info_ {};
 

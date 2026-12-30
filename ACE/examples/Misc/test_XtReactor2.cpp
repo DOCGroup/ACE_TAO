@@ -52,14 +52,14 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
 {
   // The worlds most useless user interface
   Widget const top_level = XtVaAppInitialize (nullptr,
-                                              "buttontest",
-                                              nullptr,
-                                              0,
-                                              &argc,
-                                              argv,
-                                              nullptr,
-                                              static_cast<void *> (nullptr));
-  char change[] = "change"; // XmCreatePushButton() wants a non-const
+                                        "buttontest",
+                                        nullptr,
+                                        0,
+                                        &argc,
+                                        argv,
+                                        nullptr,
+                                        static_cast<void *> (nullptr));
+  char const change[] = "change"; // XmCreatePushButton() wants a non-const
                             // string.
   Widget const button = XmCreatePushButton (top_level, change, nullptr, 0);
   XtManageChild (button);

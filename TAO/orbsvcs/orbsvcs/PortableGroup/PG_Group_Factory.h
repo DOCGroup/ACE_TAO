@@ -197,7 +197,7 @@ namespace TAO
 
     ::TAO::PG_Object_Group_Manipulator manipulator_;
 
-    char const * domain_id_;
+    char const * const domain_id_;
 
     /**
      * If persistence is being used, update the map as

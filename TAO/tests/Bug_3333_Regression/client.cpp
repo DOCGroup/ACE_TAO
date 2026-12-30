@@ -77,8 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
           policy_list[0] =
             orb->create_policy (Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
                                       timeout_as_any);
-          tmp = tmp->_set_policy_overrides (policy_list,
-                                            CORBA::SET_OVERRIDE);
+          tmp = tmp->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
 
           for (CORBA::ULong i = 0;
               i < policy_list.length ();

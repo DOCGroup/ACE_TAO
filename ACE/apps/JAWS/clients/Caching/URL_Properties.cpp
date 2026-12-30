@@ -66,7 +66,7 @@ ACE_URL_Property::dump () const
                 std::unique_ptr<char[]> (this->name_.char_rep ()).get ()));
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "\n   name_:  \"\"\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n   name_:  \"\"\n")));
     }
 
   if (this->value_.length () > 0)
@@ -74,7 +74,7 @@ ACE_URL_Property::dump () const
                 std::unique_ptr<char[]> (this->value_.char_rep ()).get ()));
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "   value_:  \"\"\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("   value_:  \"\"\n")));
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_END_DUMP));
@@ -129,7 +129,7 @@ ACE_URL_Offer::dump () const
                 std::unique_ptr<char[]> (this->url_.char_rep ()).get ()));
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "\n url_:  \"\"\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n url_:  \"\"\n")));
     }
 
   for (size_t i = 0; i < this->prop_.size (); ++i)

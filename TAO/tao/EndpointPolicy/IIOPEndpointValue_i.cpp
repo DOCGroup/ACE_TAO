@@ -10,7 +10,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 IIOPEndpointValue_i::IIOPEndpointValue_i ()
   : host_ (""),
-   port_(0)
+    port_ {}
 {
 }
 

@@ -969,12 +969,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Accessor_Optimized_Value_init * const opt_accessor_factory =
         new Accessor_Optimized_Value_init;
-      orb->register_value_factory (
-        opt_accessor_factory->tao_repository_id (),
-        opt_accessor_factory);
+      orb->register_value_factory (opt_accessor_factory->tao_repository_id (), opt_accessor_factory);
 
-      CORBA::ValueBase_var opt_accessor_value (
-        opt_accessor_factory->create_for_unmarshal ());
+      CORBA::ValueBase_var opt_accessor_value (opt_accessor_factory->create_for_unmarshal ());
       opt_accessor_factory->_remove_ref ();
       if (Accessor_Optimized_Value::_downcast (opt_accessor_value.in ())
           == nullptr)

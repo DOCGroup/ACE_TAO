@@ -45,8 +45,7 @@ DllORB::init (int argc, ACE_TCHAR* argv[])
 
       if (failPrePostInit_ < 3)
         {
-          ACE_DEBUG ((LM_INFO,
-                      ACE_TEXT ("Pre-ORB initialization ...\n")));
+          ACE_DEBUG ((LM_INFO, ACE_TEXT ("Pre-ORB initialization ...\n")));
           // -----------------------------------------------------------------
           // Pre-ORB initialization steps necessary for proper DLL ORB
           // support.
@@ -114,10 +113,10 @@ DllORB::init (int argc, ACE_TCHAR* argv[])
       mv_poaManager_->activate ();
     }
   catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception ("DllORB::init: ");
-    return -1;
-  }
+    {
+      ex._tao_print_exception ("DllORB::init: ");
+      return -1;
+    }
   catch (...)
   {
     ACE_DEBUG ((LM_ERROR, ACE_TEXT ("ERROR: exception\n")));
@@ -137,7 +136,7 @@ DllORB::fini ()
 {
   try
     {
-      mv_poaManager_->deactivate (1, 1);
+      mv_poaManager_->deactivate (true, true);
       mv_poaManager_ = PortableServer::POAManager::_nil ();
 
       // Attempt to protect against sporadic BAD_INV_ORDER exceptions.

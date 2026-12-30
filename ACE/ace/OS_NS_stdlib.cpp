@@ -315,13 +315,17 @@ ACE_OS::mktemp (ACE_TCHAR *s)
 {
   ACE_OS_TRACE ("ACE_OS::mktemp");
   if (s == nullptr)
-    // check for null template string failed!
-    return nullptr;
+    {
+      // check for null template string failed!
+      return nullptr;
+    }
 
   ACE_TCHAR *xxxxxx = ACE_OS::strstr (s, ACE_TEXT ("XXXXXX"));
   if (xxxxxx == nullptr)
-    // the template string doesn't contain "XXXXXX"!
-    return s;
+    {
+      // the template string doesn't contain "XXXXXX"!
+      return s;
+    }
 
   // Find an unused filename for this process.  It is assumed
   // that the user will open the file immediately after
@@ -346,8 +350,10 @@ ACE_OS::mktemp (ACE_TCHAR *s)
         }
     }
   if (!found)
-    // maximum of 26 unique files per template, per process
-    xxxxxx[0] = ACE_TEXT ('\0');
+    {
+      // maximum of 26 unique files per template, per process
+      xxxxxx[0] = ACE_TEXT ('\0');
+    }
   return s;
 }
 #endif /* ACE_LACKS_MKTEMP && !ACE_DISABLE_MKTEMP */
@@ -484,8 +490,10 @@ ACE_OS::realpath (char const *file_name,
         {
           dest -= 3; // Remove "../"
           if (dest > rpath) // Remove the last path component if not at root
-            while (*--dest != '/')
-              ;
+            {
+              while (*--dest != '/')
+                ;
+            }
         }
 #  if !defined (ACE_LACKS_SYMLINKS)
       else
@@ -530,9 +538,9 @@ ACE_OS::realpath (char const *file_name,
                   errno = ENAMETOOLONG;
                   if (resolved_name == nullptr)
 #if defined (ACE_HAS_ALLOC_HOOKS)
-                    ACE_Allocator::instance()->free (rpath);
+                      ACE_Allocator::instance()->free (rpath);
 #else
-                    ACE_OS::free (rpath);
+                      ACE_OS::free (rpath);
 #endif /* ACE_HAS_ALLOC_HOOKS */
                   return nullptr;
                 }
@@ -583,11 +591,15 @@ ACE_OS::wcstol_emulation (wchar_t const *nptr,
   do {
     c = *s++;
   } while (ACE_OS::ace_isspace(c));
-  if (c == L'-') {
-    neg = 1;
-    c = *s++;
-  } else if (c == L'+')
-    c = *s++;
+  if (c == L'-')
+    {
+      neg = 1;
+      c = *s++;
+    }
+  else if (c == L'+')
+    {
+      c = *s++;
+    }
   if ((base == 0 || base == 16) &&
     c == '0' && (*s == L'x' || *s == L'X'))
     {
@@ -634,13 +646,19 @@ ACE_OS::wcstol_emulation (wchar_t const *nptr,
         acc += c;
       }
   }
-  if (any < 0) {
-    acc = neg ? LONG_MIN : LONG_MAX;
-    errno = ERANGE;
-  } else if (neg)
-    acc = -acc;
+  if (any < 0)
+    {
+      acc = neg ? LONG_MIN : LONG_MAX;
+      errno = ERANGE;
+    }
+  else if (neg)
+    {
+      acc = -acc;
+    }
   if (endptr != 0)
-    *endptr = any ? (wchar_t *)s - 1 : (wchar_t *)nptr;
+    {
+      *endptr = any ? (wchar_t *)s - 1 : (wchar_t *)nptr;
+    }
   return (acc);
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSTOL */
@@ -725,7 +743,9 @@ ACE_OS::wcstoul_emulation (wchar_t const *nptr,
       acc = -acc;
     }
   if (endptr != 0)
-    *endptr = any ? (wchar_t *) s - 1 : (wchar_t *) nptr;
+    {
+      *endptr = any ? (wchar_t *) s - 1 : (wchar_t *) nptr;
+    }
   return (acc);
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSTOUL */
@@ -750,11 +770,15 @@ ACE_OS::strtoll_emulation (char const *nptr,
   do {
     c = *s++;
   } while (ACE_OS::ace_isspace(c));
-  if (c == '-') {
-    neg = 1;
-    c = *s++;
-  } else if (c == '+')
-    c = *s++;
+  if (c == '-')
+    {
+      neg = 1;
+      c = *s++;
+    }
+  else if (c == '+')
+    {
+      c = *s++;
+    }
   if ((base == 0 || base == 16) &&
     c == '0' && (*s == 'x' || *s == 'X'))
     {
@@ -801,13 +825,19 @@ ACE_OS::strtoll_emulation (char const *nptr,
         acc += c;
       }
   }
-  if (any < 0) {
-    acc = neg ? ACE_INT64_MIN : ACE_INT64_MAX;
-    errno = ERANGE;
-  } else if (neg)
-    acc = -acc;
+  if (any < 0)
+    {
+      acc = neg ? ACE_INT64_MIN : ACE_INT64_MAX;
+      errno = ERANGE;
+    }
+  else if (neg)
+    {
+      acc = -acc;
+    }
   if (endptr != 0)
-    *endptr = any ? (char *)s - 1 : (char *)nptr;
+    {
+      *endptr = any ? (char *)s - 1 : (char *)nptr;
+    }
   return (acc);
 }
 #endif /* ACE_LACKS_STRTOLL */
@@ -832,11 +862,15 @@ ACE_OS::wcstoll_emulation (wchar_t const *nptr,
   do {
     c = *s++;
   } while (ACE_OS::ace_isspace(c));
-  if (c == L'-') {
-    neg = 1;
-    c = *s++;
-  } else if (c == L'+')
-    c = *s++;
+  if (c == L'-')
+    {
+      neg = 1;
+      c = *s++;
+    }
+  else if (c == L'+')
+    {
+      c = *s++;
+    }
   if ((base == 0 || base == 16) &&
     c == L'0' && (*s == L'x' || *s == L'X'))
     {
@@ -883,13 +917,19 @@ ACE_OS::wcstoll_emulation (wchar_t const *nptr,
         acc += c;
       }
   }
-  if (any < 0) {
-    acc = neg ? ACE_INT64_MIN : ACE_INT64_MAX;
-    errno = ERANGE;
-  } else if (neg)
-    acc = -acc;
+  if (any < 0)
+    {
+      acc = neg ? ACE_INT64_MIN : ACE_INT64_MAX;
+      errno = ERANGE;
+    }
+  else if (neg)
+    {
+      acc = -acc;
+    }
   if (endptr != 0)
-    *endptr = any ? (wchar_t *)s - 1 : (wchar_t *)nptr;
+    {
+      *endptr = any ? (wchar_t *)s - 1 : (wchar_t *)nptr;
+    }
   return (acc);
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSTOLL */
@@ -975,7 +1015,9 @@ ACE_OS::strtoull_emulation (char const *nptr,
       acc = -acc;
     }
   if (endptr != 0)
-    *endptr = any ? (char *) s - 1 : (char *) nptr;
+    {
+      *endptr = any ? (char *) s - 1 : (char *) nptr;
+    }
   return (acc);
 }
 #endif /* ACE_LACKS_STRTOULL */
@@ -1061,7 +1103,9 @@ ACE_OS::wcstoull_emulation (wchar_t const *nptr,
       acc = -acc;
     }
   if (endptr != 0)
-    *endptr = any ? (wchar_t *) s - 1 : (wchar_t *) nptr;
+    {
+      *endptr = any ? (wchar_t *) s - 1 : (wchar_t *) nptr;
+    }
   return (acc);
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSTOULL */

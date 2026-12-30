@@ -12,7 +12,7 @@ struct Options
 {
   ACE_TCHAR const *ior_output_file {ACE_TEXT ("server.ior")};
   int nthreads {1};
-  int use_collocated_call {1};
+  bool use_collocated_call {true};
 };
 
 int
@@ -56,7 +56,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker (CORBA::ORB_ptr);
+  explicit Worker (CORBA::ORB_ptr);
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
@@ -65,7 +65,7 @@ public:
 
 private:
   // The ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 Worker::Worker (CORBA::ORB_ptr orb)
@@ -154,7 +154,7 @@ server_main (int argc,
       CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       // If the ior_output_file exists, output the IOR to it.
-      if (options.ior_output_file != 0)
+      if (options.ior_output_file != nullptr)
         {
           FILE *output_file = ACE_OS::fopen (options.ior_output_file, "w");
           if (output_file == 0)

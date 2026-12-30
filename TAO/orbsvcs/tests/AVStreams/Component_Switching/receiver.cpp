@@ -11,8 +11,6 @@ static FILE *output_file {};
 static int done {};
 /// Flag set when a signal is raised.
 
-Signal_Handler::Signal_Handler () = default;
-
 int
 Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
 {
@@ -24,11 +22,10 @@ Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
                       "In the signal handler\n"));
         }
 
-      done = 1;
+      done = true;
     }
   return 0;
 }
-
 
 Connection_Manager *connection_manager {};
 
@@ -245,9 +242,7 @@ Receiver::parse_args (int argc,
           this->receiver_name_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         default:
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Usage: receiver -f filename"),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Usage: receiver -f filename"), -1);
         }
     }
 
@@ -255,7 +250,7 @@ Receiver::parse_args (int argc,
 }
 
 ACE_CString
-Receiver::output_file_name ()
+Receiver::output_file_name () const
 {
   return this->output_file_name_;
 }
@@ -265,9 +260,7 @@ Receiver::shut_down ()
 {
   try
     {
-      AVStreams::MMDevice_var mmdevice_obj =
-        this->mmdevice_->_this ();
-
+      AVStreams::MMDevice_var mmdevice_obj = this->mmdevice_->_this ();
 
       this->connection_manager_.unbind_receiver (this->sender_name_,
                                                  this->receiver_name_,
@@ -280,8 +273,7 @@ Receiver::shut_down ()
 }
 
 int
-ACE_TMAIN (int argc,
-      ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -330,9 +322,7 @@ ACE_TMAIN (int argc,
                       "File Opened Successfully\n"));
         }
 
-      result =
-        receiver.init (argc,
-                       argv);
+      result = receiver.init (argc, argv);
 
       if (result != 0)
       {

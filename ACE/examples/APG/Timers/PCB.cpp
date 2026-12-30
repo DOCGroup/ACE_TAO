@@ -7,8 +7,6 @@ PCB::PCB() : count_(0)
   ACE_TRACE ("PCB::PCB");
 }
 
-PCB::~PCB() = default;
-
 int PCB::handleEvent (void const *arg)
 {
   ACE_TRACE ("PCB::handleEvent");
@@ -19,7 +17,7 @@ int PCB::handleEvent (void const *arg)
   ACE_UNUSED_ARG (val);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT("Timer %d expiry handled by thread %t\n"),
+              ACE_TEXT("Timer %Ld expiry handled by thread %t\n"),
               timerID_));
   if (count_ == 5)
     {
@@ -38,7 +36,7 @@ int PCB::handleEvent (void const *arg)
 
   if (count_++ == 10)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Canceling %d\n"),
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Canceling %Ld\n"),
                   timerID_));
       PTimer::instance ()->cancel (this);
     }

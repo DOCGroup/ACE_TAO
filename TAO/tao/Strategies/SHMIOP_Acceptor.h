@@ -8,6 +8,7 @@
 #define TAO_SHMIOP_ACCEPTOR_H
 
 #include /**/ "ace/pre.h"
+#include <string>
 
 #include "tao/orbconf.h"
 
@@ -69,7 +70,7 @@ public:
                               TAO_MProfile &mprofile,
                       CORBA::Short priority) override;
 
-  int is_collocated (TAO_Endpoint const *endpoint) override;
+  bool is_collocated (TAO_Endpoint const *endpoint) override;
   CORBA::ULong endpoint_count () override;
 
   int object_key (IOP::TaggedProfile &profile,
@@ -106,7 +107,7 @@ protected:
   ///    For example it the IP address is INADDR_ANY
   ///    (0.0.0.0) then there will be possibly a different hostname for
   ///    each interface.
-  ACE_CString host_;
+  std::string host_;
 
   /// A local endpoint.
   ACE_MEM_Addr address_;

@@ -100,7 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (root_poa.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Panic: nil RootPOA\n"),
+                             ACE_TEXT (" (%P|%t) Panic: nil RootPOA\n")),
                             1);
         }
       poa_manager_factory = root_poa->the_POAManagerFactory ();
@@ -167,7 +167,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       output_file= ACE_OS::fopen (ior_file, "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s",
+                           ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                            ior_file),
                           1);
       ACE_OS::fprintf (output_file, "%s", good_ior.in ());

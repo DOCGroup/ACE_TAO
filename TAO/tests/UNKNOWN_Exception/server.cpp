@@ -17,7 +17,7 @@ class test_i :
   public POA_test
 {
 public:
-  test_i (CORBA::ORB_ptr orb);
+  explicit test_i (CORBA::ORB_ptr orb);
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i & operator= (test_i const &) = delete;
@@ -106,7 +106,7 @@ class test_factory_i :
   public POA_test_factory
 {
 public:
-  test_factory_i (CORBA::ORB_ptr orb);
+  explicit test_factory_i (CORBA::ORB_ptr orb);
   test_factory_i (test_factory_i const &) = delete;
   test_factory_i (test_factory_i &&) = delete;
   test_factory_i & operator= (test_factory_i const &) = delete;
@@ -137,13 +137,13 @@ test_factory_i::create_test ()
   CORBA::Object_var poa_object =
     this->orb_->resolve_initial_references("RootPOA");
 
-  PortableServer::POA_var root_poa =
+  PortableServer::POA_var const root_poa =
     PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::ObjectId_var id_act =
+  PortableServer::ObjectId_var const id_act =
     root_poa->activate_object (servant);
 
-  CORBA::Object_var object = root_poa->id_to_reference (id_act.in ());
+  CORBA::Object_var const object = root_poa->id_to_reference (id_act.in ());
 
   test_var test =
     test::_narrow (object.in ());
@@ -157,7 +157,7 @@ test_factory_i::shutdown ()
   ACE_DEBUG ((LM_DEBUG,
               "factory_i::shutdown() called\n"));
 
-  done = 1;
+  done = true;
   this->orb_->shutdown (false);
 }
 

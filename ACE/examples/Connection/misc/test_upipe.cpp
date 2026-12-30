@@ -126,7 +126,7 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_ERROR_RETURN ((LM_ERROR,
-                     "your platform does not support threads\n"),
+                     ACE_TEXT ("your platform does not support threads\n")),
                     1);
 }
 #endif /* ACE_HAS_THREADS */

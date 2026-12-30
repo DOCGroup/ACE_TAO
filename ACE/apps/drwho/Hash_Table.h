@@ -28,10 +28,7 @@ public:
   Protocol_Record *get_each_entry () override;
 
 protected:
-  enum
-  {
-    HASH_TABLE_SIZE = 500
-  };
+  static constexpr int HASH_TABLE_SIZE = 500;
 
   Protocol_Record **hash_table;
   Protocol_Record *current_ptr {};

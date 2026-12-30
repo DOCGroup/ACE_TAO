@@ -50,7 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (if_3.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil ::Skeleton_Inheritance::Interface_1 "
+                             ACE_TEXT ("Nil ::Skeleton_Inheritance::Interface_1 ")
                              "reference <%s>\n",
                              ior),
                             1);

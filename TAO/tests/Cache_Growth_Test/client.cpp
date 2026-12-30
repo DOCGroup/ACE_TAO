@@ -18,13 +18,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'x':
-        do_shutdown = 1;
+        do_shutdown = true;
         break;
 
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
+                           ACE_TEXT ("usage:  %s ")
                            "-k <ior> "
                            "-x <do_shutdown>"
                            "\n",
@@ -54,7 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Hello reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Hello reference <%s>\n"),
                              ior),
                             1);
         }
