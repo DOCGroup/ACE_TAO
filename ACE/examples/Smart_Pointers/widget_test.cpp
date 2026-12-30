@@ -30,7 +30,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   std::unique_ptr<Widget> const w2 (Widget_Factory::create_widget ());
   w2->add_part (Widget_Part_Factory::create_widget_part (w2.get(), "part4", 4));
-  Widget_Part *p3 = Widget_Part_Factory::create_widget_part (w2.get(), "part5", 5);
+  Widget_Part *p3 = Widget_Part_Factory::create_widget_part (w2.get (), "part5", 5);
   w2->add_part (p3);
   p3->remove_from_owner ();
 

@@ -13,7 +13,6 @@ Foo_i::Foo_i()
 
 Foo_i::~Foo_i () = default;
 
-
 void
 Foo_i::op1 ()
 {

@@ -12,9 +12,9 @@ public:
   MessageLog &operator= (MessageLog const &) = delete;
   MessageLog &operator= (MessageLog &&) = delete;
 
-  void register_message_send (int message_num);
-  void register_message_recv (int message_num);
-  int report_statistics ();
+  void register_message_send (int const message_num);
+  void register_message_recv (int const message_num);
+  int report_statistics () const;
 
 private:
   int *sent_;
@@ -42,7 +42,7 @@ public:
   void shutdown () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   MessageLog *logger_;
 };

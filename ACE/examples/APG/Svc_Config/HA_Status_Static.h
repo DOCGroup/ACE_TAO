@@ -29,13 +29,13 @@ class HA_Status : public ACE_Service_Object
   public:
   HA_Status &operator= (HA_Status const &) = delete;
   HA_Status &operator= (HA_Status &&) = delete;
-    int init (int argc, ACE_TCHAR *argv[]) override;
-    int fini () override;
-    int info (ACE_TCHAR **str, size_t len) const override;
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  int fini () override;
+  int info (ACE_TCHAR **str, size_t len) const override;
 
-  private:
-    ACE_Acceptor<ClientHandler, ACE_SOCK_ACCEPTOR> acceptor_;
-    ACE_INET_Addr listen_addr_;
+private:
+  ACE_Acceptor<ClientHandler, ACE_SOCK_ACCEPTOR> acceptor_;
+  ACE_INET_Addr listen_addr_;
 };
 // Listing 1
 

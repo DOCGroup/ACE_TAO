@@ -40,7 +40,7 @@ public:
                     ACE_Reactor_Mask close_mask) override;
 
 private:
-  char const *name_ {};
+  char const * const name_ {};
 };
 
 ExitHandler::ExitHandler (char const *name)
@@ -125,24 +125,26 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
-      {
-      case 'i':
-        n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'e':
-        exit_code = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'c':
-        child = 1;
-        break;
-      case 'u':
-      default:
-        ACE_DEBUG ((LM_DEBUG, "usage:\n"
-                    "-p <processes>\n"
-                    "-i <iterations>\n"));
-        break;
-      }
+    {
+      switch (c)
+        {
+        case 'i':
+          n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'e':
+          exit_code = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'c':
+          child = 1;
+          break;
+        case 'u':
+        default:
+          ACE_DEBUG ((LM_DEBUG, "usage:\n"
+                      "-p <processes>\n"
+                      "-i <iterations>\n"));
+          break;
+        }
+    }
 }
 
 // Use ACE_Process_Manager::instance() to spawn another copy of this

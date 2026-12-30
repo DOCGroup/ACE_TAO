@@ -29,9 +29,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
+                           ACE_TEXT ("usage:  %s -o <iorfile>\n"),
                            argv [0]),
                           -1);
       }
@@ -132,9 +130,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       Hello *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello (orb.in ()),
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello (orb.in ()), 1);
       PortableServer::ServantBase_var owner (hello_impl);
 
       PortableServer::ObjectId_var const server_id = PortableServer::string_to_ObjectId ("server_id");
@@ -164,7 +160,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), 1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), ior_output_file), 1);
         ACE_OS::fprintf (output_file.get (), "%s", iorgr_string.in ());
       }
 

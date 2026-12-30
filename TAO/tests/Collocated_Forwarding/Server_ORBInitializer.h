@@ -29,7 +29,7 @@ class Server_ORBInitializer :
   public virtual ::CORBA::LocalObject
 {
 public:
-  Server_ORBInitializer (CORBA::ULong request_pass_count);
+  explicit Server_ORBInitializer (CORBA::ULong request_pass_count);
   Server_ORBInitializer (Server_ORBInitializer const &) = delete;
   Server_ORBInitializer (Server_ORBInitializer &&) = delete;
   Server_ORBInitializer &operator= (Server_ORBInitializer const &) = delete;
@@ -41,11 +41,11 @@ public:
 
   /// Return the created server request interceptor.  Only valid after
   /// post_init(), i.e. ORB_init(), has been called.
-  PortableInterceptor::ServerRequestInterceptor_ptr server_interceptor ();
+  PortableInterceptor::ServerRequestInterceptor_ptr server_interceptor () const;
 
 private:
   /// How much requests to pass thru before forwarding.
-  CORBA::ULong request_pass_count_;
+  CORBA::ULong const request_pass_count_;
 
   /// Pointer to the server request interceptor.  ORB is responsible
   /// for storage.

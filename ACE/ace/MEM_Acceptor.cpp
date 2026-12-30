@@ -113,11 +113,11 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
         }
 
       do
-        // On Win32 the third parameter to <accept> must be a NULL
-        // pointer if to ignore the client's address.
-        new_stream.set_handle (ACE_OS::accept (this->get_handle (),
-                                               addr,
-                                               len_ptr));
+        {
+          // On Win32 the third parameter to <accept> must be a NULL
+          // pointer if to ignore the client's address.
+          new_stream.set_handle (ACE_OS::accept (this->get_handle (), addr, len_ptr));
+        }
       while (new_stream.get_handle () == ACE_INVALID_HANDLE
              && restart != 0
              && errno == EINTR
@@ -149,7 +149,10 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
 
   if (this->mmap_prefix_ != nullptr)
     {
-      ACE_OS::snprintf (buf, std::size (buf), ACE_TEXT ("%s_%d_"), this->mmap_prefix_, local_addr.get_port_number ());
+      ACE_OS::snprintf (buf, std::size (buf),
+                                           ACE_TEXT ("%s_%d_"),
+                                           this->mmap_prefix_,
+                                           local_addr.get_port_number ());
     }
   else
     {
@@ -268,8 +271,10 @@ ACE_MEM_Acceptor::shared_accept_finish (ACE_MEM_Stream const &new_stream,
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
   if (reset_new_handle)
-    // Reset the event association inherited by the new handle.
-    ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    {
+      // Reset the event association inherited by the new handle.
+      ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    }
 #else
   ACE_UNUSED_ARG (reset_new_handle);
 #endif /* ACE_WIN32 */

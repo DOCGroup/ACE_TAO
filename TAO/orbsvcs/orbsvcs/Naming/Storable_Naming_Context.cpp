@@ -105,12 +105,12 @@ TAO_Storable_ExtId::hash () const
 {
   // @CJC I wager this could be optimized a bit better, but I'm not
   // sure how much it's called.  At the very least, we could allocate
-  // just one ACE_CString, and copy id_ and kind_ into that, rather than
+  // just one std::string, and copy id_ and kind_ into that, rather than
   // taking a double-hit on allocations.
-  ACE_CString temp (id_.in());
+  std::string temp (id_.in());
   temp += kind_.in();
 
-  return temp.hash ();
+  return ACE::hash_pjw (temp.c_str ());
 }
 
 char const *
@@ -304,7 +304,7 @@ File_Open_Lock_and_Check::~File_Open_Lock_and_Check ()
   if (context_->write_occurred_ == 1)
     {
       // clear first to avoid potential nested upcalls
-      context_->write_occurred_ = 0;
+      context_->write_occurred_ = false;
       context_->context_written ();
     }
 }
@@ -375,7 +375,7 @@ TAO::Storable_Base *
 TAO_Storable_Naming_Context::
 File_Open_Lock_and_Check::create_stream (char const *mode)
 {
-  ACE_CString file_name = context_->context_name_;
+  std::string file_name = context_->context_name_;
 
   // Create the stream
   return context_->factory_->create_stream (file_name, mode);
@@ -417,7 +417,7 @@ TAO_Storable_Naming_Context::~TAO_Storable_Naming_Context ()
   if (this->destroyed_)
     {
       // Make sure we delete the associated stream
-      ACE_CString file_name = this->context_name_;
+      std::string file_name = this->context_name_;
 
       // Now delete the file
       std::unique_ptr<TAO::Storable_Base>
@@ -429,7 +429,7 @@ TAO_Storable_Naming_Context::~TAO_Storable_Naming_Context ()
           if (TAO_debug_level > 5)
           {
             ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) NameService: removing file %s\n",
-                        file_name.fast_rep()));
+                        file_name.c_str ()));
           }
           fl->remove ();
         }
@@ -1138,7 +1138,7 @@ TAO_Storable_Naming_Context::recreate_all (
                       &new_context);
 
   // Now does this already exist on disk?
-  ACE_CString file_name = poa_id;
+  std::string file_name = poa_id;
   std::unique_ptr<TAO::Storable_Base> fl (
     pers_factory->create_stream (file_name.c_str (), "r"));
   if (fl->exists ())
@@ -1174,7 +1174,7 @@ TAO_Storable_Naming_Context::recreate_all (
 
   // get the counter from disk
   TAO_NS_Persistence_Global global;
-  TAO_Storable_Naming_Context_ReaderWriter rw(*gfl_.get());
+  TAO_Storable_Naming_Context_ReaderWriter rw(*gfl_.get ());
   rw.read_global (global);
   gcounter_ = global.counter ();
   if (redundant_)

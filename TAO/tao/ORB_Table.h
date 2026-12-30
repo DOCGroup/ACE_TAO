@@ -143,9 +143,9 @@ namespace TAO
   class ORB_Core_Ref_Counter
   {
   public:
-    ORB_Core_Ref_Counter ();
+    ORB_Core_Ref_Counter () = default;
 
-    ORB_Core_Ref_Counter (::TAO_ORB_Core * core);
+    ORB_Core_Ref_Counter (::TAO_ORB_Core *core);
     ~ORB_Core_Ref_Counter ();
     ORB_Core_Ref_Counter (ORB_Core_Ref_Counter const & rhs);
 

@@ -23,7 +23,7 @@
 
 // Some constants used below.
 constexpr CORBA::ULong DEFAULT_LOOP_COUNT = 250;
-char const *DEFAULT_FACTORY_IOR = "ior00";
+constexpr char DEFAULT_FACTORY_IOR[] = "ior00";
 constexpr int SMALL_OCTET_SEQ_LENGTH = 16;
 constexpr int LARGE_OCTET_SEQ_LENGTH = 4096;
 constexpr int SMALL_LONG_SEQ_LENGTH = 4;
@@ -65,11 +65,10 @@ private:
   int parse_args ();
 
   /// Function to read the cubit factory IOR from a file.
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Prints the timing stats.
-  void print_stats (char const *call_name,
-                    ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time);
+  void print_stats (char const *call_name, ACE_Profile_Timer::ACE_Elapsed_Time const &elapsed_time);
 
   /// @name DII versions of Cubit operations
   /// @{
@@ -111,7 +110,7 @@ private:
   CORBA::ULong loop_count_;
 
   /// Flag to tell server to exit.
-  int shutdown_;
+  bool shutdown_ {};
 
   /// Storage of the ORB reference.
   CORBA::ORB_var orb_var_ {};
@@ -264,9 +263,9 @@ DII_Cubit_Client::parse_args ()
         if (result < 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read ior from %s : %p\n",
-                               opts.opt_arg ()),
-                              -1);
+                                   "Unable to read ior from %s : %p\n",
+                                   opts.opt_arg ()),
+                                  -1);
           }
         break;
       case 'x':   // Shut down server after test run.
@@ -275,25 +274,25 @@ DII_Cubit_Client::parse_args ()
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage: %s"
-                           " [-d]"
-                           " [-n calls/loop]"
-                           " [-i cubit-factory-IOR]"
-                           " [-f filename]"
-                           " [-x]"
-                           "\n",
-                           this->argv_ [0]),
-                          -1);
+                               "usage: %s"
+                               " [-d]"
+                               " [-n calls/loop]"
+                               " [-i cubit-factory-IOR]"
+                               " [-f filename]"
+                               " [-x]"
+                               "\n",
+                               this->argv_ [0]),
+                              -1);
       }
   return 0;  // Indicates successful parsing of command line.
 }
 
 // Get the factory IOR from the file created by the server.
 int
-DII_Cubit_Client::read_ior (ACE_TCHAR *filename)
+DII_Cubit_Client::read_ior (ACE_TCHAR const *filename)
 {
   // Open the file for reading.
-  this->f_handle_ = ACE_OS::open (filename,0);
+  this->f_handle_ = ACE_OS::open (filename, 0);
 
   if (this->f_handle_ == ACE_INVALID_HANDLE)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -307,9 +306,9 @@ DII_Cubit_Client::read_ior (ACE_TCHAR *filename)
 
   if (this->factory_IOR_.length () == 0)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Unable to allocate memory to read ior (%p)\n"),
-                       ACE_TEXT ("read")),
-                      -1);
+                         ACE_TEXT ("Unable to allocate memory to read ior (%p)\n"),
+                         ACE_TEXT ("read")),
+                        -1);
   return 0;
 }
 
@@ -317,8 +316,7 @@ DII_Cubit_Client::read_ior (ACE_TCHAR *filename)
 // IDL_Cubit, for ease of comparison.
 
 void
-DII_Cubit_Client::print_stats (char const *call_name,
-                               ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time)
+DII_Cubit_Client::print_stats (char const *call_name, ACE_Profile_Timer::ACE_Elapsed_Time const &elapsed_time)
 {
   ACE_DEBUG ((LM_DEBUG,
               "%s:\n",

@@ -38,8 +38,8 @@ public:
   Thr_ID (Thr_ID &&) = delete;
   Thr_ID &operator= (Thr_ID const &) = delete;
   Thr_ID &operator= (Thr_ID &&) = delete;
-  int thr_id ();
-  void thr_id (int);
+  int thr_id () const;
+  void thr_id (int const);
 
 private:
   int thr_id_;
@@ -67,14 +67,14 @@ public:
     PERFORMANCE
   };
 
-  int benchmark_type ();
+  int benchmark_type () const;
   // RTTI information of this module.
 
-  int thr_id ();
+  int thr_id () const;
   // Returns our thread id;
 
 protected:
-  Benchmark_Base (int type = BENCHMARK_BASE);
+  Benchmark_Base (int const type = BENCHMARK_BASE);
   // Default ctor.
 
   int benchmark_type_;

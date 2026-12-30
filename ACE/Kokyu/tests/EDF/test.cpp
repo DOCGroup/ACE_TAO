@@ -14,14 +14,15 @@ int parse_args (int argc, ACE_TCHAR *argv[]);
 class MyCommand : public Kokyu::Dispatch_Command
 {
 public:
-  MyCommand(int i)
-    :Kokyu::Dispatch_Command(1),id_(i)
+  explicit MyCommand (int i)
+    : Kokyu::Dispatch_Command (true), id_ (i)
   {
   }
   MyCommand (MyCommand const &) = delete;
   MyCommand (MyCommand &&) = delete;
   MyCommand &operator= (MyCommand const &) = delete;
   MyCommand &operator= (MyCommand &&) = delete;
+
   int execute () override;
 
 private:
@@ -44,9 +45,9 @@ int MyCommand::execute ()
       return 0;
     }
     ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("getprio failed")),
-                      -1);
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("getprio failed")),
+                        -1);
   }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -104,9 +105,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv)
 
   ACE_Time_Value deadline1, deadline2, deadline3;
 
-  deadline1 = current_time + ACE_Time_Value(150,0);
-  deadline2 = current_time + ACE_Time_Value(200,0);
-  deadline3 = current_time + ACE_Time_Value(100,0);
+  deadline1 = current_time + ACE_Time_Value(150, 0);
+  deadline2 = current_time + ACE_Time_Value(200, 0);
+  deadline3 = current_time + ACE_Time_Value(100, 0);
 
   qos1.preemption_priority_ = 1;
   qos1.deadline_ = deadline1;

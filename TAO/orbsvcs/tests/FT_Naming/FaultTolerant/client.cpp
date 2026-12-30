@@ -17,6 +17,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 #include "orbsvcs/Naming/FaultTolerant/nsgroup_svc.h"
+#include "orbsvcs/PortableGroup/PG_Object_Group.h"
 
 #include <iostream>
 
@@ -123,7 +124,43 @@ do_equivalence_objectgroup_test (
   int c_depth,
   int o_breadth);
 
-//
+namespace
+{
+  bool test_group_name ()
+  {
+    TAO::PG_Object_Group_Manipulator manipulator;
+    TAO::PG_Object_Group group (CORBA::ORB::_nil (), PortableGroup::FactoryRegistry::_nil (), manipulator);
+    if (group.get_name ())
+      {
+        return false;
+      }
+
+    group.set_name ("original");
+    std::optional<std::string> const original_name = group.get_name ();
+    if (!original_name || *original_name != "original")
+      {
+        return false;
+      }
+
+    group.set_name ("replacement");
+    std::optional<std::string> const replacement_name = group.get_name ();
+    if (*original_name != "original" || !replacement_name || *replacement_name != "replacement")
+      {
+        return false;
+      }
+
+    group.set_name ("");
+    std::optional<std::string> const empty_name = group.get_name ();
+    if (!empty_name || !empty_name->empty ())
+      {
+        return false;
+      }
+
+    group.set_name (nullptr);
+    return !group.get_name ();
+  }
+}
+
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -183,6 +220,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     // Initialize orb
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
 
+    if (!test_group_name ())
+      {
+        orb->destroy ();
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ERROR: optional object group name test failed\n")), RC_ERROR);
+      }
+
     ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("b:d:o:p:q:r:s:"));
     int c;
     int i;
@@ -210,7 +253,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           if (i<2)
           {
             ACE_ERROR((LM_ERROR,
-                       ACE_TEXT ("Invalid depth, must be 2 or more\n")));
+                         ACE_TEXT ("Invalid depth, must be 2 or more\n")));
             ACE_OS::exit(RC_ERROR);
           }
           c_depth = i;
@@ -270,16 +313,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("Argument %c \n usage:  %s")
-                             ACE_TEXT (" [-b <breadth of context tree>]")
-                             ACE_TEXT (" [-d <depth of context tree>]")
-                             ACE_TEXT (" [-o <breadth of object tree>]")
-                             ACE_TEXT (" -p <ior of first name server>")
-                             ACE_TEXT (" -q <ior of second name server>")
-                             ACE_TEXT (" -r <ior of first naming server>")
-                             ACE_TEXT (" -s <ior of second naming server>")
-                             ACE_TEXT ("\n")),
-                             RC_ERROR);
+                               ACE_TEXT ("Argument %c \n usage:  %s")
+                               ACE_TEXT (" [-b <breadth of context tree>]")
+                               ACE_TEXT (" [-d <depth of context tree>]")
+                               ACE_TEXT (" [-o <breadth of object tree>]")
+                               ACE_TEXT (" -p <ior of first name server>")
+                               ACE_TEXT (" -q <ior of second name server>")
+                               ACE_TEXT (" -r <ior of first naming server>")
+                               ACE_TEXT (" -s <ior of second naming server>")
+                               ACE_TEXT ("\n")),
+                               RC_ERROR);
         }
 
     switch(test_type) {
@@ -1552,7 +1595,7 @@ do_persistence_objectgroup_test (
             if (locations->length () != num_locations)
               {
                 ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("ERROR: Expected %d members but got %d ")
+                            ACE_TEXT ("ERROR: Expected %u members but got %u ")
                             ACE_TEXT ("instead\n"),
                             num_locations, locations->length ()));
               }

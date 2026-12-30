@@ -51,15 +51,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
-      {
-      case 'w':
-        n_workers = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        print_usage_and_die ();
-        break;
-      }
+    {
+      switch (c)
+        {
+        case 'w':
+          n_workers = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 // Worker tries to acquire the semaphore, hold it for a while, and
@@ -107,9 +109,9 @@ worker (void *)
                       ACE_TEXT (" (%P|%t) awake in time\n")));
 
           if (++n_awoken2 >= (n_workers/2))
-            {
-              evt.reset ();    // reset signal (rest times out)
-            }
+          {
+            evt.reset ();    // reset signal (rest times out)
+          }
         }
 
       // Check to ensure that an "infinite timeout" will work.

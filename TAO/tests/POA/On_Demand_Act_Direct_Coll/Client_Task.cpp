@@ -27,10 +27,10 @@ Client_Task::svc ()
       if (CORBA::is_nil (test.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                               "Nil Test::Hello reference <%s>\n",
-                               input_),
-                               1);
-         }
+                             "Nil Test::Hello reference <%s>\n",
+                             this->input_),
+                            1);
+        }
 
       CORBA::String_var const ior = this->corb_->object_to_string (test.in ());
 
@@ -40,8 +40,9 @@ Client_Task::svc ()
           CORBA::String_var const the_string = test->get_string ();
           if (std::strcmp (the_string.in (), "Hello there!") != 0)
              {
-               ACE_ERROR ((LM_ERROR, "(%P|%t) - Error, incorrect string returned <%C>\n",
-               the_string.in ()));
+               ACE_ERROR ((LM_ERROR,
+                          "(%P|%t) - Error, incorrect string returned <%C>\n",
+                          the_string.in ()));
              }
            else
              {
@@ -74,6 +75,6 @@ Client_Task::svc ()
       ex._tao_print_exception ("Exception caught:");
       status = 1;
     }
-  corb_->destroy ();
+  this->corb_->destroy ();
   return status;
 }

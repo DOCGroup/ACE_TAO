@@ -89,11 +89,11 @@ void
 CEC_Counting_Supplier_Task::stop ()
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
-  this->stop_flag_ = 1;
+  this->stop_flag_ = true;
 }
 
 CORBA::ULong
-CEC_Counting_Supplier_Task::push_count ()
+CEC_Counting_Supplier_Task::push_count () const
 {
   return this->push_count_;
 }
@@ -200,9 +200,9 @@ CEC_Pull_Counting_Supplier::try_pull (CORBA::Boolean_out has_event)
   else
     {
       // We have an event
-      has_event = 1;
+      has_event = true;
       ++this->event_count;
-   }
+    }
 
   CORBA::Any event;
   event <<= CORBA::Long(0);

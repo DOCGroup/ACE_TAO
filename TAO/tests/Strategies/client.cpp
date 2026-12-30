@@ -5,7 +5,7 @@
 struct Client_Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
-  int server_shutdown {};
+  bool server_shutdown {};
 };
 
 int
@@ -21,13 +21,13 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
         options.ior = get_opts.opt_arg ();
         break;
       case 'x':
-        options.server_shutdown = 1;
+        options.server_shutdown = true;
         break;
 
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
+                           ACE_TEXT ("usage:  %s ")
                            "-k <ior> "
                            "\n",
                            argv [0]),
@@ -76,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
                              options.ior),
                             1);
         }
@@ -88,7 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (ret_value == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "The server has been contacted !!\n",
+                      ACE_TEXT ("The server has been contacted !!\n"),
                       0));
         }
 

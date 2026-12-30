@@ -22,7 +22,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CosNotifyChannelAdmin::EventChannel::_narrow(ecObj.in());
 
       CosNotifyChannelAdmin::AdminID adminid;
-      CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
+      CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
         CosNotifyChannelAdmin::AND_OP;
 
       CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
@@ -32,14 +32,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references("RootPOA");
 
       PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (poa_object.in());
+        PortableServer::POA::_narrow (poa_object.in ());
 
       PortableServer::Servant_var<StructuredEventConsumer_i> servant =
         new StructuredEventConsumer_i (orb.in ());
 
-      PortableServer::ObjectId_var objectId = poa->activate_object (servant.in());
+      PortableServer::ObjectId_var object_id = poa->activate_object (servant.in ());
 
-      CORBA::Object_var consumer_obj = poa->id_to_reference (objectId.in ());
+      CORBA::Object_var consumer_obj = poa->id_to_reference (object_id.in ());
 
       CosNotifyComm::StructuredPushConsumer_var consumer =
         CosNotifyComm::StructuredPushConsumer::_narrow (consumer_obj.in ());
@@ -71,7 +71,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       added[0].type_name = CORBA::string_dup ("examples");
       removed[0].domain_name = CORBA::string_dup ("*");
       removed[0].type_name = CORBA::string_dup ("*");
-
       supplier_proxy->subscription_change (added, removed);
 
       PortableServer::POAManager_var poa_manager = poa->the_POAManager();

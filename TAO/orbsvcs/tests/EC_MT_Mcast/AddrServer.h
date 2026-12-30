@@ -22,7 +22,7 @@ class AddrServer : public POA_RtecUDPAdmin::AddrServer
 public:
   AddrServer& operator= (AddrServer const&) = delete;
   AddrServer& operator= (AddrServer&&) = delete;
-  AddrServer (ACE_INET_Addr const &addr);
+  AddrServer (ACE_INET_Addr const& addr);
 
   // = The RtecUDPAdmin::AddrServer methods
   void get_addr (RtecEventComm::EventHeader const& header, RtecUDPAdmin::UDP_Addr_out addr) override;

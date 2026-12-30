@@ -27,8 +27,8 @@ ACE_TMAIN (int, ACE_TCHAR *[])
           "-k file://test.ior")) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "ERROR: Client unable to process the "
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ERROR: Client unable to process the ")
                          "Service Configurator directive"),
                         -1);
     }

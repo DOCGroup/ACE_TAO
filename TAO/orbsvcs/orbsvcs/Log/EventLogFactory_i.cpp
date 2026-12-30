@@ -22,7 +22,7 @@ TAO_EventLogFactory_i::TAO_EventLogFactory_i () :
                         TAO_CEC_EventChannel (attr),
                         CORBA::NO_MEMORY ());
 
-      impl->activate ();
+      this->impl->activate ();
     }
   catch (CORBA::Exception const &ex)
     {
@@ -130,10 +130,10 @@ TAO_EventLogFactory_i::create_with_id (
                           & thresholds);
 
 #if (TAO_HAS_MINIMUM_POA == 0)
-  DsLogAdmin::Log_var log =
+  DsLogAdmin::Log_var const log =
     this->create_log_reference (id);
 #else
-  DsLogAdmin::Log_var log =
+  DsLogAdmin::Log_var const log =
     this->create_log_object (id);
 #endif
 

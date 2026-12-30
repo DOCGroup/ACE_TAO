@@ -192,7 +192,7 @@ TAO_Thread_Lane::new_dynamic_thread ()
                     this->lock_,
                     false);
 
-  TAO_Thread_Pool_Manager &manager = this->pool_.manager ();
+  TAO_Thread_Pool_Manager const &manager = this->pool_.manager ();
 
   if (!manager.orb_core ().has_shutdown () && !this->shutdown_&&
       this->dynamic_threads_.thr_count () < this->dynamic_threads_number_)
@@ -299,33 +299,25 @@ TAO_Thread_Lane::open ()
   TAO_EndpointSet endpoint_set;
 
   // Create a string just *:* which means all pools all thread id's
-  ACE_OS::sprintf (pool_lane_id,
-                   "*:*");
+  ACE_OS::sprintf (pool_lane_id, "*:*");
 
   // Get the endpoints for all
   params->get_endpoint_set (pool_lane_id, endpoint_set);
 
   // Create a string with pool:* which means all lanes for this pool
-  ACE_OS::sprintf (pool_lane_id,
-                   "%d:*",
-                   this->pool ().id ());
+  ACE_OS::sprintf (pool_lane_id, "%d:*", this->pool ().id ());
 
   // Get the endpoints for this pool.
   params->get_endpoint_set (pool_lane_id, endpoint_set);
 
   // Create a string with *:lane which means a lan of all pools
-  ACE_OS::sprintf (pool_lane_id,
-                   "*:%d",
-                   this->id ());
+  ACE_OS::sprintf (pool_lane_id, "*:%d", this->id ());
 
   // Get the endpoints for this lane.
   params->get_endpoint_set (pool_lane_id, endpoint_set);
 
   // Create a string with the pool:thread id.
-  ACE_OS::sprintf (pool_lane_id,
-                   "%d:%d",
-                   this->pool ().id (),
-                   this->id ());
+  ACE_OS::sprintf (pool_lane_id, "%d:%d", this->pool ().id (), this->id ());
 
   // Get the endpoints for this lane.
   params->get_endpoint_set (pool_lane_id, endpoint_set);
@@ -382,7 +374,7 @@ TAO_Thread_Lane::wait ()
   this->dynamic_threads_.wait ();
 }
 
-int
+bool
 TAO_Thread_Lane::is_collocated (TAO_MProfile const &mprofile)
 {
   return this->resources_.is_collocated (mprofile);
@@ -634,7 +626,7 @@ TAO_Thread_Pool::wait ()
     this->lanes_[i]->wait ();
 }
 
-int
+bool
 TAO_Thread_Pool::is_collocated (TAO_MProfile const &mprofile)
 {
   // Finalize all the lanes.
@@ -651,7 +643,7 @@ TAO_Thread_Pool::is_collocated (TAO_MProfile const &mprofile)
         }
     }
 
-  return 0;
+  return false;
 }
 
 int
@@ -741,7 +733,7 @@ TAO_Thread_Pool_Manager::wait ()
     }
 }
 
-int
+bool
 TAO_Thread_Pool_Manager::is_collocated (TAO_MProfile const &mprofile)
 {
   // Finalize all the pools.
@@ -749,7 +741,7 @@ TAO_Thread_Pool_Manager::is_collocated (TAO_MProfile const &mprofile)
        iterator != this->thread_pools_.end ();
        ++iterator)
     {
-      int const result = (*iterator).int_id_->is_collocated (mprofile);
+      bool const result = (*iterator).int_id_->is_collocated (mprofile);
 
       if (result)
         {
@@ -757,7 +749,7 @@ TAO_Thread_Pool_Manager::is_collocated (TAO_MProfile const &mprofile)
         }
     }
 
-  return 0;
+  return false;
 }
 
 RTCORBA::ThreadpoolId

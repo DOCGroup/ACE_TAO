@@ -47,7 +47,7 @@ Echo_Server_ORBInitializer::post_init (
                     Echo_Server_Request_Interceptor,
                     CORBA::NO_MEMORY ());
 
-  PortableInterceptor::ServerRequestInterceptor_var
+  PortableInterceptor::ServerRequestInterceptor_var const
     server_interceptor = interceptor;
 
   CORBA::Any proc_mode_as_any {};

@@ -62,8 +62,7 @@ public:
   Throughput_StructuredPushConsumer& operator= (Throughput_StructuredPushConsumer&&) = delete;
 
   // = StructuredPushSupplier methods
-  void push_structured_event (
-        CosNotification::StructuredEvent const & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 
   /// Accumulate the throughput statistics into <throughput>
   void accumulate_into (ACE_Throughput_Stats& throughput) const;

@@ -43,7 +43,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
+                           ACE_TEXT ("usage:  %s ")
                            "-a <iorfile>"
                            "-b <iorfile>"
                            "-c <output ior file>"
@@ -218,7 +218,7 @@ Manager::write_to_file ()
         ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
       if (!output_file)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s",
+                           ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                            ior_output_file),
                           1);
       ACE_OS::fprintf (output_file.get (), "%s", iorref.in ());
@@ -228,7 +228,7 @@ Manager::write_to_file ()
 }
 
 CORBA::ORB_ptr
-Manager::orb ()
+Manager::orb () const
 {
   return this->orb_.in ();
 }
@@ -270,13 +270,12 @@ Client_i::init ()
     this->orb_->string_to_object (data);
 
   // Combined IOR stuff
-  Simple_Server_var server =
-    Simple_Server::_narrow (object.in ());
+  Simple_Server_var server = Simple_Server::_narrow (object.in ());
 
   if (CORBA::is_nil (server.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  "Object reference <%C> is nil\n",
+                  ACE_TEXT ("Object reference <%C> is nil\n"),
                   data));
     }
 

@@ -132,9 +132,7 @@ TAO_AV_Connector_Registry::open (TAO_Base_StreamEndPoint *endpoint,
                       // add connector to list.
                       this->connectors_.insert (control_connector);
 
-                      if (control_connector->open (endpoint,
-                                                   av_core,
-                                                   control_flow_factory) == -1)
+                      if (control_connector->open (endpoint, av_core, control_flow_factory) == -1)
                       {
                         return -1;
                       }
@@ -245,9 +243,7 @@ TAO_AV_Acceptor_Registry::open (TAO_Base_StreamEndPoint *endpoint,
 
       if (address == nullptr)
         {
-          retv = this->open_default (endpoint,
-                                     av_core,
-                                     entry);
+          retv = this->open_default (endpoint, av_core, entry);
           if(retv < 0)
           {
             return retv;
@@ -272,11 +268,7 @@ TAO_AV_Acceptor_Registry::open (TAO_Base_StreamEndPoint *endpoint,
                       // add acceptor to list.
                       this->acceptors_.insert (acceptor);
 
-                      if (acceptor->open (endpoint,
-                                          av_core,
-                                          entry,
-                                          flow_factory,
-                                          TAO_AV_Core::TAO_AV_DATA) == -1)
+                      if (acceptor->open (endpoint, av_core, entry, flow_factory, TAO_AV_Core::TAO_AV_DATA) == -1)
                       {
                         return -1;
                       }
@@ -366,8 +358,7 @@ TAO_AV_Acceptor_Registry::open_default (TAO_Base_StreamEndPoint *endpoint,
     ORBSVCS_DEBUG((LM_DEBUG, "(%N,%l) Matched flow_protocol: %s, Looking for transport protocol: %s\n", flow_protocol, transport_protocol));
   }
 
-  TAO_AV_Transport_Factory *transport_factory =
-    av_core->get_transport_factory (transport_protocol);
+  TAO_AV_Transport_Factory *transport_factory = av_core->get_transport_factory (transport_protocol);
 
   if (transport_factory == nullptr)
   {
@@ -589,10 +580,12 @@ TAO_AV_Flow_Handler::stop (TAO_FlowSpec_Entry::Role role)
       {
         int result =  this->event_handler ()->reactor ()->cancel_timer (this->timer_id_);
         if (result <  0)
+        {
           if (TAO_debug_level > 0)
           {
             ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_Flow_Handler::stop:cancel_timer failed\n"));
           }
+        }
       }
       break;
     default:

@@ -205,14 +205,9 @@ TimeStamp_Protocol_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
 
 
   TimeStamp_Protocol_Object *object {};
-  ACE_NEW_RETURN (object,
-                  TimeStamp_Protocol_Object (callback,
-                                             transport),
-                  0);
-  callback->open (object,
-                  handler);
-  endpoint->set_protocol_object (entry->flowname (),
-                                 object);
+  ACE_NEW_RETURN (object, TimeStamp_Protocol_Object (callback, transport), nullptr);
+  callback->open (object, handler);
+  endpoint->set_protocol_object (entry->flowname (), object);
   return object;
 }
 

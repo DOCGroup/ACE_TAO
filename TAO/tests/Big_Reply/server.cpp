@@ -17,7 +17,7 @@ CORBA::ULong constexpr data_size = 4000000;
 class OrbTask : public ACE_Task_Base
 {
 public:
-  OrbTask (CORBA::ORB_ptr orb)
+  explicit OrbTask (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
@@ -76,7 +76,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Server_Options options {};
-  ACE_DEBUG ((LM_DEBUG, "Starting server\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Starting server\n")));
 
   try
     {
@@ -88,7 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to initialize the POA.\n"),
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
                             1);
         }
 
@@ -127,7 +127,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", options.ior_output_file), 1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s\n"),
+                             options.ior_output_file), 1);
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
@@ -136,13 +137,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       OrbTask task (orb.in ());
 
       if (task.activate (THR_NEW_LWP | THR_JOINABLE,
-                           options.thread_count) != 0)
+                         options.thread_count) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot activate threads\n"),
                           1);
       task.wait ();
 
-      ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("event loop finished\n")));
 
       root_poa->destroy (true, true);
     }
@@ -152,7 +153,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-  ACE_DEBUG ((LM_DEBUG, "Ending server\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Ending server\n")));
 
   return 0;
 }

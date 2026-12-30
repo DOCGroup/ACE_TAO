@@ -32,16 +32,13 @@ public:
 
   void invoke (CORBA::ServerRequest_ptr request) override;
 
-  virtual void invoke (CORBA::ServerRequest_ptr request,
-                       TAO_AMH_DSI_Response_Handler_ptr rh);
-  CORBA::RepositoryId _primary_interface (
-      PortableServer::ObjectId const &oid,
-      PortableServer::POA_ptr poa) override;
+  virtual void invoke (CORBA::ServerRequest_ptr request, TAO_AMH_DSI_Response_Handler_ptr rh);
+  CORBA::RepositoryId _primary_interface (PortableServer::ObjectId const &oid, PortableServer::POA_ptr poa) override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #if defined(_MSC_VER)

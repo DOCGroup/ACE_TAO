@@ -60,7 +60,7 @@ void Temperature_Grapher::update_graph ()
        set_iterator.advance ())
     {
       Name_Binding binding (entry);
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s\t%s\t%s\n"),
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%C\t%C\t%C\n"),
                   binding.type (),
                   binding.name (),
                   binding.value ()));

@@ -549,10 +549,12 @@ ACE_Logging_Strategy::handle_timeout (ACE_Time_Value const &, void const *)
               // number) watch if we reached max_file_number_.
               int max_num;
               if (fixed_number_ && count_ > max_file_number_)
-                // count_ will always be bigger than max_file_number_,
-                // so do nothing so to always reorder files from
-                // max_file_number_.
-                max_num = max_file_number_;
+                {
+                  // count_ will always be bigger than max_file_number_,
+                  // so do nothing so to always reorder files from
+                  // max_file_number_.
+                  max_num = max_file_number_;
+                }
               else
               {
                 max_num = count_;

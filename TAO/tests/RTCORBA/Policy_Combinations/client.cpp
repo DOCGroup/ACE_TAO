@@ -93,15 +93,13 @@ Task::svc ()
       object =
         this->orb_->string_to_object (ior);
 
-      test_var test =
-        test::_narrow (object.in ());
+      test_var test = test::_narrow (object.in ());
 
       for (int i {}; i < iterations; i++)
         {
           current->the_priority (default_thread_priority);
 
-          CORBA::Short priority =
-            test->method ();
+          CORBA::Short priority = test->method ();
 
           if (priority != TAO_INVALID_PRIORITY)
             {
@@ -162,16 +160,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  orb.in ());
 
       // Task activation flags.
-      long flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
-      result =
-        task.activate (flags,
-                       1, 0,
-                       minimum_priority);
+      result = task.activate (flags, 1, 0, minimum_priority);
       if (result == -1)
         {
           if (errno == EPERM)
@@ -184,13 +176,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (0);
+            }
         }
 
       // Wait for task to exit.
-      result =
-        thread_manager.wait ();
+      result = thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
   catch (CORBA::Exception const &ex)

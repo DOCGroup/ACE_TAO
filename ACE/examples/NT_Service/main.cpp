@@ -40,12 +40,12 @@ private:
 private:
   char progname[128];
 
-  int opt_install;
-  int opt_remove;
-  int opt_start;
-  int opt_kill;
-  int opt_type;
-  int opt_debug;
+  bool opt_install {};
+  bool opt_remove {};
+  bool opt_start {};
+  bool opt_kill {};
+  bool opt_type {};
+  bool opt_debug {};
 
   int opt_startup;
 };

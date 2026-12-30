@@ -127,7 +127,7 @@ class Handler : public ACE_Event_Handler
 {
 public:
   Handler (ACE_Time_Value const &expiration_time);
-  ~Handler () override;
+  ~Handler () override = default;
   Handler (Handler const &) = delete;
   Handler (Handler &&) = delete;
   Handler &operator= (Handler const &) = delete;

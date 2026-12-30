@@ -53,7 +53,7 @@ namespace ACE
         // is 0 (wait as long as it takes) then don't worry about the blocking
         // status; we'll block in SSL_connect if the socket is blocking, and
         // block in ACE::select if not.
-        int reset_blocking_mode {};
+        bool reset_blocking_mode {};
         if (timeout != nullptr)
           {
             reset_blocking_mode = ACE_BIT_DISABLED (ACE::get_flags (handle),
@@ -70,9 +70,9 @@ namespace ACE
 
         ACE_Time_Value t;
         if (timeout != nullptr)
-          {
-            t = *timeout;   // Need a non-const copy.
-          }
+        {
+          t = *timeout;   // Need a non-const copy.
+        }
 
         // Take into account the time between each select() call below.
         ACE_Countdown_Time countdown ((timeout == nullptr ? nullptr : std::addressof (t)));
@@ -199,9 +199,9 @@ namespace ACE
         INET_TRACE ("SSL_Proxy_Connector::connect");
 
         if (new_stream.get_handle () != ACE_INVALID_HANDLE)
-          {
-            return -1;    // SSL already connected, somebody made a mistake here
-          }
+        {
+          return -1;    // SSL already connected, somebody made a mistake here
+        }
 
         // Set the handle from the established proxy connection in the
         // SSL_SOCK_Stream.

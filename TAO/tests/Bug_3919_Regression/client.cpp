@@ -183,18 +183,17 @@ struct Caller : public std::function<void(T)>
   }
 
   /// Function call operator overload.
-  void operator() (T f)
+  void operator() (T const f)
   {
     try
       {
-        f (orb.in (),
-           hello.in ());
+        f (this->orb.in (), this->hello.in ());
       }
     catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("Exception thrown:");
 
-        success = false;
+        this->success = false;
       }
   }
 

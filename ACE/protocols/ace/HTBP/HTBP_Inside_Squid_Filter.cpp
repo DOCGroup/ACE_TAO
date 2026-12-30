@@ -76,13 +76,13 @@ ACE::HTBP::Inside_Squid_Filter::make_request_header (ACE::HTBP::Channel *ch,
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT("HTBP::Inside_Squid_Filter: insufficient ")
-                         ACE_TEXT("buffer space for request header, need %d ")
-                         ACE_TEXT("got %d\n"),
+                         ACE_TEXT("buffer space for request header, need %B ")
+                         ACE_TEXT("got %B\n"),
                          size, buffer_size),
                         -1);
     }
 
-  ACE_OS::sprintf (buffer,format,
+  ACE_OS::sprintf (buffer, format,
                    cmd,remote_host,remote_port,
                    local_htid, session->session_id().id_,
                    ch->request_count());

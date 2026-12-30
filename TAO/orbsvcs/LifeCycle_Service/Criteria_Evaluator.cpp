@@ -17,11 +17,11 @@ Criteria_Evaluator::Criteria_Evaluator (CosLifeCycle::Criteria const &criteria)
 Criteria_Evaluator::~Criteria_Evaluator () = default;
 
 LifeCycleService::Criteria_Evaluator::SeqNamedValuePair const *
-Criteria_Evaluator::getInitialization ()
+Criteria_Evaluator::getInitialization () const
 {
   LifeCycleService::Criteria_Evaluator::SeqNamedValuePair const * sequence_ptr {};
 
-  CORBA::Any_ptr any_ptr =
+  CORBA::Any const *any_ptr =
     this->getCriteriaMember ("initialization");
 
   if (any_ptr == nullptr)
@@ -36,11 +36,11 @@ Criteria_Evaluator::getInitialization ()
 }
 
 char *
-Criteria_Evaluator::getFilter ()
+Criteria_Evaluator::getFilter () const
 {
   char const * string {};
   CORBA::Any value;
-  CORBA::Any_ptr any_ptr = this->getCriteriaMember ("filter");
+  CORBA::Any const *any_ptr = this->getCriteriaMember ("filter");
 
   if (any_ptr == nullptr)
     {
@@ -51,8 +51,8 @@ Criteria_Evaluator::getFilter ()
   return CORBA::string_dup (string);
 }
 
-CORBA::Any *
-Criteria_Evaluator::getCriteriaMember (char const * member_name)
+CORBA::Any const *
+Criteria_Evaluator::getCriteriaMember (char const *member_name) const
 {
   if (!ACE_OS::strcmp(member_name, "initialization")
       && !ACE_OS::strcmp(member_name, "filter")

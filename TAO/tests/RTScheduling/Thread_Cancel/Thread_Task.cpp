@@ -82,7 +82,7 @@ Thread_Task::svc ()
         RTScheduling::Current::NameList_var name_list = this->current_->current_scheduling_segment_names ();
 
         ACE_DEBUG ((LM_DEBUG,
-                    "Scheduling Segments for DT %d :\n",
+                    "Scheduling Segments for DT %B :\n",
                     count));
 
         for (unsigned int i = 0; i < name_list->length ();++i)

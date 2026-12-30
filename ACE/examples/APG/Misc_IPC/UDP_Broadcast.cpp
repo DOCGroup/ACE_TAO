@@ -9,9 +9,9 @@
 #include "ace/INET_Addr.h"
 #include "ace/SOCK_Dgram_Bcast.h"
 
-int send_broadcast (u_short to_port)
+int send_broadcast (u_short const to_port)
 {
-  char const *message = "this is the message!\n";
+  constexpr char message[] = "this is the message!\n";
   ACE_INET_Addr const my_addr (static_cast<u_short> (10101));
   ACE_SOCK_Dgram_Bcast udp (my_addr);
   ssize_t const sent = udp.send (message, ACE_OS::strlen (message) + 1, to_port);

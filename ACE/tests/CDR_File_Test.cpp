@@ -176,9 +176,9 @@ run_test (int write_file,
       size_t n = file.send (&byte_order, 1);
       if (n != 1)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("send failed on %p\n"),
-                           filename),
-                          -1);
+                             ACE_TEXT ("send failed on %p\n"),
+                             filename),
+                            -1);
 
       ACE_OutputCDR output_cdr (0,
                                 ACE_CDR_BYTE_ORDER,
@@ -253,7 +253,7 @@ run_test (int write_file,
       if (size != 1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("Read %d bytes, rather than expected ")
+                             ACE_TEXT ("Read %b bytes, rather than expected ")
                              ACE_TEXT ("1 bytes\n"),
                              size),
                             -1);

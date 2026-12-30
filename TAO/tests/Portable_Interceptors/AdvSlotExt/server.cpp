@@ -51,7 +51,7 @@ PortableInterceptor::SlotId slot_id;
 class StateTransferImpl: public virtual POA_StateTransfer
 {
 public:
-  StateTransferImpl (ORB_ptr orb)
+  explicit StateTransferImpl (ORB_ptr orb)
       : orb_ (ORB::_duplicate (orb))
   {
   }
@@ -89,7 +89,7 @@ class ReplicaController: public virtual ServerRequestInterceptor,
                          public virtual ::CORBA::LocalObject
 {
 public:
-  ReplicaController (PortableInterceptor::Current_ptr pi_current)
+  explicit ReplicaController (PortableInterceptor::Current_ptr pi_current)
    : pi_current_ (PortableInterceptor::Current::_duplicate (pi_current))
   {
   }
@@ -145,9 +145,9 @@ public:
     CORBA::String_var const op = ri->operation ();
 
     if (std::strcmp (op.in (), "number") != 0)
-      {
-        return; // Don't mess with PICurrent if not invoking test method.
-      }
+    {
+      return; // Don't mess with PICurrent if not invoking test method.
+    }
 
     Any_var const state (ri->get_slot (slot_id));
     CORBA::Long n {};
@@ -242,14 +242,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                            "Cannot open output file <%s> for writing "
-                            "IOR: %s",
-                            ior_output_file,
-                            ior.in ()),
-                            1);
-        }
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file <%s> for writing "
+                               "IOR: %s",
+                               ior_output_file,
+                               ior.in ()),
+                              1);
+          }
 
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

@@ -69,10 +69,12 @@ Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::run_test ()
   this->init ();
 
   for (;;)
-    if (this->get_next_request () == -1)
-      {
-        return -1;
-      }
+    {
+      if (this->get_next_request () == -1)
+        {
+          return -1;
+        }
+    }
 
   ACE_NOTREACHED (return 0);
 }
@@ -130,7 +132,9 @@ Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::parse_commands (char const *buf)
           }
 
         if (cancel_cmd_->execute (&id) == -1)
-          ACE_DEBUG ((LM_DEBUG, "Timer #%d is not valid\n", id));
+          ACE_DEBUG ((LM_DEBUG,
+                      "Timer #%Lu is not valid\n",
+                      id));
       }
       break;
       /* NOTREACHED */

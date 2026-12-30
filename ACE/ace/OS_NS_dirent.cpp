@@ -175,7 +175,7 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
 {
   ACE_DIR *const dirp = ACE_OS::opendir (dirname);
 
-  if (dirp == 0)
+  if (dirp == nullptr)
     {
       return -1;
     }
@@ -227,7 +227,7 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
 
           arena_size = new_arena_size;
 
-          if (newv == 0)
+          if (newv == nullptr)
             {
               fail = 1;
               break;
@@ -244,13 +244,13 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
 #else
       size_t const dsize = sizeof (ACE_DIRENT) + ((ACE_OS::strlen (dp->d_name) + 1) * sizeof (ACE_TCHAR));
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (ACE_Allocator::instance()->malloc (dsize));
+      ACE_DIRENT *const newdp = static_cast<ACE_DIRENT *> (ACE_Allocator::instance ()->malloc (dsize));
 #else
       ACE_DIRENT *const newdp = static_cast<ACE_DIRENT *> (ACE_OS::malloc (dsize));
 #endif /* ACE_HAS_ALLOC_HOOKS */
 #endif /* ACE_LACKS_STRUCT_DIR */
 
-      if (newdp == 0)
+      if (newdp == nullptr)
         {
           fail = 1;
           break;
@@ -263,7 +263,7 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
       newdp->d_name = static_cast<ACE_TCHAR *> (ACE_OS::malloc ((ACE_OS::strlen (dp->d_name) + 1) * sizeof (ACE_TCHAR)));
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
-      if (newdp->d_name == 0)
+      if (newdp->d_name == nullptr)
         {
           fail = 1;
 #if defined (ACE_HAS_ALLOC_HOOKS)

@@ -28,13 +28,13 @@ public:
 
 private:
   /// Reference to the test interface
-  Test::Hello_var receiver_;
+  Test::Hello_var receiver_ {};
 
   Reply_Handler handler_;
 
-  Test::AMI_HelloHandler_var handler_var_;
+  Test::AMI_HelloHandler_var handler_var_ {};
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 #include /**/ "ace/post.h"
 #endif /* LONGUPCALLS_CLIENT_TASK_H */

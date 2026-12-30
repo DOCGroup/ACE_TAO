@@ -62,8 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
         orb->resolve_initial_references ("RootPOA");
@@ -112,8 +111,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::Object_var table_object =
              orb->resolve_initial_references ("IORTable");
 
-          IORTable::Table_var adapter =
-             IORTable::Table::_narrow (table_object.in ());
+          IORTable::Table_var adapter = IORTable::Table::_narrow (table_object.in ());
 
           if (CORBA::is_nil (adapter.in ()))
             {
@@ -131,7 +129,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
           if (output_file == 0)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                                ior_output_file),
                               1);
           ACE_DEBUG ((LM_DEBUG,"Wrote ior to %s\n",
@@ -141,7 +139,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           output_file = ACE_OS::fopen (another_output_file, "w");
           if (output_file == 0)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                                another_output_file),
                               1);
           ACE_DEBUG ((LM_DEBUG,"Wrote another ior to %s\n",

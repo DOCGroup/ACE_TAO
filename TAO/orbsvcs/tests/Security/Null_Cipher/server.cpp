@@ -44,9 +44,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (CORBA::is_nil (obj.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) ERROR: Unable to initialize the "
-                           "POA.\n"),
-                          1);
+                             ACE_TEXT ("(%P|%t) ERROR: Unable to initialize the POA.\n")),
+                            1);
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (obj.in ());
@@ -69,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var ior =
         orb->object_to_string (server.in ());
 
-      ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Activated as <%C>\n"), ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != 0)
@@ -87,9 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
       orb->run ();
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "\n"
-                  "Event loop finished.\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\nEvent loop finished.\n")));
 
       root_poa->destroy (true, true);
       orb->destroy ();

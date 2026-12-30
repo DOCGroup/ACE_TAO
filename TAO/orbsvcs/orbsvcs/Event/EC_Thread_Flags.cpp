@@ -81,7 +81,7 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
         }
       else
         {
-          int found {};
+          bool found {};
           for (size_t i {}; !found && i < num_flags; ++i)
             {
               if (ACE_OS::strcasecmp (tok, supported_flags_[i].n) == 0)
@@ -91,7 +91,7 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
                   // Can't use a switch for this b/c for some
                   // platforms the THR_* constants end up with
                   // the same values, and compiles get upset.
-                  long &sf = supported_flags_[i].v;
+                  long const &sf = supported_flags_[i].v;
                   if (sf == THR_SCHED_FIFO ||
                       sf == THR_SCHED_RR ||
                       sf == THR_SCHED_DEFAULT)
@@ -103,7 +103,7 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
                     {
                       this->scope_ = supported_flags_[i].v;
                     }
-                  found = 1;
+                  found = true;
                 }
             }
           if (!found)

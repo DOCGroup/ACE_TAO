@@ -99,7 +99,7 @@ gen_objref (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (root_poa.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Panic: nil RootPOA\n"),
+                             ACE_TEXT (" (%P|%t) Panic: nil RootPOA\n")),
                             1);
         }
     }

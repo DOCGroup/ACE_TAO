@@ -6,7 +6,7 @@ struct Client_Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
   int iterations {10};
-  int shutdown {};
+  bool shutdown {};
 };
 int nthreads = 1;
 
@@ -20,7 +20,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
     switch (c)
       {
       case 'x':
-        options.shutdown = 1;
+        options.shutdown = true;
         break;
 
       case 'k':

@@ -36,19 +36,19 @@ Server_Timer::handle_timeout (ACE_Time_Value const &, void const *)
       return 0;
     }
 
-    echo->echo_payload (pload);
+      echo->echo_payload (pload);
 
-    ACE_Time_Value tv (0, 20000);
-    this->reactor ()->schedule_timer (this, nullptr, tv);
-  }
-  catch (CORBA::Exception const &)
-  {
-    this->echo_ = Test::Echo::_nil ();
+      ACE_Time_Value const tv (0, 20000);
+      this->reactor ()->schedule_timer (this, nullptr, tv);
+    }
+    catch (CORBA::Exception const &)
+    {
+      this->echo_ = Test::Echo::_nil ();
 
-    this->reactor ()->cancel_timer (this);
+      this->reactor ()->cancel_timer (this);
 
-    return -1;
-  }
+      return -1;
+    }
 
   return 0;
 }

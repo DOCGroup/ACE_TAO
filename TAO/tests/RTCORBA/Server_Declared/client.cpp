@@ -66,8 +66,7 @@ check_policy (Test_ptr server)
   if (priority_model != RTCORBA::SERVER_DECLARED)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "ERROR: priority_model != "
-                         "RTCORBA::SERVER_DECLARED!\n"),
+                         "ERROR: priority_model != RTCORBA::SERVER_DECLARED!\n"),
                         -1);
     }
 
@@ -103,7 +102,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Test object 2.
       object = orb->string_to_object (options.ior2);
-
       Test_var const server2 = Test::_narrow (object.in ());
       if (check_for_nil (server2.in (), "server2") == -1)
       {

@@ -16,7 +16,7 @@ Gate::~Gate ()
     stop_ = true;
   }
 
-  thread_mgr_.wait ();
+  this->thread_mgr_.wait ();
 }
 
 Gate::
@@ -100,14 +100,14 @@ tracker ()
 
     while (true)
     {
-      n = socket_.size (timeout);
+      n = this->socket_.size (timeout);
 
       // Check for cancellation request.
       //
       {
         ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
 
-        if (stop_)
+        if (this->stop_)
         {
           return;
         }
@@ -135,7 +135,7 @@ tracker ()
     if (socket_.recv (buffer, n) != n)
     {
       ACE_ERROR ((LM_ERROR,
-                  "recv() reported different size than size()\n"));
+                  ACE_TEXT ("recv() reported different size than size()\n")));
       continue;
     }
 

@@ -20,8 +20,6 @@ Notify_Logging_Service::Notify_Logging_Service ()
   // No-Op.
 }
 
-Notify_Logging_Service::~Notify_Logging_Service () = default;
-
 int
 Notify_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv [])
 {
@@ -128,16 +126,14 @@ Notify_Logging_Service::init (int argc, ACE_TCHAR * argv[])
 
   DsNotifyLogAdmin::NotifyLogFactory_var const obj = notify_log_factory_->activate (this->orb_.in (), this->poa_.in ());
 
-
   CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
   if (true)
     {
-      CORBA::Object_var table_object =
+      CORBA::Object_var const table_object =
         this->orb_->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var adapter =
-        IORTable::Table::_narrow (table_object.in ());
+  IORTable::Table_var const adapter = IORTable::Table::_narrow (table_object.in ());
 
       adapter->bind ("NotifyLogService", ior.in ());
     }

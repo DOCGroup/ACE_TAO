@@ -38,7 +38,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR, "Wrong arguments\n"), -1);
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Wrong arguments\n")), -1);
 
       CORBA::Object_var tmp = orb->string_to_object (ior_server);
 
@@ -46,7 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (CORBA::is_nil (server.in ()))
       {
-        ACE_ERROR_RETURN ((LM_ERROR, "Nil reference\n"), -1);
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Nil reference\n")), -1);
       }
 
       server->shutdown ();

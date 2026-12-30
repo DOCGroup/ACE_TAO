@@ -6,7 +6,7 @@
 #include "tao/Messaging/Messaging.h"
 #include <memory>
 
-static int quiet {};
+static bool quiet {};
 // The test is quiet...
 
 static ACE_TCHAR const *ior_file = ACE_TEXT ("test.ior");
@@ -18,7 +18,7 @@ static int number_of_threads = 1;
 class Server_Task : public ACE_Task_Base
 {
 public:
-  Server_Task (CORBA::ORB_ptr orb);
+  explicit Server_Task (CORBA::ORB_ptr const orb);
   Server_Task (Server_Task const &) = delete;
   Server_Task (Server_Task &&) = delete;
   Server_Task &operator= (Server_Task const &) = delete;
@@ -29,7 +29,7 @@ private:
   CORBA::ORB_var orb_ {};
 };
 
-Server_Task::Server_Task (CORBA::ORB_ptr orb)
+Server_Task::Server_Task (CORBA::ORB_ptr const orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -69,7 +69,7 @@ Server_Task::svc ()
 }
 
 static int
-write_ior_to_file (char const *ior)
+write_ior_to_file (char const *const ior)
 {
   {
     std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
@@ -80,9 +80,7 @@ write_ior_to_file (char const *ior)
 
     int result = 0;
 
-    result = ACE_OS::fprintf (output_file.get (),
-                              "%s",
-                              ior);
+    result = ACE_OS::fprintf (output_file.get (), "%s", ior);
     if (result < 0 ||
         static_cast<size_t> (result) != std::strlen (ior))
       ACE_ERROR_RETURN ((LM_ERROR, "ACE_OS::fprintf failed while writing %C to %s\n", ior, ior_file), -1);
@@ -102,7 +100,7 @@ parse_args (int argc,
     switch (c)
       {
       case 'q':
-        quiet = 1;
+        quiet = true;
         break;
 
       case 't':

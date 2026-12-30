@@ -77,7 +77,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s\n"
+                           ACE_TEXT ("usage:  %s\n")
                            "\t-k <ior> [default is %s]\n"
                            "\t-n <number of invocations> [defaults to %d]\n"
                            "\n",
@@ -131,8 +131,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       nw_priority->reply_diffserv_codepoint (
            reply_dscp);
 
-      nw_priority->network_priority_model (
-        TAO::CLIENT_PROPAGATED_NETWORK_PRIORITY);
+      nw_priority->network_priority_model (TAO::CLIENT_PROPAGATED_NETWORK_PRIORITY);
 
       policy_list[0] = TAO::NetworkPriorityPolicy::_duplicate (nw_priority.in ());
 

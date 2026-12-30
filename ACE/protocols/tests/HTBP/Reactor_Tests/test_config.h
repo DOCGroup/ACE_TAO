@@ -56,7 +56,7 @@ inline constexpr size_t ACE_MAX_PROCESSES = 10;
 inline constexpr size_t ACE_MAX_THREADS = 4;
 
 #define ACE_START_TEST(NAME) \
-  ACE_TCHAR const *program = NAME; \
+  ACE_TCHAR const * const program = NAME; \
   ACE_LOG_MSG->open (program, ACE_Log_Msg::OSTREAM | ACE_Log_Msg::VERBOSE_LITE); \
   if (ace_file_stream::instance()->set_output (program) != 0) \
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("set_output failed")), -1); \
@@ -70,7 +70,7 @@ inline constexpr size_t ACE_MAX_THREADS = 4;
 
 #if !defined (ACE_WIN32)
 #define ACE_APPEND_LOG(NAME) \
-  ACE_TCHAR const *program = NAME; \
+  ACE_TCHAR const * const program = NAME; \
   ACE_LOG_MSG->open (program, ACE_Log_Msg::OSTREAM | ACE_Log_Msg::VERBOSE_LITE); \
   ace_file_stream::instance()->close (); \
   if (ace_file_stream::instance()->set_output (program, true) != 0) \
@@ -78,7 +78,7 @@ inline constexpr size_t ACE_MAX_THREADS = 4;
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Starting %s test at %D\n"), program));
 #else /* ACE_WIN32 */
 #define ACE_APPEND_LOG(NAME) \
-  ACE_TCHAR const *program = NAME; \
+  ACE_TCHAR const * const program = NAME; \
   ACE_LOG_MSG->open (program, ACE_Log_Msg::OSTREAM | ACE_Log_Msg::VERBOSE_LITE); \
   if (ace_file_stream::instance()->set_output (program, true) != 0) \
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("set_output failed")), -1); \
@@ -222,7 +222,7 @@ ACE_Test_Output::set_output (ACE_TCHAR const *filename, bool append)
       return -1;
     }
 #else /* when ACE_LACKS_IOSTREAM_TOTALLY */
-  ACE_TCHAR *fmode {};
+  ACE_TCHAR const *fmode {};
   if (append)
     {
       fmode = ACE_TEXT ("a");

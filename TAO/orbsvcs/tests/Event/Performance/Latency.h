@@ -29,7 +29,7 @@ public:
                        int message_count);
 
   /// Return 1 when all the messages have been received
-  int done ();
+  int done () const;
 
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
@@ -69,7 +69,7 @@ public:
   Task& operator= (Task&&) = delete;
 
   /// Return 1 when all the messages have been sent
-  int done ();
+  int done () const;
 
   /// Run the experiment
   int svc () override;
@@ -82,7 +82,7 @@ private:
   int remaining_messages_ {};
 
   /// Synchronize access to remaining_messages_
-  TAO_SYNCH_MUTEX mutex_;
+  mutable TAO_SYNCH_MUTEX mutex_;
 };
 
 #endif /* EC_LATENCY_H */

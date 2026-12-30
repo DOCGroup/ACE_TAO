@@ -26,21 +26,23 @@ Server_i::parse_args (int argc, ACE_TCHAR **argv)
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'f':
-        ior_output_file_ = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+          case 'f':
+            ior_output_file_ = get_opts.opt_arg ();
+            break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "[-f ior_output_file] "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+          case '?':
+          default:
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "usage:  %s "
+                               "[-f ior_output_file] "
+                               "\n",
+                               argv [0]),
+                              -1);
+        }
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -99,7 +101,6 @@ Server_i::write_iors_to_file (char const *first_ior,
                          ior_output_file_2),
                         -1);
     }
-
   return 0;
 }
 

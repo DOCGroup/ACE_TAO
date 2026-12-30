@@ -129,7 +129,7 @@ TAO_IORInfo::current_factory (PortableInterceptor::ObjectReferenceFactory *curre
 }
 
 void
-TAO_IORInfo::check_validity ()
+TAO_IORInfo::check_validity () const
 {
   if (this->poa_ == nullptr)
     {

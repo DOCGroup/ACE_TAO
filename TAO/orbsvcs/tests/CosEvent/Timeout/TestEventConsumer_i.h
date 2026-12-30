@@ -38,7 +38,7 @@ public:
 
 private:
   CORBA::ORB_var orb_;
-  bool hang_;
+  bool const hang_;
   unsigned count_ {};
   ORB_task orbtask_;
 

@@ -168,7 +168,7 @@ protected:
                ACE_TString &line);
 
   /// Is a valid entry
-  int is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line);
+  bool is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line);
 
   /// Reset the set of capabilities
   void resetcaps ();

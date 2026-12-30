@@ -87,10 +87,10 @@ Notify_Structured_Push_Consumer::push_structured_event (
     }
 
   if (this->count_ >= this->expected_)
-  {
-    ACE_DEBUG((LM_DEBUG, "\nConsumer received %u events.\n", count_));
-    this->client_.consumer_done (this);
-  }
+    {
+      ACE_DEBUG ((LM_DEBUG, "\nConsumer received %u events.\n", this->count_));
+      this->client_.consumer_done (this);
+    }
 
   // By pausing here, we force the channel to back up, which will
   // either result in discarding of events, or blocking, depending
@@ -98,7 +98,7 @@ Notify_Structured_Push_Consumer::push_structured_event (
   // delay time.
   // A BlockingPolicy > 1 second should allow the first event.
   // A BlockingPolicy < 1 second should discard the first event.
-  if (count_ == 1)
+  if (this->count_ == 1)
   {
     ACE_OS::sleep (CONSUMER_DELAY);
   }

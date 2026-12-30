@@ -98,7 +98,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                                "\n",
                                argv[0]),
                               -1);
-      }
+          }
         break;
       case '?':
       default:
@@ -164,18 +164,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     policy_list[1] = CORBA::Policy::_duplicate (policy2.in ());
 
     CORBA::Object_var object =
-    obj->_set_policy_overrides (policy_list,
-                                  CORBA::SET_OVERRIDE);
+    obj->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
 
     Messenger_var messenger =
       Messenger::_narrow( object.in() );
 
     CORBA::String_var message =
-      CORBA::string_dup( "Implementing security policy now!" );
+      CORBA::string_dup("Implementing security policy now!");
 
-    messenger->send_message( "Chief of Security",
-                             "New Directive",
-                             message.inout() );
+    messenger->send_message("Chief of Security", "New Directive", message.inout ());
   }
   catch (CORBA::Exception const & ex) {
     ex._tao_print_exception ("Client: main block");

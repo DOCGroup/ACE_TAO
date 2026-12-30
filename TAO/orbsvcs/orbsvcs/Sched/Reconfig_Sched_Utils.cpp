@@ -136,7 +136,7 @@ TAO_RT_Info_Ex::enabled_state (RtecScheduler::RT_Info_Enabled_Type_t enabled_in)
 }
 
 RtecScheduler::RT_Info_Enabled_Type_t
-TAO_RT_Info_Ex::enabled_state ()
+TAO_RT_Info_Ex::enabled_state () const
 {
   return this->enabled;
 }
@@ -172,7 +172,7 @@ TAO_RT_Info_Tuple::operator = (RtecScheduler::RT_Info const &info)
 /// Less-than comparison operator: orders tuples by ascending rate (descending period).
 
 bool
-TAO_RT_Info_Tuple::operator < (TAO_RT_Info_Tuple const &t)
+TAO_RT_Info_Tuple::operator < (TAO_RT_Info_Tuple const &t) const
 {
   return (this->period > t.period) ? true : false;
 }
@@ -885,7 +885,7 @@ TAO_Reconfig_Sched_Strategy_Base::comp_entry_finish_times (void const *first, vo
 /// Determines whether or not an entry is critical, based on operation characteristics.
 /// Returns 1 if critical, 0 otherwise.
 
-int
+bool
 TAO_Reconfig_Sched_Strategy_Base::is_critical (TAO_Reconfig_Scheduler_Entry &rse)
 {
   // Look at the underlying RT_Info's criticality field.
@@ -897,7 +897,7 @@ TAO_Reconfig_Sched_Strategy_Base::is_critical (TAO_Reconfig_Scheduler_Entry &rse
 /// Determines whether or not a tuple is critical, based on operation
 /// characteristics. Returns 1 if critical, 0 otherwise.
 
-int
+bool
 TAO_Reconfig_Sched_Strategy_Base::is_critical (TAO_RT_Info_Tuple &t)
 {
   // Look at the underlying RT_Info's criticality field.

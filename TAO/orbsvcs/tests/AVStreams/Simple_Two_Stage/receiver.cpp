@@ -60,8 +60,8 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
 
       if (result == frame->length ())
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Receiver_Callback::fwrite failed\n"),
-                          -1);
+                             "Receiver_Callback::fwrite failed\n"),
+                            -1);
 
       frame = frame->cont ();
     }
@@ -196,9 +196,7 @@ parse_args (int argc,
           stats_file_name = opts.opt_arg ();
           break;
         default:
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Usage: receiver -f filename"),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Usage: receiver -f filename"), -1);
         }
     }
 
@@ -244,18 +242,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                    "w");
       if (output_file == nullptr)
         ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Cannot open output file %s\n",
+                           ACE_TEXT ("Cannot open output file %s\n"),
                            output_file_name),
                           -1);
 
       else
         ACE_DEBUG ((LM_DEBUG,
-                    "File Opened Successfully\n"));
+                  "File Opened Successfully\n"));
 
       Receiver receiver;
-      result =
-        receiver.init (argc,
-                       argv);
+      result = receiver.init (argc, argv);
 
       if (result != 0)
       {

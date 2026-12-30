@@ -4,11 +4,11 @@
 #define _D_URL
 class URL {
 public:
-  URL(char *buffer);
+  URL(char const *buffer);
 
-  char *get_protocol();
-  char *get_hostname();
-  char *get_filename();
+  char *get_protocol() const;
+  char *get_hostname() const;
+  char *get_filename() const;
 
 private:
   char *protocol_;

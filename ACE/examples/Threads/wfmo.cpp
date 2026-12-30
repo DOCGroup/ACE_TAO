@@ -49,7 +49,7 @@ WFMO_Test::open (void *arg)
 int
 WFMO_Test::svc ()
 {
-  while(1)
+  while (true)
     {
       int result = ::WaitForMultipleObjects (2, this->sema_handles_,
                                              FALSE, INFINITE);

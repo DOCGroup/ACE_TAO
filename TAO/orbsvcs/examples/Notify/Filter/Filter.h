@@ -155,13 +155,11 @@ protected:
   ~Filter_StructuredPushConsumer () override = default;
 
   // = NotifyPublish method
-    void offer_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const &removed) override;
+    void offer_change (CosNotification::EventTypeSeq const &added,
+                       CosNotification::EventTypeSeq const &removed) override;
 
   // = StructuredPushSupplier methods
-  void push_structured_event (
-        CosNotification::StructuredEvent const & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
   void disconnect_structured_push_consumer () override;
 };
@@ -173,7 +171,7 @@ class Filter_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
  public:
-  Filter_StructuredPushSupplier (char const* my_name);
+  Filter_StructuredPushSupplier (char const *my_name);
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier const &) = delete;
   Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier const &) = delete;
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier &&) = delete;
@@ -187,7 +185,7 @@ class Filter_StructuredPushSupplier
   void disconnect ();
 
   /// Send one event.
-  virtual void send_event (CosNotification::StructuredEvent const& event);
+  virtual void send_event (CosNotification::StructuredEvent const &event);
 
 protected:
   /// The name of this consumer.
@@ -203,9 +201,8 @@ protected:
   ~Filter_StructuredPushSupplier () override = default;
 
   // = NotifySubscribe
-  void subscription_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const &removed) override;
+  void subscription_change (CosNotification::EventTypeSeq const &added,
+                            CosNotification::EventTypeSeq const &removed) override;
 
   // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;

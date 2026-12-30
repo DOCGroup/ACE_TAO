@@ -4,7 +4,7 @@
 
 Client_Task::Client_Task (ACE_TCHAR const *ior,
                           CORBA::ORB_ptr corb,
-                          ACE_Thread_Manager *thr_mgr)
+                          ACE_Thread_Manager *const thr_mgr)
   : ACE_Task_Base (thr_mgr)
   , input_ (ior)
   , corb_ (CORBA::ORB::_duplicate (corb))
@@ -25,7 +25,7 @@ Client_Task::svc ()
       if (CORBA::is_nil (hello_again.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::HelloAgain reference <%s>\n",
+                             ACE_TEXT ("Nil Test::HelloAgain reference <%s>\n"),
                              input_),
                              1);
         }

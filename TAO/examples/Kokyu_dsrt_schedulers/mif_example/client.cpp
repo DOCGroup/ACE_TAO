@@ -79,14 +79,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "-i <niterations> "
-                           "-d (enable dynamic scheduling)"
-                           "-s (disable yield)"
-                           "\n",
-                           argv [0]),
-                          -1);
+                             "usage:  %s "
+                             "-k <ior> "
+                             "-i <niterations> "
+                             "-d (enable dynamic scheduling)"
+                             "-s (disable yield)"
+                             "\n",
+                             argv [0]),
+                            -1);
       }
   // Indicates successful parsing of the command line
   return 0;
@@ -115,8 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_hthread_t main_thr_handle {};
   ACE_Thread::self (main_thr_handle);
 
-  max_prio = ACE_Sched_Params::priority_max (sched_policy,
-                                             sched_scope);
+  max_prio = ACE_Sched_Params::priority_max (sched_policy, sched_scope);
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Sched_Params sched_params (sched_policy, max_prio);
@@ -156,13 +155,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
                              ior),
                             1);
         }
@@ -170,8 +168,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (enable_dynamic_scheduling)
         {
           ACE_DEBUG ((LM_DEBUG, "Dyn Sched enabled\n"));
-          CORBA::Object_var manager_obj =
-            orb->resolve_initial_references ("RTSchedulerManager");
+          CORBA::Object_var manager_obj = orb->resolve_initial_references ("RTSchedulerManager");
 
           TAO_RTScheduler_Manager_var manager =
             TAO_RTScheduler_Manager::_narrow (manager_obj.in ());
@@ -232,8 +229,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             {
               MIF_Scheduling::SchedulingParameter sched_param {};
               sched_param.importance = 0;
-              CORBA::Policy_var sched_param_policy =
-                scheduler->create_scheduling_parameter (sched_param);
+              CORBA::Policy_var sched_param_policy = scheduler->create_scheduling_parameter (sched_param);
               CORBA::Policy_ptr implicit_sched_param {};
               current->begin_scheduling_segment (nullptr,
                                                  sched_param_policy.in (),

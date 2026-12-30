@@ -44,7 +44,7 @@ namespace ACE
       int init (int argc, ACE_TCHAR *argv[]) override;
 
       //
-      static Filter *get_filter (int inside);
+      static Filter *get_filter (bool inside);
     };
   }
 }

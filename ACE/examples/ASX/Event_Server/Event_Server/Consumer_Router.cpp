@@ -47,8 +47,10 @@ Consumer_Router::close (u_long)
               this->is_reader () ? ACE_TEXT ("reader") : ACE_TEXT ("writer")));
 
   if (this->is_writer ())
-    // Inform the thread to shut down.
-    this->msg_queue ()->deactivate ();
+    {
+      // Inform the thread to shut down.
+      this->msg_queue ()->deactivate ();
+    }
 
   // Both writer and reader call <release>, so the context knows when
   // to clean itself up.

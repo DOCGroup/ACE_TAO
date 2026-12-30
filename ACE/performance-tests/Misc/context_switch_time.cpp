@@ -157,7 +157,7 @@ public:
   Suspend_Resume_Test () = delete;
   Suspend_Resume_Test (Suspend_Resume_Test&&) = delete;
   Suspend_Resume_Test& operator= (Suspend_Resume_Test&&) = delete;
-  Suspend_Resume_Test (ACE_UINT32 const iterations);
+  explicit Suspend_Resume_Test (ACE_UINT32 const iterations);
   ~Suspend_Resume_Test () override = default;
 
   int svc () override;
@@ -364,7 +364,7 @@ public:
   Ping_Suspend_Resume_Test () = delete;
   Ping_Suspend_Resume_Test (Ping_Suspend_Resume_Test&&) = delete;
   Ping_Suspend_Resume_Test& operator= (Ping_Suspend_Resume_Test&&) = delete;
-  Ping_Suspend_Resume_Test (ACE_UINT32 const iterations);
+  explicit Ping_Suspend_Resume_Test (ACE_UINT32 const iterations);
   ~Ping_Suspend_Resume_Test () override = default;
 
   int svc () override;
@@ -395,8 +395,7 @@ Ping_Suspend_Resume_Test::Ping_Suspend_Resume_Test (
   ACE_DEBUG ((LM_DEBUG, "Ping_Suspend_Resume_Test ctor\n"));
 #endif /* ACE_DEBUG_CST */
 
-  if (this->activate (THR_BOUND | THR_DETACHED | THR_SCHED_FIFO | new_lwp,
-                  1, 0, LOW_PRIORITY))
+  if (this->activate (THR_BOUND | THR_DETACHED | THR_SCHED_FIFO | new_lwp, 1, 0, LOW_PRIORITY))
   {
     ACE_OS::perror (ACE_TEXT("activate"));
   }
@@ -883,7 +882,7 @@ public:
   Synchronized_Suspend_Resume_Test () = delete;
   Synchronized_Suspend_Resume_Test (Synchronized_Suspend_Resume_Test&&) = delete;
   Synchronized_Suspend_Resume_Test& operator= (Synchronized_Suspend_Resume_Test&&) = delete;
-  Synchronized_Suspend_Resume_Test (ACE_UINT32 const iterations);
+  explicit Synchronized_Suspend_Resume_Test (ACE_UINT32 const iterations);
   ~Synchronized_Suspend_Resume_Test () override = default;
 
   int svc () override;
@@ -1084,7 +1083,7 @@ get_options (int argc, ACE_TCHAR *argv[])
     break;
   case 1:
     if (ACE_OS::atoi (argv [get_opt.opt_ind ()]) > 0)
-      num_iterations = ACE_OS::atoi (argv [get_opt.opt_ind ()]);
+      num_iterations = ACE_OS::atoi (argv[get_opt.opt_ind ()]);
     else
       {
         ACE_DEBUG ((LM_ERROR, "%n: iterations must be > 0\n"));

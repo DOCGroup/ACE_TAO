@@ -55,13 +55,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s\n"
-                           "  -o <iorfile>\n"
-                           "  -s <RoundRobin | Random | LeastLoaded>\n"
-                           "  -r <reject threshold>    (LeastLoaded only)\n"
-                           "  -c <critical threshold>  (LeastLoaded only)\n"
-                           "  -d <damping value>       (LeastLoaded only)\n"
-                           "\n",
+                           ACE_TEXT ("usage:  %s\n")
+                           ACE_TEXT ("  -o <iorfile>\n")
+                           ACE_TEXT ("  -s <RoundRobin | Random | LeastLoaded>\n")
+                           ACE_TEXT ("  -r <reject threshold>    (LeastLoaded only)\n")
+                           ACE_TEXT ("  -c <critical threshold>  (LeastLoaded only)\n")
+                           ACE_TEXT ("  -d <damping value>       (LeastLoaded only)\n\n"),
                            argv [0]),
                           -1);
       }
@@ -74,8 +73,7 @@ join_object_group (CORBA::ORB_ptr orb,
                    CosLoadBalancing::LoadManager_ptr lm,
                    PortableGroup::Location const & location)
 {
-  CORBA::Object_var ns_object =
-    orb->resolve_initial_references ("NameService");
+  CORBA::Object_var ns_object = orb->resolve_initial_references ("NameService");
 
   CosNaming::NamingContext_var nc =
     CosNaming::NamingContext::_narrow (ns_object.in ());
@@ -137,8 +135,7 @@ join_object_group (CORBA::ORB_ptr orb,
             {
               CORBA::ULong len = 1;
 
-              PortableGroup::Properties & props =
-                strategy_info.props;
+              PortableGroup::Properties & props = strategy_info.props;
 
               if (!ACE::is_equal (reject_threshold, 0.0f))
                 {
@@ -198,8 +195,7 @@ join_object_group (CORBA::ORB_ptr orb,
 
   PortableServer::ServantBase_var owner_transfer (stockfactory_impl);
 
-  Test::StockFactory_var stockfactory =
-    stockfactory_impl->_this ();
+  Test::StockFactory_var stockfactory = stockfactory_impl->_this ();
 
   group = lm->add_member (group.in (),
                           location,
@@ -217,8 +213,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (initializer,
                       ORBInitializer,
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var orb_initializer =
-        initializer;
+      PortableInterceptor::ORBInitializer_var orb_initializer = initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
@@ -231,15 +226,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to initialize the POA.\n"),
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
                             1);
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
       {
@@ -248,11 +241,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      CORBA::Object_var lm_object =
-        orb->resolve_initial_references ("LoadManager");
+      CORBA::Object_var lm_object = orb->resolve_initial_references ("LoadManager");
 
-      CosLoadBalancing::LoadManager_var load_manager =
-        CosLoadBalancing::LoadManager::_narrow (lm_object.in ());
+      CosLoadBalancing::LoadManager_var load_manager = CosLoadBalancing::LoadManager::_narrow (lm_object.in ());
 
       RPS_Monitor *monitor_servant {};
       ACE_NEW_THROW_EX (monitor_servant,
@@ -274,30 +265,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       TAO_LB_LoadAlert & alert_servant = initializer->load_alert ();
 
-      CosLoadBalancing::LoadAlert_var load_alert =
-        alert_servant._this ();
+      CosLoadBalancing::LoadAlert_var load_alert = alert_servant._this ();
 
-      CORBA::String_var ior =
-        orb->object_to_string (stockfactory.in ());
+      CORBA::String_var ior = orb->object_to_string (stockfactory.in ());
 
       // If the ior_output_file exists, output the ior to it
       {
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), 1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), ior_output_file), 1);
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      load_manager->register_load_monitor (location.in (),
-                                           load_monitor.in ());
+      load_manager->register_load_monitor (location.in (), load_monitor.in ());
 
-      load_manager->register_load_alert (location.in (),
-                                         load_alert.in ());
+      load_manager->register_load_alert (location.in (), load_alert.in ());
 
       orb->run ();
 
-      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) server - event loop finished\n")));
 
       root_poa->destroy (true, true);
 

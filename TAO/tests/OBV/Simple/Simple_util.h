@@ -111,7 +111,7 @@ public:
 
 protected:
   /// Function to read the server IOR from a file.
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Parses the arguments passed on the command line.
   int parse_args ();
@@ -141,7 +141,7 @@ protected:
   int naming_;
 
   /// Flag for shutting down the server
-  int shutdown_;
+  bool shutdown_ {};
 };
 
 #include "Simple_util.cpp"

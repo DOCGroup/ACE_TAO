@@ -1,4 +1,5 @@
 #include "File_i.h"
+#include <string>
 #include <memory>
 #include "tao/debug.h"
 #include "ace/SString.h"
@@ -43,24 +44,26 @@ parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        options.ior_output_file = get_opts.opt_arg ();
-        break;
-      case 'd':
-        ++TAO_debug_level;
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "[-oior_output_file]"
-                           "[-d]"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+          case 'o':
+            options.ior_output_file = get_opts.opt_arg ();
+            break;
+          case 'd':
+            ++TAO_debug_level;
+            break;
+          case '?':
+          default:
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "usage:  %s "
+                               "[-oior_output_file]"
+                               "[-d]"
+                               "\n",
+                               argv [0]),
+                              -1);
+        }
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -118,7 +121,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[4] =
         root_poa->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
 
-      ACE_CString name = "firstPOA";
+      std::string const name = "firstPOA";
       PortableServer::POA_var const first_poa = root_poa->create_POA (name.c_str (), poa_manager.in (), policies);
 
       for (CORBA::ULong i {};
@@ -149,7 +152,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), -1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                             options.ior_output_file), -1);
         ACE_OS::fprintf (output_file.get (), "%s", file_system_ior.in ());
       }
 
@@ -168,9 +172,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       worker.thr_mgr ()->wait ();
 
-      first_poa->destroy(1, 1);
+      first_poa->destroy (true, true);
 
-      root_poa->destroy(1, 1);
+      root_poa->destroy (true, true);
 
       orb->destroy ();
     }

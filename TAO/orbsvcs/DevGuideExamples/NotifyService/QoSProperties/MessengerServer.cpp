@@ -51,12 +51,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::Servant_var<Messenger_i> messenger_servant =
         new Messenger_i(orb.in ());
       PortableServer::ObjectId_var oid = poa->activate_object (messenger_servant.in());
-      CORBA::Object_var messenger_obj = poa->id_to_reference (oid.in ());
-      CORBA::String_var str = orb->object_to_string (messenger_obj.in());
+      CORBA::Object_var messenger_object = poa->id_to_reference (oid.in ());
+      CORBA::String_var str = orb->object_to_string (messenger_object.in ());
 
-      std::ofstream iorFile (ACE_TEXT_ALWAYS_CHAR(ior_output_file));
-      iorFile << str.in () << std::endl;
-      iorFile.close ();
+      std::ofstream ior_file (ACE_TEXT_ALWAYS_CHAR (ior_output_file));
+      ior_file << str.in () << std::endl;
+      ior_file.close ();
       std::cout << "IOR written to file " << ior_output_file << std::endl;
 
       orb->run ();

@@ -17,11 +17,11 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_ALLOC_HOOK_DEFINE(ACE_Service_Repository)
 
 /// Process-wide Service Repository.
-ACE_Service_Repository *ACE_Service_Repository::svc_rep_ = nullptr;
+ACE_Service_Repository *ACE_Service_Repository::svc_rep_ {};
 
 /// Controls whether the Service_Repository is deleted when we shut
 /// down (we can only delete it safely if we created it)!
-bool ACE_Service_Repository::delete_svc_rep_ = false;
+bool ACE_Service_Repository::delete_svc_rep_ {};
 
 void
 ACE_Service_Repository::dump () const
@@ -129,9 +129,9 @@ ACE_Service_Repository::fini ()
       if (s == nullptr)
         {
           ACELIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%d] -> 0\n"),
-                      this,
-                      i));
+                         ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%B] -> 0\n"),
+                         this,
+                         i));
         }
     }
   }
@@ -152,7 +152,7 @@ ACE_Service_Repository::fini ()
       if (ACE::debug ())
       {
         ACELIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%d], ")
+                    ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%B], ")
                     ACE_TEXT ("name=%s, type=%@, object=%@, active=%d\n"),
                     this,
                     i,
@@ -183,7 +183,7 @@ ACE_Service_Repository::fini ()
       if (ACE::debug ())
       {
         ACELIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%d], ")
+                    ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%B], ")
                     ACE_TEXT ("name=%s, type=%@, object=%@, active=%d\n"),
                     this,
                     i,
@@ -211,9 +211,8 @@ ACE_Service_Repository::close ()
   if(ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@, size=%d\n"),
-                  this,
-                  this->service_array_.size()));
+                     ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@, size=%B\n"),
+                     this, this->service_array_.size()));
     }
 #endif
 
@@ -230,18 +229,18 @@ ACE_Service_Repository::close ()
           if (s == nullptr)
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@ [%d] -> 0\n"),
-                          this,
-                          i));
+                             ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@ [%B] -> 0\n"),
+                             this,
+                             i));
             }
           else
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@ [%d], name=%s, object=%@\n"),
-                          this,
-                          i,
-                          s->name (),
-                          s));
+                             ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@ [%B], name=%s, object=%@\n"),
+                             this,
+                             i,
+                             s->name (),
+                             s));
             }
         }
 #endif
@@ -328,13 +327,14 @@ ACE_Service_Repository::find_i (ACE_TCHAR const name[],
 int
 ACE_Service_Repository::relocate_i (size_t begin, size_t end, ACE_DLL const &adll)
 {
-  ACE_SHLIB_HANDLE const new_handle = adll.get_handle (0);
+  ACE_SHLIB_HANDLE const new_handle = adll.get_handle (false);
 
   for (size_t i = begin; i < end; ++i)
     {
       ACE_Service_Type * const type = const_cast<ACE_Service_Type *> (this->service_array_[i]);
 
-      ACE_SHLIB_HANDLE const old_handle = (type == nullptr) ? ACE_SHLIB_INVALID_HANDLE : type->dll ().get_handle (0);
+      ACE_SHLIB_HANDLE const old_handle = (type == nullptr) ? ACE_SHLIB_INVALID_HANDLE
+                          : type->dll ().get_handle (false);
 
 #ifndef ACE_NLOGGING
       if (ACE::debug ())
@@ -342,21 +342,21 @@ ACE_Service_Repository::relocate_i (size_t begin, size_t end, ACE_DLL const &adl
           if (type == nullptr)
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%d]")
-                          ACE_TEXT (": skipping empty slot\n"),
-                          this,
-                          i));
+                             ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%B]")
+                             ACE_TEXT (": skipping empty slot\n"),
+                             this,
+                             i));
             }
           else
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%d]")
-                          ACE_TEXT (": trying name=%s, handle: %d -> %d\n"),
-                          this,
-                          i,
-                          type->name (),
-                          old_handle,
-                          new_handle));
+                             ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%B]")
+                             ACE_TEXT (": trying name=%s, handle: %@ -> %@\n"),
+                             this,
+                             i,
+                             type->name (),
+                             reinterpret_cast<void *> (old_handle),
+                             reinterpret_cast<void *> (new_handle)));
             }
         }
 #endif
@@ -369,13 +369,13 @@ ACE_Service_Repository::relocate_i (size_t begin, size_t end, ACE_DLL const &adl
           if (ACE::debug ())
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%d]")
-                          ACE_TEXT (": relocating name=%s, handle: %d -> %d\n"),
-                          this,
-                          i,
-                          type->name (),
-                          old_handle,
-                          new_handle));
+                             ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%B]")
+                             ACE_TEXT (": relocating name=%s, handle: %@ -> %@\n"),
+                             this,
+                             i,
+                             type->name (),
+                             reinterpret_cast<void *> (old_handle),
+                             reinterpret_cast<void *> (new_handle)));
             }
 #endif
           type->dll (adll); // ups the refcount on adll
@@ -444,15 +444,14 @@ ACE_Service_Repository::insert (ACE_Service_Type const *sr)
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE (%P|%t) SR::insert - repo=%@ [%d],")
-                  ACE_TEXT (" name=%s (%C) (type=%@, object=%@, active=%d)\n"),
-                  this,
-                  i,
-                  sr->name(),
-                  (return_value == 0 ? ((s==nullptr) ? "new" : "replacing") : "failed"),
-                  sr->type (),
-                  (sr->type () != nullptr) ? sr->type ()->object () : nullptr,
-                  sr->active ()));
+                     ACE_TEXT ("ACE (%P|%t) SR::insert - repo=%@ [%B],")
+                     ACE_TEXT (" name=%s (%C) (type=%@, object=%@, active=%d)\n"),
+                     this,
+                     i,
+                     sr->name(),
+                     (return_value == 0 ? ((s==nullptr) ? "new" : "replacing") : "failed"),
+                     sr->type (), (sr->type () != nullptr) ? sr->type ()->object () : nullptr,
+                     sr->active ()));
     }
 #endif
 
@@ -563,13 +562,12 @@ ACE_Service_Repository::remove_i (ACE_TCHAR const name[], ACE_Service_Type **ps)
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
     ACELIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("ACE (%P|%t) SR::remove_i - repo=%@ [%d],")
-                ACE_TEXT (" name=%s (removed) (type=%@, active=%d)\n"),
-                this,
-                i,
-                name,
-                *ps,
-                (*ps)->active ()));
+                     ACE_TEXT ("ACE (%P|%t) SR::remove_i - repo=%@ [%B],")
+                     ACE_TEXT (" name=%s (removed) (type=%@, active=%d)\n"),
+                     this,
+                     i,
+                     name,
+                     *ps, (*ps)->active ()));
 #endif
 
   this->service_array_[i] = nullptr; // simply leave a gap

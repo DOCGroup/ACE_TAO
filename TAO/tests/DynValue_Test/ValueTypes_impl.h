@@ -22,7 +22,7 @@ public:
   BaseValue_impl () = default;
   BaseValue_impl (CORBA::UShort us1, CORBA::UShort us2)
   : OBV_DynValue_Test::BaseValue (us1, us2) {}
-  ~BaseValue_impl () override;
+  ~BaseValue_impl () override = default;
   BaseValue_impl (BaseValue_impl const &) = delete;
   BaseValue_impl (BaseValue_impl &&) = delete;
   BaseValue_impl &operator= (BaseValue_impl const &) = delete;
@@ -49,7 +49,7 @@ public:
   NestedValue_impl () = default;
   NestedValue_impl (CORBA::Short s1, CORBA::Short s2)
   : OBV_DynValue_Test::NestedValue (s1, s2) {}
-  ~NestedValue_impl () override;
+  ~NestedValue_impl () override = default;
   NestedValue_impl (NestedValue_impl const &) = delete;
   NestedValue_impl (NestedValue_impl &&) = delete;
   NestedValue_impl &operator= (NestedValue_impl const &) = delete;
@@ -73,7 +73,7 @@ class NullValue_impl : public virtual OBV_DynValue_Test::NullValue,
 {
 public:
   NullValue_impl () = default;
-  ~NullValue_impl () override;
+  ~NullValue_impl () override = default;
   NullValue_impl (NullValue_impl const &) = delete;
   NullValue_impl (NullValue_impl &&) = delete;
   NullValue_impl &operator= (NullValue_impl const &) = delete;
@@ -114,7 +114,7 @@ public:
     this->Trunc_null2  (nv3);
     this->Trunc_null3  (nv4);
   }
-  ~Trunc_impl () override;
+  ~Trunc_impl () override = default;
   Trunc_impl (Trunc_impl const &) = delete;
   Trunc_impl (Trunc_impl &&) = delete;
   Trunc_impl &operator= (Trunc_impl const &) = delete;

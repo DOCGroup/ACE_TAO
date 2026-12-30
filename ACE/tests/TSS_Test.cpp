@@ -44,7 +44,7 @@ int Errno::flags_;
 int Errno::created_;
 int Errno::deleted_;
 
-ACE_Thread_Mutex *Errno::lock_ = nullptr;
+ACE_Thread_Mutex *Errno::lock_ {};
 
 // This is our thread-specific error handler . . .
 // See comment below about why it's dynamically allocated.
@@ -112,8 +112,8 @@ worker (void *c)
       ACE_NEW_RETURN (ip, int, ACE_THR_FUNC_RETURN_NULL);
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) in worker at location 1, ")
-                            ACE_TEXT ("key = %d, ip = %x\n"),
-                  key, ip));
+                            ACE_TEXT ("key = %d, ip = %@\n"),
+                  key, static_cast<void *> (ip)));
 
       // Needed to work around (possibly broken?) strict aliasing warning in GCC.
       void *v_ip (reinterpret_cast <void *> (ip));
@@ -197,8 +197,8 @@ worker (void *c)
       ACE_NEW_RETURN (ip, int, ACE_THR_FUNC_RETURN_NULL);
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) in worker at location 2, ")
-                            ACE_TEXT ("key = %d, ip = %x\n"),
-                  key, ip));
+                            ACE_TEXT ("key = %d, ip = %@\n"),
+                  key, static_cast<void *> (ip)));
 
       // Needed to work around (possibly broken?) strict aliasing warning in GCC.
       void *v_ip2 (reinterpret_cast <void *> (ip));

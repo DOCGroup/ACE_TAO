@@ -87,7 +87,7 @@ public:
   /// @name Router task access
   /// @{
 
-  Peer_Router *peer_router ();
+  Peer_Router *peer_router () const;
   void peer_router (Peer_Router *);
 
   /// @}

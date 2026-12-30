@@ -72,7 +72,7 @@ public:
   ACEXML_SAXNotSupportedException& operator= (ACEXML_SAXNotSupportedException const &ex);
 
   /// Constructor which accepts an informational message
-  ACEXML_SAXNotSupportedException (ACEXML_Char const* msg);
+  ACEXML_SAXNotSupportedException (ACEXML_Char const * msg);
   ~ACEXML_SAXNotSupportedException () override;
 
   /// Throw the exception.

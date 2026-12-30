@@ -5,7 +5,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 
-static int test_try_lock_flag =
+static bool test_try_lock_flag =
 #if defined (ACE_HAS_MUTEX_TIMEOUTS) && !defined (ACE_HAS_WTHREADS)
 true;
 #else
@@ -28,7 +28,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 't':
-        test_try_lock_flag = 0;
+        test_try_lock_flag = false;
         break;
 
       case '?':
@@ -45,7 +45,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 static int
-check_for_nil (CORBA::Object_ptr obj, char const *msg)
+check_for_nil (CORBA::Object_ptr const obj, char const *msg)
 {
   if (CORBA::is_nil (obj))
     {
@@ -231,7 +231,7 @@ mutex_test_thread (void *args)
   Mutex_Test_Data * const data = reinterpret_cast<Mutex_Test_Data *> (args);
 
   RTCORBA::Mutex_ptr const mutex = data->mutex;
-  int *shared_var = data->shared_var;
+  int * shared_var = data->shared_var;
 
   ACE_OS::srand (static_cast<u_int> (ACE_OS::time (nullptr)));
 
@@ -240,12 +240,12 @@ mutex_test_thread (void *args)
       for (size_t i {}; i < MAX_ITERATIONS / 2; i++)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) = trying to lock on iteration %d\n"),
+                      ACE_TEXT ("(%P|%t) = trying to lock on iteration %B\n"),
                       i));
           mutex->lock ();
 
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) = locked on iteration %d\n"),
+                      ACE_TEXT ("(%P|%t) = locked on iteration %B\n"),
                       i));
 
           // Check if the shared var is a value it shouldn't be when
@@ -277,7 +277,7 @@ mutex_test_thread (void *args)
           mutex->unlock ();
 
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) = unlocked on iteration %d\n"),
+                      ACE_TEXT ("(%P|%t) = unlocked on iteration %B\n"),
                       i));
         }
     }

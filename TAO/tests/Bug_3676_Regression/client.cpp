@@ -34,7 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 // This function does what TAO does in order to get a transport.
 CORBA::Boolean
-first_request_flag (CORBA::Object_ptr obj)
+first_request_flag (CORBA::Object_ptr const obj)
 {
   TAO_Stub *const stub = obj->_stubobj ();
   if (stub == nullptr)

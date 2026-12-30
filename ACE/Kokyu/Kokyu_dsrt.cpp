@@ -69,7 +69,7 @@ create_DSRT_dispatcher (DSRT_ConfigInfo const &config_info)
                       DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits> (
                       config_info.sched_policy_,
                       config_info.sched_scope_),
-                      0);
+                      nullptr);
       break;
 
     case DSRT_CV_BASED:
@@ -132,8 +132,9 @@ operator ()(QoSDescriptor const &qos1, QoSDescriptor const &qos2)
 {
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG,
-              "(%t|%T):qos1.importance = %d, qos2.importance = %d\n",
-              qos1.importance_, qos2.importance_));
+              "(%t|%T):qos1.importance = %q, qos2.importance = %q\n",
+              static_cast<ACE_INT64> (qos1.importance_),
+              static_cast<ACE_INT64> (qos2.importance_)));
 #endif
 
   if (qos1.importance_ > qos2.importance_)

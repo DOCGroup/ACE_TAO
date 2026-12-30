@@ -25,7 +25,7 @@ ACE_ALLOC_HOOK_DEFINE(ACE_Framework_Repository)
 sig_atomic_t ACE_Framework_Repository::shutting_down_ = 0;
 
 // Pointer to the Singleton instance.
-ACE_Framework_Repository *ACE_Framework_Repository::repository_ = nullptr;
+ACE_Framework_Repository *ACE_Framework_Repository::repository_ {};
 
 ACE_Framework_Repository::~ACE_Framework_Repository ()
 {
@@ -203,9 +203,9 @@ ACE_Framework_Repository::remove_dll_components_i (ACE_TCHAR const *dll_name)
           if (ACE::debug ())
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("AFR::remove_dll_components_i (%s) ")
-                          ACE_TEXT ("component \"%s\"\n"),
-                          dll_name, this->component_vector_[i]->name_));
+                             ACE_TEXT ("AFR::remove_dll_components_i (%s) ")
+                             ACE_TEXT ("component \"%s\"\n"),
+                             dll_name, this->component_vector_[i]->name_));
             }
         delete this->component_vector_[i];
         this->component_vector_[i] = nullptr;

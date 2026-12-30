@@ -82,7 +82,7 @@ private:
   ACE_Reactor_Mask mask_;
   long timer_id_;
 
-  int was_active_;
+  bool was_active_;
 };
 
 class JAWS_IO_Reactive_Send : public JAWS_IO_Reactive_Handler

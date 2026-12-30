@@ -342,8 +342,7 @@ TAO_MIOP_Resource_Factory::fragments_cleanup_strategy () const
                             bound),
                           0);
         }
-      else if (this->fragments_cleanup_strategy_type_ ==
-               TAO_MIOP_CLEANUP_NUMBER_BOUND)
+      else if (this->fragments_cleanup_strategy_type_ == TAO_MIOP_CLEANUP_NUMBER_BOUND)
         {
           int bound = this->fragments_cleanup_bound_;
           if (bound == -1)
@@ -356,8 +355,7 @@ TAO_MIOP_Resource_Factory::fragments_cleanup_strategy () const
                             bound),
                           0);
         }
-      else if (this->fragments_cleanup_strategy_type_ ==
-               TAO_MIOP_CLEANUP_MEMORY_BOUND)
+      else if (this->fragments_cleanup_strategy_type_ == TAO_MIOP_CLEANUP_MEMORY_BOUND)
         {
           int bound = this->fragments_cleanup_bound_;
           if (bound == -1)

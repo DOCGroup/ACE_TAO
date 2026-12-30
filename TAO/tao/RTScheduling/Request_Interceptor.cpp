@@ -47,9 +47,7 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
           std::memcpy (guid.get_buffer (), &temp, sizeof(size_t));
 
           size_t id;
-          ACE_OS::memcpy (&id,
-                          guid.get_buffer (),
-                          guid.length ());
+          ACE_OS::memcpy (&id, guid.get_buffer (), guid.length ());
 
           if (TAO_debug_level > 0)
             {
@@ -341,8 +339,8 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "The Guid is %d\n",
-                  id));
+                "The Guid is %B\n",
+                id));
     }
 
   // Create new DT.
@@ -402,7 +400,6 @@ Server_Interceptor::send_reply (PortableInterceptor::ServerRequestInfo_ptr ri)
           TAOLIB_DEBUG ((LM_DEBUG,
                          "Thread Not Cancelled\n"));
         }
-
 
       // Inform scheduler that upcall is complete.
       RTScheduling::Scheduler_var const scheduler = current->scheduler ();

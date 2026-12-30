@@ -40,13 +40,13 @@ get_event_channel(int argc, ACE_TCHAR** argv)
       case 'h':
       case '?':
         ACE_DEBUG ((LM_DEBUG,
-                   ACE_TEXT ("Usage: %s ")
-                   ACE_TEXT ("-i ftrt_eventchannel_ior\n")
-                   ACE_TEXT ("-n       do not use gateway\n")
-                   ACE_TEXT ("\n"),
+                      ACE_TEXT ("Usage: %s ")
+                      ACE_TEXT ("-i ftrt_eventchannel_ior\n")
+                      ACE_TEXT ("-n       do not use gateway\n")
+                      ACE_TEXT ("\n"),
                       argv[0]));
-        return nullptr;
-      }
+          return nullptr;
+        }
     }
 
   if (CORBA::is_nil (channel.in ()))
@@ -81,31 +81,30 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (CORBA::is_nil (channel.in ()))
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "Cannot Find FT_EventService\n"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot Find FT_EventService\n")), -1);
     }
 
-    PortableServer::POA_var poa =
-      resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
+      PortableServer::POA_var const poa = resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
 
-    PortableServer::POAManager_var const mgr = poa->the_POAManager ();
+      PortableServer::POAManager_var const mgr = poa->the_POAManager ();
 
       mgr->activate ();
 
       PushConsumer_impl push_consumer_impl (orb.in ());
       RtecEventChannelAdmin::ConsumerAdmin_var const consumer_admin = channel->for_consumers ();
 
-    RtecEventChannelAdmin::ProxyPushSupplier_var const supplier = consumer_admin->obtain_push_supplier ();
+      RtecEventChannelAdmin::ProxyPushSupplier_var const supplier = consumer_admin->obtain_push_supplier ();
 
-    RtecEventChannelAdmin::ConsumerQOS qos;
-    qos.is_gateway = 1;
-    qos.dependencies.length (1);
+      RtecEventChannelAdmin::ConsumerQOS qos;
+      qos.is_gateway = true;
+      qos.dependencies.length (1);
 
     RtecEventComm::EventHeader& h0 =
       qos.dependencies[0].event.header;
     h0.type   = ACE_ES_EVENT_UNDEFINED; // first free event type
     h0.source = ACE_ES_EVENT_SOURCE_ANY;
 
-    RtecEventComm::PushConsumer_var const push_consumer = push_consumer_impl._this ();
+      RtecEventComm::PushConsumer_var const push_consumer = push_consumer_impl._this ();
 
       supplier->connect_push_consumer (push_consumer.in (), qos);
 

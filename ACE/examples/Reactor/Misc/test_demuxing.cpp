@@ -374,7 +374,7 @@ Message_Handler::handle_input (ACE_HANDLE)
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) priority = %d\n",
+                  "(%t) priority = %Lu\n",
                   mb->msg_priority ()));
       mb->release ();
     }

@@ -188,8 +188,10 @@ ACE_Token_Invariant_Manager::get_mutex (ACE_TCHAR const *token_name,
         }
 
       if (mutex_collection_.find (name, inv) == -1)
-        // We did not find one in the collection.
-        return -1;
+        {
+          // We did not find one in the collection.
+          return -1;
+        }
     }
 
   return 0;
@@ -215,8 +217,10 @@ ACE_Token_Invariant_Manager::get_rwlock (ACE_TCHAR const *token_name,
         }
 
       if (rwlock_collection_.find (name, inv) == -1)
-        // We did not find one in the collection.
-        return -1;
+        {
+          // We did not find one in the collection.
+          return -1;
+        }
     }
 
   return 0;

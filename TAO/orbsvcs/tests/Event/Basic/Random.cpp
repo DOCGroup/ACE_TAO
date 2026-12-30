@@ -100,7 +100,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
             {
               arg_shifter.consume_arg ();
 
-              this->verbose_ = 1;
+              this->verbose_ = true;
             }
           else
           {
@@ -275,8 +275,7 @@ RND_Driver::timer (RtecEventComm::Event const &e)
         ACE_SupplierQOS_Factory qos;
         qos.insert (0, base_type, 0, 1);
 
-        this->suppliers_[n]->connect (this->supplier_admin_.in (),
-                                      qos.get_SupplierQOS ());
+        this->suppliers_[n]->connect (this->supplier_admin_.in (), qos.get_SupplierQOS ());
       }
       break;
 
@@ -290,8 +289,7 @@ RND_Driver::timer (RtecEventComm::Event const &e)
         qos.start_disjunction_group ();
         qos.insert_type (base_type, 0);
 
-        this->consumers_[n]->connect (this->consumer_admin_.in (),
-                                      qos.get_ConsumerQOS ());
+        this->consumers_[n]->connect (this->consumer_admin_.in (), qos.get_ConsumerQOS ());
       }
       break;
 

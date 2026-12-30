@@ -65,8 +65,8 @@ Receiver_Callback::flowname (char const* flow_name)
 
   else
     ACE_DEBUG ((LM_DEBUG,
-                "%C File Opened Successfully\n",
-                this->flowname_.c_str ()));
+              "%C File Opened Successfully\n",
+              this->flowname_.c_str ()));
 }
 
 int
@@ -122,8 +122,6 @@ Receiver::Receiver ()
     mb_ (BUFSIZ)
 {
 }
-
-Receiver::~Receiver () = default;
 
 void
 Receiver::protocol_object (TAO_AV_Protocol_Object *object)

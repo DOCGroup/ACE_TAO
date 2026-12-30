@@ -23,7 +23,7 @@ ACEXML_Parser_Context::ACEXML_Parser_Context (ACEXML_Parser_Context const& src)
 }
 
 ACEXML_INLINE bool
-ACEXML_Parser_Context::operator!= (ACEXML_Parser_Context const& src)
+ACEXML_Parser_Context::operator!= (ACEXML_Parser_Context const& src) const
 {
   return (this->instream_ != src.instream_ && this->locator_ != src.locator_);
 }
@@ -36,7 +36,6 @@ ACEXML_Parser_Context::operator= (ACEXML_Parser_Context const& src)
   std::swap (this->locator_, tmp.locator_);
   return *this;
 }
-
 
 ACEXML_INLINE ACEXML_InputSource*
 ACEXML_Parser_Context::getInputSource ()

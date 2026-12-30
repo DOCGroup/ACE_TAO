@@ -10,6 +10,7 @@ class ThreadOne : public ACE_Task_Base
 public:
   ThreadOne &operator= (ThreadOne const &) = delete;
   ThreadOne &operator= (ThreadOne &&) = delete;
+
   int svc () override
   {
     ACE_Local_Mutex mutex1 (ACE_TEXT ("resource1"),
@@ -28,6 +29,7 @@ class ThreadTwo : public ACE_Task_Base
 public:
   ThreadTwo &operator= (ThreadTwo const &) = delete;
   ThreadTwo &operator= (ThreadTwo &&) = delete;
+
   int svc () override
   {
     ACE_Local_Mutex mutex2 (ACE_TEXT ("resource2"),

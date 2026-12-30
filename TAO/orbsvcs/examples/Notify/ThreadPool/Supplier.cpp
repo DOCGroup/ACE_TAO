@@ -91,14 +91,17 @@ TAO_Notify_ThreadPool_Supplier::connect ()
       qos[0].value <<= tp_params;
 
       // Obtain the proxy. The QoS is applied to the POA in which the Proxy is hosted.
-      proxyconsumer = admin_ext->obtain_notification_push_consumer_with_qos (CosNotifyChannelAdmin::STRUCTURED_EVENT
-                                                                                   , proxy_consumer_id_, qos);
+      proxyconsumer = admin_ext->obtain_notification_push_consumer_with_qos (
+        CosNotifyChannelAdmin::STRUCTURED_EVENT,
+        this->proxy_consumer_id_,
+        qos);
     }
   else
     {
       // Obtain the proxy.
-      proxyconsumer = this->admin_->obtain_notification_push_consumer (CosNotifyChannelAdmin::STRUCTURED_EVENT
-                                                                       , proxy_consumer_id_);
+      proxyconsumer = this->admin_->obtain_notification_push_consumer (
+        CosNotifyChannelAdmin::STRUCTURED_EVENT,
+        this->proxy_consumer_id_);
     }
 
   ACE_ASSERT (!CORBA::is_nil (proxyconsumer.in ()));
@@ -110,9 +113,11 @@ TAO_Notify_ThreadPool_Supplier::connect ()
   ACE_ASSERT (!CORBA::is_nil (proxy_consumer_.in ()));
 
   // connect to the proxyconsumer.
-  proxy_consumer_->connect_structured_push_supplier (objref.in ());
+  this->proxy_consumer_->connect_structured_push_supplier (objref.in ());
 
-  ACE_DEBUG ((LM_DEBUG, "(%P,%t) Created Supplier %d with %d threads at the ProxyConsumer\n", proxy_consumer_id_,
+  ACE_DEBUG ((LM_DEBUG,
+              "(%P,%t) Created Supplier %d with %d threads at the ProxyConsumer\n",
+              this->proxy_consumer_id_,
               this->proxy_consumer_thread_count_));
 }
 
@@ -164,7 +169,7 @@ TAO_Notify_ThreadPool_Supplier::send_event (CosNotification::StructuredEvent con
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
-  proxy_consumer_->push_structured_event (event);
+  this->proxy_consumer_->push_structured_event (event);
 }
 
 void

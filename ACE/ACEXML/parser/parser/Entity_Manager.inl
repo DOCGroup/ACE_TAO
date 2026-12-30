@@ -26,7 +26,9 @@ ACEXML_Entity_Manager::resolve_entity (ACEXML_Char const *ref)
 }
 
 ACEXML_INLINE int
-ACEXML_Entity_Manager::resolve_entity (ACEXML_Char const *ref, ACEXML_Char*& systemId, ACEXML_Char*& publicId)
+ACEXML_Entity_Manager::resolve_entity (ACEXML_Char const *ref,
+                                       ACEXML_Char const *&systemId,
+                                       ACEXML_Char const *&publicId)
 {
   if (!this->entities_)
     {

@@ -31,7 +31,7 @@ ACE_SSL_SOCK_Stream::ACE_SSL_SOCK_Stream (ACE_SSL_Context *context)
   if (!this->ssl_)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  "(%P|%t) ACE_SSL_SOCK_Stream "
+                  ACE_TEXT ("(%P|%t) ACE_SSL_SOCK_Stream ")
                   "- cannot allocate new SSL structure %p\n",
                   ACE_TEXT ("")));
     }

@@ -134,7 +134,7 @@ public:
   /// @}
 private:
   /// Parse an argument to set the type of collections used.
-  int parse_collection_arg (ACE_TCHAR* opt);
+  int parse_collection_arg (ACE_TCHAR *opt);
 
 private:
   /// Several flags to control the kind of object created.
@@ -150,7 +150,7 @@ private:
   int dispatching_threads_;
   int dispatching_threads_flags_;
   int dispatching_threads_priority_;
-  int dispatching_threads_force_active_;
+  bool dispatching_threads_force_active_;
 
   /// How often (in microseconds) are the pull suppliers polled by the
   /// reactive pulling strategy.

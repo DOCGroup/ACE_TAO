@@ -200,8 +200,10 @@ operator>> (STREAM &stream,
   char c;
 
   if (!(stream >> c)) // eat space up to the first char
-    // stream.set (ios::eofbit|ios::failbit);
-    return stream;
+    {
+      // stream.set (ios::eofbit|ios::failbit);
+      return stream;
+    }
 
   str = "";     // Initialize the string
 

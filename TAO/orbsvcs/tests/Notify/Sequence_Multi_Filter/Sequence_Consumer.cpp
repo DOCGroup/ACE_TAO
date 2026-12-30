@@ -25,6 +25,7 @@ class Consumer_Client : public Notify_Test_Client
 public:
   Consumer_Client& operator= (Consumer_Client const&) = delete;
   Consumer_Client& operator= (Consumer_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
@@ -108,8 +109,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_ASSERT(status == 0);
     ACE_UNUSED_ARG(status);
 
-    CosNotifyChannelAdmin::EventChannel_var ec =
-      client.create_event_channel ("MyEventChannel", true);
+    CosNotifyChannelAdmin::EventChannel_var ec = client.create_event_channel ("MyEventChannel", true);
 
     CORBA::ORB_ptr const orb = client.orb ();
     CORBA::Object_var object =
@@ -124,11 +124,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (filter)
     {
-      CosNotifyFilter::FilterFactory_var ffact =
-        ec->default_filter_factory ();
+      CosNotifyFilter::FilterFactory_var ffact = ec->default_filter_factory ();
 
-      CosNotifyFilter::Filter_var filter =
-        ffact->create_filter ("TCL");
+      CosNotifyFilter::Filter_var filter = ffact->create_filter ("TCL");
 
       ACE_ASSERT (!CORBA::is_nil (filter.in ()));
 

@@ -103,10 +103,12 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
 #endif /* 0 */
 
   if (handle == this->logging_output_)
-    // We're getting a message from the logging server!
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Received data from server!\n")),
-                      -1);
+    {
+      // We're getting a message from the logging server!
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Received data from server!\n")),
+                        -1);
+    }
   ACE_Log_Record log_record;
 
   // We need to use the old two-read trick here since TCP sockets
@@ -260,7 +262,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
            | ACE_Event_Handler::EXCEPT_MASK
            | ACE_Event_Handler::DONT_CALL) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%n: result %d, length %d %p\n"),
+                           ACE_TEXT ("%n: result %b, length %d %p\n"),
                            result,
                            payload_msg.len,
                            ACE_TEXT ("remove_handler")),
@@ -425,13 +427,15 @@ ACE_Client_Logging_Handler::send (ACE_Log_Record &log_record)
                       "Something about the sendv_n() failed, so switch to stderr\n"));
 
           if (ACE_Log_Msg::instance ()->msg_ostream () == nullptr)
-            // Switch over to logging to stderr for now.  At some
-            // point, we'll improve the implementation to queue up the
-            // message, try to reestablish a connection, and then send
-            // the queued data once we've reconnect to the logging
-            // server.  If you'd like to implement this functionality
-            // and contribute it back to ACE that would be great!
-            this->logging_output_ = ACE_STDERR;
+            {
+              // Switch over to logging to stderr for now.  At some
+              // point, we'll improve the implementation to queue up the
+              // message, try to reestablish a connection, and then send
+              // the queued data once we've reconnect to the logging
+              // server.  If you'd like to implement this functionality
+              // and contribute it back to ACE that would be great!
+              this->logging_output_ = ACE_STDERR;
+            }
         }
       else
         {
@@ -641,9 +645,11 @@ ACE_Client_Logging_Acceptor::init (int argc, ACE_TCHAR *argv[])
                   ACE_ERRNO_GET));
 
       if (ACE_Log_Msg::instance ()->msg_ostream () == nullptr)
-        // If we can't connect to the server then we'll send the logging
-        // messages to stderr.
-        stream.set_handle (ACE_STDERR);
+        {
+          // If we can't connect to the server then we'll send the logging
+          // messages to stderr.
+          stream.set_handle (ACE_STDERR);
+        }
     }
   else
     {

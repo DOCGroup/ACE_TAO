@@ -480,11 +480,7 @@ TAO_AV_Child_Process  <T_StreamEndpoint, T_VDev, T_MediaCtrl>::register_vdev ()
   try
     {
       char vdev_name [BUFSIZ];
-      ACE_OS::sprintf (vdev_name,
-                       "%s:%s:%ld",
-                       "VDev",
-                       this->host_,
-                       static_cast<long> (this->pid_));
+      ACE_OS::sprintf (vdev_name, "%s:%s:%ld", "VDev", this->host_, static_cast<long> (this->pid_));
 
       if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)%s\n",vdev_name));
       // create the name
@@ -555,11 +551,7 @@ TAO_AV_Child_Process  <T_StreamEndpoint_B, T_VDev, T_MediaCtrl>::release_semapho
   char sem_str [BUFSIZ];
 
   long pid = this->pid_;
-  ACE_OS::sprintf (sem_str,
-                   "%s:%s:%ld",
-                   "TAO_AV_Process_Semaphore",
-                   this->host_,
-                   pid);
+  ACE_OS::sprintf (sem_str, "%s:%s:%ld", "TAO_AV_Process_Semaphore", this->host_, pid);
 
   if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,
               "(%P|%t) semaphore is %s\n",
@@ -693,11 +685,7 @@ template <class T_StreamEndpoint, class T_VDev , class T_MediaCtrl>
 TAO_AV_Child_Process_A<T_StreamEndpoint, T_VDev, T_MediaCtrl>::TAO_AV_Child_Process_A ()
 {
   char stream_endpoint_name[BUFSIZ];
-  ACE_OS::sprintf (stream_endpoint_name,
-                   "%s:%s:%ld",
-                   "Stream_Endpoint_A",
-                   this->host_,
-                   static_cast<long> (this->pid_));
+  ACE_OS::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_A", this->host_, static_cast<long> (this->pid_));
 
   if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)%s\n",stream_endpoint_name));
   this->stream_endpoint_name_.length (1);
@@ -715,11 +703,7 @@ template <class T_StreamEndpoint, class T_VDev , class T_MediaCtrl>
 TAO_AV_Child_Process_B<T_StreamEndpoint, T_VDev, T_MediaCtrl>::TAO_AV_Child_Process_B ()
 {
   char stream_endpoint_name[BUFSIZ];
-  ACE_OS::sprintf (stream_endpoint_name,
-                   "%s:%s:%ld",
-                   "Stream_Endpoint_B",
-                   this->host_,
-                   static_cast<long> (this->pid_));
+  ACE_OS::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_B", this->host_, static_cast<long> (this->pid_));
 
   if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)%s\n",stream_endpoint_name));
   this->stream_endpoint_name_.length (1);

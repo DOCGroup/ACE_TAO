@@ -41,22 +41,22 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::Object_var obj = orb->resolve_initial_references("NameService");
     CosNaming::NamingContextExt_var rootNC =
-      CosNaming::NamingContextExt::_narrow(obj.in());
+      CosNaming::NamingContextExt::_narrow(obj.in ());
 
     obj = orb->resolve_initial_references("RootPOA");
-    PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in ());
     PortableServer::POAManager_var mgr = poa->the_POAManager();
     mgr->activate();
 
-    PortableServer::Servant_var<Messenger_i> messenger_servant =
+    PortableServer::Servant_var<Messenger_i> const messenger_servant =
       new Messenger_i (orb.in ());
     PortableServer::ObjectId_var const oid = poa->activate_object (messenger_servant.in ());
     obj = poa->id_to_reference (oid.in ());
-    CORBA::String_var str = orb->object_to_string (obj.in());
+    CORBA::String_var str = orb->object_to_string (obj.in ());
 
-    std::ofstream iorFile (ACE_TEXT_ALWAYS_CHAR(ior_output_file));
-    iorFile << str.in() << std::endl;
-    iorFile.close();
+    std::ofstream ior_file (ACE_TEXT_ALWAYS_CHAR (ior_output_file));
+    ior_file << str.in() << std::endl;
+    ior_file.close();
     std::cout << "IOR written to file " << ior_output_file << std::endl;
 
     orb->run ();
