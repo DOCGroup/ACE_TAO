@@ -952,7 +952,7 @@ Log::parse_notify_object_i ()
       NotifyObject notobj = this->hostproc_->find_notify_obj (objid);
       if (notobj == nullptr)
         {
-          ACE_ERROR ((LM_ERROR, "%B: could not find notify object %Lu\n", this->offset_, objid));
+          ACE_ERROR ((LM_ERROR, "%B: could not find notify object %Lx\n", this->offset_, objid));
         }
       else
         {
@@ -984,7 +984,7 @@ Log::parse_notify_object_i ()
       NotifyObject notobj = this->hostproc_->find_notify_obj (objid);
       if (notobj == nullptr)
         {
-          ACE_ERROR ((LM_ERROR, "%B: could not find notify object %Lu\n", this->offset_, objid));
+          ACE_ERROR ((LM_ERROR, "%B: could not find notify object %Lx\n", this->offset_, objid));
         }
       else
         {

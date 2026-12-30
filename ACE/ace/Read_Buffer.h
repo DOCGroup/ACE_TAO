@@ -66,7 +66,7 @@ public:
 
   /// Read from an open handle. Where supported, a borrowed handle is duplicated
   /// for the stream.
-  ACE_Read_Buffer (ACE_HANDLE handle, bool close_on_delete = false, ACE_Allocator * = nullptr);
+  ACE_Read_Buffer (ACE_HANDLE handle, bool close_on_delete = false, ACE_Allocator * = {});
 
   /// Closes an owned stream and leaves a borrowed FILE or handle open.
   ~ACE_Read_Buffer ();

@@ -8,6 +8,7 @@
 
 #include <new>
 #include "DLL_Test.h"
+#include <new>
 #include "ace/OS_Memory.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

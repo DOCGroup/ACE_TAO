@@ -86,7 +86,7 @@ protected:
   ~ACE_TLI ();
 
   /// Initialize a TLI endpoint.
-  explicit ACE_TLI (const char device[], int oflag = O_RDWR, struct t_info *info = nullptr);
+  explicit ACE_TLI (const char device[], int oflag = O_RDWR, struct t_info *info = {});
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

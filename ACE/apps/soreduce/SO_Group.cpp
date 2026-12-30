@@ -155,7 +155,7 @@ SO_Group::analize ()
   for (int passcount {}; undefs_.modified (); ++passcount)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "pass %d, undef count = %B\n",
+                  "pass %d, undef count = %d\n",
                   passcount,
                   undefs_.size ()));
 

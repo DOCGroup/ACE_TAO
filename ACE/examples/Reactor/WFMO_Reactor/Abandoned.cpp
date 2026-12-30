@@ -24,9 +24,9 @@ public:
   Event_Handler &operator= (Event_Handler const &) = delete;
   Event_Handler &operator= (Event_Handler &&) = delete;
 
-  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
+  int handle_signal (int signum, siginfo_t * = {}, ucontext_t * = {}) override;
 
-  int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr) override;
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg = {}) override;
 
   ACE_Auto_Event handle_;
   std::unique_ptr<ACE_Process_Mutex> mutex_;

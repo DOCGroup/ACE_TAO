@@ -380,7 +380,7 @@ TAO::PG_Object_Group_Storable::set_name (char const *group_name)
   this->write (fg.peer ());
 }
 
-char const *
+std::optional<std::string>
 TAO::PG_Object_Group_Storable::get_name ()
 {
   Object_Group_File_Guard fg (*this, SFG::ACCESSOR);
@@ -561,8 +561,8 @@ TAO::PG_Object_Group_Storable::write (TAO::Storable_Base & stream)
 {
   stream.rewind ();
 
-  char const *const name = PG_Object_Group::get_name ();
-  std::string const group_name = name == nullptr ? "" : name;
+  // The initial persistent write happens before the group is named.
+  std::string const group_name = PG_Object_Group::get_name ().value_or ("");
   stream << group_name;
   stream << this->distribute_;
   std::string role (this->role_.c_str ());

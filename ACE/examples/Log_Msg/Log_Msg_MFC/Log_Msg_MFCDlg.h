@@ -18,7 +18,7 @@
 class CLog_Msg_MFCDlg : public CDialog
 {
 public:
-  CLog_Msg_MFCDlg (CWnd *pParent = nullptr);
+  CLog_Msg_MFCDlg (CWnd *pParent = {});
 
   // Dialog Data
   //{{AFX_DATA(CLog_Msg_MFCDlg)

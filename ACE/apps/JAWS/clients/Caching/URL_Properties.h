@@ -56,7 +56,7 @@ class ACE_Svc_Export ACE_URL_Property
 {
 public:
   /// Create a new property.
-  explicit ACE_URL_Property (char const *name = nullptr, char const *value = nullptr);
+  explicit ACE_URL_Property (char const *name = {}, char const *value = {});
 
   /// Create a new property using wchar strings.  This is mostly used
   /// to support DBCS or UNICODE.
@@ -137,7 +137,7 @@ class ACE_Svc_Export ACE_URL_Offer
 {
 public:
   /// Create an offer.
-  explicit ACE_URL_Offer (size_t size = 1, char const *url = nullptr);
+  explicit ACE_URL_Offer (size_t size = 1, char const *url = {});
   ACE_URL_Offer (ACE_URL_Offer const &) = default;
   ~ACE_URL_Offer () = default;
 

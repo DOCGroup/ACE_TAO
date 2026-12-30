@@ -80,6 +80,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  // A null mode previously became an empty ACE_CString; construction must remain safe.
+  {
+    TAO::Storable_FlatFileStream null_mode ("unused-null-mode", nullptr);
+  }
+
   int exit_status {};
 
   if (parse_args (argc, argv) != 0)

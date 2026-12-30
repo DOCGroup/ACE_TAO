@@ -549,7 +549,7 @@ Object_Group_Factory_i::update_objects ()
 
 Object_Group_i::Object_Group_i (char const *id, PortableServer::POA_ptr poa)
   :poa_ (PortableServer::POA::_duplicate (poa)),
-   id_ (id != nullptr ? id : "")
+   id_ (id != {} ? id : "")
 {
   ACE_MMAP_Memory_Pool::OPTIONS options (ACE_DEFAULT_BASE_ADDR);
   ALLOCATOR *allocator {};

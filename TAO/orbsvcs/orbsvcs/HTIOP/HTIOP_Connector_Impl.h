@@ -47,9 +47,9 @@ namespace TAO
       /// Constructor. @a arg parameter is used to pass any special
       /// state/info to the service handler upon creation.  Currently used
       /// by HTIOP to pass protocol configuration properties.
-      explicit Connect_Creation_Strategy (ACE_Thread_Manager * = nullptr,
-                                          TAO_ORB_Core* orb_core = nullptr,
-                                          void *arg = nullptr,
+      explicit Connect_Creation_Strategy (ACE_Thread_Manager * = {},
+                                          TAO_ORB_Core* orb_core = {},
+                                          void *arg = {},
                                           CORBA::Boolean flag = false);
       Connect_Creation_Strategy (Connect_Creation_Strategy const&) = delete;
       Connect_Creation_Strategy (Connect_Creation_Strategy&&) = delete;

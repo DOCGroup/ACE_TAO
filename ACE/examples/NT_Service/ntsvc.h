@@ -41,7 +41,7 @@ public:
   int svc () override;
 
   /// Where the real work is done:
-  int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr) override;
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg = {}) override;
 
 private:
   using inherited = ACE_NT_Service;

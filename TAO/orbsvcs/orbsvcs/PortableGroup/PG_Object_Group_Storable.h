@@ -120,7 +120,7 @@ namespace TAO
 
     void set_name (char const * group_name) override;
 
-    char const * get_name () override;
+    std::optional<std::string> get_name () override;
 
     PortableGroup::ObjectGroupId get_object_group_id () const override;
 

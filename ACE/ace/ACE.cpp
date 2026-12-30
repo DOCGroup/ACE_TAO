@@ -2340,9 +2340,9 @@ ACE::handle_ready (ACE_HANDLE handle,
   // Wait for data or for the timeout to elapse.
   int const select_width = handle_set.select_width ();
   int result = ACE_OS::select (select_width,
-                               read_ready ? handle_set.fdset () : 0, // read_fds.
-                               write_ready ? handle_set.fdset () : 0, // write_fds.
-                               exception_ready ? handle_set.fdset () : 0, // exception_fds.
+                               read_ready ? handle_set.fdset () : nullptr, // read_fds.
+                               write_ready ? handle_set.fdset () : nullptr, // write_fds.
+                               exception_ready ? handle_set.fdset () : nullptr, // exception_fds.
                                timeout);
 
 #endif /* ACE_HAS_POLL */
@@ -2651,7 +2651,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   bool known_failure = false;
 
 #if defined (ACE_WIN32)
-  int n = ACE_OS::select (wr_handles.select_width (), 0, wr_handles, ex_handles, timeout);
+  int n = ACE_OS::select (wr_handles.select_width (), nullptr, wr_handles, ex_handles, timeout);
 #else
 # if defined (ACE_HAS_POLL)
 
@@ -2661,11 +2661,11 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   int n {};
   if (is_tli)
     {
-      n = ACE_OS::select (wr_handles.select_width (), rd_handles, wr_handles, 0, timeout);
+      n = ACE_OS::select (wr_handles.select_width (), rd_handles, wr_handles, nullptr, timeout);
     }
   else
     {
-      n = ACE_OS::select (wr_handles.select_width (), 0, wr_handles, 0, timeout);
+      n = ACE_OS::select (wr_handles.select_width (), nullptr, wr_handles, nullptr, timeout);
     }
 # endif /* ACE_HAS_POLL */
 #endif /* ACE_WIN32 */
@@ -2824,7 +2824,7 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
 
 #else
       int const select_width = rd_handle.select_width ();
-      int n = ACE_OS::select (select_width, rd_handle, 0, 0, timeout);
+      int n = ACE_OS::select (select_width, rd_handle, nullptr, nullptr, timeout);
 #endif /* ACE_HAS_POLL */
 
       switch (n)

@@ -86,7 +86,7 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong const offset, Web_Server::Chunk
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Sending chunk %d at offset <%Q> of size <%b>\n"),
+              ACE_TEXT ("Sending chunk %Q at offset <%Q> of size <%b>\n"),
               this->chunk_index_,
               offset,
               bytes_read));

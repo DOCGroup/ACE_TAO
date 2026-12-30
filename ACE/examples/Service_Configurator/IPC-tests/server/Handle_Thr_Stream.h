@@ -52,7 +52,7 @@ template <ACE_PEER_STREAM_1>
 class CLI_Stream : public ACE_Svc_Handler<ACE_PEER_STREAM_2, ACE_MT_SYNCH>
 {
 public:
-  explicit CLI_Stream (ACE_Thread_Manager * = nullptr);
+  explicit CLI_Stream (ACE_Thread_Manager * = {});
   CLI_Stream (CLI_Stream const &) = delete;
   CLI_Stream (CLI_Stream &&) = delete;
   CLI_Stream &operator= (CLI_Stream const &) = delete;

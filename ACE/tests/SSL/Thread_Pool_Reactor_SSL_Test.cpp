@@ -145,7 +145,7 @@ Request_Handler::handle_input (ACE_HANDLE fd)
         }
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) svr input; fd: %H; input: %C\n"),
+                  ACE_TEXT ("(%t) svr input; fd: %H; input: %s\n"),
                   fd,
                   buffer));
       return 0;

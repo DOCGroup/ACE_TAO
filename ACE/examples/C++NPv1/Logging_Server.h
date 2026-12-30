@@ -32,7 +32,7 @@ protected:
   virtual int handle_data (ACE_SOCK_Stream * = nullptr) = 0;
 
   /// The following helper method can be used by the hook methods.
-  int make_log_file (ACE_FILE_IO &, ACE_SOCK_Stream const * = nullptr);
+  int make_log_file (ACE_FILE_IO &, ACE_SOCK_Stream const * = {});
 
   /// Close the socket endpoint.
   virtual ~Logging_Server () { acceptor_.close (); }

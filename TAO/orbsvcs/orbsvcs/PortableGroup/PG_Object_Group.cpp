@@ -903,10 +903,10 @@ TAO::PG_Object_Group::set_name (char const * group_name)
     }
 }
 
-char const *
+std::optional<std::string>
 TAO::PG_Object_Group::get_name ()
 {
-  return this->group_name_ ? this->group_name_->c_str () : nullptr;
+  return this->group_name_;
 }
 
 void

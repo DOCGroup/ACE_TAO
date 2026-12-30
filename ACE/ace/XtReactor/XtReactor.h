@@ -52,7 +52,7 @@ public:
   ACE_XtReactor (XtAppContext context = nullptr,
                           size_t size = DEFAULT_SIZE,
                           bool restart = false,
-                          ACE_Sig_Handler * = nullptr);
+                          ACE_Sig_Handler * = {});
   ~ACE_XtReactor () override;
   ACE_XtReactor (ACE_XtReactor &&) = delete;
   ACE_XtReactor &operator = (ACE_XtReactor &&) = delete;
