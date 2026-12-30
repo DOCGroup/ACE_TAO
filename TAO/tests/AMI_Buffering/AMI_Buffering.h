@@ -33,7 +33,7 @@ public:
   class Nest_Guard
     {
     public:
-      Nest_Guard (AMI_Buffering &);
+      explicit Nest_Guard (AMI_Buffering &);
       ~Nest_Guard ();
       Nest_Guard (Nest_Guard const &) = delete;
       Nest_Guard &operator= (Nest_Guard const &) = delete;

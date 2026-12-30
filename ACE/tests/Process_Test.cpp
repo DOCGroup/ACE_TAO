@@ -208,6 +208,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("ch:f:"));
 
   while ((c = getopt ()) != -1)
+    {
       switch ((char) c)
         {
         case 'c':
@@ -226,6 +227,7 @@ run_main (int argc, ACE_TCHAR *argv[])
                             -1);
           break;
         }
+    }
 
   if (ischild)
     {

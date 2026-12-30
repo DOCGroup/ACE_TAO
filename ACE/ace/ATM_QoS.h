@@ -60,8 +60,7 @@ public:
   ACE_ATM_QoS(int = DEFAULT_PKT_SIZE);
 
   /// Constructor with a CBR rate.
-  ACE_ATM_QoS(int,
-              int = DEFAULT_PKT_SIZE);
+  ACE_ATM_QoS(int, int = DEFAULT_PKT_SIZE);
 
   ~ACE_ATM_QoS ();
 

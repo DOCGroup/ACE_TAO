@@ -16,7 +16,7 @@ AppHelper::ref_to_file (CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_TCHAR con
       throw TestAppException ();
     }
 
-  ACE_OS::fprintf(ior_file.get (), "%s", ior.in());
+  ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
 }
 
 PortableServer::POA_ptr

@@ -130,7 +130,7 @@ protected:
 
   /// Pointer-to-member-function for the current action to run in this
   /// state.  This points to one of the preceding 3 methods.
-  int (Peer_Handler::*do_action_)();
+  int (Peer_Handler::*do_action_)() {};
 
   /// Connection ID of the peer, which is obtained from the gatewayd.
   CONNECTION_ID connection_id_;

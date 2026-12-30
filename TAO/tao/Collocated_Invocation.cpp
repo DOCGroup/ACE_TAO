@@ -174,7 +174,9 @@ namespace TAO
           }
         else
 #endif /* TAO_HAS_INTERCEPTORS */
-          throw;
+          {
+            throw;
+          }
       }
 #if TAO_HAS_INTERCEPTORS == 1
     catch (...)

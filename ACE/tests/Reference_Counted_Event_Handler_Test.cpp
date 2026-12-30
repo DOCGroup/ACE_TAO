@@ -74,14 +74,14 @@ Reference_Counted_Event_Handler::Reference_Counted_Event_Handler (int &events)
     (ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
 
   ACE_DEBUG ((LM_DEBUG,
-              "Reference count in Reference_Counted_Event_Handler() is %d\n",
+              "Reference count in Reference_Counted_Event_Handler() is %Ld\n",
               this->reference_count_.load ()));
 }
 
 Reference_Counted_Event_Handler::~Reference_Counted_Event_Handler ()
 {
   ACE_DEBUG ((LM_DEBUG,
-              "Reference count in ~Reference_Counted_Event_Handler() is %d\n",
+              "Reference count in ~Reference_Counted_Event_Handler() is %Ld\n",
               this->reference_count_.load ()));
 
   this->pipe_.close ();
@@ -91,7 +91,7 @@ int
 Reference_Counted_Event_Handler::handle_input (ACE_HANDLE)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "Reference count in Reference_Counted_Event_Handler::handle_input() is %d\n",
+              "Reference count in Reference_Counted_Event_Handler::handle_input() is %Ld\n",
               this->reference_count_.load ()));
 
   --this->events_;
@@ -111,7 +111,7 @@ Reference_Counted_Event_Handler::handle_input (ACE_HANDLE)
   buf[message_size] = '\0';
 
   ACE_DEBUG ((LM_DEBUG,
-              "Message received: %C\n",
+              ACE_TEXT ("Message received: %C\n"),
               buf));
 
   return 0;
@@ -121,7 +121,7 @@ int
 Reference_Counted_Event_Handler::handle_output (ACE_HANDLE)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "Reference count in Reference_Counted_Event_Handler::handle_output() is %d\n",
+              "Reference count in Reference_Counted_Event_Handler::handle_output() is %Ld\n",
               this->reference_count_.load ()));
 
   --this->events_;
@@ -145,7 +145,7 @@ Reference_Counted_Event_Handler::handle_timeout (ACE_Time_Value const &,
                                                  void const *arg)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "Reference count in Reference_Counted_Event_Handler::handle_timeout() for arg = %C is %d\n",
+              "Reference count in Reference_Counted_Event_Handler::handle_timeout() for arg = %C is %Ld\n",
               static_cast<char const *> (arg),
               this->reference_count_.load ()));
 
@@ -167,8 +167,8 @@ Reference_Counted_Event_Handler::handle_close (ACE_HANDLE handle,
                                                ACE_Reactor_Mask masks)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "Reference_Counted_Event_Handler::handle_close() called with handle = %H and masks = %d. "
-              "Reference count is %d\n",
+              "Reference_Counted_Event_Handler::handle_close() called with handle = %H and masks = %Lu. "
+              "Reference count is %Ld\n",
               handle,
               masks,
               this->reference_count_.load ()));
@@ -182,7 +182,7 @@ Reference_Counted_Event_Handler::add_reference ()
   ACE_Event_Handler::Reference_Count const reference_count = this->ACE_Event_Handler::add_reference ();
 
   ACE_DEBUG ((LM_DEBUG,
-              "Reference count after add_reference() is %d\n",
+              ACE_TEXT ("Reference count after add_reference() is %Ld\n"),
               this->reference_count_.load ()));
 
   return reference_count;
@@ -194,7 +194,7 @@ Reference_Counted_Event_Handler::remove_reference ()
   ACE_Event_Handler::Reference_Count const reference_count = this->ACE_Event_Handler::remove_reference ();
 
   ACE_DEBUG ((LM_DEBUG,
-              "Reference count after remove_reference() is %d\n",
+              ACE_TEXT ("Reference count after remove_reference() is %Ld\n"),
               reference_count));
 
   return reference_count;
@@ -615,7 +615,7 @@ Simple_Event_Handler::handle_close (ACE_HANDLE handle,
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Simple_Event_Handler::handle_close() called with ")
-              ACE_TEXT ("handle = %H and masks = %d with close count = %d.\n"),
+              ACE_TEXT ("handle = %H and masks = %Lu with close count = %d.\n"),
               handle,
               masks,
               --this->close_count_));
@@ -901,8 +901,8 @@ Closed_In_Upcall_Event_Handler::handle_close (ACE_HANDLE handle,
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Closed_In_Upcall_Event_Handler::handle_close() ")
-              ACE_TEXT ("called with handle = %H and masks = %d. ")
-              ACE_TEXT ("Reference count is %d\n"),
+              ACE_TEXT ("called with handle = %H and masks = %Lu. ")
+              ACE_TEXT ("Reference count is %Ld\n"),
               handle,
               masks,
               this->reference_count_.load ()));
@@ -916,7 +916,7 @@ Closed_In_Upcall_Event_Handler::add_reference ()
   ACE_Event_Handler::Reference_Count const reference_count = this->ACE_Event_Handler::add_reference ();
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Reference count after add_reference() is %d\n"),
+              ACE_TEXT ("Reference count after add_reference() is %Ld\n"),
               this->reference_count_.load ()));
 
   return reference_count;
@@ -928,7 +928,7 @@ Closed_In_Upcall_Event_Handler::remove_reference ()
   ACE_Event_Handler::Reference_Count const reference_count = this->ACE_Event_Handler::remove_reference ();
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Reference count after remove_reference() is %d\n"),
+              ACE_TEXT ("Reference count after remove_reference() is %Ld\n"),
               reference_count));
 
   return reference_count;

@@ -12,8 +12,6 @@
   {
   }
 
-  ClientRequest_Interceptor::~ClientRequest_Interceptor () = default;
-
   char *
   ClientRequest_Interceptor::name ()
   {
@@ -34,10 +32,9 @@
     // Print debug
     CORBA::String_var const op = ri->operation ();
 
-
     ACE_DEBUG ((LM_DEBUG,
-               "TAO_FT (%P|%t): ClientRequest_Interceptor::send_poll called for operation: %C\n",
-                    op.in ()));
+              "TAO_FT (%P|%t): ClientRequest_Interceptor::send_poll called for operation: %C\n",
+              op.in ()));
   }
 
   void
@@ -48,10 +45,9 @@
     CORBA::String_var op =
       ri->operation ();
 
-
     ACE_DEBUG ((LM_DEBUG,
-               "ClientRequest_Interceptor::send_request called for operation: %C - things are going well...\n",
-                    op.in ()));
+              "ClientRequest_Interceptor::send_request called for operation: %C - things are going well...\n",
+              op.in ()));
   }
 
   void
@@ -74,9 +70,8 @@
     CORBA::String_var op =
       ri->operation ();
 
-
     ACE_DEBUG ((LM_DEBUG,
-               "ClientRequest_Interceptor::receive_exception called for operation: %C - test has succeeded...\n",
-                op.in ()));
+              "ClientRequest_Interceptor::receive_exception called for operation: %C - test has succeeded...\n",
+              op.in ()));
     success_flag_ = 1;
   }

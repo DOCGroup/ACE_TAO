@@ -83,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Can't open output file for writing IOR: %s",
+                                 ACE_TEXT ("Can't open output file for writing IOR: %s"),
                                  options.ior_output_file),
                                  1);
             }

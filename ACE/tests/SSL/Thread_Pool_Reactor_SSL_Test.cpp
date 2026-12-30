@@ -274,7 +274,7 @@ worker (void *)
   ACE_INET_Addr addr (rendezvous);
 
   ACE_DEBUG((LM_DEBUG,
-             "(%t) Spawning %d client threads...\n",
+             "(%t) Spawning %B client threads...\n",
              cli_thrno));
   int grp = ACE_Thread_Manager::instance ()->spawn_n (cli_thrno,
                                                       &cli_worker,
@@ -357,7 +357,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   }
 
   ACE_DEBUG((LM_DEBUG,
-             ACE_TEXT ("(%t) Spawning %d server threads...\n"),
+             ACE_TEXT ("(%t) Spawning %B server threads...\n"),
              svr_thrno));
   ACE_Thread_Manager::instance ()->spawn_n (svr_thrno,
                                             svr_worker);

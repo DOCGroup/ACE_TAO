@@ -119,9 +119,9 @@ int processRecord (ALLOCATOR *shmem_allocator)
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) Processing record|name: %C")
-              ACE_TEXT ("|Record id1:%d|Record id2:%d\n"),
+              ACE_TEXT ("|Record id1:%B|Record id2:%B\n"),
               record.name (), record.id1 (), record.id2 ()));
-  if (record.id1 () == -1)
+  if (record.id1 () == Record::end_id)
     {
       queue->enqueue_tail (record, shmem_allocator);
     }
@@ -175,17 +175,17 @@ int processWin32Record (ALLOCATOR *shmem_allocator)
 #endif /*WIN32*/
 // Listing 5
 
-int sendRecord (int recordId,  ALLOCATOR *shmem_allocator)
+int sendRecord (size_t recordId,  ALLOCATOR *shmem_allocator)
 {
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, coordMutex, -1);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) Sending record %d\n"),
+              ACE_TEXT ("(%P|%t) Sending record %B\n"),
               recordId));
 
   QUEUE *queue = squeue (shmem_allocator);
   char buf[128];
-  ACE_OS::sprintf (buf, "%s:%d", "Record", recordId);
+  ACE_OS::sprintf (buf, "%s:%zu", "Record", recordId);
   Record const newRecord (recordId, recordId+1, buf);
 
   int const result = queue->enqueue_tail (newRecord, shmem_allocator);
@@ -226,11 +226,11 @@ int handle_parent (ACE_TCHAR *cmdLine)
   // Make sure the child does map a partial pool in memory.
   ACE_OS::sleep (2);
 
-  for (int i = 0; i < 100; ++i)
+  for (size_t i {}; i < 100; ++i)
     {
       sendRecord (i, shmem_allocator);
     }
-  sendRecord (-1, shmem_allocator);
+  sendRecord (Record::end_id, shmem_allocator);
 
   processa.wait ();
   processb.wait ();

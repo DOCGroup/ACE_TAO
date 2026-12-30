@@ -6,7 +6,7 @@
 #include "ace/OS_NS_string.h"
 
 IOP::ServiceId const service_id = 0x08154711;
-char const * const request_msg = "TEST 0123456789 TEST";
+constexpr char request_msg[] = "TEST 0123456789 TEST";
 PortableInterceptor::SlotId slotId = 0;
 
 Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor ()
@@ -56,9 +56,9 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   if (ACE_OS::strcmp (buf, request_msg) != 0)
   {
     ACE_ERROR ((LM_ERROR,
-                "ERROR: Echo_Server_Request_Interceptor::receive_request_service_contexts: "
-                "Expected request service context to be: %C\n",
-                request_msg));
+                  "ERROR: Echo_Server_Request_Interceptor::receive_request_service_contexts: "
+                  "Expected request service context to be: %C\n",
+                  request_msg));
   }
   else
   {

@@ -37,12 +37,11 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   TheOrbShutdownTask::instance ()->orb (this->orb_.in ());
 
-  if (synch_with_server_)
-  {
-    CORBA::Object_var const manager_object = orb_->resolve_initial_references("ORBPolicyManager");
+  if (this->synch_with_server_)
+    {
+      CORBA::Object_var const manager_object = this->orb_->resolve_initial_references ("ORBPolicyManager");
 
-    CORBA::PolicyManager_var const policy_manager
-      = CORBA::PolicyManager::_narrow(manager_object.in());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (manager_object.in ());
 
     if (CORBA::is_nil (policy_manager.in ()))
     {
@@ -56,17 +55,14 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       CORBA::PolicyList policies (1);
       policies.length (1);
 
-    policies[0] =
-      orb_->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
-                          policy_value);
+      policies[0] = this->orb_->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE, policy_value);
 
       policy_manager->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
 
       policies[0]->destroy ();
     }
 
-  CORBA::Object_var const obj
-    = orb_->resolve_initial_references("RootPOA");
+  CORBA::Object_var const obj = this->orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (obj.in ()))
     {
@@ -159,7 +155,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
     }
 
   // Run the ORB event loop.
-  orb_->run();
+  this->orb_->run ();
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) ServerApp ORB has stopped running.\n"));
 
@@ -177,11 +173,11 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) ServerApp is destroying the Root POA.\n"));
 
   // Tear-down the root poa and orb_.
-  root_poa->destroy(1, 1);
+  root_poa->destroy (true, true);
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) ServerApp is destroying the ORB.\n"));
 
-  orb_->destroy();
+  this->orb_->destroy ();
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) ServerApp has completed running successfully.\n"));
 
@@ -202,7 +198,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
       {
         case 's':
-          this->synch_with_server_ = 1;
+          this->synch_with_server_ = true;
           break;
 
         case '?':
@@ -232,9 +228,7 @@ ServerApp::create_foo (PortableServer::POA_ptr poa, char const *servant_name)
 
   if (CORBA::is_nil (obj.in ()))
     {
-      ACE_ERROR((LM_ERROR,
-                  "(%P|%t) Failed to activate servant (%s).\n",
-                  servant_name));
+      ACE_ERROR ((LM_ERROR, "(%P|%t) Failed to activate servant (%C).\n", servant_name));
       throw TestException ();
     }
 
@@ -257,9 +251,7 @@ ServerApp::create_callback (PortableServer::POA_ptr poa, char const *servant_nam
 
   if (CORBA::is_nil (obj.in ()))
   {
-    ACE_ERROR((LM_ERROR,
-      "(%P|%t) Failed to activate servant (%s).\n",
-      servant_name));
+    ACE_ERROR ((LM_ERROR, "(%P|%t) Failed to activate servant (%C).\n", servant_name));
     throw TestException ();
   }
 
@@ -269,13 +261,13 @@ ServerApp::create_callback (PortableServer::POA_ptr poa, char const *servant_nam
 }
 
 void
-ServerApp::usage_statement()
+ServerApp::usage_statement () const
 {
   ACE_ERROR ((LM_ERROR,
-             "Usage:  %s [options]\n\n"
-             "OPTIONS:\n\n"
-             "\t[-s <synch_with_server>]\n"
-             "\t[-?]\n\n",
+             ACE_TEXT ("Usage:  %s [options]\n\n")
+             ACE_TEXT ("OPTIONS:\n\n")
+             ACE_TEXT ("\t[-s <synch_with_server>]\n")
+             ACE_TEXT ("\t[-?]\n\n"),
              this->exe_name_.c_str ()));
 }
 

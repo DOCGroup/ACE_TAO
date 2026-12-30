@@ -26,7 +26,8 @@ Acceptor_Factory<PH, PK>::init (int argc, ACE_TCHAR *argv[])
   ACE_UPIPE_Addr addr;
 
   for (int c {}; (c = get_opt ()) != -1; )
-    switch (c)
+    {
+      switch (c)
       {
       case 'f':
         addr.set (get_opt.opt_arg ());
@@ -36,6 +37,7 @@ Acceptor_Factory<PH, PK>::init (int argc, ACE_TCHAR *argv[])
       default:
         break;
       }
+    }
 
   if (this->open (addr, ACE_Reactor::instance ()) == -1)
     {
@@ -51,7 +53,7 @@ Acceptor_Factory<PH, PK>::Acceptor_Factory (Peer_Router<PH, PK> *pr)
 }
 
 template <class PH, class PK> Peer_Router<PH, PK> *
-Acceptor_Factory<PH, PK>::router ()
+Acceptor_Factory<PH, PK>::router () const
 {
   return this->pr_;
 }
@@ -76,7 +78,7 @@ Peer_Handler<ROUTER, KEY>::svc ()
 
       if ((n = this->peer ().recv (db->rd_ptr (), db->size ())) == -1)
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("recv failed")), -1);
+                             ACE_TEXT ("recv failed")), -1);
       else if (n == 0) // Client has closed down the connection.
         {
           if (this->router_task_->unbind_peer (this->get_handle ()) == -1)
@@ -165,12 +167,13 @@ Peer_Handler<ROUTER, KEY>::handle_input (ACE_HANDLE h)
   int           n;
 
   if ((n = this->peer ().recv (db->rd_ptr (), db->size ())) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("recv failed")), -1);
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("recv failed")), -1);
   else if (n == 0) // Client has closed down the connection.
     {
       if (this->router_task_->unbind_peer (this->get_handle ()) == -1)
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("unbind failed")), -1);
+                                 ACE_TEXT ("unbind failed")), -1);
       ACE_DEBUG ((LM_DEBUG, "(%t) shutting down %d\n", h));
       return -1; // Instruct the ACE_Reactor to deregister us by returning -1.
     }

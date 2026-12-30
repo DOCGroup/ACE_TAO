@@ -184,7 +184,9 @@ Test_ObjRef::check_validity ()
       if (!std::strcmp (in, inout) &&
           !std::strcmp (in, out) &&
           !std::strcmp (in, ret))
-        return 1; // success
+      {
+        return true; // success
+      }
     }
   catch (CORBA::Exception const& ex)
     {

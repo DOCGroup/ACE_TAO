@@ -339,7 +339,7 @@ namespace TAO
       }
 
       // Make a *copy* of the CDR stream...
-      CORBA::ULong length =
+      CORBA::ULong const length =
         static_cast<CORBA::ULong> (ocdr.total_length ());
       sc.context_data.length (length);
       CORBA::Octet *buf = sc.context_data.get_buffer ();

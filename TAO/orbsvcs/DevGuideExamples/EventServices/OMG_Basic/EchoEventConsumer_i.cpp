@@ -27,7 +27,7 @@ EchoEventConsumer_i::push (CORBA::Any const & data)
   }
   if (--event_limit_ <= 0) {
     supplier_->disconnect_push_supplier();
-    orb_->shutdown(0);
+    orb_->shutdown(false);
   }
 }
 
@@ -39,6 +39,6 @@ EchoEventConsumer_i::disconnect_push_consumer ()
   CORBA::Object_var const obj = orb_->resolve_initial_references("POACurrent");
   PortableServer::Current_var const current = PortableServer::Current::_narrow (obj.in ());
   PortableServer::POA_var const poa = current->get_POA ();
-  PortableServer::ObjectId_var objectId = current->get_object_id();
-  poa->deactivate_object(objectId.in());
+  PortableServer::ObjectId_var const object_id = current->get_object_id ();
+  poa->deactivate_object (object_id.in ());
 }

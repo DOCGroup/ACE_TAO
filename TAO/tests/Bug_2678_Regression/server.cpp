@@ -34,7 +34,7 @@ Test_impl::shutdown ()
 AnySeq *
 Test_impl::RunTest (AnySeq const &params)
 {
-  ACE_DEBUG ((LM_DEBUG, "RunTest: params.length == %d\n", params.length ()));
+  ACE_DEBUG ((LM_DEBUG, "RunTest: params.length == %u\n", params.length ()));
   for (CORBA::ULong count {}; count < params.length (); ++count)
   {
     Container const *container {};
@@ -100,7 +100,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", ior_output_file), 1);
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s\n",
+                               ior_output_file),
+                              1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

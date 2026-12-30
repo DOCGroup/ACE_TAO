@@ -52,7 +52,7 @@ public:
   // The thread entry point.
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // The orb
 };
 
@@ -89,8 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       CORBA::PolicyList policies (1);
       policies.length (1);
       policies[0] =
-        orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
-                            scope_as_any);
+        orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE, scope_as_any);
 
       tmp = test_server->_set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
 

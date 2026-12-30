@@ -175,8 +175,7 @@ int TAO::FT_ReplicationManager::init (CORBA::ORB_ptr orb)
   {
     CORBA::Object_var notifier_obj = this->orb_->string_to_object (
       this->fault_notifier_ior_string_);
-    FT::FaultNotifier_var notifier = FT::FaultNotifier::_narrow (
-      notifier_obj.in ());
+    FT::FaultNotifier_var notifier = FT::FaultNotifier::_narrow (notifier_obj.in ());
     if (! CORBA::is_nil (notifier.in ()))
     {
       this->register_fault_notifier_i (notifier.in ());
@@ -447,7 +446,7 @@ TAO::FT_ReplicationManager::get_factory_registry (
 //public
 void TAO::FT_ReplicationManager::shutdown ()
 {
-  this->quit_ = 1;
+  this->quit_ = true;
 }
 
 // Get the type_id associated with an object group.

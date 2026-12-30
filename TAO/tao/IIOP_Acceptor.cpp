@@ -250,7 +250,7 @@ TAO_IIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
+bool
 TAO_IIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
   TAO_IIOP_Endpoint const *endp =
@@ -259,7 +259,7 @@ TAO_IIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
     {
-      return 0;
+      return false;
     }
 
   for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
@@ -273,11 +273,11 @@ TAO_IIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
       if (endp->port() == this->addrs_[i].get_port_number()
           && std::strcmp(endp->host(), this->hosts_[i]) == 0)
       {
-        return 1;
+        return true;
       }
     }
 
-  return 0;
+  return false;
 }
 
 int
@@ -412,10 +412,7 @@ TAO_IIOP_Acceptor::open (TAO_ORB_Core *orb_core,
       specified_hostname = this->hostname_in_ior_;
     }
 
-  if (this->hostname (orb_core,
-                      addr,
-                      this->hosts_[0],
-                      specified_hostname.c_str()) != 0)
+  if (this->hostname (orb_core, addr, this->hosts_[0], specified_hostname.c_str()) != 0)
   {
     return -1;
   }
@@ -760,7 +757,9 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
           host_defaulted = (cp_pos == address+1) ||
             (cp_pos == address+3 && address[1] == ':' && address[2] == ':');
           if (cp_pos[1] == ':')    // Look for a port
-            port_separator_loc = cp_pos + 1;
+            {
+              port_separator_loc = cp_pos + 1;
+            }
           else
             {
               port_separator_loc = nullptr;
@@ -830,8 +829,7 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
       // The address is a hostname.  No port was specified, so assume
       // port zero (port will be chosen for us).
       specified_hostname = tmp_host[0] == '\0' ? address : tmp_host;
-      if (addr.set ((unsigned short) 0,
-                    specified_hostname.c_str()) != 0)
+      if (addr.set ((unsigned short) 0, specified_hostname.c_str()) != 0)
       {
         return -1;
       }
@@ -940,19 +938,19 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
 
       if_cnt = 1; // Force the network interface count to be one.
       delete [] if_addrs;
-      ACE_NEW_RETURN (if_addrs,
-                      ACE_INET_Addr[if_cnt],
-                      -1);
+      ACE_NEW_RETURN (if_addrs, ACE_INET_Addr[if_cnt], -1);
     }
 
   // Scan for the loopback interface since it shouldn't be included in
   // the list of cached hostnames unless it is the only interface.
   size_t lo_cnt {};  // Loopback interface count
   for (size_t j {}; j < if_cnt; ++j)
-    if (if_addrs[j].is_loopback ())
-      {
-        ++lo_cnt;
-      }
+    {
+      if (if_addrs[j].is_loopback ())
+        {
+          ++lo_cnt;
+        }
+    }
 
 #if defined (ACE_HAS_IPV6)
   size_t ipv4_cnt {};
@@ -963,29 +961,31 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
   // Scan for IPv4 interfaces since these should not be included
   // when IPv6-only is selected.
   for (size_t j {}; j < if_cnt; ++j)
-    if (if_addrs[j].get_type () != AF_INET6 ||
-        if_addrs[j].is_ipv4_mapped_ipv6 ())
-      {
-        ++ipv4_cnt;
-        if (if_addrs[j].is_loopback ())
-          {
-            ++ipv4_lo_cnt;  // keep track of IPv4 loopback ifs
-          }
-        else
-          {
-            ipv4_non_lo = true;
-          }
-      }
-    else if (!if_addrs[j].is_linklocal () &&
-             !if_addrs[j].is_loopback())
-      {
-        ipv6_non_ll = true; // we have at least 1 non-local IPv6 if
-      }
-    else if (!orb_core->orb_params ()->use_ipv6_link_local () &&
-             if_addrs[j].is_linklocal ())
-      {
-        ++ipv6_ll;  // count link local addrs to exclude them afterwards
-      }
+    {
+      if (if_addrs[j].get_type () != AF_INET6 ||
+          if_addrs[j].is_ipv4_mapped_ipv6 ())
+        {
+          ++ipv4_cnt;
+          if (if_addrs[j].is_loopback ())
+            {
+              ++ipv4_lo_cnt;  // keep track of IPv4 loopback ifs
+            }
+          else
+            {
+              ipv4_non_lo = true;
+            }
+        }
+      else if (!if_addrs[j].is_linklocal () &&
+               !if_addrs[j].is_loopback())
+        {
+          ipv6_non_ll = true; // we have at least 1 non-local IPv6 if
+        }
+      else if (!orb_core->orb_params ()->use_ipv6_link_local () &&
+               if_addrs[j].is_linklocal ())
+        {
+          ++ipv6_ll;  // count link local addrs to exclude them afterwards
+        }
+    }
 #endif /* ACE_HAS_IPV6 */
 
   // The instantiation for this template is in
@@ -1017,8 +1017,10 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
   // exclude it from the list.
   bool ignore_lo;
   if (ipv6_only)
-    // only exclude loopback if non-local if exists
-    ignore_lo = ipv6_non_ll;
+    {
+      // only exclude loopback if non-local if exists
+      ignore_lo = ipv6_non_ll;
+    }
   else if (ipv4_only)
     {
       ignore_lo = ipv4_cnt != ipv4_lo_cnt;
@@ -1254,10 +1256,12 @@ TAO_IIOP_Acceptor::parse_options (char const *str)
   int argc = 1;
 
   for (size_t i {}; i < len; ++i)
-    if (options[i] == option_delimiter)
-      {
-        ++argc;
-      }
+    {
+      if (options[i] == option_delimiter)
+        {
+          ++argc;
+        }
+    }
 
   // The idea behind the following loop is to split the options into
   // (option, name) pairs.
@@ -1330,8 +1334,7 @@ TAO_IIOP_Acceptor::parse_options (char const *str)
 }
 
 int
-TAO_IIOP_Acceptor::parse_options_i (int &argc,
-                                    ACE_CString **argv)
+TAO_IIOP_Acceptor::parse_options_i (int &argc, ACE_CString **argv)
 {
   int i {};
   while (i < argc)

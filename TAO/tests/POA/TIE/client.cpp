@@ -45,16 +45,16 @@ parse_args (int argc, ACE_TCHAR **argv)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-a IOR 1 "
-                           "-b IOR 2 "
-                           "-c IOR 3 "
-                           "-d IOR 4 "
-                           "-e IOR 5 "
-                           "-f IOR 6 "
-                           "\n",
-                           argv [0]),
-                          -1);
+                             "usage:  %s "
+                             "-a IOR 1 "
+                             "-b IOR 2 "
+                             "-c IOR 3 "
+                             "-d IOR 4 "
+                             "-e IOR 5 "
+                             "-f IOR 6 "
+                             "\n",
+                             argv [0]),
+                            -1);
       }
 
   // Indicates successful parsing of command line.

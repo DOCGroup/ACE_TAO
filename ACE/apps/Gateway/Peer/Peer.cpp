@@ -168,14 +168,14 @@ Peer_Handler::transmit_stdin ()
   else
   {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Must transmit over an opened channel.\n")));
+                  ACE_TEXT ("Must transmit over an opened channel.\n")));
     result = -1; // Save return value at here, return at exit of function.
   }
   // If transmit error, the stdin-thread will be cancelled, so should
   // reset first_time_ to true, which will register_stdin_handler again.
   if (result == -1)
     {
-      first_time_ = 1;
+      first_time_ = true;
     }
 
   return result;
@@ -288,11 +288,13 @@ Peer_Handler::handle_output (ACE_HANDLE)
       return 0;
     }
   else
-    // If the list is empty there's a bug!
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("dequeue_head")),
-                      0);
+    {
+      // If the list is empty there's a bug!
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("dequeue_head")),
+                        0);
+    }
 }
 
 // Send an event to a peer (may block if necessary).
@@ -339,7 +341,7 @@ Peer_Handler::send (ACE_Message_Block *mb)
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("sent %d bytes, total bytes sent = %d\n"),
+              ACE_TEXT ("sent %b bytes, total bytes sent = %B\n"),
               n,
               this->total_bytes_));
   return n;
@@ -375,7 +377,7 @@ Peer_Handler::recv (ACE_Message_Block *&mb)
                       ACE_TEXT ("%p\n"),
                       ACE_TEXT ("Recv error during header read")));
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("attempted to read %d bytes\n"),
+                      ACE_TEXT ("attempted to read %b bytes\n"),
                       header_bytes_left_to_read));
           this->msg_frag_ = this->msg_frag_->release ();
           return header_received;
@@ -388,7 +390,7 @@ Peer_Handler::recv (ACE_Message_Block *&mb)
       if (this->msg_frag_->length () < HEADER_SIZE)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("Partial header received: only %d bytes\n"),
+                      ACE_TEXT ("Partial header received: only %B bytes\n"),
                       this->msg_frag_->length ()));
           // Notify the caller that we didn't get an entire event.
           errno = EWOULDBLOCK;
@@ -433,8 +435,10 @@ Peer_Handler::recv (ACE_Message_Block *&mb)
     {
     case -1:
       if (errno == EWOULDBLOCK)
-        // This might happen if only the header came through.
-        return -1;
+        {
+          // This might happen if only the header came through.
+          return -1;
+        }
       ACE_FALLTHROUGH;
     case 0: // Premature EOF.
       if (data_bytes_left_to_read)
@@ -465,14 +469,14 @@ Peer_Handler::recv (ACE_Message_Block *&mb)
         }
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) connection id = %d, cur len = %d, total bytes read = %d\n"),
+                  ACE_TEXT ("(%t) connection id = %d, cur len = %d, total bytes read = %b\n"),
                   event->header_.connection_id_,
                   event->header_.len_,
                   data_received + header_received));
       if (Options::instance ()->enabled (Options::VERBOSE))
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("data_ = %*s\n"),
+                      ACE_TEXT ("data_ = %*C\n"),
                       event->header_.len_ - 2,
                       event->data_));
         }
@@ -517,7 +521,7 @@ Peer_Handler::await_connection_id ()
       else
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p, bytes received on handle %H = %d\n"),
+                             ACE_TEXT ("%p, bytes received on handle %H = %b\n"),
                              ACE_TEXT ("recv"),
                              this->get_handle (),
                              n),
@@ -564,7 +568,7 @@ Peer_Handler::await_connection_id ()
 
       // Next time in await_connection_id(), I'll don't call
       // register_stdin_handler().
-      first_time_ = 0;
+      first_time_ = false;
     }
   return 0;
 }
@@ -604,8 +608,10 @@ Peer_Handler::await_events ()
       /* NOTREACHED */
     case -1:
       if (errno == EWOULDBLOCK)
-        // A short-read, we'll come back and finish it up later on!
-        return 0;
+        {
+          // A short-read, we'll come back and finish it up later on!
+          return 0;
+        }
       else
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -623,14 +629,14 @@ Peer_Handler::await_events ()
         this->total_bytes_ += mb->length ();
 
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("route id = %d, cur len = %d, total len = %d\n"),
+                    ACE_TEXT ("route id = %d, cur len = %d, total len = %B\n"),
                     event->header_.connection_id_,
                     event->header_.len_,
                     this->total_bytes_));
         if (Options::instance ()->enabled (Options::VERBOSE))
           {
             ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("data_ = %*s\n"),
+                        ACE_TEXT ("data_ = %*C\n"),
                         event->header_.len_ - 2,
                         event->data_));
           }
@@ -716,13 +722,13 @@ Peer_Acceptor::start (u_short port)
     }
   else if (this->acceptor ().get_local_addr (this->addr_) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("get_local_addr")),
-                      -1);
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("get_local_addr")),
+                        -1);
   else
     ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("accepting at port %d\n"),
-                this->addr_.get_port_number ()));
+              ACE_TEXT ("accepting at port %d\n"),
+              this->addr_.get_port_number ()));
   return 0;
 }
 
@@ -763,20 +769,20 @@ Peer_Connector::open_connector (Peer_Handler *&peer_handler,
   ACE_INET_Addr const addr (port, Options::instance ()->connector_host ());
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("connecting to %s:%d\n"),
+              ACE_TEXT ("connecting to %C:%d\n"),
               addr.get_host_name (),
               addr.get_port_number ()));
 
   if (this->connect (peer_handler, addr) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("connect")),
-                      -1);
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("connect")),
+                        -1);
   else
     ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("connected to %C:%d\n"),
-                addr.get_host_name (),
-                addr.get_port_number ()));
+              ACE_TEXT ("connected to %C:%d\n"),
+              addr.get_host_name (),
+              addr.get_port_number ()));
   return 0;
 }
 

@@ -45,7 +45,7 @@ Echo_Client_ORBInitializer::post_init (
                     Echo_Client_Request_Interceptor,
                     CORBA::NO_MEMORY ());
 
-  PortableInterceptor::ClientRequestInterceptor_var
+  PortableInterceptor::ClientRequestInterceptor_var const
     client_interceptor = interceptor;
 
   CORBA::Any client_proc_mode_as_any {};

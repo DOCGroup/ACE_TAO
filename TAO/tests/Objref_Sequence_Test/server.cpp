@@ -73,7 +73,8 @@ void
 ServerServant::DeleteExtra (ServerSequence const &seq)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) Deleting %d sequences\n", seq.length ()));
+              "(%P|%t) Deleting %u sequences\n",
+              seq.length ()));
 
   PortableServer::ObjectId_var oid;
   PortableServer::ServantBase *servant = 0;
@@ -110,7 +111,7 @@ struct Options
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -176,9 +177,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var id =
         root_poa->activate_object (servant);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Server_var server =
+      Server_var const server =
         Server::_narrow (object.in ());
 
       // Announce the server

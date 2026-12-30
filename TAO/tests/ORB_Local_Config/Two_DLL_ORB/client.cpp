@@ -45,7 +45,7 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (this->parse_args (argc, argv) != 0)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              ACE_TEXT ("(%P|%t) Could not parse the arguments\n")),
@@ -78,7 +78,7 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
                 {
                   ACE_DEBUG ((LM_DEBUG,
                               ACE_TEXT ("(%P|%t) Nil Test::Hello reference <%s>. Retrying.\n"),
-                              ior_file_.c_str ()));
+                              this->ior_file_.c_str ()));
                   continue;
                 }
 

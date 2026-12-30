@@ -14,8 +14,8 @@
 
 struct Client_Options
 {
-  ACE_TCHAR *ior {};
-  ACE_TCHAR *ior_input_file {};
+  ACE_TCHAR const *ior {};
+  ACE_TCHAR const *ior_input_file {};
 };
 
 static int
@@ -44,14 +44,14 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
                           -1);
       }
 
-  if (options.ior == 0 && options.ior_input_file == 0)
+  if (options.ior == nullptr && options.ior_input_file == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "\nPlease specify the IOR or IOR input file"
                          " for the servant"),
                         -1);
     }
-  if (options.ior != 0 && options.ior_input_file != 0)
+  if (options.ior != nullptr && options.ior_input_file != nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "\nPlease specify only an IOR or only an IOR"
@@ -82,7 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_HANDLE input_file = ACE_OS::open (options.ior_input_file, 0);
           if (input_file == ACE_INVALID_HANDLE)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open input file for reading IOR: %s\n",
+                               ACE_TEXT ("Cannot open input file for reading IOR: %s\n"),
                                options.ior_input_file),
                               -1);
           ACE_Read_Buffer ior_buffer (input_file);
@@ -90,7 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (data == nullptr)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Unable to read ior\n"),
+                                 ACE_TEXT ("Unable to read ior\n")),
                                 -1);
             }
           options.ior = ACE_OS::strdup (ACE_TEXT_CHAR_TO_TCHAR(data));

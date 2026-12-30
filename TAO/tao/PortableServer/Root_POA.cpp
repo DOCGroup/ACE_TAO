@@ -448,7 +448,7 @@ TAO_Root_POA::create_POA_i (char const *adapter_name,
       PortableServer::POAManagerFactory_var const tao_poa_manager_factory
         = root_poa->the_POAManagerFactory ();
 
-      CORBA::PolicyList empty_policies;
+      CORBA::PolicyList const empty_policies;
 
       // The POAManager name will be generated when the POAManager instance
       // is created.
@@ -766,7 +766,7 @@ TAO_Root_POA::destroy (CORBA::Boolean etherealize_objects,
                        CORBA::Boolean wait_for_completion)
 {
   // Lock access for the duration of this transaction.
-  TAO::Portable_Server::POA_Guard poa_guard (*this , 0);
+  TAO::Portable_Server::POA_Guard poa_guard (*this, false);
   ACE_UNUSED_ARG (poa_guard);
 
   this->destroy_i (etherealize_objects, wait_for_completion);
@@ -1805,7 +1805,7 @@ TAO_Root_POA::set_id (TAO_Root_POA *parent)
     }
 }
 
-int
+bool
 TAO_Root_POA::is_poa_generated_id (PortableServer::ObjectId const &id)
 {
 #if defined (POA_NAME_IN_POA_GENERATED_ID)
@@ -1822,7 +1822,7 @@ TAO_Root_POA::is_poa_generated_id (PortableServer::ObjectId const &id)
 #else /* POA_NAME_IN_POA_GENERATED_ID */
 
   ACE_UNUSED_ARG (id);
-  return 1;
+  return true;
 
 #endif /* POA_NAME_IN_POA_GENERATED_ID */
 }
@@ -1883,7 +1883,7 @@ TAO_Root_POA::object_adapter ()
 CORBA::Object_ptr
 TAO_Root_POA::invoke_key_to_object ()
 {
-  PortableServer::ObjectId_var &system_id =
+  PortableServer::ObjectId_var const &system_id =
     *this->key_to_object_params_.system_id_;
 
   // Create object key.
@@ -2100,9 +2100,7 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
   if (error)
     {
       throw ::CORBA::INTERNAL (
-        CORBA::SystemException::_tao_minor_code (
-          TAO_MPROFILE_CREATION_ERROR,
-          0),
+        CORBA::SystemException::_tao_minor_code (TAO_MPROFILE_CREATION_ERROR, 0),
         CORBA::COMPLETED_NO);
     }
 
@@ -2112,9 +2110,7 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
   if (mprofile.profile_count () == 0)
     {
       throw ::CORBA::BAD_PARAM (
-        CORBA::SystemException::_tao_minor_code (
-          TAO_MPROFILE_CREATION_ERROR,
-          0),
+        CORBA::SystemException::_tao_minor_code (TAO_MPROFILE_CREATION_ERROR, 0),
         CORBA::COMPLETED_NO);
     }
 
@@ -2499,7 +2495,7 @@ void
 TAO_Root_POA::ort_adapter_factory_name (char const *name)
 {
   TAO_POA_Static_Resources::instance ()->ort_adapter_factory_name_ =
-    name;
+    name != nullptr ? name : "";
 }
 
 CORBA::Policy_ptr
@@ -2523,7 +2519,7 @@ TAO_Root_POA::ort_adapter_factory_name ()
 void
 TAO_Root_POA::imr_client_adapter_name (char const *name)
 {
-  TAO_POA_Static_Resources::instance ()->imr_client_adapter_name_ = name;
+  TAO_POA_Static_Resources::instance ()->imr_client_adapter_name_ = name != nullptr ? name : "";
 }
 
 char const *
@@ -2555,7 +2551,7 @@ TAO_Root_POA::_get_orb ()
 // Initialize instance_ to null, since this is what we test for in the call
 // to instance ().  Note that this does not require a constructor call, so
 // it is always initialized by the time that instance () can be called.
-TAO_POA_Static_Resources* TAO_POA_Static_Resources::instance_ = nullptr;
+TAO_POA_Static_Resources* TAO_POA_Static_Resources::instance_ {};
 
 // Force an instance to be created at module initialization time,
 // since we do not want to worry about double checked locking and

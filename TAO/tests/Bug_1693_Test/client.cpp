@@ -41,8 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           codec->encode_value (tmp);
 
         decoded_data =
-          codec->decode_value (encoded_data.in (),
-                               Foo::_tc_type_ulong);
+          codec->decode_value (encoded_data.in (), Foo::_tc_type_ulong);
 
         Foo::type_ulong check {};
 

@@ -37,7 +37,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'm':
         mode = get_opts.opt_arg ();
         // cout << "mode = " << mode << endl;
-        ACE_DEBUG ((LM_DEBUG, "(%P|%t) - mode set to <%C> for collocated oneway test\n", mode));
+        ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%P|%t) - mode set to <%s> for collocated oneway test\n"),
+                      mode));
         if(mode) {
              if(!ACE_OS::strcmp(ACE_TEXT("none"), mode)) {
                 syncMode = Client_Task::MODE_NONE;
@@ -102,9 +104,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                syncMode,
                                ACE_Thread_Manager::instance ());
 
-      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE,
-                                1,
-                                1) == -1)
+      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
         }

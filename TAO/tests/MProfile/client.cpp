@@ -55,7 +55,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 }
 
 void
-run_test (Simple_Server_ptr server);
+run_test (Simple_Server_ptr const server);
 
 int
 run_automated_test (Simple_Server_ptr server, Simple_Server_ptr primary, ACE_TCHAR const *ready_file);
@@ -100,7 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
                              options.primary_ior),
                             1);
         }
@@ -134,7 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void run_test (Simple_Server_ptr server)
+void run_test (Simple_Server_ptr const server)
 {
   for (int loop {}; loop < 10; loop++)
     {

@@ -136,10 +136,7 @@ Monitor_Impl::get_and_clear_statistics (::Monitor::NameList const &names)
 }
 
 void
-TAO_Monitor::get_monitor_data (
-   ACE::Monitor_Control::Monitor_Base *monitor,
-   Monitor::Data &data,
-   bool clear)
+TAO_Monitor::get_monitor_data (ACE::Monitor_Control::Monitor_Base *monitor, Monitor::Data &data, bool clear)
 {
   // If it's not a counter, we need to make sure that we have
   // the most up-to-date information.  A counter will always have
@@ -235,10 +232,7 @@ Monitor_Impl::clear_statistics (::Monitor::NameList const &names)
 }
 
 ::Monitor::ConstraintStructList *
-Monitor_Impl::register_constraint (
-      ::Monitor::NameList const &names,
-      char const *cs,
-      ::Monitor::Subscriber_ptr sub)
+Monitor_Impl::register_constraint (::Monitor::NameList const &names, char const *cs, ::Monitor::Subscriber_ptr sub)
 {
   ::Monitor::ConstraintStructList *constraintlist {};
   ACE_NEW_THROW_EX (constraintlist,
@@ -246,7 +240,7 @@ Monitor_Impl::register_constraint (
                     CORBA::NO_MEMORY ());
   constraintlist->length (0UL);
 
-  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index {}; index < names.length (); ++index)
     {
@@ -272,10 +266,9 @@ Monitor_Impl::register_constraint (
 }
 
 void
-Monitor_Impl::unregister_constraints (
-  ::Monitor::ConstraintStructList const &constraint)
+Monitor_Impl::unregister_constraints (::Monitor::ConstraintStructList const &constraint)
 {
-  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index {}; index < constraint.length (); ++index)
     {

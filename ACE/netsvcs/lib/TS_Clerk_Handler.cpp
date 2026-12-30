@@ -263,7 +263,7 @@ ACE_TS_Clerk_Handler::recv_reply (ACE_Time_Request &reply)
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("****************** recv_reply returned -1\n")));
           ACE_FALLTHROUGH;
         default:
-          ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p got %d bytes, expected %d bytes\n"),
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p got %b bytes, expected %d bytes\n"),
                       ACE_TEXT ("recv failed"), n, bytes_expected));
           ACE_FALLTHROUGH;
         case 0:
@@ -273,8 +273,10 @@ ACE_TS_Clerk_Handler::recv_reply (ACE_Time_Request &reply)
         }
     }
   else if (reply.decode () == -1)       // Decode the request into host byte order.
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("decode failed")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("decode failed")), -1);
+    }
   return 0;
 }
 
@@ -462,8 +464,10 @@ ACE_TS_Clerk_Processor::fini ()
        set_iterator.advance ())
     {
       if ((*handler)->state () != ACE_TS_Clerk_Handler::IDLE)
-        // Mark state as DISCONNECTING so we don't try to reconnect...
-        (*handler)->state (ACE_TS_Clerk_Handler::DISCONNECTING);
+        {
+          // Mark state as DISCONNECTING so we don't try to reconnect...
+          (*handler)->state (ACE_TS_Clerk_Handler::DISCONNECTING);
+        }
 
       // Deallocate resources.
       (*handler)->destroy (); // Will trigger a delete

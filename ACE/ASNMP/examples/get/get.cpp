@@ -38,8 +38,8 @@ public:
   getapp &operator= (getapp const &) = delete;
   getapp &operator= (getapp &&) = delete;
   getapp (int argc, char **argv); // process command line args
-  int valid() const;             // verify transaction can proceed
-  int run();                     //  issue transaction
+  bool valid () const;            // verify transaction can proceed
+  int run ();                     // issue transaction
   static void usage ();           // operator help message
 
 private:
@@ -51,7 +51,7 @@ private:
   OctetStr community_;
   Snmp snmp_;
   UdpTarget target_;
-  int valid_;
+  bool valid_ {};
 };
 
 // main entry point
@@ -66,9 +66,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 1;
 }
 
-int getapp::valid() const
+bool getapp::valid () const
 {
- return valid_;
+  return this->valid_;
 }
 getapp::getapp(int argc, char *argv[]): valid_(0)
 {
@@ -122,12 +122,13 @@ getapp::getapp(int argc, char *argv[]): valid_(0)
     {
       vb.set_oid (req); // set the Oid portion of the Vb
     }
-  else {
-     vb.set_oid (def_oid); // set the Oid portion of the Vb
-  }
+  else
+    {
+      vb.set_oid (def_oid); // set the Oid portion of the Vb
+    }
   pdu_ += vb;
   vb.get_oid (oid_); // store for later use
-  valid_ = 1;
+  this->valid_ = true;
 }
 
 void getapp::usage ()

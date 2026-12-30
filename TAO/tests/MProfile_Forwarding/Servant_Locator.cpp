@@ -27,7 +27,7 @@ Servant_Locator::preinvoke (PortableServer::ObjectId const &oid,
   CORBA::String_var const s = PortableServer::ObjectId_to_string (oid);
 
   ACE_DEBUG ((LM_DEBUG,
-              "The OID is <%s>\n", s.in ()));
+              "The OID is <%C>\n", s.in ()));
   if (ACE_OS::strstr (s.in (), "Simple_Server") == nullptr)
     {
       throw CORBA::OBJECT_NOT_EXIST ();

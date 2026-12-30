@@ -92,8 +92,10 @@ TAO_Transient_Bindings_Map::shared_bind (char const *id,
   TAO_IntId old_entry;
 
   if (rebind == 0)
-    // Do a normal bind.
-    return this->map_.bind (new_name, new_entry);
+    {
+      // Do a normal bind.
+      return this->map_.bind (new_name, new_entry);
+    }
 
   else
     // Rebind.

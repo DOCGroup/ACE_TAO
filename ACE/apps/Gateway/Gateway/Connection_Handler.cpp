@@ -133,7 +133,7 @@ Connection_Handler::handle_timeout (ACE_Time_Value const &,
                                     void const *)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) attempting to reconnect Connection_Handler %d with timeout = %d\n",
+              "(%t) attempting to reconnect Connection_Handler %d with timeout = %Ld\n",
               this->connection_id (),
               this->timeout_));
 
@@ -149,7 +149,7 @@ int
 Connection_Handler::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) shutting down %s Connection_Handler %d on handle %H\n",
+              "(%t) shutting down %C Connection_Handler %d on handle %H\n",
               this->connection_role () == 'C' ? "Consumer" : "Supplier",
               this->connection_id (),
               this->get_handle ()));
@@ -180,7 +180,7 @@ Connection_Handler::state () const
 int
 Connection_Handler::open (void *)
 {
-  ACE_DEBUG ((LM_DEBUG, "(%t) %s Connection_Handler's handle = %H\n",
+  ACE_DEBUG ((LM_DEBUG, "(%t) %C Connection_Handler's handle = %H\n",
               this->connection_role () == 'C' ? "Consumer" : "Supplier",
               this->peer ().get_handle ()));
 
@@ -215,7 +215,7 @@ Connection_Handler::remote_addr () const
 }
 
 void
-Connection_Handler::remote_addr (ACE_INET_Addr &ra)
+Connection_Handler::remote_addr (ACE_INET_Addr const &ra)
 {
   this->remote_addr_ = ra;
 }
@@ -227,7 +227,7 @@ Connection_Handler::local_addr () const
 }
 
 void
-Connection_Handler::local_addr (ACE_INET_Addr &la)
+Connection_Handler::local_addr (ACE_INET_Addr const &la)
 {
   this->local_addr_ = la;
 }

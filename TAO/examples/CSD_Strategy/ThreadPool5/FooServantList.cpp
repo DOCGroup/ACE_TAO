@@ -9,7 +9,7 @@
 FooServantList::FooServantList(ACE_TCHAR const *prefix,
                                unsigned    num_servants,
                                unsigned    num_clients,
-                               int         collocated_test,
+                               bool        collocated_test,
                                int         servant_to_deactivate,
                                CORBA::ORB_ptr orb)
   : prefix_(prefix),
@@ -60,7 +60,7 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
       if (CORBA::is_nil(obj.in()))
         {
           ACE_ERROR((LM_ERROR,
-                     "(%P|%t) Failed to activate servant (%s).\n",
+                     ACE_TEXT ("(%P|%t) Failed to activate servant (%s).\n"),
                      servant_name.c_str()));
           throw TestException();
         }
@@ -87,7 +87,7 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
           if (CORBA::is_nil(obj.in()))
             {
               ACE_ERROR((LM_ERROR,
-                        "(%P|%t) Failed to activate servant (%s).\n",
+                        ACE_TEXT ("(%P|%t) Failed to activate servant (%s).\n"),
                         servant_name.c_str()));
               throw TestException();
             }
@@ -115,17 +115,17 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
       if (!ior_file)
         {
           ACE_ERROR((LM_ERROR,
-                     "(%P|%t) Cannot open output file (%s) for writing IOR.",
+                     ACE_TEXT ("(%P|%t) Cannot open output file (%s) for writing IOR."),
                      filename.c_str()));
           throw TestException();
         }
       else
         {
           ACE_DEBUG((LM_DEBUG,
-                     "(%P|%t) writing IOR to file %s\n",
+                     ACE_TEXT ("(%P|%t) writing IOR to file %s\n"),
                      filename.c_str()));
         }
-      ACE_OS::fprintf(ior_file.get (), "%s", ior.in());
+      ACE_OS::fprintf(ior_file.get (), "%s", ior.in ());
     }
 }
 
@@ -172,10 +172,9 @@ FooServantList::deactivate_servant ()
             {
               servants_[i]->active(false);
               ACE_DEBUG((LM_DEBUG, "(%P|%t)FooServantList::deactivate_servant "
-                "deactivate %dth servant\n", i+1));
+                "deactivate %uth servant\n", i + 1));
 
-              PortableServer::ObjectId_var id =
-                poa_->servant_to_id (safe_servants_[i].in ());
+              PortableServer::ObjectId_var id = poa_->servant_to_id (safe_servants_[i].in ());
 
               poa_->deactivate_object (id.in ());
 
@@ -201,7 +200,7 @@ FooServantList::deactivate_servant ()
                   // will catch exception due to the deactivated servant.
                   // We need descrease the num_clients so the alived
                   // servant can be called to shutdown the orb.
-                  this->num_clients_ -= this->init_num_clients_/num_servants_;
+                  this->num_clients_ -= this->init_num_clients_ / this->num_servants_;
                 }
             }
         }

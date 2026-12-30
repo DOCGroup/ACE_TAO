@@ -16,7 +16,7 @@ static unsigned short port_number = ACE_DEFAULT_SERVICE_PORT;
 static ACE_TCHAR const *host_name = ACE_DEFAULT_SERVER_HOST;
 
 // Trigger a remote reconfiguration.
-static int remote_reconfigure {};
+static bool remote_reconfigure {};
 
 static void
 print_usage_and_die ()
@@ -96,10 +96,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                        n) != n)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n%a",
-                           "write",
-                           1),
-                          -1);
+                             "%p\n%a",
+                             "write",
+                             1),
+                            -1);
       }
 
   if (sc.close () == -1)

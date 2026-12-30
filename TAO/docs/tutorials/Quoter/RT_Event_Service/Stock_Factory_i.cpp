@@ -26,7 +26,7 @@ Quoter_Stock_Factory_i::destroy_stock_objects ()
     return;
   }
 
-  this->stock_factory_poa_->destroy (1, 1);
+  this->stock_factory_poa_->destroy (true, true);
   this->stock_factory_poa_ = PortableServer::POA::_nil ();
 }
 
@@ -77,8 +77,7 @@ Quoter_Stock_Factory_i::load_stock_objects (
     PortableServer::ObjectId_var oid =
       PortableServer::string_to_ObjectId (symbol);
 
-    this->stock_factory_poa_->activate_object_with_id (oid.in (),
-                                                       servant.in ());
+    this->stock_factory_poa_->activate_object_with_id (oid.in (), servant.in ());
     stock->connect (supplier_admin);
   }
 }

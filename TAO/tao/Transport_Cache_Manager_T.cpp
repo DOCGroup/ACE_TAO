@@ -1,4 +1,5 @@
 #include "tao/Transport_Cache_Manager_T.h"
+#include <string>
 #include "tao/debug.h"
 #include "tao/Connection_Purging_Strategy.h"
 #include "tao/Client_Strategy_Factory.h"
@@ -66,8 +67,8 @@ namespace TAO
     ACE_NEW (this->size_monitor_,
              ACE::Monitor_Control::Size_Monitor);
 
-    ACE_CString purge_name ("Connection_Cache_Purge_");
-    ACE_CString size_name ("Connection_Cache_Size_");
+    std::string purge_name ("Connection_Cache_Purge_");
+    std::string size_name ("Connection_Cache_Size_");
 
     purge_name += orbid;
     size_name += orbid;
@@ -93,7 +94,7 @@ namespace TAO
                 TAOLIB_ERROR ((LM_ERROR,
                   ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::")
                   ACE_TEXT ("Transport_Cache_Manager_T, failed to schedule ")
-                  ACE_TEXT ("idle scanner every %d seconds, result %ld\n"),
+                  ACE_TEXT ("idle scanner every %d seconds, result %Ld\n"),
                   this->idle_scan_interval_, this->idle_scan_timer_id_));
               }
           }
@@ -102,7 +103,7 @@ namespace TAO
             TAOLIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::")
               ACE_TEXT ("Transport_Cache_Manager_T, scheduled idle scanner ")
-              ACE_TEXT ("every %d seconds, timer id %ld\n"),
+              ACE_TEXT ("every %d seconds, timer id %Ld\n"),
               this->idle_scan_interval_, this->idle_scan_timer_id_));
           }
       }
@@ -191,7 +192,7 @@ namespace TAO
       std::vector<transport_type *> transports;
       ~Purged_Transports ()
       {
-        for (transport_type *transport : this->transports)
+        for (transport_type * const transport : this->transports)
           {
             transport->remove_reference ();
           }
@@ -222,7 +223,7 @@ namespace TAO
     }
 
     // Closing can invoke transport code, so do it without the cache lock.
-    for (transport_type *transport : purged.transports)
+    for (transport_type * const transport : purged.transports)
       {
         if (TAO_debug_level > 6)
           {
@@ -284,10 +285,10 @@ namespace TAO
        {
          TAOLIB_DEBUG ((LM_INFO,
             ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::bind_i, ")
-            ACE_TEXT ("Transport[%B] @ hash:index{%d:%d}\n"),
+            ACE_TEXT ("Transport[%B] @ hash:index{%Lu:%Q}\n"),
             int_id.transport ()->id (),
             ext_id.hash (),
-            ext_id.index ()));
+            static_cast<ACE_UINT64> (ext_id.index ())));
        }
 
     // Get the entry too
@@ -349,11 +350,11 @@ namespace TAO
                     {
                       TAOLIB_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::bind_i, ")
-                        ACE_TEXT ("Unable to bind Transport[%B] @ hash:index{%d:%d}. ")
+                        ACE_TEXT ("Unable to bind Transport[%B] @ hash:index{%Lu:%Q}. ")
                         ACE_TEXT ("Trying with a new index\n"),
                         int_id.transport ()->id (),
                         ext_id.hash (),
-                        ext_id.index ()));
+                        static_cast<ACE_UINT64> (ext_id.index ())));
                     }
                 }
               }
@@ -375,11 +376,11 @@ namespace TAO
           {
             TAOLIB_DEBUG ((LM_INFO,
               ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::bind_i: ")
-              ACE_TEXT ("Success Transport[%B] @ hash:index{%d:%d}. ")
-              ACE_TEXT ("Cache size is [%d]\n"),
+              ACE_TEXT ("Success Transport[%B] @ hash:index{%Lu:%Q}. ")
+              ACE_TEXT ("Cache size is [%B]\n"),
               int_id.transport ()->id (),
               ext_id.hash (),
-              ext_id.index (),
+              static_cast<ACE_UINT64> (ext_id.index ()),
               this->current_size ()));
           }
       }
@@ -477,10 +478,10 @@ namespace TAO
                   {
                     TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::find_i, ")
-                      ACE_TEXT ("found available Transport[%B] @hash:index {%d:%d}\n"),
+                      ACE_TEXT ("found available Transport[%B] @hash:index {%Lu:%Q}\n"),
                       entry->item ().transport ()->id (),
                       entry->ext_id_.hash (),
-                      entry->ext_id_.index ()));
+                      static_cast<ACE_UINT64> (entry->ext_id_.index ())));
                   }
               }
             else if (this->is_entry_connecting_i (*entry))
@@ -489,10 +490,10 @@ namespace TAO
                   {
                     TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::find_i, ")
-                      ACE_TEXT ("found connecting Transport[%B] @hash:index {%d:%d}\n"),
+                      ACE_TEXT ("found connecting Transport[%B] @hash:index {%Lu:%Q}\n"),
                       entry->item ().transport ()->id (),
                       entry->ext_id_.hash (),
-                      entry->ext_id_.index ()));
+                      static_cast<ACE_UINT64> (entry->ext_id_.index ())));
                   }
                 // if this is the first interesting entry
                 if (found != CACHE_FOUND_CONNECTING)
@@ -514,10 +515,10 @@ namespace TAO
                   {
                     TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::find_i, ")
-                      ACE_TEXT ("found busy Transport[%B] @hash:index {%d:%d}\n"),
+                      ACE_TEXT ("found busy Transport[%B] @hash:index {%Lu:%Q}\n"),
                       entry->item ().transport ()->id (),
                       entry->ext_id_.hash (),
-                      entry->ext_id_.index ()
+                      static_cast<ACE_UINT64> (entry->ext_id_.index ())
                       ));
                   }
               }
@@ -656,7 +657,7 @@ namespace TAO
       {
         TAOLIB_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::")
-                    ACE_TEXT ("is_entry_available_i[%d], %C, state is %C\n"),
+                    ACE_TEXT ("is_entry_available_i[%B], %C, state is %C\n"),
                     entry.int_id_.transport () ? entry.int_id_.transport ()->id () : 0,
                     (result ? "true" : "false"),
                     Cache_IntId::state_name (entry_state)));
@@ -679,7 +680,7 @@ namespace TAO
       {
         TAOLIB_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::")
-                    ACE_TEXT ("is_entry_purgable_i[%d], %C, state is %C\n"),
+                    ACE_TEXT ("is_entry_purgable_i[%B], %C, state is %C\n"),
                     entry.int_id_.transport ()->id (),
                     (result ? "true" : "false"),
                     Cache_IntId::state_name (entry_state)));
@@ -706,7 +707,7 @@ namespace TAO
       {
         TAOLIB_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::")
-                    ACE_TEXT ("is_entry_connecting_i[%d], %C, state is %C\n"),
+                    ACE_TEXT ("is_entry_connecting_i[%B], %C, state is %C\n"),
                     entry.int_id_.transport () ? entry.int_id_.transport ()->id () : 0,
                     (result ? "true" : "false"),
                     Cache_IntId::state_name (entry_state)));
@@ -833,7 +834,7 @@ namespace TAO
           {
             TAOLIB_DEBUG ((LM_INFO,
               ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::purge, ")
-              ACE_TEXT ("Cache size after purging is [%d]\n"),
+              ACE_TEXT ("Cache size after purging is [%B]\n"),
               this->current_size ()));
           }
       }

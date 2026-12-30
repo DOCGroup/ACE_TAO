@@ -32,7 +32,7 @@ public:
   ACEXML_Element_Tree_Node &operator= (ACEXML_Element_Tree_Node &&) = delete;
 
   /// Accessor for next element in chain
-  ACEXML_Element_Tree_Node *next ();
+  ACEXML_Element_Tree_Node *next () const;
   void next (ACEXML_Element_Tree_Node *n);
 
   /// Display the content.
@@ -56,8 +56,7 @@ class ACEXML_DEBUG_DTD_MANAGER_Export ACEXML_Element_Tree_Name_Node
   : public ACEXML_Element_Tree_Node
 {
 public:
-  ACEXML_Element_Tree_Name_Node (ACEXML_Char const *name,
-                                 bool release = true);
+  ACEXML_Element_Tree_Name_Node (ACEXML_Char const *name, bool release = true);
   ACEXML_Element_Tree_Name_Node (ACEXML_Element_Tree_Name_Node const &) = delete;
   ACEXML_Element_Tree_Name_Node (ACEXML_Element_Tree_Name_Node &&) = delete;
   ACEXML_Element_Tree_Name_Node &operator= (ACEXML_Element_Tree_Name_Node const &) = delete;
@@ -106,7 +105,7 @@ public:
   int insert (ACEXML_Element_Tree_Node *node);
 
   /// Get/set the type of list.
-  LIST_TYPE get ();
+  LIST_TYPE get () const;
   int set (LIST_TYPE type);
 
   void dump () override;
@@ -142,9 +141,9 @@ public:
 
   ACEXML_Element_Tree_List_Node *pop ();
 
-  ACEXML_Element_Tree_List_Node *top ();
+  ACEXML_Element_Tree_List_Node *top () const;
 
-  int empty ();
+  bool empty () const;
 
   ACE_ALLOC_HOOK_DECLARE;
 

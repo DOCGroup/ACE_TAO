@@ -14,8 +14,8 @@ class Roundtrip
   : public virtual POA_Test::AMH_Roundtrip
 {
 public:
-  Roundtrip (CORBA::ORB_ptr orb);
-  Roundtrip (Roundtrip const &) = delete;
+  explicit Roundtrip (CORBA::ORB_ptr orb);
+  Roundtrip (const Roundtrip &) = delete;
   Roundtrip (Roundtrip &&) = delete;
   Roundtrip &operator= (Roundtrip const &) = delete;
   Roundtrip &operator= (Roundtrip &&) = delete;

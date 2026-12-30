@@ -180,28 +180,30 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("pswdc:l:"));
 
   for (int c; (c = getopt ()) != -1; )
-    switch (c)
-      {
-  //FUZZ: enable check_for_lack_ACE_OS
-      case 'p':
-        opt_dev_poll_reactor = 1;
-        break;
-      case 's':
-        opt_select_reactor = 1;
-        break;
-      case 'w':
-        opt_wfmo_reactor = 1;
-        break;
-      case 'c':
-        opt_nthreads = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'l':
-        opt_nloops = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'd':
-        opt_pass_notify_data = 1;
-        break;
-      }
+    {
+      switch (c)
+        {
+        //FUZZ: enable check_for_lack_ACE_OS
+        case 'p':
+          opt_dev_poll_reactor = 1;
+          break;
+        case 's':
+          opt_select_reactor = 1;
+          break;
+        case 'w':
+          opt_wfmo_reactor = 1;
+          break;
+        case 'c':
+          opt_nthreads = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'l':
+          opt_nloops = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'd':
+          opt_pass_notify_data = 1;
+          break;
+        }
+    }
 
   // Sets up the correct reactor (based on platform and options)
   create_reactor ();

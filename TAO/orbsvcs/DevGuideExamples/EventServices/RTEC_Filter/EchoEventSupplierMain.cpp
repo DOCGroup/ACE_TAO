@@ -108,9 +108,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     return 0;
   }
   catch (CORBA::Exception const &exc)
-  {
-    std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
-  }
+    {
+      std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
+    }
 
   return 1;
 }

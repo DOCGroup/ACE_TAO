@@ -146,7 +146,7 @@ TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boole
   for (int length = prop_seq.length (), k = 0; k < length; k++)
     {
       CORBA::ULong seq_length = 0, i= 0;
-      CORBA::Any* value {};
+      CORBA::Any const *value {};
       CORBA::TypeCode_ptr tc {};
       ACE_DEBUG ((LM_DEBUG, "%-15s: ", prop_seq[k].name.in ()));
       try
@@ -196,7 +196,7 @@ TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boole
               (*value) >>= ulong_seq;
 
               for (seq_length = ulong_seq->length (), i = 0; i < seq_length; i++)
-                ACE_DEBUG ((LM_DEBUG, "%d ", (*ulong_seq)[i]));
+                ACE_DEBUG ((LM_DEBUG, "%u ", (*ulong_seq)[i]));
 
               ACE_DEBUG ((LM_DEBUG, "\n"));
             }
@@ -233,7 +233,7 @@ TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boole
                 }
               else if ((*value) >>= ushort_val)
                 {
-                  ACE_DEBUG ((LM_DEBUG, "%ld\n", ushort_val));
+                  ACE_DEBUG ((LM_DEBUG, "%u\n", ushort_val));
                 }
               else if ((*value) >>= long_val)
                 {
@@ -241,7 +241,7 @@ TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boole
                 }
               else if ((*value) >>= ulong_val)
                 {
-                  ACE_DEBUG ((LM_DEBUG, "%ld\n", ulong_val));
+                  ACE_DEBUG ((LM_DEBUG, "%u\n", ulong_val));
                 }
               else if ((*value) >>= float_val)
                 {
@@ -275,7 +275,7 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
           ACE_OS::strcmp (current_arg, ACE_TEXT("-federate")) == 0)
         {
           arg_shifter.consume_arg ();
-          this->federated_ = 1;
+          this->federated_ = true;
         }
       else if (ACE_OS::strcmp (current_arg, ACE_TEXT("-q")) == 0 ||
                ACE_OS::strcmp (current_arg, ACE_TEXT("-quiet")) == 0)
@@ -315,7 +315,7 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
             }
           else
             {
-              ACE_ERROR ((LM_ERROR, "Couldn't load ior.\n"));
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("Couldn't load ior.\n")));
             }
         }
       else
@@ -334,13 +334,13 @@ TT_Parse_Args::~TT_Parse_Args ()
   alloc->free (this->ior_);
 }
 
-int
+bool
 TT_Parse_Args::federated () const
 {
   return this->federated_;
 }
 
-int
+bool
 TT_Parse_Args::quiet () const
 {
   return this->quiet_;

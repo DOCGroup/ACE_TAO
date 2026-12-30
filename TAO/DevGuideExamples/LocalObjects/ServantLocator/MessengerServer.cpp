@@ -24,7 +24,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
+                           ACE_TEXT ("usage:  %s ")
                            "-o <iorfile>"
                            "\n",
                            argv [0]),
@@ -47,7 +47,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 
     // Get a reference to the POA
     CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var rootPOA = PortableServer::POA::_narrow (obj.in());
+    PortableServer::POA_var rootPOA = PortableServer::POA::_narrow (obj.in ());
 
     // Active the POA Manager
     PortableServer::POAManager_var mgr = rootPOA->the_POAManager();
@@ -62,7 +62,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     policies[2] = rootPOA->create_servant_retention_policy(PortableServer::NON_RETAIN);
 
     // Create the POA with these policies
-    PortableServer::POA_var childPOA = rootPOA->create_POA("childPOA", mgr.in(), policies);
+    PortableServer::POA_var childPOA = rootPOA->create_POA("childPOA", mgr.in (), policies);
 
     // Destroy the policy objects
     for (CORBA::ULong i {}; i != policies.length(); ++i) {
@@ -73,22 +73,22 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     PortableServer::ServantLocator_var const locator = new Messenger_Locator_i;
 
     // Set the Servant Manager with the childPOA.
-    childPOA->set_servant_manager(locator.in());
+    childPOA->set_servant_manager(locator.in ());
 
     // Get the object id for the user-created ID in the childPOA.
     PortableServer::ObjectId_var const child_oid = PortableServer::string_to_ObjectId ("Messenger");
 
     // Create the object without creating a servant.
     CORBA::Object_var const messenger_obj =
-      childPOA->create_reference_with_id(child_oid.in(), ::_tc_Messenger->id());
+      childPOA->create_reference_with_id(child_oid.in (), ::_tc_Messenger->id ());
 
     // Put the object reference into an IOR string
     CORBA::String_var const str = orb->object_to_string (messenger_obj.in ());
 
     // Write the IOR string to a file
-    std::ofstream iorFile(ACE_TEXT_ALWAYS_CHAR(ior_output_file)); // Throws exception if there's a problem.
-    iorFile << str.in();
-    iorFile.close();
+    std::ofstream ior_file(ACE_TEXT_ALWAYS_CHAR(ior_output_file)); // Throws exception if there's a problem.
+    ior_file << str.in();
+    ior_file.close();
 
     std::cout << "IOR written to the file " << ACE_TEXT_ALWAYS_CHAR(ior_output_file) << std::endl;
 
@@ -96,7 +96,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     orb->run ();
 
     // Release resources
-    rootPOA->destroy(true,true);
+    rootPOA->destroy(true, true);
     orb->destroy ();
   }
   catch(CORBA::Exception const& ex) {

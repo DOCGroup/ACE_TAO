@@ -15,8 +15,7 @@ class Client
   //   Use the ACE_Task_Base class to run the client threads.
   //
 public:
-  Client (CORBA::ORB_ptr orb,
-          Fl_Window* parent);
+  Client (CORBA::ORB_ptr orb, Fl_Window *parent);
   ~Client ();
   Client (Client const &) = delete;
   Client (Client &&) = delete;
@@ -38,7 +37,7 @@ private:
   // The methods for the callbacks
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // The ORB
 
   Fl_Roller* x_roller_;
@@ -55,8 +54,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       Fl_Window window (300, 100);
 
@@ -179,8 +177,7 @@ Client::parse_args (int argc, ACE_TCHAR *argv[])
                     argv [0]));
       }
 
-  CORBA::Object_var object =
-    this->orb_->string_to_object (ior);
+  CORBA::Object_var const object = this->orb_->string_to_object (ior);
 
   this->server_ =
     Simple_Server::_narrow (object.in ());

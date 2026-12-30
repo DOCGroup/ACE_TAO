@@ -102,8 +102,8 @@ int ClientTask::svc ()
                       ndx));
           CORBA::String_var const the_string = target_->get_string (ndx);
           ACE_DEBUG ((LM_DEBUG,
-                     ACE_TEXT("Client %d received return text of: [%s %d].\n"),
-                     ndx, the_string.in (), ndx));
+                      ACE_TEXT ("Client %d received return text of: [%C %d].\n"),
+                      ndx, the_string.in (), ndx));
           {
             ACE_GUARD_RETURN (ACE_Mutex, mon, this->lock_, -1);
             ++this->replies_;
@@ -129,7 +129,7 @@ int ClientTask::svc ()
       catch (CORBA::Exception const &ex)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT("Client %d caught other exception. %s\n"),
+                      ACE_TEXT ("Client %d caught other exception. %C\n"),
                       ndx, ex._name()));
 
           {
@@ -163,7 +163,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Client: Nil Test::Hello reference <%s>\n",
+                             ACE_TEXT ("Client: Nil Test::Hello reference <%s>\n"),
                              ior),
                             -1);
         }
@@ -200,12 +200,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ct.activate (THR_NEW_LWP | THR_JOINABLE, num_threads);
         ct.wait ();
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("Client: replies = %d, NO_IMPL = %d, other ex = %d\n"),
-                    ct.replies_, ct.nis_, ct.exs_));
+                      ACE_TEXT ("Client: replies = %d, NO_IMPL = %d, other ex = %d\n"),
+                      ct.replies_, ct.nis_, ct.exs_));
         if (ct.exs_ > 0)
           {
             ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("Client: ERROR: unexpected exception caught.\n")));
+                          ACE_TEXT ("Client: ERROR: unexpected exception caught.\n")));
             result = -1;
           }
         else if (ACE_OS::strcasecmp (test, ACE_TEXT ("max_queue")) == 0)

@@ -277,10 +277,10 @@ ACE_Asynch_Acceptor<HANDLER>::handle_accept (ACE_Asynch_Accept::Result const &re
   ACE_INET_Addr remote_address;
   if (!error &&
       (this->validate_new_connection_ || this->pass_addresses_))
-    // Parse the addresses.
-    this->parse_address (result,
-                         remote_address,
-                         local_address);
+    {
+      // Parse the addresses.
+      this->parse_address (result, remote_address, local_address);
+    }
 
   // Validate remote address
   if (!error &&
@@ -489,14 +489,14 @@ ACE_Asynch_Acceptor<HANDLER>::validate_new_connection (bool new_value)
   this->validate_new_connection_ = new_value;
 }
 
-template <class HANDLER> int
+template <class HANDLER> bool
 ACE_Asynch_Acceptor<HANDLER>::reissue_accept () const
 {
   return this->reissue_accept_;
 }
 
 template <class HANDLER> void
-ACE_Asynch_Acceptor<HANDLER>::reissue_accept (int new_value)
+ACE_Asynch_Acceptor<HANDLER>::reissue_accept (bool new_value)
 {
   this->reissue_accept_ = new_value;
 }
@@ -513,7 +513,7 @@ ACE_Asynch_Acceptor<HANDLER>::bytes_to_read (size_t new_value)
   this->bytes_to_read_ = new_value;
 }
 
-template <class HANDLER> int
+template <class HANDLER> bool
 ACE_Asynch_Acceptor<HANDLER>::should_reissue_accept ()
 {
   return this->reissue_accept_;

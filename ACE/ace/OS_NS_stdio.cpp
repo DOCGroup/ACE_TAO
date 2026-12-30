@@ -220,7 +220,7 @@ ACE_OS::fopen (wchar_t const *filename,
   for (ACE_TCHAR const *mode_ptr = mode; *mode_ptr != 0; ++mode_ptr)
     fopen_mode_to_open_mode_converter (*mode_ptr, hmode);
 
-  ACE_HANDLE handle = ACE_OS::open (filename, hmode);
+  ACE_HANDLE const handle = ACE_OS::open (filename, hmode);
   if (handle != ACE_INVALID_HANDLE)
     {
       hmode &= _O_TEXT | _O_RDONLY | _O_APPEND;
@@ -567,9 +567,9 @@ ACE_OS::vaswprintf_emulation(wchar_t **bufp, wchar_t const *format, va_list argp
       va_end (aq);
 
       if (size != -1)
-        {
-          *bufp = buf;
-        }
+      {
+        *bufp = buf;
+      }
     }
 
   return size;
@@ -700,7 +700,9 @@ namespace { // helpers for vsnprintf_emulation
       if (std::isupper (c))
         {
           if (c == 'C' || c == 'S') // C,S specs are POSIX extensions
-            this->add (SNPRINTF_LONG);
+            {
+              this->add (SNPRINTF_LONG);
+            }
           else
             {
               this->add (SNPRINTF_UCASE);
@@ -906,9 +908,13 @@ namespace { // helpers for vsnprintf_emulation
           *--it = '-';
         }
       else if (flags.has (SNPRINTF_SPACE) && !flags.has (SNPRINTF_UNSIGNED))
-        *--it = ' ';
+        {
+          *--it = ' ';
+        }
       else if (flags.has (SNPRINTF_SIGN) && !flags.has (SNPRINTF_UNSIGNED))
-        *--it = '+';
+        {
+          *--it = '+';
+        }
 
       bool const has_sign = it < buf + sizeof buf - digits - sep_chars;
       bool has_0x = false;
@@ -971,9 +977,13 @@ namespace { // helpers for vsnprintf_emulation
           val = -val, *it++ = '-';
         }
       else if (flags.has (SNPRINTF_SIGN))
-        *it++ = '+';
+        {
+          *it++ = '+';
+        }
       else if (flags.has (SNPRINTF_SPACE))
-        *it++ = ' ';
+        {
+          *it++ = ' ';
+        }
       bool const has_sign = it > buf;
 
       if (!(val >= -(std::numeric_limits<long double>::max)()
@@ -1113,7 +1123,9 @@ namespace { // helpers for vsnprintf_emulation
       if (flags.has (SNPRINTF_EXPONENT))
         {
           if (!flags.has (SNPRINTF_HEXPONENT))
-            *it++ = flags.has (SNPRINTF_UCASE) ? 'E' : 'e';
+            {
+              *it++ = flags.has (SNPRINTF_UCASE) ? 'E' : 'e';
+            }
           Snprintf_Buffer sb (it, buf + sizeof buf - it);
           Snprintf_Flags exp_flags;
           exp_flags.add (SNPRINTF_SIGN);
@@ -1705,32 +1717,32 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
               sval = va_arg (ap, long);
             }
 #ifndef ACE_LACKS_STDINT_H
-          else if (flags.has (SNPRINTF_INTMAX))
-            {
-              sval = va_arg (ap, intmax_t);
-            }
+            else if (flags.has (SNPRINTF_INTMAX))
+              {
+                sval = va_arg (ap, intmax_t);
+              }
 #endif
-          else if (flags.has (SNPRINTF_SIZET))
-            {
-              sval = va_arg (ap, ssize_t);
-            }
-          else if (flags.has (SNPRINTF_PTRDIFF))
-            {
-              sval = va_arg (ap, ptrdiff_t);
-            }
-          else
-            {
-              sval = va_arg (ap, int);
-            }
+            else if (flags.has (SNPRINTF_SIZET))
+              {
+                sval = va_arg (ap, ssize_t);
+              }
+            else if (flags.has (SNPRINTF_PTRDIFF))
+              {
+                sval = va_arg (ap, ptrdiff_t);
+              }
+            else
+              {
+                sval = va_arg (ap, int);
+              }
 
-          if (flags.has (SNPRINTF_SHORT))
-            {
-              sval = static_cast<short> (sval);
-            }
-          else if (flags.has (SNPRINTF_CHAR))
-            {
-              sval = static_cast<signed char> (sval);
-            }
+            if (flags.has (SNPRINTF_SHORT))
+              {
+                sval = static_cast<short> (sval);
+              }
+            else if (flags.has (SNPRINTF_CHAR))
+              {
+                sval = static_cast<signed char> (sval);
+              }
 
           flags.value (sval);
           sb.conv_int (sval, flags, width, precision);
@@ -1815,20 +1827,32 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
               *GET_ARG (p, long long *) = sb.written_;
             }
           else if (flags.has (SNPRINTF_LONG))
-            *GET_ARG (p, long *) = static_cast<long> (sb.written_);
+            {
+              *GET_ARG (p, long *) = static_cast<long> (sb.written_);
+            }
 #ifndef ACE_LACKS_STDINT_H
           else if (flags.has (SNPRINTF_INTMAX))
-            *GET_ARG (p, intmax_t *) = sb.written_;
+            {
+              *GET_ARG (p, intmax_t *) = sb.written_;
+            }
 #endif
           else if (flags.has (SNPRINTF_SIZET))
-            *GET_ARG (p, ssize_t *) = sb.written_;
+            {
+              *GET_ARG (p, ssize_t *) = sb.written_;
+            }
           else if (flags.has (SNPRINTF_PTRDIFF))
-            *GET_ARG (p, ptrdiff_t *) = sb.written_;
+            {
+              *GET_ARG (p, ptrdiff_t *) = sb.written_;
+            }
           else if (flags.has (SNPRINTF_SHORT))
-            *GET_ARG (p, short *) = static_cast<short> (sb.written_);
+            {
+              *GET_ARG (p, short *) = static_cast<short> (sb.written_);
+            }
           else if (flags.has (SNPRINTF_CHAR))
-            *GET_ARG (p, signed char *) =
-              static_cast<signed char> (sb.written_);
+            {
+              *GET_ARG (p, signed char *) =
+                static_cast<signed char> (sb.written_);
+            }
           else
             {
               *GET_ARG (p, int *) = static_cast<int> (sb.written_);

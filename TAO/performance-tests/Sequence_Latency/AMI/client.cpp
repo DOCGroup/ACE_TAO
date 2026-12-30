@@ -240,7 +240,6 @@ void test_short_seq (Test::Roundtrip_ptr roundtrip,
   ACE_DEBUG ((LM_DEBUG, "done\n"));
 
   roundtrip_handler_impl->dump_results (gsf);
-
   ACE_Throughput_Stats::dump_throughput (ACE_TEXT("Total"), gsf,
                                          test_end - test_start,
                                          niterations);
@@ -370,9 +369,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (CORBA::is_nil (poa_object.in ()))
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to initialize the POA.\n"),
-                            1);
+          ACE_ERROR_RETURN ((LM_ERROR, " (%P|%t) Unable to initialize the POA.\n"), 1);
         }
 
       PortableServer::POA_var root_poa =
@@ -395,7 +392,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (roundtrip.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Nil Test::Roundtrip reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Roundtrip reference <%s>\n"),
                              ior),
                             1);
         }

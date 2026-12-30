@@ -158,7 +158,7 @@ public:
 
   MMDevice_Map_Hash_Key (AVStreams::MMDevice_ptr mmdevice);
 
-  MMDevice_Map_Hash_Key (MMDevice_Map_Hash_Key const&);
+  MMDevice_Map_Hash_Key (MMDevice_Map_Hash_Key const &);
   ~MMDevice_Map_Hash_Key ();
 
   /// operator== needed by  ACE_Hash_Map_Manager.
@@ -426,13 +426,13 @@ public:
   TAO_AV_QoS &qos ();
 
   void protocol_object_set ();
-  int is_protocol_object_set ();
+  bool is_protocol_object_set () const;
 
 protected:
   TAO_AV_QoS qos_;
   Flow_Handler_Map flow_handler_map_;
   Flow_Handler_Map control_flow_handler_map_;
-  int protocol_object_set_;
+  bool protocol_object_set_ {};
 };
 
 // Forward declarations.

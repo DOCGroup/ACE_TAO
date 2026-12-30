@@ -74,7 +74,7 @@ class CC_Command
 class CC_Start_Cmd : public CC_Command
 {
  public:
-  CC_Start_Cmd (char const *config_file_name);
+  CC_Start_Cmd (char const* config_file_name);
   ~CC_Start_Cmd() override;
 
   /// Start the child process. The current version does not wait for the
@@ -98,7 +98,7 @@ private:
 class CC_CreateLockSet_Cmd : public CC_Command
 {
  public:
-  CC_CreateLockSet_Cmd (char const *lock_set_name);
+  CC_CreateLockSet_Cmd (char const* lock_set_name);
   ~CC_CreateLockSet_Cmd () override;
 
   /// Executes the command, i.e. creates the lock set and binds the name
@@ -243,7 +243,7 @@ private:
 class CC_Sleep_Cmd:public CC_Command
 {
  public:
-  CC_Sleep_Cmd(int seconds);
+  explicit CC_Sleep_Cmd(int seconds);
   ~CC_Sleep_Cmd() override = default;
 
   /// Executes the command.
@@ -266,7 +266,7 @@ class CC_Sleep_Cmd:public CC_Command
 class CC_Repeat_Cmd:public CC_Command
 {
  public:
-  CC_Repeat_Cmd(int times);
+  explicit CC_Repeat_Cmd(int times);
   ~CC_Repeat_Cmd() override = default;
 
   /// Executes the command.
@@ -288,7 +288,7 @@ class CC_Repeat_Cmd:public CC_Command
 class CC_Wait_Cmd:public CC_Command
 {
  public:
-  CC_Wait_Cmd (char const *prompt);
+  CC_Wait_Cmd (char const* prompt);
   ~CC_Wait_Cmd() override;
 
   /// Executes the command.
@@ -311,7 +311,7 @@ private:
 class CC_Excep_Cmd : public CC_Command
 {
  public:
-  CC_Excep_Cmd (char const *excep);
+  CC_Excep_Cmd (char const* excep);
   ~CC_Excep_Cmd() override;
 
   /**
@@ -357,7 +357,7 @@ class CC_Dummy_Cmd: public CC_Command
 class CC_Print_Cmd: public CC_Command
 {
 public:
-  CC_Print_Cmd (char const *message);
+  CC_Print_Cmd (char const* message);
   ~CC_Print_Cmd() override;
 
   /// Executes the command.
@@ -380,7 +380,7 @@ private:
 class CC_Lookup_Cmd:public CC_Command
 {
 public:
-  CC_Lookup_Cmd (char const *lock_set_name);
+  CC_Lookup_Cmd (char const* lock_set_name);
   ~CC_Lookup_Cmd() override;
 
   /// Executes the command, i.e. looks up the lock set with the requested

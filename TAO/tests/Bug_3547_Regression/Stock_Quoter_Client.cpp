@@ -10,8 +10,10 @@
 class OrbTask : public ACE_Task_Base
 {
 public:
-  OrbTask (CORBA::ORB_ptr orb)
-    : orb_ (CORBA::ORB::_duplicate (orb)) {}
+  explicit OrbTask (CORBA::ORB_ptr orb)
+    : orb_ (CORBA::ORB::_duplicate (orb))
+  {
+  }
   OrbTask (OrbTask const &) = delete;
   OrbTask (OrbTask &&) = delete;
   OrbTask &operator= (OrbTask const &) = delete;
@@ -30,7 +32,7 @@ public:
   }
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 static int n_threads = 1;

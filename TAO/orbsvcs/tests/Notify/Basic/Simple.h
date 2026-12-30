@@ -21,7 +21,7 @@ class Simple_Test;
 class Event_AnyPushConsumer : public TAO_Notify_Tests_PushConsumer
 {
 public:
-  Event_AnyPushConsumer (Simple_Test *test_client);
+  explicit Event_AnyPushConsumer (Simple_Test *test_client);
 
   // = PushSupplier methods
   void push (CORBA::Any const &data) override;
@@ -33,7 +33,7 @@ protected:
 class Event_AnyPushSupplier : public TAO_Notify_Tests_PushSupplier
 {
 public:
-  Event_AnyPushSupplier (Simple_Test * test_client);
+  explicit Event_AnyPushSupplier (Simple_Test *test_client);
   ~Event_AnyPushSupplier () override;
 
 protected:

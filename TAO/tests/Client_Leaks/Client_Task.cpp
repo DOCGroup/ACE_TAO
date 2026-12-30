@@ -1,7 +1,7 @@
 #include "Client_Task.h"
 
 Client_Task::Client_Task (Test::Process_Factory_ptr process_factory,
-                          int iterations)
+                          int const iterations)
   : process_factory_ (Test::Process_Factory::_duplicate (process_factory))
   , iterations_ (iterations)
   , successful_calls_ (0)

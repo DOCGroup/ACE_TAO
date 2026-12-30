@@ -8,10 +8,6 @@
 #include "ace/OS_NS_string.h"
 #include "ace/os_include/os_netdb.h"
 
-Server_i::Server_i () = default;
-
-Server_i::~Server_i () = default;
-
 // Parse the command-line arguments and set options.
 int
 Server_i::parse_args (int argc,

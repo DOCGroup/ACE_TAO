@@ -173,7 +173,7 @@ namespace Kokyu
     Priority_t active_prio_;
 
     DSRT_Sched_Queue_t ready_queue_;
-    int shutdown_flagged_;
+    bool shutdown_flagged_;
     long non_rt_thr_flags_;
     long rt_thr_flags_;
 

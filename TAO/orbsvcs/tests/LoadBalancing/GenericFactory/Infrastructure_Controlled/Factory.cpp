@@ -46,8 +46,7 @@ Factory::create_object (
 
   *my_fcid <<= tmp_fcid;
 
-  this->poa_ =
-    servant->_default_POA ();
+  this->poa_ = servant->_default_POA ();
 
   this->oid_ = this->poa_->servant_to_id (servant);
 

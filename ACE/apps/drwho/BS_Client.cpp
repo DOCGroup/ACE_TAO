@@ -91,10 +91,12 @@ BS_Client::get_each_entry ()
   for (Protocol_Record *prp = Binary_Search::get_each_entry ();
        prp != nullptr;
        prp = Binary_Search::get_each_entry ())
-    if (prp->get_drwho_list () != nullptr)
-      {
-        return prp;
-      }
+    {
+      if (prp->get_drwho_list () != nullptr)
+        {
+          return prp;
+        }
+    }
 
   return nullptr;
 }

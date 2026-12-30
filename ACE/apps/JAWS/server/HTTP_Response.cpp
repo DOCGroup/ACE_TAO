@@ -196,8 +196,7 @@ HTTP_Response::normal_response ()
         }
       else if (ACE_OS::strncmp (hv, "Basic ", 6) != 0)
         // ``6'' is the length of the string "Basic "
-        this->error_response (HTTP_Status_Code::STATUS_UNAUTHORIZED,
-                              "Unknown authorization method");
+        this->error_response (HTTP_Status_Code::STATUS_UNAUTHORIZED, "Unknown authorization method");
       else
         {
           ACE_Mem_Map mmapfile;
@@ -299,18 +298,20 @@ HTTP_Response::cgi_response ()
       int j {};
 
       for (char c; (c = this->request_.header_strings (i)[j++]) != '\0'; )
-        if (ACE_OS::ace_isalpha (c))
-          {
-            *q++ = ACE_OS::ace_toupper (c);
-          }
-        else if (c == '-')
-          {
-            *q++ = '_';
-          }
-        else
-          {
-            *q++ = c;
-          }
+        {
+          if (ACE_OS::ace_isalpha (c))
+            {
+              *q++ = ACE_OS::ace_toupper (c);
+            }
+          else if (c == '-')
+            {
+              *q++ = '_';
+            }
+          else
+            {
+              *q++ = c;
+            }
+        }
 
       *q = '\0';
 

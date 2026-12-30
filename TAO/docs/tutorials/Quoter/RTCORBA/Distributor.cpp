@@ -89,9 +89,10 @@ set_distributor_reference (CORBA::ORB_ptr orb,
           // Register the servant with the Naming Service
           naming_context->bind (name, obj);
         }
-      catch (CosNaming::NamingContext::AlreadyBound &)
+      catch (CosNaming::NamingContext::AlreadyBound const &)
         {
-          ACE_DEBUG ((LM_DEBUG, "%s already bound, rebinding....\n",
+          ACE_DEBUG ((LM_DEBUG,
+                      "%s already bound, rebinding....\n",
                       distributor_name.c_str ()));
           naming_context->rebind (name, obj);
         }

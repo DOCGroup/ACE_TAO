@@ -297,8 +297,7 @@ void
 TAO_IIOP_Transport::set_bidir_context_info (TAO_Operation_Details &opdetails)
 {
   // Get a handle to the acceptor registry
-  TAO_Acceptor_Registry &ar =
-    this->orb_core ()->lane_resources ().acceptor_registry ();
+  TAO_Acceptor_Registry &ar = this->orb_core ()->lane_resources ().acceptor_registry ();
 
   IIOP::ListenPointList listen_point_list;
 
@@ -443,8 +442,8 @@ TAO_IIOP_Transport::get_listen_point (
       if (TAO_debug_level >= 5)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT("TAO (%P|%t) - Listen_Point_List[%d] = <%C:%d>\n"),
-                      len,
+                      ACE_TEXT("TAO (%P|%t) - Listen_Point_List[%u] = <%C:%d>\n"),
+                      static_cast<unsigned int> (len),
                       point.host.in (),
                       point.port));
         }

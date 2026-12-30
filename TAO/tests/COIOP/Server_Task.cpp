@@ -8,7 +8,7 @@
 Server_Task::Server_Task (ACE_TCHAR const *output,
                           CORBA::ORB_ptr sorb,
                           ACE_Manual_Event &me,
-                          ACE_Thread_Manager *thr_mgr)
+                          ACE_Thread_Manager *const thr_mgr)
   : ACE_Task_Base (thr_mgr)
   , output_ (output)
   , me_ (me)
@@ -55,7 +55,7 @@ Server_Task::svc ()
        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
          ACE_OS::fopen (this->output_, "w"), &ACE_OS::fclose);
        if (!output_file)
-         ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->output_), 1);
+         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), this->output_), 1);
 
        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
      }

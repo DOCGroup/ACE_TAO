@@ -302,9 +302,9 @@ number_of_cycles ()
 // Accessor for whether or not the recursion is within a previously
 // detected cycle.
 
-template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK> int
+template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK> bool
 TAO_RSE_SCC_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
-in_a_cycle ()
+in_a_cycle () const
 {
   return this->in_a_cycle_;
 }
@@ -314,7 +314,7 @@ in_a_cycle ()
 
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK> void
 TAO_RSE_SCC_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
-in_a_cycle (int i)
+in_a_cycle (bool i)
 {
   this->in_a_cycle_ = i;
 }

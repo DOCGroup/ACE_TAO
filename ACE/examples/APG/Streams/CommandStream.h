@@ -25,9 +25,7 @@ public:
   CommandStream (ACE_SOCK_Stream *peer)
     : inherited (), peer_(peer) { }
 
-  virtual int open (void *arg,
-                    ACE_Module<ACE_MT_SYNCH> *head = nullptr,
-                    ACE_Module<ACE_MT_SYNCH> *tail = nullptr);
+  virtual int open (void *arg, ACE_Module<ACE_MT_SYNCH> *head = {}, ACE_Module<ACE_MT_SYNCH> *tail = {});
 
   Command *execute (Command *command);
 

@@ -40,19 +40,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-    if (parse_args (argc, argv, options) != 0)
-      {
-        return -1;
-      }
+      if (parse_args (argc, argv, options) != 0)
+        {
+          return -1;
+        }
 
     CORBA::Object_var const tmp = orb->string_to_object(options.ior);
 
-    Echo_var const echo = Echo::_narrow (tmp.in ());
+      Echo_var const echo = Echo::_narrow (tmp.in ());
 
     if (CORBA::is_nil (echo.in ()))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Nil Echo reference <%s>\n",
+                         ACE_TEXT ("Nil Echo reference <%s>\n"),
                          options.ior),
                         -1);
     }
@@ -60,8 +60,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Echo::List_var list = echo->return_list ();
 
     ACE_DEBUG ((LM_DEBUG,
-                "Received list of length %u\n",
-                list->length ()));
+                  "Received list of length %u\n",
+                  list->length ()));
     if (list->length () != 2)
     {
        ACE_ERROR_RETURN ((LM_ERROR, "Expected length 2\n"), -1);
@@ -69,8 +69,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     char const* value = (*list)[0].in();
     size_t length = std::strlen (value);
     ACE_DEBUG ((LM_DEBUG,
-                "First element has length %u\n",
-                length));
+                  "First element has length %B\n",
+                  length));
     for (size_t n {}; n < length; ++n)
     {
        if (value[n] != 'A')
@@ -83,8 +83,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     value = (*list)[1].in ();
     length = std::strlen (value);
     ACE_DEBUG ((LM_DEBUG,
-                "Second element has length %u, value: <%C>\n",
-                length, value));
+                  "Second element has length %B, value: <%C>\n",
+                  length, value));
     if (std::strcmp (value, "Hello World") != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Expected \"Hello World\""), -1);

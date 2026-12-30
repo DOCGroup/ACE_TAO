@@ -108,8 +108,8 @@ ACEXML_SAXPrint_Handler::startElement (ACEXML_Char const *,
     for (size_t i = 0; i < alist->getLength (); ++i)
       {
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT (" %s = \"%s\""),
-                    alist->getQName (i), alist->getValue (i)));
+                        ACE_TEXT (" %s = \"%s\""),
+                        alist->getQName (i), alist->getValue (i)));
       }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT (">")));
   this->inc_indent ();

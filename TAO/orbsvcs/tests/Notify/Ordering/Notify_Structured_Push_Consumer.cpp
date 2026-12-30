@@ -42,12 +42,12 @@ Notify_Structured_Push_Consumer::_connect (
     CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (
       proxysupplier.in ());
 
-  if (use_ordering_)
-  {
-    CosNotification::QoSProperties properties (1);
-    properties.length (1);
-    properties[0].name = CORBA::string_dup (CosNotification::OrderPolicy);
-    properties[0].value <<= this->order_policy_;
+  if (this->use_ordering_)
+    {
+      CosNotification::QoSProperties properties (1);
+      properties.length (1);
+      properties[0].name = CORBA::string_dup (CosNotification::OrderPolicy);
+      properties[0].value <<= this->order_policy_;
 
       this->proxy_->set_qos (properties);
     }
@@ -63,8 +63,8 @@ Notify_Structured_Push_Consumer::push_structured_event (
                           CosNotification::StructuredEvent const& event)
 {
   ACE_DEBUG ((LM_DEBUG, "-"));
-  if (count_ == 0)
-  {
+  if (this->count_ == 0)
+    {
       // Sleep long enough to force the channel to back up, otherwise
       // there will be no ordering.
       ACE_OS::sleep (2);

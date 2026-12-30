@@ -115,13 +115,13 @@ namespace TAO
 
     void minimum_populate () override;
 
-    int has_member_at (PortableGroup::Location const & location ) override;
+    bool has_member_at (PortableGroup::Location const & location) override;
 
     void distribute (int value) override;
 
     void set_name (char const * group_name) override;
 
-    char const * get_name () override;
+    std::optional<std::string> get_name () override;
 
     PortableGroup::ObjectGroupId get_object_group_id () const override;
 

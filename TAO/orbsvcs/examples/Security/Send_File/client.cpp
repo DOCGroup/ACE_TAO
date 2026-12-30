@@ -11,6 +11,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'k':
@@ -25,6 +26,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
+  }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -58,7 +60,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       while (!feof (stdin))
         {
-          ACE_Read_Buffer buf (stdin, 0);
+          ACE_Read_Buffer buf (stdin, false);
           char *line = buf.read ('\n');
           if (line == 0)
           {

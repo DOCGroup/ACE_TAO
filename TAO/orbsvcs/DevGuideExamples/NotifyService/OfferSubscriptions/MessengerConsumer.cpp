@@ -19,7 +19,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     PortableServer::POA_var poa =
-    PortableServer::POA::_narrow(poa_object.in());
+    PortableServer::POA::_narrow(poa_object.in ());
 
     // Activate POA manager
     PortableServer::POAManager_var mgr = poa->the_POAManager();
@@ -78,7 +78,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // The proxy that we are connected to.
     CosNotifyChannelAdmin::StructuredProxyPushSupplier_var supplier_proxy;
     supplier_proxy = CosNotifyChannelAdmin::StructuredProxyPushSupplier::
-      _narrow(proxy_supplier.in());
+      _narrow(proxy_supplier.in ());
 
     if (CORBA::is_nil (supplier_proxy.in())) {
       std::cerr << "Unable to create structured push supplier proxy" << std::endl;

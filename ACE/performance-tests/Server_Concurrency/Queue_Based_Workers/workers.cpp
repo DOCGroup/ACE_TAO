@@ -100,7 +100,7 @@ Worker_Task::svc ()
           if (debug)
             {
               ACE_DEBUG ((LM_DEBUG,
-                          "(%t) stop message dequeued after %d data messages\n",
+                          "(%t) stop message dequeued after %B data messages\n",
                           this->messages_dequeued_));
             }
 
@@ -121,7 +121,7 @@ Worker_Task::svc ()
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%t) dequeued its %d message\n",
+                      "(%t) dequeued its %B message\n",
                       this->messages_dequeued_));
         }
 
@@ -180,7 +180,7 @@ IO_Task::svc ()
           if (debug)
             {
               ACE_DEBUG ((LM_DEBUG,
-                          "(%t) IO thread -> burst %d: message %d; overall message %d\n",
+                          "(%t) IO thread -> burst %B: message %B; overall message %B\n",
                           burst,
                           i,
                           messages_queued));
@@ -301,9 +301,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Workers.
   Worker_Task **workers {};
-  ACE_NEW_RETURN (workers,
-                  Worker_Task *[number_of_workers],
-                  -1);
+  ACE_NEW_RETURN (workers, Worker_Task *[number_of_workers], -1);
 
   ACE_Profile_Timer timer;
   timer.start ();
@@ -383,7 +381,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       latency.accumulate (workers[i]->latency_stats_);
       throughput.accumulate (workers[i]->throughput_stats_);
-      ACE_DEBUG ((LM_DEBUG, "Thread[%d]: ", i));
+      ACE_DEBUG ((LM_DEBUG, "Thread[%B]: ", i));
       workers[i]->throughput_stats_.dump_results (ACE_TEXT(""), ACE_TEXT(""));
     }
 

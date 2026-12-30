@@ -40,10 +40,10 @@ private:
   ACE_Manual_Event &event_;
 
   /// Number of messages that needs to be sent
-  int no_iterations_;
+  int const no_iterations_;
 
   /// The ORB on which we run..
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #include /**/ "ace/post.h"

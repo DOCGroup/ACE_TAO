@@ -24,7 +24,7 @@ public:
   snmp_agent &operator= (snmp_agent const &) = delete;
   snmp_agent &operator= (snmp_agent &&) = delete;
 
-  int valid() const;
+  bool valid() const;
   // did object construct ok
 
   /// Sets runtime arguments such as the community strings and port.

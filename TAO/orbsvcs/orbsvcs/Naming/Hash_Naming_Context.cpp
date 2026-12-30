@@ -541,7 +541,7 @@ TAO_Hash_Naming_Context::bind_new_context (CosNaming::Name const &n)
   }
 
   // Get the length of the name.
-  CORBA::ULong name_len = n.length ();
+  CORBA::ULong const name_len = n.length ();
 
   // Check for invalid name.
   if (name_len == 0)

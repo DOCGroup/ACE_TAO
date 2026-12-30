@@ -19,7 +19,7 @@ public:
   void setID (long timerID);
 
   // Get the timer id.
-  long getID ();
+  long getID () const;
 
   /// Handle the timeout.
   int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr) override;

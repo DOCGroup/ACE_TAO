@@ -27,10 +27,10 @@ ACE_Token::dump () const
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthread = %d"), ACE_Thread::self ()));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthread = %@"), reinterpret_cast<void *> (ACE_Thread::self ())));
   // @@ Is there a portable way to do this?
   // ACELIB_DEBUG ((LM_DEBUG, "\nowner_ = %d", (long) this->owner_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nowner_ addr = %x"), std::addressof (this->owner_)));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nowner_ addr = %@"), std::addressof (this->owner_)));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nwaiters_ = %d"), this->waiters_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nin_use_ = %d"), this->in_use_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nnesting level = %d"), this->nesting_level_));
@@ -106,14 +106,20 @@ ACE_Token::ACE_Token_Queue::remove_entry (ACE_Token::ACE_Token_Queue_Entry *entr
     }
 
   if (curr == nullptr)
-    // Didn't find the entry...
-    return;
+    {
+      // Didn't find the entry...
+      return;
+    }
   else if (prev == nullptr)
-    // Delete at the head.
-    this->head_ = this->head_->next_;
+    {
+      // Delete at the head.
+      this->head_ = this->head_->next_;
+    }
   else
-    // Delete in the middle.
-    prev->next_ = curr->next_;
+    {
+      // Delete in the middle.
+      prev->next_ = curr->next_;
+    }
 
   // We need to update the tail of the list if we've deleted the last
   // entry.
@@ -383,8 +389,10 @@ ACE_Token::renew (int requeue_position,
   if (this->writers_.head_ == nullptr &&
       (this->in_use_ == ACE_Token::WRITE_TOKEN ||
        this->readers_.head_ == nullptr))
-    // Immediate return.
-    return 0;
+    {
+      // Immediate return.
+      return 0;
+    }
 
   // We've got to sleep until we get the token again.
 

@@ -11,7 +11,7 @@ class Temperature_Grapher_Options
     }
 
   /// every 20 seconds
-    int poll_interval()
+    int poll_interval() const
     {
       return 20; // every 20 seconds
     }

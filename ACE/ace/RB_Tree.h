@@ -780,7 +780,7 @@ public:
    * Returns 0 if the iterator is positioned over a valid ACE_RB_Tree
    * node, 1 if not.
    */
-  int is_done ();
+  bool is_done ();
   /// @}
 };
 

@@ -50,7 +50,7 @@ struct TAO_RTSched_Export TAO_RT_Info_Ex
   virtual void enabled_state (RtecScheduler::RT_Info_Enabled_Type_t);
 
   /// Returns the info's enable state.
-  virtual RtecScheduler::RT_Info_Enabled_Type_t enabled_state ();
+  virtual RtecScheduler::RT_Info_Enabled_Type_t enabled_state () const;
 };
 
 /**
@@ -76,7 +76,7 @@ struct TAO_RTSched_Export TAO_RT_Info_Tuple
   void operator = (RtecScheduler::RT_Info const &);
   // Assignment operator with an RT_Info on the RHS.
 
-  bool operator < (TAO_RT_Info_Tuple const &t);
+  bool operator < (TAO_RT_Info_Tuple const &t) const;
   // Less-than comparison operator: orders tuples by ascending rate (descending period).
 
   u_long rate_index {};
@@ -453,11 +453,11 @@ public:
 
   /// Determines whether or not an entry is critical, based on
   /// operation characteristics.  returns 1 if critical, 0 if not
-  static int is_critical (TAO_Reconfig_Scheduler_Entry &rse);
+  static bool is_critical (TAO_Reconfig_Scheduler_Entry &rse);
 
   /// Determines whether or not a tuple is critical, based on operation
   /// characteristics.  returns 1 if critical, 0 if not
-  static int is_critical (TAO_RT_Info_Tuple &t);
+  static bool is_critical (TAO_RT_Info_Tuple &t);
 
   /// Compares two entries by subpriority alone.  Returns -1 if the
   /// first one is higher, 0 if they're the same, and 1 if the second one is higher.

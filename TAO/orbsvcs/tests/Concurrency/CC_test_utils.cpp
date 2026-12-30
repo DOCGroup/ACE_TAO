@@ -11,7 +11,7 @@
 #include "CC_naming_service.h"
 #include "ace/Log_Msg.h"
 
-char *CC_TestUtils::get_lock_mode_name (CosConcurrencyControl::lock_mode mode)
+char const *CC_TestUtils::get_lock_mode_name (CosConcurrencyControl::lock_mode mode)
 {
   if (mode == CosConcurrencyControl::read)
   {
@@ -54,7 +54,7 @@ CC_TestUtils::create_lock_set ()
 
       if (CORBA::is_nil (lock_set))
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "null lock set objref returned by factory\n"),
+                           ACE_TEXT ("null lock set objref returned by factory\n")),
                           0);
     }
   catch (CORBA::Exception const &ex)

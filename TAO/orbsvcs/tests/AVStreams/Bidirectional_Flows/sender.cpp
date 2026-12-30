@@ -96,8 +96,8 @@ Sender::protocol_object (TAO_AV_Protocol_Object *object)
   this->protocol_object_ = object;
 }
 
-int
-Sender::eof ()
+bool
+Sender::eof () const
 {
   return this->eof_;
 }
@@ -271,12 +271,9 @@ Sender::init (int argc,
   AVStreams::MMDevice_var mmdevice =
     this->sender_mmdevice_->_this ();
 
-  ACE_NEW_RETURN (this->streamctrl_,
-                  TAO_StreamCtrl,
-                  -1);
+  ACE_NEW_RETURN (this->streamctrl_, TAO_StreamCtrl, -1);
 
-  PortableServer::ServantBase_var safe_streamctrl =
-    this->streamctrl_;
+  PortableServer::ServantBase_var safe_streamctrl = this->streamctrl_;
 
   // Bind/Connect the sender and receiver MMDevices.
   CORBA::Boolean bind_result =
@@ -337,7 +334,7 @@ Sender::pace_data ()
             {
               // At end of file break the loop and end the sender.
               ACE_DEBUG ((LM_DEBUG, "Handle_Start:End of file\n"));
-              this->eof_ = 1;
+              this->eof_ = true;
               break;
             }
 
@@ -359,7 +356,7 @@ Sender::pace_data ()
               if (TAO_debug_level > 0)
                 {
                   ACE_DEBUG ((LM_DEBUG,
-                              "Elapsed Time = %d\n",
+                              "Elapsed Time = %Lu\n",
                               elapsed_time.msec ()));
                 }
 
@@ -374,7 +371,7 @@ Sender::pace_data ()
                   if (TAO_debug_level > 0)
                     {
                       ACE_DEBUG ((LM_DEBUG,
-                                  "Wait Time = %d\n",
+                                  "Wait Time = %Lu\n",
                                   wait_time.msec ()));
                     }
 
@@ -442,8 +439,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Initialize the Sender.
       int result = 0;
-      result = SENDER::instance ()->init (argc,
-                                          argv);
+      result = SENDER::instance ()->init (argc, argv);
 
       if (result < 0)
         {

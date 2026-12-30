@@ -8,6 +8,7 @@
 #define TAO_RESOURCE_FACTORY_H
 
 #include /**/ "ace/pre.h"
+#include <string>
 
 #include /**/ "tao/TAO_Export.h"
 
@@ -52,24 +53,24 @@ public:
   void operator= (TAO_Protocol_Item&&) = delete;
   /// Creator method, the protocol name can only be set when the
   /// object is created.
-  TAO_Protocol_Item (ACE_CString const &name);
+  TAO_Protocol_Item (std::string const &name);
   /// Destructor that deallocates the factory object if the
   /// Protocol_Item retains ownership.
   ~TAO_Protocol_Item ();
 
   /// Return a reference to the character representation of the protocol
   /// factories name.
-  ACE_CString const &protocol_name ();
+  std::string const &protocol_name () const;
 
   /// Return a pointer to the protocol factory.
-  TAO_Protocol_Factory *factory ();
+  TAO_Protocol_Factory *factory () const;
 
   /// Set the factory pointer's value.
   void factory (TAO_Protocol_Factory *factory, int owner = 0);
 
 private:
   /// Protocol factory name.
-  ACE_CString name_;
+  std::string name_;
 
   /// Pointer to factory object.
   TAO_Protocol_Factory *factory_ {};

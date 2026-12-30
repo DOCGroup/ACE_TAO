@@ -104,10 +104,7 @@ TimeoutClient::send (CORBA::Boolean async,
                   "synch "));
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              "local: %dms remote: %dms  ... ",
-              local_timeout,
-              remote_sleep));
+  ACE_DEBUG ((LM_DEBUG, "local: %Lums remote: %Lums  ... ", local_timeout, remote_sleep));
 
   CORBA::PolicyList policy_list (1);
 
@@ -140,8 +137,7 @@ TimeoutClient::send (CORBA::Boolean async,
 
       if (async)
         {
-          timeoutObject_->sendc_sendTimeToWait (replyHandlerObject_.in (),
-                                                remote_sleep);
+          timeoutObject_->sendc_sendTimeToWait (replyHandlerObject_.in (), remote_sleep);
         }
       else // synch
         {
@@ -180,7 +176,7 @@ TimeoutClient::send (CORBA::Boolean async,
   if (async)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  " .. needed %dms\n",
+                  " .. needed %Lums\n",
                   elapsed_time.msec ()));
     }
   else

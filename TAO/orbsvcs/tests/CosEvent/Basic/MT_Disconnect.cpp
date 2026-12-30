@@ -5,8 +5,7 @@
 #include "orbsvcs/CosEvent/CEC_EventChannel.h"
 #include "orbsvcs/CosEvent/CEC_Default_Factory.h"
 
-static void run_test (PortableServer::POA_ptr poa,
-                      int use_callbacks);
+static void run_test (PortableServer::POA_ptr poa, bool use_callbacks);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -48,8 +47,7 @@ deactivate_servant (PortableServer::Servant servant)
 }
 
 void
-run_test (PortableServer::POA_ptr poa,
-          int use_callbacks)
+run_test (PortableServer::POA_ptr poa, bool use_callbacks)
 {
   TAO_CEC_EventChannel_Attributes attributes (poa, poa);
   attributes.disconnect_callbacks = use_callbacks;
@@ -75,7 +73,7 @@ run_test (PortableServer::POA_ptr poa,
 }
 
 MTD_Task::MTD_Task (CosEventChannelAdmin::EventChannel_ptr ec,
-            int callbacks)
+                    bool callbacks)
   : event_channel (CosEventChannelAdmin::EventChannel::_duplicate (ec)),
      use_callbacks (callbacks)
 {

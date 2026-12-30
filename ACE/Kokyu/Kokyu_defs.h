@@ -89,7 +89,7 @@ namespace Kokyu
   {
   public:
     ConfigInfoSet config_info_set_;
-    int immediate_activation_;
+    bool immediate_activation_ {};
 
   public:
     Dispatcher_Attributes ();
@@ -116,8 +116,7 @@ namespace Kokyu
   class Kokyu_Export Dispatch_Command
   {
   public:
-    Dispatch_Command(int dont_delete = 0,
-                      ACE_Allocator *allocator = nullptr);
+    Dispatch_Command(bool dont_delete = false, ACE_Allocator *allocator = {});
     Dispatch_Command (Dispatch_Command const &) = delete;
     Dispatch_Command (Dispatch_Command &&) = delete;
     Dispatch_Command &operator= (Dispatch_Command const &) = delete;
@@ -129,7 +128,7 @@ namespace Kokyu
     /// Command callback
     virtual int execute () = 0;
 
-    int can_be_deleted () const;
+    bool can_be_deleted () const;
 
     void destroy ();
   protected:

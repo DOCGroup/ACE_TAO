@@ -1,4 +1,5 @@
 #include "tao/ImR_Client/ImR_Client.h"
+#include <string>
 
 #include "ace/Vector_T.h"
 #include "tao/debug.h"
@@ -55,7 +56,7 @@ namespace
         return CORBA::Object::_nil ();
       }
 
-    ACE_CString ior (profile_str.in ());
+    std::string ior (profile_str.in ());
 
     // Add the key.
     ior += key_str;
@@ -235,10 +236,10 @@ namespace TAO
           if (TAO_debug_level > 1)
             {
               CORBA::ORB_ptr const orb = poa->orb_core ().orb ();
-              CORBA::String_var ior = orb->object_to_string (imr.in ());
+              CORBA::String_var const ior = orb->object_to_string (imr.in ());
               TAOLIB_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("TAO_ImR_Client (%P|%t) - Notifying ImR of startup IMR IOR <%C>\n"),
-                            ior.in ()));
+                        ACE_TEXT ("TAO_ImR_Client (%P|%t) - Notifying ImR of startup IMR IOR <%C>\n"),
+                        ior.in ()));
             }
         }
 
@@ -302,7 +303,7 @@ namespace TAO
         }
       CORBA::ORB_var const orb = root_poa->_get_orb ();
       CORBA::String_var const full_ior = orb->object_to_string (obj.in ());
-      TAO_Profile& profile = *(svr->_stubobj ()->profile_in_use ());
+      TAO_Profile const &profile = *(svr->_stubobj ()->profile_in_use ());
       CORBA::String_var ior = profile.to_string ();
       if (TAO_debug_level > 0)
         {
@@ -314,7 +315,7 @@ namespace TAO
       char * const pos = find_delimiter (ior.inout (),
                                         profile.object_key_delimiter ());
 
-      ACE_CString const partial_ior (ior.in (), (pos - ior.in ()) + 1);
+      std::string const partial_ior (ior.in (), (pos - ior.in ()) + 1);
 
       if (TAO_debug_level > 0)
         {
@@ -341,9 +342,7 @@ namespace TAO
               name = serverId + ":" + poa->name ();
             }
 
-          imr_locator->server_is_running (name.c_str (),
-                                          partial_ior.c_str (),
-                                          svr.in ());
+          imr_locator->server_is_running (name.c_str (), partial_ior.c_str (), svr.in ());
         }
       catch (const ::CORBA::SystemException&)
         {

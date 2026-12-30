@@ -34,7 +34,7 @@ RedGreen_Test::parse_args (int argc,
           this->burst_size_ = ACE_OS::atoi (current_arg);
           ACE_DEBUG ((LM_DEBUG,
                       "Burst size = %d\n",
-                      burst_size_));
+                      this->burst_size_));
           // The number of events to send/receive.
           arg_shifter.consume_arg ();
         }
@@ -130,10 +130,10 @@ RedGreen_Test::run ()
     this->orb_->shutdown (false);
   }
   catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception ("Supplier:");
-    throw;
-  }
+    {
+      ex._tao_print_exception ("Supplier:");
+      throw;
+    }
 
   worker_.thr_mgr ()->wait ();
 }
@@ -162,12 +162,11 @@ RedGreen_Test::init_ORB (int argc, ACE_TCHAR *argv [])
   this->root_poa_ =
     PortableServer::POA::_narrow (poa_object);
 
-  PortableServer::POAManager_var poa_manager =
-    root_poa_->the_POAManager ();
+  PortableServer::POAManager_var poa_manager = root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 
-  worker_.orb (this->orb_.in ());
+  this->worker_.orb (this->orb_.in ());
 
   if (worker_.activate (THR_NEW_LWP | THR_JOINABLE,
                         this->nthreads_) != 0)
@@ -212,9 +211,9 @@ RedGreen_Test::create_EC ()
 {
   CosNotifyChannelAdmin::ChannelID id {};
 
-  this->ec_ = notify_factory_->create_channel (this->initial_qos_,
-                                               this->initial_admin_,
-                                               id);
+  this->ec_ = this->notify_factory_->create_channel (this->initial_qos_,
+                                                     this->initial_admin_,
+                                                     id);
 
   ACE_ASSERT (!CORBA::is_nil (ec_.in ()));
 }
@@ -224,9 +223,9 @@ RedGreen_Test::create_supplieradmin ()
 {
   CosNotifyChannelAdmin::AdminID adminid {};
 
-  supplier_admin_ =
-    ec_->new_for_suppliers (this->ifgop_,
-                            adminid);
+  this->supplier_admin_ =
+    this->ec_->new_for_suppliers (this->ifgop_,
+                                  adminid);
 
   ACE_ASSERT (!CORBA::is_nil (supplier_admin_.in ()));
 }
@@ -236,9 +235,9 @@ RedGreen_Test::create_consumeradmin ()
 {
   CosNotifyChannelAdmin::AdminID adminid {};
 
-  consumer_admin_ =
-    ec_->new_for_consumers (this->ifgop_,
-                            adminid);
+  this->consumer_admin_ =
+    this->ec_->new_for_consumers (this->ifgop_,
+                                  adminid);
 
   ACE_ASSERT (!CORBA::is_nil (consumer_admin_.in ()));
 }
@@ -334,25 +333,20 @@ RedGreen_Test::dump_results ()
   ACE_OS::sprintf (buf,
                    ACE_TEXT ("Normal Consumer [%02d]"),
                    1);
-  normal_consumer_->dump_stats (buf,
-                                gsf);
-  normal_consumer_->accumulate_into (throughput);
+  this->normal_consumer_->dump_stats (buf,
+                                      gsf);
+  this->normal_consumer_->accumulate_into (throughput);
 
-  ACE_OS::sprintf (buf,
-                   ACE_TEXT ("Slow Consumer [%02d]"),
-                   2);
-  slow_consumer_->dump_stats (buf,
-                              gsf);
-  slow_consumer_->accumulate_into (throughput);
+  ACE_OS::sprintf (buf, ACE_TEXT ("Slow Consumer [%02d]"), 2);
+  this->slow_consumer_->dump_stats (buf, gsf);
+  this->slow_consumer_->accumulate_into (throughput);
 
   ACE_DEBUG ((LM_DEBUG,
               "\n"));
 
   ACE_Throughput_Stats suppliers;
 
-  ACE_OS::sprintf (buf,
-                   ACE_TEXT ("Supplier [%02d]"),
-                   1);
+  ACE_OS::sprintf (buf, ACE_TEXT ("Supplier [%02d]"), 1);
 
   this->supplier_->dump_stats (buf, gsf);
   this->supplier_->accumulate_into (suppliers);

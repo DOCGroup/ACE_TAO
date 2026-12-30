@@ -38,7 +38,7 @@ Supplier::~Supplier ()
 
 // Reads the Server factory IOR from a file.
 int
-Supplier::read_ior (ACE_TCHAR *filename)
+Supplier::read_ior (ACE_TCHAR const *filename)
 {
   // Open the file for reading.
   ACE_HANDLE f_handle = ACE_OS::open (filename, 0);
@@ -94,9 +94,9 @@ Supplier::parse_args ()
         if (result < 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read stock information from %s : %p\n",
-                               get_opts.opt_arg ()),
-                              -1);
+                                 "Unable to read stock information from %s : %p\n",
+                                 get_opts.opt_arg ()),
+                                -1);
           }
         break;
 
@@ -109,9 +109,9 @@ Supplier::parse_args ()
         if (result < 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read ior from %s : %p\n",
-                               get_opts.opt_arg ()),
-                              -1);
+                                 "Unable to read ior from %s : %p\n",
+                                 get_opts.opt_arg ()),
+                                -1);
           }
         break;
 
@@ -122,17 +122,17 @@ Supplier::parse_args ()
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " [-d]"
-                           " [-n period]"
-                           " [-f ior-file]"
-                           " [-i input_filename]"
-                           " [-k ior]"
-                           " [-x]"
-                           " [-s]"
-                           "\n",
-                           this->argv_ [0]),
-                          -1);
+                             "usage:  %s"
+                             " [-d]"
+                             " [-n period]"
+                             " [-f ior-file]"
+                             " [-i input_filename]"
+                             " [-k ior]"
+                             " [-x]"
+                             " [-s]"
+                             "\n",
+                             this->argv_ [0]),
+                            -1);
       }
 
   // Indicates successful parsing of command line.
@@ -307,7 +307,7 @@ Supplier::reactor_used () const
 
 // The stock market information is read from a file.
 int
-Supplier::read_file (ACE_TCHAR *filename)
+Supplier::read_file (ACE_TCHAR const *filename)
 {
   f_ptr_ = ACE_OS::fopen (filename, "r");
 

@@ -66,9 +66,9 @@ public:
     int result {};
 
     if (*act == 007)
-      {
-        result = -1; // This is the special value to trigger a handle_close
-      }
+    {
+      result = -1; // This is the special value to trigger a handle_close
+    }
 
     delete act;
     return result;
@@ -539,13 +539,13 @@ test_unique_timer_heap_ids ()
           continue;
         }
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Schedule timer %d. Timer id = %d\n"),
+                  ACE_TEXT ("Schedule timer %d. Timer id = %Ld\n"),
                   i,
                   timer_id));
       if (1 == timer_ids.insert (timer_id))
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("Pass %d, id %d is not unique\n"),
+                      ACE_TEXT ("Pass %d, id %Ld is not unique\n"),
                       i,
                       timer_id));
           all_unique = false;
@@ -554,7 +554,7 @@ test_unique_timer_heap_ids ()
       if (i == 0 || i == 1 || i == 47 || i == 48)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("Free Timer %d. Timer Id = %d\n"),
+                      ACE_TEXT ("Free Timer %d. Timer Id = %Ld\n"),
                       i,
                       timer_id));
           timer_heap.cancel (timer_id);

@@ -23,15 +23,13 @@ Peer_Handler::Peer_Handler (int iterations)
 {
 }
 
-Peer_Handler::~Peer_Handler () = default;
-
 int
 Peer_Handler::open (void *)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("activating %H\n"), this->get_handle ()));
 
   // If iterations_ has not been set, read from stdin.
-  if (iterations_ == 0)
+  if (this->iterations_ == 0)
     {
       this->display_menu ();
 
@@ -61,7 +59,7 @@ Peer_Handler::open (void *)
         "And the skies are not cloudy all day.\n";
       int const length = ACE_Utils::truncate_cast<int> (std::strlen (buffer));
 
-      while (iterations_-- > 0
+      while (this->iterations_-- > 0
              && this->peer ().send_n (buffer, length) == length)
         {
           continue;
@@ -94,9 +92,9 @@ Peer_Handler::handle_input (ACE_HANDLE)
           if (this->peer ().close () == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("%p\n"),
-                                 ACE_TEXT ("close")),
-                                1);
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("close")),
+                            1);
             }
 
           return -1;
@@ -136,8 +134,6 @@ IPC_Client::IPC_Client ()
 {
   ACE_OS::strcpy (rendezvous_, ACE_TEXT ("acepipe"));
 }
-
-IPC_Client::~IPC_Client () = default;
 
 // Dynamic linking hooks.
 
@@ -219,7 +215,7 @@ IPC_Client::parse_args (int argc, ACE_TCHAR *argv[])
                            sizeof (rendezvous_) / sizeof (ACE_TCHAR));
           break;
         case 'i':
-          iterations_ = ACE_OS::atoi (get_opt.opt_arg ());
+          this->iterations_ = ACE_OS::atoi (get_opt.opt_arg ());
           break;
         case 'u':
         default:

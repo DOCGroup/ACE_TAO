@@ -15,7 +15,7 @@ Client_Task::svc ()
   try
     {
       // call message
-      messenger_->call_message("user");
+      this->messenger_->call_message ("user");
     }
   catch (CORBA::NO_PERMISSION const &ex)
     {

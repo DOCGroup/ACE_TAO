@@ -123,17 +123,11 @@ TAO_HomeDef_i::describe_i ()
       impl.fill_value_description (home_desc.primary_key);
     }
 
-  this->fill_op_desc_seq (this->section_key_,
-                          home_desc.factories,
-                          "factories");
+  this->fill_op_desc_seq (this->section_key_, home_desc.factories, "factories");
 
-  this->fill_op_desc_seq (this->section_key_,
-                          home_desc.finders,
-                          "finders");
+  this->fill_op_desc_seq (this->section_key_, home_desc.finders, "finders");
 
-  this->fill_op_desc_seq (this->section_key_,
-                          home_desc.operations,
-                          "ops");
+  this->fill_op_desc_seq (this->section_key_, home_desc.operations, "ops");
 
   home_desc.type = this->type_i ();
 
@@ -198,9 +192,7 @@ TAO_HomeDef_i::base_home_i ()
       return CORBA::ComponentIR::HomeDef::_nil ();
     }
 
-  CORBA::Object_var obj =
-    TAO_IFR_Service_Utils::path_to_ir_object (path,
-                                              this->repo_);
+  CORBA::Object_var obj = TAO_IFR_Service_Utils::path_to_ir_object (path, this->repo_);
 
   return CORBA::ComponentIR::HomeDef::_narrow (obj.in ());
 }
@@ -311,9 +303,7 @@ TAO_HomeDef_i::supported_interfaces_i (CORBA::InterfaceDefSeq const &supported_i
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       char * const path =
-        TAO_IFR_Service_Utils::reference_to_path (
-            supported_interfaces[i]
-          );
+        TAO_IFR_Service_Utils::reference_to_path (supported_interfaces[i] );
       this->repo_->config ()->set_string_value (supported_key,
                                                 stringified,
                                                 path);
@@ -602,8 +592,7 @@ TAO_HomeDef_i::create_common (CORBA::DefinitionKind created_kind,
 
       for (i = 0; i < length; ++i)
         {
-          type_path =
-            TAO_IFR_Service_Utils::reference_to_path (exceptions[i]);
+          type_path = TAO_IFR_Service_Utils::reference_to_path (exceptions[i]);
 
           char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->set_string_value (excepts_key,
@@ -664,39 +653,25 @@ TAO_HomeDef_i::fill_op_desc (ACE_Configuration_Section_Key &key,
                                         0,
                                         op_key);
   TAO_IFR_Desc_Utils<CORBA::OperationDescription,
-                     TAO_OperationDef_i>::fill_desc_begin (
-      od,
-      this->repo_,
-      op_key
-    );
+                     TAO_OperationDef_i>::fill_desc_begin (od, this->repo_, op_key );
 
   ACE_TString result_path;
   this->repo_->config ()->get_string_value (key,
                                             "result",
                                             result_path);
   TAO_IDLType_i *result =
-    TAO_IFR_Service_Utils::path_to_idltype (result_path,
-                                            this->repo_);
+    TAO_IFR_Service_Utils::path_to_idltype (result_path, this->repo_);
   od.result = result->type_i ();
 
   TAO_OperationDef_i impl (this->repo_);
   impl.section_key (op_key);
   od.mode = impl.mode_i ();
 
-  TAO_IFR_Strseq_Utils<CORBA::ContextIdSeq>::fill_string_seq (
-      "contexts",
-      this->repo_->config (),
-      op_key,
-      od.contexts
-    );
+  TAO_IFR_Strseq_Utils<CORBA::ContextIdSeq>::fill_string_seq ("contexts", this->repo_->config (), op_key, od.contexts );
 
-  this->fill_param_desc_seq (op_key,
-                             od.parameters,
-                             "params");
+  this->fill_param_desc_seq (op_key, od.parameters, "params");
 
-  this->fill_exc_desc_seq (op_key,
-                           od.exceptions,
-                           "excepts");
+  this->fill_exc_desc_seq (op_key, od.exceptions, "excepts");
 }
 
 void
@@ -751,8 +726,7 @@ TAO_HomeDef_i::fill_param_desc (ACE_Configuration_Section_Key &key,
   this->repo_->config ()->get_string_value (param_key,
                                             "type_path",
                                             holder);
-  TAO_IDLType_i *impl = TAO_IFR_Service_Utils::path_to_idltype (holder,
-                                                                this->repo_);
+  TAO_IDLType_i *impl = TAO_IFR_Service_Utils::path_to_idltype (holder, this->repo_);
   pd.type = impl->type_i ();
 
   CORBA::Object_var obj =
@@ -816,10 +790,7 @@ TAO_HomeDef_i::fill_exc_desc (ACE_Configuration_Section_Key &key,
   // the reference, so we need the extra step to get
   // the key of the exception's definition.
   ACE_Configuration_Section_Key except_def_key;
-  this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                       path,
-                                       except_def_key,
-                                       false);
+  this->repo_->config ()->expand_path (this->repo_->root_key (), path, except_def_key, false);
   TAO_IFR_Desc_Utils<CORBA::ExceptionDescription,
                      TAO_ExceptionDef_i>::fill_desc_begin (
                                               ed,
@@ -877,11 +848,7 @@ TAO_HomeDef_i::fill_attr_desc (ACE_Configuration_Section_Key &key,
                                         0,
                                         attr_key);
   TAO_IFR_Desc_Utils<CORBA::ExtAttributeDescription,
-                     TAO_AttributeDef_i>::fill_desc_begin (
-                                              ead,
-                                              this->repo_,
-                                              attr_key
-                                            );
+                     TAO_AttributeDef_i>::fill_desc_begin (ead, this->repo_, attr_key );
 
   TAO_AttributeDef_i impl (this->repo_);
   impl.section_key (attr_key);

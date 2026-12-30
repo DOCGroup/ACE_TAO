@@ -626,8 +626,7 @@ update_type_map (char const *name,
        super_map_iterator.done () == 0;
        ++super_map_iterator)
     {
-      Type_Info *super_type_info =
-        (*super_map_iterator).int_id_;
+      Type_Info *super_type_info = (*super_map_iterator).int_id_;
       super_type_info->has_subtypes_ = false;
     }
 

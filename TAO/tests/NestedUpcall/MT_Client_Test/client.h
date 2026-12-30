@@ -46,7 +46,7 @@ public:
 
 private:
   /// reading the IOR of object A in
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Parses the arguments passed on the command line.
   int parse_args ();

@@ -21,9 +21,9 @@ public:
 
   PortableServer::POA_ptr _default_POA () override;
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 
   test_var other_;
 
@@ -91,7 +91,8 @@ test_i::_default_POA ()
 class Task : public ACE_Task_Base
 {
 public:
-  Task (CORBA::ORB_ptr orb);
+  explicit Task (CORBA::ORB_ptr orb);
+
   Task (Task const&) = delete;
   Task (Task&&) = delete;
   Task& operator= (Task const&) = delete;
@@ -99,7 +100,7 @@ public:
 
   int svc () override;
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 Task::Task (CORBA::ORB_ptr orb)
@@ -139,8 +140,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Task task (orb.in ());
 
-      int result =
-        task.activate ();
+      int result = task.activate ();
       ACE_ASSERT (result != -1);
       ACE_UNUSED_ARG (result);
 

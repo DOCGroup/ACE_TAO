@@ -39,7 +39,7 @@ private:
   ACE_Barrier * the_barrier_;
   int period_in_usecs_;
   TAO_SYNCH_MUTEX mutex_;
-  int stopped_;
+  bool stopped_ {};
 };
 
 class Measuring_Task : public ACE_Task_Base
@@ -142,7 +142,7 @@ void
 Scavenger_Task::stop()
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
-  this->stopped_ = 1;
+  this->stopped_ = true;
 }
 
 int

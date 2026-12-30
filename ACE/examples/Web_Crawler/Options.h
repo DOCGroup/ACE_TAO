@@ -34,7 +34,7 @@ public:
 
   /// If non-0 and the link is an HTML file then recursively check all
   /// links that are embedded in the body of file.
-  int recurse () const;
+  bool recurse () const;
 
   /// Return the hostname of the initial Web server.
   ACE_TCHAR const *hostname () const;
@@ -46,10 +46,10 @@ public:
   ACE_TCHAR const *url_filter () const;
 
   /// Are we debugging?
-  int debug () const;
+  bool debug () const;
 
   /// Are we being verbose?
-  int verbose () const;
+  bool verbose () const;
 
   /// Which order? LIFO|FIFO??
   ACE_TCHAR const *order () const;
@@ -78,10 +78,10 @@ public:
   /// @}
 
   /// Get the handle limit.
-  int handle_limit ();
+  int handle_limit () const;
 private:
   /// Are we recursving.
-  int recurse_;
+  bool recurse_ {};
 
   /// Initial Web server name.
   ACE_TCHAR const *hostname_ {};
@@ -90,10 +90,10 @@ private:
   ACE_TCHAR const *uri_ {};
 
   /// Are we debugging?
-  int debug_;
+  bool debug_ {};
 
   /// Are we being verbose?
-  int verbose_;
+  bool verbose_ {};
 
   /// Whether the URLs are traversed in FIFO or LIFO order.
   ACE_TCHAR const *order_ {};

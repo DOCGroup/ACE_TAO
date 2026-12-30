@@ -25,7 +25,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   char buf[BUFSIZ] {};
 
-  ACE_DEBUG ((LM_DEBUG, "* "));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("* ")));
 
   while (ACE_OS::fgets (buf, sizeof (buf), stdin) != nullptr)
     {
@@ -47,7 +47,9 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       if (*s == '!')
         {
           do
-          ++s;
+            {
+              ++s;
+            }
           while (ACE_OS::ace_isspace (*s));
 
           // Shell command.

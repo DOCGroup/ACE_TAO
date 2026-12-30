@@ -236,12 +236,16 @@ ACE_MMAP_Memory_Pool::commit_backing_store_name (size_t rounded_bytes,
   size_t seek_len;
 
   if (this->write_each_page_)
-    // Write to the end of every block to ensure that we have enough
-    // space in the backing store.
-    seek_len = this->round_up (1); // round_up(1) is one page.
+    {
+      // Write to the end of every block to ensure that we have enough
+      // space in the backing store.
+      seek_len = this->round_up (1); // round_up(1) is one page.
+    }
   else
-    // We're willing to risk it all in the name of efficiency...
-    seek_len = rounded_bytes;
+    {
+      // We're willing to risk it all in the name of efficiency...
+      seek_len = rounded_bytes;
+    }
 
   // The following loop will execute multiple times (if
   // this->write_each_page == 1) or just once (if

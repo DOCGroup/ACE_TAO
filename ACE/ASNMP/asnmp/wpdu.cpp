@@ -44,7 +44,7 @@ wpdu::wpdu(Pdu const& pdu, UdpTarget const& target):
    community_name[0] = 0;
 
    snmp_pdu *raw_pdu;   // create a raw pdu
-   raw_pdu = cmu_snmp::pdu_create( static_cast<int> (pdu.get_type()));
+   raw_pdu = cmu_snmp::pdu_create(static_cast<int> (pdu.get_type()));
    if (!raw_pdu) {
      valid_flag_ = SNMP_CLASS_RESOURCE_UNAVAIL;
      return;
@@ -67,7 +67,9 @@ wpdu::wpdu(Pdu const& pdu, UdpTarget const& target):
      case sNMP_PDU_V1TRAP:
        target.get_read_community(comm_str);
        if (set_trap_info(raw_pdu, pdu)) // will free raw_pdu
-          return;
+         {
+           return;
+         }
        break;
      case sNMP_PDU_RESPONSE:
        break;
@@ -127,15 +129,25 @@ int wpdu::set_trap_info (snmp_pdu *raw_pdu, Pdu const &pdu) const
       raw_pdu->trap_type = V1_COLD_START;  // cold start
     }
   else if ( trapid == warmStart)
-    raw_pdu->trap_type = V1_WARM_START;  // warm start
+    {
+      raw_pdu->trap_type = V1_WARM_START;  // warm start
+    }
   else if( trapid == linkDown)
-    raw_pdu->trap_type = V1_LINK_DOWN;  // link down
+    {
+      raw_pdu->trap_type = V1_LINK_DOWN;  // link down
+    }
   else if ( trapid == linkUp)
-    raw_pdu->trap_type = V1_LINK_UP;  // link up
+    {
+      raw_pdu->trap_type = V1_LINK_UP;  // link up
+    }
   else if ( trapid == authenticationFailure )
-    raw_pdu->trap_type = V1_AUTH_FAILURE;  // authentication failure
+    {
+      raw_pdu->trap_type = V1_AUTH_FAILURE;  // authentication failure
+    }
   else if ( trapid == egpNeighborLoss)
-    raw_pdu->trap_type = V1_EGP_NEIGHBOR_LOSS;  // egp neighbor loss
+    {
+      raw_pdu->trap_type = V1_EGP_NEIGHBOR_LOSS;  // egp neighbor loss
+    }
   else {
     raw_pdu->trap_type = V1_ENT_SPECIFIC;     // enterprise specific
                                // last oid subid is the specific value
@@ -379,9 +391,9 @@ iovec const &wpdu::get_buffer () const
 int wpdu::get_pdu (Pdu &pdu, snmp_version &version)
 {
   if (iovec_.iov_len == 0)
-    {
-      return -1; // NO DATA
-    }
+  {
+    return -1; // NO DATA
+  }
 
   snmp_pdu *raw_pdu = cmu_snmp::pdu_create(0);
   if (!raw_pdu) {
@@ -391,8 +403,8 @@ int wpdu::get_pdu (Pdu &pdu, snmp_version &version)
   // max value a client can send us - TODO: replace this with an
   // api to get actual string length
   int const status = cmu_snmp::parse( raw_pdu, (unsigned char *)iovec_.iov_base,
-                                      community_name, comm_len,
-                                      version, iovec_.iov_len);
+                     community_name, comm_len,
+                     version, iovec_.iov_len);
   if (status != 0)
   {
     return SNMP_CLASS_INTERNAL_ERROR;

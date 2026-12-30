@@ -77,7 +77,7 @@ TAO_Policy_Set::TAO_Policy_Set (TAO_Policy_Set const &rhs)
 }
 
 void
-TAO_Policy_Set::copy_from (TAO_Policy_Set *source)
+TAO_Policy_Set::copy_from (TAO_Policy_Set const *source)
 {
   if (source == nullptr)
     {

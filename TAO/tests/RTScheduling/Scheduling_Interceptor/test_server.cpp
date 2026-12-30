@@ -46,7 +46,7 @@ public:
   //FUZZ: disable check_for_lack_ACE_OS
   void shutdown () override
   {
-    orb_->shutdown ();
+    this->orb_->shutdown ();
   }
   //FUZZ: enable check_for_lack_ACE_OS
 
@@ -130,7 +130,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "IOR = %s\n",
+                  "IOR = %C\n",
                   ior.in ()));
 
       CORBA::Object_var manager_obj = orb->resolve_initial_references ("RTSchedulerManager");

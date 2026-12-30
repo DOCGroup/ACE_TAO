@@ -46,13 +46,13 @@ private:
   ACE_TCHAR const *data_type_;
 
   /// The size of the sequence data
-  int size_;
+  int const size_;
 
   /// The object reference used for this test
   Test::Roundtrip_var roundtrip_;
 
   /// The number of iterations
-  int niterations_;
+  int const niterations_;
 
   /// Keep track of the latency (minimum, average, maximum and jitter)
   ACE_Basic_Stats latency_;

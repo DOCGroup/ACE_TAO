@@ -231,10 +231,10 @@ protected:
   using COSPROPERTY_HASH_ITERATOR =
     ACE_Hash_Map_Iterator<CosProperty_Hash_Key, CosProperty_Hash_Value, ACE_Null_Mutex>;
   /// Checks whether a value type is allowed in this property set.
-  CORBA::Boolean is_type_allowed (CORBA::TypeCode_ptr type);
+  CORBA::Boolean is_type_allowed (CORBA::TypeCode_ptr type) const;
 
   /// Checks whether the named property is allowed in this property set.
-  CORBA::Boolean is_property_allowed (char const *name);
+  CORBA::Boolean is_property_allowed (char const *name) const;
   // Tells  whether this property is allowed in this property set or
   // no.
 

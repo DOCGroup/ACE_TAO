@@ -91,7 +91,7 @@ Headers::complete_header_line (char *const header_line)
   if (ptr == header_line)
     {
       ACE_OS::memmove (ptr, ptr+offset, std::strlen (ptr + offset) + 1);
-      this->done_ = 1;
+      this->done_ = true;
       ACE_DEBUG ((LM_DEBUG, "  (%t) no more headers\n"));
       return 0;
     }
@@ -269,7 +269,8 @@ Headers_Map::find (char const * const header) const
 
   mutable_this->garbage_.header_ = header;
 #if 0
-  Headers_Map_Item *mi_ptr = static_cast<Headers_Map_Item *> (ACE_OS::bsearch (std::addressof (this->garbage_),
+  Headers_Map_Item *mi_ptr = static_cast<Headers_Map_Item *> (
+    ACE_OS::bsearch (std::addressof (this->garbage_),
                      this->map_,
                      this->num_headers_,
                      sizeof (Headers_Map_Item),
@@ -294,7 +295,7 @@ Headers_Map::find (char const * const header) const
   Headers_Map_Item *mi_ptr = mutable_this->map_ + i;
   if (Headers_Map::compare (std::addressof (this->garbage_), mi_ptr) != 0)
   {
-    mi_ptr = 0;
+    mi_ptr = nullptr;
   }
 #endif
 

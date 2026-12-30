@@ -112,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (status != -1)
     ACE_DEBUG ((LM_INFO,
-                "PortableInterceptor::Redirection test passed.\n"));
+              "PortableInterceptor::Redirection test passed.\n"));
 
   return status;
 }

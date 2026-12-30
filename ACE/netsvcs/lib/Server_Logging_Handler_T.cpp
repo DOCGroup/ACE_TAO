@@ -71,9 +71,7 @@ ACE_Server_Logging_Handler_T<ACE_PEER_STREAM_2, COUNTER, ACE_SYNCH_USE, LMR>::ha
   ACE_CDR::Boolean byte_order {};
   ACE_CDR::ULong length {};
 
-  ssize_t count = ACE::recv_n (this->peer ().get_handle (),
-                               header->wr_ptr (),
-                               8);
+  ssize_t const count = ACE::recv_n (this->peer ().get_handle (), header->wr_ptr (), 8);
   switch (count)
     {
       // Handle shutdown and error cases.
@@ -199,7 +197,7 @@ ACE_Server_Logging_Handler_T<ACE_PEER_STREAM_2, COUNTER, ACE_SYNCH_USE, LMR>::ha
 
         u_long const count = this->request_count_;
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("request count = %d, length = %d\n"),
+                    ACE_TEXT ("request count = %Lu, length = %u\n"),
                     count,
                     length));
 
@@ -209,7 +207,7 @@ ACE_Server_Logging_Handler_T<ACE_PEER_STREAM_2, COUNTER, ACE_SYNCH_USE, LMR>::ha
         if (n != length)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("%d != %d, %p at host %C\n"),
+                               ACE_TEXT ("%b != %d, %p at host %C\n"),
                                n,
                                length,
                                ACE_TEXT ("server logger"),

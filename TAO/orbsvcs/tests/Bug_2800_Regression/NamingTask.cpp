@@ -31,11 +31,11 @@ void NamingTask::waitInit ()
 
 void NamingTask::end ()
 {
-  orb_->shutdown(0);
+  orb_->shutdown (false);
   this->wait ();
 }
 
-char const* NamingTask::ior()
+char const *NamingTask::ior () const
 {
   return ior_.in ();
 }
@@ -63,7 +63,7 @@ int NamingTask::svc ()
                     TAO_NAMING_BASE_ADDR,
                     0) == 0)
     {
-      ACE_DEBUG ((LM_DEBUG, "The Naming Service Task is ready.\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The Naming Service Task is ready.\n")));
       ior_ = naming.naming_service_ior ();
       initialized_ = true;
       // Accept requests
@@ -72,7 +72,7 @@ int NamingTask::svc ()
     }
     else
     {
-      ACE_ERROR ((LM_ERROR, "Unable to initialize the Naming Service.\n"));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Unable to initialize the Naming Service.\n")));
     }
   }
   catch (CORBA::Exception const& ex)

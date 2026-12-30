@@ -62,7 +62,7 @@ protected:
   int status_;
   char *line_;
   int deliver_state_;
-  int no_headers_;
+  bool no_headers_;
   HTTP_Headers info_;
   JAWS_Header_Table_Iterator iter_;
   ACE_Message_Block *mb_;
