@@ -63,12 +63,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (stockfactory.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::StockFactory reference <%s>\n",
+                             ACE_TEXT ("Nil Test::StockFactory reference <%s>\n"),
                              ior),
                             1);
         }
 
-      ACE_DEBUG ((LM_DEBUG, "Starting Client %d\n", number));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Starting Client %d\n"), number));
 
       for (int i = 0; i < niterations; ++i)
         {
@@ -79,7 +79,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           CORBA::Double const price = stock->price ();
 
-          ACE_DEBUG ((LM_DEBUG, "The price of a stock in \"%s\" is $%f\n",
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The price of a stock in \"%C\" is $%f\n"),
                       full_name.in (),
                       price));
         }

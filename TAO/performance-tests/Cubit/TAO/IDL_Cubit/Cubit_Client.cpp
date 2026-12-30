@@ -192,7 +192,7 @@ Cubit_Client::read_ior (ACE_TCHAR const *filename)
   if (data == 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Unable to allocate memory to read ior: %p\n"),
+                         "Unable to allocate memory to read ior: %m\n"),
                         -1);
     }
 
@@ -220,13 +220,13 @@ Cubit_Client::parse_args ()
         // bytes in octet sequence
         result = ACE_OS::atoi (get_opts.opt_arg ());
 
-        if (result <= 0)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Invalid number of bytes entered: <%s>\n",
-                               get_opts.opt_arg ()),
-                              -1);
-          }
+          if (result <= 0)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Invalid number of bytes entered: <%s>\n",
+                                 get_opts.opt_arg ()),
+                                -1);
+            }
         else
           {
             this->bytes_in_octet_sequence_ = (u_int) result;
@@ -275,9 +275,9 @@ Cubit_Client::parse_args ()
         if (result <= 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Invalid number of iterations entered: <%s>\n",
-                               get_opts.opt_arg ()),
-                              -1);
+                                 "Invalid number of iterations entered: <%s>\n",
+                                 get_opts.opt_arg ()),
+                                -1);
           }
         else
           {
@@ -289,10 +289,10 @@ Cubit_Client::parse_args ()
         if (result < 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read ior from <%s> : %p\n",
-                               get_opts.opt_arg (),
-                               ""),
-                              -1);
+                                 "Unable to read ior from <%s> : %p\n",
+                                 get_opts.opt_arg (),
+                                 ""),
+                                -1);
           }
         break;
       case 'k': // read the cubit IOR from the command-line.
@@ -309,19 +309,19 @@ Cubit_Client::parse_args ()
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " [-b bytes-in-sequence]"
-                           " [-d]"
-                           " [-n loopcount]"
-                           " [-f cubit_factory-obj-ref-key-file]"
-                           " [-k cubit-obj-ref-key]"
-                           " [-x]"
-                           " [-s]"
-                           " [-t test-to-enable]"
-                           " [-z test-to-disable]"
-                           "\n",
-                           this->argv_ [0]),
-                          -1);
+                             "usage:  %s"
+                             " [-b bytes-in-sequence]"
+                             " [-d]"
+                             " [-n loopcount]"
+                             " [-f cubit_factory-obj-ref-key-file]"
+                             " [-k cubit-obj-ref-key]"
+                             " [-x]"
+                             " [-s]"
+                             " [-t test-to-enable]"
+                             " [-z test-to-disable]"
+                             "\n",
+                             this->argv_ [0]),
+                            -1);
       }
 
   // Indicates successful parsing of command line.
@@ -517,7 +517,6 @@ Cubit_Client::cube_short (int i)
         ret_short = cubit_->cube_short (arg_short);
       }
 
-
       ++this->call_count_;
 
       if (TAO_debug_level > 2)
@@ -596,7 +595,6 @@ Cubit_Client::cube_octet (int i)
         ret_octet = this->cubit_->cube_octet (arg_octet);
       }
 
-
       ++this->call_count_;
 
       if (TAO_debug_level > 2)
@@ -641,7 +639,6 @@ Cubit_Client::cube_long (int i)
 
         ret_long = this->cubit_->cube_long (arg_long);
       }
-
 
       ++this->call_count_;
 
@@ -825,9 +822,9 @@ Cubit_Client::cube_octet_sequence (int,
 
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
       for (int i = 1 ; i < l; ++i)
-      {
-        input[i]=10;
-      }
+  {
+          input[i]=10;
+  }
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
 
       Cubit::octet_seq_var output;

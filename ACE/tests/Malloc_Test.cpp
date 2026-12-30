@@ -263,7 +263,7 @@ child ()
   // new name called "bar" in <ACE_Malloc>.  This isn't a good design
   // -- it's just to test that synchronization is working across
   // processes via <ACE_Malloc>.
-  for (ACE_Time_Value timeout (0, 1000 * 10);
+  for (ACE_Time_Value const timeout (0, 1000 * 10);
        myallocator ()->find ("bar",
                              bar) == -1;
        )

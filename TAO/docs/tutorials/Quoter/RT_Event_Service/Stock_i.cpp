@@ -122,7 +122,6 @@ Quoter_Stock_i::connect (RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin
    ACE_SupplierQOS_Factory publications;
    publications.insert (source, type, 0, 1);
 
-   this->consumer_proxy_->connect_push_supplier (supplier.in (),
-                                                 publications.get_SupplierQOS ());
+   this->consumer_proxy_->connect_push_supplier (supplier.in (), publications.get_SupplierQOS ());
 }
 

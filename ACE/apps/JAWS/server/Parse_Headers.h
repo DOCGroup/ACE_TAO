@@ -121,7 +121,7 @@ private:
 
 private:
   Headers_Map map_;
-  int done_;
+  bool done_ {};
 };
 
 #endif /* PARSE_HEADERS_H */

@@ -29,9 +29,9 @@ FactoryDriver::parse_args (int argc, ACE_TCHAR *argv [])
       case '?':  // display help for use of the server.
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " [-r] <Factory Name>"
-                           "\n",
+                           ACE_TEXT ("usage:  %s")
+                           ACE_TEXT (" [-r] <Factory Name>")
+                           ACE_TEXT ("\n"),
                            argv [0]),
                           -1);
       }
@@ -62,7 +62,7 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
       if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to initialize the POA.\n"),
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
                             -1);
         }
 
@@ -76,8 +76,8 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
       if (naming_client_.init (orb_.in ()) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "(%P|%t) Unable to initialize "
-                             "the TAO_Naming_Client.\n"),
+                             ACE_TEXT ("(%P|%t) Unable to initialize ")
+                             ACE_TEXT ("the TAO_Naming_Client.\n")),
                             1);
         }
 
@@ -87,8 +87,8 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
                                   child_poa_name_,
                                   context.in ()) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Unable to initialize "
-                           "the factory.\n"),
+                           ACE_TEXT ("(%P|%t) Unable to initialize ")
+                           ACE_TEXT ("the factory.\n")),
                           1);
 
       // activate the factory in the root poa.
@@ -97,21 +97,19 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
       // Give the ownership to the POA.
       factory_servant_->_remove_ref ();
 
-      CORBA::String_var
-        str = orb_->object_to_string (factory_.in ());
+      CORBA::String_var const str = orb_->object_to_string (factory_.in ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  "CosEvent_Service: The Cos Event Channel Factory IOR is <%s>\n",
+                  ACE_TEXT ("CosEvent_Service: The Cos Event Channel Factory IOR is <%C>\n"),
                   str.in ()));
 
       CosNaming::Name name (1);
       name.length (1);
       name[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(factoryName_));
-      naming_client_->rebind (name,
-                              factory_.in ());
+      naming_client_->rebind (name, factory_.in ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Registered with the naming service as %s\n", factoryName_));
+                  ACE_TEXT ("Registered with the naming service as %s\n"), factoryName_));
 
       orb_->run ();
     }

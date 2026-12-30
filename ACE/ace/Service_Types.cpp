@@ -492,10 +492,12 @@ ACE_Stream_Type::find (ACE_TCHAR const *module_name) const
   for (ACE_Module_Type *m = this->head_;
        m != nullptr;
        m = m->link ())
-    if (ACE_OS::strcmp (m->name (), module_name) == 0)
-      {
-        return m;
-      }
+    {
+      if (ACE_OS::strcmp (m->name (), module_name) == 0)
+        {
+          return m;
+        }
+    }
 
   return nullptr;
 }

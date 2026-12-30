@@ -26,7 +26,7 @@ ACE_Date_Time::update ()
 {
   ACE_TRACE ("ACE_Date_Time::update");
 
-  update(ACE_OS::gettimeofday ());
+  this->update (ACE_OS::gettimeofday ());
 }
 
 ACE_INLINE

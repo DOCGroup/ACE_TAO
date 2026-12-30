@@ -48,7 +48,7 @@ namespace TAO
     ACE_XtReactor *reactor_impl_ {};
 
     /// Xt context for XtReactor
-    XtAppContext  context_;
+    XtAppContext const context_;
 
     /// for internal locking
     TAO_SYNCH_MUTEX lock_;

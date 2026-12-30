@@ -31,13 +31,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (int r_bytes;
        (r_bytes = ACE_OS::read (ACE_STDIN, buf, sizeof buf)) > 0;
        )
-    if (cli_stream.send_n (buf, r_bytes) == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("send_n")),
-                          1);
-      }
+    {
+      if (cli_stream.send_n (buf, r_bytes) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("send_n")),
+                            1);
+        }
+    }
 
   // Explicitly close the writer-side of the connection.
   if (cli_stream.close_writer () == -1)

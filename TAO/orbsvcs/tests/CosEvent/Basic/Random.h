@@ -26,7 +26,7 @@ class RND_Consumer
   : public POA_CosEventComm::PushConsumer
 {
 public:
-  RND_Consumer (RND_Driver *driver);
+  explicit RND_Consumer (RND_Driver *driver);
   RND_Consumer (RND_Consumer const &) = delete;
   RND_Consumer (RND_Consumer &&) = delete;
   RND_Consumer &operator= (RND_Consumer const &) = delete;

@@ -69,8 +69,10 @@ int
 Test_Task::svc ()
 {
   while (thr_mgr_->testcancel (ACE_OS::thr_self ()) == 0)
-    // Sleep for 350 msecs.
-    ACE_OS::sleep (ACE_Time_Value (0, 350000));
+    {
+      // Sleep for 350 msecs.
+      ACE_OS::sleep (ACE_Time_Value (0, 350000));
+    }
 
   return 0;
 }
@@ -139,14 +141,16 @@ work (ACE_Thread_Manager *thr_mgr,
   for (i = 0;
 
        i < n_tasks; ++i)
-    if (-1 == task_array[i].synch ())
-      {
-        ACE_ERROR ((LM_ERROR,
-                    "Error in synch! loop count = %d, error count = %d\n",
-                    loop_count,
-                    error_count));
-        ++error_count;
-      }
+    {
+      if (-1 == task_array[i].synch ())
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "Error in synch! loop count = %d, error count = %d\n",
+                      loop_count,
+                      error_count));
+          ++error_count;
+        }
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "thr_mgr->wait ();! loop count = %d, error count = %d\n",

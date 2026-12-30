@@ -125,7 +125,7 @@ TAO::SSLIOP::Connector::connect (TAO::Profile_Transport_Resolver *resolver,
   // if no establishment of trust policy was set.  Specifically, if
   // the "trust" pointer below is zero, then the SSLIOP pluggable
   // protocol default value will be used.
-  ::Security::EstablishTrust trust = { 0 , 0 };
+  ::Security::EstablishTrust trust = { false, false };
   if (!CORBA::is_nil (trust_policy.in ()))
     {
       trust = trust_policy->trust ();
@@ -322,9 +322,9 @@ TAO::SSLIOP::Connector::check_prefix (char const *endpoint)
 {
   // Check for a valid string
   if (!endpoint || !*endpoint)
-    {
-      return -1;  // Failure
-    }
+  {
+    return -1;  // Failure
+  }
 
   char const *protocol[] = { "ssliop", "sslioploc" };
 
@@ -894,8 +894,10 @@ TAO::SSLIOP::Connector::cancel_svc_handler (
     dynamic_cast<TAO::SSLIOP::Connection_Handler*> (svc_handler);
 
   if (handler)
-    // Cancel from the connector
-    return this->base_connector_.cancel (handler);
+    {
+      // Cancel from the connector
+      return this->base_connector_.cancel (handler);
+    }
 
   return -1;
 }

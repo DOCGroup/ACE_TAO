@@ -22,9 +22,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
       case 'h':
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
+                           ACE_TEXT ("usage:  %s -o <iorfile>\n"),
                            argv[0]),
                           -1);
       }
@@ -67,9 +65,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       Hello *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello (orb.in ()),
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello (orb.in ()), 1);
       PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);
@@ -85,7 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", ior_output_file), 1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s\n"), ior_output_file), 1);
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 

@@ -7,6 +7,7 @@
 #define TAO_PROTOCOL_FACTORY_H
 
 #include /**/ "ace/pre.h"
+#include <string>
 
 #include /**/ "tao/TAO_Export.h"
 
@@ -43,7 +44,7 @@ public:
   CORBA::ULong tag () const;
 
   /// Verify prefix is a match
-  virtual int match_prefix (ACE_CString const &prefix) = 0;
+  virtual int match_prefix (std::string const &prefix) = 0;
 
   /// Returns the prefix used by the protocol.
   virtual char const *prefix () const = 0;

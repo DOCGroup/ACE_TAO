@@ -180,27 +180,29 @@ Quoter_Factory_Finder_Server::parse_args ()
   int exit_code {};
 
   while ((opt = get_opt ()) != EOF)
-    switch (opt)
-      {
-      case 'd':  // debug flag.
-        this->debug_level_ = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        exit_code = 1;
-        ACE_ERROR ((LM_ERROR,
-                    "%s: unknown arg, -%c\n",
-                    this->argv_[0], char(opt)));
-        ACE_FALLTHROUGH;
-      case '?':
-        ACE_DEBUG ((LM_DEBUG,
-                    "usage:  %s"
-                    " [-d] <debug level> - Set the debug level\n"
-                    " [-?]               - Prints this message\n"
-                    "\n",
-                    this->argv_[0]));
-        ACE_OS::exit (exit_code);
-        break;
-      }
+    {
+      switch (opt)
+        {
+          case 'd':  // debug flag.
+            this->debug_level_ = ACE_OS::atoi (get_opt.opt_arg ());
+            break;
+          default:
+            exit_code = 1;
+            ACE_ERROR ((LM_ERROR,
+                        "%s: unknown arg, -%c\n",
+                        this->argv_[0], char(opt)));
+            ACE_FALLTHROUGH;
+          case '?':
+            ACE_DEBUG ((LM_DEBUG,
+                        "usage:  %s"
+                        " [-d] <debug level> - Set the debug level\n"
+                        " [-?]               - Prints this message\n"
+                        "\n",
+                        this->argv_[0]));
+            ACE_OS::exit (exit_code);
+            break;
+        }
+    }
   return 0;
 }
 

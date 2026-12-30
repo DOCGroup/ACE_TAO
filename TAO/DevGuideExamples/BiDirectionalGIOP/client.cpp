@@ -70,12 +70,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Register and activate callback servant
     PortableServer::ObjectId_var id = poa->activate_object(callback_svt.in());
-    obj = poa->id_to_reference(id.in());
+    obj = poa->id_to_reference(id.in ());
     Callback_var callback = Callback::_narrow(obj.in());
 
     server->callback_object (callback.in ());
 
-    CORBA::Long r = server->test_method(1); // Tell the server to call us back.
+    CORBA::Long r = server->test_method(true); // Tell the server to call us back.
     if (r != 0) {
       std::cout << "unexpected result = " << r << std::endl;
     }

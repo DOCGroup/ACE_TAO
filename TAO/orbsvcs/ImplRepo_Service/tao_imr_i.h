@@ -237,16 +237,16 @@ protected:
   ACE_CString server_name_;
 
   /// If true, more server information is displayed.
-  int verbose_server_information_;
+  bool verbose_server_information_ {};
 
   /// If true, only show servers that are currently active.
-  int list_only_active_servers_;
+  bool list_only_active_servers_ {};
 
   /// retrieve no more than this number of entries at a time
   CORBA::ULong how_many_ {};
 
   /// If true, use minimum formatting.
-  int terse_;
+  bool terse_ {};
 
   /// Prints out the information contained in a ServerInformation structure.
   /// Specialized to only print server information
@@ -332,7 +332,7 @@ protected:
   bool is_add_;
 
   /// Sets one environment variable.
-  void addenv (ACE_TCHAR *opt);
+  void addenv (ACE_TCHAR const *opt);
 
   /// Prints a message about the usage.
   void print_usage ();

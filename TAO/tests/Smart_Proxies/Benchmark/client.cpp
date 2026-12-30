@@ -19,7 +19,7 @@ struct Options
 {
   ACE_TCHAR const *ior {ACE_TEXT("file://test.ior")};
   int iterations {5};
-  int register_smart_proxy {1};
+  bool register_smart_proxy {true};
 };
 
 class Marker
@@ -180,7 +180,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
            if (TAO_debug_level > 0 && i % 100 == 0)
              {
                ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration <%d> - price <%d> - cost <%d>\n",
-                           i, price, cost));
+                          i, price, cost));
              }
          }
 
@@ -212,7 +212,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        for (i = 0; i < niterations ; ++i)
          {
            // Record current time.
-           ACE_hrtime_t latency_base = ACE_OS::gethrtime ();
+           ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();
 
            price1 = server1->box_prices ();
 
@@ -220,7 +220,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
              cost = server1->tickets (5);
 
            // Grab timestamp again.
-           ACE_hrtime_t now = ACE_OS::gethrtime ();
+           ACE_hrtime_t const now = ACE_OS::gethrtime ();
 
            // Record statistics.
            marker.sample (now - throughput_base1,

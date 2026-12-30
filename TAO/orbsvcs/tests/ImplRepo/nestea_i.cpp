@@ -119,7 +119,7 @@ Nestea_i::shutdown ()
     ACE_DEBUG ((LM_DEBUG, "Nestea_i::shutdown\n"));
   }
 
-  orb_->shutdown(0);
+  this->orb_->shutdown (false);
 }
 
 // Saves bookshelf data to a file.

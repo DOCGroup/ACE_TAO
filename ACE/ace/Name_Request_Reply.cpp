@@ -204,7 +204,7 @@ ACE_Name_Request::value (ACE_WCHAR_T const *c)
 {
   ACE_TRACE ("ACE_Name_Request::value");
 
-  (void) std::memcpy (this->value_, c, this->value_len());
+  (void) std::memcpy (this->value_, c, this->value_len ());
 }
 
 // = Set/get the type
@@ -305,7 +305,7 @@ ACE_Name_Request::dump () const
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_Name_Request::dump");
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("*******\nlength = %d\n"),
+              ACE_TEXT ("*******\nlength = %u\n"),
               this->length ()));
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("message-type = ")));
@@ -354,8 +354,8 @@ ACE_Name_Request::dump () const
       break;
     default:
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("<unknown type> = %d\n"),
-                  this->msg_type ()));
+                  ACE_TEXT ("<unknown type> = %q\n"),
+                  static_cast<ACE_INT64> (this->msg_type ())));
       break;
     }
 
@@ -375,10 +375,10 @@ ACE_Name_Request::dump () const
                   tv.usec ()));
     }
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("*******\nname_len = %d\n"),
+              ACE_TEXT ("*******\nname_len = %u\n"),
               this->name_len ()));
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("*******\nvalue_len = %d\n"),
+              ACE_TEXT ("*******\nvalue_len = %u\n"),
               this->value_len ()));
 
   ACELIB_DEBUG ((LM_DEBUG,
@@ -520,7 +520,7 @@ ACE_Name_Reply::dump () const
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_Name_Reply::dump");
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("*******\nlength = %d\nerrnum = %d"),
+              ACE_TEXT ("*******\nlength = %u\nerrnum = %u"),
               this->length (),
               this->errnum ()));
   ACELIB_DEBUG ((LM_DEBUG,

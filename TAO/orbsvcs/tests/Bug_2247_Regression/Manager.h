@@ -38,7 +38,7 @@ public:
   int write_to_file ();
   // Write the merged IOR to a file
 
-  CORBA::ORB_ptr orb ();
+  CORBA::ORB_ptr orb () const;
   // Return the pointer to the copy of our ORB
 private:
   /// The manager's ORB.

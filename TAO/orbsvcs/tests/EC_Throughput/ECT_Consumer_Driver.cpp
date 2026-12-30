@@ -69,7 +69,7 @@ ECT_Consumer_Driver::run (int argc, ACE_TCHAR* argv[])
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Execution parameters:\n"
+                      ACE_TEXT ("Execution parameters:\n")
                       "  consumers = <%d>\n"
                       "  suppliers = <%d>\n"
                       "  type start = <%d>\n"

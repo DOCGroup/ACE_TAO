@@ -50,27 +50,29 @@ parse_args (int argc, ACE_TCHAR **argv)
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
-      {
-      case 't':
-        concurrent_threads = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'e':
-        iterations = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'h':
-        number_of_handles = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'i':
-        interval = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 's':
-        number_of_handles_to_signal = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        print_usage_and_die ();
-        break;
-      }
+    {
+      switch (c)
+        {
+        case 't':
+          concurrent_threads = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'e':
+          iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'h':
+          number_of_handles = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'i':
+          interval = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 's':
+          number_of_handles_to_signal = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 class Task_Handler : public ACE_Task<ACE_NULL_SYNCH>
@@ -127,9 +129,9 @@ Task_Handler::Task_Handler (size_t number_of_handles,
                                                     this->events_[i].handle ()) == -1)
       {
         ACE_ERROR ((LM_ERROR,
-                    "%p\t cannot register handle %H with Reactor\n",
-                    "Task_Handler::Task_Handler",
-                    this->events_[i].handle ()));
+                        "%p\t cannot register handle %H with Reactor\n",
+                        "Task_Handler::Task_Handler",
+                        this->events_[i].handle ()));
       }
 
   // Make us an active object.
@@ -188,7 +190,7 @@ int
 Task_Handler::handle_timeout (ACE_Time_Value const &,
                               void const *arg)
 {
-  ACE_DEBUG ((LM_DEBUG, "(%t) handle_timeout() called: iteration value = %d\n",
+  ACE_DEBUG ((LM_DEBUG, "(%t) handle_timeout() called: iteration value = %B\n",
               size_t (arg)));
   return 0;
 }

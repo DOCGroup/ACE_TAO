@@ -23,7 +23,8 @@ public:
                      TAO_AV_frame_info *frame_info = nullptr,
                      ACE_Addr const &peer_address = ACE_Addr::sap_any) override;
   int handle_destroy () override;
- protected:
+
+protected:
   int count_ {};
 };
 

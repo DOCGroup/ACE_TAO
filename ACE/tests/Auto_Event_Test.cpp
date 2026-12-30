@@ -201,10 +201,12 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   //Test timed waits.
   for (size_t i = 0; i < test_timeout_count; ++i)
-    if (test_timeout () != 0)
-      {
-        test_result = 1;
-      }
+    {
+      if (test_timeout () != 0)
+        {
+          test_result = 1;
+        }
+    }
 
   if (ACE_Thread_Manager::instance ()->spawn_n (n_workers, worker, nullptr, THR_NEW_LWP) == -1)
     {

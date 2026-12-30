@@ -39,7 +39,7 @@ public:
   void shutdown () override;
 
 private:
-  CORBA::ORB_var orb_;
-  ThreeTier_var target_;
+  CORBA::ORB_var orb_ {};
+  ThreeTier_var target_ {};
 };
 #endif /* MIDDLE_I_H */

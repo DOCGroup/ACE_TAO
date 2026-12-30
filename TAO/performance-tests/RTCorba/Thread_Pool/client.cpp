@@ -681,9 +681,7 @@ Paced_Worker::svc ()
           ACE_hrtime_t sleep_time =
             deadline_for_current_call - time_after_call;
 
-          ACE_OS::sleep (ACE_Time_Value (0,
-                                         long (to_seconds (sleep_time, gsf) *
-                                               ACE_ONE_SECOND_IN_USECS)));
+          ACE_OS::sleep (ACE_Time_Value (0, long (to_seconds (sleep_time, gsf) * ACE_ONE_SECOND_IN_USECS)));
         }
 
       ACE_hrtime_t test_end = ACE_OS::gethrtime ();
@@ -967,7 +965,7 @@ Task::svc ()
           invocation_priorities.size () != rates.size ())
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Number of invocation priorities (%d) != Number of rates (%d)\n",
+                             "Number of invocation priorities (%B) != Number of rates (%B)\n",
                              invocation_priorities.size (),
                              rates.size ()),
                             -1);

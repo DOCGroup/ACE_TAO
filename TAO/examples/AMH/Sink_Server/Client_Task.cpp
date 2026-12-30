@@ -40,12 +40,12 @@ Client_Task::parse_args ()
             }
           case '?':
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "usage:  %s "
-                               "-k <file that contains IOR> "
-                               "-n <iterations> "
-                               "\n",
-                               this->argv_ [0]),
-                              -1);
+                             "usage:  %s "
+                             "-k <file that contains IOR> "
+                             "-n <iterations> "
+                             "\n",
+                             this->argv_ [0]),
+                            -1);
           default:
             break;
           }

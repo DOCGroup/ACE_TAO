@@ -65,7 +65,7 @@ public:
   char const *cgi_args () const;
 
   /// The environment variables passed to the CGI request
-  char const **cgi_env () const;
+  char const *const *cgi_env () const;
 
   /// The cgi request query string
   char const *query_string () const;
@@ -155,7 +155,7 @@ private:
   int got_request_line () const;
 
 private:
-  int got_request_line_;
+  bool got_request_line_ {};
   Headers headers_;
 
   char *method_ {};

@@ -18,6 +18,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c {};
 
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'o':
@@ -33,6 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
+  }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -119,7 +121,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 
       {
         CORBA::ValueFactoryBase_var const factory = new PersonFactory;
-        CORBA::String_var id = _tc_Person->id();
+        CORBA::String_var const id = _tc_Person->id ();
         orb->register_value_factory (id.in (), factory.in ());
       }
 

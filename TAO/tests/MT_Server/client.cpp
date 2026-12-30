@@ -6,7 +6,7 @@ struct Client_Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
   int niterations {5};
-  int do_shutdown {};
+  bool do_shutdown {};
 };
 
 int
@@ -19,7 +19,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
     switch (c)
       {
       case 'x':
-        options.do_shutdown = 1;
+        options.do_shutdown = true;
         break;
 
       case 'k':
@@ -64,7 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
                              options.ior),
                             1);
         }

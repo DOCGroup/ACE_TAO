@@ -99,7 +99,7 @@ Driver::run ()
   // serves as a factory of Param_Client objects. It is also responsible to
   // start the test
 
-  Options *opt = OPTIONS::instance ();  // get the options object
+  Options const* opt = OPTIONS::instance ();  // get the options object
   int retstatus = -1;
 
   switch (opt->test_type ())

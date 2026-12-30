@@ -77,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n",
+                             ACE_TEXT ("Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n"),
                              ior),
                             1);
         }
@@ -86,7 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           hello->check_normal_context ();
         }
-      catch (Test::MyException&)
+      catch (Test::MyException const &)
         {
           ACE_DEBUG ((LM_ERROR, "Error - REGRESSION - normal format service context not transmitted\n"));
           result = true;
@@ -95,13 +95,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       tmp =
         orb2->string_to_object (ior);
 
-      hello =
-        Test::Hello::_narrow (tmp.in ());
+      hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n",
+                             ACE_TEXT ("Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n"),
                              ior),
                             1);
         }

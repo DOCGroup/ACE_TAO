@@ -11,10 +11,10 @@ ACE_TCHAR const *server_ior = ACE_TEXT("file://server.ior");
 ACE_TCHAR const *admin_ior = ACE_TEXT("file://admin.ior");
 int iterations = 20;
 
-int run_message_count_test = 0;
-int run_timeout_test = 0;
-int run_timeout_reactive_test = 0;
-int run_buffer_size_test = 0;
+bool run_message_count_test = false;
+bool run_timeout_test = false;
+bool run_timeout_reactive_test = false;
+bool run_buffer_size_test = false;
 
 constexpr int PAYLOAD_LENGTH = 1024;
 constexpr int BUFFERED_MESSAGES_COUNT = 10;
@@ -56,19 +56,19 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'c':
-        run_message_count_test = 1;
+        run_message_count_test = true;
         break;
 
       case 't':
-        run_timeout_test = 1;
+        run_timeout_test = true;
         break;
 
       case 'b':
-        run_buffer_size_test = 1;
+        run_buffer_size_test = true;
         break;
 
       case 'r':
-        run_timeout_reactive_test = 1;
+        run_timeout_reactive_test = true;
         break;
 
       case '?':
@@ -649,7 +649,7 @@ run_timeout (CORBA::ORB_ptr orb,
                   ACE_ERROR ((LM_ERROR,
                               "ERROR: Iteration %d flush before "
                               "timeout expired. "
-                              "Elapsed = %d, Timeout = %d msecs\n",
+                              "Elapsed = %Lu, Timeout = %u msecs\n",
                               i,
                               elapsed.msec (), TIMEOUT_MILLISECONDS));
                 }
@@ -663,7 +663,7 @@ run_timeout (CORBA::ORB_ptr orb,
               ACE_ERROR ((LM_ERROR,
                           "ERROR: Iteration %d no flush past "
                           "timeout threshold. "
-                          "Elapsed = %d, Timeout = %d msecs\n",
+                          "Elapsed = %Lu, Timeout = %u msecs\n",
                           i,
                           elapsed.msec (), TIMEOUT_MILLISECONDS));
               break;
@@ -750,7 +750,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
                   ACE_DEBUG ((LM_DEBUG,
                               "DEBUG: Iteration %d flush before "
                               "timeout expired. "
-                              "Elapsed = %d, Timeout = %d msecs\n",
+                              "Elapsed = %Lu, Timeout = %u msecs\n",
                               i,
                               elapsed.msec (), TIMEOUT_MILLISECONDS));
                 }
@@ -764,7 +764,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
               ACE_DEBUG ((LM_DEBUG,
                           "DEBUG: Iteration %d no flush past "
                           "timeout threshold. "
-                          "Elapsed = %d, Timeout = %d msecs\n",
+                          "Elapsed = %Lu, Timeout = %u msecs\n",
                           i,
                           elapsed.msec (), TIMEOUT_MILLISECONDS));
               break;

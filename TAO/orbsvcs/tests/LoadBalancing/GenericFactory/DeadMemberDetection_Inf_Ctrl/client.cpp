@@ -60,13 +60,12 @@ int dead_member_rr_test (CORBA::ORB_ptr orb,
         CORBA::Object_var tmp =
           orb->string_to_object (group_ior);
 
-        Test::Simple_var simple =
-          Test::Simple::_narrow (tmp.in ());
+        Test::Simple_var simple = Test::Simple::_narrow (tmp.in ());
 
         if (CORBA::is_nil (simple.in ()))
           {
             ACE_ERROR ((LM_DEBUG,
-                              "Nil Test::Simple reference <%s>\n",
+                              ACE_TEXT ("Nil Test::Simple reference <%s>\n"),
                               group_ior));
             status = 1;
           }
@@ -134,13 +133,12 @@ int hang_member_rr_test (CORBA::ORB_ptr orb,
       CORBA::Object_var tmp =
         orb->string_to_object (group_ior);
 
-      Test::Simple_var simple =
-        Test::Simple::_narrow (tmp.in ());
+      Test::Simple_var simple = Test::Simple::_narrow (tmp.in ());
 
       if (CORBA::is_nil (simple.in ()))
         {
           ACE_ERROR ((LM_DEBUG,
-                             "Nil Test::Simple reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Simple reference <%s>\n"),
                              group_ior));
           status = 1;
         }
@@ -226,13 +224,12 @@ int dead_member_rand_test (CORBA::ORB_ptr orb,
       CORBA::Object_var tmp =
         orb->string_to_object (group_ior);
 
-      Test::Simple_var simple =
-        Test::Simple::_narrow (tmp.in ());
+      Test::Simple_var simple = Test::Simple::_narrow (tmp.in ());
 
       if (CORBA::is_nil (simple.in ()))
         {
           ACE_ERROR ((LM_DEBUG,
-                             "Nil Test::Simple reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Simple reference <%s>\n"),
                              group_ior));
           status = 1;
         }
@@ -305,13 +302,12 @@ int hang_member_rand_test (CORBA::ORB_ptr orb,
       CORBA::Object_var tmp =
         orb->string_to_object (group_ior);
 
-      Test::Simple_var simple =
-        Test::Simple::_narrow (tmp.in ());
+      Test::Simple_var simple = Test::Simple::_narrow (tmp.in ());
 
       if (CORBA::is_nil (simple.in ()))
         {
           ACE_ERROR ((LM_DEBUG,
-                             "Nil Test::Simple reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Simple reference <%s>\n"),
                              group_ior));
           status = 1;
         }
@@ -393,8 +389,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -404,8 +399,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var tmp =
         orb->string_to_object (direct_obj2_ior);
 
-      Test::Simple_var direct_simple =
-        Test::Simple::_narrow (tmp.in ());
+      Test::Simple_var direct_simple = Test::Simple::_narrow (tmp.in ());
 
       if (CORBA::is_nil (direct_simple.in ()))
         {

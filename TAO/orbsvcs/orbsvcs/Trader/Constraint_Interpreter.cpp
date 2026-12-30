@@ -213,8 +213,7 @@ order_offer (TAO_Constraint_Evaluator& evaluator,
 
 int
 TAO_Preference_Interpreter::
-remove_offer (CosTrading::Offer*& offer,
-              CosTrading::OfferId& offer_id)
+remove_offer (CosTrading::Offer*& offer, CosTrading::OfferId& offer_id)
 {
   int return_value = -1;
   Preference_Info pref_info;

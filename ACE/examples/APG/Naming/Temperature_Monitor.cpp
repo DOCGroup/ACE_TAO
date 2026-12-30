@@ -8,7 +8,7 @@
 
 // Listing 1 code/ch21
 Temperature_Monitor::Temperature_Monitor
-  (Temperature_Monitor_Options &opt,
+  (Temperature_Monitor_Options const &opt,
    Naming_Context &naming_context)
     : opt_ (opt), naming_context_ (naming_context)
 { }
@@ -69,7 +69,7 @@ void Temperature_Monitor::record_failure ()
 
 // Listing 5 code/ch21
 void
-Temperature_Monitor::reset_device (Name_Binding_Ptr &resetCount)
+Temperature_Monitor::reset_device (Name_Binding_Ptr const &resetCount)
 {
   int number_of_resets = 1;
   if (resetCount.get ())
@@ -78,7 +78,7 @@ Temperature_Monitor::reset_device (Name_Binding_Ptr &resetCount)
       if (number_of_resets > this->opt_.excessive_resets ())
         {
           // Exclude 5
-          EMail notification {};
+          EMail const notification {};
 
           char message[BUFSIZ] {};
           ACE_OS::sprintf (message,

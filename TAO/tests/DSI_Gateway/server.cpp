@@ -9,7 +9,6 @@ struct Server_Options
   int threads {4};
 };
 
-
 int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {

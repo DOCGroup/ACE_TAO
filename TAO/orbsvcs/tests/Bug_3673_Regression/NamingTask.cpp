@@ -33,13 +33,13 @@ void NamingTask::waitInit ()
 
 void NamingTask::end ()
 {
-  orb_->shutdown(false);
+  this->orb_->shutdown (false);
   this->wait ();
 }
 
-char const *NamingTask::ior ()
+char const * NamingTask::ior () const
 {
-  return ior_.in ();
+  return this->ior_.in ();
 }
 
 int NamingTask::svc ()

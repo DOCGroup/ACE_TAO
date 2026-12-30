@@ -73,13 +73,13 @@ private:
 
   int elect_new_leader ();
 
-  int leader_active ()
+  bool leader_active () const
   {
     ACE_TRACE ("LF_ThreadPool::leader_active");
     return this->current_leader_ != 0;
   }
 
-  void leader_active (ACE_thread_t leader)
+  void leader_active (ACE_thread_t const leader)
   {
     ACE_TRACE ("LF_ThreadPool::leader_active");
     this->current_leader_ = leader;
@@ -87,7 +87,7 @@ private:
 
   void process_message (ACE_Message_Block *mb);
 
-  int done ()
+  bool done () const
   {
     return (shutdown_ == 1);
   }

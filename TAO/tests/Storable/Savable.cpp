@@ -1,4 +1,5 @@
 #include "Savable.h"
+#include <string>
 #include "tao/Storable_Base.h"
 #include "tao/Storable_Factory.h"
 #include "tao/Storable_File_Guard.h"
@@ -165,14 +166,14 @@ Savable::write (TAO::Storable_Base & stream)
 }
 
 void
-Savable::string_set (int index, ACE_CString const &s)
+Savable::string_set (int index, std::string const &s)
 {
   Savable_File_Guard fg(*this, SFG::MUTATOR);
   this->string_[index] = s;
   this->write (fg.peer ());
 }
 
-ACE_CString const &
+std::string const &
 Savable::string_get (int index)
 {
   Savable_File_Guard fg(*this, SFG::ACCESSOR);

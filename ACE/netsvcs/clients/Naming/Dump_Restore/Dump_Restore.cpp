@@ -91,11 +91,11 @@ Dump_Restore::handle_input (ACE_HANDLE)
     {
     case 'P' :
     case 'p':
-      set_proc_local ();
+      this->set_proc_local ();
       break;
     case 'N' :
     case 'n':
-      set_node_local ();
+      this->set_node_local ();
       break;
     case 'H' :
     case 'h':
@@ -133,13 +133,13 @@ Dump_Restore::handle_input (ACE_HANDLE)
       break;
     case 'Q' :
     case 'q':
-      quit ();
+      this->quit ();
       break;
     default:
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Unrecognized command.\n")));
     }
 
-  display_menu ();
+  this->display_menu ();
   return 0;
 }
 

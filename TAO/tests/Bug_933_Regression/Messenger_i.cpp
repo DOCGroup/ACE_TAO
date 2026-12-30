@@ -1,7 +1,7 @@
 #include "Messenger_i.h"
 #include "tao/CodecFactory/CodecFactory.h"
 
-Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
+Messenger_i::Messenger_i (CORBA::ORB_ptr const orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }

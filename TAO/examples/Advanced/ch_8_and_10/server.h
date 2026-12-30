@@ -123,7 +123,7 @@ private:
                 return std::strcmp (p.second->model (), m_str) == 0;
                 break;
             default:
-              assert(0);  // Precondition violation
+              assert (false);  // Precondition violation
             }
             return false;       // Stops compiler warning
         }

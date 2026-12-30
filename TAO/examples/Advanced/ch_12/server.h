@@ -49,9 +49,9 @@ public:
 
 private:
   // Helper functions
-  CCS::ModelType  get_model ();
-  CCS::TempType   get_temp ();
-  CCS::LocType    get_loc ();
+  CCS::ModelType get_model () const;
+  CCS::TempType get_temp () const;
+  CCS::LocType get_loc () const;
   void set_loc (char const *new_loc);
 
   // Copy and assignment not supported
@@ -74,7 +74,7 @@ public:
 
 private:
   // Helper functions
-  CCS::TempType   get_nominal_temp ();
+  CCS::TempType get_nominal_temp () const;
   CCS::TempType set_nominal_temp (CCS::TempType new_temp);
 
   // Copy and assignment not supported
@@ -104,7 +104,7 @@ public:
   // Helper functions to allow access to the object map
   void add_impl (CCS::AssetType anum, Thermometer_impl *tip);
   void remove_impl (CCS::AssetType anum);
-  bool                exists (CCS::AssetType anum);
+  bool exists (CCS::AssetType anum) const;
 
 private:
   // Map of existing assets. The servant pointer is null the
@@ -140,7 +140,7 @@ private:
           ICP_get (p.first, "model", buf, sizeof (buf));
           break;
         default:
-          assert (0);  // Precondition violation
+          assert (false);  // Precondition violation
         }
       return std::strcmp (buf, m_str) == 0;
     }
@@ -155,7 +155,7 @@ class DeviceLocator_impl :
 {
 public:
   DeviceLocator_impl& operator= (DeviceLocator_impl const&) = delete;
-  DeviceLocator_impl (Controller_impl * ctrl);
+  DeviceLocator_impl (Controller_impl *ctrl);
   DeviceLocator_impl (DeviceLocator_impl&&) = delete;
   DeviceLocator_impl& operator= (DeviceLocator_impl&&) = delete;
 

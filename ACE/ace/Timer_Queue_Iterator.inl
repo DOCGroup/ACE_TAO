@@ -41,19 +41,19 @@ ACE_Timer_Node_T<TYPE>::get_type ()
 }
 
 template <class TYPE> ACE_INLINE void
-ACE_Timer_Node_T<TYPE>::set_type (TYPE &type)
+ACE_Timer_Node_T<TYPE>::set_type (TYPE const &type)
 {
   this->type_ = type;
 }
 
 template <class TYPE> ACE_INLINE void const *
-ACE_Timer_Node_T<TYPE>::get_act ()
+ACE_Timer_Node_T<TYPE>::get_act () const
 {
   return this->act_;
 }
 
 template <class TYPE> ACE_INLINE void
-ACE_Timer_Node_T<TYPE>::set_act (void *act)
+ACE_Timer_Node_T<TYPE>::set_act (void const *act)
 {
   this->act_ = act;
 }
@@ -83,7 +83,7 @@ ACE_Timer_Node_T<TYPE>::set_interval (ACE_Time_Value const &interval)
 }
 
 template <class TYPE> ACE_INLINE ACE_Timer_Node_T<TYPE> *
-ACE_Timer_Node_T<TYPE>::get_prev ()
+ACE_Timer_Node_T<TYPE>::get_prev () const
 {
   return this->prev_;
 }
@@ -95,7 +95,7 @@ ACE_Timer_Node_T<TYPE>::set_prev (ACE_Timer_Node_T<TYPE> *prev)
 }
 
 template <class TYPE> ACE_INLINE ACE_Timer_Node_T<TYPE> *
-ACE_Timer_Node_T<TYPE>::get_next ()
+ACE_Timer_Node_T<TYPE>::get_next () const
 {
   return this->next_;
 }
@@ -119,7 +119,7 @@ ACE_Timer_Node_T<TYPE>::set_timer_id (long timer_id)
 }
 
 template <class TYPE> ACE_INLINE void
-ACE_Timer_Node_T<TYPE>::get_dispatch_info (ACE_Timer_Node_Dispatch_Info_T<TYPE> &info)
+ACE_Timer_Node_T<TYPE>::get_dispatch_info (ACE_Timer_Node_Dispatch_Info_T<TYPE> &info) const
 {
   // Yes, do a copy
   info.type_ = this->type_;

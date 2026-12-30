@@ -20,21 +20,21 @@ Multiple::init (int argc, ACE_TCHAR *argv[])
   if (init_ORB (argc, argv) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "init_ORB returned error.\n"),
+                         ACE_TEXT ("init_ORB returned error.\n")),
                         -1);
     }
 
   if (this->parse_args (argc, argv) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "parse error returned error.\n"),
+                         ACE_TEXT ("parse error returned error.\n")),
                         -1);
     }
 
   if (init_CosEC () == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "init_CosEC returned error.\n"),
+                         ACE_TEXT ("init_CosEC returned error.\n")),
                         -1);
     }
   return 0;
@@ -52,7 +52,7 @@ Multiple::init_ORB (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to initialize the POA.\n"),
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
                             -1);
         }
 
@@ -80,8 +80,8 @@ Multiple::init_CosEC ()
       if (this->naming_client_.init (this->orb_.in ()) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "(%P|%t) Unable to initialize "
-                             "the TAO_Naming_Client.\n"),
+                             ACE_TEXT ("(%P|%t) Unable to initialize ")
+                             ACE_TEXT ("the TAO_Naming_Client.\n")),
                             -1);
         }
 
@@ -117,7 +117,7 @@ Multiple::runORB ()
     }
   catch (CORBA::Exception const &)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "run"), 1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("run")), 1);
     }
 
   return 0;

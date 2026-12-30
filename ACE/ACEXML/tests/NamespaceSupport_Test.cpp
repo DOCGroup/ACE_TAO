@@ -24,8 +24,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("*** Checking processName:\n")));
   if (xmlns.processName (n1, uri, lName, false) != 0)
     ACE_DEBUG ((LM_ERROR,
-                ACE_TEXT ("Fail to resolve namespace name %s\n"),
-                n1));
+                  ACE_TEXT ("Fail to resolve namespace name %s\n"),
+                  n1));
   else
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -36,8 +36,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACEXML_Char const * const n2 = ACE_TEXT ("dc:title");
   if (xmlns.processName(n2, uri, lName, false) != 0)
     ACE_DEBUG ((LM_ERROR,
-                ACE_TEXT ("Fail to resolve namespace name %S\n"),
-                n2));
+                  ACE_TEXT ("Fail to resolve namespace name %s\n"),
+                  n2));
   else
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -48,8 +48,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACEXML_Char const * const n3 = ACE_TEXT ("xml:title");
   if (xmlns.processName (n3, uri, lName, false) != 0)
     ACE_DEBUG ((LM_ERROR,
-                ACE_TEXT ("Fail to resolve namespace name %S\n"),
-                n3));
+                  ACE_TEXT ("Fail to resolve namespace name %s\n"),
+                  n3));
   else
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -63,7 +63,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACEXML_STR_LIST prefixes;
   if (xmlns.getDeclaredPrefixes (prefixes) != 0)
     ACE_DEBUG ((LM_ERROR,
-                ACE_TEXT ("Fail to get a list of declared prefixes\n")));
+                  ACE_TEXT ("Fail to get a list of declared prefixes\n")));
   else
     {
       ACEXML_STR_LIST::ITERATOR iter = prefixes.begin ();
@@ -80,7 +80,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   if ((prefix = xmlns.getPrefix (ACE_TEXT ("http://www.purl.org/dc#"))) == 0)
     ACE_DEBUG ((LM_ERROR,
-                ACE_TEXT ("Fail to get prefix of http://www.purl.org/dc#\n")));
+                  ACE_TEXT ("Fail to get prefix of http://www.purl.org/dc#\n")));
   else
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -100,7 +100,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   if ((prefix = xmlns.getPrefix (ACE_TEXT ("http://www.w3.org/XML/1998/namespace"))) == 0)
     ACE_DEBUG ((LM_ERROR,
-                ACE_TEXT ("Fail to get prefix of http://www.w3.org/XML/1998/namespace\n")));
+                  ACE_TEXT ("Fail to get prefix of http://www.w3.org/XML/1998/namespace\n")));
   else
     {
       ACE_DEBUG ((LM_DEBUG,

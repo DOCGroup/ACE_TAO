@@ -347,7 +347,9 @@ run_main (int argc, ACE_TCHAR *argv[])
           ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'realtime'"));
         }
 #else
-      prio[0] = ACE_TEXT ('\0');
+      {
+        prio[0] = ACE_TEXT ('\0');
+      }
 #endif
       if (debug_test)
         {
@@ -624,7 +626,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   if (nr_procs != 0)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P) %d processes left in manager\n"),
+                  ACE_TEXT ("(%P) %B processes left in manager\n"),
                   nr_procs));
     }
 #endif /* defined (ACE_WIN32) */

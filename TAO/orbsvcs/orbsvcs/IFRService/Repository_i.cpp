@@ -80,8 +80,7 @@ TAO_Repository_i::lookup_id_i (char const *search_id)
                                     "def_kind",
                                     kind);
 
-  CORBA::DefinitionKind def_kind =
-    static_cast<CORBA::DefinitionKind> (kind);
+  CORBA::DefinitionKind def_kind = static_cast<CORBA::DefinitionKind> (kind);
 
   CORBA::Object_var obj =
     TAO_IFR_Service_Utils::create_objref (def_kind,
@@ -226,10 +225,7 @@ TAO_Repository_i::create_string_i (CORBA::ULong bound)
 
   // Make new database entry.
   ACE_Configuration_Section_Key new_key;
-  this->config_->open_section (this->strings_key_,
-                               name,
-                               true,
-                               new_key);
+  this->config_->open_section (this->strings_key_, name, true, new_key);
 
   this->config_->set_integer_value (new_key,
                                     "bound",
@@ -333,10 +329,7 @@ TAO_Repository_i::create_sequence_i (CORBA::ULong bound,
 
   // Make new database entry.
   ACE_Configuration_Section_Key new_key;
-  this->config_->open_section (this->sequences_key_,
-                               name,
-                               true,
-                               new_key);
+  this->config_->open_section (this->sequences_key_, name, true, new_key);
 
   // Set the bound attribute.
   this->config_->set_integer_value (new_key,
@@ -374,18 +367,15 @@ TAO_Repository_i::create_sequence_i (CORBA::ULong bound,
 }
 
 CORBA::ArrayDef_ptr
-TAO_Repository_i::create_array (CORBA::ULong length,
-                                CORBA::IDLType_ptr element_type)
+TAO_Repository_i::create_array (CORBA::ULong length, CORBA::IDLType_ptr element_type)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::ArrayDef::_nil ());
 
-  return this->create_array_i (length,
-                               element_type);
+  return this->create_array_i (length, element_type);
 }
 
 CORBA::ArrayDef_ptr
-TAO_Repository_i::create_array_i (CORBA::ULong length,
-                                  CORBA::IDLType_ptr element_type)
+TAO_Repository_i::create_array_i (CORBA::ULong length, CORBA::IDLType_ptr element_type)
 {
   u_int count {};
   this->config_->get_integer_value (this->arrays_key_,
@@ -399,10 +389,7 @@ TAO_Repository_i::create_array_i (CORBA::ULong length,
 
   // Make new database entry.
   ACE_Configuration_Section_Key new_key;
-  this->config_->open_section (this->arrays_key_,
-                               name,
-                               true,
-                               new_key);
+  this->config_->open_section (this->arrays_key_, name, true, new_key);
 
   // Set the length attribute.
   this->config_->set_integer_value (new_key,
@@ -419,8 +406,7 @@ TAO_Repository_i::create_array_i (CORBA::ULong length,
                                    "name",
                                    name);
 
-  char *element_path =
-    TAO_IFR_Service_Utils::reference_to_path (element_type);
+  char *element_path = TAO_IFR_Service_Utils::reference_to_path (element_type);
 
   // To get key to element type.
   this->config_->set_string_value (new_key,
@@ -440,13 +426,11 @@ TAO_Repository_i::create_array_i (CORBA::ULong length,
 }
 
 CORBA::FixedDef_ptr
-TAO_Repository_i::create_fixed (CORBA::UShort digits,
-                                CORBA::Short scale)
+TAO_Repository_i::create_fixed (CORBA::UShort digits, CORBA::Short scale)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::FixedDef::_nil ());
 
-  return this->create_fixed_i (digits,
-                               scale);
+  return this->create_fixed_i (digits, scale);
 }
 
 CORBA::FixedDef_ptr
@@ -457,8 +441,7 @@ TAO_Repository_i::create_fixed_i (CORBA::UShort /* digits */,
 }
 
 int
-TAO_Repository_i::repo_init (CORBA::Repository_ptr repo_ref,
-                             PortableServer::POA_ptr repo_poa)
+TAO_Repository_i::repo_init (CORBA::Repository_ptr repo_ref, PortableServer::POA_ptr repo_poa)
 {
   this->repo_objref_ = repo_ref;
   this->repo_poa_ = repo_poa;
@@ -467,26 +450,20 @@ TAO_Repository_i::repo_init (CORBA::Repository_ptr repo_ref,
   ACE_Lock *lock {};
   if (OPTIONS::instance ()->enable_locking ())
     {
-      ACE_NEW_THROW_EX (lock,
-                        ACE_Lock_Adapter<TAO_SYNCH_MUTEX> (),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (lock, ACE_Lock_Adapter<TAO_SYNCH_MUTEX> (), CORBA::NO_MEMORY ());
     }
   else
     {
-      ACE_NEW_THROW_EX (lock,
-                        ACE_Lock_Adapter<ACE_SYNCH_NULL_MUTEX> (),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (lock, ACE_Lock_Adapter<ACE_SYNCH_NULL_MUTEX> (), CORBA::NO_MEMORY ());
     }
   this->lock_.reset (lock);
 
   // Resolve and narrow the TypeCodeFactory.
-  CORBA::Object_var object =
-    this->orb_->resolve_initial_references ("TypeCodeFactory");
+  CORBA::Object_var object = this->orb_->resolve_initial_references ("TypeCodeFactory");
 
   if (!CORBA::is_nil (object.in ()))
     {
-      this->tc_factory_ =
-        CORBA::TypeCodeFactory::_narrow (object.in ());
+      this->tc_factory_ = CORBA::TypeCodeFactory::_narrow (object.in ());
 
       if (CORBA::is_nil (this->tc_factory_.in ()))
         {
@@ -689,33 +666,21 @@ TAO_Repository_i::create_servants_and_poas ()
   policies.length (5);
 
   // ID Assignment Policy.
-  policies[0] =
-    this->root_poa_->create_id_assignment_policy (PortableServer::USER_ID);
+  policies[0] = this->root_poa_->create_id_assignment_policy (PortableServer::USER_ID);
 
   // Lifespan Policy.
-  policies[1] =
-    this->root_poa_->create_lifespan_policy (PortableServer::PERSISTENT);
+  policies[1] = this->root_poa_->create_lifespan_policy (PortableServer::PERSISTENT);
 
   // Request Processing Policy.
-  policies[2] =
-    this->root_poa_->create_request_processing_policy (
-        PortableServer::USE_DEFAULT_SERVANT
-      );
+  policies[2] = this->root_poa_->create_request_processing_policy (PortableServer::USE_DEFAULT_SERVANT );
 
   // Servant Retention Policy.
-  policies[3] =
-    this->root_poa_->create_servant_retention_policy (
-        PortableServer::NON_RETAIN
-      );
+  policies[3] = this->root_poa_->create_servant_retention_policy (PortableServer::NON_RETAIN );
 
   // Id Uniqueness Policy.
-  policies[4] =
-    this->root_poa_->create_id_uniqueness_policy (
-        PortableServer::MULTIPLE_ID
-      );
+  policies[4] = this->root_poa_->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID );
 
-  PortableServer::POAManager_var poa_manager =
-    this->root_poa_->the_POAManager ();
+  PortableServer::POAManager_var poa_manager = this->root_poa_->the_POAManager ();
 
 #define GEN_IR_OBJECT(name) \
   this-> name ## _poa_ = \

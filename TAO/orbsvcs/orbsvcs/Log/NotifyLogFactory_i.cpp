@@ -116,10 +116,10 @@ TAO_NotifyLogFactory_i::create_with_id (
                           & thresholds);
 
 #if (TAO_HAS_MINIMUM_POA == 0)
-  DsLogAdmin::Log_var log =
+  DsLogAdmin::Log_var const log =
     this->create_log_reference (id);
 #else
-  DsLogAdmin::Log_var log =
+  DsLogAdmin::Log_var const log =
     this->create_log_object (id);
 #endif
 
@@ -281,7 +281,8 @@ TAO_NotifyLogFactory_i::set_qos (CosNotification::QoSProperties const &qos)
 }
 
 void
-TAO_NotifyLogFactory_i::validate_qos (CosNotification::QoSProperties const &required_qos,
+TAO_NotifyLogFactory_i::validate_qos (
+    CosNotification::QoSProperties const &required_qos,
     CosNotification::NamedPropertyRangeSeq_out available_qos)
 {
   consumer_admin_->validate_qos (required_qos, available_qos);

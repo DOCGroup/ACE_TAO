@@ -31,10 +31,8 @@ public:
   void shutdown_consumer (void* consumer_cookie) override;
   // Not used....
 
-  enum {
-    MAX_SUPPLIERS = 16
-    // Maximum number of suppliers.
-  };
+  // Maximum number of suppliers.
+  static constexpr int MAX_SUPPLIERS {16};
 
   /// Connect suppliers, generate events, and report throughput.
   int run (int argc, ACE_TCHAR* argv[]);

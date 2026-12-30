@@ -23,7 +23,7 @@ test_write_octet (TAO_OutputCDR &cdr,
                   size_t bufsize)
 {
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
-  ACE_Message_Block mb (/* buf, */ bufsize);
+  ACE_Message_Block mb (bufsize);
   mb.wr_ptr (bufsize);
   Test::OctetSeq os (bufsize, &mb);
 #else
@@ -87,7 +87,7 @@ using Reader = int (*) (TAO_InputCDR &cdr, char *buf, size_t bufsize);
 int
 run (char *buf, size_t bufsize,
      size_t n, size_t lo, size_t s,
-     int quiet,
+     bool quiet,
      ACE_TCHAR const *name,
      Writer writer, Reader reader)
 {
@@ -143,7 +143,7 @@ run (char *buf, size_t bufsize,
       if (quiet == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "%s: %d %.3f %.3f\n",
+                      "%s: %B %.3f %.3f\n",
                       name, x, write_average, read_average));
         }
     }

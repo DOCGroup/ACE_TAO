@@ -132,8 +132,8 @@ public:
   TAO_AV_Protocol_Object *sender_protocol_object ();
 
   // Flag to know when we are done.
-  int done () const;
-  void done (int);
+  bool done () const;
+  void done (bool);
 
 protected:
   /// The Naming Service client.
@@ -167,5 +167,5 @@ protected:
   ACE_CString protocol_;
 
   /// Flag to know when we are done.
-  int done_;
+  bool done_ {};
 };

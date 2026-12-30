@@ -3,10 +3,10 @@
 #include <iostream>
 
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb, SSLIOP::Current_ptr ssliop_current)
-: orb_ (CORBA::ORB::_duplicate (orb)),
-  ssliop_current_ (SSLIOP::Current::_duplicate (ssliop_current))
-  {
-  }
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    ssliop_current_ (SSLIOP::Current::_duplicate (ssliop_current))
+{
+}
 
 CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
   {

@@ -20,7 +20,7 @@ public:
   class Simpler_Database_Malloc : public DATABASE_MALLOC
   {
   public:
-    Simpler_Database_Malloc ();
+    Simpler_Database_Malloc () = default;
     ~Simpler_Database_Malloc ();
   };
 
@@ -33,7 +33,7 @@ public:
   public:
     Entry (CORBA::ORB_ptr orb,
            PortableServer::POA_ptr poa);
-    ~Entry () override;
+    ~Entry () override = default;
     Entry (Entry const &) = delete;
     Entry &operator= (Entry const &) = delete;
     Entry (Entry &&) = delete;
@@ -72,7 +72,7 @@ public:
   public:
     Agent (CORBA::ORB_ptr orb,
            PortableServer::POA_ptr poa);
-    ~Agent () override;
+    ~Agent () override = default;
     Agent (Agent const &) = delete;
     Agent &operator= (Agent const &) = delete;
     Agent (Agent &&) = delete;

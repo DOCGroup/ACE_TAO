@@ -49,7 +49,7 @@ void Temperature_Monitor2::record_history (float temp)
 }
 // Listing 2
 
-void Temperature_Monitor2::reset_device (Name_Binding_Ptr &resetCount)
+void Temperature_Monitor2::reset_device (Name_Binding_Ptr const &resetCount)
 {
   int number_of_resets = 1;
 
@@ -59,7 +59,7 @@ void Temperature_Monitor2::reset_device (Name_Binding_Ptr &resetCount)
 
       if (number_of_resets > this->opt_.excessive_resets ())
         {
-          EMail notification {};
+          EMail const notification {};
 
           char message[BUFSIZ] {};
           ACE_OS::sprintf (message,

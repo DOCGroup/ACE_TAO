@@ -53,6 +53,7 @@ struct ArgStruct
 {
   ArgStruct &operator= (ArgStruct const &) = delete;
   ArgStruct &operator= (ArgStruct &&) = delete;
+
   Stream_Ptr stream;
   ACE_CDR::ULong numIters {};
 };
@@ -115,10 +116,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
     // send back a 2 byte reply
     ACE_CDR::Short reply {};
     if ((dataModeStream->send_n(&reply, ACE_CDR::SHORT_SIZE, 0, &bt)) == -1)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("send_n")),
-                       0);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("send_n")), 0);
   } while (--numIterations);
 
   return ACE_THR_FUNC_RETURN_NULL;
@@ -315,9 +313,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
 
    unsigned int i;
    for(i=1; i <= serverAddr.get_num_secondary_addresses() ; ++i ) {
-     ACE_DEBUG ((LM_DEBUG,
-                 ACE_TEXT (" and %C"),
-                 ACE_OS::inet_ntoa (addresses[i].sin_addr)));
+     ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" and %C"), ACE_OS::inet_ntoa (addresses[i].sin_addr)));
    }
    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("\n")));
 

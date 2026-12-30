@@ -23,8 +23,6 @@ TAO::IIOP_SSL_Connector::IIOP_SSL_Connector ()
 {
 }
 
-TAO::IIOP_SSL_Connector::~IIOP_SSL_Connector () = default;
-
 int
 TAO::IIOP_SSL_Connector::open (TAO_ORB_Core *orb_core)
 {
@@ -50,7 +48,6 @@ TAO::IIOP_SSL_Connector::open (TAO_ORB_Core *orb_core)
   ACE_NEW_RETURN (concurrency_strategy,
                   CONNECT_CONCURRENCY_STRATEGY (orb_core),
                   -1);
-
 
   return this->base_connector_.open (this->orb_core ()->reactor (),
                                      connect_creation_strategy,
@@ -275,8 +272,10 @@ TAO::IIOP_SSL_Connector::cancel_svc_handler (
     dynamic_cast<IIOP_SSL_Connection_Handler*> (svc_handler);
 
   if (handler)
-    // Cancel from the connector
-    return this->base_connector_.cancel (handler);
+    {
+      // Cancel from the connector
+      return this->base_connector_.cancel (handler);
+    }
 
   return -1;
 }

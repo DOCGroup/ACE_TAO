@@ -45,12 +45,12 @@ TestEventConsumer_i::push (CORBA::Any const &data)
   if (data >>= eventData)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push(): Received ")
-                            ACE_TEXT ("event containing %d bytes.\n"),
-                                      std::strlen (eventData)));
+                            ACE_TEXT ("event containing %B bytes.\n"),
+                            std::strlen (eventData)));
       if (this->hang_ && ++this->count_ == 10)
         {
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push(): ")
-                                ACE_TEXT ("Simulating hung consumer\n")));
+                                    ACE_TEXT ("Simulating hung consumer\n")));
           {
             ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->mtx_);
             while (!this->shutdown_)
@@ -58,8 +58,7 @@ TestEventConsumer_i::push (CORBA::Any const &data)
               this->cond_.wait ();
             }
           }
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push Done\n")
-                      ));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push Done\n")));
         }
     }
 }

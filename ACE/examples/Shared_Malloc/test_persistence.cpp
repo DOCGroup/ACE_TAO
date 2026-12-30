@@ -355,12 +355,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   GUI_Handler handler {};
 
   for (;;)
+  {
     if (handler.service () == -1)
       {
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("closing down ....\n")));
         break;
       }
+  }
 
   return 0;
 }

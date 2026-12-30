@@ -116,7 +116,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
             }
           *end = 0;
 
-          if (config_.expand_path (config_.root_section (), buffer + 1, section, 1))
+          if (config_.expand_path (config_.root_section (), buffer + 1, section, true))
             {
 #if defined (ACE_HAS_ALLOC_HOOKS)
               ACE_Allocator::instance()->free(buffer);
@@ -147,7 +147,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
               // string type
               // truncate trailing "
               ++end;
-              ACE_TCHAR* trailing = ACE_OS::strrchr (end, '"');
+              ACE_TCHAR * trailing = ACE_OS::strrchr (end, '"');
               if (trailing)
               {
                 *trailing = 0;
@@ -570,9 +570,9 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
         }
 
       if (config_.set_string_value (section, name, value))
-        {
-          return -4;
-        }
+      {
+        return -4;
+      }
     }             // end while fgets
 
   if (ferror (input_file.get ()))

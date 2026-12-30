@@ -18,7 +18,7 @@ class AdminProperties_StructuredPushConsumer : public TAO_Notify_Tests_Structure
 {
   friend class AdminProperties;
 public:
-  AdminProperties_StructuredPushConsumer (AdminProperties* client);
+  explicit AdminProperties_StructuredPushConsumer (AdminProperties *client);
 
   // = StructuredPushSupplier methods
   void push_structured_event (CosNotification::StructuredEvent const &notification) override;

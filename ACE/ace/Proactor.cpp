@@ -33,7 +33,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /// Process-wide ACE_Proactor.
-ACE_Proactor *ACE_Proactor::proactor_ = nullptr;
+ACE_Proactor *ACE_Proactor::proactor_ {};
 
 /// Controls whether the Proactor is deleted when we shut down (we can
 /// only delete it safely if we created it!)
@@ -101,7 +101,7 @@ int
 ACE_Proactor_Timer_Handler::destroy ()
 {
   // Mark for closing down.
-  this->shutting_down_ = 1;
+  this->shutting_down_ = true;
 
   // Signal timer event.
   this->timer_event_.signal ();
@@ -151,8 +151,10 @@ ACE_Proactor_Timer_Handler::svc ()
           result = this->timer_event_.wait (&relative_time, 0);
         }
       else
-        // The timer queue has no entries, so wait indefinitely.
-        result = this->timer_event_.wait ();
+        {
+          // The timer queue has no entries, so wait indefinitely.
+          result = this->timer_event_.wait ();
+        }
 
       // Check for timer expiries.
       if (result == -1)

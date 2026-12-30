@@ -52,7 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT("TAO_CSD_Strategy_Repository found\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TAO_CSD_Strategy_Repository found\n")));
     }
 
 

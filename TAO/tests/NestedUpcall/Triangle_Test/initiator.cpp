@@ -70,8 +70,9 @@ Initiator_Server::parse_args ()
   int c, result;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
+    {
+      switch (c)
+        {
       case 'd':  // debug flag.
         ++TAO_debug_level;
         break;
@@ -85,7 +86,7 @@ Initiator_Server::parse_args ()
                                get_opts.opt_arg ()),
                               -1);
           }
-            break;
+        break;
       case 'g': // read the IOR from the file.
         result = this->read_ior (get_opts.opt_arg (),1);
         // read IOR for Object A
@@ -96,7 +97,7 @@ Initiator_Server::parse_args ()
                                get_opts.opt_arg ()),
                               -1);
           }
-            break;
+        break;
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -107,7 +108,8 @@ Initiator_Server::parse_args ()
                            "\n",
                            argv_ [0]),
                           1);
-      }
+        }
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -207,7 +209,7 @@ Initiator_Server::init (int argc,
 
 #if 0
   ACE_DEBUG ((LM_DEBUG,
-              "The IOR is: <%s>\n",
+              "The IOR is: <%C>\n",
               this->str_.in ()));
 #endif /*if 0*/
 

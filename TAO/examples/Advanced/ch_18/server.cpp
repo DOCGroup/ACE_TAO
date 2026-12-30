@@ -16,7 +16,7 @@
 #include "icp.h"
 #include "orbsvcs/CosNamingC.h"
 
-char const * Controller_oid = "Controller";
+constexpr char Controller_oid[] = "Controller";
 unsigned int const           DeviceLocator_impl::MAX_EQ_SIZE = 100;
 
 //----------------------------------------------------------------
@@ -121,7 +121,7 @@ Controller_impl * Thermometer_impl::m_ctrl;     // static member
 
 CCS::ModelType
 Thermometer_impl::
-get_model ()
+get_model () const
 {
   char buf[32] {};
   assert (ICP_get (m_anum, "model", buf, sizeof (buf)) == 0);
@@ -132,7 +132,7 @@ get_model ()
 
 CCS::TempType
 Thermometer_impl::
-get_temp ()
+get_temp () const
 {
   short temp {};
   assert (ICP_get (m_anum, "temperature", &temp, sizeof (temp)) == 0);
@@ -143,7 +143,7 @@ get_temp ()
 
 CCS::LocType
 Thermometer_impl::
-get_loc ()
+get_loc () const
 {
   char buf[32] {};
   assert (ICP_get (m_anum, "location", buf, sizeof (buf)) == 0);
@@ -228,7 +228,7 @@ Thermometer_impl::location (char const *loc)
 
 CCS::TempType
 Thermostat_impl::
-get_nominal_temp ()
+get_nominal_temp () const
 {
   short temp {};
   assert (ICP_get (m_anum, "nominal_temp", &temp, sizeof (temp)) == 0);
@@ -323,7 +323,7 @@ remove_impl (CCS::AssetType anum)
 
 bool
 Controller_impl::
-exists (CCS::AssetType anum)
+exists (CCS::AssetType anum) const
 {
     return m_assets.find (anum) != m_assets.end ();
 }
@@ -358,7 +358,7 @@ Controller_impl::
         std::cerr << "Cannot open " << m_asset_file.in () << std::endl;
         assert (false);
     }
-    AssetMap::iterator i;
+    AssetMap::const_iterator i;
     for (i = m_assets.begin (); i != m_assets.end (); i++) {
         afile << i->first << std::endl;
         if (!afile) {
@@ -378,9 +378,9 @@ CCS::Thermometer_ptr
 Controller_impl::create_thermometer (CCS::AssetType anum, char const *loc)
 {
     if (anum % 2 == 0)
-      {
-        throw CORBA::BAD_PARAM ();   // Thermometers have odd numbers
-      }
+        {
+            throw CORBA::BAD_PARAM ();   // Thermometers have odd numbers
+        }
     if (exists (anum))
         {
             throw CCS::Controller::DuplicateAsset ();
@@ -397,9 +397,9 @@ Controller_impl::
 create_thermostat (CCS::AssetType      anum, char const *loc, CCS::TempType       temp)
 {
     if (anum % 2 != 0)
-      {
-        throw CORBA::BAD_PARAM ();   // Thermostats have even numbers
-      }
+        {
+            throw CORBA::BAD_PARAM ();   // Thermostats have even numbers
+        }
     if (exists (anum))
         {
             throw CCS::Controller::DuplicateAsset ();
@@ -448,7 +448,7 @@ Controller_impl::list ()
     // Loop over the m_assets set and create a
     // reference for each device.
     CORBA::ULong count {};
-    AssetMap::iterator i;
+    AssetMap::const_iterator i;
     for (i = m_assets.begin (); i != m_assets.end (); i++)
         listv[count++] = make_dref (m_poa.in (), i->first);
     return listv._retn ();
@@ -468,9 +468,9 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
     // it back again.
     for (CORBA::ULong i {}; i < tlist.length (); i++) {
         if (CORBA::is_nil (tlist[i]))
-          {
-            continue;                       // Skip nil references
-          }
+            {
+                continue;                       // Skip nil references
+            }
 
         // Read nominal temp and update it.
         CCS::TempType tnom = tlist[i]->get_nominal ();
@@ -505,7 +505,7 @@ Controller_impl::find (CCS::Controller::SearchSeq& slist)
     // Loop over input list and lookup each device.
     CORBA::ULong const listlen = slist.length ();
     for (CORBA::ULong i {}; i < listlen; i++) {
-        AssetMap::iterator where;   // Iterator for asset set
+        AssetMap::const_iterator where;   // Iterator for asset set
         int num_found = 0;          // Num matched per iteration
 
         // Assume we will not find a matching device.

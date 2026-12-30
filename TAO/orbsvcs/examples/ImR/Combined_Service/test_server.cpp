@@ -53,12 +53,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     IORTable::Table_var ior_table = IORTable::Table::_narrow (obj.in ());
     ACE_ASSERT (!is_nil (ior_table.in ()));
 
-    ACE_DEBUG((LM_DEBUG, "test_server: creating poas. (Registers with ImR)\n"));
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("test_server: creating poas. (Registers with ImR)\n")));
 
     POA_var poa1 = createPersistPOA("TestObject1", root_poa.in(), poaman.in());
     POA_var poa2 = createPersistPOA("TestObject2", root_poa.in(), poaman.in());
 
-    ACE_DEBUG((LM_DEBUG, "test_server: activating objects.\n"));
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("test_server: activating objects.\n")));
 
     test_i svt1, svt2;
 
@@ -79,13 +79,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     poaman->activate ();
 
-    ACE_DEBUG((LM_DEBUG, "test_server: Running...\n"));
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("test_server: Running...\n")));
 
     orb->run ();
 
-    ACE_DEBUG((LM_DEBUG, "test_server: Shutting down...\n"));
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("test_server: Shutting down...\n")));
 
-    root_poa->destroy(1, 1);
+    root_poa->destroy (true, true);
     orb->destroy ();
   } catch (CORBA::Exception const &e) {
     e._tao_print_exception ("TestServer::init()");

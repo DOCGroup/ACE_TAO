@@ -30,7 +30,7 @@ private:
   CORBA::ORB_var orb_;
 
   /// The sender pointer
-  Sender const *sender_;
+  Sender const *const sender_;
 };
 
 #include /**/ "ace/post.h"

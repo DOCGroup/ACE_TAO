@@ -89,14 +89,14 @@ Time_Handler::handle_time_out (ACE_Time_Value const &, void const *arg)
   if (current_counter != counter)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Expected timer %d, not %d\n"),
+                  ACE_TEXT ("Expected timer %B, not %B\n"),
                   counter,
                   current_counter));
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("[%@] Timer id %d with counter #%d|%d expired.\n"),
-              this,
+              ACE_TEXT ("[%@] Timer id %Ld with counter #%B|%B expired.\n"),
+              static_cast<void *> (this),
               this->timer_id (),
               counter,
               current_counter));
@@ -260,14 +260,16 @@ test_canceling_odd_timers ()
     }
 
   for (i = 0; i < ACE_MAX_TIMERS; ++i)
-    // Cancel handlers with odd numbered timer ids.
-    if (ACE_ODD (rt[i].timer_id ()))
-      {
-        if (ACE_Proactor::instance ()->cancel_timer (rt[i].timer_id ()) == -1)
-          {
-            ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cancel_timer")));
-          }
-      }
+    {
+      // Cancel handlers with odd numbered timer ids.
+      if (ACE_ODD (rt[i].timer_id ()))
+        {
+          if (ACE_Proactor::instance ()->cancel_timer (rt[i].timer_id ()) == -1)
+            {
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cancel_timer")));
+            }
+        }
+    }
 
   while (!done)
     {

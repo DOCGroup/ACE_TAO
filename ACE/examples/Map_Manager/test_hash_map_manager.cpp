@@ -16,7 +16,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc != 4)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "usage: %s tablesize file1 file2\n",
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("usage: %s tablesize file1 file2\n"),
                          argv[0]), -1);
     }
   else
@@ -44,7 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (MAP_MANAGER::ENTRY *entry {};
            iterator.next (entry) != 0;
            iterator.advance ())
-        ACE_DEBUG ((LM_DEBUG, "%s %s\n",
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s %s\n"),
                     entry->ext_id_.fast_rep (),
                     entry->int_id_.fast_rep ()));
 

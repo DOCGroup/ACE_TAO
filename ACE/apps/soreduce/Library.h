@@ -24,7 +24,7 @@
 class MPC_Generator
 {
 public:
-  MPC_Generator (ACE_CString const& libname);
+  MPC_Generator (ACE_CString const &libname);
   virtual ~MPC_Generator () = default;
   MPC_Generator (MPC_Generator const &) = delete;
   MPC_Generator (MPC_Generator &&) = delete;
@@ -48,7 +48,7 @@ protected:
 class MPC_ACE_Dep_Lib : public MPC_Generator
 {
 public:
-  MPC_ACE_Dep_Lib (ACE_CString const& libname);
+  MPC_ACE_Dep_Lib (ACE_CString const &libname);
   MPC_ACE_Dep_Lib (MPC_ACE_Dep_Lib const &) = delete;
   MPC_ACE_Dep_Lib (MPC_ACE_Dep_Lib &&) = delete;
   MPC_ACE_Dep_Lib &operator= (MPC_ACE_Dep_Lib const &) = delete;
@@ -63,7 +63,7 @@ protected:
 class MPC_TAO_Lib : public MPC_ACE_Dep_Lib
 {
 public:
-  MPC_TAO_Lib (ACE_CString const& libname);
+  MPC_TAO_Lib (ACE_CString const &libname);
   MPC_TAO_Lib (MPC_TAO_Lib const &) = delete;
   MPC_TAO_Lib (MPC_TAO_Lib &&) = delete;
   MPC_TAO_Lib &operator= (MPC_TAO_Lib const &) = delete;
@@ -83,7 +83,7 @@ protected:
 class MPC_TAO_Dep_Lib : public MPC_TAO_Lib
 {
 public:
-  MPC_TAO_Dep_Lib (ACE_CString const& );
+  MPC_TAO_Dep_Lib (ACE_CString const &);
   MPC_TAO_Dep_Lib (MPC_TAO_Dep_Lib const &) = delete;
   MPC_TAO_Dep_Lib (MPC_TAO_Dep_Lib &&) = delete;
   MPC_TAO_Dep_Lib &operator= (MPC_TAO_Dep_Lib const &) = delete;
@@ -122,7 +122,7 @@ public:
   // Outputs a list of files suitable for inclusion in an mpc file to produce
   // a subsetted library. If the argument is non-zero, reference countes for
   // each module are also listed.
-  void write_export_list ( int );
+  void write_export_list (bool);
 
   // set the path to find the .so files
   void set_path (ACE_TCHAR const *p );
@@ -134,7 +134,7 @@ public:
   ACE_CString const &name () const;
 
   // returns non-zero if the module count is > 0.
-  int has_modules () const;
+  bool has_modules () const;
 
 private:
   ACE_CString name_;

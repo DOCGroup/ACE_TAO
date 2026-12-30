@@ -57,7 +57,7 @@ namespace ACE
     public:
       Monitor_Query (char const* monitor_name);
 
-      void query ();
+      void query () const;
 
     private:
       Monitor_Base* monitor_ {};

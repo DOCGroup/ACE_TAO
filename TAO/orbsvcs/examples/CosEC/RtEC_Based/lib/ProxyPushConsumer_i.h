@@ -48,7 +48,7 @@ public:
 private:
   /// Returns 0 if a push_supplier is already connected to this
   /// ProxyPushConsumer, otherwise it returns a 1.
-  int connected ();
+  bool connected () const;
 
   /// The SupplierQOS specified by the user of this class.
   RtecEventChannelAdmin::SupplierQOS const &qos_;

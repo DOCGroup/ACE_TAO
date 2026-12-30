@@ -24,8 +24,6 @@ FileImpl::System::System (PortableServer::POA_ptr poa)
   poa->set_servant (std::addressof (this->fd_servant_));
 }
 
-FileImpl::System::~System () = default;
-
 PortableServer::POA_ptr
 FileImpl::System::_default_POA ()
 {
@@ -70,8 +68,6 @@ FileImpl::Descriptor::Descriptor (PortableServer::POA_ptr poa)
   : poa_ (PortableServer::POA::_duplicate (poa))
 {
 }
-
-FileImpl::Descriptor::~Descriptor () = default;
 
 PortableServer::POA_ptr
 FileImpl::Descriptor::_default_POA ()

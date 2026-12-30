@@ -92,10 +92,11 @@ int connection::read_n (void *buffer, size_t maxlen, unsigned int timeout_second
   return 1;
 }
 
-int connection::close() {
-  stream_.close_reader();
-  stream_.close_writer();
-  stream_.close();
+int connection::close ()
+{
+  this->stream_.close_reader ();
+  this->stream_.close_writer ();
+  this->stream_.close ();
   return 0;
 }
 

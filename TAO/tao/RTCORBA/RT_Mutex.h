@@ -7,6 +7,7 @@
 #define TAO_RT_MUTEX_H
 
 #include /**/ "ace/pre.h"
+#include <string>
 #include "tao/orbconf.h"
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
@@ -84,7 +85,7 @@ public:
 
 protected:
   /// My name.
-  ACE_CString name_;
+  std::string name_;
 };
 #endif /* TAO_HAS_NAMED_RT_MUTEXES == 1 */
 

@@ -30,7 +30,7 @@ public:
                          ACEXML_LocatorImpl* locator);
 
   /// Comparison operator
-  bool operator!= (ACEXML_Parser_Context const& src);
+  bool operator!= (ACEXML_Parser_Context const& src) const;
 
   virtual ~ACEXML_Parser_Context();
   ACEXML_Parser_Context (ACEXML_Parser_Context&&) = delete;

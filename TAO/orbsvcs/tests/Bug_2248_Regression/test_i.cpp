@@ -18,32 +18,32 @@ Simple_Server_i::Simple_Server_i ()
 char *
 Simple_Server_i::remote_call ()
 {
-  ACE_DEBUG ((LM_DEBUG, "SERVER(%C)> executing remote_call()\n", _key.in()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("SERVER(%C)> executing remote_call()\n"), _key.in()));
 
   char buf[256];
   ACE_OS::sprintf (buf, "remote_call() completed by %s", _key.in());
 
-  ACE_DEBUG ((LM_DEBUG, "SERVER(%C)> returning '%C'\n", _key.in(), buf));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("SERVER(%C)> returning '%C'\n"), _key.in(), buf));
   return CORBA::string_dup (buf);
 }
 char *
 Simple_Server_i::shutdown (char const * key)
 {
   //FUZZ: disable check_for_lack_ACE_OS
-  ACE_DEBUG ((LM_DEBUG, "SERVER(%C)> executing shutdown()\n", _key.in()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("SERVER(%C)> executing shutdown()\n"), _key.in()));
   //FUZZ: enable check_for_lack_ACE_OS
 
   int still_alive = 1;
   if (!std::strcmp (_key.in(), key))
     {
-       this->orb_->shutdown (false);
-       still_alive = 0;
+      this->orb_->shutdown (false);
+      still_alive = false;
     }
 
   char buf[256];
   ACE_OS::sprintf (buf, "shutdown() completed by %s, still_alive=%d",
                    _key.in(), still_alive);
-  ACE_DEBUG ((LM_DEBUG, "SERVER(%C)> returning '%C'\n", _key.in(), buf));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("SERVER(%C)> returning '%C'\n"), _key.in(), buf));
   return CORBA::string_dup (buf);
 }
 
@@ -51,7 +51,7 @@ char *
 Simple_Server_i::abort (char const * key)
 {
   //FUZZ: disable check_for_lack_ACE_OS
-  ACE_DEBUG ((LM_DEBUG, "SERVER(%C)> executing abort()\n", _key.in()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("SERVER(%C)> executing abort()\n"), _key.in()));
   //FUZZ: enable check_for_lack_ACE_OS
 
   int still_alive = 1;
@@ -64,6 +64,6 @@ Simple_Server_i::abort (char const * key)
   char buf[256];
   ACE_OS::sprintf (buf, "abort() completed by %s, still_alive=%d",
                    _key.in(), still_alive);
-  ACE_DEBUG ((LM_DEBUG, "SERVER(%C)> returning '%C'\n", _key.in(), buf));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("SERVER(%C)> returning '%C'\n"), _key.in(), buf));
   return CORBA::string_dup (buf);
 }

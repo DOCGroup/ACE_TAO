@@ -14,7 +14,7 @@ HTTP_Request::parse_line ()
     }
   if (this->request_.major_version () == 0)
     {
-      this->no_headers_ = 1;
+      this->no_headers_ = true;
       return;
     }
 

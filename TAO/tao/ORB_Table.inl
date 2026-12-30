@@ -37,9 +37,6 @@ TAO::ORB_Table::lock ()
 }
 
 ACE_INLINE
-TAO::ORB_Core_Ref_Counter::ORB_Core_Ref_Counter () = default;
-
-ACE_INLINE
 TAO::ORB_Core_Ref_Counter::ORB_Core_Ref_Counter (::TAO_ORB_Core * core)
   : core_ (core)
 {

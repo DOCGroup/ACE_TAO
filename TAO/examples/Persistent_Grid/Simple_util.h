@@ -102,7 +102,7 @@ public:
   InterfaceObj *operator-> () { return server_.in ();};
 
   /// Returns the shutdown flag.
-  int shutdown ();
+  int shutdown () const;
 
   /// Fills in the shutdwon flag.
   void shutdown (int);
@@ -112,7 +112,7 @@ public:
 
 protected:
   /// Function to read the server IOR from a file.
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Parses the arguments passed on the command line.
   int parse_args ();
@@ -133,7 +133,7 @@ protected:
   int naming_;
 
   /// Flag for shutting down the server
-  int shutdown_;
+  bool shutdown_ {};
 
   /// Server object
   Var server_;

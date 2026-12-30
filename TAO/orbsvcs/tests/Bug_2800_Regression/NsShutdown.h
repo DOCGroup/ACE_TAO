@@ -9,7 +9,7 @@ class NsShutdown
   : public virtual POA_Test::NsShutdown
 {
 public:
-  NsShutdown (CORBA::ORB_ptr orb);
+  explicit NsShutdown (CORBA::ORB_ptr orb);
 
   NsShutdown (NsShutdown const &) = delete;
   NsShutdown (NsShutdown &&) = delete;

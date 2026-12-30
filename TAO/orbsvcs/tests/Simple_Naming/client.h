@@ -34,7 +34,7 @@ public:
   virtual int execute (TAO_Naming_Client &root_context) = 0;
 
 protected:
-  Naming_Test (PortableServer::POA_ptr poa);
+  explicit Naming_Test (PortableServer::POA_ptr poa);
 
   PortableServer::POA_var poa_ {};
 };
@@ -50,7 +50,7 @@ protected:
 class Simple_Test : public Naming_Test
 {
 public:
-  Simple_Test (PortableServer::POA_ptr poa);
+  explicit Simple_Test (PortableServer::POA_ptr poa);
 
   /// Execute the simple test code.
   int execute (TAO_Naming_Client &root_context) override;
@@ -129,7 +129,7 @@ class Tree_Test : public Naming_Test
 {
 public:
   /// Execute the tree test code.
-  Tree_Test (PortableServer::POA_ptr poa);
+  explicit Tree_Test (PortableServer::POA_ptr poa);
   int execute (TAO_Naming_Client &root_context) override;
 };
 
@@ -149,7 +149,7 @@ class Iterator_Test : public Naming_Test
 {
 public:
   /// Execute the iterator test code.
-  Iterator_Test (PortableServer::POA_ptr poa);
+  explicit Iterator_Test (PortableServer::POA_ptr poa);
   int execute (TAO_Naming_Client &root_context) override;
 };
 
@@ -176,7 +176,7 @@ class Exceptions_Test : public Naming_Test
 {
 public:
   /// Execute the exceptions test code.
-  Exceptions_Test (PortableServer::POA_ptr poa);
+  explicit Exceptions_Test (PortableServer::POA_ptr poa);
   int execute (TAO_Naming_Client &root_context) override;
 
 private:
@@ -207,7 +207,7 @@ class Destroy_Test : public Naming_Test
 {
 public:
   /// Execute the destroy test code.
-  Destroy_Test (PortableServer::POA_ptr poa);
+  explicit Destroy_Test (PortableServer::POA_ptr poa);
   int execute (TAO_Naming_Client &root_context) override;
 
 private:

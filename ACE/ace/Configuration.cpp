@@ -471,7 +471,7 @@ ACE_Configuration_Win32Registry::open_section (ACE_Configuration_Section_Key con
                                                bool create,
                                                ACE_Configuration_Section_Key& result)
 {
-  if (validate_name (sub_section, 1))
+  if (validate_name (sub_section, true))
     {
       return -1;
     }
@@ -499,10 +499,10 @@ ACE_Configuration_Win32Registry::open_section (ACE_Configuration_Section_Key con
       if ((errnum = ACE_TEXT_RegCreateKeyEx (base_key,
                                              sub_section,
                                              0,
-                                             0,
+                                             nullptr,
                                              REG_OPTION_NON_VOLATILE,
                                              security_access_,
-                                             0,
+                                             nullptr,
                                              &result_key,
                                              (PDWORD) 0
                                              )) != ERROR_SUCCESS)
@@ -1043,9 +1043,7 @@ ACE_Configuration_Win32Registry::resolve_key (HKEY hKey, ACE_TCHAR const * path,
   parser.delimiter_replace ('\\', '\0');
   parser.delimiter_replace ('/', '\0');
 
-  for (ACE_TCHAR *temp = parser.next ();
-       temp != 0;
-       temp = parser.next ())
+  for (ACE_TCHAR *temp = parser.next (); temp != nullptr; temp = parser.next ())
     {
       // Open the key
       HKEY subkey;
@@ -1058,10 +1056,10 @@ ACE_Configuration_Win32Registry::resolve_key (HKEY hKey, ACE_TCHAR const * path,
           if (!create || (errnum = ACE_TEXT_RegCreateKeyEx (result,
                                                             temp,
                                                             0,
-                                                            0,
+                                                            nullptr,
                                                             0,
                                                             security_access,
-                                                            0,
+                                                            nullptr,
                                                             &subkey,
                                                             (PDWORD) 0
                                                             )) !=ERROR_SUCCESS)
@@ -1069,7 +1067,7 @@ ACE_Configuration_Win32Registry::resolve_key (HKEY hKey, ACE_TCHAR const * path,
               errno = errnum;
               // error
               ::RegCloseKey (result);
-              return 0;
+              return nullptr;
             }
         }
       // release our open key handle
@@ -1188,7 +1186,7 @@ ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (VALUE_MAP* val
 {
 }
 
-ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (ACE_Configuration_Section_IntId const& rhs) = default;
+ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (ACE_Configuration_Section_IntId const &rhs) = default;
 
 ACE_Configuration_Section_IntId&
 ACE_Configuration_Section_IntId::operator= (ACE_Configuration_Section_IntId const & rhs)
@@ -1482,8 +1480,9 @@ ACE_Configuration_Heap::new_section (ACE_TString const & section, ACE_Configurat
         }
 
       ACE_Configuration_ExtId const name (ptr);
-      ACE_Configuration_Section_IntId const entry (static_cast<VALUE_MAP *> (value_hash_map),
-                                                   static_cast<SUBSECTION_MAP *> (section_hash_map));
+      ACE_Configuration_Section_IntId const entry (
+        static_cast<VALUE_MAP *> (value_hash_map),
+        static_cast<SUBSECTION_MAP *> (section_hash_map));
 
       // Do a normal bind.  This will fail if there's already an
       // entry with the same name.
@@ -1522,8 +1521,7 @@ ACE_Configuration_Heap::value_open_helper (size_t hash_table_size,
 }
 
 int
-ACE_Configuration_Heap::section_open_helper (size_t hash_table_size,
-                                             void *buffer)
+ACE_Configuration_Heap::section_open_helper (size_t hash_table_size, void *buffer)
 {
   ACE_ASSERT (this->allocator_);
   new (buffer) SUBSECTION_MAP (hash_table_size, this->allocator_);

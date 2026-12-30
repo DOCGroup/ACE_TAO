@@ -49,7 +49,7 @@ Persistent_Client_i::run (char const *name,
                           ACE_TCHAR *argv[])
 {
   // Initialize the client.
-  if (client.init (name, argc, argv) == -1)
+  if (this->client.init (name, argc, argv) == -1)
   {
     return -1;
   }
@@ -61,7 +61,7 @@ Persistent_Client_i::run (char const *name,
   try
     {
       // Make the Grid.
-      Grid_ptr const grid = client->make_grid (width_, height_);
+      Grid_ptr const grid = this->client->make_grid (this->width_, this->height_);
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Made the grid successfully\n"));
@@ -82,9 +82,10 @@ Persistent_Client_i::run (char const *name,
         client->shutdown ();
       }
 
-      if (this->remove_) {
-        client->cleanup ();
-      }
+      if (this->remove_)
+        {
+          this->client->cleanup ();
+        }
     }
   catch (CORBA::UserException const &range_ex)
     {

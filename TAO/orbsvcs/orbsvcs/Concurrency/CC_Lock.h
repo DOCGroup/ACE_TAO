@@ -70,22 +70,22 @@ public:
   void set_mode (CosConcurrencyControl::lock_mode mode);
 
   /// Returns true if this lock is compatible with the other lock.
-  CORBA::Boolean Compatible (CC_Lock const &other);
+  CORBA::Boolean Compatible (CC_Lock const & other) const;
 
   /// Returns true is this lock is compatible with the referenced mode.
-  CORBA::Boolean Compatible (CosConcurrencyControl::lock_mode mode);
+  CORBA::Boolean Compatible (CosConcurrencyControl::lock_mode mode) const;
 
   /// Returns the mode of the lock.
-  CosConcurrencyControl::lock_mode GetMode ();
+  CosConcurrencyControl::lock_mode GetMode () const;
 
   /// Returns the number of times this lock have been locked
-  int GetLocksHeld();
+  int GetLocksHeld () const;
 
   /// Decrements the number of locks held in this mode. Used by change_mode.
   void DecLocksHeld();
 
   /// Dumps the state of the object to stdout
-  void dump();
+  void dump () const;
 
 protected:
   /// Holds the lock's mode.
@@ -123,10 +123,10 @@ public:
   void Next();
 
   /// Returns true if the iterator has reached the last element
-  CORBA::Boolean IsDone();
+  CORBA::Boolean IsDone () const;
 
   /// Get the current element
-  CosConcurrencyControl::lock_mode GetLockMode();
+  CosConcurrencyControl::lock_mode GetLockMode () const;
 
 private:
   CosConcurrencyControl::lock_mode current_;

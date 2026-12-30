@@ -121,8 +121,7 @@ Default_Dispatcher_Impl::dispatch_i (Dispatch_Command const *cmd, QoSDescriptor 
       return -1;
     }
 
-  Dispatcher_Task *task =
-    find_task_with_preemption_prio (qos_info.preemption_priority_);
+  Dispatcher_Task *task = this->find_task_with_preemption_prio (qos_info.preemption_priority_);
 
   //@@VS - We should insert this into the lowest prio queue.
   //How do we know that the last queue is the lowest prio queue.

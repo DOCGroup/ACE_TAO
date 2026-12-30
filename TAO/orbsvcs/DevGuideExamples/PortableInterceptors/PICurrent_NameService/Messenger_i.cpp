@@ -30,12 +30,18 @@ char * Messenger_i::get_time (
   )
 
 {
-  time_t thetime;
-  struct tm * timeinfo;
+  time_t current_time {};
+  ACE_OS::time (&current_time);
+  struct tm time_info {};
+  if (ACE_OS::localtime_r (&current_time, &time_info) == nullptr)
+    {
+      throw CORBA::INTERNAL ();
+    }
 
-  ACE_OS::time(&thetime);
-  timeinfo = ACE_OS::localtime(&thetime);
-  char *timestring = CORBA::string_dup(ACE_OS::asctime(timeinfo));
-
-  return timestring;
+  char time_string[26] {};
+  if (ACE_OS::asctime_r (&time_info, time_string, sizeof (time_string)) == nullptr)
+    {
+      throw CORBA::INTERNAL ();
+    }
+  return CORBA::string_dup (time_string);
 }

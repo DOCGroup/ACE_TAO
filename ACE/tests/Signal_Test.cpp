@@ -100,7 +100,7 @@ handle_signal (int signum)
 #if 0
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
-                  "sigwait"));
+                  ACE_TEXT ("sigwait")));
 #endif
       return -1;
       /* NOTREACHED */
@@ -318,7 +318,8 @@ worker_parent (void *arg)
                   status));
     }
   else
-    while (shut_down == 0)
+    {
+      while (shut_down == 0)
       {
         // Wait for a signal to arrive.
         if (ACE_OS::sigsuspend (nullptr) == -1 && errno != EINTR)
@@ -330,6 +331,7 @@ worker_parent (void *arg)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%P|%t) got signal!\n")));
       }
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) parent worker done\n")));
@@ -424,11 +426,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
     case 'h':
     default:
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) usage:\n")
-                  ACE_TEXT ("-i <iterations>\n")
-                  ACE_TEXT ("-c\n")
-                  ACE_TEXT ("-p <parent_pid>\n")
-                  ACE_TEXT ("-t <test_number>\n")));
+                      ACE_TEXT ("(%P|%t) usage:\n")
+                      ACE_TEXT ("-i <iterations>\n")
+                      ACE_TEXT ("-c\n")
+                      ACE_TEXT ("-p <parent_pid>\n")
+                      ACE_TEXT ("-t <test_number>\n")));
       break;
   }
 }

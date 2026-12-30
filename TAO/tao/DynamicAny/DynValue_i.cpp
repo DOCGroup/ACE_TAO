@@ -61,8 +61,7 @@ TAO_DynValue_i::init (CORBA::TypeCode_ptr tc)
        ++i)
     {
       CORBA::TypeCode_var
-        member_type (
-          get_member_type (this->da_base_types_, i));
+        const member_type (get_member_type (this->da_base_types_, i));
 
       this->da_members_[i] = TAO::MakeDynAnyUtils::
         make_dyn_any_t<CORBA::TypeCode_ptr>
@@ -404,8 +403,7 @@ TAO_DynValue_i::set_members_as_dyn_any (
       CORBA::TypeCode_var
         my_member (
           get_member_type (this->da_base_types_, i)),
-        value_member (
-          values[i].value->type ());
+        value_member (values[i].value->type ());
       if (!my_member->equivalent (value_member.in ()))
         {
           throw DynamicAny::DynAny::TypeMismatch ();
@@ -714,8 +712,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
       CORBA::ULong trunc_ids {};
       for (trunc_ids= 0u; trunc_ids < num_ids - 1u; ++trunc_ids)
         {
-          if (CORBA::VM_TRUNCATABLE !=
-              this->da_base_types_[trunc_ids]->type_modifier ())
+          if (CORBA::VM_TRUNCATABLE != this->da_base_types_[trunc_ids]->type_modifier ())
             {
               break; // Found the first type that is not truncatable
             }
@@ -1181,7 +1178,7 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
 
       // OK read in the current member
       CORBA::TypeCode_var
-        field_tc (this->da_base_types_[currentBase]
+        const field_tc (this->da_base_types_[currentBase]
                   ->member_type (currentBaseMember));
       if (CORBA::tk_value == field_tc->kind ())
         {

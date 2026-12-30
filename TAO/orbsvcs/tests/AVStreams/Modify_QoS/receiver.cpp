@@ -102,7 +102,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                     "No Stream Ctrl\n"));
+                  "No Stream Ctrl\n"));
     }
 
   while (frame != nullptr)
@@ -146,9 +146,6 @@ Receiver_Callback::handle_destroy ()
 
   return 0;
 }
-
-Receiver::~Receiver () = default;
-
 
 int
 Receiver::init (int,

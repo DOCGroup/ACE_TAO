@@ -12,6 +12,7 @@
 #ifndef FT_FAULTDETECTORFACTORY_I_H_
 #define FT_FAULTDETECTORFACTORY_I_H_
 #include /**/ "ace/pre.h"
+#include <string>
 #include "ace/ACE.h"
 #include "ace/SString.h"
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -229,7 +230,7 @@ namespace TAO
     /**
      * Quit on idle flag.
      */
-    int quit_on_idle_;
+    bool quit_on_idle_ {};
 
     /**
      * the FT::Domain where we're operating
@@ -261,7 +262,7 @@ namespace TAO
     /**
      * bool: if true the registration with ReplicationManager was successful.
      */
-    int registered_;
+    bool registered_ {};
 
     /**
      * The factory registry with which to register.
@@ -271,7 +272,7 @@ namespace TAO
     /**
      * A human-readable string to distinguish this from other Notifiers.
      */
-    ACE_CString identity_;
+    std::string identity_;
 
     /**
      * A manager for all FaultDetector threads.

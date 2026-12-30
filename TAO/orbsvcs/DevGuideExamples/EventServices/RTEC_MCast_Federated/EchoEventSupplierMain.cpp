@@ -177,7 +177,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (mcast) {
       std::unique_ptr<TAO_ECG_Mcast_EH> mcast_eh(new TAO_ECG_Mcast_EH (receiver.in()));
       mcast_eh->reactor (orb->orb_core ()->reactor ());
-      mcast_eh->open (ec.in());
+      mcast_eh->open (ec.in ());
       eh.reset(mcast_eh.release());
     } else {
       std::unique_ptr<TAO_ECG_UDP_EH> udp_eh (new TAO_ECG_UDP_EH (receiver.in()));
@@ -206,9 +206,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (iorfile != nullptr) {
       CORBA::String_var const str = orb->object_to_string (ec.in ());
-      std::ofstream iorFile( ACE_TEXT_ALWAYS_CHAR(iorfile) );
-      iorFile << str.in() << std::endl;
-      iorFile.close();
+      std::ofstream ior_file( ACE_TEXT_ALWAYS_CHAR(iorfile) );
+      ior_file << str.in() << std::endl;
+      ior_file.close();
     }
     std::cout << "Starting main loop" << std::endl;
 
@@ -223,8 +223,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     return 0;
   }
   catch (CORBA::Exception const &exc)
-  {
-    std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
-  }
+    {
+      std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
+    }
   return 1;
 }

@@ -336,7 +336,7 @@ HTTP_Parse_URL::url_path () const
 void
 HTTP_Parse_URL::is_cgi (char const *path)
 {
-  int yes;
+  bool yes;
 
   yes = (std::strchr (path, '?') != nullptr);
   if (!yes && (std::strlen (path) >= 3))
@@ -351,7 +351,7 @@ HTTP_Parse_URL::is_cgi (char const *path)
   this->is_cgi_ = yes;
 }
 
-int
+bool
 HTTP_Parse_URL::is_cgi () const
 {
   return this->is_cgi_;

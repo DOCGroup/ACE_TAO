@@ -44,7 +44,7 @@ Invocation::init (char const * text, size_t offset, Thread *thread)
   if (size_str == nullptr || id == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Not a request preamble line %d:\n '%s'\n",offset,
+                  "Not a request preamble line %B:\n '%C'\n",offset,
                   text));
       return false;
   }
@@ -268,8 +268,7 @@ Invocation::dump_rel_time (ostream &strm, ACE_Time_Value const &tv, ACE_Time_Val
   int subsec = (int)(reltime.usec()/1000);
 
   char buffer[20];
-  ACE_OS::snprintf (buffer, 20, "%d:%02d:%02d.%03d",
-              hours, min, sec, subsec);
+  ACE_OS::snprintf (buffer, 20, "%d:%02d:%02d.%03d", hours, min, sec, subsec);
 
   strm << buffer << ' ';
 }

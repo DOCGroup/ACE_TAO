@@ -73,8 +73,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
                                           logid);
 
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "Create returned logid = %d\n",logid));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Create returned logid = %u\n"), logid));
 
       CosEventChannelAdmin::SupplierAdmin_var const supplier_admin = event_log->for_suppliers ();
 
@@ -98,13 +97,13 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
                   "Writing %d records...\n", LOG_EVENT_COUNT));
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Calling EventLog::get_n_records...\n"));
+                  ACE_TEXT ("Calling EventLog::get_n_records...\n")));
       CORBA::ULongLong retval = event_log->get_n_records ();
 
       ACE_DEBUG ((LM_DEBUG, "Number of records in Log = %d\n", retval));
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Calling EventLog::get_current_size...\n"));
+                  ACE_TEXT ("Calling EventLog::get_current_size...\n")));
       retval = event_log->get_current_size ();
 
       ACE_DEBUG ((LM_DEBUG, "Size of data in Log = %d\n", retval));
@@ -121,12 +120,12 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
                   rec_list[j].id, rec_list[j].time));
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Deleting records...\n"));
+                  ACE_TEXT ("Deleting records...\n")));
 
       retval = event_log->delete_records (QUERY_LANG, QUERY_2);
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Calling EventLog::get_n_records...\n"));
+                  ACE_TEXT ("Calling EventLog::get_n_records...\n")));
       retval = event_log->get_n_records ();
 
       ACE_DEBUG ((LM_DEBUG, "Number of records in Log after delete = %d\n",

@@ -26,7 +26,7 @@ FTP_Client_Callback::handle_timeout (void *)
   ACE_DEBUG ((LM_DEBUG,"FTP_Client_Callback::get_frame\n"));
   char *buf = mb.rd_ptr ();
 
-  int n = ACE_OS::fread(buf,1,mb.size (),CLIENT::instance ()->file ());
+  int n = ACE_OS::fread(buf, 1, mb.size (), CLIENT::instance ()->file ());
   if (n < 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,"FTP_Client_Flow_Handler::fread end of file\n"),-1);
@@ -181,7 +181,7 @@ Client::Client ()
     fp_ (0),
     protocol_ (ACE_OS::strdup ("UDP"))
 {
-  endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ());
+  this->endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ());
 }
 
 int

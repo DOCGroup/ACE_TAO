@@ -10,19 +10,19 @@
 // Initialize the static variables.
 /* static */
 
-Benchmark_Base::Benchmark_Base (int type)
+Benchmark_Base::Benchmark_Base (int const type)
   : benchmark_type_ (type)
 {
 }
 
 int
-Benchmark_Base::benchmark_type ()
+Benchmark_Base::benchmark_type () const
 {
   return this->benchmark_type_;
 }
 
 int
-Benchmark_Base::thr_id ()
+Benchmark_Base::thr_id () const
 {
 #if defined (ACE_HAS_PTHREADS) || defined (VXWORKS)
   // This invokes the thread-specific storage smart pointer.
@@ -53,7 +53,7 @@ Benchmark_Method_Base::exec (ACE_Service_Repository_Iterator *sri)
 
       if (this->valid_test_object (bp))
         {
-          ACE_DEBUG ((LM_DEBUG, "\nstarting up %s\n", sr->name ()));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\nstarting up %s\n"), sr->name ()));
 
           int notused = this->pre_run_test (bp) == 0 && this->run_test () == 0 &&
             this->post_run_test () == 0;
@@ -77,13 +77,13 @@ Thr_ID::Thr_ID ()
 }
 
 int
-Thr_ID::thr_id ()
+Thr_ID::thr_id () const
 {
   return this->thr_id_;
 }
 
 void
-Thr_ID::thr_id (int i)
+Thr_ID::thr_id (int const i)
 {
   this->thr_id_ = i;
 }

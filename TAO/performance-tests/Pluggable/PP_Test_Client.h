@@ -33,7 +33,7 @@ class PP_Test_Client
 {
 public:
   /// Use <testing_collocation> to control some client's behaviors.
-  PP_Test_Client (int shutdown = 0);
+  PP_Test_Client (bool shutdown = false);
   ~PP_Test_Client ();
   PP_Test_Client (PP_Test_Client const &) = delete;
   PP_Test_Client (PP_Test_Client &&) = delete;
@@ -49,7 +49,7 @@ public:
 
 private:
   /// Function to read the cubit factory ior from a file.
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Parses the arguments passed on the command line.
   int parse_args ();
@@ -67,7 +67,7 @@ private:
   int run_oneway ();
 
   /// Invoke the method with <do_shutdown> != 0 to shutdown the server.
-  int shutdown_server (int do_shutdown);
+  int shutdown_server (bool do_shutdown);
 
   /// # of arguments on the command line.
   int argc_;
@@ -85,7 +85,7 @@ private:
   CORBA::ULong loop_count_;
 
   /// Flag to tell server to shutdown.
-  int shutdown_;
+  bool shutdown_;
 
   /// factory pointer for cubit.
   Pluggable_Test_Factory_var factory_;
@@ -106,10 +106,10 @@ private:
   ACE_HANDLE f_handle_;
 
   /// Run only the cube_void() test.
-  int only_void_;
+  bool only_void_;
 
   /// Run only the cube_oneway() test.
-  int only_oneway_;
+  bool only_oneway_;
 };
 
 #endif /* _PP_TEST_CLIENT_H */

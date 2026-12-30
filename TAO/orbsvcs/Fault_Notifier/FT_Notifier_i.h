@@ -13,6 +13,7 @@
 #ifndef TAO_FT_NOTIFIER_I_H_
 #define TAO_FT_NOTIFIER_I_H_
 #include /**/ "ace/pre.h"
+#include <string>
 #include "ace/ACE.h"
 #include "ace/SString.h"
 
@@ -169,12 +170,12 @@ namespace TAO
     /**
      * bool: if true the registration with ReplicationManager was successful.
      */
-    int registered_;
+    bool registered_ {};
 
     /**
      * A human-readable string to distinguish this from other Notifiers.
      */
-    ACE_CString identity_;
+    std::string identity_;
 
     /////////////////////////////
     //
@@ -207,12 +208,12 @@ namespace TAO
     /*
      * boolean quit when all consumers disconnect
      */
-    int quit_on_idle_;
+    bool quit_on_idle_ {};
 
     /**
      * boolean: set true we've asked CORBA to deactivate
      */
-    int quitting_;
+    bool quitting_ {};
 
     /**
      * boolean: set true when CORBA is done with this object.

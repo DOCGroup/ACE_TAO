@@ -50,7 +50,7 @@ TAO::PG_Object_Group_Manipulator::create_object_group (
   char const * domain_id,
   PortableGroup::ObjectGroupId & group_id)
 {
-   allocate_ogid(group_id);
+   this->allocate_ogid (group_id);
    return this->create_object_group_using_id (type_id, domain_id, group_id);
 }
 

@@ -55,7 +55,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       }
     else if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-v")) == 0)
       {
-        verbose = 1;
+        verbose = true;
       }
     else if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-h")) == 0)
       {
@@ -221,8 +221,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb =
         CORBA::ORB_init (argc, largv, "EndpointPolicy");
 
-      obj =
-        orb->resolve_initial_references("RootPOA");
+      obj = orb->resolve_initial_references("RootPOA");
 
       root_poa =
         PortableServer::POA::_narrow (obj.in ());
@@ -345,10 +344,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (host_form != multi_protocol)
         {
-          bad_poa =
-          root_poa->create_POA ("badPOA",
-                                bad_pm.in (),
-                                policies);
+          bad_poa = root_poa->create_POA ("badPOA", bad_pm.in (), policies);
           result = make_ior (orb.in(), bad_poa.in(), hello_impl, bad_ior_file);
           if (result != 0)
           {

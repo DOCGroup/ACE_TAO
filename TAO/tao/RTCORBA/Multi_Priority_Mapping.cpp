@@ -13,7 +13,7 @@ TAO_Multi_Priority_Mapping::TAO_Multi_Priority_Mapping (
   int base_native_priority,
   int base_corba_priority,
   int priority_spacing,
-  int priorities_contiguous,
+  bool priorities_contiguous,
   int policy)
   :  base_native_priority_ (base_native_priority)
   ,  base_corba_priority_ (base_corba_priority)

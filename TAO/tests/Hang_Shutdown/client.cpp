@@ -52,7 +52,7 @@ namespace Test
   class Client_Task : public ACE_Task_Base
   {
   public:
-    Client_Task (Hang_ptr h)
+    explicit Client_Task (Hang_ptr h)
       : h_ (Hang::_duplicate (h))
     {}
     Client_Task (Client_Task const &) = delete;
@@ -190,7 +190,7 @@ namespace Test
         if (CORBA::is_nil (test.in ()))
           {
             ACE_ERROR_RETURN ((LM_DEBUG,
-                               "Nil test reference <%s>\n",
+                               ACE_TEXT ("Nil test reference <%s>\n"),
                                ior),
                               1);
           }

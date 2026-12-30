@@ -205,8 +205,8 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
           if (tmp < 1)
             {
               ACE_ERROR((LM_ERROR,
-                         "(%P|%t) Error.  -s must be followed by an integer "
-                         "value greater than 0.\n"));
+                           "(%P|%t) Error.  -s must be followed by an integer "
+                           "value greater than 0.\n"));
               parse_error = 1;
             }
 
@@ -218,8 +218,8 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
           if (tmp < 1)
             {
               ACE_ERROR((LM_ERROR,
-                         "(%P|%t) Error.  -c must be followed by an integer "
-                         "value greater than 0.\n"));
+                           "(%P|%t) Error.  -c must be followed by an integer "
+                           "value greater than 0.\n"));
               parse_error = 1;
             }
 
@@ -231,8 +231,8 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
           if (tmp < 1)
             {
               ACE_ERROR((LM_ERROR,
-                         "(%P|%t) Error.  -t must be followed by an integer "
-                         "value greater than 0.\n"));
+                           "(%P|%t) Error.  -t must be followed by an integer "
+                           "value greater than 0.\n"));
               parse_error = 1;
             }
 
@@ -244,8 +244,8 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
           if (tmp < 1)
             {
               ACE_ERROR((LM_ERROR,
-                         "(%P|%t) Error.  -n must be followed by an integer "
-                         "value greater than 0.\n"));
+                           "(%P|%t) Error.  -n must be followed by an integer "
+                           "value greater than 0.\n"));
               parse_error = 1;
             }
 
@@ -257,8 +257,8 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
           if (tmp < 0)
             {
               ACE_ERROR((LM_ERROR,
-                         "(%P|%t) Error.  -l must be followed by an integer "
-                         "value greater than -1.\n"));
+                           "(%P|%t) Error.  -l must be followed by an integer "
+                           "value greater than -1.\n"));
               parse_error = 1;
             }
 
@@ -270,8 +270,8 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
           if (tmp < 0)
             {
               ACE_ERROR((LM_ERROR,
-                         "(%P|%t) Error.  -d must be followed by an integer "
-                         "value >= 0.\n"));
+                           "(%P|%t) Error.  -d must be followed by an integer "
+                           "value >= 0.\n"));
               parse_error = 1;
             }
 
@@ -309,24 +309,24 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-ServerApp::usage_statement()
+ServerApp::usage_statement () const
 {
   ACE_ERROR((LM_ERROR,
-              "(%P|%t) usage:  %s\n"
-              "\t[-p <ior_filename_prefix>]\n"
-              "\t[-s <num_servants>]\n"
-              "\t[-c <num_clients>]\n"
-              "\t[-n <num_csd_threads>]\n"
-              "\t[-t <num_orb_threads>]\n"
-              "\t[-l <collocation_test>]\n"
-              "\t[-d <servant_to_deactivate>]\n"
-              "Default ior_filename_prefix is 'foo'.\n"
-              "Default num_servants is 1.\n"
-              "Default num_clients is 1.\n"
-              "Default num_orb_threads is 1.\n"
-              "Default collocation_test flag is 0.\n"
-              "Default servant_to_deactivate is -1 means not deactivate servant.\n"
-              "   0  means deactivate all servant.\n"
-              "   >0 means the index (servant_to_deactivate-1) of the servant in the servant list.\n",
+              ACE_TEXT ("(%P|%t) usage:  %s\n")
+              ACE_TEXT ("\t[-p <ior_filename_prefix>]\n")
+              ACE_TEXT ("\t[-s <num_servants>]\n")
+              ACE_TEXT ("\t[-c <num_clients>]\n")
+              ACE_TEXT ("\t[-n <num_csd_threads>]\n")
+              ACE_TEXT ("\t[-t <num_orb_threads>]\n")
+              ACE_TEXT ("\t[-l <collocation_test>]\n")
+              ACE_TEXT ("\t[-d <servant_to_deactivate>]\n")
+              ACE_TEXT ("Default ior_filename_prefix is 'foo'.\n")
+              ACE_TEXT ("Default num_servants is 1.\n")
+              ACE_TEXT ("Default num_clients is 1.\n")
+              ACE_TEXT ("Default num_orb_threads is 1.\n")
+              ACE_TEXT ("Default collocation_test flag is 0.\n")
+              ACE_TEXT ("Default servant_to_deactivate is -1 means not deactivate servant.\n")
+              ACE_TEXT ("   0  means deactivate all servant.\n")
+              ACE_TEXT ("   >0 means the index (servant_to_deactivate-1) of the servant in the servant list.\n"),
               this->exe_name_.c_str ()));
 }

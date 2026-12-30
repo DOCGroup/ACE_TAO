@@ -17,7 +17,7 @@
 #include "tao/ORB_Core.h"
 
 void
-Policy_Tester::run ()
+Policy_Tester::run () const
 {
   PortableServer::POAManager_var const poa_manager = this->child_poa_->the_POAManager ();
 
@@ -89,8 +89,7 @@ Policy_Tester::init (int argc,
 
   if ((this->rt_poa_properties_ == 0) || (this->rt_object_properties_ == 0))
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Configuration file missing!")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Configuration file missing!")));
       return -1;
     }
 
@@ -157,10 +156,7 @@ Policy_Tester::create_objects ()
 
   PortableServer::POAManager_var const poa_mgr = PortableServer::POAManager::_nil ();
 
-  object =
-    this->poa_->create_POA ("Child_POA",
-                            poa_mgr.in (),
-                            poa_policy_list);
+  object = this->poa_->create_POA ("Child_POA", poa_mgr.in (), poa_policy_list);
 
   this->child_poa_ =
     RTPortableServer::POA::_narrow (object.in ());
@@ -239,7 +235,7 @@ Policy_Tester::create_objects ()
 }
 
 void
-Policy_Tester::shutdown ()
+Policy_Tester::shutdown () const
 {
   this->orb_->shutdown (false);
 }

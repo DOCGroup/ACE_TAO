@@ -16,6 +16,8 @@
 #include "ace/streams.h"
 
 #include "ace/FILE_Connector.h"
+#include <climits>
+#include <iterator>
 #include <memory>
 #include "ace/Log_Msg_Callback.h"
 #include "ace/Log_Record.h"
@@ -48,7 +50,7 @@ class Logger : public ACE_Log_Msg_Callback
 public:
   /// Constructor sets whether we're testing "recursive" callback
   /// logging!
-  Logger (bool be_recursive = true);
+  explicit Logger (bool be_recursive = true);
 
   /// Logging callback
   void log (ACE_Log_Record &log_record) override;
@@ -93,6 +95,7 @@ Logger::log (ACE_Log_Record &log_record)
                       log_record.msg_data ()));
         }
       else
+        {
 #ifdef ACE_LACKS_IOSTREAM_TOTALLY
         ACE_OS::fprintf (ace_file_stream::instance ()->output_file (),
                          "Recursive Logger callback = %s\n",
@@ -103,14 +106,15 @@ Logger::log (ACE_Log_Record &log_record)
           << log_record.msg_data ()
           << endl;
 #endif /* ACE_LACKS_IOSTREAM_TOTALLY */
+        }
     }
   else
     {
       ACE_TCHAR verbose_msg[ACE_Log_Record::MAXVERBOSELOGMSGLEN];
       int const result = log_record.format_msg (ACE_LOG_MSG->local_host (),
-                                                ACE_LOG_MSG->flags (),
-                                                verbose_msg,
-                                                ACE_Log_Record::MAXVERBOSELOGMSGLEN);
+                                          ACE_LOG_MSG->flags (),
+                                          verbose_msg,
+                                          ACE_Log_Record::MAXVERBOSELOGMSGLEN);
       if (result == 0)
         {
           if (use_log_msg)
@@ -120,6 +124,7 @@ Logger::log (ACE_Log_Record &log_record)
                           verbose_msg));
             }
           else
+            {
 #ifdef ACE_LACKS_IOSTREAM_TOTALLY
             ACE_OS::fprintf (ace_file_stream::instance ()->output_file (),
                              "Recursive Logger callback = %s\n",
@@ -130,6 +135,7 @@ Logger::log (ACE_Log_Record &log_record)
               << log_record.msg_data ()
               << endl;
 #endif /* ACE_LACKS_IOSTREAM_TOTALLY */
+            }
         }
     }
 
@@ -552,9 +558,9 @@ test_ostream ()
   if (size != info.size_)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Read %d bytes, rather than expected %d bytes\n"),
+                         ACE_TEXT ("Read %b bytes, rather than expected %q bytes\n"),
                          size,
-                         info.size_),
+                         static_cast<ACE_INT64> (info.size_)),
                         -1);
     }
   // Make sure to NUL-terminate this turkey!
@@ -594,7 +600,7 @@ test_ostream ()
 class Log_Spec_Verify : public ACE_Log_Msg_Callback
 {
 public:
-  Log_Spec_Verify (bool be_recursive = true) : fail_ (0), tests_ (0), recursive_ (be_recursive) {};
+  explicit Log_Spec_Verify (bool be_recursive = true) : fail_ (0), tests_ (0), recursive_ (be_recursive) {};
 
   void expected_handles (ACE_TCHAR const *handle,
                          ACE_TCHAR const *invalid_handle)
@@ -644,6 +650,7 @@ Log_Spec_Verify::log (ACE_Log_Record &log_record)
     {
       ACE_TCHAR const *b = log_record.msg_data ();
       ACE_TCHAR const *expect {};
+      ACE_TCHAR integer_expected[96] {};
 
       ++this->tests_;
 
@@ -668,7 +675,7 @@ Log_Spec_Verify::log (ACE_Log_Record &log_record)
           // Check if we have a string, exact length could vary
           if (b != log_record.msg_data () && ACE_OS::strlen (b) < 15)
             {
-              ACE_ERROR ((LM_ERROR, ACE_TEXT ("ERROR: Test %s failed; expected %d\n"),
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("ERROR: Test %s failed; expected %B\n"),
                           log_record.msg_data (), ACE_OS::strlen (b)));
               ++this->fail_;
             }
@@ -713,6 +720,69 @@ Log_Spec_Verify::log (ACE_Log_Record &log_record)
           expect = this->expected_invalid_handle_;
           b += 3;
         }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l9:"), 3) == 0)
+        {
+          ACE_OS::snprintf (integer_expected, std::size (integer_expected), ACE_TEXT ("%ld"), LONG_MAX);
+          expect = integer_expected;
+          b += 3;
+        }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l10:"), 4) == 0)
+        {
+          ACE_OS::snprintf (integer_expected, std::size (integer_expected), ACE_TEXT ("%lu"), ULONG_MAX);
+          expect = integer_expected;
+          b += 4;
+        }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l11:"), 4) == 0)
+        {
+          ACE_OS::snprintf (integer_expected, std::size (integer_expected), ACE_TEXT ("%ld"), LONG_MIN);
+          expect = integer_expected;
+          b += 4;
+        }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l12:"), 4) == 0)
+        {
+          expect = ACE_TEXT ("-5/next/42");
+          b += 4;
+        }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l13:"), 4) == 0)
+        {
+          ACE_OS::snprintf (integer_expected, std::size (integer_expected), ACE_TEXT ("0x%lx/next/42"), ULONG_MAX);
+          expect = integer_expected;
+          b += 4;
+        }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l14:"), 4) == 0)
+        {
+          ACE_OS::snprintf (integer_expected, std::size (integer_expected), ACE_TEXT ("%lo/next/42"), ULONG_MAX);
+          expect = integer_expected;
+          b += 4;
+        }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l15:"), 4) == 0)
+        {
+          ACE_OS::snprintf (integer_expected, std::size (integer_expected), ACE_TEXT ("%+25.20ld|end"), -5L);
+          expect = integer_expected;
+          b += 4;
+        }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l16:"), 4) == 0)
+        {
+          ACE_OS::snprintf (integer_expected, std::size (integer_expected), ACE_TEXT ("%*.*lu/end"), 25, 20, ULONG_MAX);
+          expect = integer_expected;
+          b += 4;
+        }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l17:"), 4) == 0)
+        {
+          expect = ACE_TEXT ("-5/next/42");
+          b += 4;
+        }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l18:"), 4) == 0)
+        {
+          ACE_OS::snprintf (integer_expected, std::size (integer_expected), ACE_TEXT ("%lX/next/42"), ULONG_MAX);
+          expect = integer_expected;
+          b += 4;
+        }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l19:"), 4) == 0)
+        {
+          expect = ACE_TEXT ("-3/42/1099511627783/wide/17");
+          b += 4;
+        }
       else
         {
           ACE_ERROR ((LM_ERROR,
@@ -749,9 +819,9 @@ Log_Spec_Verify::result ()
                   this->fail_));
     }
 
-  if (this->tests_ != 21)
+  if (this->tests_ != 32)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Expected number of tests run is %d, not 21!\n"),
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Expected number of tests run is %d, not 32!\n"),
                   this->tests_));
       ++this->fail_;
     }
@@ -852,6 +922,18 @@ test_format_specs ()
   verifier.expected_handles (expected_handle, expected_invalid_handle);
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l7:%H"), handle));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l8:%H"), ACE_INVALID_HANDLE));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l9:%Ld"), LONG_MAX));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l10:%Lu"), ULONG_MAX));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l11:%Ld"), LONG_MIN));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l12:%Ld/%C/%d"), -5L, "next", 42));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l13:0x%Lx/%C/%d"), ULONG_MAX, "next", 42));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l14:%Lo/%C/%d"), ULONG_MAX, "next", 42));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l15:%+25.20Ld|%C"), -5L, "end"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l16:%*.*Lu/%C"), 25, 20, ULONG_MAX, "end"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l17:%Li/%C/%d"), -5L, "next", 42));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l18:%LX/%C/%d"), ULONG_MAX, "next", 42));
+  ACE_UINT64 const wide = (ACE_UINT64 {1} << 40) + 7;
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l19:%b/%B/%Q/%s/%d"), ssize_t {-3}, size_t {42}, wide, ACE_TEXT ("wide"), 17));
 
   ACE_LOG_MSG->msg_ostream (ace_file_stream::instance ()->output_file ());
   ACE_LOG_MSG->msg_callback (nullptr);

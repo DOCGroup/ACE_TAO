@@ -60,10 +60,10 @@ int agent_impl::handle_get (Pdu &pdu, UdpTarget &target)
 int agent_impl::get_response (Vb &vb)
 {
   // these objects represent the MIB II system group per RFC 1213
-   static Oid sysDescr("1.3.6.1.2.1.1.1.0"),
-   sysObjectID ("1.3.6.1.2.1.1.2.0"), sysUpTime ("1.3.6.1.2.1.1.3.0"),
-   sysContact ("1.3.6.1.2.1.1.4.0"), sysName ("1.3.6.1.2.1.1.5.0"),
-   sysLocation ("1.3.6.1.2.1.1.6.0"), sysServices ("1.3.6.1.2.1.1.7.0");
+  static Oid const sysDescr ("1.3.6.1.2.1.1.1.0"),
+    sysObjectID ("1.3.6.1.2.1.1.2.0"), sysUpTime ("1.3.6.1.2.1.1.3.0"),
+    sysContact ("1.3.6.1.2.1.1.4.0"), sysName ("1.3.6.1.2.1.1.5.0"),
+    sysLocation ("1.3.6.1.2.1.1.6.0"), sysServices ("1.3.6.1.2.1.1.7.0");
 
   Oid oid {};
   vb.get_oid (oid);
@@ -81,7 +81,7 @@ int agent_impl::get_response (Vb &vb)
   else if (oid == sysUpTime) {
     ACE_Time_Value tv {};
     agent_clock_.elapsed_time (tv);
-    TimeTicks tt(tv.msec());
+    TimeTicks tt(tv.msec ());
     vb.set_value (tt);
   }
   else if (oid == sysContact) {

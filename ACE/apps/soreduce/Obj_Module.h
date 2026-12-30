@@ -29,18 +29,18 @@ public:
   Sig_List & imports();
 
   // Returns the name of the object module.
-  ACE_CString &name();
+  ACE_CString const &name () const;
 
   // Add_source invokes GNU nm on the supplied file and parses the output to
   // build the list of imported and exported signatures.  When replacing GNU
   // nm to use a different tool, this method must be modified.  In the future
   // this could be a virtual to allow for specialization based on toolset.
-  void add_source (char const *, int = 0);
+  void add_source (char const *, bool = false);
 
   // Get the number of external references to this object module. At the end
   // of processing, if the number of external references is 0, the module is
   // not included in the final library.
-  int extref ();
+  int extref () const;
 
   /// Adds an external reference to this module.
   void add_extref ();

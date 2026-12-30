@@ -37,7 +37,7 @@ public:
 
   /// Return the created server request interceptor.  Only valid after
   /// post_init(), i.e. ORB_init(), has been called.
-  Echo_Server_Request_Interceptor * server_interceptor ();
+  Echo_Server_Request_Interceptor * server_interceptor () const;
 
 private:
   /// Pointer to the server request interceptor.  ORB is responsible

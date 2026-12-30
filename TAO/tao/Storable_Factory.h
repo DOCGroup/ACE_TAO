@@ -7,6 +7,7 @@
 #define TAO_STORABLE_FACTORY_H
 
 #include /**/ "ace/pre.h"
+#include <string>
 #include "ace/config-lite.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -31,7 +32,7 @@ namespace TAO
     /// @name Factory methods
     /// @{
 
-    virtual Storable_Base *create_stream(ACE_CString const & file,
+    virtual Storable_Base *create_stream (std::string const &file,
                                          char const *mode,
                                          bool use_backup =
                                          Storable_Base::use_backup_default) = 0;

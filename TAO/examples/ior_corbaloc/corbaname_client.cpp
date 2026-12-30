@@ -16,7 +16,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (argc < 2)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                            "Usage:\n  %s [corbaname URL]\n",
+                            ACE_TEXT ("Usage:\n  %s [corbaname URL]\n"),
                             argv [0]),
                            1);
         }
@@ -30,7 +30,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (factory.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "ERROR: Object reference <%s> is nil\n",
+                             ACE_TEXT ("ERROR: Object reference <%s> is nil\n"),
                              argv [1]),
                             -1);
         }
@@ -41,7 +41,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (ret_value != 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "The server has not been contacted. Error!!\n",
+                      ACE_TEXT ("The server has not been contacted. Error!!\n"),
                       0));
         }
 

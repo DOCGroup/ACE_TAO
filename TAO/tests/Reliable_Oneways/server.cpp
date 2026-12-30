@@ -39,9 +39,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Options options {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
-
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -70,10 +68,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::Oneway_Receiver_var oneway_receiver =
+      Test::Oneway_Receiver_var const oneway_receiver =
         Test::Oneway_Receiver::_narrow (object.in ());
 
-      CORBA::String_var ior =
+      CORBA::String_var const ior =
         orb->object_to_string (oneway_receiver.in ());
 
       // If the ior_output_file exists, output the ior to it

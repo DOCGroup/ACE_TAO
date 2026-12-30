@@ -19,7 +19,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       switch (c)
       {
       case 'r':
-        retryCount = ACE_OS::atoi(get_opts.opt_arg());
+        retryCount = ACE_OS::atoi(get_opts.opt_arg ());
         break;
       case 'o':
         ior_arg = get_opts.opt_arg();
@@ -42,8 +42,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     obj = poa->id_to_reference (oid.in ());
     {
       CORBA::String_var ior = orb->object_to_string (obj.in ());
-      ofstream iorFile(ACE_TEXT_ALWAYS_CHAR(ior_arg));
-      iorFile << ior.in() << endl;
+      ofstream ior_file(ACE_TEXT_ALWAYS_CHAR(ior_arg));
+      ior_file << ior.in() << endl;
     }
 
     cout << "IMR Test Manager activated (servers retry = " << retryCount << ")." << endl;
@@ -52,10 +52,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->run ();
 
-    poa->destroy(1, 1);
-    orb->destroy ();
-    return 0;
-  }
+      poa->destroy (true, true);
+      orb->destroy ();
+      return 0;
+    }
   catch (CORBA::Exception const &ex)
   {
     cerr << "Manager: " << ex << endl;

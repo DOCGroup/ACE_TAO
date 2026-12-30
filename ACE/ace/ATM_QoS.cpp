@@ -423,7 +423,7 @@ ACE_ATM_QoS::set_rate (ACE_HANDLE fd,
   ACE_UNUSED_ARG( fd );
   ACE_UNUSED_ARG( flags );
 #elif defined (ACE_HAS_FORE_ATM_XTI)
-  long optlen = 0;
+  long optlen {};
   qos_.buf = construct_options(fd,
                                rate,
                                flags,
@@ -465,7 +465,7 @@ ACE_ATM_QoS::construct_options (ACE_HANDLE fd,
       ACELIB_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Unable to allocate %d bytes for options\n"),
                          info.options),
-                        0);
+                        nullptr);
     }
 
   popt = (struct t_opthdr *) buf;

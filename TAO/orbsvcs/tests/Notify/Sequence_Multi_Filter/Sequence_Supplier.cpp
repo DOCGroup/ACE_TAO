@@ -74,6 +74,7 @@ class Supplier_Client : public Notify_Test_Client
 public:
   Supplier_Client& operator= (Supplier_Client const&) = delete;
   Supplier_Client& operator= (Supplier_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
@@ -121,7 +122,7 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 static void
 SendEvents (int id)
 {
-  static char const* types[] = { "good", "bad", "ugly" };
+  static constexpr char const* types[] = { "good", "bad", "ugly" };
   CosNotification::EventBatch events {};
 
   CosNotification::StructuredEvent event {};
@@ -148,11 +149,14 @@ SendEvents (int id)
     event.header.variable_header[0].value <<= static_cast<CORBA::Short> (id > num_batches / 2 ?
       -id : id);
 
-    if (z % 2 == 0) {
-      event.filterable_data[0].value <<= static_cast<CORBA::Long> (20);
-    } else {
-      event.filterable_data[0].value <<= static_cast<CORBA::Long> (10);
-    }
+      if (z % 2 == 0)
+        {
+          event.filterable_data[0].value <<= static_cast<CORBA::Long> (20);
+        }
+      else
+      {
+        event.filterable_data[0].value <<= static_cast<CORBA::Long> (10);
+      }
 
       event.filterable_data[1].value <<= z;
 
@@ -206,8 +210,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       sig_impl.reset( new sig_i(orb));
       sig_var sig = sig_impl->_this ();
 
-      CORBA::String_var ior =
-        orb->object_to_string (sig.in ());
+      CORBA::String_var ior = orb->object_to_string (sig.in ());
 
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != 0)
@@ -216,7 +219,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
           ACE_ERROR_RETURN ((LM_ERROR,
-          "Cannot open output file %s for "
+          ACE_TEXT ("Cannot open output file %s for ")
           "writing IOR: %C",
           ior_output_file,
           ior.in ()),
@@ -224,8 +227,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      CosNotifyChannelAdmin::SupplierAdmin_var admin =
-        create_supplieradmin (ec.in ());
+      CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
       if (!CORBA::is_nil (admin.in ()))
       {
         create_suppliers (admin.in (), client.root_poa ());

@@ -44,7 +44,7 @@ namespace ACE
     }
 
     void
-    Monitor_Query::query ()
+    Monitor_Query::query () const
     {
       if (this->monitor_ == nullptr)
         {
@@ -52,7 +52,7 @@ namespace ACE
           return;
         }
 
-      Monitor_Base::CONSTRAINTS& list = this->monitor_->constraints ();
+      Monitor_Base::CONSTRAINTS const& list = this->monitor_->constraints ();
 
       for (Monitor_Base::CONSTRAINT_ITERATOR i (list.begin ());
            i != list.end ();

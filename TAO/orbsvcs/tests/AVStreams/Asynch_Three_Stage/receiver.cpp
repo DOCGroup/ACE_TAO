@@ -158,9 +158,7 @@ Receiver::parse_args (int argc, ACE_TCHAR *argv[])
           this->receiver_name_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         default:
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Usage: receiver -f filename"),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Usage: receiver -f filename"), -1);
         }
     }
 
@@ -168,7 +166,7 @@ Receiver::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 ACE_TString
-Receiver::output_file_name ()
+Receiver::output_file_name () const
 {
   return this->output_file_name_;
 }
@@ -179,8 +177,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB first.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var obj
         = orb->resolve_initial_references ("RootPOA");

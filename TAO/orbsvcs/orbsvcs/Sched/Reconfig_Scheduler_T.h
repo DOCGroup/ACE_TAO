@@ -68,9 +68,9 @@ public:
   /// caller or called handle.
   using DEPENDENCY_SET_MAP_ITERATOR = typename DEPENDENCY_SET_MAP::ITERATOR;
 
-  TAO_Reconfig_Scheduler (int enforce_schedule_stability = 0,
-                          CORBA::Double const & critical_utilization_threshold = 1.0,
-                          CORBA::Double const & noncritical_utilization_threshold = 1.1);
+  TAO_Reconfig_Scheduler (bool enforce_schedule_stability = false,
+                                   CORBA::Double const & critical_utilization_threshold = 1.0,
+                                   CORBA::Double const & noncritical_utilization_threshold = 1.1);
 
   /// Constructor. Initialize the scheduler from POD_Config_Info, POD_RT_Info,
   /// and POD_Dependency arrays, plus schedule stability flags.
@@ -81,7 +81,7 @@ public:
                           int dependency_count,
                           ACE_Scheduler_Factory::POD_Dependency_Info dependency_info[],
                           u_long stability_flags,
-                          int enforce_schedule_stability = 0,
+                          bool enforce_schedule_stability = false,
                           CORBA::Double const & critical_utilization_threshold = 1.0,
                           CORBA::Double const & noncritical_utilization_threshold = 1.1);
 
@@ -549,7 +549,7 @@ protected:
    * matters, it will simply return a default value if nothing
    * has been generated.
    */
-  int enforce_schedule_stability_;
+  bool enforce_schedule_stability_;
 
   /// The number of dependencies in the dependency lists of all RT_Infos.
   /// This is used when traversing the dependency graph.

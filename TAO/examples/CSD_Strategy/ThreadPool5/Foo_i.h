@@ -66,9 +66,9 @@ class Foo_i : public virtual POA_Foo
 
     void done () override;
 
-    void active (bool flag);
+    void active (bool const flag);
 
-    bool active ();
+    bool active () const;
 
   private:
     using AtomicLong = ACE_Atomic_Op <TAO_SYNCH_MUTEX, CORBA::Long>;

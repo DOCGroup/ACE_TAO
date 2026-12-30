@@ -39,15 +39,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_OS::printf( "ATM_Client: Connecting to ...\n" );
   for ( int i = 0; i < num_leaves; ++i )
-  {
-    hosts[ i ].set( argv[ i*2 + 4 ],
-                    ( argv[ i*2 + 5 ] != nullptr )
-                      ? ACE_OS::atoi( argv[ i*2 + 5 ]) : ACE_ATM_Addr::DEFAULT_SELECTOR );
-    ACE_OS::printf( "ATM_Client: leaf: %s (%s), sel: %d\n",
-                    argv[ i*2 + 4 ],
-                    hosts[ i ].addr_to_string(),
-                    hosts[ i ].get_selector());
-  }
+    {
+      hosts[ i ].set( argv[ i*2 + 4 ],
+                      ( argv[ i*2 + 5 ] != nullptr )
+                        ? ACE_OS::atoi( argv[ i*2 + 5 ]) : ACE_ATM_Addr::DEFAULT_SELECTOR );
+      ACE_OS::printf( "ATM_Client: leaf: %s (%s), sel: %d\n",
+                      argv[ i*2 + 4 ],
+                      hosts[ i ].addr_to_string(),
+                      hosts[ i ].get_selector());
+    }
 
   // The timeout really gets ignored since FORE's drivers don't work when
   //  ioctl or fcntl calls are made on the transport id/file descriptor
@@ -111,8 +111,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               1);
         }
 
-      ACE_DEBUG ((LM_DEBUG,
-                    "ATM_Client: starting timed connection\n"));
+          ACE_DEBUG ((LM_DEBUG,
+                      "ATM_Client: starting timed connection\n"));
 
           // Check if non-blocking connection is in progress, and wait up
           // to timeout seconds for it to complete.
@@ -131,8 +131,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "ATM_Client: connected to %s\n",
-                      hosts[ 0 ].addr_to_string()));
+                          "ATM_Client: connected to %s\n",
+                          hosts[ 0 ].addr_to_string()));
         }
     }
   } else {
@@ -164,16 +164,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for ( ;; ) {
     total = 0;
 
-    timer.start_incr();
+      timer.start_incr();
 
     for ( ;; ) {
       s_bytes = atm_stream.send_n( buf, BUFSIZ, 0 );
       if ( s_bytes == -1 )
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "%p\n",
-                             "send_n"),
-                             1);
+                                 "%p\n",
+                                 "send_n"),
+                                1);
         }
 
       total += s_bytes;
@@ -191,10 +191,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     actual_rate = ( double )xmit * ( double )8 / real_time;
 
     ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) bytes = %d, usec = %f, rate = %0.00f Mbps\n"),
-                xmit,
-                real_time,
-                actual_rate < 0 ? 0 : actual_rate ));
+                  ACE_TEXT ("(%t) bytes = %d, usec = %f, rate = %0.00f Mbps\n"),
+                  xmit,
+                  real_time,
+                  actual_rate < 0 ? 0 : actual_rate ));
   }
 
   // Explicitly close the connection.
