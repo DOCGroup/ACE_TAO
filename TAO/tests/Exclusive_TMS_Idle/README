@@ -1,0 +1,15 @@
+/**
+
+@page Exclusive_TMS_Idle Test README File
+
+  Checks that TAO_Exclusive_TMS returns a transport to the cache
+exactly once per request. With asynchronous requests the send and the
+reply finish in different threads, the transport may only be returned
+after both have finished, independent of the order in which they do.
+
+  To run the test use the run_test.pl script:
+
+$ ./run_test.pl
+
+  the script returns 0 if the test was successful.
+*/

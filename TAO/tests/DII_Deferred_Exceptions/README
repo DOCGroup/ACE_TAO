@@ -1,0 +1,25 @@
+/**
+
+@page DII Deferred Exceptions Test README File
+
+  The goals of writing this test are:
+
+- Test that get_response() of a deferred DII request reports the
+  exception of the request instead of waiting forever:
+  - a user exception listed in the exception list of the request
+    is reported as CORBA::UnknownUserException
+  - a user exception not listed in the exception list is reported
+    as CORBA::UNKNOWN
+  - an expired relative roundtrip timeout is reported as
+    CORBA::TIMEOUT
+- Test that a deferred request failing before it is sent, f.i. to an
+  unreachable endpoint, doesn't leak its reply dispatcher
+
+  To run the test use the run_test.pl script:
+
+$ ./run_test.pl
+
+  the script returns 0 if the test was successful.
+
+  In case of a regression the client hangs in get_response().
+*/
