@@ -244,8 +244,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                         Options::DEBUGGING);
           break;
         case 'P': // Use a different connection config filename.
-          ACE_OS::strsncpy (this->connection_config_file_,
-                           get_opt.opt_arg (), std::size (this->connection_config_file_));
+          ACE_OS::strsncpy (this->connection_config_file_, get_opt.opt_arg (), std::size (this->connection_config_file_));
           break;
         case 'q': // Use a different socket queue size.
           this->socket_queue_size_ = ACE_OS::atoi (get_opt.opt_arg ());
