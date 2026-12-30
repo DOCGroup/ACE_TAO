@@ -8,10 +8,64 @@
 #include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/Malloc_T.h"
+#include "ace/Free_List.h"
 #include "ace/High_Res_Timer.h"
 
 #include "ace/Synch_Traits.h"
 #include "ace/Null_Mutex.h"
+
+namespace
+{
+  unsigned destroyed_nodes {};
+
+  class Free_List_Node
+  {
+  public:
+    ~Free_List_Node () { ++destroyed_nodes; }
+    void set_next (Free_List_Node *next) { this->next_ = next; }
+    Free_List_Node *get_next () const { return this->next_; }
+
+  private:
+    Free_List_Node *next_ {};
+  };
+
+  void test_free_list_ownership ()
+  {
+    using Free_List = ACE_Locked_Free_List<Free_List_Node, ACE_Null_Mutex>;
+
+    destroyed_nodes = 0;
+    {
+      Free_List owning (ACE_FREE_LIST_WITH_POOL, 0, 0, 1, 0);
+      Free_List_Node * const retained = new Free_List_Node;
+      owning.add (retained);
+      owning.add (new Free_List_Node);
+      ACE_TEST_ASSERT (owning.size () == 1);
+      ACE_TEST_ASSERT (destroyed_nodes == 1);
+      ACE_TEST_ASSERT (owning.remove () == retained);
+      owning.add (retained);
+    }
+    ACE_TEST_ASSERT (destroyed_nodes == 2);
+
+    destroyed_nodes = 0;
+    {
+      Free_List_Node first;
+      Free_List_Node second;
+      {
+        Free_List pure (ACE_PURE_FREE_LIST, 0, 0, 1, 0);
+        pure.add (&first);
+        pure.add (&second);
+        ACE_TEST_ASSERT (pure.size () == 2);
+        ACE_TEST_ASSERT (destroyed_nodes == 0);
+        ACE_TEST_ASSERT (pure.remove () == &second);
+        ACE_TEST_ASSERT (pure.remove () == &first);
+        ACE_TEST_ASSERT (pure.remove () == nullptr);
+        pure.add (&first);
+      }
+      ACE_TEST_ASSERT (destroyed_nodes == 0);
+    }
+    ACE_TEST_ASSERT (destroyed_nodes == 2);
+  }
+}
 
 using DYNAMIC_ALLOCATOR = ACE_Dynamic_Cached_Allocator<ACE_MT_SYNCH::NULL_MUTEX>;
 
@@ -115,6 +169,8 @@ int
 run_main (int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Cached_Allocator_Test"));
+
+  test_free_list_ownership ();
 
   size_t chunk_size {};
   size_t n_chunks {};
