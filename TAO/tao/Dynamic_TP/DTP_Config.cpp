@@ -170,6 +170,12 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
         }
     }
 
+  if (name == nullptr || *name == ACE_TEXT ('\0'))
+    {
+      this->report_option_value_error (ACE_TEXT ("-DTPName"), ACE_TEXT ("<missing or empty>"));
+      return -1;
+    }
+
   if ((entry.max_threads_ != -1 && entry.max_threads_ < entry.init_threads_) ||
       (entry.min_threads_ > entry.init_threads_))
     {

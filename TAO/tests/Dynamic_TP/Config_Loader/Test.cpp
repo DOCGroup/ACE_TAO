@@ -22,6 +22,15 @@ show_tp_config (std::string const &name, TAO_DTP_Definition const &entry)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  TAO_DTP_Config config;
+  ACE_TCHAR name_option[] = ACE_TEXT ("-DTPName");
+  ACE_TCHAR empty_name[] = ACE_TEXT ("");
+  ACE_TCHAR *empty_name_args[] = {name_option, empty_name, nullptr};
+  if (config.init (0, nullptr) != -1 || config.init (2, empty_name_args) != -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Missing or empty DTP configuration name was accepted\n")), 1);
+    }
+
   ACE_Service_Config::open (argc, argv);
 
   ACE_Service_Gestalt * const current = ACE_Service_Config::current ();

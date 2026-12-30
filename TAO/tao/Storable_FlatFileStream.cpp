@@ -126,7 +126,7 @@ TAO::Storable_FlatFileStream::Storable_FlatFileStream (std::string const &file,
   , filelock_ ()
   , fl_ (nullptr)
   , file_(file)
-  , mode_(mode)
+  , mode_ (mode != nullptr ? mode : "")
 {
   // filelock_ will be completely initialized in call to init ().
   filelock_.handle_ = ACE_INVALID_HANDLE;
