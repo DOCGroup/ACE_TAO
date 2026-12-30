@@ -4,6 +4,7 @@
 #include "ManagerC.h"
 
 #include "tao/Profile.h"
+#include "tao/SystemException.h"
 #include "tao/Stub.h"
 #include "tao/ORB_Core.h"
 #include "tao/PortableServer/Root_POA.h"
@@ -192,7 +193,10 @@ TestServer::TestServer (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[])
 , root_(PortableServer::POA::_nil())
 , mgr_(PortableServer::POAManager::_nil())
 {
-  parseCommands (argc, argv);
+  if (this->parseCommands (argc, argv) == -1)
+    {
+      throw CORBA::BAD_PARAM ();
+    }
 
   verifyEnvironment();
 
@@ -216,7 +220,11 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
     switch (c)
     {
     case 'w':
-      expectedDir_ = normalizePath(ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg()));
+      expectedDir_ = normalizePath (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
+      if (expectedDir_.empty ())
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Invalid -w directory: %s\n"), get_opts.opt_arg ()), -1);
+        }
       break;
 
     case 'e':

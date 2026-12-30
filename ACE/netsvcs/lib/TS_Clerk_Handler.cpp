@@ -490,7 +490,10 @@ ACE_TS_Clerk_Processor::init (int argc, ACE_TCHAR *argv[])
   ACE_TRACE ("ACE_TS_Clerk_Processor::init");
   // Use the options hook to parse the command line arguments and set
   // options.
-  this->parse_args (argc, argv);
+  if (this->parse_args (argc, argv) == -1)
+    {
+      return -1;
+    }
 
   this->alloc ();
 
@@ -618,6 +621,10 @@ ACE_TS_Clerk_Processor::parse_args (int argc, ACE_TCHAR *argv[])
           break;
         case 'p':
           // Get the poolname
+          if (ACE_OS::strlen (get_opt.opt_arg ()) >= std::size (this->poolname_))
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("-p pool name is too long\n")), -1);
+            }
           ACE_OS::strsncpy (this->poolname_, get_opt.opt_arg (), std::size (this->poolname_));
           break;
         case 'b':

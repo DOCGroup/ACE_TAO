@@ -276,7 +276,7 @@ Filter::put (ACE_Message_Block *mb,
     }
   else
     {
-      char buf[BUFSIZ];
+      char buf[BUFSIZ + 1];
 
       // Stash a copy of the buffer away.
       size_t const copied = (std::min) (mb->length (), std::size (buf) - 1);

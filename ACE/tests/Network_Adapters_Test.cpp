@@ -989,6 +989,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'b':     // ip-address of the interface to bind to
+          if (ACE_OS::strlen (ACE_TEXT_ALWAYS_CHAR (get_opt.optarg)) >= std::size (local_ip_to_bind))
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("-b address is too long\n")), -1);
+            }
           ACE_OS::strsncpy (local_ip_to_bind, ACE_TEXT_ALWAYS_CHAR (get_opt.optarg), std::size (local_ip_to_bind));
 
           if (!ACE_OS::strlen (local_ip_to_bind) ||
