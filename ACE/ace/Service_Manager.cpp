@@ -58,7 +58,7 @@ ACE_Service_Manager::open (ACE_INET_Addr const &sia)
   ACE_TRACE ("ACE_Service_Manager::open");
 
   // Reuse the listening address, even if it's already in use!
-  if (this->acceptor_.open (sia, 1) == -1)
+  if (this->acceptor_.open (sia, true) == -1)
     {
       return -1;
     }
@@ -159,11 +159,10 @@ ACE_Service_Manager::fini ()
     {
       retv =
         ACE_Reactor::instance ()->remove_handler (
-          this,
-          ACE_Event_Handler::ACCEPT_MASK | ACE_Event_Handler::DONT_CALL);
+      this,
+      ACE_Event_Handler::ACCEPT_MASK | ACE_Event_Handler::DONT_CALL);
 
-      this->handle_close (ACE_INVALID_HANDLE,
-                          ACE_Event_Handler::NULL_MASK);
+      this->handle_close (ACE_INVALID_HANDLE, ACE_Event_Handler::NULL_MASK);
     }
 
   return retv;
@@ -212,7 +211,7 @@ ACE_Service_Manager::list_services ()
       if (this->debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("len = %d, info = %s%s"),
+                      ACE_TEXT ("len = %b, info = %s%s"),
                       len,
                       buf,
                       buf[len - 1] == '\n' ? ACE_TEXT ("") : ACE_TEXT ("\n")));

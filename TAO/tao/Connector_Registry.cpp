@@ -67,11 +67,11 @@ TAO_Connector_Registry::open (TAO_ORB_Core *orb_core)
          if (connector->open (orb_core) != 0)
            {
              TAOLIB_ERROR_RETURN ((LM_ERROR,
-                                ACE_TEXT ("TAO (%P|%t) - TAO_Connector_Registry")
-                                ACE_TEXT ("::open: unable to open connector for ")
-                                ACE_TEXT ("<%C>.\n"),
-                                (*factory)->protocol_name ().c_str ()),
-                               -1);
+                                    ACE_TEXT ("TAO (%P|%t) - TAO_Connector_Registry")
+                                    ACE_TEXT ("::open: unable to open connector for ")
+                                    ACE_TEXT ("<%C>.\n"),
+                                    (*factory)->protocol_name ().c_str ()),
+                                   -1);
            }
 
          this->connectors_[this->size_++] = connector.release ();
@@ -129,8 +129,7 @@ TAO_Connector_Registry::make_mprofile (char const *ior,
       if (*connector)
         {
           int const mp_result =
-            (*connector)->make_mprofile (ior,
-                                         mprofile);
+            (*connector)->make_mprofile (ior, mprofile);
 
           if (mp_result == 0)
             {
@@ -138,12 +137,10 @@ TAO_Connector_Registry::make_mprofile (char const *ior,
             }
         }
       else
-        // Failure: Null pointer to connector in connector registry.
-        throw ::CORBA::INV_OBJREF (
-          CORBA::SystemException::_tao_minor_code (
-            0,
-            EINVAL),
-          CORBA::COMPLETED_NO);
+        {
+          // Failure: Null pointer to connector in connector registry.
+          throw ::CORBA::INV_OBJREF (CORBA::SystemException::_tao_minor_code (0, EINVAL), CORBA::COMPLETED_NO);
+        }
     }
 
   // Failure: None of the connectors were able to parse the URL style

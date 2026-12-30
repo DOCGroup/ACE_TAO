@@ -80,7 +80,7 @@ ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::dump () const
   ACE_TRACE ("ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("svc_handler_ = %x"), this->svc_handler_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("svc_handler_ = %@"), this->svc_handler_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\ntimer_id_ = %d"), this->timer_id_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -533,12 +533,16 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_n
         {
           result = -1;
           if (failed_svc_handlers != nullptr)
-            // Mark this entry as having failed.
-            failed_svc_handlers[i] = 1;
+            {
+              // Mark this entry as having failed.
+              failed_svc_handlers[i] = 1;
+            }
         }
       else if (failed_svc_handlers != nullptr)
-        // Mark this entry as having succeeded.
-        failed_svc_handlers[i] = 0;
+        {
+          // Mark this entry as having succeeded.
+          failed_svc_handlers[i] = 0;
+        }
     }
 
   return result;
@@ -597,7 +601,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::nonblocking_connect
 
   ACE_HANDLE handle = sh->get_handle ();
   long timer_id = -1;
-  ACE_Time_Value *tv {};
+  ACE_Time_Value const *tv {};
   NBCH *nbch {};
 
   ACE_NEW_RETURN (nbch,
@@ -710,7 +714,9 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::initialize_svc_handler
         }
       else // do the svc handler close below...
 #endif /* ACE_WIN32 */
-        svc_handler->close (NORMAL_CLOSE_OPERATION);
+        {
+          svc_handler->close (NORMAL_CLOSE_OPERATION);
+        }
     }
 }
 

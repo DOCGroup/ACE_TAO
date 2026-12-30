@@ -85,7 +85,8 @@ Notify_Sequence_Push_Consumer::push_structured_events (
   if (events.length () != static_cast<size_t> (BATCH_SIZE))
     {
       ACE_ERROR ((LM_ERROR,
-                  "Error : Unexpected batch size %u/%u\n", events.length(),
+                  "Error : Unexpected batch size %u/%u\n",
+                  events.length (),
                   BATCH_SIZE));
       this->client_.consumer_done (this);
     }
@@ -98,15 +99,15 @@ Notify_Sequence_Push_Consumer::push_structured_events (
 
   ACE_DEBUG ((LM_DEBUG, "{%d-%d}\n", id1, id2));
 
-  if (count_ == 1)
-  {
+  if (this->count_ == 1)
+    {
     // We sleep long enough after the first batch to ensure that
     // the supplier has time to send all the events. This will allow
     // the notify service to discard all but one batch.
       ACE_OS::sleep (FIRST_SLEEP_SECS);
 
-    first_ = id1;
-  }
+      this->first_ = id1;
+    }
 
   // Validate the batch is ordered
   for (CORBA::Long i = 1; i < BATCH_SIZE; ++i)
@@ -123,27 +124,27 @@ Notify_Sequence_Push_Consumer::push_structured_events (
 
   CORBA::Long expected {};
 
-  if (discard_policy_ == CosNotification::PriorityOrder)
-  {
-    expected = sent_ - BATCH_SIZE + 1; // e.g. 37, 38, 39, 40
-  }
+  if (this->discard_policy_ == CosNotification::PriorityOrder)
+    {
+      expected = this->sent_ - BATCH_SIZE + 1; // e.g. 37, 38, 39, 40
+    }
   else if (discard_policy_ == CosNotification::FifoOrder)
-  {
-    expected = sent_ - BATCH_SIZE + 1; // e.g. 37, 38, 39, 40
-  }
+    {
+      expected = this->sent_ - BATCH_SIZE + 1; // e.g. 37, 38, 39, 40
+    }
   else
-  {
-    ACE_ASSERT(discard_policy_ == CosNotification::LifoOrder);
-    expected = BATCH_SIZE + 1; // e.g. 5, 6, 7, 8
-  }
+    {
+      ACE_ASSERT (this->discard_policy_ == CosNotification::LifoOrder);
+      expected = BATCH_SIZE + 1; // e.g. 5, 6, 7, 8
+    }
 
   // On some slower platforms, the discard policy may be applied before the first
   // batch is sent. In that case we may only get a single batch.
   // On other platforms we may get two batches, but the first batch
   // may or may not conform to the discard policy.
 
-  if (count_ == 1 && id1 != expected && discard_policy_ != CosNotification::LifoOrder)
-  {
+  if (this->count_ == 1 && id1 != expected && this->discard_policy_ != CosNotification::LifoOrder)
+    {
       // We expect to get another batch with the correct one.
     }
   else
@@ -151,7 +152,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
     this->client_.consumer_done (this);
   }
 
-  if (count_ > 2)
+  if (this->count_ > 2)
   {
     ACE_ERROR ((LM_ERROR, "Error : Too many batches received.\n"));
   }

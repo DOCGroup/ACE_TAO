@@ -131,7 +131,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
           if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                                ior_output_file),
                               1);
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
@@ -147,7 +147,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                ACE_Thread_Manager::instance ());
 
 
-      if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, 1) == -1)
+      if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, true) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating server task\n"));
         }

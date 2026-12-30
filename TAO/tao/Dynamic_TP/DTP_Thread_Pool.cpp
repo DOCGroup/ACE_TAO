@@ -144,9 +144,9 @@ TAO_DTP_Thread_Pool_Threads::run (TAO_ORB_Core &orb_core)
       if (TAO_debug_level > 7)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - DTP Pool %d ")
+                      ACE_TEXT ("TAO (%P|%t) - DTP Pool %u ")
                       ACE_TEXT ("run: above_min = %d, timeout = %d\n"),
-                      this->pool_.id(), this->pool_.above_minimum(), timeout));
+                      static_cast<unsigned int> (this->pool_.id ()), this->pool_.above_minimum (), timeout));
         }
       if (timeout && this->pool_.remove_active (false))
         {
@@ -163,9 +163,9 @@ TAO_DTP_Thread_Pool_Threads::run (TAO_ORB_Core &orb_core)
   if (TAO_debug_level > 7)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - DTP Pool %d ")
-                  ACE_TEXT ("Terminating worker, remaining pool thread count = %d\n"),
-                  this->pool_.id (),
+                  ACE_TEXT ("TAO (%P|%t) - DTP Pool %u ")
+                  ACE_TEXT ("Terminating worker, remaining pool thread count = %B\n"),
+                  static_cast<unsigned int> (this->pool_.id ()),
                   this->thr_count () - 1));
     }
 
@@ -227,7 +227,7 @@ TAO_DTP_Thread_Pool::create_initial_threads ()
     {
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) DTP_Thread_Pool::create_initial_threads ")
-                  ACE_TEXT ("Creating %d threads\n"),
+                  ACE_TEXT ("Creating %B threads\n"),
                   count));
     }
 
@@ -247,10 +247,11 @@ TAO_DTP_Thread_Pool::new_dynamic_thread ()
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                     ACE_TEXT ("TAO (%P|%t) DTP Pool %d new_dynamic_thread, ")
-                     ACE_TEXT ("max = %d, current = %d\n"),
-                     this->id_, this->definition_.max_threads_,
-                     (int)this->threads_.thr_count ()));
+                     ACE_TEXT ("TAO (%P|%t) DTP Pool %u new_dynamic_thread, ")
+                     ACE_TEXT ("max = %d, current = %B\n"),
+                     static_cast<unsigned int> (this->id_),
+                     this->definition_.max_threads_,
+                     this->threads_.thr_count ()));
     }
 
   if (this->manager_.orb_core ().has_shutdown () || this->shutdown_ ||
@@ -271,10 +272,10 @@ TAO_DTP_Thread_Pool::new_dynamic_thread ()
       if (TAO_debug_level > 7)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) DTP Pool %d new_dynamic_thread, ")
-                      ACE_TEXT ("count = %d, creating new thread\n"),
-                      this->id_,
-                      this->active_count_));
+                    ACE_TEXT ("TAO (%P|%t) DTP Pool %u new_dynamic_thread, ")
+                    ACE_TEXT ("count = %u, creating new thread\n"),
+                    static_cast<unsigned int> (this->id_),
+                    static_cast<unsigned int> (this->active_count_)));
         }
 
       if (this->create_threads_i (1))
@@ -481,9 +482,9 @@ TAO_DTP_Thread_Pool_Manager::destroy_threadpool (CORBA::ULong threadpool)
 
     // If the thread pool is not found in our map.
     if (result != 0)
-      {
-        return; //throw RTCORBA::RTORB::InvalidThreadpool ();
-      }
+    {
+      return; //throw RTCORBA::RTORB::InvalidThreadpool ();
+    }
   }
 
   // Mark the thread pool that we are shutting down.

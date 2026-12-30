@@ -25,7 +25,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("usage: %s -k <ior>\n"),
-                           argv [0]), -1);
+                             argv [0]), -1);
       }
   // Indicates successful parsing of the command line
   return 0;
@@ -112,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int const pre_call_connections = orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
       // A method to kickstart callbacks from the server
-      CORBA::Long r = server->test_method (1);
+      CORBA::Long r = server->test_method (true);
 
       if (r != 0)
         {

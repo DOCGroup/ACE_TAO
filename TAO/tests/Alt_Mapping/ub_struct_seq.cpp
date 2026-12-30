@@ -84,7 +84,7 @@ Test_Unbounded_Struct_Sequence::run_sii_test (
 }
 
 CORBA::Boolean
-Test_Unbounded_Struct_Sequence::check_validity ()
+Test_Unbounded_Struct_Sequence::check_validity () const
 {
   return (this->compare (this->in_, this->inout_)
           && this->compare (this->in_, this->out_)
@@ -92,7 +92,7 @@ Test_Unbounded_Struct_Sequence::check_validity ()
 }
 
 void
-Test_Unbounded_Struct_Sequence::print_values ()
+Test_Unbounded_Struct_Sequence::print_values () const
 {
   ACE_DEBUG ((LM_DEBUG,
               "*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*\n"
@@ -115,7 +115,7 @@ Test_Unbounded_Struct_Sequence::print_values ()
 CORBA::Boolean
 Test_Unbounded_Struct_Sequence::compare (
   Alt_Mapping::StructSeq const &s1,
-  Alt_Mapping::StructSeq const &s2)
+  Alt_Mapping::StructSeq const &s2) const
 {
   ACE_CDR::ULong s1v = s1.capacity ();
   ACE_CDR::ULong s2v = s2.capacity ();
@@ -154,12 +154,11 @@ Test_Unbounded_Struct_Sequence::compare (
 }
 
 void
-Test_Unbounded_Struct_Sequence::print_sequence (
-  Alt_Mapping::StructSeq const &s)
+Test_Unbounded_Struct_Sequence::print_sequence (Alt_Mapping::StructSeq const &s) const
 {
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %B\n"
+              "length = %B\n",
               s.capacity (),
               s.size ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));

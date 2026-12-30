@@ -6,7 +6,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Hash_LogStore::TAO_Hash_LogStore (TAO_LogMgr_i * logmgr_i)
-  : next_id_ (0),
+  : next_id_ {},
     logmgr_i_ (logmgr_i)
 {
 }

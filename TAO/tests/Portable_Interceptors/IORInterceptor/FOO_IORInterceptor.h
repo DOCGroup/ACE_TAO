@@ -38,7 +38,7 @@ class FOO_IORInterceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  FOO_IORInterceptor (IOP::Codec_ptr codec);
+  explicit FOO_IORInterceptor (IOP::Codec_ptr codec);
   FOO_IORInterceptor (FOO_IORInterceptor const &) = delete;
   FOO_IORInterceptor (FOO_IORInterceptor &&) = delete;
   FOO_IORInterceptor &operator= (FOO_IORInterceptor const &) = delete;

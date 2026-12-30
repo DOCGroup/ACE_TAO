@@ -85,7 +85,6 @@ Server_i::write_iors_to_file (char const *first_ior,
   int result = ACE_OS::fprintf (output_file_1.get (),
                                 "%s",
                                 first_ior);
-
   if (result <= 0
       || static_cast<size_t> (result) != std::strlen (first_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -97,7 +96,6 @@ Server_i::write_iors_to_file (char const *first_ior,
   result = ACE_OS::fprintf (output_file_2.get (),
                             "%s",
                             second_ior);
-
   if (result <= 0
       || static_cast<size_t> (result) != std::strlen (second_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -117,7 +115,7 @@ Server_i::init (int argc, ACE_TCHAR **argv)
       // Initialize the ORB.
       orb_ = CORBA::ORB_init (argc, argv);
 
-      int const result = parse_args (argc, argv);
+      int const result = this->parse_args (argc, argv);
       if (result != 0)
       {
         return result;
@@ -188,9 +186,7 @@ Server_i::create_poa (char const *name,
       // policies_. myPOA will use SERVANT_ACTIVATOR or
       // SERVANT_LOCATOR depending upon the servant retention policy
       // being RETAIN or NONRETAIN respectively.
-      my_poa = root_poa_->create_POA (name,
-                                      poa_manager_.in (),
-                                      policies_);
+      my_poa = root_poa_->create_POA (name, poa_manager_.in (), policies_);
 
       // Destroy the policy objects as they have been passed to
       // create_POA and no longer needed.
@@ -246,8 +242,7 @@ Server_i::create_activator (PortableServer::POA_var first_poa)
         servant_activator_impl_->create_dll_object_id ("Generic_Servant",
                                                        "create_test_i");
 
-      first_test_ = first_poa->create_reference_with_id (first_test_oid.in (),
-                                                        "IDL:test:1.0");
+      this->first_test_ = first_poa->create_reference_with_id (first_test_oid.in (), "IDL:test:1.0");
     }
   catch (CORBA::Exception const &ex)
     {
@@ -291,7 +286,7 @@ Server_i::create_locator (PortableServer::POA_var second_poa)
         servant_locator_impl_->create_dll_object_id
         ("Generic_Servant",
          "create_test_i");
-      second_test_ = second_poa->create_reference_with_id
+      this->second_test_ = second_poa->create_reference_with_id
         (second_test_oid.in (),
          "IDL:test:1.0");
     }

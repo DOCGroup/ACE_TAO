@@ -33,11 +33,11 @@ public:
 
   int getData () const { return data_; }
 
-  void setData (int val) { data_ = val; }
+  void setData (int const val) { data_ = val; }
 
   static int numOfActiveObjects () { return count_; }
 
- private:
+private:
   int data_ {};
   static int count_;
 };

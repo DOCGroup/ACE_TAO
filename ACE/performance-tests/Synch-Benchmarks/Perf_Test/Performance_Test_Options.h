@@ -33,63 +33,63 @@ public:
   void   stop_timer ();
 
   void   thr_count (size_t count);
-  size_t thr_count ();
+  size_t thr_count () const;
 
   void   pipe_addr (ACE_TCHAR pipe[]);
-  ACE_TCHAR *pipe_addr ();
+  ACE_TCHAR *pipe_addr () const;
 
   void   mapped_file (ACE_TCHAR filename[]);
-  ACE_TCHAR *mapped_file ();
+  ACE_TCHAR *mapped_file () const;
 
   void   service_entry (ACE_TCHAR *service_entry);
-  ACE_TCHAR *service_entry ();
+  ACE_TCHAR *service_entry () const;
 
   void   sleep_time (size_t count);
-  size_t sleep_time ();
+  size_t sleep_time () const;
 
   void   logical_connections (size_t count);
-  size_t logical_connections ();
+  size_t logical_connections () const;
 
   void   physical_connections (size_t count);
-  size_t physical_connections ();
+  size_t physical_connections () const;
 
   void   consecutive_ports (size_t count);
-  size_t consecutive_ports ();
+  size_t consecutive_ports () const;
 
   void   initial_queue_length (size_t length);
-  size_t initial_queue_length ();
+  size_t initial_queue_length () const;
 
   void   high_water_mark (size_t size);
-  size_t high_water_mark ();
+  size_t high_water_mark () const;
 
   void   low_water_mark (size_t size);
-  size_t low_water_mark ();
+  size_t low_water_mark () const;
 
   void   msg_size (size_t size);
-  size_t msg_size ();
+  size_t msg_size () const;
 
   void   iterations (size_t n);
-  size_t iterations ();
+  size_t iterations () const;
 
   void   n_lwps (size_t n);
-  size_t n_lwps ();
+  size_t n_lwps () const;
 
   void   t_flags (long flag);
-  long   t_flags ();
+  long   t_flags () const;
 
-  size_t count ();
+  size_t count () const;
 
-  int    debug ();
-  int    verbose ();
-  int    do_checksum ();
-  int    do_generate ();
-  int    do_ack ();
-  int    do_delete ();
-  int    do_eager_exit ();
-  int    do_print_summary ();
-  int    do_udp ();
-  int    do_xdr ();
-  int    do_zero_copy ();
+  bool debug () const;
+  bool verbose () const;
+  bool do_checksum () const;
+  bool do_generate () const;
+  bool do_ack () const;
+  bool do_delete () const;
+  bool do_eager_exit () const;
+  bool do_print_summary () const;
+  bool do_udp () const;
+  bool do_xdr () const;
+  bool do_zero_copy () const;
   void   print_results ();
 
   ACE_Atomic_Op<ACE_Thread_Mutex, size_t> msg_count;        // Keep track of number of messages atomically.

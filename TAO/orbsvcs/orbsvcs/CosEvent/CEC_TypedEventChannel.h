@@ -65,8 +65,8 @@ public:
   // the user should be able to set any values she wants.
 
   /// Can consumers or suppliers invoke connect_push_* multiple times?
-  int consumer_reconnect;
-  int supplier_reconnect;
+  bool consumer_reconnect;
+  bool supplier_reconnect;
 
   /**
    * It not zero the event channel will send disconnect callbacks when
@@ -77,13 +77,13 @@ public:
    * It is a matter of debate what the spec requires for the regular
    * event service.
    */
-  int disconnect_callbacks;
+  bool disconnect_callbacks;
 
   /**
    * If not zero the event channel will deactive its Impl and call
    * orb->shutdown(false), when destroy is invoked.
    */
-  int destroy_on_shutdown;
+  bool destroy_on_shutdown;
 
 private:
   /// Only the EC can read the private fields.
@@ -132,7 +132,7 @@ public:
    */
   TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const &attributes,
                              TAO_CEC_Factory *factory = nullptr,
-                             int own_factory = 0);
+                             bool own_factory = false);
   ~TAO_CEC_TypedEventChannel () override;
 
   /// Start the internal threads (if any), etc.
@@ -202,14 +202,14 @@ public:
   virtual void disconnected (TAO_CEC_ProxyPushSupplier*);
 
   /// Can the consumers reconnect to the EC?
-  int consumer_reconnect () const;
+  bool consumer_reconnect () const;
 
   /// Can the suppliers reconnect to the EC?
-  int supplier_reconnect () const;
+  bool supplier_reconnect () const;
 
   /// Should we send callback disconnect messages when a proxy is
   /// disconnected by the client
-  int disconnect_callbacks () const;
+  bool disconnect_callbacks () const;
 
   // Hash map which will operate as a IFR cache for the Supported Interface's operations and parameters
   using InterfaceDescription = ACE_Hash_Map_Manager_Ex<char const *,
@@ -291,7 +291,7 @@ private:
   TAO_CEC_Factory *factory_;
 
   /// Flag that indicates if we own the factory.
-  int own_factory_;
+  bool own_factory_;
 
   /// The dispatching "module"
   TAO_CEC_Dispatching *dispatching_ {};
@@ -303,10 +303,10 @@ private:
   TAO_CEC_TypedSupplierAdmin *typed_supplier_admin_ {};
 
   /// Consumer reconnection flags
-  int consumer_reconnect_;
+  bool consumer_reconnect_;
 
   /// Supplier reconnection flags
-  int supplier_reconnect_;
+  bool supplier_reconnect_;
 
   /// If not zero we send callbacks when a proxy is disconnected
   int disconnect_callbacks_;

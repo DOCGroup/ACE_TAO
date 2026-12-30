@@ -95,13 +95,14 @@ run_main (int, ACE_TCHAR *[])
        iteration_count < ACE_MAX_ITERATIONS;
        ++iteration_count)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("starting iteration %d\n"),
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("starting iteration %B\n"),
                   iteration_count));
 
       if (ACE_Thread_Manager::instance ()->spawn_n (n_threads, wait_tester, &args, THR_NEW_LWP | THR_JOINABLE) == -1)
-
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("spawn_n")), 1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("spawn_n")), 1);
+        }
 
       ACE_Thread_Manager::instance ()->wait ();
     }

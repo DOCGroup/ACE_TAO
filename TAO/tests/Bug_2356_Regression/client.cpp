@@ -26,7 +26,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'd':
-        debug = 1;
+        debug = true;
         break;
       case 'k':
         ior = get_opts.opt_arg ();
@@ -88,7 +88,7 @@ public:
             {
               ex._tao_print_exception ("ERROR");
                  ACE_ERROR ((LM_ERROR,
-                           "... caught the exception but got wrong wstring -> ERROR\n"));
+                          "... caught the exception but got wrong wstring -> ERROR\n"));
               result = 1;
             }
         }

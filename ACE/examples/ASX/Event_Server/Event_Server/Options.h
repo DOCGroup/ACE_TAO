@@ -33,44 +33,44 @@ public:
 
   // = Set/get the number of threads.
   void thr_count (size_t count);
-  size_t thr_count ();
+  size_t thr_count () const;
 
   // = Set/get the size of the queue.
   void initial_queue_length (size_t length);
-  size_t initial_queue_length ();
+  size_t initial_queue_length () const;
 
   // = Set/get the high water mark.
   void high_water_mark (size_t size);
-  size_t high_water_mark ();
+  size_t high_water_mark () const;
 
   // = Set/get the high water mark.
   void low_water_mark (size_t size);
-  size_t low_water_mark ();
+  size_t low_water_mark () const;
 
   // = Set/get the size of a message.
   void message_size (size_t size);
-  size_t message_size ();
+  size_t message_size () const;
 
   // = Set/get the number of iterations.
   void iterations (size_t n);
-  size_t iterations ();
+  size_t iterations () const;
 
   void t_flags (long flag);
-  long t_flags ();
+  long t_flags () const;
 
   // Set/get supplier port number.
   void supplier_port (u_short port);
-  u_short supplier_port ();
+  u_short supplier_port () const;
 
   // Set/get consumer port number.
   void consumer_port (u_short port);
-  u_short consumer_port ();
+  u_short consumer_port () const;
 
   // Enabled if we're in debugging mode.
-  int debug ();
+  bool debug () const;
 
   // Enabled if we're in verbose mode.
-  int verbose ();
+  bool verbose () const;
 
   /// Print the run results to standard error.
   void print_results ();
@@ -78,7 +78,7 @@ public:
 private:
   // = Ensure we're a Singleton.
   Options ();
-  ~Options ();
+  ~Options () = default;
 
   /// Time the process.
   ACE_Profile_Timer itimer_;

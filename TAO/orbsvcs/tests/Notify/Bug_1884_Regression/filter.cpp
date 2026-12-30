@@ -4,7 +4,7 @@
 #include <iostream>
 
 
-const char *ior = "file://ecf.ior";
+constexpr char ior[] = "file://ecf.ior";
 
 CosNotifyChannelAdmin::EventChannel_var
 get_event_channel (CORBA::ORB_ptr orb)
@@ -90,7 +90,7 @@ void match_structure_test (CosNotifyFilter::Filter_var const& filter,
   try{
     bResult = filter->match_structured(event);
   }
-  catch(CosNotifyFilter::UnsupportedFilterableData&)
+  catch (CosNotifyFilter::UnsupportedFilterableData const&)
   {
     std::cerr << "UnsupportedFilterableData!" << std::endl;
   }

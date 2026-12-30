@@ -482,7 +482,7 @@ public:
  ) override
   {
     ACE_DEBUG( (LM_INFO, ". in ShutdownServer\n") );
-    orb->shutdown(0);
+    orb->shutdown(false);
   }
 };
 
@@ -494,6 +494,7 @@ class AnInterceptor : public PortableInterceptor::ServerRequestInterceptor
 public:
   AnInterceptor & operator= (AnInterceptor const &) = delete;
   AnInterceptor & operator= (AnInterceptor &&) = delete;
+
   char *name () override
   {
     return const_cast<char *>("");
@@ -564,19 +565,22 @@ public:
     else if (arg >>= fU)
     {
       ACE_DEBUG( (LM_INFO, "MyNonVarUnion (") );
-      if (fU) switch (fU->_d())
-      {
-      case 1:
-        ACE_DEBUG( (LM_INFO, "Long %d", fU->valLong()) );
-        break;
+      if (fU)
+        {
+          switch (fU->_d())
+        {
+        case 1:
+          ACE_DEBUG( (LM_INFO, "Long %d", fU->valLong()) );
+          break;
 
         case 2:
           ACE_DEBUG( (LM_INFO, "Short %d", fU->valShort()) );
           break;
 
-      default:
-        ACE_DEBUG( (LM_INFO, "*Unknown*") );
-      }
+        default:
+          ACE_DEBUG( (LM_INFO, "*Unknown*") );
+        }
+        }
       else
       {
         ACE_DEBUG( (LM_INFO, "*Null*") );
@@ -585,19 +589,22 @@ public:
     else if (arg >>= vU)
     {
       ACE_DEBUG( (LM_INFO, "MyVarUnion (") );
-      if (vU) switch (vU->_d())
-      {
-      case 1:
-        ACE_DEBUG( (LM_INFO, "Long %d", vU->valLong()) );
-        break;
+      if (vU)
+        {
+          switch (vU->_d())
+        {
+        case 1:
+          ACE_DEBUG( (LM_INFO, "Long %d", vU->valLong()) );
+          break;
 
         case 2:
           ACE_DEBUG( (LM_INFO, "String %C", vU->valString()));
           break;
 
-      default:
-        ACE_DEBUG( (LM_INFO, "*Unknown*") );
-      }
+        default:
+          ACE_DEBUG( (LM_INFO, "*Unknown*") );
+        }
+        }
       else
       {
         ACE_DEBUG( (LM_INFO, "*Null*") );
@@ -761,8 +768,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_DEBUG( (LM_INFO, "Server start\n") );
     AnInterceptor
       interceptor;
-    PortableInterceptor::ORBInitializer_ptr
-      initialiser_p;
+    PortableInterceptor::ORBInitializer_ptr initialiser_p {};
     ACE_NEW_RETURN( initialiser_p, Initialiser( &interceptor ), -1 );
     PortableInterceptor::ORBInitializer_var
       initialiser= initialiser_p;

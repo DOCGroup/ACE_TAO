@@ -18,13 +18,13 @@ public:
   Messenger_i &operator= (Messenger_i const &) = delete;
   Messenger_i &operator= (Messenger_i &&) = delete;
 
-  ~Messenger_i () override;
+  ~Messenger_i () override = default;
 
   CORBA::Boolean send_message (char const *user_name, char const *subject, char *&message) override;
 
 private:
-   CORBA::ORB_var orb_;
-   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var consumer_proxy_;
+  CORBA::ORB_var orb_ {};
+  CosNotifyChannelAdmin::StructuredProxyPushConsumer_var consumer_proxy_;
 };
 
 #endif /* MESSENGERI_H_  */

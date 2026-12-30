@@ -39,7 +39,7 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
   if (CORBA::is_nil (server.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  "(%P|%t) ERROR: Object reference <%s> is "
+                  ACE_TEXT ("(%P|%t) ERROR: Object reference <%s> is ")
                   "nil.\n",
                   ior));
 
@@ -71,13 +71,12 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
 void
 secure_invocation_test (CORBA::Object_ptr object)
 {
-  Foo::Bar_var server =
-    Foo::Bar::_narrow (object);
+  Foo::Bar_var server = Foo::Bar::_narrow (object);
 
   if (CORBA::is_nil (server.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  "(%P|%t) ERROR: Object reference <%s> is "
+                  ACE_TEXT ("(%P|%t) ERROR: Object reference <%s> is ")
                   "nil.\n",
                   ior));
 
@@ -120,8 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {

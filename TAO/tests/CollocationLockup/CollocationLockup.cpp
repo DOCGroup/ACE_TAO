@@ -29,7 +29,7 @@ class A_i : public virtual POA_A
 class B_i : public virtual POA_C
 {
 public:
-  B_i (PortableServer::POA_ptr poa)
+  explicit B_i (PortableServer::POA_ptr poa)
     : poa_ (PortableServer::POA::_duplicate (poa))
   {}
   B_i (B_i const &) = delete;
@@ -86,8 +86,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Setup
       PortableServer::ServantBase_var const servant = new B_i (Poa.in ());
-      PortableServer::ObjectId_var tmp = Poa->activate_object (servant.in());
-      CORBA::Object_var const b = Poa->servant_to_reference (servant.in());
+      PortableServer::ObjectId_var tmp = Poa->activate_object (servant.in ());
+      CORBA::Object_var const b = Poa->servant_to_reference (servant.in ());
 
       NameService->bind (b.in ());
 
@@ -98,13 +98,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       threads.wait ();
 
-      Orb->shutdown (0);
+      Orb->shutdown (false);
       orb_thread.wait ();
       Orb->destroy ();
     } //destructor of ACE_Thread_Manager = implicit join
   catch (CORBA::Exception const &ex)
     {
-      ACE_DEBUG ((LM_ERROR, "Corba Exception: %s\n", ex._info ().c_str ()));
+      ACE_DEBUG ((LM_ERROR, "Corba Exception: %C\n", ex._info ().c_str ()));
       return 1;
     }
 
@@ -124,7 +124,7 @@ OrbRunThread (void *arg)
   catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_ERROR,
-                  "In OrbRunThread: Corba Exception: %s\n",
+                  "In OrbRunThread: Corba Exception: %C\n",
                   ex._info ().c_str ()));
     }
   return ACE_THR_FUNC_RETURN_NULL;
@@ -152,7 +152,7 @@ TestThread (void *arg)
   catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_ERROR,
-                  "In TestThread: Corba Exception: %s\n",
+                  "In TestThread: Corba Exception: %C\n",
                   ex._info ().c_str ()));
     }
   return ACE_THR_FUNC_RETURN_NULL;

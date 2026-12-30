@@ -12,12 +12,12 @@ Client_Task::Client_Task (Test::Big_Reply_ptr reply_gen,
 int
 Client_Task::svc ()
 {
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t) Starting client task\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Starting client task\n")));
 
   // Make the connections ..
   this->validate_connection ();
 
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t) Starting big reply\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Starting big reply\n")));
 
 
   // Now get the big replies..
@@ -35,14 +35,14 @@ Client_Task::svc ()
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t) Client task finished\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Client task finished\n")));
   return 0;
 }
 
 void
 Client_Task::validate_connection ()
 {
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t) Validating connection ..\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Validating connection ..\n")));
 
 
   // Try to setup a connection to the remote server, ignoring all the

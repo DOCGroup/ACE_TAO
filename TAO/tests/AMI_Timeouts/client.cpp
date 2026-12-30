@@ -63,7 +63,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var object =
+      CORBA::Object_var const object =
         orb->string_to_object (options.ior);
 
       TimeoutObj_var const timeout_var = TimeoutObj::_narrow (object.in ());

@@ -176,7 +176,7 @@ TAO_SCIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
+bool
 TAO_SCIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
   TAO_SCIOP_Endpoint const *endp =
@@ -185,7 +185,7 @@ TAO_SCIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
     {
-      return 0;
+      return false;
     }
 
   for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
@@ -199,11 +199,11 @@ TAO_SCIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
       if (endp->port() == this->addrs_[i].get_port_number()
           && std::strcmp(endp->host(), this->hosts_[i]) == 0)
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 
 int
@@ -835,9 +835,7 @@ TAO_SCIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
         }
       else
         {
-          if (this->hostname (orb_core,
-                              if_addrs[i],
-                              this->hosts_[host_cnt]) != 0)
+          if (this->hostname (orb_core, if_addrs[i], this->hosts_[host_cnt]) != 0)
             {
               return -1;
             }
@@ -882,10 +880,10 @@ TAO_SCIOP_Acceptor::parse_multiple_hostnames (char const *hostnames,
   // Set the size of the array to the number of hostnames
   if (hostnames_out.size(num_hostnames) == -1) {
     TAOLIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("TAO (%P|%t) Could not allocate storage ")
-                       ACE_TEXT ("for %d hostnames in SCIOP endpoint\n"),
-                       num_hostnames),
-                      -1);
+                         ACE_TEXT ("TAO (%P|%t) Could not allocate storage ")
+                         ACE_TEXT ("for %B hostnames in SCIOP endpoint\n"),
+                         num_hostnames),
+                        -1);
   }
 
   // Refresh copy of hostnames string
@@ -917,15 +915,13 @@ TAO_SCIOP_Acceptor::endpoint_count ()
 }
 
 int
-TAO_SCIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
-                               TAO::ObjectKey &object_key)
+TAO_SCIOP_Acceptor::object_key (IOP::TaggedProfile &profile, TAO::ObjectKey &object_key)
 {
   // Create the decoding association from the encapsulation in the buffer,
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
   TAO_InputCDR cdr (profile.profile_data.mb ());
 #else
-  TAO_InputCDR cdr (reinterpret_cast<char*> (profile.profile_data.get_buffer ()),
-                    profile.profile_data.length ());
+  TAO_InputCDR cdr (reinterpret_cast<char*> (profile.profile_data.get_buffer ()), profile.profile_data.length ());
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
   CORBA::Octet major {};

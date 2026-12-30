@@ -323,9 +323,9 @@ ACE_ARGV_T<CHAR_TYPE>::~ACE_ARGV_T ()
   if (this->argv_ != nullptr)
     for (int i {}; this->argv_[i] != nullptr; i++)
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_Allocator::instance()->free (this->argv_[i]);
+          ACE_Allocator::instance()->free (this->argv_[i]);
 #else
-      ACE_OS::free (this->argv_[i]);
+          ACE_OS::free (this->argv_[i]);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
 

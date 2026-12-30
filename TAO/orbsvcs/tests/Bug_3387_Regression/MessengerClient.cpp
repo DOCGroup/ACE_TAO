@@ -43,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (parse_args (argc, argv) != 0)
     {
         return 1;
-    }
+      }
 
 
     CORBA::Object_var obj = orb->string_to_object(ACE_TEXT_ALWAYS_CHAR(ior_file));
@@ -59,13 +59,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    CORBA::String_var message = CORBA::string_dup(
-      "Where can I get TAO?");
+    CORBA::String_var message = CORBA::string_dup("Where can I get TAO?");
     for (int i=0; i<120; i++) {
       ACE_OS::sleep (1);
-      messenger->send_message ("person@company.com",
-                               "OCI's Distribution of TAO",
-                               message.inout ());
+      messenger->send_message ("person@company.com", "OCI's Distribution of TAO", message.inout ());
     }
   }
   catch(CORBA::Exception const& ex)

@@ -46,7 +46,7 @@ public:
   int num_translators () const;
 
   void add_translator (ACE_TCHAR const *name) override;
-  Translator_Node *translators ();
+  Translator_Node *translators () const;
 
 private:
   ACE_CDR::ULong ncs_ {};

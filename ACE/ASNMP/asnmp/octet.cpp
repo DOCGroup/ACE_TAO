@@ -388,9 +388,9 @@ int OctetStr::left_comparison( long const n, OctetStr const &o) const
    // both are empty, they are equal
    if (( smival.value.string.len == 0) &&
            ( o.smival.value.string.len == 0))
-     {
-       return 0;  // equal
-     }
+   {
+     return 0;  // equal
+   }
 
    // self is empty and param has something
    if (( smival.value.string.len == 0) &&
@@ -428,13 +428,13 @@ int OctetStr::left_comparison( long const n, OctetStr const &o) const
    z = 0;
    while( z < w) {
           if ( smival.value.string.ptr[z] < o.smival.value.string.ptr[z])
-            {
-              return -1;                          // less than
-            }
+          {
+            return -1;                          // less than
+          }
       if ( smival.value.string.ptr[z] > o.smival.value.string.ptr[z])
-        {
-          return 1;                           // greater than
-        }
+      {
+        return 1;                           // greater than
+      }
       ++z;
    }
 

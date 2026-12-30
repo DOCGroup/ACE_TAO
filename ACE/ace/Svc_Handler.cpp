@@ -137,8 +137,10 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::ACE_Svc_Handler (ACE_Thread_Manager 
   this->dynamic_ = ACE_Dynamic::instance ()->is_dynamic ();
 
   if (this->dynamic_)
-    // Make sure to reset the flag.
-    ACE_Dynamic::instance ()->reset ();
+    {
+      // Make sure to reset the flag.
+      ACE_Dynamic::instance ()->reset ();
+    }
 }
 
 // Default behavior for a ACE_Svc_Handler object is to be registered
@@ -201,8 +203,10 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::shutdown ()
       this->reactor ()->cancel_timer (this);
 
       if (this->peer ().get_handle () != ACE_INVALID_HANDLE)
-        // Remove self from reactor.
-        this->reactor ()->remove_handler (this, mask);
+        {
+          // Remove self from reactor.
+          this->reactor ()->remove_handler (this, mask);
+        }
     }
 
   // Remove self from the recycler.
@@ -497,8 +501,10 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::flush_i ()
     }
 
   if (this->timeoutp_ != nullptr)
-    // Update the next timeout period by adding the interval.
-    this->next_timeout_ += this->interval_;
+    {
+      // Update the next timeout period by adding the interval.
+      this->next_timeout_ += this->interval_;
+    }
 
   this->current_buffer_size_ = 0;
 
@@ -513,10 +519,10 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::dump () const
 
   ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::dump ();
   ACELIB_DEBUG ((LM_DEBUG,
-              "maximum_buffer_size_ = %d\n",
+              "maximum_buffer_size_ = %B\n",
               this->maximum_buffer_size_));
   ACELIB_DEBUG ((LM_DEBUG,
-              "current_buffer_size_ = %d\n",
+              "current_buffer_size_ = %B\n",
               this->current_buffer_size_));
   if (this->timeoutp_ != 0)
     {

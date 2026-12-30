@@ -137,7 +137,8 @@ Receiver::Receiver ()
 {
   ACE_GUARD (MyMutex, locker, m_Mtx);
   nSessions ++ ;
-  ACE_DEBUG ((LM_DEBUG, "Receiver Ctor nSessions=%d\n", nSessions ));
+  ACE_DEBUG ((LM_DEBUG, "Receiver Ctor nSessions=%Ld\n",
+              nSessions));
 }
 
 Receiver::~Receiver ()
@@ -145,7 +146,7 @@ Receiver::~Receiver ()
   ACE_GUARD (MyMutex, locker, m_Mtx);
   nSessions -- ;
   ACE_OS::closesocket (this->handle_);
-  ACE_DEBUG ((LM_DEBUG, "~Receiver Dtor nSessions=%d\n", nSessions ));
+  ACE_DEBUG ((LM_DEBUG, "~Receiver Dtor nSessions=%Ld\n", nSessions));
 }
 
 //  return true if we alive, false  we commited suicide
@@ -218,7 +219,7 @@ int Receiver::initiate_read_stream ()
                         -1);
     }
 
-  ++nIOCount ;
+  ++nIOCount;
   return 0;
 }
 
@@ -234,7 +235,7 @@ int Receiver::initiate_write_stream (ACE_Message_Block & mb, int nBytes )
                        -1);
     }
 
-  ++nIOCount ;
+  ++nIOCount;
   return 0;
 }
 
@@ -249,10 +250,10 @@ Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
     '\0';
 
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_read", result.bytes_to_read
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_to_read", result.bytes_to_read
               ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered",
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered",
               result.bytes_transferred ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
@@ -300,10 +301,10 @@ Receiver::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
   ACE_DEBUG ((LM_DEBUG, "handle_write_stream called\n"));
 
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_write",
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_to_write",
               result.bytes_to_write ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered",
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered",
               result.bytes_transferred ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
@@ -477,7 +478,7 @@ int Sender::initiate_write_stream ()
                        -1);
     }
 
-  ++nIOCount ;
+  ++nIOCount;
   return 0;
 }
 
@@ -506,7 +507,7 @@ int Sender::initiate_read_stream ()
                         -1);
     }
 
-  ++nIOCount ;
+  ++nIOCount;
   return 0;
 }
 
@@ -520,10 +521,10 @@ void Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
                                   result.bytes_transferred ());
 
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_write",
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_to_write",
               result.bytes_to_write ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered",
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered",
               result.bytes_transferred ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
@@ -565,10 +566,10 @@ Sender::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
     '\0';
 
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_read", result.bytes_to_read
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_to_read", result.bytes_to_read
               ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered",
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered",
               result.bytes_transferred ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
@@ -611,29 +612,31 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != EOF)
-    switch (c)
-      {
-      case 'h':
-        host = get_opt.opt_arg ();
-        break;
-      case 'n':
-        nThreads = ACE_OS::atoi (get_opt.opt_arg ()) ;
-        break;
-      case 'p':
-        port = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'd':
-        duplex = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        ACE_ERROR ((LM_ERROR, "%p.\n",
-                    "usage :\n"
-                    "-h <host> for Sender mode\n"
-                    "-d <duplex mode 1-on/0-off>\n"
-                    "-p <port to listen/connect>\n"
-                    "-n <number threads for Proactor pool>\n"));
-        return -1;
-      }
+    {
+      switch (c)
+        {
+        case 'h':
+          host = get_opt.opt_arg ();
+          break;
+        case 'n':
+          nThreads = ACE_OS::atoi (get_opt.opt_arg ()) ;
+          break;
+        case 'p':
+          port = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'd':
+          duplex = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          ACE_ERROR ((LM_ERROR, "%p.\n",
+                      "usage :\n"
+                      "-h <host> for Sender mode\n"
+                      "-d <duplex mode 1-on/0-off>\n"
+                      "-p <port to listen/connect>\n"
+                      "-n <number threads for Proactor pool>\n"));
+          return -1;
+        }
+    }
 
   return 0;
 }
@@ -658,7 +661,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_POSIX_SIG_Proactor *  pImpl = new ACE_POSIX_SIG_Proactor;
 #endif
 
-  ACE_Proactor Proactor ( pImpl ,1 );
+  ACE_Proactor Proactor ( pImpl, true );
 
   ACE_Proactor::instance( & Proactor );
 

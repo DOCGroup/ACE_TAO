@@ -5,6 +5,7 @@ class HA_CommandHandler : public ACE_Task_Base
 public:
   HA_CommandHandler &operator= (HA_CommandHandler const &) = delete;
   HA_CommandHandler &operator= (HA_CommandHandler &&) = delete;
+
   int svc () override
   {
     ACE_DEBUG

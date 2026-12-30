@@ -136,7 +136,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
 
                     ACE_CString str;
                     b = catior_impl.decode(aString, str);
-                    ACE_DEBUG ((LM_DEBUG, "%s", str.c_str()));
+                    ACE_DEBUG ((LM_DEBUG, "%C", str.c_str()));
                   }
                 catch (CORBA::Exception const&)
                   {
@@ -162,7 +162,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
               }
             case 'f':
               {
-                int have_some_input {};
+                bool have_some_input {};
                 int decode_pass_count {};
 
                 //  Read the file into a CORBA::String_var.
@@ -191,7 +191,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                   {
                     ACE_CString aString;
 
-                    have_some_input = 0;
+                    have_some_input = false;
 
                     while (!ifstr.eof ())
                       {
@@ -202,7 +202,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                           break;
                         }
                         aString += ch;
-                        ++have_some_input;
+                        have_some_input = true;
                       }
 #else
                 FILE* ifstr = ACE_OS::fopen (get_opt.opt_arg (), ACE_TEXT ("r"));
@@ -229,7 +229,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                     char ch;
                     ACE_CString aString;
 
-                    have_some_input = 0;
+                    have_some_input = false;
 
                     while (!feof (ifstr))
                       {
@@ -239,7 +239,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                             break;
                           }
                         aString += ch;
-                        ++have_some_input;
+                        have_some_input = true;
                       }
 #endif /* !defined (ACE_LACKS_IOSTREAM_TOTALLY) */
                     if (have_some_input == 0 || !aString.length())
@@ -274,7 +274,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                     Catior_i fcatior_impl;
 
                     b = fcatior_impl.decode(aString, str);
-                    ACE_DEBUG ((LM_DEBUG, "%s", str.c_str()));
+                    ACE_DEBUG ((LM_DEBUG, "%C", str.c_str()));
                   }
                 if (b == 1)
                 {
@@ -295,7 +295,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
               break;
             case 'x':
               {
-                int have_some_input {};
+                bool have_some_input {};
                 int decode_pass_count {};
 
                 //  Read the input into a CORBA::String_var.
@@ -319,7 +319,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                   {
                     ACE_CString aString;
 
-                    have_some_input = 0;
+                    have_some_input = false;
 
                     while (!cin.eof ())
                       {
@@ -330,7 +330,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                           break;
                         }
                         aString += ch;
-                        ++have_some_input;
+                        have_some_input = true;
                       }
 #else
                 FILE* ifstr = stdin;
@@ -356,7 +356,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                     char ch;
                     ACE_CString aString;
 
-                    have_some_input = 0;
+                    have_some_input = false;
 
                     while (!feof (ifstr))
                       {
@@ -366,7 +366,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                             break;
                           }
                         aString += ch;
-                        ++have_some_input;
+                        have_some_input = true;
                       }
 #endif /* !defined (ACE_LACKS_IOSTREAM_TOTALLY) */
 
@@ -397,7 +397,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
 
                     ACE_CString str;
                     b = catior_impl.decode(aString, str);
-                    ACE_DEBUG ((LM_DEBUG, "%s", str.c_str()));
+                    ACE_DEBUG ((LM_DEBUG, "%C", str.c_str()));
                   }
                 if (b == 1)
                 {

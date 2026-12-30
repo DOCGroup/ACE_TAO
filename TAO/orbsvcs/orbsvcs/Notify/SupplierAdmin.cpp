@@ -87,9 +87,8 @@ TAO_Notify_SupplierAdmin::load_child (ACE_CString const &type, CORBA::Long id, T
     if (DEBUG_LEVEL)
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
-          ACE_TEXT ("(%P|%t) Admin reload proxy %d\n")
-          , static_cast<int> (id)
-          ));
+                        ACE_TEXT ("(%P|%t) Admin reload proxy %d\n"),
+                        static_cast<int> (id)));
       }
     result = this->load_proxy(id, CosNotifyChannelAdmin::ANY_EVENT, attrs);
   }
@@ -98,9 +97,8 @@ TAO_Notify_SupplierAdmin::load_child (ACE_CString const &type, CORBA::Long id, T
     if (DEBUG_LEVEL)
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
-          ACE_TEXT ("(%P|%t) Admin reload proxy %d\n")
-          , static_cast<int> (id)
-          ));
+                        ACE_TEXT ("(%P|%t) Admin reload proxy %d\n"),
+                        static_cast<int> (id)));
       }
     result = this->load_proxy(id, CosNotifyChannelAdmin::STRUCTURED_EVENT, attrs);
   }
@@ -109,9 +107,8 @@ TAO_Notify_SupplierAdmin::load_child (ACE_CString const &type, CORBA::Long id, T
     if (DEBUG_LEVEL)
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
-          ACE_TEXT ("(%P|%t) Admin reload proxy %d\n")
-          , static_cast<int> (id)
-          ));
+                        ACE_TEXT ("(%P|%t) Admin reload proxy %d\n"),
+                        static_cast<int> (id)));
       }
     result = this->load_proxy(id, CosNotifyChannelAdmin::SEQUENCE_EVENT, attrs);
   }

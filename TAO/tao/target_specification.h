@@ -59,7 +59,7 @@ public:
   void target_specifier (TAO::ObjectKey const &key);
 
   /// Set the target specification by passing in an IOP::TaggedProfile.
-  void target_specifier (IOP::TaggedProfile &profile);
+  void target_specifier (IOP::TaggedProfile const &profile);
 
   /**
    * Specify the target by passing in the IOP::IOR with a profile
@@ -73,14 +73,14 @@ public:
    * the stored specifier is not of the right type then this would
    * return nullptr
    */
-  TAO::ObjectKey const* object_key ();
+  TAO::ObjectKey const *object_key () const;
 
   /**
    * Returns the IOP::TaggedProfile after a check of the stored specifier. If
    * the stored specifier is not of the right type then this would
    * return nullptr
    */
-  IOP::TaggedProfile const *profile ();
+  IOP::TaggedProfile const *profile () const;
 
   /**
    * Returns a  pointer to IOP::IOR through the parameters and the
@@ -88,17 +88,17 @@ public:
    * of the stored specifier. If the stored specifier is not of the
    * right type then this would return nullptr.
    */
-  CORBA::ULong iop_ior (IOP::IOR *&ior);
+  CORBA::ULong iop_ior (IOP::IOR *&ior) const;
 
   /// Access the TArget_Address specifier
-  TAO_Target_Address specifier ();
+  TAO_Target_Address specifier () const;
 
 private:
   /// The union of all the possibilities
   union
   {
-    TAO::ObjectKey *object_key_ {};
-    IOP::TaggedProfile *profile_;
+    TAO::ObjectKey const *object_key_ {};
+    IOP::TaggedProfile const *profile_;
     IOP::IOR *ior_;
   } u_;
 

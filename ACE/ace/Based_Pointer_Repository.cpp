@@ -110,8 +110,10 @@ ACE_Based_Pointer_Repository::unbind (void *addr)
       // so, unbind the key from the map.
       if (addr >= ce->ext_id_
           && addr < (static_cast<char *> (ce->ext_id_) + ce->int_id_))
-        // Unbind base address.
-        return this->rep_->addr_map_.unbind (ce->ext_id_);
+        {
+          // Unbind base address.
+          return this->rep_->addr_map_.unbind (ce->ext_id_);
+        }
     }
 
   return 0;

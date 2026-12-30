@@ -90,7 +90,7 @@ public:
   Client () = delete;
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
-  Client (ACE_INET_Addr const &remote_addr);
+  explicit Client (ACE_INET_Addr const &remote_addr);
   ~Client () override;
 
   // Overrides ACE_Event_Handler methods.
@@ -300,7 +300,7 @@ public:
   Server () = delete;
   Server (Server const &) = delete;
   Server &operator= (Server const &) = delete;
-  Server (ACE_INET_Addr const &addr);
+  explicit Server (ACE_INET_Addr const &addr);
   ~Server () override;
 
   // Overrides ACE_Event_Handler methods.
@@ -323,7 +323,7 @@ Server::Server (ACE_INET_Addr const &addr)
     ACE_DEBUG ((LM_DEBUG, "%p\n", "open"));
   }
 
-  ACE_DEBUG ((LM_DEBUG, "Listening on %s:%d\n",
+  ACE_DEBUG ((LM_DEBUG, "Listening on %C:%d\n",
               addr.get_host_name (),
               addr.get_port_number ()));
   if (acceptor.accept (this->endpoint_) == -1)
@@ -462,7 +462,7 @@ thread_pool_worker (void *)
 }
 
 int
-run_server (ACE_INET_Addr &addr)
+run_server (ACE_INET_Addr const &addr)
 {
   if (use_reactor)
     {
@@ -560,11 +560,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       switch ((char) c)
         {
         case 'v':
-          VERBOSE = 1;
+          VERBOSE = true;
           break;
 
         case 'h':
-          dump_history = 1;
+          dump_history = true;
           break;
 
         case 'm':
@@ -657,12 +657,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           break;
 
         case 'c':
-          server = 0;
-          client = 1;
+          server = false;
+          client = true;
           break;
         case 's':
-          client = 0;
-          server = 1;
+          client = false;
+          server = true;
           break;
         default:
           usage ();
@@ -686,7 +686,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if ((u_int) bufsz < sizeof (ACE_hrtime_t))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "\nbufsz must be >= %d\n",
+                         "\nbufsz must be >= %B\n",
                          sizeof (ACE_hrtime_t)),
                         1);
     }
@@ -717,14 +717,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   get_opt.opt_ind ()++;
 
-  ACE_DEBUG ((LM_DEBUG, "Connecting to %s:%d\n",
+  ACE_DEBUG ((LM_DEBUG, "Connecting to %C:%d\n",
               remote_addr.get_host_name (),
               remote_addr.get_port_number ()));
 
   Client client (remote_addr);
 
   ACE_DEBUG ((LM_DEBUG,
-              "\nSending %d byte packets to %s:%d "
+              "\nSending %d byte packets to %C:%d "
               "with so_bufsz = %d\n\n",
               bufsz,
               addr.get_host_name (),

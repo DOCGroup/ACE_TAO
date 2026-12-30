@@ -28,10 +28,10 @@ public:
   ~TAO_Notify_ORB_Objects () = default;
 
   /// Resolves all the references.
-  void init (CORBA::ORB_var& orb);
+  void init (CORBA::ORB_var const& orb);
 
   /// Resolve Notification
-  CosNotifyChannelAdmin::EventChannelFactory_ptr notify_factory ();
+  CosNotifyChannelAdmin::EventChannelFactory_ptr notify_factory () const;
 
   ///= Public Data
   CORBA::ORB_var orb_ {};

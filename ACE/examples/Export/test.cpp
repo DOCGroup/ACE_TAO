@@ -5,7 +5,7 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   int failure_count {};
-  test_class my_test_class;
+  test_class const my_test_class;
 
   // Tet out the export of a class.  I don't see
   // How this can fail at runtime (rather it would

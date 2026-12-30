@@ -47,7 +47,7 @@ HTTP_Handler::open (void *)
 #if 0
   if (this->activate () != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "HTTP_Handler::open, whups!\n"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("HTTP_Handler::open, whups!\n")), -1);
     }
 
   return 0;
@@ -67,8 +67,8 @@ HTTP_Handler::svc ()
   this->peer ().send_n (this->request_, this->request_size_);
 
   // Read in characters until encounter \r\n\r\n
-  int done {};
-  char *contentlength {};
+  bool done {};
+  char const *contentlength {};
 
   do
     {
@@ -153,7 +153,7 @@ HTTP_Handler::svc ()
       // Perhaps make ACE_Filecache_Handle more savvy, and allow a
       // constructor which accepts a PEER as a parameter.
       ACE_DEBUG ((LM_DEBUG,
-                  "HTTP_Handler, no content-length header!\n"));
+                  ACE_TEXT ("HTTP_Handler, no content-length header!\n")));
     }
 
   return 0;

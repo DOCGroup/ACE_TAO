@@ -12,7 +12,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (argc < 2)
         {
-          ACE_DEBUG ((LM_DEBUG, "\nUsage:\n  %s [NAME to insert in Naming Service]\n", argv[0]));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\nUsage:\n  %s [NAME to insert in Naming Service]\n"), argv[0]));
           return -1;
         }
       // Get a reference to the RootPOA

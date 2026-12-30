@@ -121,11 +121,10 @@ ACE_INET_Addr::operator == (ACE_INET_Addr const &sap) const
 bool
 ACE_INET_Addr::is_ip_equal (ACE_INET_Addr const &sap) const
 {
-    if (this->get_type () != sap.get_type ()
-      || this->get_size () != sap.get_size ())
-      {
-        return false;
-      }
+  if (this->get_type () != sap.get_type () || this->get_size () != sap.get_size ())
+    {
+      return false;
+    }
 
 #if defined (ACE_HAS_IPV6)
   if (this->get_type () == PF_INET6)
@@ -674,11 +673,11 @@ ACE_INET_Addr::set_addr (void const *addr, int /* len */, int map)
         }
       else
 #endif /* ACE_HAS_IPV6 */
-        this->set_type (AF_INET);
+        {
+          this->set_type (AF_INET);
+        }
       this->set_port_number (getfamily->sin_port, 0);
-      this->set_address (reinterpret_cast<char const *> (&getfamily->sin_addr),
-                         sizeof (getfamily->sin_addr),
-                         0, map);
+      this->set_address (reinterpret_cast<char const *> (&getfamily->sin_addr), sizeof (getfamily->sin_addr), 0, map);
     }
 #if defined (ACE_HAS_IPV6)
   else if (getfamily->sin_family == AF_INET6)
@@ -798,8 +797,10 @@ ACE_INET_Addr::get_host_name (char hostname[],
       if (result < 0)
         {
           if (result == -2)
-            // We know that hostname is nul-terminated
-            result = -1;
+            {
+              // We know that hostname is nul-terminated
+              result = -1;
+            }
           else
             {
               //result == -1;
@@ -882,7 +883,9 @@ ACE_INET_Addr::set_port_number (u_short port_number,
     }
   else
 #endif /* ACE_HAS_IPV6 */
-    this->inet_addr_.in4_.sin_port = port_number;
+    {
+      this->inet_addr_.in4_.sin_port = port_number;
+    }
 
   if (this->inet_addrs_.empty ())
     {
@@ -918,7 +921,9 @@ ACE_INET_Addr::get_host_name_i (char hostname[], size_t len) const
 #else
   if (this->inet_addr_.in4_.sin_addr.s_addr == INADDR_ANY)
 #endif /* ACE_HAS_IPV6 */
-    return (ACE_OS::hostname (hostname, len) == -1) ? -1 : 0;
+    {
+      return (ACE_OS::hostname (hostname, len) == -1) ? -1 : 0;
+    }
 
   ACE_SOCKET_LEN const addr_size =
 #ifdef ACE_HAS_IPV6

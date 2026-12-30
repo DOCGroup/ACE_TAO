@@ -95,11 +95,13 @@ HTTP_Request::parse_request (ACE_Message_Block &mb)
             }
         }
       else if (result > 0)
-        do
-          {
-            this->headers_.parse_header_line (mb.rd_ptr ());
-          }
-        while (this->headers_.complete_header_line (mb.rd_ptr ()) > 0);
+        {
+          do
+            {
+              this->headers_.parse_header_line (mb.rd_ptr ());
+            }
+          while (this->headers_.complete_header_line (mb.rd_ptr ()) > 0);
+        }
     }
 
   mb.wr_ptr (std::strlen (mb.rd_ptr ()) - mb.length ());
@@ -143,7 +145,7 @@ HTTP_Request::parse_request_line (char *const request_line)
   char *lasts {}; // for strtok_r
 
   // Get the request type.
-  this->got_request_line_ = 1;
+  this->got_request_line_ = true;
 
   if (this->method (ACE_OS::strtok_r (buf, " \t", &lasts))
       && this->uri (ACE_OS::strtok_r (nullptr, " \t", &lasts)))
@@ -226,7 +228,7 @@ HTTP_Request::cgi () const
   return this->cgi_;
 }
 
-char const **
+char const *const *
 HTTP_Request::cgi_env () const
 {
   return (char const **)this->cgi_env_;
@@ -505,53 +507,57 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
   char *cgi_path_next = ACE_OS::strtok_r (cgi_path, ":", &lasts);
 
   if (cgi_path_next)
-    do
-      {
-        int len = std::strlen (cgi_path_next);
+    {
+      do
+        {
+          int len = std::strlen (cgi_path_next);
 
-        // match path to cgi path
-        int in_cgi_path = 0;
+          // match path to cgi path
+          bool in_cgi_path = false;
 
           if (*cgi_path_next == '/')
             {
               // cgi path next points to an ``absolute'' path
-            extra_path_info = uri_string;
-            in_cgi_path = (std::strncmp (extra_path_info, cgi_path_next, len) == 0);
-          }
-        else
-          {
-            // cgi path next points to a ``relative'' path
-            extra_path_info = std::strstr (uri_string, cgi_path_next);
-            in_cgi_path = (extra_path_info != nullptr);
-          }
+              extra_path_info = uri_string;
+              in_cgi_path = (std::strncmp (extra_path_info, cgi_path_next, len) == 0);
+            }
+          else
+            {
+              // cgi path next points to a ``relative'' path
+              extra_path_info = std::strstr (uri_string, cgi_path_next);
+              in_cgi_path = (extra_path_info != nullptr);
+            }
 
           if (in_cgi_path)
           {
-            if (extra_path_info[len] == '/')
-              {
-                this->cgi_ = 1;
-                extra_path_info += len;
+              if (extra_path_info[len] == '/')
+                {
+                  this->cgi_ = true;
+                  extra_path_info += len;
 
                   // move past the executable name
-                do
-                  ++extra_path_info;
-                while (*extra_path_info != '/'
-                       && *extra_path_info != '?'
-                       && *extra_path_info != '\0');
+                  do
+                    {
+                      ++extra_path_info;
+                    }
+                  while (*extra_path_info != '/'
+                         && *extra_path_info != '?'
+                         && *extra_path_info != '\0');
 
-                if (*extra_path_info == '\0')
-                  {
-                    extra_path_info = 0;
-                  }
+                  if (*extra_path_info == '\0')
+                    {
+                      extra_path_info = nullptr;
+                    }
 
-                break;
-              }
+                  break;
+                }
           }
-        extra_path_info = nullptr;
+          extra_path_info = nullptr;
 
-        cgi_path_next = ACE_OS::strtok_r (nullptr, ":", &lasts);
-      }
-    while (cgi_path_next);
+          cgi_path_next = ACE_OS::strtok_r (nullptr, ":", &lasts);
+        }
+      while (cgi_path_next);
+    }
 
   ACE_OS::free (cgi_path);
 
@@ -583,7 +589,7 @@ HTTP_Request::cgi_in_extension (char *uri_string, char *&extra_path_info)
           extra_path_info = std::strstr (extra_path_info, ".cgi");
           continue;
         }
-      this->cgi_ = 1;
+      this->cgi_ = true;
       break;
     }
 
@@ -620,14 +626,16 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
           char *ptr = cgi_question;
           int count {};
           do
-            if (*ptr == '+')
-              {
-                *ptr = ' ';
-              }
-            else if (*ptr == '&' || *ptr == '=')
-              {
-                ++count;
-              }
+            {
+              if (*ptr == '+')
+                {
+                  *ptr = ' ';
+                }
+              else if (*ptr == '&' || *ptr == '=')
+                {
+                  ++count;
+                }
+            }
           while (*++ptr);
 
           ++count;
@@ -643,10 +651,12 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
                   this->cgi_env_ [i++] = ptr;
 
                   while (*ptr++)
+                    {
                       if (*ptr == '&' || *ptr == '=')
                         {
                           *ptr = '\0';
                         }
+                    }
 
                   HTTP_Helper::HTTP_decode_string (this->cgi_env_[i - 1]);
                 }

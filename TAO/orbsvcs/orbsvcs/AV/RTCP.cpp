@@ -77,8 +77,8 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             if (!sr.is_valid (first_rtcp_packet))
               {
                 ORBSVCS_DEBUG ((LM_DEBUG,
-                            "TAO_AV_RTCP_Callback::receive_control_frame - "
-                            "warning invalid rtcp packet\n"));
+                                "TAO_AV_RTCP_Callback::receive_control_frame - "
+                                "warning invalid rtcp packet\n"));
               }
 
             if (this->inputs_.find (sr.ssrc (), c) == -1)
@@ -195,7 +195,7 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
           more = 0;
       }
 
-      first_rtcp_packet = 0;
+      first_rtcp_packet = false;
     }
 
   if (more != 0)
@@ -783,7 +783,7 @@ TAO_AV_RTCP_Callback::get_timeout (ACE_Time_Value *&tv,
                                          std::addressof (this->avg_rtcp_size_), // avg_rtcp_size
                                          this->is_initial_timeout_);  // initial)
 
-  this->is_initial_timeout_ = 0;
+  this->is_initial_timeout_ = false;
 
   ACE_NEW (tv,
            ACE_Time_Value);

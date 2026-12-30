@@ -27,20 +27,19 @@ parse_args (int argc, ACE_TCHAR *argv[])
     {
     case 'k':
       {
-      ACE_SString ior(ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
+      ACE_SString ior(ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
       if (ior_strs.enqueue_tail (ior) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Unable to enqueue IOR: %s\n",
                            ior.c_str ()),
                           -1);
       else
-        ACE_DEBUG ((LM_DEBUG, "Enqueued IOR: %s\n", ior.c_str ()));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Enqueued IOR: %C\n"), ior.c_str ()));
       }
       break;
     default:
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Usage:  %s "
-                         "-k IOR ...\n",
+                         ACE_TEXT ("Usage:  %s -k IOR ...\n"),
                          argv[0]),
                         -1);
     }
@@ -55,15 +54,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc,
-                                            argv,
-                                            "Client ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Client ORB");
 
       if (::parse_args (argc, argv) != 0) return -1;
 
       if (ior_strs.is_empty ())
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "No IOR provided\n"),
+                           ACE_TEXT ("No IOR provided\n")),
                           -1);
 
       // Start out with the first IOR.  Interaction with the second
@@ -76,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         // merge case
 
-        ACE_DEBUG ((LM_DEBUG, "We got %d iors\n", ior_strs.size ()));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("We got %B iors\n"), ior_strs.size ()));
         IOR_QUEUE::ITERATOR ior_go = ior_strs.begin ();
         ACE_SString *pior = 0;
          while (ior_go.next (pior) != 0)
@@ -99,8 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         // Get an object reference for the ORBs IORManipultion object!
         CORBA::Object_ptr IORM =
-          orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                           0);
+          orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, 0);
 
         TAO_IOP::TAO_IOR_Manipulation_ptr iorm =
           TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM);
@@ -121,7 +117,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               orb->string_to_object (ior->c_str());
           }
 
-        ACE_DEBUG ((LM_DEBUG, "Prepare to merge IORs.\n"));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Prepare to merge IORs.\n")));
         // Create a merged set 1;
         object = iorm->merge_iors (iors);
 
@@ -147,12 +143,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         TAO_FT_IOGR_Property iogr_prop (ft_tag_component);
 
         // Set the property
-        CORBA::Boolean retval = iorm->set_property (&iogr_prop,
-                                                    object.in ());
+        CORBA::Boolean retval = iorm->set_property (&iogr_prop, object.in ());
 
-        retval = iorm->set_primary (&iogr_prop,
-                                    object_primary.in (),
-                                    object.in ());
+        retval = iorm->set_primary (&iogr_prop, object_primary.in (), object.in ());
 
         ACE_UNUSED_ARG (retval);
       }
@@ -171,7 +164,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Object reference is nil\n"),
+                           ACE_TEXT ("Object reference is nil\n")),
                           1);
       }
 
@@ -189,13 +182,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         catch (RolyPoly::E const& e)
         {
           ACE_DEBUG ((LM_INFO,
-                      "client: received exception %s .\n",
+                      ACE_TEXT ("client: received exception %C .\n"),
                       e.s.in ()));
           continue;
         }
 
         ACE_DEBUG ((LM_INFO,
-                    "client: received %d\n",
+                    ACE_TEXT ("client: received %d\n"),
                     number));
         ACE_OS::sleep (1);
       }

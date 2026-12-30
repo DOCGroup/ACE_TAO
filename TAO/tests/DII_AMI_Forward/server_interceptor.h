@@ -50,7 +50,7 @@ public:
 
   bool forward_location_done () const;
 private:
-  char const *myname_;
+  char const * const myname_;
   CORBA::Object_var forward_location_;
   bool forward_location_done_ {};
 };

@@ -96,8 +96,8 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
       if (ACE::debug ())
       {
         ACELIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("ACE (%P|%t) STDG::<dtor>, repo=%@ [%d], ")
-                    ACE_TEXT ("name=%s - updating dependents [%d - %d)\n"),
+                    ACE_TEXT ("ACE (%P|%t) STDG::<dtor>, repo=%@ [%B], ")
+                    ACE_TEXT ("name=%s - updating dependents [%B - %B)\n"),
                     &this->repo_,
                     slot,
                     this->name_,
@@ -114,7 +114,7 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
       if (ACE::debug ())
       {
         ACELIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("ACE (%P|%t) STDG::<dtor>, repo=%@ [%d], ")
+                    ACE_TEXT ("ACE (%P|%t) STDG::<dtor>, repo=%@ [%B], ")
                     ACE_TEXT ("name=%s - loaded (type=%@, impl=%@, object=%@, active=%d)\n"),
                     &this->repo_,
                     slot,
@@ -298,7 +298,7 @@ ACE_Service_Gestalt::load_static_svcs ()
     {
       ACE_Static_Svc_Descriptor *ssd = *ssdp;
 
-      if (this->process_directive (*ssd, 1) == -1)
+      if (this->process_directive (*ssd, true) == -1)
         {
           return -1;
         }
@@ -469,7 +469,7 @@ ACE_Service_Gestalt::initialize (ACE_TCHAR const *svc_name,
         ACE_Service_Config::global()->find_processed_static_svc(svc_name);
       if (assd != nullptr)
         {
-          this->process_directive_i(*assd, 0);
+          this->process_directive_i (*assd, false);
         }
       else
         {
@@ -758,7 +758,7 @@ ACE_Service_Gestalt::process_directive_i (ACE_Static_Svc_Descriptor const &ssd,
 
   if (!force_replace)
     {
-      if (this->repo_->find (ssd.name_, nullptr, 0) >= 0)
+      if (this->repo_->find (ssd.name_, nullptr, false) >= 0)
         {
           // The service is already there, just return
           return 0;
@@ -897,7 +897,7 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
   // being processed. Anytime we have to open a new file, we then can check
   // to see if it is not already being processed by searching for a dummy
   // service with a matching name.
-  if (this->repo_->find (file, nullptr, 0) >=0)
+  if (this->repo_->find (file, nullptr, false) >= 0)
     {
       ACELIB_DEBUG ((LM_WARNING,
                   ACE_TEXT ("ACE (%P|%t) Configuration file %s is currently")
@@ -926,7 +926,9 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
         // the method.
         if (ACE::debug ())
         {
-          ACELIB_DEBUG ((LM_ERROR, ACE_TEXT ("ACE (%P|%t): %p\n"), file));
+          ACELIB_DEBUG ((LM_ERROR,
+                    ACE_TEXT ("ACE (%P|%t): %p\n"),
+                    file));
         }
 
         // Use stat to find out if the file exists.  I didn't use access()
@@ -942,7 +944,7 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
         }
         result = -1;
       }
-    else
+      else
       {
         ACE_Svc_Conf_Param f (this, configuration_file.get ());
 
@@ -1003,7 +1005,7 @@ ACE_Service_Gestalt::process_directive (ACE_TCHAR const directive[])
   // other static services registered. Thus this instance will own both the
   // DLL and those static services, which implies that their finalization
   // will be performed in the correct order, i.e. prior to finalizing the DLL
-  ACE_Service_Config_Guard guard (this);
+  ACE_Service_Config_Guard const guard (this);
 
   return xml_svc_conf->parse_string (directive);
 #endif /* ACE_USES_CLASSIC_SVC_CONF == 1 */
@@ -1113,8 +1115,10 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
           ACE_Log_Msg::enable_debug_messages ();
         }
       else
-        // The user has requested no debugging info.
-        ACE_Log_Msg::disable_debug_messages ();
+        {
+          // The user has requested no debugging info.
+          ACE_Log_Msg::disable_debug_messages ();
+        }
     }
 
   if (!ignore_default_svc_conf_file)
@@ -1262,6 +1266,7 @@ ACE_Service_Gestalt::parse_args_i (int argc,
     }
 
   for (int c; (argc != 0) && ((c = get_opt ()) != -1); )
+  {
     switch (c)
       {
       case 'd':
@@ -1314,6 +1319,7 @@ ACE_Service_Gestalt::parse_args_i (int argc,
                       c));
         }
       }
+  }
 
   return 0;
 } /* parse_args_i () */

@@ -123,7 +123,7 @@ JAWS_Config_File_Impl::parse_file ()
   ssize_t count {};
   ACE_TCHAR const *sym_name;
   ACE_TCHAR const *sym_value;
-  int last_line_was_read = 0;
+  bool last_line_was_read = false;
   ACE_TCHAR *end_of_current_line {};
   ACE_TCHAR *p {};
 
@@ -165,7 +165,7 @@ JAWS_Config_File_Impl::parse_file ()
                   buffer.wr_ptr (1);
                 }
 
-              last_line_was_read = 1;
+              last_line_was_read = true;
             }
 
           buffer.wr_ptr ()[0] = '\0';

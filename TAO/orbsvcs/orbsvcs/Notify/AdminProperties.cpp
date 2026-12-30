@@ -80,11 +80,10 @@ TAO_Notify_AdminProperties::queue_full ()
     {
       return false;
     }
-  else
-    if (this->global_queue_length_ >= this->max_global_queue_length ().value ())
-      {
-        return true;
-      }
+  else if (this->global_queue_length_ >= this->max_global_queue_length ().value ())
+    {
+      return true;
+    }
 
   return false;
 }

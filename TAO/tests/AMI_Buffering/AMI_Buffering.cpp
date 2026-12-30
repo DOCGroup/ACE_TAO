@@ -68,7 +68,7 @@ AMI_Buffering::try_shutdown ()
   }
   if (this->max_nest_ > 1)
   {
-    ACE_DEBUG ((LM_DEBUG, "(%P|%t) max nesting level: %d\n", max_nest_));
+    ACE_DEBUG ((LM_DEBUG, "(%P|%t) max nesting level: %d\n", this->max_nest_));
   }
   this->admin_->shutdown ();
 

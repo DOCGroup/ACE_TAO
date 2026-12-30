@@ -278,9 +278,7 @@ mmap_remap_test()
 
     // Make sure the Pool options are set to allow
     // the segment to move
-    ACE_MMAP_Memory_Pool_Options data_opts(
-               nullptr,
-               ACE_MMAP_Memory_Pool_Options::NEVER_FIXED );
+    ACE_MMAP_Memory_Pool_Options const data_opts(nullptr, ACE_MMAP_Memory_Pool_Options::NEVER_FIXED );
     int i;
 
     for (i= 0; i<3; ++i)

@@ -149,10 +149,12 @@ ACEXML_NamespaceSupport::getPrefix (ACEXML_Char const *uri) const
   for (ACEXML_NS_CONTEXT_ITER iter (*this->effective_context_);
        iter.next (entry) != 0;
        iter.advance ())
-    if (entry->int_id_ == ACEXML_String (uri, nullptr, false))
-      {
-        return entry->ext_id_.c_str ();
-      }
+    {
+      if (entry->int_id_ == ACEXML_String (uri, nullptr, false))
+        {
+          return entry->ext_id_.c_str ();
+        }
+    }
 
   return nullptr;               // Nothing found.
 }
@@ -187,15 +189,17 @@ ACEXML_NamespaceSupport::getPrefixes (ACEXML_Char const *uri,
   for (ACEXML_NS_CONTEXT_ITER iter (*this->effective_context_);
        iter.next (entry) != 0;
        iter.advance ())
-    if (entry->int_id_ == ACEXML_String (uri, nullptr, false) &&
-        entry->ext_id_ != ACEXML_String (ACEXML_DEFAULT_NS_PREFIX, nullptr, false))
-      {
-        prefixes.enqueue_tail (entry->ext_id_.c_str ());
-      }
-    else
-      {
-        continue;
-      }
+    {
+      if (entry->int_id_ == ACEXML_String (uri, nullptr, false) &&
+          entry->ext_id_ != ACEXML_String (ACEXML_DEFAULT_NS_PREFIX, nullptr, false))
+        {
+          prefixes.enqueue_tail (entry->ext_id_.c_str ());
+        }
+      else
+        {
+          continue;
+        }
+    }
 
   return 0;                     // Nothing found.
 }

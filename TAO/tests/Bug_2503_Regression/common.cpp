@@ -24,7 +24,7 @@ void report_exception ()
   {
     throw;
   }
-  catch (CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("CORBA Exception raised:");
   }

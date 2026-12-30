@@ -77,7 +77,7 @@ namespace TAO
       /// Transport. Will throw NoContext if the (selected) transport
       /// () == 0, or if transport->connection_handler () == 0. Will
       /// throw NoContext, if no transport has been selected yet.
-      TAO_IIOP_Connection_Handler* handler ();
+      TAO_IIOP_Connection_Handler* handler () const;
     };
   }
 }

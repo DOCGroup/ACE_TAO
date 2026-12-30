@@ -91,12 +91,12 @@ parse_args (int argc, ACE_TCHAR **argv)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "[-r [measure reverse map effectiveness]] "
-                           "[-i iterations] "
-                           "\n",
-                           argv [0]),
-                          -1);
+                             "usage:  %s "
+                             "[-r [measure reverse map effectiveness]] "
+                             "[-i iterations] "
+                             "\n",
+                             argv [0]),
+                            -1);
       }
 
   // Indicates successful parsing of command line.
@@ -122,12 +122,12 @@ print_stats (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time)
       double const tmp = 1000 / elapsed_time.real_time;
 
       ACE_DEBUG ((LM_DEBUG,
-                  "\titerations\t = %d,\n"
+                  "\titerations\t = %B,\n"
                   "\treal_time\t = %0.06f ms,\n"
                   "\tuser_time\t = %0.06f ms,\n"
                   "\tsystem_time\t = %0.06f ms,\n"
                   "\t%0.00f calls/second\n",
-                  iterations,
+                  static_cast<size_t> (iterations),
                   elapsed_time.real_time   < 0.0 ? 0.0 : elapsed_time.real_time,
                   elapsed_time.user_time   < 0.0 ? 0.0 : elapsed_time.user_time,
                   elapsed_time.system_time < 0.0 ? 0.0 : elapsed_time.system_time,
@@ -168,8 +168,8 @@ reverse_map_effectiveness (test_i *servants)
   for (i = 0; i < iterations; i++)
     {
       u_long const hash_index =
-        ACE_Utils::truncate_cast<u_long> (reinterpret_cast<intptr_t> (std::addressof (servants[i])))
-        % active_object_map_size;
+        ACE_Utils::truncate_cast<u_long> (
+          reinterpret_cast<intptr_t> (std::addressof (servants[i]))) % active_object_map_size;
       ++hash_counter[hash_index];
     }
 
@@ -179,7 +179,7 @@ reverse_map_effectiveness (test_i *servants)
         {
           ACE_DEBUG ((LM_DEBUG, "\n"));
         }
-      ACE_DEBUG ((LM_DEBUG, "%d = %d, ", i, hash_counter[i]));
+      ACE_DEBUG ((LM_DEBUG, "%Lu = %Lu, ", i, hash_counter[i]));
     }
   ACE_DEBUG ((LM_DEBUG, "\n\n"));
 
@@ -287,8 +287,7 @@ child_poa_testing (PortableServer::POA_ptr root_poa)
                          "%ld",
                          i);
 
-        object_ids[i] =
-          PortableServer::string_to_ObjectId (id_buffer);
+        object_ids[i] = PortableServer::string_to_ObjectId (id_buffer);
 
         objects[i] =
           child_poa->create_reference_with_id (object_ids[i].in (),
@@ -304,8 +303,7 @@ child_poa_testing (PortableServer::POA_ptr root_poa)
 
     for (i = 0; i < iterations; i++)
       {
-        child_poa->activate_object_with_id (object_ids[i].in (),
-                                            std::addressof (servants[i]));
+        child_poa->activate_object_with_id (object_ids[i].in (), std::addressof (servants[i]));
       }
   }
 

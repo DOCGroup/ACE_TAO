@@ -36,7 +36,7 @@ void
 MPC_Generator::write_prolog (ACE_CString const &path)
 {
   ACE_CString const fname (path + "/" + mpcfilename_);
-  ACE_DEBUG ((LM_DEBUG, "writing file %s\n",fname.c_str()));
+  ACE_DEBUG ((LM_DEBUG, "writing file %C\n",fname.c_str()));
   mpcfile_.open(fname.c_str());
   if (!mpcfile_)
   {
@@ -212,7 +212,7 @@ Library::name () const
   return name_;
 }
 
-int
+bool
 Library::has_modules () const
 {
   return num_modules_ > 0;
@@ -238,15 +238,14 @@ Library::load_modules ()
   ACE_CString const subdir = path_ + "/.shobj";
 
   struct dirent **dent {};
-  num_modules_ = ACE_OS::scandir(ACE_TEXT_CHAR_TO_TCHAR (subdir.c_str()),
-                                 &dent, selector, comparator);
+  num_modules_ = ACE_OS::scandir(ACE_TEXT_CHAR_TO_TCHAR (subdir.c_str ()), &dent, selector, comparator);
 
   if (num_modules_ > 0) {
     modules_ = new Obj_Module * [num_modules_];
     for (int i = 0; i < num_modules_; i++) {
       ACE_CString ent_name (ACE_TEXT_ALWAYS_CHAR (dent[i]->d_name));
       modules_[i] = new Obj_Module(ent_name);
-      modules_[i]->add_source (ACE_CString(subdir + "/" + ent_name).c_str());
+      modules_[i]->add_source (ACE_CString (subdir + "/" + ent_name).c_str ());
       ACE_OS::free (dent[i]);
     };
   }
@@ -291,7 +290,7 @@ Library::resolve (Sig_List &undefs)
 }
 
 void
-Library::write_export_list (int show_ref_counts)
+Library::write_export_list (bool show_ref_counts)
 {
   if (num_modules_ < 1)
   {
@@ -307,7 +306,7 @@ Library::write_export_list (int show_ref_counts)
   }
 
   if (show_ref_counts) {
-    ACE_DEBUG ((LM_DEBUG, "Making directory %s\n",rcpath.c_str()));
+    ACE_DEBUG ((LM_DEBUG, "Making directory %C\n", rcpath.c_str ()));
     if (ACE_OS::mkdir (ACE_TEXT_CHAR_TO_TCHAR (rcpath.c_str ())) == -1 &&
         errno != EEXIST)
     {

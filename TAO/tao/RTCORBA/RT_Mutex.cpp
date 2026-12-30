@@ -34,8 +34,10 @@ TAO_RT_Mutex::try_lock (TimeBase::TimeT wait_time)
   int result {};
 
   if (wait_time == 0)
-    // No wait.
-    result = this->mu_.tryacquire ();
+    {
+      // No wait.
+      result = this->mu_.tryacquire ();
+    }
   else
     {
       // Wait for the specified amount of time before giving up.
@@ -78,7 +80,7 @@ TAO_RT_Mutex::name () const
 ///////////////////////////////////////////////////////////////////////////////
 #if (TAO_HAS_NAMED_RT_MUTEXES == 1)
 TAO_Named_RT_Mutex::TAO_Named_RT_Mutex (char const *name)
-  : name_ (name)
+  : name_ (name != nullptr ? name : "")
 {
 }
 

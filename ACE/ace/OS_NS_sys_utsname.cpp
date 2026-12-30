@@ -21,7 +21,7 @@ ACE_OS::uname (ACE_utsname *name)
 #if !defined (ACE_LACKS_UNAME)
   return ::uname (name);
 #elif defined (ACE_WIN32)
-  size_t maxnamelen = sizeof name->nodename;
+  size_t const maxnamelen = sizeof name->nodename;
   std::strcpy (name->sysname, "Win32");
 
 # if defined (ACE_HAS_WIN32_GETVERSION)

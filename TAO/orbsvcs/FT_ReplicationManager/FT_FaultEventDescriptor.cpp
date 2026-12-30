@@ -11,6 +11,7 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
+#include <string>
 #include "FT_FaultEventDescriptor.h"
 
 #include "ace/SString.h"
@@ -24,10 +25,10 @@ TAO::FT_FaultEventDescriptor::FT_FaultEventDescriptor ()
 }
 
 // Debugging support.
-void TAO::FT_FaultEventDescriptor::dump ()
+void TAO::FT_FaultEventDescriptor::dump () const
 {
   // Get the location as a string.
-  ACE_CString loc_as_string;
+  std::string loc_as_string;
   for (CORBA::ULong li {}; li < this->location->length(); ++li)
   {
     if (li > 0)

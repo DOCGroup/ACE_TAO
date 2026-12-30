@@ -156,10 +156,12 @@ ACE_OS::argv_to_string (int argc,
               for (ACE_TCHAR *p = temp;
                    *p != 0;
                    *end++ = *p++)
-                if (*p == ACE_TEXT ('"'))
-                  {
-                    *end++ = ACE_TEXT ('\\');
-                  }
+                {
+                  if (*p == ACE_TEXT ('"'))
+                    {
+                      *end++ = ACE_TEXT ('\\');
+                    }
+                }
 
               *end++ = ACE_TEXT ('\0');
             }
@@ -863,15 +865,16 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
   // Make sure that the buffer we're copying into is always large
   // enough.
   if (cp - buf >= ACE_DEFAULT_ARGV_BUFSIZ)
+    {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_ALLOCATOR_RETURN(argp,
-                       static_cast<ACE_TCHAR *>(ACE_Allocator::instance()->malloc(sizeof (ACE_TCHAR) * (cp - buf + 1))),
-                       -1);
+      ACE_ALLOCATOR_RETURN(argp,
+                           static_cast<ACE_TCHAR *> (
+                             ACE_Allocator::instance()->malloc(sizeof (ACE_TCHAR) * (cp - buf + 1))),
+                           -1);
 #else
-      ACE_NEW_RETURN (argp,
-                      ACE_TCHAR[cp - buf + 1],
-                      -1);
+      ACE_NEW_RETURN (argp, ACE_TCHAR[cp - buf + 1], -1);
 #endif /* ACE_HAS_ALLOC_HOOKS */
+    }
 
   // Make a new argv vector of argc + 1 elements.
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -897,29 +900,31 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
       // Copy next argument and move to next whitespace..
       cp = argp;
       while (*ptr != ACE_TEXT ('\0') && !ACE_OS::ace_isspace (*ptr))
-        if (*ptr == ACE_TEXT ('\'') || *ptr == ACE_TEXT ('"'))
-          {
-            ACE_TCHAR const quote = *ptr++;
+        {
+          if (*ptr == ACE_TEXT ('\'') || *ptr == ACE_TEXT ('"'))
+            {
+              ACE_TCHAR const quote = *ptr++;
 
-            while (*ptr != ACE_TEXT ('\0')
-                   && (*ptr != quote || ptr[-1] == ACE_TEXT ('\\')))
-              {
-                if (*ptr == quote && ptr[-1] == ACE_TEXT ('\\'))
-                  {
-                    --cp;
-                  }
-                *cp++ = *ptr++;
-              }
+              while (*ptr != ACE_TEXT ('\0')
+                     && (*ptr != quote || ptr[-1] == ACE_TEXT ('\\')))
+                {
+                  if (*ptr == quote && ptr[-1] == ACE_TEXT ('\\'))
+                    {
+                      --cp;
+                    }
+                  *cp++ = *ptr++;
+                }
 
-            if (*ptr == quote)
-              {
-                ++ptr;
-              }
-          }
-        else
-          {
-            *cp++ = *ptr++;
-          }
+              if (*ptr == quote)
+                {
+                  ++ptr;
+                }
+            }
+          else
+            {
+              *cp++ = *ptr++;
+            }
+        }
 
       *cp = ACE_TEXT ('\0');
 
@@ -931,11 +936,13 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
           if (argv[i] == nullptr)
             {
               if (argp != arg)
+                {
 #if defined (ACE_HAS_ALLOC_HOOKS)
                   ACE_Allocator::instance()->free(argp);
 #else
                   delete [] argp;
 #endif /* ACE_HAS_ALLOC_HOOKS */
+                }
               errno = ENOMEM;
               return -1;
             }

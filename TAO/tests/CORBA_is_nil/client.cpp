@@ -7,7 +7,7 @@ int process_result = 1;
 
 int parse_args (int argc, ACE_TCHAR *argv[])
 {
-ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("f:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("f:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
@@ -65,21 +65,21 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil(helloRef.in()))
       {
          ACE_DEBUG ((LM_DEBUG,
-                     ACE_TEXT ("Correctly detected nil Object reference.\n")));
+                      ACE_TEXT ("Correctly detected nil Object reference.\n")));
          CORBA::Object_var var = CORBA::Object::_duplicate(helloRef.in());
          if (CORBA::is_nil(var))
          {
             ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("Duplicated Object reference works too.\n")));
+                          ACE_TEXT ("Duplicated Object reference works too.\n")));
             process_result = 0;
          }
          else
          {
             ACE_ERROR_RETURN ((LM_DEBUG,
-                               "ERROR:\n%C\n$%C\n",
-                               "CORBA::is_nil(Hello_ptr) returned false!"
-                               "CORBA::is_nil(Object_var) returned true!"),
-                              1);
+                                 "ERROR:\n%C\n$%C\n",
+                                 "CORBA::is_nil(Hello_ptr) returned false!"
+                                 "CORBA::is_nil(Object_var) returned true!"),
+                                1);
          }
       }
       else
@@ -88,9 +88,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
          if (CORBA::is_nil(obj))
          {
             ACE_DEBUG ((LM_DEBUG,
-                        "ERROR (causes exception further down):\n%C\n%C\n",
-                        "CORBA::is_nil(Hello_ptr) returned false!"
-                        "CORBA::is_nil(Object_ptr) returned true!"));
+                          "ERROR (causes exception further down):\n%C\n%C\n",
+                          "CORBA::is_nil(Hello_ptr) returned false!"
+                          "CORBA::is_nil(Object_ptr) returned true!"));
          }
          CORBA::String_var aString = helloRef->get_string();
          ACE_DEBUG ((LM_DEBUG,

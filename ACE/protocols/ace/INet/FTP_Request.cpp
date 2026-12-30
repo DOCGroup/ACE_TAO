@@ -59,8 +59,7 @@ namespace ACE
             if (ch != eof_)
               {
                 // get arg
-                ACE_Array<ACE_CString>::size_type n =
-                    args.size ();
+                ACE_Array<ACE_CString>::size_type const n = args.size ();
                 args.size (n + 1);
                 ACE_CString& arg = args[n];
                 while (ch != eof_ && !ACE_OS::ace_isspace (ch))
@@ -112,9 +111,9 @@ namespace ACE
             ch = str.get ();
           }
         if (!ACE_OS::ace_isspace (ch))
-          {
-            return false; // invalid FTP command string
-          }
+        {
+          return false; // invalid FTP command string
+        }
         if (ch != '\r' && ch != '\n')
           {
             // skip whitespace

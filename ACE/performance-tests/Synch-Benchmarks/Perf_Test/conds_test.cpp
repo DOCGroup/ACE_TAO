@@ -37,10 +37,10 @@ Cond_Signal_Test::svc ()
       {
         mutex.acquire ();
 
-        while (resources > 0)
-          {
+          while (resources > 0)
+    {
             notfull.wait ();
-          }
+    }
 
         ++performance_test_options.thr_work_count[ni];
         resources = performance_test_options.thr_count () - 1;

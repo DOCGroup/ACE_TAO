@@ -24,6 +24,7 @@ class Consumer_Client : public Notify_Test_Client
 public:
   Consumer_Client& operator= (Consumer_Client const&) = delete;
   Consumer_Client& operator= (Consumer_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
@@ -100,7 +101,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (filter.in ()))
       {
         ACE_ERROR ((LM_ERROR,
-          " (%P|%t) Consumer unable to initialize filter.\n"));
+          ACE_TEXT (" (%P|%t) Consumer unable to initialize filter.\n")));
         return 1;
       }
 

@@ -52,8 +52,8 @@ Nestea_Server_i::parse_args ()
         if (this->ior_output_file_ == 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to open %s for writing: %p\n",
-                               get_opts.opt_arg ()), -1);
+                                 "Unable to open %s for writing: %p\n",
+                                 get_opts.opt_arg ()), -1);
           }
         break;
       case '?':  // display help for use of the server.
@@ -81,9 +81,10 @@ Nestea_Server_i::parse_args ()
 // - Uses the IR helper class to alter the object
 // - Creates an IOR from the servant and outputs it to a file
 
-static void printEnvVars() {
-  char* useimr = ACE_OS::getenv("TAO_USE_IMR");
-  char* ior = ACE_OS::getenv("ImplRepoServiceIOR");
+static void printEnvVars ()
+{
+  char const *useimr = ACE_OS::getenv ("TAO_USE_IMR");
+  char const *ior = ACE_OS::getenv ("ImplRepoServiceIOR");
   ACE_OS::printf ("nestea_server: TAO_USE_IMR=%s\n", useimr != nullptr ? useimr : "<null>");
   ACE_OS::printf ("nestea_server: ImplRepoServiceIOR=%s\n", ior != nullptr ? ior : "<null>");
 }
@@ -160,7 +161,7 @@ Nestea_Server_i::init (int argc, ACE_TCHAR **argv)
       CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
       if (TAO_debug_level > 0)
       {
-        ACE_DEBUG ((LM_DEBUG, "The IOR is: <%s>\n", ior.in ()));
+        ACE_DEBUG ((LM_DEBUG, "The IOR is: <%C>\n", ior.in ()));
       }
 
       TAO_Root_POA * const tmp_poa = dynamic_cast<TAO_Root_POA *> (nestea_poa_.in ());
@@ -202,7 +203,7 @@ Nestea_Server_i::run ()
 
       this->orb_->run (tv);
 
-      this->root_poa_->destroy(1, 1);
+      this->root_poa_->destroy (true, true);
       this->orb_->destroy ();
     }
   catch (CORBA::Exception const &ex)

@@ -8,6 +8,7 @@ struct Server_Options
   ACE_TCHAR const *ior_output_file {};
   int run_orb {};
 };
+
 int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
@@ -21,7 +22,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
         options.ior_output_file = get_opts.opt_arg ();
         break;
       case 'r':
-        options.run_orb = 1;
+        options.run_orb = true;
         break;
       case '?':
       default:
@@ -84,7 +85,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
           if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                                options.ior_output_file),
                               1);
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
@@ -92,9 +93,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // RUn the event loop if needed
       if (options.run_orb)
-        {
-          orb->run ();
-        }
+      {
+        orb->run ();
+      }
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
 

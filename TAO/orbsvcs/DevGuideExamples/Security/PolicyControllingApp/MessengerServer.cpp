@@ -38,7 +38,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     //Get reference to Root POA
-    CORBA::Object_var obj = orb->resolve_initial_references( "RootPOA" );
+    CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
     PortableServer::POA_var poa = PortableServer::POA::_narrow( obj.in() );
 
     // Activate POA Manager
@@ -46,17 +46,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     mgr->activate();
 
     // Create an object
-    PortableServer::Servant_var<Messenger_i> messenger_servant = new Messenger_i;
+    PortableServer::Servant_var<Messenger_i> const messenger_servant = new Messenger_i;
 
     // Register the servant with the RootPOA, obtain its object
     // reference, stringify it, and write it to a file.
-    PortableServer::ObjectId_var oid =
-      poa->activate_object( messenger_servant.in() );
-    CORBA::Object_var messenger_obj = poa->id_to_reference( oid.in() );
-    CORBA::String_var str = orb->object_to_string( messenger_obj.in() );
-    std::ofstream iorFile( ACE_TEXT_ALWAYS_CHAR(ior_output_file) );
-    iorFile << str.in() << std::endl;
-    iorFile.close();
+    PortableServer::ObjectId_var const oid =
+      poa->activate_object(messenger_servant.in ());
+    CORBA::Object_var const messenger_object = poa->id_to_reference(oid.in ());
+    CORBA::String_var str = orb->object_to_string(messenger_object.in ());
+    std::ofstream ior_file(ACE_TEXT_ALWAYS_CHAR (ior_output_file));
+    ior_file << str.in() << std::endl;
+    ior_file.close();
     std::cout << "IOR written to file " << ior_output_file << std::endl;
 
     // Accept requests

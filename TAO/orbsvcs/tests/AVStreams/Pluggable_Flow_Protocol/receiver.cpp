@@ -116,8 +116,7 @@ Receiver::init (int,
   if (this->naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Unable to initialize "
-                         "the TAO_Naming_Client\n"),
+                         "Unable to initialize the TAO_Naming_Client\n"),
                         -1);
     }
 
@@ -179,8 +178,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       mgr->activate ();
 
       // Initialize the AVStreams components.
-      TAO_AV_CORE::instance ()->init (orb.in (),
-                                      root_poa.in ());
+      TAO_AV_CORE::instance ()->init (orb.in (), root_poa.in ());
 
       int result =
         parse_args (argc,
@@ -194,7 +192,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                    "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Cannot open output file %s\n",
+                           ACE_TEXT ("Cannot open output file %s\n"),
                            output_file_name),
                           -1);
 

@@ -29,7 +29,7 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExp
     {
       if (TAO_debug_level > 0)
       {
-        ACE_DEBUG ((LM_DEBUG, "(%t) received  = %s\n", constraint_list[i].constraint_expr.in ()));
+        ACE_DEBUG ((LM_DEBUG, "(%t) received  = %C\n", constraint_list[i].constraint_expr.in ()));
       }
 
       // Check Poolid
@@ -70,13 +70,15 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExp
 }
 
 void
-TAO_Notify_Tests_RT_Test_Filter::modify_constraints (CosNotifyFilter::ConstraintIDSeq const& /*del_list*/,
+TAO_Notify_Tests_RT_Test_Filter::modify_constraints (
+  CosNotifyFilter::ConstraintIDSeq const& /*del_list*/,
   CosNotifyFilter::ConstraintInfoSeq const& /*modify_list*/)
 {
 }
 
 CosNotifyFilter::ConstraintInfoSeq*
-TAO_Notify_Tests_RT_Test_Filter::get_constraints (CosNotifyFilter::ConstraintIDSeq const& /*id_list*/)
+TAO_Notify_Tests_RT_Test_Filter::get_constraints (
+  CosNotifyFilter::ConstraintIDSeq const& /*id_list*/)
 {
   return nullptr;
 }
@@ -120,7 +122,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
 
   if (TAO_debug_level > 0)
   {
-    ACE_DEBUG ((LM_DEBUG, "TAO_Notify_Tests_RT_Test_Filter (%x) ::match_structured (%t)\n", this));
+    ACE_DEBUG ((LM_DEBUG, "TAO_Notify_Tests_RT_Test_Filter (%@) ::match_structured (%t)\n", this));
   }
 
   TAO_Root_POA* const poa = dynamic_cast<TAO_Root_POA*> (this->_default_POA ());

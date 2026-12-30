@@ -99,7 +99,7 @@ SnmpUInt32 &SnmpUInt32::operator= (SnmpUInt32 const &uli)
 }
 
 // otherwise, behave like an unsigned long int
-SnmpUInt32::operator unsigned long()
+SnmpUInt32::operator unsigned long() const
 {
   return smival.value.uNumber;
 }
@@ -193,7 +193,7 @@ SnmpSyntax& SnmpInt32::operator=( SnmpSyntax &in_val)
 }
 
 // otherwise, behave like a long int
-SnmpInt32::operator long()
+SnmpInt32::operator long() const
 {
   return smival.value.sNumber;
 }

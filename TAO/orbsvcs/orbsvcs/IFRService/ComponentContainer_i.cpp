@@ -228,8 +228,7 @@ TAO_ComponentContainer_i::create_home_i (
 
   if (! CORBA::is_nil (primary_key))
     {
-      char *primary_key_path =
-        TAO_IFR_Service_Utils::reference_to_path (primary_key);
+      char *primary_key_path = TAO_IFR_Service_Utils::reference_to_path (primary_key);
         this->repo_->config ()->set_string_value (new_key,
                                                   "primary_key",
                                                   primary_key_path);
@@ -328,10 +327,7 @@ TAO_ComponentContainer_i::create_event_i (
                                   TAO_IFR_Service_Utils::tmp_key_,
                                   false
                                 );
-      TAO_IFR_Service_Utils::name_exists (&TAO_ValueDef_i::name_clash,
-                                          new_key,
-                                          this->repo_,
-                                          CORBA::dk_Value);
+      TAO_IFR_Service_Utils::name_exists (&TAO_ValueDef_i::name_clash, new_key, this->repo_, CORBA::dk_Value);
 
       this->repo_->config ()->set_string_value (new_key,
                                                 "base_value",
@@ -352,9 +348,7 @@ TAO_ComponentContainer_i::create_event_i (
       for (i = 0; i < length; ++i)
         {
           char * const base_path =
-            TAO_IFR_Service_Utils::reference_to_path (
-                abstract_base_values[i]
-              );
+            TAO_IFR_Service_Utils::reference_to_path (abstract_base_values[i] );
           char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->set_string_value (bases_key,
                                                     stringified,
@@ -380,9 +374,7 @@ TAO_ComponentContainer_i::create_event_i (
       for (i = 0; i < length; ++i)
         {
           supported_path =
-            TAO_IFR_Service_Utils::reference_to_path (
-                supported_interfaces[i]
-              );
+            TAO_IFR_Service_Utils::reference_to_path (supported_interfaces[i] );
           char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->set_string_value (supported_key,
                                                     stringified,
@@ -410,10 +402,7 @@ TAO_ComponentContainer_i::create_event_i (
       for (i = 0; i < length; ++i)
         {
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
-          this->repo_->config ()->open_section (initializers_key,
-                                                stringified,
-                                                true,
-                                                initializer_key);
+          this->repo_->config ()->open_section (initializers_key, stringified, true, initializer_key);
           this->repo_->config ()->set_string_value (
                                       initializer_key,
                                       "name",
@@ -436,10 +425,7 @@ TAO_ComponentContainer_i::create_event_i (
               for (CORBA::ULong j {}; j < count; ++j)
                 {
                   stringified = TAO_IFR_Service_Utils::int_to_string (j);
-                  this->repo_->config ()->open_section (outer_key,
-                                                        stringified,
-                                                        true,
-                                                        inner_key);
+                  this->repo_->config ()->open_section (outer_key, stringified, true, inner_key);
 
                   this->repo_->config ()->set_string_value (
                       inner_key,
@@ -480,9 +466,7 @@ TAO_ComponentContainer_i::create_event_i (
                     );
 
                   stringified = TAO_IFR_Service_Utils::int_to_string (k);
-                  this->repo_->config ()->set_string_value (outer_key,
-                                                            stringified,
-                                                            excep_path);
+                  this->repo_->config ()->set_string_value (outer_key, stringified, excep_path);
                 }
             }
         }

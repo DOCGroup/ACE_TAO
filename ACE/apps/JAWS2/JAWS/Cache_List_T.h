@@ -28,8 +28,8 @@ public:
   JAWS_Cache_List &operator= (JAWS_Cache_List const &) = delete;
   JAWS_Cache_List &operator= (JAWS_Cache_List &&) = delete;
 
-  int is_empty () const;
-  int is_full () const;
+  bool is_empty () const;
+  bool is_full () const;
 
   size_t size () const;
   size_t maxsize () const;
@@ -80,7 +80,7 @@ public:
   using Cache_List = JAWS_Cache_List<EXT_ID, FACT, H_FN, E_FN>;
 
   JAWS_Cache_List_Item (EXT_ID const &ext_id, JAWS_Cache_Object *const &int_id);
-  unsigned int priority ();
+  unsigned int priority () const;
 
 private:
   EXT_ID ext_id_;

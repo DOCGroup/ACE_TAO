@@ -97,8 +97,10 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::remap (EXCEPTION_POINTERS *ep)
   // defined. Thus currently this will only work for
   // ACE_MMap_Memory_Pool.
   if (this->allocator_->alloc ().memory_pool ().remap (addr) == -1)
-    // Kick it upstairs...
-    return EXCEPTION_CONTINUE_SEARCH;
+    {
+      // Kick it upstairs...
+      return EXCEPTION_CONTINUE_SEARCH;
+    }
 
 #if __X86__
   // This is 80x86-specific.
@@ -207,13 +209,17 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::shared_bind_i (
         }
 
       if (result == -1)
-        // Free our dynamically allocated memory.
-        this->allocator_->free (ptr);
+        {
+          // Free our dynamically allocated memory.
+          this->allocator_->free (ptr);
+        }
       else
-        // If bind() or rebind() succeed, they will automatically sync
-        // up the map manager entry.  However, we must sync up our
-        // name/value memory.
-        this->allocator_->sync (ptr, total_len);
+        {
+          // If bind() or rebind() succeed, they will automatically sync
+          // up the map manager entry.  However, we must sync up our
+          // name/value memory.
+          this->allocator_->sync (ptr, total_len);
+        }
 
       return result;
     }

@@ -302,7 +302,7 @@ TAO_SSLIOP_Endpoint::set_sec_attrs (::Security::QOP q,
   this->qop_ = q;
   this->trust_ = t;
   this->credentials_ = TAO::SSLIOP::OwnCredentials::_duplicate (c);
-  this->credentials_set_ = 1;
+  this->credentials_set_ = true;
 
   // reset the hash value to force a recomputation.
   this->hash_val_ = 0;

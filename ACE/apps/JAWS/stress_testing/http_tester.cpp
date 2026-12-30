@@ -63,7 +63,13 @@ client_thread (void *data)
   return nullptr;
 }
 
-int driver(char *id, int total_num, float requests_sec, char *url1, float p1, char *url2, float p2, char *url3, float p3, int tcp_nodelay, int sockbufsiz) {
+int
+driver (char const *id, int total_num, float requests_sec,
+        char const *url1, float p1,
+        char const *url2, float p2,
+        char const *url3, float p3,
+        int tcp_nodelay, int sockbufsiz)
+{
   // construct the client parameters packet
 
   Client_Parameters::tcp_nodelay = tcp_nodelay;

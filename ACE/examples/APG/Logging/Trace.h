@@ -24,14 +24,14 @@ public:
           lm->trace_active (1);
           ACE_DEBUG
             ((LM_TRACE,
-              ACE_TEXT ("%s%*s(%t) calling %s in file `%s'")
-              ACE_TEXT (" on line %d\n"),
-              this->prefix_,
-              Trace::nesting_indent_ * lm->inc (),
-              ACE_TEXT (""),
-              this->name_,
-              this->file_,
-              this->line_));
+            ACE_TEXT ("%s%*s(%t) calling %s in file `%s'")
+            ACE_TEXT (" on line %d\n"),
+            this->prefix_,
+            Trace::nesting_indent_ * lm->inc (),
+            ACE_TEXT (""),
+            this->name_,
+            this->file_,
+            this->line_));
           lm->trace_active (0);
         }
     }
@@ -42,25 +42,25 @@ public:
   }
 
   ~Trace ()
-    {
-      ACE_Log_Msg *const lm = ACE_LOG_MSG;
-      if (lm->tracing_enabled ()
-          && lm->trace_active () == 0)
-        {
-          lm->trace_active (1);
-          ACE_DEBUG
-            ((LM_TRACE,
-              ACE_TEXT ("%s%*s(%t) leaving %s in file `%s'")
-              ACE_TEXT (" on line %d\n"),
-              this->prefix_,
-              Trace::nesting_indent_ * lm->dec (),
-              ACE_TEXT (""),
-              this->name_,
-              this->file_,
-              this->line_));
-          lm->trace_active (0);
-        }
-    }
+  {
+    ACE_Log_Msg *const lm = ACE_LOG_MSG;
+    if (lm->tracing_enabled ()
+        && lm->trace_active () == 0)
+      {
+        lm->trace_active (true);
+        ACE_DEBUG
+          ((LM_TRACE,
+            ACE_TEXT ("%s%*s(%t) leaving %s in file `%s'")
+            ACE_TEXT (" on line %d\n"),
+            this->prefix_,
+            Trace::nesting_indent_ * lm->dec (),
+            ACE_TEXT (""),
+            this->name_,
+            this->file_,
+            this->line_));
+        lm->trace_active (false);
+      }
+  }
   Trace (Trace const &) = delete;
   Trace (Trace &&) = delete;
   Trace &operator= (Trace const &) = delete;

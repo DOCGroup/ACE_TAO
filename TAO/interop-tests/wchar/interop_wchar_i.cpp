@@ -1,14 +1,13 @@
 #include "interop_wchar_i.h"
 
 interop_WChar_Passer_i::interop_WChar_Passer_i (CORBA::ORB_ptr o,
-                                                int verbose)
+                                                bool verbose)
   : orb_ (CORBA::ORB::_duplicate (o)),
     ref_ (verbose)
 {
 }
 
 // Implementation skeleton destructor
-interop_WChar_Passer_i::~interop_WChar_Passer_i () = default;
 
 char *
 interop_WChar_Passer_i::orb_name ()
@@ -93,7 +92,7 @@ interop_WChar_Passer_i::wstructseq_from_server (CORBA::Short key)
   interop::wstructseq_var wsListI = new interop::wstructseq();
   wsListI->length (5);
 
-  for (CORBA::ULong i = 0; i < wsListI->length(); ++i)
+  for (CORBA::ULong i = 0; i < wsListI->length (); ++i)
     {
       wsListI[i].st_char = this->wchar_from_server (key);
       wsListI[i].st_string = this->wstring_from_server (key);
@@ -206,5 +205,5 @@ interop_WChar_Passer_i::exception_test (CORBA::Short key)
 void
 interop_WChar_Passer_i::shutdown ()
 {
-  this->orb_->shutdown(0);
+  this->orb_->shutdown (false);
 }

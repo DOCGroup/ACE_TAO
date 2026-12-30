@@ -123,8 +123,8 @@ public:
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   // Flag to know when we are done.
-  int done () const;
-  void done (int);
+  bool done () const;
+  void done (bool);
 
   /// Accessor to connection manager.
   Connection_Manager &connection_manager ();

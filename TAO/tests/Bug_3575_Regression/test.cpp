@@ -3,7 +3,7 @@
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  char const *str = "Some string";
+  constexpr char str[] = "Some string";
   constexpr CORBA::ULong sequence_length = 1;
 
   CORBA::StringSeq seq {};

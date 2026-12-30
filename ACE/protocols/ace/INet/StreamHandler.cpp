@@ -455,7 +455,7 @@ namespace ACE
         // set notification strategy if reactive
         NotificationStrategyGuard ns_guard__(*this,
                                              use_reactor ?
-                                                std::addressof (this->notification_strategy_) : 0);
+                                                std::addressof (this->notification_strategy_) : nullptr);
 
         size_t const datasz = length * char_size;
         ACE_Message_Block *mb = 0;
@@ -532,7 +532,7 @@ namespace ACE
             while (this->connected_)
               {
                 result = this->handle_output_i (this->use_timeout () ?
-                                                    std::addressof (max_wait_time) : nullptr);
+                                                              std::addressof (max_wait_time) : nullptr);
 
                 // If we got our message out, no need to run the event loop any
                 // further.

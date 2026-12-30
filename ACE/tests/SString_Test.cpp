@@ -534,8 +534,12 @@ run_main (int, ACE_TCHAR *[])
         ACE_ERROR((LM_ERROR,"Auto_ptr s:\n"));
       };
 
-    ACE_CString s7 (s.get ());
-    if (s1 != s7){ACE_ERROR((LM_ERROR,"Set #2:\n"));return 1;}
+    ACE_CString const s7 (s.get ());
+    if (s1 != s7)
+      {
+        ACE_ERROR((LM_ERROR,"Set #2:\n"));
+        return 1;
+      }
   }
 
   {

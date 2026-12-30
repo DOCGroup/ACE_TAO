@@ -270,13 +270,12 @@ TAO_IMR_Op::display_server_information (ImplementationRepository::ServerInformat
   ORBSVCS_DEBUG ((LM_DEBUG, "  Activation Mode: %C\n", act));
   ORBSVCS_DEBUG ((LM_DEBUG, "  Number of retries: %d\n%C", limit - 1, locked_out));
 
-
   for (CORBA::ULong i {}; i < info.startup.environment.length (); ++i)
-    {
+              {
       ORBSVCS_DEBUG ((LM_DEBUG, "Environment Variable: %C=%C\n",
       info.startup.environment[i].name.in (),
       info.startup.environment[i].value.in ()));
-    }
+              }
 
   if (info.startup.activation == ImplementationRepository::PER_CLIENT)
     {
@@ -289,9 +288,12 @@ TAO_IMR_Op::display_server_information (ImplementationRepository::ServerInformat
                   "  Running at endpoint: %C\n",
                   info.partial_ior.in ()));
     }
-  else   // I am assuming that a blank partial_ior means currently not running.
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "  Not currently running\n"));
+  else
+    {
+      // I am assuming that a blank partial_ior means currently not running.
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "  Not currently running\n"));
+    }
 
   ORBSVCS_DEBUG ((LM_DEBUG, "\n"));
 }
@@ -619,13 +621,13 @@ TAO_IMR_Op_List::parse (int argc, ACE_TCHAR **argv)
       switch (c)
       {
       case 'v': // verbose server display
-        this->verbose_server_information_ = 1;
+        this->verbose_server_information_ = true;
         break;
       case 't':
-        this->terse_ = 1;
+        this->terse_ = true;
         break;
       case 'a':
-        this->list_only_active_servers_ = 1;
+        this->list_only_active_servers_ = true;
         break;
       case 'n':
         this->how_many_ = ACE_OS::atoi (get_opts.opt_arg ());
@@ -790,7 +792,7 @@ TAO_IMR_Op_ShutdownRepo::parse (int argc, ACE_TCHAR **argv)
 }
 
 void
-TAO_IMR_Op_Register::addenv (ACE_TCHAR *opt)
+TAO_IMR_Op_Register::addenv (ACE_TCHAR const *opt)
 {
   CORBA::ULong length = this->environment_vars_.length ();
   // Increase the length of the sequence
@@ -1234,7 +1236,7 @@ TAO_IMR_Op_List::run ()
           this->imr_->find (this->server_name_.c_str (), si);
           if (std::strlen (si->server.in ()) > 0)
             {
-              this->verbose_server_information_ = 1;
+              this->verbose_server_information_ = true;
               this->display_server_information (si.in ());
             }
           else

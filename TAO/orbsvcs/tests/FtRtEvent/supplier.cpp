@@ -44,14 +44,14 @@ get_event_channel(int argc, ACE_TCHAR** argv)
       case 'h':
       case '?':
         ACE_DEBUG ((LM_DEBUG,
-                   ACE_TEXT ("Usage: %s ")
-                   ACE_TEXT ("-i ftrt_eventchannel_ior\n")
-                   ACE_TEXT ("-n       do not use gateway\n")
-                   ACE_TEXT ("-t time  Time interval in seconds between events (default 1.0)\n")
-                   ACE_TEXT ("\n"),
+                      ACE_TEXT ("Usage: %s ")
+                      ACE_TEXT ("-i ftrt_eventchannel_ior\n")
+                      ACE_TEXT ("-n       do not use gateway\n")
+                      ACE_TEXT ("-t time  Time interval in seconds between events (default 1.0)\n")
+                      ACE_TEXT ("\n"),
                       argv[0]));
-        return nullptr;
-      }
+          return nullptr;
+        }
     }
 
   if (CORBA::is_nil (channel.in ()))
@@ -87,26 +87,24 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       = get_event_channel (argc, argv);
 
 
-    if (CORBA::is_nil (channel.in ()))
+      if (CORBA::is_nil (channel.in ()))
       {
         return -1;
       }
 
-    PortableServer::POA_var poa =
-      resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
+      PortableServer::POA_var const poa = resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
 
-    PortableServer::POAManager_var const mgr = poa->the_POAManager ();
+      PortableServer::POAManager_var const mgr = poa->the_POAManager ();
 
       mgr->activate ();
 
-    PushSupplier_impl push_supplier (orb.in ());
-    if (push_supplier.init (channel.in ()) == -1)
-    {
-      return -1;
-    }
+      PushSupplier_impl push_supplier (orb.in ());
+      if (push_supplier.init (channel.in ()) == -1)
+      {
+        return -1;
+      }
 
-    RtecEventComm::PushSupplier_var
-      supplier = push_supplier._this();
+      RtecEventComm::PushSupplier_var const supplier = push_supplier._this ();
 
     orb->run ();
   }

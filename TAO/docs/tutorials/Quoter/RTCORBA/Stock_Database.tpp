@@ -65,9 +65,7 @@ Stock_Database<CALLBACK_TYPE>::Stock_Database (Init_Map const &stockmap,
   : rate_ (rate),
     active_ (false)
 {
-  std::for_each (stockmap.begin (),
-                 stockmap.end (),
-                 Map_Init<CALLBACK_TYPE> (this->stock_map_));
+  std::for_each (stockmap.begin (), stockmap.end (), Map_Init<CALLBACK_TYPE> (this->stock_map_));
 }
 
 // get_stock_info
@@ -75,16 +73,13 @@ template <typename CALLBACK_TYPE>
 typename Stock_Database<CALLBACK_TYPE>::StockInfo
 Stock_Database<CALLBACK_TYPE>::get_stock_info(char const *name)
 {
-  ACE_READ_GUARD_RETURN (ACE_RW_Thread_Mutex,
-                         guard,
-                         this->lock_,
-                         StockInfo ("Error"));
+  ACE_READ_GUARD_RETURN (ACE_RW_Thread_Mutex, guard, this->lock_, StockInfo ("Error"));
 
   // Locate the <stock_name> in the database.
   ACE_DEBUG ((LM_DEBUG,
               "*** message: searching the stock_map_ for the stock_name\n"));
 
-  typename Stock_Map::iterator iter = this->stock_map_.find (std::string (name));
+  typename Stock_Map::const_iterator iter = this->stock_map_.find (std::string (name));
 
   if (iter == this->stock_map_.end ())
     throw Invalid_Stock ();
@@ -168,9 +163,7 @@ Stock_Database<CALLBACK_TYPE>::handle_signal (int,
 
   input.close ();
 
-  std::for_each (map.begin (),
-                 map.end (),
-                 Map_Init<CALLBACK_TYPE> (this->stock_map_));
+  std::for_each (map.begin (), map.end (), Map_Init<CALLBACK_TYPE> (this->stock_map_));
 
   return 0;
 }
@@ -204,7 +197,7 @@ struct Stock_Updater
       item.second.high_ = item.second.last_;
   }
 
-  void operator () (typename Stock_Database<CALLBACK_TYPE>::Callback_Map::value_type &item)
+  void operator () (typename Stock_Database<CALLBACK_TYPE>::Callback_Map::value_type const &item)
   {
     (*item.second)  (changed_);
   }

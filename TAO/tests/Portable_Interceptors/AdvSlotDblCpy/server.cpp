@@ -58,8 +58,7 @@ namespace
     CORBA::Long const correctRSCvalue)
   {
     CORBA::Long number {};
-    CORBA::String_var
-      op= ri->operation ();
+    CORBA::String_var const op = ri->operation ();
 
     bool const correctOperation =
       (0 == std::strcmp (op.in (), "invoke_me"));
@@ -182,7 +181,7 @@ public:
   InvokeMeImpl (InvokeMeImpl &&) = delete;
   InvokeMeImpl & operator = (InvokeMeImpl const &) = delete;
   InvokeMeImpl & operator = (InvokeMeImpl &&) = delete;
-  InvokeMeImpl (ORB_ptr orb)
+  explicit InvokeMeImpl (ORB_ptr orb)
       : orb_ (ORB::_duplicate (orb))
   {
   }
@@ -285,7 +284,7 @@ public:
     slot_id = info->allocate_slot_id ();
     ACE_DEBUG ((LM_DEBUG, "Allocated slot with id %d.\n", slot_id));
 
-    ServerRequestInterceptor_var
+    ServerRequestInterceptor_var const
       interceptor (new ReplicaController (pi_current.in ()));
     info->add_server_request_interceptor (interceptor.in ());
   }
@@ -329,15 +328,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (!output_file)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Cannot open output file <%s> for writing "
-                         "IOR: %C",
-                         ior_output_file,
-                         ior.in ()),
-                        1);
+                             "Cannot open output file <%s> for writing "
+                             "IOR: %C",
+                             ior_output_file,
+                             ior.in ()),
+                            1);
     }
 
-    ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-  }
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+    }
 
   ACE_DEBUG ((LM_DEBUG, "Server is ready, IOR is in '%s'\n", ior_output_file));
 

@@ -49,17 +49,17 @@ using OPTIONS = ACE_Singleton<Options, ACE_SYNCH_RECURSIVE_MUTEX>;
 int
 Options::init ()
 {
-  ACE_DEBUG((LM_DEBUG,"Options::init, len = %d\n",this->message_len_));
+  ACE_DEBUG ((LM_DEBUG, "Options::init, len = %B\n", this->message_len_));
 
   // Check for default case.
   if (this->message_len_ == 0)
   {
     this->message_len_ = std::strlen ("TAO");
   }
-  ACE_DEBUG((LM_DEBUG,"Options::init, len = %d\n",this->message_len_));
+  ACE_DEBUG ((LM_DEBUG, "Options::init, len = %B\n", this->message_len_));
 
   this->message_len_ += sizeof (ACE_UINT32);
-  ACE_DEBUG((LM_DEBUG,"Options::init, len = %d\n",this->message_len_));
+  ACE_DEBUG ((LM_DEBUG, "Options::init, len = %B\n", this->message_len_));
 
   ACE_NEW_RETURN (this->message_buf_,
                   char[this->message_len_],
@@ -156,8 +156,9 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) usage: %n [-2] [-h <host>] [-i iterations] [-m message-size] [-p <port>] [-q <quit string>] [-s] [-t <threads>] [-T <sleep_time>]\n"),
-                          -1);
+                             "(%P|%t) usage: %n [-2] [-h <host>] [-i iterations] [-m message-size] [-p <port>] [-q "
+                             "<quit string>] [-s] [-t <threads>] [-T <sleep_time>]\n"),
+                            -1);
       }
 
   return this->init ();
@@ -212,7 +213,7 @@ Options::shared_client_test (u_short port,
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) connected to %s at port %d\n",
+                  "(%P|%t) connected to %C at port %d\n",
                   remote_addr.get_host_name (),
                   remote_addr.get_port_number ()));
     }
@@ -221,8 +222,8 @@ Options::shared_client_test (u_short port,
 
   // Allocate the transmit buffer.
   char *buf;
-  ACE_DEBUG((LM_DEBUG,"(%P|%t) allocating buffer, len = %d msglen = %d\n",
-             len, message_len_));
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) allocating buffer, len = %d msglen = %B\n",
+              len, message_len_));
 
   ACE_NEW_RETURN (buf,
                   char[this->message_len()],
@@ -242,7 +243,7 @@ Options::oneway_client_test (void *)
   Options *options = OPTIONS::instance ();
   ACE_SOCK_Stream cli_stream;
 
-  ACE_DEBUG((LM_DEBUG,"options = %d, len = %d\n",options,options->message_len()));
+  ACE_DEBUG ((LM_DEBUG, "options = %@, len = %B\n", options, options->message_len ()));
 
   // Add 1 to the port to trigger the oneway test!
   char *request = options->shared_client_test (options->port () + 1,
@@ -358,8 +359,8 @@ Options::twoway_client_test (void *)
         else if (cli_stream.recv (request, r_bytes) <= 0)
           {
             ACE_ERROR ((LM_ERROR,
-                        "(%P|%t) %p\n",
-                        "recv"));
+                          "(%P|%t) %p\n",
+                          "recv"));
             result = -1;
             break;
           }
@@ -374,7 +375,7 @@ Options::twoway_client_test (void *)
   double const messages_per_sec = iteration * double (ACE_ONE_SECOND_IN_USECS) / real_time;
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) messages = %d\n(%t) usec-per-message = %f\n(%t) messages-per-second = %0.00f\n"),
+              ACE_TEXT ("(%t) messages = %B\n(%t) usec-per-message = %f\n(%t) messages-per-second = %0.00f\n"),
               iteration,
               real_time / double (iteration),
               messages_per_sec < 0 ? 0 : messages_per_sec));
@@ -389,7 +390,7 @@ Options::twoway_client_test (void *)
 ACE_THR_FUNC
 Options::thr_func ()
 {
-  ACE_DEBUG((LM_DEBUG,"(%P|%t) in thread func, mesg len = %d\n",this->message_len()));
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) in thread func, mesg len = %B\n", this->message_len ()));
   if (this->oneway_ == 0)
     {
       return ACE_THR_FUNC (&Options::twoway_client_test);
@@ -407,8 +408,8 @@ run_client ()
   ACE::set_handle_limit ();
 
 #if defined (ACE_HAS_THREADS)
-  ACE_DEBUG((LM_DEBUG,"(%P|%t) spawning client test thread options = %d\n",
-  OPTIONS::instance ()));
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) spawning client test thread options = %@\n",
+              OPTIONS::instance ()));
 
   if (ACE_Thread_Manager::instance ()->spawn_n (OPTIONS::instance ()->threads (),
                                                 OPTIONS::instance ()->thr_func ()) == -1)

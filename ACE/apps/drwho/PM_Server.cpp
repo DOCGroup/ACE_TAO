@@ -68,11 +68,7 @@ PM_Server::handle_protocol_entries (char *buf_ptr,
 {
   for (; np != nullptr; np = np->next_)
     {
-      ACE_OS::sprintf (buf_ptr,
-                       "%d %d %s",
-                       np->get_inactive_count (),
-                       np->get_active_count (),
-                       np->get_host_name ());
+      ACE_OS::sprintf (buf_ptr, "%d %d %s", np->get_inactive_count (), np->get_active_count (), np->get_host_name ());
       buf_ptr += std::strlen (buf_ptr) + 1;
     }
 

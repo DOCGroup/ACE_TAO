@@ -25,12 +25,10 @@ public:
   ECT_Throughput& operator= (ECT_Throughput const&) = delete;
   ECT_Throughput& operator= (ECT_Throughput&&) = delete;
 
-  enum {
-    MAX_CONSUMERS = 16,
-    // Maximum number of consumers.
-    MAX_SUPPLIERS = 16
-    // Maximum number of suppliers.
-  };
+  // Maximum number of consumers.
+  // Maximum number of suppliers.
+  static constexpr int MAX_CONSUMERS {16};
+  static constexpr int MAX_SUPPLIERS {16};
 
   /// Parse options, run the test, and report throughput statistics.
   int run (int argc, ACE_TCHAR* argv[]);

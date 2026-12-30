@@ -39,7 +39,6 @@ wait_for_idle_close (CORBA::ORB_ptr orb, int seconds)
   return expect_cache (orb, 0);
 }
 
-
 struct Client_Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://server.ior")};
@@ -60,7 +59,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
           break;
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "usage: %s -k <ior>\n", argv[0]), -1);
+                             ACE_TEXT ("usage: %s -k <ior>\n"), argv[0]), -1);
         }
     }
   return 0;

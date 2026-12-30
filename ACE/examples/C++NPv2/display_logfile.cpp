@@ -28,8 +28,7 @@ public:
     this->open (name,
                 &task_, // Initialize writer-side task.
                 nullptr, // Ignore reader-side task.
-                nullptr,
-                ACE_Module<ACE_SYNCH>::M_DELETE_READER);
+                nullptr, ACE_Module<ACE_SYNCH>::M_DELETE_READER);
   }
 private:
   TASK task_;
@@ -131,9 +130,7 @@ public:
 
         // The complete record is in rec... grab all the fields into
         // separate, chained message blocks.
-        ACE_NEW_RETURN (temp,
-                        ACE_Message_Block (length, MB_TEXT),
-                        0);
+        ACE_NEW_RETURN (temp, ACE_Message_Block (length, MB_TEXT), 0);
         ACE_NEW_RETURN
           (temp,
            ACE_Message_Block (2 * sizeof (ACE_CDR::Long),
@@ -208,8 +205,7 @@ public:
     this->open (ACE_TEXT ("Logrec Reader"),
                 &task_, // Initialize writer-side.
                 nullptr, // Ignore reader-side.
-                nullptr,
-                ACE_Module<ACE_SYNCH>::M_DELETE_READER);
+                nullptr, ACE_Module<ACE_SYNCH>::M_DELETE_READER);
   }
 private:
   Logrec_Reader task_;
@@ -227,11 +223,11 @@ public:
   { return putq (mblk, to); }
 
   int svc () override {
-    int stop = 0;
+    bool stop = false;
     for (ACE_Message_Block *mb {}; !stop && getq (mb) != -1; ) {
       if (mb->msg_type () == ACE_Message_Block::MB_STOP)
         {
-          stop = 1;
+          stop = true;
         }
       else
       {
@@ -255,11 +251,13 @@ private:
 public:
   int put (ACE_Message_Block *mblk, ACE_Time_Value *) override {
     if (mblk->msg_type () == Logrec_Reader::MB_CLIENT)
-      for (ACE_Message_Block *temp = mblk;
-           temp != nullptr;
-           temp = temp->cont ()) {
-        int const mb_type = temp->msg_type () - ACE_Message_Block::MB_USER;
-        (*format_[mb_type])(temp);
+      {
+        for (ACE_Message_Block *temp = mblk;
+             temp != nullptr;
+             temp = temp->cont ()) {
+          int const mb_type = temp->msg_type () - ACE_Message_Block::MB_USER;
+          (*format_[mb_type])(temp);
+        }
       }
     return put_next (mblk);
   }

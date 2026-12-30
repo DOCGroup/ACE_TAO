@@ -27,8 +27,7 @@ namespace TAO
   {
   public:
     Storable_File_Guard () = delete;
-    Storable_File_Guard (bool redundant,
-                         bool use_backup = Storable_Base::use_backup_default);
+    Storable_File_Guard (bool redundant, bool use_backup = Storable_Base::use_backup_default);
     virtual ~Storable_File_Guard () noexcept(false);
     Storable_File_Guard (Storable_File_Guard const &) = delete;
     Storable_File_Guard (Storable_File_Guard &&) = delete;
@@ -104,7 +103,7 @@ namespace TAO
     /// Return 0 if successful.
     int load ();
 
-    bool redundant_;
+    bool const redundant_;
 
     /// A flag to keep us from trying to close things more than once.
     int closed_;
@@ -113,7 +112,7 @@ namespace TAO
     int rwflags_ {};
 
     /// A flag indicating if backup/restore should be performed
-    bool use_backup_;
+    bool const use_backup_;
 
     /// Symbolic values for the flags in the above
     enum { mode_write = 1, mode_read = 2, mode_create = 4 };

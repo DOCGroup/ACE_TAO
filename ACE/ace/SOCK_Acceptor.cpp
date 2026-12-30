@@ -92,8 +92,10 @@ ACE_SOCK_Acceptor::shared_accept_finish (ACE_SOCK_Stream new_stream,
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
   if (reset_new_handle)
-    // Reset the event association inherited by the new handle.
-    ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    {
+      // Reset the event association inherited by the new handle.
+      ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    }
 #else
   ACE_UNUSED_ARG (reset_new_handle);
 #endif /* ACE_WIN32 */
@@ -274,15 +276,17 @@ ACE_SOCK_Acceptor::shared_open (ACE_Addr const &local_sap,
           error = 1;
         }
       else
-        // We probably don't need a bind_port written here.
-        // There are currently no supported OS's that define
-        // ACE_LACKS_WILDCARD_BIND.
-        if (ACE_OS::bind (this->get_handle (),
-                          reinterpret_cast<sockaddr *> (&local_inet6_addr),
-                          sizeof local_inet6_addr) == -1)
-          {
-            error = 1;
-          }
+        {
+          // We probably don't need a bind_port written here.
+          // There are currently no supported OS's that define
+          // ACE_LACKS_WILDCARD_BIND.
+          if (ACE_OS::bind (this->get_handle (),
+                            reinterpret_cast<sockaddr *> (&local_inet6_addr),
+                            sizeof local_inet6_addr) == -1)
+            {
+              error = 1;
+            }
+        }
     }
   else
 #endif /* ACE_HAS_IPV6 */

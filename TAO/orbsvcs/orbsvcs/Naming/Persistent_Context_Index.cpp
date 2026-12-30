@@ -71,13 +71,17 @@ TAO_Persistent_Context_Index::bind (char const *poa_id,
         }
 
       if (result == -1)
-        // Free our dynamically allocated memory.
-        this->allocator_->free (ptr);
+        {
+          // Free our dynamically allocated memory.
+          this->allocator_->free (ptr);
+        }
       else
-        // If bind() succeed, it will automatically sync
-        // up the map manager entry.  However, we must sync up our
-        // name/value memory.
-        this->allocator_->sync (ptr, poa_id_len + counter_len);
+        {
+          // If bind() succeed, it will automatically sync
+          // up the map manager entry.  However, we must sync up our
+          // name/value memory.
+          this->allocator_->sync (ptr, poa_id_len + counter_len);
+        }
 
       return result;
     }

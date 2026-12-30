@@ -85,7 +85,7 @@ public:
   int valid() const override;
 
   /// otherwise, behave like an ACE_UINT64
-  operator ACE_UINT64();
+  operator ACE_UINT64() const;
 
 protected:
   char output_buffer[CTR64OUTBUF] {};

@@ -56,7 +56,7 @@ public:
 
 private:
   /// Function to read the server IOR from a file.
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Parses the arguments passed on the command line.
   int parse_args ();
@@ -77,7 +77,7 @@ private:
   u_int loop_count_;
 
   /// Flag for server shutdown.
-  int shutdown_;
+  bool shutdown_ {};
 
   /// Time Service Server object ptr.
   CosTime::TimeService_var clerk_ {};

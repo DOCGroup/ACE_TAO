@@ -197,11 +197,13 @@ ACE_Future_Rep<T>::get (T &value,
       // producer writes to it.
 
       while (this->value_ == nullptr)
-        // Perform a timed wait.
-        if (this->value_ready_.wait (tv) == -1)
-          {
-            return -1;
-          }
+        {
+          // Perform a timed wait.
+          if (this->value_ready_.wait (tv) == -1)
+            {
+              return -1;
+            }
+        }
 
       // Destructor releases the lock.
     }
@@ -259,11 +261,15 @@ ACE_Future_Rep<T>::operator T ()
       // Wait ``forever.''
 
       while (this->value_ == nullptr)
-        if (this->value_ready_.wait () == -1)
-          // What to do in this case since we've got to indicate
-          // failure somehow?  Exceptions would be nice, but they're
-          // not portable...
-          return 0;
+        {
+          if (this->value_ready_.wait () == -1)
+            {
+              // What to do in this case since we've got to indicate
+              // failure somehow?  Exceptions would be nice, but they're
+              // not portable...
+              return 0;
+            }
+        }
 
       // Destructor releases the mutex
     }
@@ -407,7 +413,7 @@ ACE_Future<T>::dump () const
 }
 
 template <class T> ACE_Future_Rep<T> *
-ACE_Future<T>::get_rep ()
+ACE_Future<T>::get_rep () const
 {
   return this->future_rep_;
 }

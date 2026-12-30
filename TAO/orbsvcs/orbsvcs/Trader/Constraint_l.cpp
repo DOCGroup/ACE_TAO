@@ -715,7 +715,9 @@ YY_DECL
 #endif
 
     if ( ! (yy_start) )
+    {
       (yy_start) = 1;  /* first start state */
+    }
 
     if ( ! yyin )
     {
@@ -1572,7 +1574,9 @@ static void yy_load_buffer_state  ()
     void yy_flush_buffer (YY_BUFFER_STATE  b )
 {
       if ( ! b )
-    return;
+      {
+        return;
+      }
 
   b->yy_n_chars = 0;
 
@@ -1603,7 +1607,9 @@ static void yy_load_buffer_state  ()
 void yypush_buffer_state (YY_BUFFER_STATE new_buffer )
 {
       if (new_buffer == 0)
-    return;
+      {
+        return;
+      }
 
   yyensure_buffer_stack();
 
@@ -1635,7 +1641,9 @@ void yypush_buffer_state (YY_BUFFER_STATE new_buffer )
 void yypop_buffer_state ()
 {
       if (!YY_CURRENT_BUFFER)
-    return;
+      {
+        return;
+      }
 
   yy_delete_buffer(YY_CURRENT_BUFFER );
   YY_CURRENT_BUFFER_LVALUE = 0;

@@ -76,8 +76,8 @@ FTRT_ClientORB_Interceptor::send_request (
       }
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
-    ri->add_request_service_context (sc, 0);
-  }
+      ri->add_request_service_context (sc, false);
+    }
   catch (CORBA::Exception const &)
     {
       // Not much can be done anyway. Just keep quiet
@@ -99,11 +99,10 @@ FTRT_ClientORB_Interceptor::receive_reply (
   }
 
 
-  char const * buf =
+  char const * const buf =
     reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
 
-  TAO_InputCDR cdr (buf,
-    service_context->context_data.length ());
+  TAO_InputCDR cdr (buf, service_context->context_data.length ());
 
 
   CORBA::Object_var obj;

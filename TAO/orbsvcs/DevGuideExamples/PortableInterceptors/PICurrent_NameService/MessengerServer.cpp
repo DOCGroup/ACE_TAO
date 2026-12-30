@@ -22,7 +22,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Server ORB");
 
       //Get reference to Root POA
-      CORBA::Object_var obj = orb->resolve_initial_references( "RootPOA" );
+      CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow( obj.in() );
 
       // Activate POA Manager
@@ -34,7 +34,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Find the Naming Service
       CORBA::Object_var naming_obj =
-        orb->resolve_initial_references( "NameService" );
+        orb->resolve_initial_references("NameService");
       CosNaming::NamingContext_var const root = CosNaming::NamingContext::_narrow( naming_obj.in() );
       if( CORBA::is_nil( root.in() ) ) {
         std::cerr << "Nil Naming Context reference" << std::endl;
@@ -47,9 +47,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       name[0].id = CORBA::string_dup ("Messenger");
 
       PortableServer::ObjectId_var const oid = poa->activate_object (messenger_servant.in ());
-      CORBA::Object_var messenger_obj = poa->id_to_reference( oid.in() );
+      CORBA::Object_var const messenger_object = poa->id_to_reference (oid.in ());
 
-      root->rebind(name, messenger_obj.in());
+      root->rebind (name, messenger_object.in ());
 
       std::cout << "Messenger bound in Naming Service" << std::endl;
 

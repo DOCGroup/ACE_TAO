@@ -27,15 +27,15 @@
 
 
 #if defined (ACE_WIN32)
-static ACE_TCHAR const *executable = ACE_TEXT("MORE.COM");
+static ACE_TCHAR const *const executable = ACE_TEXT ("MORE.COM");
 #else
 static char const * executable = "more"; // I like less better.
 static ACE_TCHAR const *rendezvous_dir = ACE_TEXT("/tmp");
 static ACE_TCHAR const *rendezvous_pfx = ACE_TEXT("imore");
 #endif /* ACE_WIN32 */
 
-static ACE_TCHAR *fname {};   // File you want to view.
-static int use_named_pipe {}; // Do we want to use named pipe?
+static ACE_TCHAR const *fname {};  // File you want to view.
+static bool use_named_pipe {};  // Do we want to use named pipe?
 
 static void
 usage ()
@@ -57,13 +57,13 @@ parse_args (int argc, ACE_TCHAR **argv)
       {
       case 'n': // We want to use named pipe.
 #if !defined (ACE_WIN32)
-        use_named_pipe = 1;
+        use_named_pipe = true;
 #else
         ACE_ERROR_RETURN ((LM_ERROR, "Named pipes not supported on Win32\n"), -1);
 #endif /* !ACE_WIN32 */
         break;
       case 'u':  // Use unnamed pipe.
-        use_named_pipe = 0;
+        use_named_pipe = false;
         break;
       default:  // What are you talking about?
         usage ();
@@ -77,9 +77,9 @@ parse_args (int argc, ACE_TCHAR **argv)
       return -1;
     }
   else
-    {
-      fname = argv[get_opt.opt_ind ()]; // Alright.
-    }
+  {
+    fname = argv[get_opt.opt_ind ()]; // Alright.
+  }
 
   return 0;
 }

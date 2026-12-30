@@ -10,7 +10,7 @@ template<class T>
 class Literal_Visitor: public TAO_Constraint_Visitor
 {
 public:
-  Literal_Visitor (Literal_Interpreter<T>* interp);
+  Literal_Visitor (Literal_Interpreter<T> * const interp);
   ~Literal_Visitor () override;
   Literal_Visitor (Literal_Visitor const &) = delete;
   Literal_Visitor (Literal_Visitor &&) = delete;
@@ -55,8 +55,7 @@ private:
 };
 
 template<class T>
-Literal_Visitor<T>::Literal_Visitor (Literal_Interpreter<T>* interp)
- : interp_ (interp)
+Literal_Visitor<T>::Literal_Visitor (Literal_Interpreter<T> * const interp) : interp_ (interp)
 {
 }
 
@@ -88,7 +87,7 @@ public:
   Literal_Interpreter &operator= (Literal_Interpreter &&) = delete;
 
   bool test (char const *str, T expected);
-  void constraint (TAO_Literal_Constraint& constraint);
+  void constraint (TAO_Literal_Constraint const &constraint);
   TAO_Literal_Constraint const &constraint () const;
 
 private:
@@ -132,7 +131,7 @@ Literal_Interpreter<T>::compare (T expected) const
 }
 
 template<class T> void
-Literal_Interpreter<T>::constraint (TAO_Literal_Constraint& constraint)
+Literal_Interpreter<T>::constraint (TAO_Literal_Constraint const &constraint)
 {
   this->constraint_ = constraint;
 }

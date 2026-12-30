@@ -125,10 +125,7 @@ TAO_StructDef_i::members_i ()
     {
       ACE_Configuration_Section_Key member_key;
       char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      this->repo_->config ()->open_section (refs_key,
-                                            stringified,
-                                            false,
-                                            member_key);
+      this->repo_->config ()->open_section (refs_key, stringified, false, member_key);
 
       ACE_TString path;
       this->repo_->config ()->get_string_value (member_key,
@@ -136,11 +133,7 @@ TAO_StructDef_i::members_i ()
                                                 path);
 
       ACE_Configuration_Section_Key entry_key;
-      int status =
-        this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                             path,
-                                             entry_key,
-                                             false);
+      int status = this->repo_->config ()->expand_path (this->repo_->root_key (), path, entry_key, false);
 
       // This entry may have been removed.
       if (status == 0)
@@ -169,9 +162,7 @@ TAO_StructDef_i::members_i ()
   CORBA::ULong size = static_cast<CORBA::ULong> (kind_queue.size ());
 
   CORBA::StructMemberSeq *members {};
-  ACE_NEW_THROW_EX (members,
-                    CORBA::StructMemberSeq (size),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (members, CORBA::StructMemberSeq (size), CORBA::NO_MEMORY ());
 
   members->length (size);
 
@@ -207,8 +198,7 @@ TAO_StructDef_i::members_i ()
                                            member_key,
                                            false);
 
-      impl = TAO_IFR_Service_Utils::path_to_idltype (path,
-                                                     this->repo_);
+      impl = TAO_IFR_Service_Utils::path_to_idltype (path, this->repo_);
       if (0 == impl)
       {
         throw CORBA::OBJECT_NOT_EXIST();

@@ -33,7 +33,7 @@ ACE_POSIX_Asynch_Result::act () const
   return this->act_;
 }
 
-int
+bool
 ACE_POSIX_Asynch_Result::success () const
 {
   return this->success_;
@@ -811,8 +811,7 @@ ACE_POSIX_Asynch_Accept::open (ACE_Handler::Proxy_Ptr const &handler_proxy,
 
   flg_open_ = true;
 
-  ACE_Asynch_Pseudo_Task & task =
-    this->posix_proactor ()->get_asynch_pseudo_task ();
+  ACE_Asynch_Pseudo_Task & task = this->posix_proactor ()->get_asynch_pseudo_task ();
 
   if (-1 == task.register_io_handler (this->get_handle(),
                                       this,
@@ -950,10 +949,9 @@ ACE_POSIX_Asynch_Accept::cancel_uncompleted (int flg_notify)
           if (this->posix_proactor ()->post_completion (result) == -1)
             {
               ACELIB_ERROR ((LM_ERROR,
-                          ACE_TEXT("(%P | %t):%p\n"),
-                          ACE_TEXT("ACE_POSIX_Asynch_Accept::")
-                          ACE_TEXT("cancel_uncompleted")
-                          ));
+                         ACE_TEXT("(%P | %t):%p\n"),
+                         ACE_TEXT("ACE_POSIX_Asynch_Accept::")
+                         ACE_TEXT("cancel_uncompleted")));
             }
         }
     }
@@ -981,7 +979,9 @@ ACE_POSIX_Asynch_Accept::cancel ()
         rc = 1 ;        // AIO_ALLDONE
       }
     else if (num_cancelled > 0)
-      rc = 0 ;        // AIO_CANCELED
+      {
+        rc = 0 ;        // AIO_CANCELED
+      }
 
     if (!this->flg_open_)
       {
@@ -1130,9 +1130,9 @@ ACE_POSIX_Asynch_Accept::handle_input (ACE_HANDLE /* fd */)
   // Send the Result through the notification pipe.
   if (this->posix_proactor ()->post_completion (result) == -1)
     ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT("Error:(%P | %t):%p\n"),
-                ACE_TEXT("ACE_POSIX_Asynch_Accept::handle_input: ")
-                ACE_TEXT(" <post_completion> failed")));
+                  ACE_TEXT("Error:(%P | %t):%p\n"),
+                  ACE_TEXT("ACE_POSIX_Asynch_Accept::handle_input: ")
+                  ACE_TEXT(" <post_completion> failed")));
 
   return 0;
 }
@@ -1271,10 +1271,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
                                                    signal_number),
                   -1);
 
-  int rc = connect_i (result,
-                      remote_sap,
-                      local_sap,
-                      reuse_addr);
+  int rc = connect_i (result, remote_sap, local_sap, reuse_addr);
 
   // update handle
   connect_handle = result->connect_handle ();
@@ -1300,8 +1297,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
       }
   }
 
-  ACE_Asynch_Pseudo_Task & task =
-    this->posix_proactor ()->get_asynch_pseudo_task ();
+  ACE_Asynch_Pseudo_Task & task = this->posix_proactor ()->get_asynch_pseudo_task ();
 
   rc = task.register_io_handler (connect_handle,
                                  this,
@@ -1343,7 +1339,7 @@ int ACE_POSIX_Asynch_Connect::post_result (ACE_POSIX_Asynch_Connect_Result * res
                   ACE_TEXT(" <post_completion> failed")));
     }
 
-  ACE_HANDLE const handle = result->connect_handle ();
+  ACE_HANDLE handle = result->connect_handle ();
 
   if (handle != ACE_INVALID_HANDLE)
     {
@@ -1527,7 +1523,9 @@ ACE_POSIX_Asynch_Connect::cancel ()
       rc = 1 ;        // AIO_ALLDONE
     }
   else if (num_cancelled > 0)
-    rc = 0 ;        // AIO_CANCELED
+    {
+      rc = 0 ;        // AIO_CANCELED
+    }
 
   if (!this->flg_open_)
     {
@@ -1578,17 +1576,15 @@ ACE_POSIX_Asynch_Connect::handle_output (ACE_HANDLE fd)
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
     if (this->result_map_.unbind (fd, result) != 0) // not found
-      return -1;
+      {
+        return -1;
+      }
   }
 
   int sockerror  = 0 ;
   int lsockerror = sizeof sockerror;
 
-  ACE_OS::getsockopt (fd,
-                      SOL_SOCKET,
-                      SO_ERROR,
-                      reinterpret_cast<char *> (&sockerror),
-                      &lsockerror);
+  ACE_OS::getsockopt (fd, SOL_SOCKET, SO_ERROR, reinterpret_cast<char *> (&sockerror), &lsockerror);
 
   result->set_bytes_transferred (0);
   result->set_error (sockerror);
@@ -1618,7 +1614,9 @@ ACE_POSIX_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
     if (this->result_map_.unbind (fd, result) != 0) // not found
-      return -1;
+      {
+        return -1;
+      }
   }
 
   result->set_bytes_transferred (0);
@@ -1705,7 +1703,7 @@ ACE_POSIX_Asynch_Transmit_File_Result::complete (size_t bytes_transferred,
   // be the same message_blocks and (b) in cases of failures we have
   // no idea how much of what (header, data, trailer) was sent.
   /*
-    if (this->success_ && this->header_and_trailer_ != 0)
+    if (this->success_ && this->header_and_trailer_ != nullptr)
     {
     ACE_Message_Block *header = this->header_and_trailer_->header ();
     if (header != 0)
@@ -1845,10 +1843,7 @@ ACE_POSIX_Asynch_Transmit_Handler::transmit ()
   // general <proactor> interface pointer.
 
   // Open Asynch_Read_File.
-  if (this->rf_.open (this->proxy (),
-                      this->result_->file (),
-                      nullptr,
-                      nullptr) == -1)
+  if (this->rf_.open (this->proxy (), this->result_->file (), nullptr, nullptr) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
                            "ACE_Asynch_Transmit_Handler:read_file open failed\n"),
@@ -1856,10 +1851,7 @@ ACE_POSIX_Asynch_Transmit_Handler::transmit ()
     }
 
   // Open Asynch_Write_Stream.
-  if (this->ws_.open (this->proxy (),
-                      this->result_->socket (),
-                      nullptr,
-                      nullptr) == -1)
+  if (this->ws_.open (this->proxy (), this->result_->socket (), nullptr, nullptr) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
                            "ACE_Asynch_Transmit_Handler:write_stream open failed\n"),
@@ -1940,7 +1932,7 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_write_stream (ACE_Asynch_Write_Stream:
   // Not a partial write. A full write.
 
   // Check ACT to see what was sent.
-  ACT const act = * static_cast<ACT const *> (result.act ());
+  ACT const act = *static_cast<ACT const *> (result.act ());
 
   switch (act)
     {
@@ -1967,7 +1959,7 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_write_stream (ACE_Asynch_Write_Stream:
       if (this->initiate_read_file () == -1)
         // @@ Handle this error.
         ACELIB_ERROR ((LM_ERROR,
-                    "Error:Asynch_Transmit_Handler:read_file couldnt be initiated\n"));
+                      "Error:Asynch_Transmit_Handler:read_file couldnt be initiated\n"));
       break;
 
     default:
@@ -2053,8 +2045,8 @@ ACE_POSIX_Asynch_Transmit_Handler::initiate_read_file ()
                           this->result_->signal_number ()) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             "Error:Asynch_Transmit_Handler::read from file failed\n"),
-                            -1);
+                                "Error:Asynch_Transmit_Handler::read from file failed\n"),
+                               -1);
         }
       return 0;
     }
@@ -2163,8 +2155,7 @@ ACE_POSIX_Asynch_Read_Dgram_Result::remote_address (ACE_Addr& addr) const
   // make sure the addresses are of the same type
   if (addr.get_type () == this->remote_address_->get_type ())
   { // copy the remote_address_ into addr
-    addr.set_addr (this->remote_address_->get_addr (),
-                   this->remote_address_->get_size ());
+    addr.set_addr (this->remote_address_->get_addr (), this->remote_address_->get_size ());
     retVal = 0; // success
   }
 

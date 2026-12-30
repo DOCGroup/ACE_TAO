@@ -46,9 +46,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
-    // Activate POA Manager
-    PortableServer::POAManager_var const mgr = poa->the_POAManager ();
-    mgr->activate ();
+      // Activate POA Manager
+      PortableServer::POAManager_var const mgr = poa->the_POAManager ();
+      mgr->activate ();
 
       // Create an object
       Messenger_i messenger_servant (orb.in ());

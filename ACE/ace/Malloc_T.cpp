@@ -422,7 +422,7 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::print_stats () const
        currp = currp->next_block_)
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) ptr = %@, MALLOC_HEADER units = %d, byte units = %d\n"),
+                  ACE_TEXT ("(%P|%t) ptr = %@, MALLOC_HEADER units = %B, byte units = %B\n"),
                   currp,
                   currp->size_,
                   currp->size_ * sizeof (MALLOC_HEADER)));
@@ -688,8 +688,10 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_malloc (size_t nbytes)
             {
               ACE_MALLOC_STATS (++this->cb_ptr_->malloc_stats_.ninuse_);
               if (currp->size_ == nunits)
-                // Exact size, just update the pointers.
-                prevp->next_block_ = currp->next_block_;
+                {
+                  // Exact size, just update the pointers.
+                  prevp->next_block_ = currp->next_block_;
+                }
               else
                 {
                   // Remaining chunk is larger than requested block, so
@@ -835,8 +837,10 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_free (void *ap)
           if (currp >= static_cast<MALLOC_HEADER *> (currp->next_block_)
               && (blockp > currp
                   || blockp < static_cast<MALLOC_HEADER *> (currp->next_block_)))
-            // Freed block at the start or the end of the memory pool.
-            break;
+            {
+              // Freed block at the start or the end of the memory pool.
+              break;
+            }
         }
 
       // Join to upper neighbor.
@@ -941,8 +945,10 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::trybind (char const *name,
   NAME_NODE *node = static_cast<NAME_NODE *> (this->shared_find (name));
 
   if (node == nullptr)
-    // Didn't find it, so insert it.
-    return this->shared_bind (name, pointer);
+    {
+      // Didn't find it, so insert it.
+      return this->shared_bind (name, pointer);
+    }
 
   // Found it, so return a copy of the current entry.
   pointer = node->pointer_;
@@ -958,9 +964,11 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::bind (char const *name,
   ACE_WRITE_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
 
   if (duplicates == 0 && this->shared_find (name) != nullptr)
-    // If we're not allowing duplicates, then if the name is already
-    // present, return 1.
-    return 1;
+    {
+      // If we're not allowing duplicates, then if the name is already
+      // present, return 1.
+      return 1;
+    }
 
   // If we get this far, either we're allowing duplicates or we didn't
   // find the name yet.

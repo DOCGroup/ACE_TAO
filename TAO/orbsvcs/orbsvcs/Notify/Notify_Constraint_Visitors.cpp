@@ -1087,7 +1087,8 @@ TAO_Notify_Constraint_Visitor::visit_twiddle (ETCL_Binary_Expr *binary)
           TAO_ETCL_Literal_Constraint right;
           this->queue_.dequeue_head (right);
           CORBA::Boolean result =
-            (std::strstr (static_cast<char const *> (right), static_cast<char const *> (left)) != nullptr);
+            (std::strstr (static_cast<char const *> (right),
+                          static_cast<char const *> (left)) != nullptr);
           this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
           return_value = 0;
         }
@@ -1418,9 +1419,5 @@ TAO_Notify_Constraint_Visitor::simple_type_match (int expr_type,
 
   return true;
 }
-
-size_t const TAO_Notify_Constraint_Visitor::implicit_ids_size_ = 27;
-size_t const TAO_Notify_Constraint_Visitor::filterable_data_size_ = 31;
-size_t const TAO_Notify_Constraint_Visitor::variable_header_size_ = 31;
 
 TAO_END_VERSIONED_NAMESPACE_DECL

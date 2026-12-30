@@ -13,7 +13,7 @@ struct Server_Options
 };
 int num_requests = 1;
 
-int
+bool
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:e:n:"));
@@ -38,10 +38,10 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
                            "-o <iorfile> -e <raise_exception> -n <num_exceptions_to_throw>"
                            "\n",
                            argv [0]),
-                          -1);
+                          false);
       }
   // Indicates successful parsing of the command line
-  return 0;
+  return true;
 }
 
 int
@@ -65,7 +65,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv, options) != 0)
+      if (!parse_args (argc, argv, options))
       {
         return 1;
       }

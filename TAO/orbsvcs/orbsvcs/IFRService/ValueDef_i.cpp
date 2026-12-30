@@ -159,11 +159,8 @@ TAO_ValueDef_i::supported_interfaces_i ()
       this->repo_->config ()->get_string_value (supported_key,
                                                 stringified,
                                                 holder);
-      this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (),
-                                                holder.fast_rep (),
-                                                holder);
-      obj = TAO_IFR_Service_Utils::path_to_ir_object (holder,
-                                                      this->repo_);
+      this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (), holder.fast_rep (), holder);
+      obj = TAO_IFR_Service_Utils::path_to_ir_object (holder, this->repo_);
 
       retval[i] = CORBA::InterfaceDef::_narrow (obj.in ());
     }
@@ -342,12 +339,9 @@ TAO_ValueDef_i::initializers_i ()
           retval[i].members[j].type =
             impl->type_i ();
 
-          obj =
-            TAO_IFR_Service_Utils::path_to_ir_object (holder,
-                                                      this->repo_);
+          obj = TAO_IFR_Service_Utils::path_to_ir_object (holder, this->repo_);
 
-          retval[i].members[j].type_def =
-            CORBA::IDLType::_narrow (obj.in ());
+          retval[i].members[j].type_def = CORBA::IDLType::_narrow (obj.in ());
         }
     }
 
@@ -428,8 +422,7 @@ TAO_ValueDef_i::base_value_i (CORBA::ValueDef_ptr base_value)
       return;
     }
 
-  char const *base_path =
-    TAO_IFR_Service_Utils::reference_to_path (base_value);
+  char const *base_path = TAO_IFR_Service_Utils::reference_to_path (base_value);
 
   // Get the servant's key into the temporary key holder, because
   // the name clash checker for base valuetypes is static, and has
@@ -440,10 +433,7 @@ TAO_ValueDef_i::base_value_i (CORBA::ValueDef_ptr base_value)
                               TAO_IFR_Service_Utils::tmp_key_,
                               false
                             );
-  TAO_IFR_Service_Utils::name_exists (&TAO_ValueDef_i::name_clash,
-                                      this->section_key_,
-                                      this->repo_,
-                                      CORBA::dk_Value);
+  TAO_IFR_Service_Utils::name_exists (&TAO_ValueDef_i::name_clash, this->section_key_, this->repo_, CORBA::dk_Value);
 
   this->repo_->config ()->set_string_value (
                               this->section_key_,
@@ -499,11 +489,8 @@ TAO_ValueDef_i::abstract_base_values_i ()
       this->repo_->config ()->get_string_value (bases_key,
                                                 stringified,
                                                 holder);
-      this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (),
-                                                holder.fast_rep (),
-                                                holder);
-      obj = TAO_IFR_Service_Utils::path_to_ir_object (holder,
-                                                      this->repo_);
+      this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (), holder.fast_rep (), holder);
+      obj = TAO_IFR_Service_Utils::path_to_ir_object (holder, this->repo_);
 
       retval[i] = CORBA::ValueDef::_narrow (obj.in ());
     }
@@ -546,10 +533,7 @@ TAO_ValueDef_i::abstract_base_values_i (CORBA::ValueDefSeq const &abstract_base_
 
   for (CORBA::ULong i {}; i < count; ++i)
     {
-      char const * const base_path =
-        TAO_IFR_Service_Utils::reference_to_path (
-            abstract_base_values[i]
-          );
+      char const * const base_path = TAO_IFR_Service_Utils::reference_to_path (abstract_base_values[i] );
 
       // Get the servant's key into the temporary key holder, because
       // the name clash checker for base interfaces is static, and has
@@ -766,16 +750,9 @@ TAO_ValueDef_i::is_a_i (char const *id)
   for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      this->repo_->config ()->get_string_value (bases_key,
-                                                stringified,
-                                                holder);
-      this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (),
-                                                holder.fast_rep (),
-                                                holder);
-      this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                           holder,
-                                           base_key,
-                                           false);
+      this->repo_->config ()->get_string_value (bases_key, stringified, holder);
+      this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (), holder.fast_rep (), holder);
+      this->repo_->config ()->expand_path (this->repo_->root_key (), holder, base_key, false);
       TAO_ValueDef_i impl (this->repo_);
       impl.section_key (base_key);
       success = impl.is_a_i (id);
@@ -803,9 +780,7 @@ CORBA::ValueDef::FullValueDescription *
 TAO_ValueDef_i::describe_value_i ()
 {
   CORBA::ValueDef::FullValueDescription *fv_desc {};
-  ACE_NEW_RETURN (fv_desc,
-                  CORBA::ValueDef::FullValueDescription,
-                  0);
+  ACE_NEW_RETURN (fv_desc, CORBA::ValueDef::FullValueDescription, 0);
   CORBA::ValueDef::FullValueDescription_var retval = fv_desc;
 
   ACE_TString holder;
@@ -867,10 +842,7 @@ TAO_ValueDef_i::describe_value_i ()
       for (i = 0; i < count; ++i)
         {
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
-          this->repo_->config ()->open_section (ops_key,
-                                                stringified,
-                                                false,
-                                                op_key);
+          this->repo_->config ()->open_section (ops_key, stringified, false, op_key);
           this->repo_->config ()->get_string_value (op_key,
                                                     "name",
                                                     holder);
@@ -896,15 +868,12 @@ TAO_ValueDef_i::describe_value_i ()
                                                      "mode",
                                                      val);
           fv_desc->operations[i].mode = static_cast<CORBA::OperationMode> (val);
-          CORBA::TCKind kind =
-            fv_desc->operations[i].result->kind ();
+          CORBA::TCKind kind = fv_desc->operations[i].result->kind ();
 
           if (fv_desc->operations[i].mode == CORBA::OP_ONEWAY
               && kind != CORBA::tk_void)
             {
-              throw CORBA::BAD_PARAM (
-                CORBA::OMGVMCID | 31,
-                CORBA::COMPLETED_NO);
+              throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 31, CORBA::COMPLETED_NO);
             }
 
           // Operation contexts.
@@ -935,10 +904,7 @@ TAO_ValueDef_i::describe_value_i ()
               for (j = 0; j < param_count; ++j)
                 {
                   stringified = TAO_IFR_Service_Utils::int_to_string (j);
-                  this->repo_->config ()->open_section (params_key,
-                                                        stringified,
-                                                        false,
-                                                        param_key);
+                  this->repo_->config ()->open_section (params_key, stringified, false, param_key);
                   this->repo_->config ()->get_string_value (param_key,
                                                             "name",
                                                             holder);
@@ -990,20 +956,13 @@ TAO_ValueDef_i::describe_value_i ()
               for (j = 0; j < count; ++j)
                 {
                   stringified = TAO_IFR_Service_Utils::int_to_string (j);
-                  this->repo_->config ()->get_string_value (excepts_key,
-                                                            stringified,
-                                                            holder);
+                  this->repo_->config ()->get_string_value (excepts_key, stringified, holder);
 
                   // Get the TAO_IDLType_i before 'holder' is clobbered.
                   idl_type =
                     TAO_IFR_Service_Utils::path_to_idltype (holder,
                                                             this->repo_);
-                  this->repo_->config ()->expand_path (
-                                              this->repo_->root_key (),
-                                              holder,
-                                              except_def_key,
-                                              false
-                                            );
+                  this->repo_->config ()->expand_path (this->repo_->root_key (), holder, except_def_key, false );
                   this->repo_->config ()->get_string_value (except_def_key,
                                                             "name",
                                                             holder);
@@ -1026,8 +985,7 @@ TAO_ValueDef_i::describe_value_i ()
                     holder.fast_rep ();
 
                   // Use the TAO_IDLType_i fetched above.
-                  fv_desc->operations[i].exceptions[j].type =
-                    idl_type->type_i ();
+                  fv_desc->operations[i].exceptions[j].type = idl_type->type_i ();
                 }
             }
         }
@@ -1054,10 +1012,7 @@ TAO_ValueDef_i::describe_value_i ()
       for (i = 0; i < count; ++i)
         {
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
-          this->repo_->config ()->open_section (attrs_key,
-                                                stringified,
-                                                false,
-                                                attr_key);
+          this->repo_->config ()->open_section (attrs_key, stringified, false, attr_key);
           this->repo_->config ()->get_string_value (attr_key,
                                                     "name",
                                                     holder);
@@ -1087,10 +1042,7 @@ TAO_ValueDef_i::describe_value_i ()
           fv_desc->attributes[i].type =
             idl_type->type_i ();
 
-          this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                               holder,
-                                               attr_def_key,
-                                               false);
+          this->repo_->config ()->expand_path (this->repo_->root_key (), holder, attr_def_key, false);
           this->repo_->config ()->get_string_value (attr_def_key,
                                                     "container_id",
                                                     holder);
@@ -1119,10 +1071,7 @@ TAO_ValueDef_i::describe_value_i ()
       for (i = 0; i < count; ++i)
         {
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
-          this->repo_->config ()->open_section (members_key,
-                                                stringified,
-                                                false,
-                                                member_key);
+          this->repo_->config ()->open_section (members_key, stringified, false, member_key);
           this->repo_->config ()->get_string_value (member_key,
                                                     "name",
                                                     holder);
@@ -1157,9 +1106,7 @@ TAO_ValueDef_i::describe_value_i ()
           fv_desc->members[i].type =
             idl_type->type_i ();
 
-          obj =
-            TAO_IFR_Service_Utils::path_to_ir_object (holder,
-                                                      this->repo_);
+          obj = TAO_IFR_Service_Utils::path_to_ir_object (holder, this->repo_);
 
           fv_desc->members[i].type_def =
             CORBA::IDLType::_narrow (obj.in ());
@@ -1198,11 +1145,7 @@ TAO_ValueDef_i::describe_value_i ()
           fv_desc->initializers[i].name = holder.fast_rep ();
 
           fv_desc->initializers[i].members.length (0);
-          status =
-            this->repo_->config ()->open_section (initializer_key,
-                                                  stringified,
-                                                  false,
-                                                  params_key);
+          status = this->repo_->config ()->open_section (initializer_key, stringified, false, params_key);
 
           if (status == 0)
             {
@@ -1290,11 +1233,7 @@ TAO_ValueDef_i::create_value_member (char const *id,
 
   this->update_key ();
 
-  return this->create_value_member_i (id,
-                                      name,
-                                      version,
-                                      type,
-                                      access);
+  return this->create_value_member_i (id, name, version, type, access);
 }
 
 CORBA::ValueMemberDef_ptr
@@ -1338,8 +1277,7 @@ TAO_ValueDef_i::create_value_member_i (char const *id,
                                           path.c_str (),
                                           this->repo_);
 
-  CORBA::ValueMemberDef_var retval =
-    CORBA::ValueMemberDef::_narrow (obj.in ());
+  CORBA::ValueMemberDef_var retval = CORBA::ValueMemberDef::_narrow (obj.in ());
 
   return retval._retn ();
 }
@@ -1356,11 +1294,7 @@ TAO_ValueDef_i::create_attribute (
 
   this->update_key ();
 
-  return this->create_attribute_i (id,
-                                   name,
-                                   version,
-                                   type,
-                                   mode);
+  return this->create_attribute_i (id, name, version, type, mode);
 }
 
 CORBA::AttributeDef_ptr
@@ -1405,8 +1339,7 @@ TAO_ValueDef_i::create_attribute_i (
                                           path.c_str (),
                                           this->repo_);
 
-  CORBA::AttributeDef_var retval =
-    CORBA::AttributeDef::_narrow (obj.in ());
+  CORBA::AttributeDef_var retval = CORBA::AttributeDef::_narrow (obj.in ());
 
   return retval._retn ();
 }
@@ -1426,14 +1359,7 @@ TAO_ValueDef_i::create_operation (
 
   this->update_key ();
 
-  return this->create_operation_i (id,
-                                   name,
-                                   version,
-                                   result,
-                                   mode,
-                                   params,
-                                   exceptions,
-                                   contexts);
+  return this->create_operation_i (id, name, version, result, mode, params, exceptions, contexts);
 }
 
 CORBA::OperationDef_ptr
@@ -1466,11 +1392,9 @@ TAO_ValueDef_i::create_operation_i (
   // Get the TypeCode for the return type.
   ACE_TString result_path (TAO_IFR_Service_Utils::reference_to_path (result));
   TAO_IDLType_i *result_impl =
-    TAO_IFR_Service_Utils::path_to_idltype (result_path,
-                                            this->repo_);
+    TAO_IFR_Service_Utils::path_to_idltype (result_path, this->repo_);
 
-  CORBA::TypeCode_var rettype =
-    result_impl->type_i ();
+  CORBA::TypeCode_var rettype = result_impl->type_i ();
 
   CORBA::TCKind kind = rettype->kind ();
 
@@ -1512,25 +1436,18 @@ TAO_ValueDef_i::create_operation_i (
           // Oneway operations cannot have INOUT or OUT parameters.
           if (mode == CORBA::OP_ONEWAY && params[i].mode != CORBA::PARAM_IN)
             {
-              throw CORBA::BAD_PARAM (
-                CORBA::OMGVMCID | 31,
-                CORBA::COMPLETED_NO);
+              throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 31, CORBA::COMPLETED_NO);
             }
 
           ACE_Configuration_Section_Key param_key;
           char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
-          this->repo_->config ()->open_section (params_key,
-                                                stringified,
-                                                true,
-                                                param_key);
+          this->repo_->config ()->open_section (params_key, stringified, true, param_key);
 
           this->repo_->config ()->set_string_value (param_key,
                                                     "name",
                                                     params[i].name.in ());
           type_path =
-            TAO_IFR_Service_Utils::reference_to_path (
-                params[i].type_def.in ()
-              );
+            TAO_IFR_Service_Utils::reference_to_path (params[i].type_def.in () );
 
           this->repo_->config ()->set_string_value (param_key,
                                                     "type_path",
@@ -1701,9 +1618,7 @@ TAO_ValueDef_i::value_contents (
                                             id);
 
   ACE_TString path;
-  this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (),
-                                            id.c_str (),
-                                            path);
+  this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (), id.c_str (), path);
 
   ACE_TString section_name;
   int index {};
@@ -1723,10 +1638,7 @@ TAO_ValueDef_i::value_contents (
       // Only if we have any.
       if (status == 0)
         {
-          while (this->repo_->config ()->enumerate_sections (members_key,
-                                                             index++,
-                                                             section_name)
-                  == 0)
+          while (this->repo_->config ()->enumerate_sections (members_key, index++, section_name) == 0)
             {
               kind_queue.push_back (CORBA::dk_ValueMember);
 
@@ -1754,20 +1666,11 @@ TAO_ValueDef_i::value_contents (
           ACE_Configuration::VALUETYPE type;
           index = 0;
 
-          while (this->repo_->config ()->enumerate_values (base_key,
-                                                           index++,
-                                                           section_name,
-                                                           type)
-                  == 0)
+          while (this->repo_->config ()->enumerate_values (base_key, index++, section_name, type) == 0)
             {
-              this->repo_->config ()->get_string_value (base_key,
-                                                        section_name.c_str (),
-                                                        base_path);
+              this->repo_->config ()->get_string_value (base_key, section_name.c_str (), base_path);
 
-              this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                                   base_path,
-                                                   base_key,
-                                                   false);
+              this->repo_->config ()->expand_path (this->repo_->root_key (), base_path, base_key, false);
 
               TAO_ValueDef_i base_value (this->repo_);
               base_value.section_key (base_key);

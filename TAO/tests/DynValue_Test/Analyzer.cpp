@@ -12,9 +12,8 @@ DynAnyAnalyzer::DynAnyAnalyzer (int argc, ACE_TCHAR *argv[])
       throw 0;
     }
 
-  CORBA::Object_var
-    obj (orb_->resolve_initial_references ("DynAnyFactory"));
-  dany_fact_ = DynamicAny::DynAnyFactory::_narrow(obj.in ());
+  CORBA::Object_var const obj (orb_->resolve_initial_references ("DynAnyFactory"));
+  this->dany_fact_ = DynamicAny::DynAnyFactory::_narrow (obj.in ());
   if (CORBA::is_nil (dany_fact_.in ()))
     {
       ACE_DEBUG ((LM_ERROR, "Nil dynamic any factory after narrow\n"));
@@ -51,9 +50,9 @@ DynAnyAnalyzer::register_factory (
     dynamic_cast<factory_id *> (factory.in()));
   if (new_fact)
     {
-      tab("Registering factory for ValueType ");
+      this->tab ("Registering factory for ValueType ");
       ACE_DEBUG ((LM_DEBUG, "%C\n", new_fact->id ()));
-      CORBA::ValueFactoryBase_var const old_fact (orb_->register_value_factory (new_fact->id (), factory.in () ));
+      CORBA::ValueFactoryBase_var const old_fact (this->orb_->register_value_factory (new_fact->id (), factory.in ()));
     }
 }
 
@@ -77,7 +76,7 @@ DynAnyAnalyzer::get_base_types (
   // Obtain each derived type's basetype and add this to the list
 
   CORBA::TypeCode_var
-    base (base_types[0]->concrete_base_type());
+    base (base_types[0]->concrete_base_type ());
   while (0 != base.in() &&
          CORBA::tk_value ==
          (base = TAO_DynAnyFactory::strip_alias (base.in ()))
@@ -160,7 +159,7 @@ DynAnyAnalyzer::analyze (
     {
     case CORBA::tk_value_box:
       {
-        DynamicAny::DynValueBox_var
+        DynamicAny::DynValueBox_var const
           box (DynamicAny::DynValueBox::_narrow (da));
 
         if (!newline)
@@ -179,7 +178,7 @@ DynAnyAnalyzer::analyze (
           }
         else
           {
-            DynamicAny::DynAny_var
+            DynamicAny::DynAny_var const
               cc (box->current_component ());
             this->analyze (cc.in (), true);
           }
@@ -188,7 +187,7 @@ DynAnyAnalyzer::analyze (
 
     case CORBA::tk_value:
       {
-        DynamicAny::DynValue_var
+        DynamicAny::DynValue_var const
           dvt (DynamicAny::DynValue::_narrow (da));
 
         if (!newline)
@@ -281,7 +280,7 @@ DynAnyAnalyzer::analyze (
 
     case CORBA::tk_struct:
       {
-        DynamicAny::DynStruct_var
+        DynamicAny::DynStruct_var const
           ds (DynamicAny::DynStruct::_narrow (da));
 
         if (newline)
@@ -297,9 +296,9 @@ DynAnyAnalyzer::analyze (
             ++level_;
             do
               {
-                DynamicAny::DynAny_var
+                DynamicAny::DynAny_var const
                   cc (ds->current_component ());
-                DynamicAny::FieldName_var
+                DynamicAny::FieldName_var const
                   fn (ds->current_member_name ());
 
                 tab ("Member = ");
@@ -327,7 +326,7 @@ DynAnyAnalyzer::analyze (
         tab ("Union: ");
         ACE_DEBUG ((LM_DEBUG, "%C \"%C\"",
                     tc->name (), tc->id () ));
-        DynamicAny::DynUnion_var
+        DynamicAny::DynUnion_var const
           value (DynamicAny::DynUnion::_narrow (da));
         if (value->has_no_active_member ())
           {
@@ -349,7 +348,7 @@ DynAnyAnalyzer::analyze (
 
     case CORBA::tk_enum:
       {
-        DynamicAny::DynEnum_var
+        DynamicAny::DynEnum_var const
           value (DynamicAny::DynEnum::_narrow (da));
 
         if (newline)
@@ -376,7 +375,7 @@ DynAnyAnalyzer::analyze (
           }
         else
           {
-            DynamicAny::DynSequence_var
+            DynamicAny::DynSequence_var const
               ds (DynamicAny::DynSequence::_narrow (da));
 
             int i {};
@@ -436,7 +435,7 @@ DynAnyAnalyzer::analyze (
       {
         tab ("Any\n");
         CORBA::Any_var const any (da->get_any ());
-        DynamicAny::DynAny_var
+        DynamicAny::DynAny_var const
           dynany (DynAny (any.in ()));
         if (!CORBA::is_nil (dynany.in ()))
           {
@@ -510,9 +509,7 @@ DynAnyAnalyzer::analyze (
 } break;
 
 void
-DynAnyAnalyzer::analyze_basic_seq (
-  CORBA::TypeCode_ptr tc,
-  DynamicAny::DynAny_ptr da)
+DynAnyAnalyzer::analyze_basic_seq (CORBA::TypeCode_ptr tc, DynamicAny::DynAny_ptr da)
 {
   CORBA::TypeCode_var const ct (tc->content_type ());
   CORBA::TCKind const tk = ct->kind ();

@@ -301,9 +301,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       catch (CosNaming::NamingContext::NotFound const& nf)
         {
           if (CosNaming::NamingContext::missing_node != nf.why)
-            {
-              throw; // report error to outer try/catch
-            }
+          {
+            throw; // report error to outer try/catch
+          }
 
           CosNaming::Name fullName (the_name);
           int

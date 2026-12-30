@@ -120,8 +120,8 @@ Gateway::init (int argc, ACE_TCHAR *argv[])
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("starting timer for %d seconds...\n"),
-                     Options::instance ()->performance_window ()));
+                      ACE_TEXT ("starting timer for %Ld seconds...\n"),
+                      Options::instance ()->performance_window ()));
         }
     }
 
@@ -187,7 +187,7 @@ Gateway::parse_connection_config_file ()
 {
   // File that contains the proxy configuration information.
   Connection_Config_File_Parser connection_file;
-  int file_empty = 1;
+  bool file_empty = true;
   int line_number {};
 
   if (connection_file.open (Options::instance ()->connection_config_file ()) == -1)
@@ -208,7 +208,7 @@ Gateway::parse_connection_config_file ()
        connection_file.read_entry (pci, line_number) != FPRT::RT_EOFILE;
        )
     {
-      file_empty = 0;
+      file_empty = false;
 
       // First time in check.
       if (previous_connection_id == 0)
@@ -283,7 +283,7 @@ Gateway::parse_consumer_config_file ()
 {
   // File that contains the consumer event forwarding information.
   Consumer_Config_File_Parser consumer_file;
-  int file_empty = 1;
+  bool file_empty = true;
   int line_number {};
 
   if (consumer_file.open (Options::instance ()->consumer_config_file ()) == -1)
@@ -299,7 +299,7 @@ Gateway::parse_consumer_config_file ()
        consumer_file.read_entry (cci_entry, line_number) != FPRT::RT_EOFILE;
        )
     {
-      file_empty = 0;
+      file_empty = false;
 
       if (Options::instance ()->enabled (Options::DEBUGGING))
         {
@@ -311,12 +311,11 @@ Gateway::parse_consumer_config_file ()
                       cci_entry.total_consumers_));
 
           for (int i = 0; i < cci_entry.total_consumers_; ++i)
-          {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%t) destination[%d] = %d\n"),
-                        i,
-                        cci_entry.consumers_[i]));
-          }
+        {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("(%t) destination[%d] = %d\n"),
+                          i, cci_entry.consumers_[i]));
+        }
         }
 
       Consumer_Dispatch_Set *dispatch_set;

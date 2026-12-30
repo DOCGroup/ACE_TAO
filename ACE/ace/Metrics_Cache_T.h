@@ -69,15 +69,15 @@ public:
   virtual ~ACE_Metrics_Timeprobe ();
 
   /// Returns true if a timeprobe event matches the passed id.
-  int is_event (ACE_METRICS_TIMEPROBE_DATA_TYPE const &t,
-                ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::event_id id);
+  bool is_event (ACE_METRICS_TIMEPROBE_DATA_TYPE const &t,
+                 ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::event_id id) const;
 
   /// Accessor and mutator for probe name.
-  char const * probe_name ();
-  void probe_name (char * name);
+  char const * probe_name () const;
+  void probe_name (char const *name);
 
   /// Accessor for probe id.
-  u_int probe_id ();
+  u_int probe_id () const;
 
   /// Mutator for probe id.
   void probe_id (u_int id);
@@ -147,10 +147,10 @@ public:
   void flush_ACE_Metrics_Cache ();
 
   /// Set the enable state for metrics collection.
-  void metrics_enabled(int enabled);
+  void metrics_enabled (bool enabled);
 
   /// Return the enable state for metrics collection.
-  int metrics_enabled() const;
+  bool metrics_enabled () const;
 
 protected:
   /// Obtain an allocator pointer correctly thunked for the current
@@ -196,7 +196,7 @@ protected:
 
   /// Flag to indicate whether or not start time of interval has been
   /// initialized since the last reset.
-  int interval_initialized_;
+  bool interval_initialized_ {};
 
   /// Indicator of whether metrics is enabled.
   int metrics_enabled_;

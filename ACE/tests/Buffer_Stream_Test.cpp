@@ -98,8 +98,8 @@ int
 Common_Task::close (u_long exit_status)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) thread is exiting with status %d in module %s\n"),
-             exit_status,
+              ACE_TEXT ("(%t) thread is exiting with status %Lu in module %s\n"),
+              exit_status,
               this->name ()));
 
   // Can do anything here that is required when a thread exits, e.g.,

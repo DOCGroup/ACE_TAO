@@ -14,7 +14,7 @@ public:
   HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
 
-  void update_device (int device_id)
+  void update_device (int const device_id)
   {
     mutex_.acquire ();
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Updating device %d\n"),
@@ -44,7 +44,7 @@ public:
   {
     ACE_DEBUG
       ((LM_DEBUG, ACE_TEXT ("(%t) Handler Thread running\n")));
-    for (int i=0; i < NUM_USES; ++i)
+    for (int i = 0; i < NUM_USES; ++i)
       {
         this->rep_.update_device (i);
       }

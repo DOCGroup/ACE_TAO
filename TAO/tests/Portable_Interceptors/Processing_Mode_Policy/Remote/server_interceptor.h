@@ -51,7 +51,7 @@ public:
   static CORBA::ULong server_interceptor_check_;
 
 private:
-  char const *myname_;
+  char const *const myname_;
 };
 
 #if defined (_MSC_VER)

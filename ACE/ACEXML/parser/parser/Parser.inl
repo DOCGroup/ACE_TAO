@@ -103,7 +103,7 @@ ACEXML_Parser::isCombiningchar (ACEXML_Char const c) const
   return ACEXML_ParserInt::isCombiningchar_i (c);
 #else
   ACE_UNUSED_ARG (c);
-      return false;
+  return false;
 #endif /* ACE_USES_WCHAR */
 }
 
@@ -152,7 +152,6 @@ ACEXML_Parser::isPubidChar (ACEXML_Char const c) const
           c == '*' || c == '#' || c == '@' || c == '$' || c == '_' ||
           c == '%');
 }
-
 
 ACEXML_INLINE bool
 ACEXML_Parser::is_whitespace (ACEXML_Char const c) const

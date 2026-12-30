@@ -116,8 +116,8 @@ TAO_END_VERSIONED_NAMESPACE_DECL
   { CORBA::ValueFactory_var factory (new FACTORY); \
     CORBA::ValueFactory prev_factory {}; \
     prev_factory = TAO_ORB_Core_instance ()->orb ()->register_value_factory ( \
-      VALUETYPE::_tao_obv_static_repository_id (),\
-                                   factory.in ()); \
+      VALUETYPE::_tao_obv_static_repository_id (), \
+      factory.in ()); \
     if (prev_factory != nullptr) prev_factory->_remove_ref (); }
 
 #include /**/ "ace/post.h"

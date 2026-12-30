@@ -56,7 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CosNotifyChannelAdmin::EventChannel::_narrow(ecObj.in());
 
       CosNotifyChannelAdmin::AdminID adminid;
-      CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
+      CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
         CosNotifyChannelAdmin::AND_OP;
 
       CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
@@ -67,7 +67,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references("RootPOA");
 
       PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (poa_object.in());
+        PortableServer::POA::_narrow (poa_object.in ());
 
       CORBA::Object_var rtorb_obj = orb->resolve_initial_references ("RTORB");
       RTCORBA::RTORB_var rt_orb = RTCORBA::RTORB::_narrow (rtorb_obj.in ());
@@ -75,7 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Create an RT POA with a lane at the given priority.
       CORBA::Policy_var priority_model_policy =
         rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED,
-                DEFAULT_PRIORITY);
+                                              DEFAULT_PRIORITY);
 
       RTCORBA::ThreadpoolLanes lanes (2);
       lanes.length (2);
@@ -97,11 +97,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Create the thread-pool.
       RTCORBA::ThreadpoolId const threadpool_id =
         rt_orb->create_threadpool_with_lanes (stacksize,
-                lanes,
-                allow_borrowing,
-                allow_request_buffering,
-                max_buffered_requests,
-                max_request_buffer_size);
+                                              lanes,
+                                              allow_borrowing,
+                                              allow_request_buffering,
+                                              max_buffered_requests,
+                                              max_request_buffer_size);
 
       // Create a thread-pool policy.
       CORBA::Policy_var lanes_policy =
@@ -119,11 +119,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::Servant_var<StructuredEventConsumer_i> servant =
         new StructuredEventConsumer_i (orb.in ());
 
-      PortableServer::ObjectId_var objectId =
-        rt_poa->activate_object (servant.in());
+      PortableServer::ObjectId_var object_id =
+        rt_poa->activate_object (servant.in ());
 
       CORBA::Object_var consumer_obj =
-        rt_poa->id_to_reference (objectId.in ());
+        rt_poa->id_to_reference (object_id.in ());
 
       CosNotifyComm::StructuredPushConsumer_var consumer =
         CosNotifyComm::StructuredPushConsumer::_narrow (consumer_obj.in ());
@@ -166,7 +166,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CosNotifyChannelAdmin::StructuredProxyPushSupplier_var supplier_proxy;
       supplier_proxy = CosNotifyChannelAdmin::StructuredProxyPushSupplier::
-        _narrow(proxy_supplier.in());
+        _narrow(proxy_supplier.in ());
 
       supplier_proxy->connect_structured_push_consumer (consumer.in ());
 

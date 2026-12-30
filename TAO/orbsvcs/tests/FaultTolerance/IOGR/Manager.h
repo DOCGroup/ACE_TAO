@@ -38,7 +38,8 @@ public:
   int write_to_file ();
 
   /// Return the pointer to the copy of our ORB
-  CORBA::ORB_ptr orb ();
+  CORBA::ORB_ptr orb () const;
+
 private:
   CORBA::Object_var object_primary_ {};
   CORBA::Object_var object_secondary_ {};

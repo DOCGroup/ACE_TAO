@@ -114,7 +114,7 @@ class Temperature_impl : public virtual OBV_Temperature,
                          public virtual Event_impl
 {
 public:
-  Temperature_impl ();
+  Temperature_impl () = default;
   // Constructor for the factory
 
   Temperature_impl (CORBA::Float temp);
@@ -154,8 +154,8 @@ class Position_impl : public virtual OBV_Position,
                       public virtual Event_impl
 {
 public:
-  Position_impl ();
-  Position_impl (Point &p);
+  Position_impl () = default;
+  Position_impl (Point const &p);
   ~Position_impl () override = default;
   Position_impl (Position_impl const&) = delete;
   Position_impl (Position_impl&&) = delete;
@@ -196,7 +196,7 @@ class Log_Msg_impl : public virtual OBV_Log_Msg,
                      public virtual Event_impl
 {
 public:
-  Log_Msg_impl ();
+  Log_Msg_impl () = default;
   Log_Msg_impl (CORBA::Short urgency_p, char const *message_p);
   ~Log_Msg_impl () override = default;
   Log_Msg_impl (Log_Msg_impl const&) = delete;
@@ -361,7 +361,7 @@ class Temperature_Criterion_impl :
                            public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  Temperature_Criterion_impl ();
+  Temperature_Criterion_impl () = default;
   Temperature_Criterion_impl (CORBA::ULong origin_id, CORBA::Float temp);
   ~Temperature_Criterion_impl () override = default;
   Temperature_Criterion_impl (Temperature_Criterion_impl const&) = delete;

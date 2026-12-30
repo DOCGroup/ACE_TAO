@@ -1305,7 +1305,7 @@ int test_exceptions (::Test::A_ptr server)
 {
   int status {};
 
-  ::Test::string_field all[] = {
+  ::Test::string_field const all[] = {
     ::Test::BOUNDED,
     ::Test::TYPEDEFED
   };

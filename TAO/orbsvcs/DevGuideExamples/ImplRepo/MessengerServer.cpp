@@ -42,7 +42,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     PortableServer::POAManager_var mgr = root_poa->the_POAManager();
 
-    char const * poa_name = "MessengerService";
+    constexpr char poa_name[] = "MessengerService";
 
     PortableServer::POA_var const messenger_poa = createPOA(root_poa.in(), poa_name);
 
@@ -89,7 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     std::cout << "Messenger server shutting down." << std::endl;
 
-    root_poa->destroy(1,1);
+    root_poa->destroy (true, true);
     orb->destroy ();
   }
   catch (CORBA::Exception const &ex)

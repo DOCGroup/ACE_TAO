@@ -95,7 +95,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                              "(%P) Server: Cannot open output file for writing IOR: %s",
+                              ACE_TEXT ("(%P) Server: Cannot open output file for writing IOR: %s"),
                               options.ior_output_file),
                               1);
           }
@@ -157,7 +157,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       int result {};
 
       if (count != options.expected)
-      {
+        {
           ACE_ERROR ((LM_ERROR,
                      "(%P) Server did not receive all of the SYNC_WITH_TARGET messages\n"));
           result = 1;

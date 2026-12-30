@@ -29,10 +29,10 @@ ACE_Message_Queue_NT::open (DWORD max_threads)
   this->max_cthrs_ = max_threads;
   this->state_ = ACE_Message_Queue_Base::ACTIVATED;
   this->completion_port_ = ::CreateIoCompletionPort (ACE_INVALID_HANDLE,
-                                                     0,
+                                                     nullptr,
                                                      ACE_Message_Queue_Base::ACTIVATED,
                                                      max_threads);
-  if (this->completion_port_ == 0)
+  if (this->completion_port_ == nullptr)
     {
       this->state_ = ACE_Message_Queue_Base::DEACTIVATED;
     }
@@ -116,7 +116,7 @@ ACE_Message_Queue_NT::dequeue (ACE_Message_Block *&first_item,
                                           &msize,
                                           &queue_state,
                                           reinterpret_cast<LPOVERLAPPED *> (&first_item),
-                                          (timeout == 0 ? INFINITE : timeout->msec ()));
+                                          (timeout == nullptr ? INFINITE : timeout->msec ()));
   {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
     --this->cur_thrs_;          // Decrease waiting thread count.
@@ -130,7 +130,9 @@ ACE_Message_Queue_NT::dequeue (ACE_Message_Block *&first_item,
             return ACE_Utils::truncate_cast<int> (this->cur_count_);
           }
         else                    // Woken up by deactivate () or pulse ().
+          {
             errno = ESHUTDOWN;
+          }
       }
   }
   return -1;
@@ -219,14 +221,14 @@ ACE_Message_Queue_NT::dump () const
     }
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("max_cthrs_ = %d\n")
-              ACE_TEXT ("cur_thrs_ = %d\n")
-              ACE_TEXT ("cur_bytes = %d\n")
-              ACE_TEXT ("cur_length = %d\n")
-              ACE_TEXT ("cur_count = %d\n")
+              ACE_TEXT ("max_cthrs_ = %u\n")
+              ACE_TEXT ("cur_thrs_ = %u\n")
+              ACE_TEXT ("cur_bytes = %B\n")
+              ACE_TEXT ("cur_length = %B\n")
+              ACE_TEXT ("cur_count = %B\n")
               ACE_TEXT ("completion_port_ = %H\n"),
-              this->max_cthrs_,
-              this->cur_thrs_,
+              static_cast<unsigned int> (this->max_cthrs_),
+              static_cast<unsigned int> (this->cur_thrs_),
               this->cur_bytes_,
               this->cur_length_,
               this->cur_count_,

@@ -56,7 +56,7 @@ public:
     return 0;
   }
 
-  int check_termination (int item)
+  bool check_termination (int const item) const
   {
     return (item == MAX_PROD);
   }
@@ -104,7 +104,7 @@ public:
     return 0;
   }
 
-  int check_termination (int item)
+  bool check_termination (int const item) const
   {
     return (item == MAX_PROD);
   }

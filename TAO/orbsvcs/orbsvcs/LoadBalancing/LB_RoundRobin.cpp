@@ -135,9 +135,9 @@ TAO_LB_RoundRobin::next_member (
       }
 
       if (len <= i)
-        {
-          i = 0;  // Reset, i.e. wrap around
-        }
+      {
+        i = 0;  // Reset, i.e. wrap around
+      }
 
       // No need to release the lock since the LoadManager is
       // collocated.
@@ -176,7 +176,7 @@ void
 TAO_LB_RoundRobin::copy_locations (PortableGroup::Locations_var & locations)
 {
   this->last_locations_.clear ();
-  CORBA::ULong len = locations->length ();
+  CORBA::ULong const len = locations->length ();
   for (CORBA::ULong j {}; j < len; ++j)
     this->last_locations_.push_back (locations[j]);
 }

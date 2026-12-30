@@ -44,8 +44,8 @@ namespace TAO
       AccessDecision &operator= (AccessDecision const &) = delete;
       AccessDecision &operator= (AccessDecision &&) = delete;
       /*! Constructor */
-      AccessDecision ();
-      ~AccessDecision () override;
+      AccessDecision () = default;
+      ~AccessDecision () override = default;
 
       ::CORBA::Boolean access_allowed (
         ::SecurityLevel2::CredentialsList const & cred_list,
@@ -149,7 +149,7 @@ namespace TAO
       SecurityManager (SecurityManager &&) = delete;
       SecurityManager &operator= (SecurityManager const &) = delete;
       SecurityManager &operator= (SecurityManager &&) = delete;
-      SecurityManager (/* not sure what's needed yet */);
+      SecurityManager ();
 
       /**
        * @name SecurityLevel2::SecurityManager Methods
@@ -174,7 +174,7 @@ namespace TAO
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.
        */
-      ~SecurityManager () override;
+      ~SecurityManager () override = default;
 
     private:
       /// The ORB-specific SecurityLevel2::PrincipalAuthenticator
