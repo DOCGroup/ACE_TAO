@@ -228,16 +228,16 @@ public:
   /// syntax type
   SmiUINT32 get_syntax() override;
 
-  /// is this the loopback address? 127.0.0.1/loopback/1.0.0.127.in-addr.arpa
+  /// Is this an IPv4 loopback address (127.0.0.0/8)?
   bool is_loopback() const;
 
-  /// determine if this is a multicast address
+  /// Is this an IPv4 multicast address (224.0.0.0/4)?
   bool is_multicast() const;
 
-  /// determine if this a broadcast address
+  /// Is this the IPv4 limited broadcast address (255.255.255.255)?
   bool is_broadcast() const;
 
-  /// per RFC 1597,  private addresses are:: 10, 172.16, and 192.168.0
+  /// Is this an RFC 1918 private address (10/8, 172.16/12, or 192.168/16)?
   bool is_private() const;
 
   /// convert address into octet string format in network byte order

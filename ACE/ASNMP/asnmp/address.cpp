@@ -283,51 +283,26 @@ IpAddress::IpAddress( GenAddress const &genaddr)
 
 IpAddress::~IpAddress() = default;
 
-// assumes member data is word aligned to avoid sigbus
 bool IpAddress::is_loopback() const
 {
- if (valid()) {
-   u_long *pl = (u_long *)&address_buffer;
-   return (*pl == INADDR_LOOPBACK);
- }
-  return false;
+  return this->valid () && this->address_buffer[0] == 127;
 }
 
 bool IpAddress::is_multicast() const
 {
- if (valid()) {
-   u_long *pl = (u_long *)&address_buffer;
-   return (IN_MULTICAST(*pl));
- }
-  return false;
+  return this->valid ()
+    && this->address_buffer[0] >= 224
+    && this->address_buffer[0] <= 239;
 }
-
-// Private addressess not are not assignable in the Internet, they are
-// defined in RFC 1597 as: 10, 172.16, and 192.168.0
-// Some companies use them internally and apply NAT to allow translation
-// instead of paying for ip networks.
-// Cisco IOS devices can provide NAT aka Network Address Translation
-// but don't expect SNMP based networks to handle cross-NAT address spaces.
-// assumes storage in network byte order  mrm@cisco.com 7/28/97
 
 bool IpAddress::is_private() const
 {
- if (valid()) {
-   if (address_buffer[0] == 10)
-   {
-     return true;
-   }
-   if (address_buffer[0] == 172 && address_buffer[1] == 16)
-   {
-     return true;
-   }
-   if (address_buffer[0] == 192 && address_buffer[1] == 168  &&
-      address_buffer[2] == 0)
-   {
-     return true;
-   }
- }
-  return false;
+  return this->valid ()
+    && (this->address_buffer[0] == 10
+        || (this->address_buffer[0] == 172
+            && this->address_buffer[1] >= 16
+            && this->address_buffer[1] <= 31)
+        || (this->address_buffer[0] == 192 && this->address_buffer[1] == 168));
 }
 
 // convert address into octet string format in network byte order
@@ -338,12 +313,13 @@ void IpAddress::to_octet(OctetStr& octet) const
 
 bool IpAddress::is_broadcast() const
 {
- if (valid()) {
-   u_long *pl = (u_long *)&address_buffer;
-   return ( (*pl) & INADDR_BROADCAST);
- }
-  return false;
+  return this->valid ()
+    && this->address_buffer[0] == 255
+    && this->address_buffer[1] == 255
+    && this->address_buffer[2] == 255
+    && this->address_buffer[3] == 255;
 }
+
 
 SnmpSyntax& IpAddress::operator=( SnmpSyntax &val)
 {
