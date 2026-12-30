@@ -53,7 +53,7 @@ public:
 
   /// Returns 1 if the property at index @a index is dynamic. Returns a
   /// 0 when the index is out of bounds.
-  int is_dynamic_property(int index);
+  bool is_dynamic_property(int index);
 
   /**
     * Returns value of the property whose index is @a index. If the
@@ -64,8 +64,7 @@ public:
     * CosTradingDynamic::DPEvalFailure exception on failure. If the
     * property index is undefined, the method returns a null pointer.
     */
-  CORBA::Any* property_value(int index);
-
+  CORBA::Any const* property_value(int index);
 
   /**
    * Returns the type of the property whose index is @a index. If the
@@ -133,14 +132,14 @@ public:
    * defined and dynamic. If the property is undefined, this method
    * will throw a Property_Undefined exception with impunity.
    */
-  int is_dynamic_property(char const* property_name);
+  bool is_dynamic_property(char const *property_name);
 
   /**
     * This method is identical to its counterpart in
     * TAO_Property_Evaluator, except property_value first discovers the
     * index through a string matching lookup.
     */
-  CORBA::Any* property_value(char const* property_name);
+  CORBA::Any const* property_value(char const *property_name);
 
   /**
    * This method is identical to its counterpart in
@@ -539,7 +538,7 @@ public:
 
 private:
   using Property_Table = ACE_Hash_Map_Manager_Ex<CORBA::String_var,
-                                                  CosTrading::Property*,
+                                                  CosTrading::Property const*,
                                                   ACE_Hash<CORBA::String_var>,
                                                   ACE_Equal_To<CORBA::String_var>,
                                                   ACE_Null_Mutex>;

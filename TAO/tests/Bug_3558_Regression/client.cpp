@@ -16,7 +16,7 @@ ACE_TCHAR const *ior2 = ACE_TEXT ("file://server2.ior");
 
 int debug_level = 0;
 
-CORBA::ORB_var orb;
+CORBA::ORB_var orb {};
 
 ACE_Barrier barrier(2);
 
@@ -95,7 +95,6 @@ test_server (void *arg)
                  orb->orb_core ()->lane_resources ().transport_cache ().current_size ()));
 
       CORBA::String_var const the_string = hello->get_string ();
-
       ACE_DEBUG ((LM_DEBUG,
                  ACE_TEXT ("%D Transport data after invocation to server %d: current size: %d\n"),
                  server_nr,
@@ -205,9 +204,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
            THR_NEW_LWP | THR_JOINABLE,
            0) == -1)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                            ACE_TEXT ("Error spawning thread 1\n")),
-                            1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Error spawning thread 1\n")), 1);
         }
 
       ACE_OS::sleep (2);
@@ -225,9 +222,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_Thread_Manager::instance ()->wait ();
 
-      ACE_DEBUG((LM_DEBUG,
-                 ACE_TEXT ("%D Transport data when done: current size: %d\n"),
-                 orb->orb_core ()->lane_resources ().transport_cache ().current_size ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%D Transport data when done: current size: %B\n"),
+                  orb->orb_core ()->lane_resources ().transport_cache ().current_size ()));
 
       orb->destroy ();
       for (int i = 0; i < extra_argc; ++i)

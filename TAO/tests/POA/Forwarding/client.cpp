@@ -14,7 +14,7 @@
 
 struct Client_Options
 {
-  ACE_TCHAR *ior {};
+  ACE_TCHAR const *ior {};
   int servers { 2 };
   int iterations { 3 };
 };
@@ -48,7 +48,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
                           -1);
       }
 
-  if (options.ior == 0)
+  if (options.ior == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Please specify the IOR for the servant\n"),

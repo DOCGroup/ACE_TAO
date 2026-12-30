@@ -274,7 +274,7 @@ TAO_EC_Sched_Filter_Builder:: recursive_name (
       return;
     }
 
-  RtecScheduler::handle_t body_info = qos.dependencies[pos].rt_info;
+  RtecScheduler::handle_t const body_info = qos.dependencies[pos].rt_info;
 
   RtecScheduler::RT_Info_var info =
     scheduler->get (body_info);

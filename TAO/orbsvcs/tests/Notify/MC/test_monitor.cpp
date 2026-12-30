@@ -25,7 +25,7 @@ sorter (void const* a, void const* b)
 class MonitorTestInterface_i : public virtual POA_MonitorTestInterface
 {
 public:
-  MonitorTestInterface_i (
+  explicit MonitorTestInterface_i (
     CosNotification::NotificationServiceMonitorControl_ptr nsm)
     : nsm_ (CosNotification::NotificationServiceMonitorControl::_duplicate (nsm))
   {
@@ -38,8 +38,7 @@ public:
   void
   running (MonitorTestInterface::Which proc) override;
 
-  void
-  finished (MonitorTestInterface::Which proc) override;
+  void finished (MonitorTestInterface::Which proc) override;
 
 private:
   void brain_dump (char const * context);
@@ -62,9 +61,8 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
     {
     case MonitorTestInterface::NotifyService:
       {
-      data =
-        nsm_->get_statistic (NotifyMonitoringExt::EventChannelFactoryNames);
-      list = data->data_union.list ();
+        data = this->nsm_->get_statistic (NotifyMonitoringExt::EventChannelFactoryNames);
+        list = data->data_union.list ();
 
         if (list.length () != 1)
           {
@@ -101,9 +99,9 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
       }
     case MonitorTestInterface::Consumer:
       {
-      str = this->base_ + NotifyMonitoringExt::ActiveEventChannelNames;
-      data = nsm_->get_statistic (str.c_str ());
-      list = data->data_union.list ();
+        str = this->base_ + NotifyMonitoringExt::ActiveEventChannelNames;
+        data = this->nsm_->get_statistic (str.c_str ());
+        list = data->data_union.list ();
 
         if (list.length () != 1)
           {
@@ -129,8 +127,7 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
       num = data->data_union.num ();
       if (!ACE::is_equal (num.dlist[0].value, 1.0))
         {
-          ACE_ERROR ((LM_ERROR,
-                          "Monitor: ERROR: There should be only one ConsumerAdmin\n"));
+          ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be only one ConsumerAdmin\n"));
         }
 
       str = this->base_ + NotifyMonitoringExt::EventChannelQueueElementCount;
@@ -143,18 +140,18 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
 
       brain_dump ("Running Consumer");
 
-      break;
+        break;
       }
     case MonitorTestInterface::Supplier:
       {
-      str = this->base_ + NotifyMonitoringExt::EventChannelSupplierCount;
-      data = nsm_->get_statistic(str.c_str ());
-      num = data->data_union.num ();
+        str = this->base_ + NotifyMonitoringExt::EventChannelSupplierCount;
+        data = this->nsm_->get_statistic (str.c_str ());
+        num = data->data_union.num ();
 
-      if (!ACE::is_equal (num.dlist[0].value, 1.0))
-        {
-          ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be only one Supplier\n"));
-        }
+        if (!ACE::is_equal (num.dlist[0].value, 1.0))
+          {
+            ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be only one Supplier\n"));
+          }
 
       str = this->base_ + NotifyMonitoringExt::EventChannelSupplierAdminCount;
       data = nsm_->get_statistic(str.c_str ());
@@ -162,7 +159,7 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
       if (!ACE::is_equal (num.dlist[0].value, 1.0))
         {
           ACE_ERROR ((LM_ERROR,
-                "Monitor: ERROR: There should be only one SupplierAdmin\n"));
+                        "Monitor: ERROR: There should be only one SupplierAdmin\n"));
         }
       brain_dump ("Running Supplier");
       break;
@@ -238,7 +235,7 @@ MonitorTestInterface_i::brain_dump(char const * /*context*/)
   // Temporary::Dale: Dump known names
   CosNotification::NotificationServiceMonitorControl::NameList_var names =
     nsm_->get_statistic_names ();
-  CORBA::ULong length = names->length ();
+  CORBA::ULong const length = names->length ();
   ACE_DEBUG ((LM_DEBUG, "Statistic names [%d]\n", (int)length));
 
   // It's much easier to read once it's sorted
@@ -325,8 +322,8 @@ MonitorTestInterface_i::finished (MonitorTestInterface::Which proc)
       Monitor::Numeric queueElementNum =
         queueElementData->data_union.num ();
       if (ACE::is_equal (queueElementNum.last, 0.0))
-      ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be at least one "
-                            "event queued\n"));
+      ACE_ERROR ((LM_ERROR,
+                        "Monitor: ERROR: There should be at least one event queued\n"));
 
       ACE_CString adminNamesName  = this->base_ + NotifyMonitoringExt::EventChannelConsumerAdminNames;
       Monitor::Data_var adminNamesData =
@@ -373,7 +370,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
+    {
+      switch (c)
       {
       case 'k':
         monitor_ior = get_opts.opt_arg ();
@@ -391,6 +389,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
+    }
   return 0;
 }
 
@@ -455,8 +454,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
       poa_manager->activate ();
 
       orb->run ();

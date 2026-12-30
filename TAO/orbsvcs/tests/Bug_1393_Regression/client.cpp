@@ -21,7 +21,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (length != 1)
       {
-        ACE_DEBUG ((LM_DEBUG, "CLIENT (%P): Incorrect number of elements in IFR - length is %d\n", length));
+        ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("CLIENT (%P): Incorrect number of elements in IFR - length is ")
+                      ACE_TEXT ("%u")
+                      ACE_TEXT ("\n"),
+                      length));
         return -1;
       }
 
@@ -34,10 +38,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (std::strcmp (name.in(), "int"))
       {
-        ACE_DEBUG ((LM_DEBUG, "CLIENT (%P): Interface name has been munged - it is now %C\n",
+        ACE_DEBUG ((LM_DEBUG,
+                      "CLIENT (%P): Interface name has been munged - it is now %C\n",
                       name.in ()));
-        return -1;
-      }
+          return -1;
+        }
     }
   catch (CORBA::Exception const &ex)
     {

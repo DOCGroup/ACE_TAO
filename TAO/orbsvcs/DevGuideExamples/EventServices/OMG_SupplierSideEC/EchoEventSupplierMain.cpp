@@ -44,7 +44,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     ec->activate();
     PortableServer::ObjectId_var const oid = root_poa->activate_object(ec);
     CORBA::Object_var const ec_obj = root_poa->id_to_reference (oid.in ());
-    echoEC = CosEventChannelAdmin::EventChannel::_narrow(ec_obj.in());
+    echoEC = CosEventChannelAdmin::EventChannel::_narrow(ec_obj.in ());
 
     // Bind the EventChannel.
     CosNaming::Name_var const name = root_context->to_name ("CosEventService");
@@ -64,10 +64,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     // Create an event (just a string in this case).
     CORBA::String_var const eventData = CORBA::string_dup ("Hello, world.");
 
-    while (1) {
-      // Insert the event data into an any.
-      CORBA::Any any;
-      any <<= eventData;
+    while (true)
+      {
+        // Insert the event data into an any.
+        CORBA::Any any;
+        any <<= eventData;
 
         // Now push the event to the consumer
       consumer->push (any);

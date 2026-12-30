@@ -15,6 +15,7 @@ class SignalableTask : public ACE_Task<ACE_MT_SYNCH>
 public:
   SignalableTask &operator= (SignalableTask const &) = delete;
   SignalableTask &operator= (SignalableTask &&) = delete;
+
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     if (signum == SIGUSR1)

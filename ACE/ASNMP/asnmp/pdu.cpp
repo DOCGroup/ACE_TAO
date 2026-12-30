@@ -184,7 +184,7 @@ int Pdu::get_vblist( Vb* pvbs, const int pvb_count)
 {
    if ((!pvbs) || ( pvb_count < 0) || ( pvb_count > vb_count_))
    {
-      return 0;
+     return 0;
    }
 
    // loop through all vbs_ and assign to params
@@ -253,7 +253,7 @@ int Pdu::get_vb( Vb &vb, const int index) const
    // can't ask for something not there
    if ( index > (vb_count_ - 1))
    {
-      return 0;
+     return 0;
    }
 
    // asssign it
@@ -274,7 +274,7 @@ int Pdu::set_vb( Vb &vb, const int index)
    // can't ask for something not there
    if ( index > (vb_count_ - 1))
    {
-      return 0;
+     return 0;
    }
 
    // delete what is there
@@ -303,7 +303,9 @@ char const *Pdu::agent_error_reason ()
 {
     int const pdu_err = get_error_status ();
     if (pdu_err == 0) // any real error?
-        return "not in error state";
+        {
+            return "not in error state";
+        }
 
     int const n_vbs = get_vb_count ();
     Vb bad;

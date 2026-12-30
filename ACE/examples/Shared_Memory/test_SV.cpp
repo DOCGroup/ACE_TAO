@@ -9,7 +9,7 @@ static void
 client ()
 {
   ACE_Shared_Memory_SV shm_client (SHM_KEY, SHMSZ);
-  char *shm = static_cast<char *> (shm_client.malloc ());
+  char *const shm = static_cast<char *> (shm_client.malloc ());
 
   for (char *s = shm; *s != '\0'; s++)
     putchar (*s);

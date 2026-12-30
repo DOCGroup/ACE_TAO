@@ -75,8 +75,8 @@ private:
   int svc () override;
 
   // = Implementation methods.
-  u_long work_i (u_long, int);
-  char *name_i ();
+  u_long work_i (u_long, int) const;
+  char *name_i () const;
 
   char *name_;
   ACE_Activation_Queue activation_queue_;
@@ -248,8 +248,7 @@ Scheduler::end ()
 
 // Here's where the Work takes place.
 u_long
-Scheduler::work_i (u_long param,
-                   int count)
+Scheduler::work_i (u_long param, int count) const
 {
   ACE_UNUSED_ARG (count);
 
@@ -257,7 +256,7 @@ Scheduler::work_i (u_long param,
 }
 
 char *
-Scheduler::name_i ()
+Scheduler::name_i () const
 {
   char *the_name;
 
@@ -271,8 +270,10 @@ ACE_Future<char *>
 Scheduler::name ()
 {
   if (this->scheduler_)
-    // Delegate to the other scheduler
-    return this->scheduler_->name ();
+    {
+      // Delegate to the other scheduler
+      return this->scheduler_->name ();
+    }
   else
     {
       ACE_Future<char*> new_future;
@@ -414,7 +415,7 @@ test_active_object (int n_iterations)
       // When the workers are active we will block here until the
       // results are available.
 
-      u_long const resulta = fresulta;
+      u_long resulta = fresulta;
       u_long const resultb = fresultb;
       u_long const resultc = fresultc;
 

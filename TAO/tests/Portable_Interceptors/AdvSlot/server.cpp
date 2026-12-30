@@ -50,7 +50,7 @@ PortableInterceptor::SlotId slot_id {};
 class StateTransferImpl : public virtual POA_StateTransfer
 {
 public:
-  StateTransferImpl (ORB_ptr orb)
+  explicit StateTransferImpl (ORB_ptr orb)
       : orb_ (ORB::_duplicate (orb))
   {
   }
@@ -206,11 +206,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         if (!output_file)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                            "Cannot open output file <%s> for writing "
-                            "IOR: %C",
-                            ior_output_file,
-                            ior.in ()),
-                            1);
+                                 "Cannot open output file <%s> for writing "
+                                 "IOR: %C",
+                                 ior_output_file,
+                                 ior.in ()),
+                                1);
         }
 
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());

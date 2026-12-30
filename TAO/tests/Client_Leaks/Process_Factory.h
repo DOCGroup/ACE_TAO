@@ -9,14 +9,14 @@ class Process_Factory
   : public virtual POA_Test::Process_Factory
 {
 public:
-  Process_Factory (CORBA::ORB_ptr orb);
+  explicit Process_Factory (CORBA::ORB_ptr orb);
   Process_Factory (Process_Factory const &) = delete;
   Process_Factory (Process_Factory &&) = delete;
   Process_Factory &operator= (Process_Factory const &) = delete;
   Process_Factory &operator= (Process_Factory &&) = delete;
 
   /// Return 1 if the shutdown message has been received already
-  int shutdown_received ();
+  bool shutdown_received () const;
 
   // = The skeleton methods
   Test::Process_ptr create_new_process () override;

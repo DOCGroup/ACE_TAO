@@ -230,10 +230,7 @@ ACE_OS::send_partial_i (ACE_HANDLE handle,
     {
       len -= len / 2;
 
-      result = (ssize_t) ::send (reinterpret_cast<SOCKET> (handle),
-                                 buf,
-                                 static_cast<int> (len),
-                                 flags);
+      result = (ssize_t) ::send (reinterpret_cast<SOCKET> (handle), buf, static_cast<int> (len), flags);
       if (result != SOCKET_ERROR)
         {
           break;

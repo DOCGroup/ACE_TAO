@@ -367,12 +367,14 @@ Secondary_Ipaddr_Handler::open (ACE_Reactor *const reactor,
   if (this->socket ().open (this->address_,
                             ACE_PROTOCOL_FAMILY_NETLINK,
                             NETLINK_ROUTE) == -1)
+    {
     //FUZZ: disable check_for_lack_ACE_OS
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT("(%P|%t) Secondary_Ipaddr_Handler::open: - failed\n")
                        ACE_TEXT("to initialize netlink socket bu open ().\n")),
                       -1);
     //FUZZ: enable check_for_lack_ACE_OS
+    }
 
   // register with the reactor for input
   if (this->reactor ()->register_handler (this,

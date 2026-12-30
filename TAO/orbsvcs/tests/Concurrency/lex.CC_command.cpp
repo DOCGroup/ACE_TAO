@@ -976,14 +976,17 @@ static int ace_cc_yy_get_next_buffer()
   number_to_move = (int) (ace_cc_yy_c_buf_p - ace_cc_yytext_ptr) - 1;
 
   for ( i = 0; i < number_to_move; ++i )
-    *(dest++) = *(source++);
+      {
+      *(dest++) = *(source++);
+      }
 
   if ( ace_cc_yy_current_buffer->ace_cc_yy_buffer_status == ACE_CC_YY_BUFFER_EOF_PENDING )
-    /* don't do the read, it's not guaranteed to return an EOF,
-     * just force an EOF
-     */
-    ace_cc_yy_current_buffer->ace_cc_yy_n_chars = ace_cc_yy_n_chars = 0;
-
+    {
+      /* don't do the read, it's not guaranteed to return an EOF,
+       * just force an EOF
+       */
+      ace_cc_yy_current_buffer->ace_cc_yy_n_chars = ace_cc_yy_n_chars = 0;
+    }
   else
     {
     int num_to_read =
@@ -1021,8 +1024,10 @@ static int ace_cc_yy_get_next_buffer()
                b->ace_cc_yy_buf_size + 2 );
         }
       else
-        /* Can't grow it, we don't own it. */
-        b->ace_cc_yy_ch_buf = 0;
+        {
+          /* Can't grow it, we don't own it. */
+          b->ace_cc_yy_ch_buf = 0;
+        }
 
       if ( ! b->ace_cc_yy_ch_buf )
         {
@@ -1458,8 +1463,10 @@ ace_cc_yy_size_t size;
   if ( size < 2 ||
        base[size-2] != ACE_CC_YY_END_OF_BUFFER_CHAR ||
        base[size-1] != ACE_CC_YY_END_OF_BUFFER_CHAR )
-    /* They forgot to leave room for the EOB's. */
-    return 0;
+    {
+      /* They forgot to leave room for the EOB's. */
+      return 0;
+    }
 
   b = (ACE_CC_YY_BUFFER_STATE) ace_cc_yy_flex_alloc( sizeof( struct ace_cc_yy_buffer_state ) );
   if ( ! b )
@@ -1493,7 +1500,9 @@ ace_cc_yyconst char *ace_cc_yy_str;
   {
   int len;
   for ( len = 0; ace_cc_yy_str[len]; ++len )
-    ;
+  {
+      ;
+  }
 
   return ace_cc_yy_scan_bytes( ace_cc_yy_str, len );
   }

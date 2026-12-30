@@ -145,7 +145,7 @@ TAO::HTIOP::Endpoint::addr_to_string (char *buffer, size_t length)
       {
         return -1;
       }
-      ACE_OS::strcpy (buffer,this->htid_.in());
+      ACE_OS::strcpy (buffer, this->htid_.in ());
     }
   return 0;
 }

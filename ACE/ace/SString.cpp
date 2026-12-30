@@ -75,9 +75,11 @@ ACE_NS_WString::char_rep () const
 #endif
 
       for (size_type i {}; i < this->len_; ++i)
-        // Note that this cast may lose data if wide chars are
-        // actually used!
-        t[i] = char (this->rep_[i]);
+        {
+          // Note that this cast may lose data if wide chars are
+          // actually used!
+          t[i] = char (this->rep_[i]);
+        }
 
       t[this->len_] = '\0';
       return t;
@@ -107,9 +109,11 @@ ACE_NS_WString::ushort_rep () const
 #endif
 
       for (size_type i {}; i < this->len_; ++i)
-        // Note that this cast may lose data if wide chars are
-        // actually used!
-        t[i] = (ACE_UINT16)this->rep_[i];
+        {
+          // Note that this cast may lose data if wide chars are
+          // actually used!
+          t[i] = (ACE_UINT16)this->rep_[i];
+        }
 
       t[this->len_] = 0;
       return t;

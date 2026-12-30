@@ -6,9 +6,9 @@
 #include <cstring>
 
 const IOP::ServiceId service_id = 0xdeadbeef;
-char const *request_msg = "REQUEST message";
-char const *reply_msg = "REPLY message";
-char const *forward_msg = "FORWARD message";
+constexpr char request_msg[] { "REQUEST message" };
+constexpr char reply_msg[] { "REPLY message" };
+constexpr char forward_msg[] { "FORWARD message" };
 int send_request_count {};
 int exception_count {};
 
@@ -88,7 +88,7 @@ Echo_Client_Request_Interceptor::send_request (
       IOP::ServiceContext sc {};
       sc.context_id = ::service_id;
 
-      CORBA::ULong string_len = std::strlen (request_msg) + 1;
+      CORBA::ULong const string_len = std::strlen (request_msg) + 1;
       CORBA::Octet *buf = CORBA::OctetSeq::allocbuf (string_len);
       ACE_OS::strcpy (reinterpret_cast<char *> (buf), request_msg);
 

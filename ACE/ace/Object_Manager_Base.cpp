@@ -219,8 +219,7 @@ ACE_OS_Object_Manager::init ()
           if (ACE_OS::thread_mutex_init
               (reinterpret_cast <ACE_thread_mutex_t *> (ACE_OS_Object_Manager::preallocated_object[ACE_OS_MONITOR_LOCK])) != 0)
             {
-              ACE_OS_Object_Manager::print_error_message (
-                __LINE__, ACE_TEXT ("ACE_OS_MONITOR_LOCK"));
+              ACE_OS_Object_Manager::print_error_message (__LINE__, ACE_TEXT ("ACE_OS_MONITOR_LOCK"));
             }
           ACE_OS_PREALLOCATE_OBJECT (ACE_recursive_thread_mutex_t,
                                      ACE_TSS_CLEANUP_LOCK)
@@ -310,9 +309,11 @@ int
 ACE_OS_Object_Manager::fini ()
 {
   if (instance_ == nullptr || shutting_down_i ())
-    // Too late.  Or, maybe too early.  Either fini () has already
-    // been called, or init () was never called.
-    return object_manager_state_ == OBJ_MAN_SHUT_DOWN ? 1 : -1;
+    {
+      // Too late.  Or, maybe too early.  Either fini () has already
+      // been called, or init () was never called.
+      return object_manager_state_ == OBJ_MAN_SHUT_DOWN ? 1 : -1;
+    }
 
   // No mutex here.  Only the main thread should destroy the singleton
   // ACE_OS_Object_Manager instance.
@@ -444,9 +445,7 @@ ACE_OS_Object_Manager::print_error_message (unsigned int line_number,
 {
   // To avoid duplication of these const strings in OS.o.
 #ifndef ACE_LACKS_STDERR
-  fprintf (stderr, "ace/Object_Manager_Base.cpp, line %u: %s ",
-           line_number,
-           ACE_TEXT_ALWAYS_CHAR (message));
+  fprintf (stderr, "ace/Object_Manager_Base.cpp, line %u: %s ", line_number, ACE_TEXT_ALWAYS_CHAR (message));
 #else
   ACE_UNUSED_ARG (line_number);
   ACE_UNUSED_ARG (message);

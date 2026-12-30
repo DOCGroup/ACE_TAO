@@ -38,8 +38,8 @@ public:
   set &operator= (set const &) = delete;
   set &operator= (set &&) = delete;
   set (int argc, char **argv); // process command line args
-  int valid() const;             // verify transaction can proceed
-  int run();                     //  issue transaction
+  bool valid () const;            // verify transaction can proceed
+  int run ();                     // issue transaction
   static void usage ();           // operator help message
 
 private:
@@ -51,7 +51,7 @@ private:
   OctetStr community_;
   Snmp snmp_;
   UdpTarget target_;
-  int valid_;
+  bool valid_ {};
 };
 
 // main entry point
@@ -66,10 +66,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 1;
 }
 
-int
+bool
 set::valid () const
 {
- return valid_;
+  return this->valid_;
 }
 
 set::set(int argc, char *argv[]): valid_(0)

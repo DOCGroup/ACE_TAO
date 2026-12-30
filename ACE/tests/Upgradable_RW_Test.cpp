@@ -83,10 +83,12 @@ find_last ()
     {
       element_ptr = iterator.next ();
       if (element_ptr)
-        if (*element_ptr->value () == cString)
-          {
-            return 1;
-          }
+        {
+          if (*element_ptr->value () == cString)
+            {
+              return 1;
+            }
+        }
     }
 
   return 0;
@@ -158,7 +160,7 @@ Reader_Task::svc ()
     {
       ACE_Thread::yield ();
 
-      int result {};
+      int const result {};
 
       {
 #if defined (RW_MUTEX)
@@ -419,8 +421,8 @@ run_main (int argc, ACE_TCHAR *argv[])
       if (errno == ETIME)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
-                                 max_wait.msec ()));
+                      ACE_TEXT ("maximum wait time of %Lu msec exceeded\n"),
+                      max_wait.msec ()));
         }
       else
         {

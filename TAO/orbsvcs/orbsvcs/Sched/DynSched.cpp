@@ -273,7 +273,7 @@ ACE_DynScheduler::register_task (RT_Info *rt_info, handle_t &handle)
           if (output_level () >= 5)
             {
               ACE_OS::printf ("registered task \"%s\" with RT_Info at %p\n",
-                           static_cast<char const *> (rt_info->entry_point), rt_info);
+                              static_cast<char const *> (rt_info->entry_point), rt_info);
             }
         }
         break;
@@ -373,8 +373,8 @@ int ACE_DynScheduler::priority (
     if (output_level () >= 3)
     {
       ACE_OS::printf ("preemption_prio %d: min %d, pri %d, min_pri %d\n",
-                   preemption_prio, minimum_priority_queue (),
-                   priority, minimum_priority_);
+                      preemption_prio, minimum_priority_queue (),
+                      priority, minimum_priority_);
     }
 
     return -1;
@@ -445,29 +445,31 @@ void ACE_DynScheduler::export_to_file (RT_Info* info, FILE* file)
 void ACE_DynScheduler::export_to_file (RT_Info& info, FILE* file)
 {
   (void) ACE_OS::fprintf (file,
-                       "%s\n%d\n%u\n%u\n%u\n%d\n%d\n%d\n%u\n%d\n"
-                       "# begin calls\n%d\n",
-                       info.entry_point.in (),
-                       info.handle,
-                       ACE_U64_TO_U32 (info.worst_case_execution_time),
-                       ACE_U64_TO_U32 (info.typical_execution_time),
-                       ACE_U64_TO_U32 (info.cached_execution_time),
-                       int(info.period),
-                       info.criticality,
-                       info.importance,
-                       ACE_U64_TO_U32 (info.quantum),
-                       info.threads,
-                       number_of_dependencies(info));
+                          "%s\n%d\n%u\n%u\n%u\n%d\n%d\n%d\n%u\n%d\n"
+                          "# begin calls\n%d\n",
+                          info.entry_point.in (),
+                          info.handle,
+                          ACE_U64_TO_U32 (info.worst_case_execution_time),
+                          ACE_U64_TO_U32 (info.typical_execution_time),
+                          ACE_U64_TO_U32 (info.cached_execution_time),
+                          int(info.period),
+                          info.criticality,
+                          info.importance,
+                          ACE_U64_TO_U32 (info.quantum),
+                          info.threads,
+                          number_of_dependencies(info));
 
   for (int i {}; i < number_of_dependencies(info); ++i)
     {
       RT_Info tmp;
       (void) ACE_OS::fprintf (file, "%s, %d\n",
-                           static_cast<char const *> (tmp.entry_point),
-                           info.dependencies[i].number_of_calls);
+                              static_cast<char const *> (tmp.entry_point),
+                              info.dependencies[i].number_of_calls);
     }
 
-  (void) ACE_OS::fprintf (file, "# end calls\n%d\n%d\n\n", info.priority, info.preemption_subpriority);
+  (void) ACE_OS::fprintf (file, "# end calls\n%d\n%d\n\n",
+                          info.priority,
+                          info.preemption_subpriority);
 }
 
 /// Provides the thread priority and queue type for the given priority level.
@@ -561,14 +563,14 @@ ACE_DynScheduler::reset ()
     delete [] task_entries_;
     task_entries_ = nullptr;
 
-    delete [] ordered_task_entries_;
-    ordered_task_entries_ = nullptr;
+      delete [] ordered_task_entries_;
+      ordered_task_entries_ = nullptr;
 
-    delete thread_delineators_;
-    thread_delineators_ = nullptr;
+      delete thread_delineators_;
+      thread_delineators_ = nullptr;
 
-    delete [] ordered_thread_dispatch_entries_;
-    ordered_thread_dispatch_entries_ = nullptr;
+      delete [] ordered_thread_dispatch_entries_;
+      ordered_thread_dispatch_entries_ = nullptr;
 
     if (dispatch_entries_)
     {
@@ -621,20 +623,20 @@ ACE_DynScheduler::reset ()
       expanded_dispatches_ = nullptr;
     }
 
-    delete [] ordered_dispatch_entries_;
-    ordered_dispatch_entries_ = nullptr;
+      delete [] ordered_dispatch_entries_;
+      ordered_dispatch_entries_ = nullptr;
 
-    dispatch_entry_count_ = 0;
-    threads_ = 0;
+      dispatch_entry_count_ = 0;
+      threads_ = 0;
 
-    status_ = NOT_SCHEDULED;
+      status_ = NOT_SCHEDULED;
 
-    frame_size_ = 1;
-    critical_set_frame_size_ = 0;
-    utilization_ = 0.0;
-    critical_set_utilization_ = 0.0;
-    minimum_priority_queue_ = 0;
-    minimum_guaranteed_priority_queue_ = -1;
+      frame_size_ = 1;
+      critical_set_frame_size_ = 0;
+      utilization_ = 0.0;
+      critical_set_utilization_ = 0.0;
+      minimum_priority_queue_ = 0;
+      minimum_guaranteed_priority_queue_ = -1;
 
     if (timeline_)
     {
@@ -652,8 +654,8 @@ ACE_DynScheduler::reset ()
       timeline_ = nullptr;
          }
 
-    up_to_date_ = 0;
-  }
+      up_to_date_ = false;
+    }
 }
 
 ACE_DynScheduler::status_t
@@ -1092,7 +1094,7 @@ ACE_DynScheduler::schedule (
     case ST_INSUFFICIENT_THREAD_PRIORITY_LEVELS :
 
         // if we made it here, the schedule is done
-        up_to_date_ = 1;
+        up_to_date_ = true;
 
       break;
 
@@ -1121,9 +1123,7 @@ ACE_DynScheduler::propagate_dispatches (
   // the dispatches propagate top down through the call DAG
   for (i = 0; i < tasks (); ++i)
   {
-    switch (ordered_task_entries_ [i]->merge_dispatches (*dispatch_entries_,
-                                                         unresolved_locals,
-                                                         unresolved_remotes))
+    switch (ordered_task_entries_ [i]->merge_dispatches (*dispatch_entries_, unresolved_locals, unresolved_remotes))
     {
       case Task_Entry::INTERNAL_ERROR :
         // Create an anomaly, add it to anomaly set
@@ -1306,8 +1306,7 @@ ACE_DynScheduler::setup_task_entries ()
 
   // allocate new unbounded set for pointers to
   // task entries that delineate threads
-  ACE_NEW_RETURN (thread_delineators_, ACE_Unbounded_Set <Dispatch_Entry *>,
-                  ST_VIRTUAL_MEMORY_EXHAUSTED);
+  ACE_NEW_RETURN (thread_delineators_, ACE_Unbounded_Set <Dispatch_Entry *>, ST_VIRTUAL_MEMORY_EXHAUSTED);
 
   // allocate new unbounded set for pointers to dispatch entries
   ACE_NEW_RETURN (dispatch_entries_,
@@ -1518,8 +1517,7 @@ ACE_DynScheduler::identify_threads (ACE_CString & unresolved_locals,
           ACE_OS::sprintf (string_buffer, "// %s\n",
                            static_cast<char const *> (task_entries_ [i].rt_info ()->
                                                                entry_point));
-          unresolved_remotes +=
-            ACE_CString (string_buffer);
+          unresolved_remotes += ACE_CString (string_buffer);
         }
       else
         {
@@ -1539,8 +1537,7 @@ ACE_DynScheduler::identify_threads (ACE_CString & unresolved_locals,
           ACE_OS::sprintf (string_buffer, "// %s\n",
                            static_cast<char const *> (task_entries_ [i].rt_info ()->
                                                                entry_point));
-          unresolved_locals +=
-            ACE_CString (string_buffer);
+          unresolved_locals += ACE_CString (string_buffer);
         }
     }
   }
@@ -1571,8 +1568,7 @@ ACE_DynScheduler::check_dependency_cycles ()
   // recurse on each entry, saving most recent status if it is not SUCCEEDED
   for (i = 0; i < tasks (); ++i)
   {
-    status_t status =
-      check_dependency_cycles_recurse (*ordered_task_entries_ [i]);
+    status_t status = check_dependency_cycles_recurse (*ordered_task_entries_ [i]);
 
     if (status != SUCCEEDED)
     {
@@ -1724,8 +1720,7 @@ ACE_DynScheduler::store_assigned_info ()
 
   // set OS priority and Scheduler preemption priority and static
   // preemption subpriority in underlying RT_Info
-  ordered_dispatch_entries_ [i]->task_entry ().rt_info ()->priority =
-    ordered_dispatch_entries_ [i]->OS_priority ();
+  ordered_dispatch_entries_ [i]->task_entry ().rt_info ()->priority = ordered_dispatch_entries_ [i]->OS_priority ();
   ordered_dispatch_entries_ [i]->task_entry ().rt_info ()->preemption_priority =
     ordered_dispatch_entries_ [i]->priority ();
   ordered_dispatch_entries_ [i]->task_entry ().rt_info ()->preemption_subpriority =
@@ -1948,12 +1943,12 @@ ACE_DynScheduler::output_dispatch_priorities (FILE *file)
   for (i = 0; i < dispatch_entry_count_; ++i)
   {
     if (ACE_OS::fprintf (file, "%-11s  %8lu  %8d  %11d  %11d\n",
-                      ordered_dispatch_entries_[i]->task_entry ().rt_info ()->
-                        entry_point.in (),
-                      ordered_dispatch_entries_[i]->dispatch_id (),
-                      ordered_dispatch_entries_[i]->priority (),
-                      ordered_dispatch_entries_[i]->dynamic_subpriority (),
-                      ordered_dispatch_entries_[i]->static_subpriority ()) < 0)
+        ordered_dispatch_entries_[i]->task_entry ().rt_info ()->
+          entry_point.in (),
+        ordered_dispatch_entries_[i]->dispatch_id (),
+        ordered_dispatch_entries_[i]->priority (),
+        ordered_dispatch_entries_[i]->dynamic_subpriority (),
+        ordered_dispatch_entries_[i]->static_subpriority ()) < 0)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT("ACE_DynScheduler::output_dispatch_priorities: ")
@@ -2308,9 +2303,7 @@ ACE_DynScheduler::output_timeline (char const *filename, char const *heading)
   if ((! up_to_date_) || (! timeline_))
   {
     status = NOT_SCHEDULED;
-    ORBSVCS_ERROR ((LM_ERROR,
-                ACE_TEXT("ACE_DynScheduler::output_timeline: ")
-                ACE_TEXT("Schedule not generated")));
+    ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT("ACE_DynScheduler::output_timeline: ") ACE_TEXT("Schedule not generated")));
   }
 
   if (status == SUCCEEDED)

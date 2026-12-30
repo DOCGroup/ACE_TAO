@@ -76,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       parse_args (argc, argv, options);
 
       // parse args should catch this, but just in case...
-      if (options.ior_file == 0)
+      if (options.ior_file == nullptr)
         return 0;
 
       // Read the file, and get the IOR
@@ -113,7 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int const message_length = ACE_OS::strlen (options.message) + 1;
       CORBA::Octet *buffer = File::Descriptor::DataBuffer::allocbuf (message_length);
       ACE_OS::strcpy (reinterpret_cast<char *> (buffer), ACE_TEXT_ALWAYS_CHAR (options.message));
-      File::Descriptor::DataBuffer data_sent (message_length, message_length, buffer, 1);
+      File::Descriptor::DataBuffer data_sent (message_length, message_length, buffer, true);
 
       // write the message to the file
       fd->write (data_sent);

@@ -502,7 +502,9 @@ ACE_OS::getprotobyname_r (char const *name,
                           sizeof (ACE_PROTOENT_DATA),
                           &result) == 0)
   //FUZZ: enable check_for_lack_ACE_OS
-    return result;
+    {
+      return result;
+    }
   else
     {
       return nullptr;
@@ -578,7 +580,9 @@ ACE_OS::getprotobynumber_r (int proto,
                             sizeof (ACE_PROTOENT_DATA),
                             &result) == 0)
   //FUZZ: enable check_for_lack_ACE_OS
-    return result;
+    {
+      return result;
+    }
   else
     {
       return nullptr;

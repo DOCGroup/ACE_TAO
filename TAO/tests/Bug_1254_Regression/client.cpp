@@ -77,7 +77,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (blob1[i] != static_cast<CORBA::Octet> ('A' + i))
             {
               ACE_ERROR ((LM_ERROR,
-                         "Error invalid value detected on position <%d> in blob1\n",
+                         "Error invalid value detected on position <%u> in blob1\n",
                          i));
             }
         }
@@ -87,7 +87,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          if (blob2[i] != static_cast<CORBA::Octet> ('A' + i))
            {
              ACE_ERROR ((LM_ERROR,
-                        "Error invalid value detected on position <%d> in blob2\n",
+                        "Error invalid value detected on position <%u> in blob2\n",
                         i));
            }
         }

@@ -56,19 +56,19 @@ template <class KEY, class DATA>
 class JAWS_Assoc_Array_Iterator
 {
 public:
-  JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array<KEY, DATA> const &aa);
+  JAWS_Assoc_Array_Iterator (const JAWS_Assoc_Array<KEY, DATA> &aa);
   ~JAWS_Assoc_Array_Iterator ();
   JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array_Iterator &&) = delete;
   JAWS_Assoc_Array_Iterator &operator= (JAWS_Assoc_Array_Iterator &&) = delete;
 
-  KEY * key ();
-  DATA * data ();
+  KEY * key () const;
+  DATA * data () const;
 
   int first ();
   int last ();
   int next ();
   int previous ();
-  int is_done ();
+  bool is_done () const;
 
 private:
   // declare private and do not define: explicitly

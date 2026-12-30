@@ -17,7 +17,7 @@ IO_Test::IO_Test (char const *name,
 IO_Test::~IO_Test () = default;
 
 char const *
-IO_Test::name ()
+IO_Test::name () const
 {
   return this->name_;
 }
@@ -150,9 +150,7 @@ Block_Fread_Fwrite_Test::run_test (int iterations,
   return 0;
 }
 
-Mmap1_Test::Mmap1_Test (char const *name,
-                        ACE_Profile_Timer &tm)
-  : IO_Test (name, tm)
+Mmap1_Test::Mmap1_Test (char const *name, ACE_Profile_Timer &tm) : IO_Test (name, tm)
 {
 }
 
@@ -183,9 +181,7 @@ Mmap1_Test::run_test (int iterations,
                                this->name ()),
                               -1);
           }
-        ACE_OS::lseek (ACE_OS::fileno (output_fp),
-                       0,
-                       SEEK_SET);
+        ACE_OS::lseek (ACE_OS::fileno (output_fp), 0, SEEK_SET);
       }
 
       this->tm_.stop ();
@@ -193,18 +189,13 @@ Mmap1_Test::run_test (int iterations,
 
   if (map_input.unmap () == -1)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%C"),
-                         this->name ()),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%C"), this->name ()), -1);
     }
   else
     return 0;
 }
 
-Mmap2_Test::Mmap2_Test (char const *name,
-                        ACE_Profile_Timer &tm)
-  : IO_Test (name, tm)
+Mmap2_Test::Mmap2_Test (char const *name, ACE_Profile_Timer &tm) : IO_Test (name, tm)
 {
 }
 
@@ -215,10 +206,7 @@ Mmap2_Test::run_test (int iterations,
 {
   ACE_Mem_Map map_input (ACE_OS::fileno (input_fp));
   int size = map_input.size ();
-  ACE_Mem_Map map_output (ACE_OS::fileno (output_fp),
-                          size,
-                          PROT_WRITE,
-                          MAP_SHARED);
+  ACE_Mem_Map map_output (ACE_OS::fileno (output_fp), size, PROT_WRITE, MAP_SHARED);
   void * const src = map_input.addr ();
   void * const dst = map_output.addr ();
 

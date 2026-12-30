@@ -75,7 +75,7 @@ Quoter_Factory_Finder_i::find_factories (CosLifeCycle::Key const &factory_key)
       }
 
     // insert the object reference
-    (*factories_ptr)[0] = CORBA::Object::_duplicate (quoterFactoryObject_var.in());
+    (*factories_ptr)[0] = CORBA::Object::_duplicate (quoterFactoryObject_var.in ());
 
     if (this->debug_level_ > 1)
       {

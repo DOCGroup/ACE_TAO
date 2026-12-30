@@ -50,7 +50,7 @@ public:
    * @brief Return true if clearing the mask would leave no
    * notifications to deliver.
    */
-  bool mask_disables_all_notifications(ACE_Reactor_Mask mask);
+  bool mask_disables_all_notifications(ACE_Reactor_Mask mask) const;
 
   /**
    * @brief Clear the notifications specified by @c mask

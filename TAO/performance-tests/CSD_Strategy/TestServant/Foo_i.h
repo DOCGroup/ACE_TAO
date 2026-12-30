@@ -17,11 +17,11 @@ class CSD_PT_TestServant_Export Foo_i : public virtual POA_Foo
 
   void op1 () override;
 
-    void op2 (CORBA::Long value) override;
+  void op2 (CORBA::Long value) override;
 
-    CORBA::Long op3 (CORBA::Long value) override;
+  CORBA::Long op3 (CORBA::Long value) override;
 
-    void op4 (CORBA::Long value) override;
+  void op4 (CORBA::Long value) override;
 
     void op5 () override;
 

@@ -88,11 +88,11 @@ private:
   FILE *servant_fp_;
 
   /// Use the USER_ID policy for servants as opposed to System ID.
-  int use_user_id_;
+  bool use_user_id_;
 
   /// Use the Transient POAs for servant activation as opposed
   /// to persistent POAs.
-  int use_transient_poas_;
+  bool use_transient_poas_;
 };
 
 #endif /* DOORS_DEMUX_TEST_SERVER_H */

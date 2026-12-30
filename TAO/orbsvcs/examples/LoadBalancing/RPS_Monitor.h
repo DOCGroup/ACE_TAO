@@ -66,7 +66,7 @@ private:
   /// The name of the location at which this LoadMonitor resides.
   CosLoadBalancing::Location location_;
 
-  ServerRequestInterceptor * interceptor_;
+  ServerRequestInterceptor * const interceptor_;
 
   ACE_Time_Value last_time_;
 

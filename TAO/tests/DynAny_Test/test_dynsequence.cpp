@@ -242,7 +242,7 @@ Test_DynSequence::run_test ()
       if (CORBA::is_nil (ftc1.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "DynSequence::_narrow() returned nil\n"),
+                             ACE_TEXT ("DynSequence::_narrow() returned nil\n")),
                             -1);
         }
 

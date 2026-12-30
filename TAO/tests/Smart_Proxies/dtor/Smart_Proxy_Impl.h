@@ -5,7 +5,7 @@ extern bool dtor_called;
 class Test_Smart_Proxy : public virtual TAO_Test_Smart_Proxy_Base
 {
 public:
-  Test_Smart_Proxy (Test_ptr proxy);
+  explicit Test_Smart_Proxy (Test_ptr proxy);
   ~Test_Smart_Proxy () override;
   Test_Smart_Proxy (Test_Smart_Proxy const &) = delete;
   Test_Smart_Proxy (Test_Smart_Proxy &&) = delete;

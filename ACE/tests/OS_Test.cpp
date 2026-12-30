@@ -1114,7 +1114,7 @@ cpu_info_test ()
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("This system has %d processors\n"),
+                  ACE_TEXT ("This system has %Ld processors\n"),
                   number_processors));
     }
 
@@ -1127,7 +1127,7 @@ cpu_info_test ()
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("This system has %d processors online\n"),
+                  ACE_TEXT ("This system has %Ld processors online\n"),
                   number_processors_online));
     }
 
@@ -1135,7 +1135,7 @@ cpu_info_test ()
       number_processors_online > number_processors)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%d online processors; should be <= %d\n"),
+                         ACE_TEXT ("%Ld online processors; should be <= %Ld\n"),
                          number_processors_online,
                          number_processors),
                         -1);
@@ -1175,13 +1175,14 @@ pagesize_test ()
   if (pagesize <= 0)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error, pagesize should return a value bigger ")
-                            ACE_TEXT ("then zero, it returned %d\n"), pagesize));
+                            ACE_TEXT ("then zero, it returned %Ld\n"),
+                            pagesize));
       return 1;
     }
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Pagesize returned %d\n"),
+                  ACE_TEXT ("Pagesize returned %Ld\n"),
                   pagesize));
     }
   return 0;

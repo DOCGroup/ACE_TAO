@@ -221,11 +221,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
           break;
 
         case 't':
-          result = this->set_arg (this->num_orb_threads_,
-                                  get_opts.opt_arg (),
-                                  c,
-                                  "num_orb_threads",
-                                  1);
+          result = this->set_arg (this->num_orb_threads_, get_opts.opt_arg (), c, "num_orb_threads", 1);
           break;
 
         case 'r':
@@ -347,10 +343,7 @@ ServerApp::create_poa (CORBA::ORB_ptr orb, char const *poa_name)
   policies.length(0);
 
   // Create the child POA
-  PortableServer::POA_var poa = AppHelper::create_poa (poa_name,
-                                                       root_poa.in (),
-                                                       poa_manager.in (),
-                                                       policies);
+  PortableServer::POA_var poa = AppHelper::create_poa (poa_name, root_poa.in (), poa_manager.in (), policies);
 
   // Give away the child POA_ptr from the POA_var variable.
   return poa._retn();

@@ -17,7 +17,7 @@ class Log_Wrapper
 {
 public:
   Log_Wrapper ();
-  ~Log_Wrapper ();
+  ~Log_Wrapper () = default;
   Log_Wrapper (Log_Wrapper const &) = delete;
   Log_Wrapper (Log_Wrapper &&) = delete;
   Log_Wrapper &operator= (Log_Wrapper const &) = delete;
@@ -35,7 +35,7 @@ public:
   };
   /// @}
 
-  int open (int const port, char const* mcast_addr);
+  int open (int port, char const *mcast_addr);
   // Subscribe to a given UDP multicast group
 
   /// Sends a string to the logger.

@@ -325,10 +325,10 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
 ACE_SCTP::HIST runTest(ACE_SOCK_Stream & stream)
 {
   size_t msgLen = 1;
-  for (int i=1; i <= Options_Manager::payload_size_power_of_2; ++i)
-    {
+  for (int i = 1; i <= Options_Manager::payload_size_power_of_2; ++i)
+      {
       msgLen *= 2;
-    }
+      }
 
   // send a header to the server that contains test parameters
   if (!sendHeader (stream))

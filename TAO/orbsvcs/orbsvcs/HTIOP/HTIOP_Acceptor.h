@@ -97,7 +97,7 @@ namespace TAO
                                   TAO_MProfile &mprofile,
                                   CORBA::Short priority) override;
 
-      int is_collocated (TAO_Endpoint const *endpoint) override;
+      bool is_collocated (TAO_Endpoint const *endpoint) override;
 
       CORBA::ULong endpoint_count () override;
 

@@ -24,8 +24,8 @@ Obj_Module::Obj_Module (ACE_CString const &name, int cap)
 {
 }
 
-ACE_CString &
-Obj_Module::name()
+ACE_CString const &
+Obj_Module::name() const
 {
   return name_;
 }
@@ -43,7 +43,7 @@ Obj_Module::imports()
 }
 
 int
-Obj_Module::extref()
+Obj_Module::extref() const
 {
   return extrefs_;
 }
@@ -85,7 +85,7 @@ Obj_Module::read_line (ACE_HANDLE src, ACE_Message_Block **buf)
 }
 
 void
-Obj_Module::add_source(char const *p, int imports_only)
+Obj_Module::add_source(char const *p, bool imports_only)
 {
   ACE_Process nmproc;
   ACE_Process_Options nm_opts;

@@ -94,11 +94,7 @@ functionality_test (TEST_MAP &map,
         std::memcpy (&original_value, std::addressof (original_key[0]), sizeof original_value);
 
         // Debugging info.
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%d|%d|%d)"),
-                    counter,
-                    original_value,
-                    entry.second ()));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%B|%B|%B)"), counter, original_value, entry.second ()));
       }
 
     ACE_DEBUG ((LM_DEBUG,
@@ -131,11 +127,7 @@ functionality_test (TEST_MAP &map,
         std::memcpy (&original_value, std::addressof (original_key[0]), sizeof original_value);
 
         // Debugging info.
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%d|%d|%d)"),
-                    counter,
-                    original_value,
-                    entry.second ()));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%B|%B|%B)"), counter, original_value, entry.second ()));
       }
 
     ACE_DEBUG ((LM_DEBUG,
@@ -195,9 +187,7 @@ find_test (TEST_MAP &map,
 }
 
 static void
-unbind_test (TEST_MAP &map,
-             size_t iterations,
-             KEY *keys)
+unbind_test (TEST_MAP &map, size_t iterations, KEY *keys)
 {
   // Remove system generated keys.
   size_t counter = iterations;
@@ -229,7 +219,7 @@ performance_test (void (*ptf) (TEST_MAP &, size_t, KEY *),
   timer.elapsed_time (et);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("time to run %s of size %d for %d iterations\n"),
+              ACE_TEXT ("time to run %s of size %B for %B iterations\n"),
               test_name,
               table_size,
               iterations));

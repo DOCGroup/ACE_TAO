@@ -208,7 +208,7 @@ Client::run ()
   double std_err {};
   double sample_mean {};
 
-  int                tracking_last_over {};
+  bool tracking_last_over {};
   ACE_High_Res_Timer since_over;
   ACE_hrtime_t psum {};
   ACE_hrtime_t sum {};
@@ -282,12 +282,12 @@ Client::run ()
               ACE_Time_Value over_time;
               since_over.elapsed_time (over_time);
               ACE_DEBUG ((LM_DEBUG,
-                          "\tTime since last over = %u msec!\n",
+                          "\tTime since last over = %Lu msec!\n",
                           over_time.msec ()));
               since_over.reset ();
             }
 
-          tracking_last_over = 1;
+          tracking_last_over = true;
           since_over.start ();
           --i;
           continue;
@@ -341,7 +341,7 @@ Client::run ()
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Unable to open dist file!\n\n"));
-          logfile = 0;
+          logfile = false;
         }
       if (logfile && (sampfp = ACE_OS::fopen (sampfile, ACE_TEXT("w"))) == 0)
         {
@@ -481,7 +481,7 @@ public:
   Server () = delete;
   Server (Server const &) = delete;
   Server &operator= (Server const &) = delete;
-  Server (ACE_INET_Addr const &addr);
+  explicit Server (ACE_INET_Addr const &addr);
   ~Server () override;
 
   // Overrides ACE_Event_Handler methods.
@@ -612,7 +612,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           logfile = 1;
           break;
         case 'v':
-          VERBOSE = 1;
+          VERBOSE = true;
           break;
         case 'b':
           bufsz = ACE_OS::atoi (getopt.opt_arg ());
@@ -632,7 +632,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           break;
         case 'a':
-          use_reactor = 1;
+          use_reactor = true;
           break;
         case 's':
           so_bufsz = ACE_OS::atoi (getopt.opt_arg ());
@@ -666,12 +666,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           break;
         case 't':
-          server = 0;
-          client = 1;
+          server = false;
+          client = true;
           break;
         case 'r':
-          client = 0;
-          server = 1;
+          client = false;
+          server = true;
           break;
         default:
           usage ();
@@ -719,18 +719,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                (ACE_UINT32) ACE_OS::inet_addr
                                  (ACE_TEXT_ALWAYS_CHAR(argv[getopt.opt_ind ()]))) == -1)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "invalid IP address: %s\n",
-                               argv[getopt.opt_ind ()]),
-                              1);
+                             "invalid IP address: %s\n",
+                             argv[getopt.opt_ind ()]),
+                            1);
         }
       else
         {
           if (remote_addr.set (dstport, argv[getopt.opt_ind ()]) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "invalid IP address: %s\n",
-                                 argv[getopt.opt_ind ()]),
-                                1);
+                             "invalid IP address: %s\n",
+                             argv[getopt.opt_ind ()]),
+                            1);
             }
         }
       getopt.opt_ind ()++;
@@ -738,7 +738,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Client client (addr, remote_addr);
 
       ACE_DEBUG ((LM_DEBUG,
-                  "\nSending %d byte packets to %s:%d "
+                  "\nSending %d byte packets to %C:%d "
                   "with so_bufsz = %d\n\n",
                   bufsz,
                   addr.get_host_name (),

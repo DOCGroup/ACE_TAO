@@ -15,7 +15,6 @@ struct Client_Options
   int do_shutdown {};
 };
 
-
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
@@ -26,7 +25,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
     switch (c)
       {
       case 'x':
-        options.do_shutdown = 1;
+        options.do_shutdown = true;
         break;
       case 'k':
         options.ior = get_opts.optarg;
@@ -57,7 +56,7 @@ do_primary_test (CORBA::Object_var &server,
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR ((LM_ERROR,
-                      "Object reference <%s> is nil.\n",
+                      ACE_TEXT ("Object reference <%s> is nil.\n"),
                       options.ior));
           return;
         }
@@ -74,7 +73,7 @@ do_primary_test (CORBA::Object_var &server,
     }
 }
 
-int do_shutdown_test (CORBA::Object_var &server)
+int do_shutdown_test (CORBA::Object_var const &server)
 {
   ACE_DEBUG ((LM_DEBUG,
               "[client] invoking shutdown on the server \n"));
@@ -100,18 +99,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      ACE_DEBUG ((LM_DEBUG,"Client using ior source %s\n", options.ior));
+      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Client using ior source %s\n"), options.ior));
       CORBA::Object_var server = orb->string_to_object (options.ior);
 
       CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const root = PortableServer::POA::_narrow (obj.in ());
-
       PortableServer::POAManager_var const pm = root->the_POAManager ();
       pm->activate();
       bool got_reply {};

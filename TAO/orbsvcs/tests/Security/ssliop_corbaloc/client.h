@@ -76,7 +76,7 @@ public:
 
 private:
   /// Number of threads to spawn.  By default is set to 10.
-  int size_;
+  int const size_;
 
   /// A pointer to our ORB.
   CORBA::ORB_var orb_;

@@ -56,40 +56,42 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // guaranteed to be lowest client descriptor).
 
       for (handle = s_handle + 1; handle < width; ++handle)
-        if (ACE_BIT_ENABLED (poll_array[handle].revents, POLLIN)
-            || ACE_BIT_ENABLED (poll_array[handle].revents, POLLHUP))
-          {
-            char buf[BUFSIZ];
-            ssize_t n = ACE_OS::read (handle, buf, sizeof buf);
+        {
+          if (ACE_BIT_ENABLED (poll_array[handle].revents, POLLIN)
+              || ACE_BIT_ENABLED (poll_array[handle].revents, POLLHUP))
+            {
+              char buf[BUFSIZ];
+              ssize_t n = ACE_OS::read (handle, buf, sizeof buf);
 
               // recv will not block in this case!
-            if (n == -1)
-              {
-                ACE_DEBUG ((LM_DEBUG, "%p\n", "read failed"));
-              }
-            else if (n == 0)
-              {
-                // Handle client connection shutdown.
-                if (ACE_OS::close (poll_array[handle].fd) == -1)
-                  {
-                    ACE_DEBUG ((LM_DEBUG, "%p\n", "close"));
-                  }
-                poll_array[handle].fd = -1;
+              if (n == -1)
+                {
+                  ACE_DEBUG ((LM_DEBUG, "%p\n", "read failed"));
+                }
+              else if (n == 0)
+                {
+                  // Handle client connection shutdown.
+                  if (ACE_OS::close (poll_array[handle].fd) == -1)
+                    {
+                      ACE_DEBUG ((LM_DEBUG, "%p\n", "close"));
+                    }
+                  poll_array[handle].fd = -1;
 
-                if (handle + 1 == width)
-                  {
-                    while (poll_array[handle].fd == -1)
-                      {
-                        --handle;
-                      }
-                    width = handle + 1;
-                  }
-              }
-            else
-              {
-                ACE_DEBUG ((LM_DEBUG, "%*s\n", n, buf));
-              }
-          }
+                  if (handle + 1 == width)
+                    {
+                      while (poll_array[handle].fd == -1)
+                        {
+                          --handle;
+                        }
+                      width = handle + 1;
+                    }
+                }
+              else
+                {
+                  ACE_DEBUG ((LM_DEBUG, "%*s\n", n, buf));
+                }
+            }
+        }
 
       if (ACE_BIT_ENABLED (poll_array[0].revents, POLLIN))
         {

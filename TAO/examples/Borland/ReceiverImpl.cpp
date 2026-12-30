@@ -8,7 +8,6 @@ TReceiverImplementation::TReceiverImplementation ()
 {
 }
 //---------------------------------------------------------------------------
-TReceiverImplementation::~TReceiverImplementation () = default;
 //---------------------------------------------------------------------------
 void TReceiverImplementation::message (char const* msg)
 {

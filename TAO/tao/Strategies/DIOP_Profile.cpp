@@ -164,7 +164,9 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
       else
         {
           if (cp_pos_a[1] == ':')    // Look for a port
-            cp_pos = cp_pos_a + 1;
+            {
+              cp_pos = cp_pos_a + 1;
+            }
           else
             {
               cp_pos = nullptr;
@@ -456,10 +458,7 @@ TAO_DIOP_Profile::to_string () const
               endp->host (),
               endp->port ());
   }
-  ACE_OS::sprintf (buf + std::strlen (buf),
-                   "%c%s",
-                   this->object_key_delimiter_,
-                   key.in ());
+  ACE_OS::sprintf (buf + std::strlen (buf), "%c%s", this->object_key_delimiter_, key.in ());
 
   return buf;
 }
@@ -490,12 +489,14 @@ TAO_DIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
     {
       ACE_CString tmp;
       size_t const len = pos - host;
-      tmp.set (this->endpoint_.host (), len, 1);
+      tmp.set (this->endpoint_.host (), len, true);
       encap.write_string (tmp.c_str ());
     }
   else
 #endif /* ACE_HAS_IPV6 */
-  encap.write_string (this->endpoint_.host ());
+    {
+      encap.write_string (this->endpoint_.host ());
+    }
 
   // UNSIGNED SHORT port number
   encap.write_ushort (this->endpoint_.port ());
@@ -556,7 +557,9 @@ TAO_DIOP_Profile::encode_endpoints ()
         }
       else
 #endif /* ACE_HAS_IPV6 */
-      endpoints[i].host = endpoint->host ();
+        {
+          endpoints[i].host = endpoint->host ();
+        }
       endpoints[i].port = endpoint->port ();
       endpoints[i].priority = endpoint->priority ();
 

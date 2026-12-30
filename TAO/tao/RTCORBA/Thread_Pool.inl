@@ -128,7 +128,7 @@ TAO_Thread_Pool::max_request_buffer_size () const
 
 ACE_INLINE
 TAO_Thread_Lane **
-TAO_Thread_Pool::lanes ()
+TAO_Thread_Pool::lanes () const
 {
   return this->lanes_;
 }

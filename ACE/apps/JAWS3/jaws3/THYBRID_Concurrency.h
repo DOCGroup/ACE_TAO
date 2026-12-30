@@ -24,8 +24,8 @@ private:
   ACE_Atomic_Op<ACE_SYNCH_MUTEX, int> getting_;
   int min_number_of_threads_;
   int max_number_of_threads_;
-  int shutdown_task_;
-  int error_;
+  bool shutdown_task_;
+  bool error_;
 };
 
 #endif /* JAWS_THYBRID_CONCURRENCY_H */

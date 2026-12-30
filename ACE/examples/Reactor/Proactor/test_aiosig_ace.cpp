@@ -53,7 +53,7 @@ setup_signal_delivery ()
 {
   // Mask all the signals.
 
-  sigset_t full_set;
+  sigset_t const full_set;
 
   // Get full set.
   if (ACE_OS::sigfillset (&full_set) != 0)
@@ -136,10 +136,12 @@ issue_aio_calls ()
 
   // Fire off the aio read.
   if (aio_read (&aiocb1) == -1)
-    // Queueing failed.
-    ACE_ERROR_RETURN ((LM_ERROR, "Error: %p\n",
-                       "Asynch_Read_Stream: aio_read queueing failed"),
-                      -1);
+    {
+      // Queueing failed.
+      ACE_ERROR_RETURN ((LM_ERROR, "Error: %p\n",
+                         "Asynch_Read_Stream: aio_read queueing failed"),
+                        -1);
+    }
 
   // Setup AIOCB.
   aiocb2.aio_fildes = file_handle;
@@ -153,10 +155,12 @@ issue_aio_calls ()
 
   // Fire off the aio read.
   if (aio_read (&aiocb2) == -1)
-    // Queueing failed.
-    ACE_ERROR_RETURN ((LM_ERROR, "Error: %p\n",
-                       "Asynch_Read_Stream: aio_read queueing failed"),
-                      -1);
+    {
+      // Queueing failed.
+      ACE_ERROR_RETURN ((LM_ERROR, "Error: %p\n",
+                         "Asynch_Read_Stream: aio_read queueing failed"),
+                        -1);
+    }
 
   // Setup sigval.
   aiocb3.aio_fildes = ACE_INVALID_HANDLE;
@@ -171,10 +175,12 @@ issue_aio_calls ()
   value.sival_ptr = reinterpret_cast<void *> (&aiocb3);
   // Queue this one for completion right now.
   if (sigqueue (ACE_OS::getpid (), SIGRTMIN, value) == -1)
-    // Queueing failed.
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error: %p\n", "sigqueue"),
-                      -1);
+    {
+      // Queueing failed.
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error: %p\n", "sigqueue"),
+                        -1);
+    }
 
   return 0;
 }
@@ -272,11 +278,13 @@ query_aio_completions ()
             }
 
           if (error_code != 0)
-            // Error occurred in the <aio_>call. Return the errno
-            // corresponding to that <aio_> call.
-            ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
-                               "An AIO call has failed"),
-                              error_code);
+            {
+              // Error occurred in the <aio_>call. Return the errno
+              // corresponding to that <aio_> call.
+              ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
+                                 "An AIO call has failed"),
+                                error_code);
+            }
 
           // No error occurred in the AIO operation.
           int const nbytes = aio_return (aiocb_ptr);

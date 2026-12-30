@@ -40,7 +40,7 @@ namespace TAO_PG
     public:
       ACE_CString name_;
       PortableGroup::Value value_;
-      NamedValue ();
+      NamedValue () = default;
       NamedValue (ACE_CString const & name, PortableGroup::Value const & value);
       NamedValue (NamedValue const & rhs);
       NamedValue & operator = (NamedValue const & rhs);

@@ -6,7 +6,7 @@
 #include "ace/Log_Msg.h"
 
 
-char const * short_str = "abcdefghijklmnopqrstuvwxyz";
+constexpr char short_str[] = "abcdefghijklmnopqrstuvwxyz";
 char const * long_str =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKL"
   "MNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -21,12 +21,12 @@ void stringseq_time_test (CORBA::ULong num_loops, bool use_long_str)
   CORBA::ULong str_len;
 
   Str_Sequences seqs;
+
   seqs.first_str.length (0);
   seqs.second_str.length (0);
 
   // start timing
   timer.start ();
-
   for (CORBA::ULong idx = 0; idx < num_loops; ++idx)
   {
     str_len = seqs.first_str.length();
@@ -67,11 +67,11 @@ void seqstrseq_time_test (CORBA::ULong num_seq_loops,
   CORBA::ULong str_len;
 
   Sequence_Str_Sequences seqs;
+
   seqs.seq_str_seq.length (0);
 
   // start timing
   timer.start ();
-
   for (CORBA::ULong seq_idx = 0; seq_idx < num_seq_loops; ++seq_idx)
   {
     sss_len = seqs.seq_str_seq.length();
@@ -126,7 +126,6 @@ void big_time_test (CORBA::ULong num_list_loops,
 
   // start timing
   timer.start ();
-
   for (CORBA::ULong list_idx = 0; list_idx < num_list_loops; ++list_idx)
   {
     big_len = big_list.seq.length();

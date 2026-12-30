@@ -12,7 +12,7 @@ Hello_Impl::say_hello (CORBA::Short count)
   this->logger_->register_message_recv (count);
 
   ACE_DEBUG ((LM_DEBUG,
-              "%02d<<; ",
+              ACE_TEXT ("%02d<<; "),
               count));
 }
 
@@ -68,7 +68,7 @@ MessageLog::report_statistics ()
       if (this->rcvd_[i] == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "\nLOST message <<< %d >>>",
+                      ACE_TEXT ("\nLOST message <<< %d >>>"),
                       i));
         }
     }

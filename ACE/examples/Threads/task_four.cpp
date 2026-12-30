@@ -101,7 +101,7 @@ int
 Worker_Task::close (u_long)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) closing task %d\n",
+              "(%t) closing task %B\n",
               this->index_));
   delete this;
   return 0;
@@ -133,7 +133,7 @@ int
 Worker_Task::svc ()
 {
   ACE_DEBUG ((LM_DEBUG,
-              " (%t) in worker %d\n",
+              " (%t) in worker %B\n",
               index_));
 
   for (size_t iterations = 1;
@@ -141,13 +141,13 @@ Worker_Task::svc ()
        ++iterations)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  " (%t) in iteration %d\n",
+                  " (%t) in iteration %B\n",
                   iterations));
       ACE_OS::sleep (0);
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              " (%t) worker %d ends\n",
+              " (%t) worker %B ends\n",
               index_));
 
   return 0;
@@ -199,7 +199,7 @@ Invoker_Task::svc ()
        ++task)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  " (%t) in task %d\n",
+                  " (%t) in task %B\n",
                   task + 1));
 
       ACE_NEW_RETURN (worker_task[task],
@@ -209,10 +209,7 @@ Invoker_Task::svc ()
                                    -1);
 
       if (worker_task[task]->open () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "open failed"),
-                          -1);
+        ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "open failed"), -1);
     }
 
   // Set all tasks to be one group
@@ -226,13 +223,13 @@ Invoker_Task::svc ()
                           1) == -1)
       {
         ACE_ERROR ((LM_DEBUG,
-                    " (%t) %p\n",
-                    "set_grp"));
+                      " (%t) %p\n",
+                      "set_grp"));
       }
 
   size_t const n_tasks = thr_mgr->num_tasks_in_group (1);
   ACE_DEBUG ((LM_DEBUG,
-              "Number of tasks in group 1: %d\n",
+              "Number of tasks in group 1: %B\n",
               n_tasks)) ;
 
   // Wait for 1 second and then suspend every thread in the group.

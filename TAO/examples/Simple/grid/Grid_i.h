@@ -24,7 +24,7 @@ public:
 
   Grid_i (CORBA::Short,
           CORBA::Short);
-  ~Grid_i () override;
+  ~Grid_i () override = default;
   Grid_i (Grid_i const &) = delete;
   Grid_i &operator= (Grid_i const &) = delete;
   Grid_i (Grid_i &&) = delete;
@@ -104,7 +104,6 @@ private:
 
   /// ORB pointer.
   CORBA::ORB_var orb_ {};
-
 };
 
 #endif /* GRID_I_H */

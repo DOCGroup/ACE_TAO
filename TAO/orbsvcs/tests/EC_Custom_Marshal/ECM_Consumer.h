@@ -62,10 +62,8 @@ public:
   Driver& operator= (Driver const&) = delete;
   Driver& operator= (Driver&&) = delete;
 
-  enum {
-    MAX_CONSUMERS = 16
-    // Maximum number of consumers.
-  };
+  // Maximum number of consumers.
+  static constexpr int MAX_CONSUMERS = 16;
 
   /// Parse options and run the consumer test.
   int run (int argc, ACE_TCHAR* argv[]);

@@ -8,7 +8,7 @@ struct Client_Options
   ACE_TCHAR const *ior {ACE_TEXT ("file://ior")};
   u_long iterations {20};
   CORBA::ULong data_bytes {1000};
-  int shutdown_server {};
+  bool shutdown_server {};
 };
 
 // Default iterations.
@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
         options.data_bytes = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'x':
-        options.shutdown_server = 1;
+        options.shutdown_server = true;
         break;
       case '?':
       default:
@@ -54,7 +54,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 
   if (options.ior == 0)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       "Please specify the IOR for the servant\n"), -1);
+                       ACE_TEXT ("Please specify the IOR for the servant\n")), -1);
 
   if (options.data_bytes < 10)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -99,7 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (CORBA::ULong i = 1; i <= options.iterations; ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "client: Iteration %d @ %T\n",
+                      ACE_TEXT ("client: Iteration %u @ %T\n"),
                       i));
 
           // Invoke the oneway method.
@@ -119,7 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (options.shutdown_server)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%P|%t) Sending a shutdown call..\n"));
+                      ACE_TEXT ("(%P|%t) Sending a shutdown call..\n")));
           test_object->shutdown ();
         }
 

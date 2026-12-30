@@ -39,10 +39,8 @@ void loadunloadcycle ()
 
   CORBA::ORB_var v_orb;
   v_orb = p_orb->orb();
-    ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) loadunloadcycle - v_orb OK\n")
-  ));
+    ACE_DEBUG((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) loadunloadcycle - v_orb OK\n")));
 
   CORBA::Object_var v_poa =
     v_orb->resolve_initial_references ("RootPOA");
@@ -86,19 +84,16 @@ int ACE_TMAIN (int, ACE_TCHAR **)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) main - entered\n")));
-
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) main - cycle 1 ...\n")));
   loadunloadcycle ();
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) main - cycle 1 done\n")));
-
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) main - cycle 2 ...\n")));
   loadunloadcycle ();
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) main - cycle 2 done\n")));
-
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) main - leaving\n")));
 

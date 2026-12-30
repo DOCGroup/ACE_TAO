@@ -84,9 +84,9 @@ Svc_Handler<PEER_STREAM>::handle_input (ACE_HANDLE)
                        r_bytes) != r_bytes)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("ACE::send_n")),
-                          -1);
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("ACE::send_n")),
+                            -1);
       }
   // Send back ack.
   if (this->peer ().send_n ("",
@@ -230,14 +230,18 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::svc ()
         {
           if (errno == EWOULDBLOCK
               && this->reactor ())
-            // Handle the accept asynchronously if necessary.
-            this->reactor ()->handle_events ();
+            {
+              // Handle the accept asynchronously if necessary.
+              this->reactor ()->handle_events ();
+            }
           else
-            // We've probably timed out...
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("%p on handle %H\n"),
-                        ACE_TEXT ("accept"),
-                        this->acceptor ().get_handle ()));
+            {
+              // We've probably timed out...
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("%p on handle %H\n"),
+                          ACE_TEXT ("accept"),
+                          this->acceptor ().get_handle ()));
+            }
         }
 
       // <SVC_HANDLER>'s destructor closes the stream implicitly but the

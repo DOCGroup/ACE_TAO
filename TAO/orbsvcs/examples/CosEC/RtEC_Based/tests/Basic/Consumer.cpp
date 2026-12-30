@@ -55,7 +55,7 @@ void
 Consumer::push (CORBA::Any const &)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "in Consumer::push\n"));
+              ACE_TEXT ("in Consumer::push\n")));
   // this->orb_->shutdown ();
   // @@ read comment in run
 }

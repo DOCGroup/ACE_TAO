@@ -82,8 +82,7 @@ Notify_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consume
   CosNotifyComm::StructuredPushConsumer_var objref = this->_this ();
   CosNotifyChannelAdmin::ProxySupplier_var proxysupplier =
     consumer_admin->obtain_notification_push_supplier (
-    CosNotifyChannelAdmin::STRUCTURED_EVENT,
-    proxy_id_);
+      CosNotifyChannelAdmin::STRUCTURED_EVENT, proxy_id_);
 
   if (consumerFilter_ != None)
   {
@@ -123,7 +122,7 @@ static void validate_expression (bool expr, char const* msg)
   }
 }
 
-#define validate(expr) validate_expression(expr, #expr)
+#define validate(expr) validate_expression (expr, #expr)
 
 void
 Notify_Push_Consumer::push_structured_event (CosNotification::StructuredEvent const& event)

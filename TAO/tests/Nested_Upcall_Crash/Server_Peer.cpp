@@ -44,9 +44,7 @@ Server_Peer::callme (Test::Peer_ptr callback, CORBA::ULong max_depth, Test::Payl
 
     Test::Payload extra_data (this->payload_size_);
     extra_data.length (this->payload_size_);
-    callback->callme(me.in(),
-                     max_depth - 1,
-                     extra_data);
+    callback->callme(me.in (), max_depth - 1, extra_data);
   }
 }
 

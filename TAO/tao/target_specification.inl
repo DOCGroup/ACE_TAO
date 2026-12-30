@@ -26,8 +26,7 @@ TAO_Target_Specification::target_specifier (TAO::ObjectKey const &key)
 }
 
 ACE_INLINE void
-TAO_Target_Specification::target_specifier (IOP::TaggedProfile &profile)
-
+TAO_Target_Specification::target_specifier (IOP::TaggedProfile const &profile)
 {
   this->specifier_ = TAO_Target_Specification::Profile_Addr;
   this->u_.profile_ = const_cast<IOP::TaggedProfile *> (std::addressof (profile));
@@ -43,7 +42,7 @@ TAO_Target_Specification::target_specifier (IOP::IOR &ior,
 }
 
 ACE_INLINE TAO::ObjectKey const *
-TAO_Target_Specification::object_key ()
+TAO_Target_Specification::object_key () const
 {
   if (this->specifier_ == TAO_Target_Specification::Key_Addr)
     {
@@ -54,7 +53,7 @@ TAO_Target_Specification::object_key ()
 }
 
 ACE_INLINE IOP::TaggedProfile const *
-TAO_Target_Specification::profile ()
+TAO_Target_Specification::profile () const
 {
   if (this->specifier_ == TAO_Target_Specification::Profile_Addr)
     {
@@ -65,7 +64,7 @@ TAO_Target_Specification::profile ()
 }
 
 ACE_INLINE CORBA::ULong
-TAO_Target_Specification::iop_ior (IOP::IOR *& ior)
+TAO_Target_Specification::iop_ior (IOP::IOR *&ior) const
 {
   if (this->specifier_ == TAO_Target_Specification::Reference_Addr)
     {
@@ -78,7 +77,7 @@ TAO_Target_Specification::iop_ior (IOP::IOR *& ior)
 }
 
 ACE_INLINE TAO_Target_Specification::TAO_Target_Address
-TAO_Target_Specification::specifier ()
+TAO_Target_Specification::specifier () const
 {
   return this->specifier_;
 }

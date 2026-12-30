@@ -11,7 +11,7 @@ private:
   CORBA::ORB_var orb_;
 
 public:
-  ORB_Task (CORBA::ORB_ptr orb)
+  explicit ORB_Task (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
     if (CORBA::is_nil (orb_.in ()) == 1)

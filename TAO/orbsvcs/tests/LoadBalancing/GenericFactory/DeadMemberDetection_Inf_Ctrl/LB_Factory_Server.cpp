@@ -181,7 +181,7 @@ LB_Factory_Server::init ()
           Simple (this->server_id_),
           CORBA::NO_MEMORY ());
 
-        PortableServer::ServantBase_var simple_safe_servant = simple_servant;
+          PortableServer::ServantBase_var simple_safe_servant = simple_servant;
 
         CORBA::Object_var obj = simple_servant->_this ();
         CORBA::String_var ior = this->orb_->object_to_string (obj.in ());

@@ -232,7 +232,7 @@ TAO_FlowSpec_Entry::set_protocol ()
       }
       if (IN_CLASSD (inet_addr->get_ip_address ()))
         {
-          this->is_multicast_ = 1;
+          this->is_multicast_ = true;
           switch (this->protocol_)
             {
             case TAO_AV_Core::TAO_AV_UDP:
@@ -355,7 +355,7 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
                       ORBSVCS_DEBUG ((LM_DEBUG, "TAO_FlowSpec_Entry::parse_address is multicast\n"));
                     }
 
-                    this->is_multicast_ = 1;
+                    this->is_multicast_ = true;
                     switch (this->protocol_)
                       {
                       case TAO_AV_Core::TAO_AV_UDP:
@@ -378,9 +378,9 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
               break;
             default:
               if (TAO_debug_level > 0)
-                {
-                  ORBSVCS_DEBUG ((LM_DEBUG,"ATM support not added yet\n"));
-                }
+              {
+                ORBSVCS_DEBUG ((LM_DEBUG,"ATM support not added yet\n"));
+              }
             }
         }
       else
@@ -467,7 +467,7 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
                       ORBSVCS_DEBUG ((LM_DEBUG, "TAO_FlowSpec_Entry::parse_address is multicast\n"));
                     }
 
-                    this->is_multicast_ = 1;
+                    this->is_multicast_ = true;
                     switch (this->protocol_)
                       {
                       case TAO_AV_Core::TAO_AV_UDP:
@@ -490,9 +490,9 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
               break;
             default:
               if (TAO_debug_level > 0)
-                {
-                  ORBSVCS_DEBUG ((LM_DEBUG,"ATM support not added yet\n"));
-                }
+              {
+                ORBSVCS_DEBUG ((LM_DEBUG,"ATM support not added yet\n"));
+              }
             }
         }
     }
@@ -589,10 +589,12 @@ TAO_Forward_FlowSpec_Entry::parse (char const *flowSpec_entry)
   }
 
   if (tokenizer[TAO_AV_ADDRESS] != nullptr)
+  {
     if (this->parse_address (tokenizer [TAO_AV_ADDRESS], TAO_AV_Core::TAO_AV_BOTH) < 0)
     {
       return -1;
     }
+  }
 
   if (tokenizer [TAO_AV_PEER_ADDR] != nullptr)
     {
@@ -626,9 +628,7 @@ TAO_Forward_FlowSpec_Entry::parse (char const *flowSpec_entry)
         }
       else
         {
-          ACE_NEW_RETURN (addr,
-                          ACE_INET_Addr (tokenizer [TAO_AV_PEER_ADDR]),
-                          0);
+          ACE_NEW_RETURN (addr, ACE_INET_Addr (tokenizer [TAO_AV_PEER_ADDR]), 0);
         }
       this->delete_peer_addr_ = true;
       this->peer_addr_ = addr;
@@ -641,10 +641,12 @@ TAO_Forward_FlowSpec_Entry::parse (char const *flowSpec_entry)
     }
 
   if (tokenizer[TAO_AV_FLOW_PROTOCOL] != nullptr)
-    if (this->parse_flow_protocol_string (tokenizer[TAO_AV_FLOW_PROTOCOL]) < 0)
-      {
-        return -1;
-      }
+    {
+      if (this->parse_flow_protocol_string (tokenizer[TAO_AV_FLOW_PROTOCOL]) < 0)
+        {
+          return -1;
+        }
+    }
 
   return 0;
 }
@@ -851,8 +853,7 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
     }
   else
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                     "No peer address specified\n"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "No peer address specified\n"));
     }
 
   if (TAO_debug_level > 0)
@@ -932,15 +933,19 @@ TAO_Reverse_FlowSpec_Entry::parse (char const *flowSpec_entry)
     }
 
   if (tokenizer[TAO_AV_ADDRESS] != nullptr)
+    {
     if (this->parse_address (tokenizer [TAO_AV_ADDRESS], TAO_AV_Core::TAO_AV_BOTH) < 0)
     {
       return -1;
     }
+    }
 
   if (tokenizer[TAO_AV_FLOW_PROTOCOL] != nullptr)
+    {
     if (this->parse_flow_protocol_string (tokenizer [TAO_AV_FLOW_PROTOCOL]) < 0)
     {
       return -1;
+    }
     }
 
   return 0;

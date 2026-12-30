@@ -28,7 +28,7 @@ public:
   char * answer (char const *question) override;
 
 private:
-  int divisor_;
+  int const divisor_;
 };
 
 #endif /* AMH_INNER_H_  */

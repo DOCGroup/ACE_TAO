@@ -82,7 +82,7 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
   int svc () override;
-  int done () const { return done_; }
+  bool done () const { return done_; }
   void print_times () const;
 
 private:
@@ -194,7 +194,7 @@ public:
   Low_Priority_Task (Low_Priority_Task &&) = delete;
   Low_Priority_Task &operator= (Low_Priority_Task &&) = delete;
   Low_Priority_Task () = delete;
-  Low_Priority_Task (High_Priority_Task const &);
+  explicit Low_Priority_Task (High_Priority_Task const&);
 
   //FUZZ: disable check_for_lack_ACE_OS
   int open (void *) override;
@@ -306,8 +306,7 @@ get_options (int argc, ACE_TCHAR *argv[])
         high_iterations = ACE_OS::atoi (get_opt.opt_arg ());
       else
       {
-        ACE_ERROR_RETURN ((LM_ERROR, "%n: high iterations must be >= 2\n"),
-                          -1);
+        ACE_ERROR_RETURN ((LM_ERROR, "%n: high iterations must be >= 2\n"), -1);
       }
       break;
     case 'l':
@@ -322,8 +321,7 @@ get_options (int argc, ACE_TCHAR *argv[])
       if (ACE_OS::atoi (get_opt.opt_arg ()) >= 1)
         high_priority_tasks = ACE_OS::atoi (get_opt.opt_arg ());
       else
-        ACE_ERROR_RETURN ((LM_ERROR, "%n: number of high priority threads "
-                           "must be >= 1\n"), -1);
+        ACE_ERROR_RETURN ((LM_ERROR, "%n: number of high priority threads must be >= 1\n"), -1);
       break;
     case 'p':
       if (ACE_OS::atoi (get_opt.opt_arg ()) > 0)
@@ -339,8 +337,8 @@ get_options (int argc, ACE_TCHAR *argv[])
       break;
     default:
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "%n: unknown arg, %c\nusage: %n %s\n", opt, usage),
-                        -1);
+                             "%n: unknown arg, %c\nusage: %n %s\n", opt, usage),
+                            -1);
     }
   }
 

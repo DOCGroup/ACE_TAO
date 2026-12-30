@@ -11,7 +11,7 @@ class Roundtrip_Handler
   : public virtual POA_Test::AMI_RoundtripHandler
 {
 public:
-  Roundtrip_Handler (int expected_callbacks);
+  explicit Roundtrip_Handler (int expected_callbacks);
   Roundtrip_Handler (Roundtrip_Handler const &) = delete;
   Roundtrip_Handler (Roundtrip_Handler &&) = delete;
   Roundtrip_Handler &operator= (Roundtrip_Handler const &) = delete;

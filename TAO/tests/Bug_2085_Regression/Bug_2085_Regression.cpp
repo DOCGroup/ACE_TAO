@@ -28,9 +28,9 @@ test_string_to_object (CORBA::ORB_ptr orb, char const *ior, CORBA::ULong minor)
   if (!succeed)
   {
     ACE_ERROR ((LM_ERROR,
-                "(%t) ERROR, test_string_to_object for <%C> didn't result in minor code %d\n",
-                ior,
-                minor));
+              "(%t) ERROR, test_string_to_object for <%C> didn't result in minor code %u\n",
+              ior,
+              minor));
   }
 
   return succeed;

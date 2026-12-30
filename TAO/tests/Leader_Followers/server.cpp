@@ -11,7 +11,6 @@ struct Server_Options
   int event_loop_threads {1};
 };
 
-
 int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
@@ -32,7 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
+                           ACE_TEXT ("usage:  %s ")
                            "-o <iorfile> "
                            "-e <number of event loop threads> "
                            "\n",
@@ -47,7 +46,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 class Event_Loop_Task : public ACE_Task_Base
 {
 public:
-  Event_Loop_Task (CORBA::ORB_ptr orb)
+  explicit Event_Loop_Task (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
     {
     }
@@ -73,7 +72,7 @@ public:
 
 private:
   // ORB reference.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 int
@@ -107,13 +106,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var const ior = orb->object_to_string (server.in ());
 
-      ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Activated as <%C>\n"), ior.in ()));
 
       {
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), -1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                             options.ior_output_file), -1);
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
@@ -122,12 +122,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (event_loop_task.activate (THR_NEW_LWP | THR_JOINABLE,
                                     options.event_loop_threads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot activate event_loop threads\n"),
+                           ACE_TEXT ("Cannot activate event_loop threads\n")),
                           -1);
 
       event_loop_task.thr_mgr ()->wait ();
 
-      ACE_DEBUG ((LM_DEBUG, "Server: Event loop finished\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Server: Event loop finished\n")));
 
       root_poa->destroy (true, true);
     }

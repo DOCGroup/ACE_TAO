@@ -29,12 +29,12 @@ public:
 
   int index_of (Signature const *s);
   int index_of (ACE_CString const &s);
-  int hasmore();
+  bool hasmore() const;
   Signature const *first();
   Signature const *next();
 
-  int modified ();
-  int size();
+  bool modified ();
+  int size() const;
 
 private:
   int size_;

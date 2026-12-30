@@ -42,7 +42,6 @@ private:
   void usage_statement ();
   int arg_dependency_checks ();
 
-
   CORBA::ORB_var orb_;
   ACE_TString exe_name_;
   ACE_TString         ior_;

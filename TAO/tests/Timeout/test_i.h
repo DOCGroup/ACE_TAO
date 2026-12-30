@@ -26,13 +26,12 @@ public:
   Simple_Server_i & operator= (Simple_Server_i &&) = delete;
 
   // = The Simple_Server methods.
-  CORBA::Long echo (CORBA::Long x,
-                    CORBA::Long msecs) override;
+  CORBA::Long echo (CORBA::Long x, CORBA::Long msecs) override;
   void shutdown () override;
 
 private:
   /// The ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif /* TAO_TIMEOUT_TEST_I_H */

@@ -257,7 +257,7 @@ Supplier_Task::perform_notifications (int notifications)
   for (size_t i = 0; i < iterations; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) notifying reactor on iteration %d\n"),
+                  ACE_TEXT ("(%t) notifying reactor on iteration %B\n"),
                   i));
 
       int result;
@@ -385,9 +385,11 @@ run_test (int disable_notify_pipe,
   ACE_TEST_ASSERT (result != -1);
 
   if (tv.sec () == LONG_TIMEOUT)
-    // Sleep for a while so that the <ACE_Reactor>'s notification
-    // buffers will fill up!
-    ACE_OS::sleep (tv);
+    {
+      // Sleep for a while so that the <ACE_Reactor>'s notification
+      // buffers will fill up!
+      ACE_OS::sleep (tv);
+    }
 
   int shutdown {};
 
@@ -478,9 +480,9 @@ run_notify_purge_test ()
 
     status = r->purge_pending_notifications (std::addressof (n1));
     if (status == -1 && errno == ENOTSUP)
-      {
-        return 0;         // Select Reactor w/o ACE_HAS_REACTOR_NOTIFICATION_QUEUE
-      }
+    {
+      return 0;         // Select Reactor w/o ACE_HAS_REACTOR_NOTIFICATION_QUEUE
+    }
     if (status != 1)
       {
         ACE_ERROR ((LM_ERROR,

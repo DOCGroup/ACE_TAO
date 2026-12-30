@@ -24,7 +24,7 @@ Client_Task::svc ()
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil\n",
+                             ACE_TEXT ("Object reference <%s> is nil\n"),
                              input_),
                              1);
         }

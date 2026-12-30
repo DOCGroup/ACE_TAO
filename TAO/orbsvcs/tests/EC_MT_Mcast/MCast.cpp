@@ -91,8 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var poa =
         PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      PortableServer::POAManager_var poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       // **************** THAT COMPLETES THE ORB SETUP
@@ -153,8 +152,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Now we create and activate the servant
       AddrServer as_impl (udp_addr);
-      RtecUDPAdmin::AddrServer_var address_server =
-        as_impl._this ();
+      RtecUDPAdmin::AddrServer_var address_server = as_impl._this ();
 
       // We need a local socket to send the data, open it and check
       // that everything is OK:
@@ -163,8 +161,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (endpointptr, TAO_ECG_UDP_Out_Endpoint, 0);
 
       TAO_ECG_Refcounted_Endpoint endpoint (endpointptr);
-      if (endpoint->dgram ().open (ACE_Addr::sap_any,
-                                   udp_addr.get_type()) == -1)
+      if (endpoint->dgram ().open (ACE_Addr::sap_any, udp_addr.get_type()) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "Cannot open send endpoint\n"),
                             1);

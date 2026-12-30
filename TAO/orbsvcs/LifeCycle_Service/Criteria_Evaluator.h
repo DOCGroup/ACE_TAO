@@ -23,22 +23,22 @@ public:
   Criteria_Evaluator &operator= (Criteria_Evaluator const &) = delete;
   Criteria_Evaluator &operator= (Criteria_Evaluator &&) = delete;
 
-  LifeCycleService::Criteria_Evaluator::SeqNamedValuePair const * getInitialization ();
+  LifeCycleService::Criteria_Evaluator::SeqNamedValuePair const * getInitialization () const;
 
-  char * getFilter ();
+  char * getFilter () const;
 
-  LifeCycleService::Criteria_Evaluator::SeqNamedValuePair * getLogicalLocation ()
+  LifeCycleService::Criteria_Evaluator::SeqNamedValuePair * getLogicalLocation () const
     {
       return nullptr;
     }
 
-  char * getPreferences ()
+  char * getPreferences () const
     {
       return nullptr;
     }
 
 private:
-  CORBA::Any * getCriteriaMember (char const * member_name);
+  CORBA::Any const * getCriteriaMember (char const * member_name) const;
 
   CosLifeCycle::Criteria const & criteria_;
 };

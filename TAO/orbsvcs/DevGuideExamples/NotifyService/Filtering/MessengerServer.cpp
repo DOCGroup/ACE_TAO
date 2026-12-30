@@ -57,12 +57,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        mgr->activate();
 
        // Create our Messenger servant.
-       PortableServer::Servant_var<Messenger_i> messenger_servant =
-         new Messenger_i(orb.in());
+       PortableServer::Servant_var<Messenger_i> const messenger_servant =
+         new Messenger_i(orb.in ());
 
        // Register it with the RootPOA.
-       PortableServer::ObjectId_var oid =
-         poa->activate_object( messenger_servant.in() );
+       PortableServer::ObjectId_var const oid =
+         poa->activate_object(messenger_servant.in ());
        CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
 
        // Generating the ior file is just for the purpose of synchronize the
@@ -77,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        CosNaming::Name name;
        name.length (1);
        name[0].id = CORBA::string_dup ("MessengerService");
-       rootNC->rebind(name, messenger_obj.in());
+       rootNC->rebind(name, messenger_obj.in ());
 
        // Accept requests
        orb->run ();

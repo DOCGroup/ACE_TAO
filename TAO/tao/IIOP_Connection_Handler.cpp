@@ -679,10 +679,7 @@ TAO_IIOP_Connection_Handler::abort ()
   struct linger lval = { 0, 0 };
   lval.l_onoff = 1;
 
-  if (this->peer ().set_option(SOL_SOCKET,
-                               SO_LINGER,
-                               std::addressof (lval),
-                               sizeof (lval)) == -1)
+  if (this->peer ().set_option(SOL_SOCKET, SO_LINGER, std::addressof (lval), sizeof (lval)) == -1)
     {
       if (TAO_debug_level)
         {

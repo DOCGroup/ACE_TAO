@@ -122,7 +122,7 @@ ST_AMH_Server::~ST_AMH_Server ()
 {
   try
     {
-      this->root_poa_->destroy (1, 1);
+      this->root_poa_->destroy (true, true);
     }
   catch (CORBA::Exception const& ex)
     {
@@ -166,7 +166,7 @@ void ST_AMH_Server::register_servant (ST_AMH_Servant *servant)
 {
   try
     {
-      CORBA::Object_var poa_object =
+      CORBA::Object_var const poa_object =
         this->orb_->resolve_initial_references("RootPOA");
 
       PortableServer::POA_var root_poa =
@@ -282,9 +282,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (CORBA::is_nil (roundtrip.in ()))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Nil Test::Roundtrip reference <%s>\n",
-                         ior),
-                        1);
+                           "Nil Test::Roundtrip reference <%s>\n",
+                           ior),
+                          1);
     }
 
   ACE_thread_t serverThr;

@@ -161,7 +161,7 @@ Test_Bounded_Struct_Sequence::compare (Param_Test::Bounded_StructSeq const &s1,
 {
   if (s1.maximum () != s2.maximum ())
   {
-      return 0;
+    return false;
   }
   if (s1.length () != s2.length ())
   {
@@ -192,8 +192,8 @@ void
 Test_Bounded_Struct_Sequence::print_sequence (Param_Test::Bounded_StructSeq const &s)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %u\n"
+              "length = %u\n",
               s.maximum (),
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));

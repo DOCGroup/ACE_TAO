@@ -23,8 +23,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Retrieve the ORB.
-      CORBA::ORB_var orb_ = CORBA::ORB_init (argc,
-                                             argv);
+      CORBA::ORB_var orb_ = CORBA::ORB_init (argc, argv);
 
       // Get an object reference for the ORBs IORManipulation object!
       CORBA::Object_var IORM =
@@ -65,7 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "Merged profile count incorrect!\n"));
         }
 
-      ACE_DEBUG ((LM_DEBUG, "\tMerged IOR(%d) = %C\n",
+      ACE_DEBUG ((LM_DEBUG, "\tMerged IOR(%u) = %C\n",
                   count,
                   merged_ior.in ()));
 
@@ -77,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_DEBUG ((LM_ERROR,
                       "**ERROR (merge_iors): name1 is_in_ior returned profile "
-                      "count bad (%d)!\n",
+                      "count bad (%u)!\n",
                       in_count));
         }
 
@@ -88,7 +87,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_DEBUG ((LM_ERROR,
                       "**ERROR (merge_iors): name2 is_in_ior returned profile "
-                      "count bad (%d)!\n",
+                      "count bad (%u)!\n",
                       in_count));
         }
 
@@ -108,7 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "\tJust 1 IOR(%d) = %C\n",
+                  "\tJust 1 IOR(%u) = %C\n",
                   count,
                   just1_ior.in ()));
 
@@ -119,7 +118,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_ERROR,
                       "**ERROR (merge_profiles): incorrect count returned for "
                       "is_in_ior"
-                      "\nafter removal (%d)\n",
+                      "\nafter removal (%u)\n",
                       in_count));
         }
 
@@ -137,7 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const merged2_ior = orb_->object_to_string (merged2.in ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  "\tAdding 2 back in IOR(%d) = %C\n",
+                  "\tAdding 2 back in IOR(%u) = %C\n",
                   count,
                   merged2_ior.in ()));
 
@@ -149,7 +148,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_DEBUG ((LM_ERROR,
                       "**ERROR (add_profiles): is_in_ior returned profile "
-                      "count bad (%d)!\n",
+                      "count bad (%u)!\n",
                       in_count));
         }
 
@@ -174,7 +173,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "ERROR removing last IOR after a merge_iors ()\n"));
         }
 
-      ACE_DEBUG ((LM_DEBUG, "\tJust 2 IOR(%d) = %C\n",
+      ACE_DEBUG ((LM_DEBUG, "\tJust 2 IOR(%u) = %C\n",
                   count,
                   just2_ior.in ()));
 
@@ -183,7 +182,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (count2 != in_count)
         {
           ACE_DEBUG ((LM_ERROR,
-                      "**ERROR (add_profiles): incorrect count (%d) "
+                      "**ERROR (add_profiles): incorrect count (%u) "
                       "returned for is_in_ior after removal\n",
                       in_count));
         }

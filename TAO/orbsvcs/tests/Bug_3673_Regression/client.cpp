@@ -22,8 +22,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "\n",
+                           ACE_TEXT ("usage:  %s \n"),
                            argv[0]),
                           -1);
       }
@@ -51,11 +50,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (root.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil NamingService reference\n"),
+                             ACE_TEXT ("Nil NamingService reference\n")),
                             1);
         }
 
-      ACE_DEBUG ((LM_INFO, "**** Narrowed root NamingContext\n"));
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("**** Narrowed root NamingContext\n")));
 
       CosNaming::Name name;
       name.length (4);
@@ -73,17 +72,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           try
             {
               tmp = root->resolve (name);
-              ACE_DEBUG ((LM_INFO, "**** Resolved #example/Hello\n"));
+              ACE_DEBUG ((LM_INFO, ACE_TEXT ("**** Resolved #example/Hello\n")));
 
               Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
               ACE_ERROR_RETURN ((LM_DEBUG,
-                                 "Nil Test::Hello reference\n"),
+                                 ACE_TEXT ("Nil Test::Hello reference\n")),
                                  1);
             }
           catch (CosNaming::NamingContext::NotFound const &)
             {
-              ACE_DEBUG ((LM_DEBUG, "Caught correct exception for iteration %d\n", i));
+              ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Caught correct exception for iteration %d\n"), i));
             }
         }
 
@@ -93,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           Test::NsShutdown_var const shutdown = Test::NsShutdown::_narrow(shutdowntmp.in ());
 
-          ACE_DEBUG ((LM_DEBUG, "Shutdown nsmain\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Shutdown nsmain\n")));
           shutdown->shutdown ();
         }
 

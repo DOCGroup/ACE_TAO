@@ -103,12 +103,11 @@ child (char *shm)
     if (errno == EAGAIN)
       {
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%P) spinning in child!\n")));
+                        ACE_TEXT ("(%P) spinning in child!\n")));
       }
     else
       {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P) child mutex.tryacquire")));
+        ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P) child mutex.tryacquire")));
         ACE_TEST_ASSERT (result != -1);
       }
 

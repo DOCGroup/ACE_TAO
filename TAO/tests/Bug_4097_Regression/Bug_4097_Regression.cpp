@@ -76,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,  "Encode->Decode any with union using default descriminant of mlu_char type\n"));
       CORBA::OctetSeq_var messageInCDR (codec->encode (any));
-      ACE_DEBUG ((LM_DEBUG,  ". Size of encoding is %d\n", messageInCDR->length ()));
+      ACE_DEBUG ((LM_DEBUG, ". Size of encoding is %u\n", messageInCDR->length ()));
       CORBA::Any_var decoded = codec->decode (messageInCDR);
       if (!decoded.ptr ())
         {
@@ -99,7 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Encode->Decode any with union using case 0\n"));
       messageInCDR = codec->encode (any);
-      ACE_DEBUG ((LM_DEBUG,  ". Size of encoding is %d\n", messageInCDR->length ()));
+      ACE_DEBUG ((LM_DEBUG, ". Size of encoding is %u\n", messageInCDR->length ()));
       decoded = codec->decode (messageInCDR);
       if (!decoded.ptr ())
         {
@@ -122,7 +122,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Encode->Decode any with union using case 1\n"));
       messageInCDR = codec->encode (any);
-      ACE_DEBUG ((LM_DEBUG,  ". Size of encoding is %d\n", messageInCDR->length ()));
+      ACE_DEBUG ((LM_DEBUG, ". Size of encoding is %u\n", messageInCDR->length ()));
       decoded = codec->decode (messageInCDR);
       if (!decoded.ptr ())
         {

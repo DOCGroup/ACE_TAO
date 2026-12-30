@@ -31,7 +31,7 @@ public:
   TAO_MonitorEventChannelFactory& operator= (TAO_MonitorEventChannelFactory&&) = delete;
   /// Construct a named event channel factory and associate various
   /// statistic objects with it in the statistic registry
-  TAO_MonitorEventChannelFactory (char const* name);
+  TAO_MonitorEventChannelFactory (char const *name);
   /// Remove the factory name from the factory names statistic
   ~TAO_MonitorEventChannelFactory () override;
 

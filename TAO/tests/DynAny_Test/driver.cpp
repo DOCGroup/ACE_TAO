@@ -169,7 +169,7 @@ Driver::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-Driver::run ()
+Driver::run () const
 {
   int error_count {};
 

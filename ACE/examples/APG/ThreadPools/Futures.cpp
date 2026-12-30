@@ -21,6 +21,7 @@ class CompletionCallBack : public ACE_Future_Observer<ACE_CString *>
 public:
   CompletionCallBack &operator= (CompletionCallBack const &) = delete;
   CompletionCallBack &operator= (CompletionCallBack &&) = delete;
+
   void update (ACE_Future<ACE_CString *> const &future) override
   {
     ACE_CString *result {};
@@ -38,6 +39,7 @@ class LongWork : public ACE_Method_Request
 public:
   LongWork &operator= (LongWork const &) = delete;
   LongWork &operator= (LongWork &&) = delete;
+
   int call () override
   {
     ACE_TRACE ("LongWork::call");
@@ -75,6 +77,7 @@ class Exit : public ACE_Method_Request
 public:
   Exit &operator= (Exit const &) = delete;
   Exit &operator= (Exit &&) = delete;
+
   int call () override
   {
     ACE_TRACE ("Exit::call");
@@ -155,7 +158,8 @@ ACE_thread_t Worker::thread_id ()
 class Manager : public ACE_Task_Base, private IManager
 {
 public:
-  enum {POOL_SIZE = 5, MAX_TIMEOUT = 5};
+  static constexpr int POOL_SIZE = 5;
+  static constexpr int MAX_TIMEOUT = 5;
 
   Manager ()
     : shutdown_(0), workers_lock_(), workers_cond_(workers_lock_)
@@ -250,7 +254,7 @@ private:
     return 0;
   }
 
-  int done ()
+  bool done () const
   {
     return (shutdown_ == 1);
   }
@@ -261,7 +265,7 @@ private:
   }
 
 private:
-  int shutdown_;
+  bool shutdown_ {};
   ACE_Thread_Mutex workers_lock_;
   ACE_Condition<ACE_Thread_Mutex> workers_cond_;
   ACE_Unbounded_Queue<Worker* > workers_;
@@ -300,7 +304,7 @@ Manager::shut_down ()
     }
   while (iter.advance ());
 
-  shutdown_ = 1;
+  shutdown_ = true;
 
   return 0;
 }

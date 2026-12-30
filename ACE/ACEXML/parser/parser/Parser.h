@@ -583,13 +583,15 @@ private:
    *  Create a new ACEXML_CharStream from @a systemId and @a publicId and
    *  replace the current input stream with the newly created stream.
    */
-  virtual int switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *systemId,
+  virtual int switch_input (ACEXML_CharStream* cstream,
+                            ACEXML_Char const *systemId,
                             ACEXML_Char const *publicId = nullptr);
   /**
    *  Create a new ACEXML_InputSource from @a systemId and @a publicId and
    *  replace the current input source with the newly created InputSource.
    */
-  virtual int switch_input (ACEXML_InputSource* input, ACEXML_Char const *systemId,
+  virtual int switch_input (ACEXML_InputSource* input,
+                            ACEXML_Char const *systemId,
                             ACEXML_Char const *publicId = nullptr);
 
   /**
@@ -612,7 +614,7 @@ private:
    * Very trivial, non-conformant normalization of a systemid.
    *
    */
-  ACEXML_Char* normalize_systemid (ACEXML_Char const* systemId);
+  ACEXML_Char* normalize_systemid (ACEXML_Char const *systemId);
 
   // Feature names:
 
@@ -728,26 +730,26 @@ private:
   ACEXML_ParserInt::ReferenceState ref_state_;
 
   /// T => We are parsing an external subset
-  int external_subset_;
+  bool external_subset_ {};
 
   /// T => We are parsing an external entity value
   int external_entity_ {};
 
   /// T => Internal DTD has parameter entity references
-  int has_pe_refs_;
+  bool has_pe_refs_ {};
 
   /// If set, the document is a standalone XML document
-  int standalone_;
+  bool standalone_ {};
 
   /// If set, the document has an external DTD subset
-  int external_dtd_;
+  bool external_dtd_ {};
 
   /// If set, the document has an internal DTD
-  int internal_dtd_;
+  bool internal_dtd_ {};
 
   /// Feature flags
   /// If set, the parser should parse a document without a prolog
-  int simple_parsing_;
+  bool simple_parsing_ {};
 
   /// If set, the parser should also validate
   int validate_;
@@ -757,7 +759,7 @@ private:
 
   /// If set, the parser should include namespace declarations in the list
   /// of attributes of an element.
-  int namespace_prefixes_;
+  bool namespace_prefixes_ {};
 };
 
 #if defined (__ACEXML_INLINE__)

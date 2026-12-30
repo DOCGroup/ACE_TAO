@@ -326,8 +326,10 @@ TAO_RTScheduler_Current_i::begin_scheduling_segment(
                                                       implicit_sched_param);
 
       if (CORBA::is_nil (this->dt_.in ()))
-        //Create new DT.
-        this->dt_ = TAO_DistributableThread_Factory::create_DT ();
+        {
+          //Create new DT.
+          this->dt_ = TAO_DistributableThread_Factory::create_DT ();
+        }
 
       //Add new DT to map
       int const result = this->dt_hash_->bind (this->guid_, this->dt_);
@@ -580,8 +582,8 @@ DTTask::svc ()
       tss->rtscheduler_current_impl_ = this->current_;
 
       this->current_->begin_scheduling_segment (this->name_.in (),
-                                                this->sched_param_.in (),
-                                                this->implicit_sched_param_.in ());
+                                         this->sched_param_.in (),
+                                         this->implicit_sched_param_.in ());
 
       // Invoke entry point into new DT.
       this->start_->_cxx_do (this->data_);
@@ -628,7 +630,7 @@ TAO_RTScheduler_Current_i::current_scheduling_segment_names ()
 
   for (int index {}; current != nullptr; index++)
     {
-      name_list->length (index+1);
+      name_list->length (index + 1);
       (*name_list) [index] = current->name ();
       current = current->previous_current_;
     }
@@ -657,8 +659,8 @@ TAO_RTScheduler_Current_i::cancel_thread ()
     }
 
   TAOLIB_DEBUG ((LM_DEBUG,
-              "Distributable Thread - %d is cancelled\n",
-              guid));
+                     "Distributable Thread - %B is cancelled\n",
+                     guid));
 
   // Let the scheduler know that the thread has
   // been cancelled.

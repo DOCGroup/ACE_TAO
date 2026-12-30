@@ -275,8 +275,10 @@ dirent_count (ACE_TCHAR const *dir_path,
             }
 
           if ((stat_buf.st_mode & S_IFMT) == S_IFDIR)
+            {
             // Don't recurse through symbolic directory links!
             ++dir_count;
+            }
           else
           {
             ++file_count;
@@ -284,7 +286,7 @@ dirent_count (ACE_TCHAR const *dir_path,
           break;
 
         case S_IFDIR:
-          ACE_DEBUG ((LM_DEBUG, "%*sentering subdirectory %s\n",
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%*sentering subdirectory %s\n"),
                       recursion_level * RECURSION_INDENT,
                       ACE_TEXT (""),
                       tname));

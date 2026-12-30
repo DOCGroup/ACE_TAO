@@ -31,8 +31,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   catch (...)
   {
     ACE_ERROR ((LM_ERROR,
-               "(%P|%t) Unknown (...) exception caught in main() "
-               "for ClientApp\n"));
+               ACE_TEXT ("(%P|%t) Unknown (...) exception caught in main() ")
+               ACE_TEXT ("for ClientApp\n")));
   }
 
   return 1;

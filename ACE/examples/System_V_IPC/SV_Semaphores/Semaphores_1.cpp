@@ -14,7 +14,7 @@ static ACE_Malloc<ACE_SHARED_MEMORY_POOL, ACE_SV_Semaphore_Simple> alloc;
 int const SEM_KEY = ACE_DEFAULT_SEM_KEY + 1;
 
 static int
-parent (char *shm)
+parent (char * const shm)
 {
   char *s = shm;
 
@@ -46,11 +46,12 @@ parent (char *shm)
 }
 
 static int
-child (char *shm)
+child (char const * const shm)
 {
   ACE_SV_Semaphore_Complex sem (SEM_KEY, ACE_SV_Semaphore_Complex::ACE_CREATE, 0, 2);
 
   while (sem.tryacquire (0) == -1)
+  {
     if (errno == EAGAIN)
     {
       ACE_DEBUG ((LM_DEBUG, "spinning in client!\n"));
@@ -59,6 +60,7 @@ child (char *shm)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "client mutex.tryacquire(0)"), 1);
     }
+  }
 
   for (char *s = (char *) shm; *s != '\0'; s++)
   {

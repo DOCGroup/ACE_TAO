@@ -454,7 +454,7 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
 
           if ((*proxy_iter)->done ())
           {
-            more_dispatches = 0;
+            more_dispatches = false;
           }
         }
 
@@ -515,9 +515,11 @@ Task_Entry::reframe (ACE_Unbounded_Set <Dispatch_Entry *> &dispatch_entries,
       // make sure the new period is greater than the current
       // set period, and that they are harmonically related
       if (new_period <= set_period)
-        // return an error if they're not harmonically related,
-        // do nothing if set's frame is a multiple of the new frame
-        return (set_period % new_period) ? -1 : 0;
+        {
+          // return an error if they're not harmonically related,
+          // do nothing if set's frame is a multiple of the new frame
+          return (set_period % new_period) ? -1 : 0;
+        }
       else if (new_period % set_period)
         {
           return -1;
@@ -810,8 +812,10 @@ Dispatch_Proxy_Iterator::advance ()
       result = 0; // cannot retreat if we're out of bounds
     }
   else if (current_call_ < number_of_calls_ - 1)
-    // if we're still in the same set of calls, increment the call counter
-    ++current_call_;
+    {
+      // if we're still in the same set of calls, increment the call counter
+      ++current_call_;
+    }
   else
     {
       // roll over the call counter
@@ -830,9 +834,9 @@ Dispatch_Proxy_Iterator::advance ()
               result = iter_.first ();
             }
           else
-            {
-              result = 0; // cannot advance if we're already at the end
-            }
+          {
+            result = 0; // cannot advance if we're already at the end
+          }
         }
     }
 
@@ -853,8 +857,10 @@ Dispatch_Proxy_Iterator::retreat ()
       result = 0; // cannot retreat if we're out of bounds
     }
   else if (current_call_ > 0)
-    // if we're still in the same set of calls, decrement the call counter
-    --current_call_;
+    {
+      // if we're still in the same set of calls, decrement the call counter
+      --current_call_;
+    }
   else
     {
       // roll over the call counter
@@ -873,9 +879,9 @@ Dispatch_Proxy_Iterator::retreat ()
               result = iter_.last ();
             }
           else
-            {
-              result = 0; // cannot retreat if we're already at the start
-            }
+          {
+            result = 0; // cannot retreat if we're already at the start
+          }
         }
     }
 

@@ -189,7 +189,7 @@ namespace TAO_Notify
               static_cast<int> (entry->ext_id_)
             ));
         }
-        ACE_CString & ior = entry->int_id_;
+        ACE_CString const& ior = entry->int_id_;
         CORBA::Object_var obj = orb->string_to_object (ior.c_str ());
         NotifyExt::ReconnectionCallback_var callback =
           NotifyExt::ReconnectionCallback::_narrow (obj.in ());

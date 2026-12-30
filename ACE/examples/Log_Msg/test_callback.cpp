@@ -31,28 +31,28 @@ public:
   Logger &operator= (Logger &&) = delete;
   // Constructor sets whether we're testing "recursive" callback
   // logging!
-  Logger (int be_recursive = 1);
+  Logger (bool be_recursive = true);
 
   /// Logging callback hook.
   void log (ACE_Log_Record &log_record) override;
 
-  void verbose (int be_verbose);
+  void verbose (bool be_verbose);
 
 private:
   /// Flag for testing verbose logging.
-  int verbose_logging_;
+  bool verbose_logging_ {};
 
   /// Flag for testing recursive callback logging.
-  int recursive_;
+  bool recursive_;
 };
 
 void
-Logger::verbose (int be_verbose)
+Logger::verbose (bool be_verbose)
 {
   this->verbose_logging_ = be_verbose;
 }
 
-Logger::Logger (int be_recursive)
+Logger::Logger (bool be_recursive)
   : recursive_ (be_recursive)
 {
 }
@@ -64,7 +64,7 @@ Logger::log (ACE_Log_Record &log_record)
 
   if (this->recursive_)
     {
-      this->recursive_ = 0;
+      this->recursive_ = false;
       use_log_msg = true;
     }
 
@@ -106,7 +106,7 @@ Logger::log (ACE_Log_Record &log_record)
   // Cleanup on the way out.
   if (use_log_msg)
   {
-    this->recursive_ = 1;
+    this->recursive_ = true;
   }
 }
 

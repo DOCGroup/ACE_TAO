@@ -43,10 +43,10 @@ public:
 
 protected:
   /// Create an EC
-  CosNotifyChannelAdmin::EventChannel_ptr create_ec ();
+  CosNotifyChannelAdmin::EventChannel_ptr create_ec () const;
 
   /// Write ior to file.
-  void write_ior ();
+  void write_ior () const;
 
   /// ORB Objects.
   TAO_Notify_ORB_Objects orb_objects_;

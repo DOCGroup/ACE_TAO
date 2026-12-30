@@ -97,7 +97,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     int status = client.init (argc, argv);
     if (status != 0)
     {
-      ACE_ERROR((LM_ERROR, "Error: Unable to init consumer.\n"));
+      ACE_ERROR((LM_ERROR, ACE_TEXT ("Error: Unable to init consumer.\n")));
       return 1;
     }
 
@@ -123,7 +123,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (filter.in ()))
       {
         ACE_ERROR ((LM_ERROR,
-          " (%P|%t) Consumer unable to initialize filter.\n"));
+          ACE_TEXT (" (%P|%t) Consumer unable to initialize filter.\n")));
         return 1;
       }
 

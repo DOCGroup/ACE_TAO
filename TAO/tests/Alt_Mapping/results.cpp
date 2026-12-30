@@ -106,7 +106,7 @@ Results::stop_timer ()
 }
 
 CORBA::ULong
-Results::call_count ()
+Results::call_count () const
 {
   return this->call_count_;
 }
@@ -118,7 +118,7 @@ Results::call_count (CORBA::ULong c)
 }
 
 CORBA::ULong
-Results::error_count ()
+Results::error_count () const
 {
   return this->error_count_;
 }

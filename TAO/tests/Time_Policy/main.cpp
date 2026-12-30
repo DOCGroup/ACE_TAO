@@ -46,7 +46,7 @@ public:
 
   bool trigger_in(ACE_Time_Value const &delay);
 
-  bool timeout_triggered () { return this->timeout_triggered_; }
+  bool timeout_triggered () const { return this->timeout_triggered_; }
 
 private:
   CORBA::ORB_var orb_;

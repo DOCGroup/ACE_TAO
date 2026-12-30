@@ -112,9 +112,7 @@ ACE_OS::dlopen (ACE_TCHAR const *fname,
   ACE_UNUSED_ARG (mode);
   MODULE* handle {};
   // Open readonly
-  ACE_HANDLE filehandle = ACE_OS::open (fname,
-                                        O_RDONLY,
-                                        ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const filehandle = ACE_OS::open (fname, O_RDONLY, ACE_DEFAULT_FILE_PERMS);
 
   if (filehandle != ACE_INVALID_HANDLE)
     {

@@ -27,7 +27,7 @@ static ACE_TCHAR const* ior_output_file = ACE_TEXT ("supplier.ior");
 class sig_i : public POA_sig
 {
 public:
-  sig_i (CORBA::ORB_ptr orb)
+  explicit sig_i (CORBA::ORB_ptr orb)
     : orb_ (orb)
     , started_ (false)
   {
@@ -75,6 +75,7 @@ class Supplier_Client : public Notify_Test_Client
 public:
   Supplier_Client& operator= (Supplier_Client const&) = delete;
   Supplier_Client& operator= (Supplier_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 

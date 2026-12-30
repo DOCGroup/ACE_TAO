@@ -16,8 +16,7 @@ class BasicLog_Test
 {
  public:
   BasicLog_Test &operator= (BasicLog_Test const &) = delete;
-  enum
-  { MAX_LOG_SIZE = 8192 };
+  static constexpr CORBA::ULongLong MAX_LOG_SIZE = 8192;
 
   BasicLog_Test();
   ~BasicLog_Test();

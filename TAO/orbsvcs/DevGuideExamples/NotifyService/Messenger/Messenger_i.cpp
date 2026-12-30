@@ -25,16 +25,14 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   CosNotification::AdminProperties initial_admin {};
 
   CosNotifyChannelAdmin::EventChannel_var ec =
-    notify_factory->create_channel (initial_qos,
-            initial_admin,
-            id);
+    notify_factory->create_channel (initial_qos, initial_admin, id);
 
   name[0].id = CORBA::string_dup ("MyEventChannel");
 
   naming_context->rebind (name, ec.in());
 
   CosNotifyChannelAdmin::AdminID adminid;
-  CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
+  CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
     CosNotifyChannelAdmin::AND_OP;
 
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin =
@@ -54,9 +52,9 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   PortableServer::POAManager_var mgr = poa->the_POAManager ();
 
   mgr->activate ();
-  PortableServer::ObjectId_var objectId = poa->activate_object (servant);
+  PortableServer::ObjectId_var object_id = poa->activate_object (servant);
 
-  CORBA::Object_var const supplier_obj = poa->id_to_reference (objectId.in ());
+  CORBA::Object_var const supplier_obj = poa->id_to_reference (object_id.in ());
 
   CosNotifyComm::StructuredPushSupplier_var const supplier =
     CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
@@ -64,10 +62,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   consumer_proxy_->connect_structured_push_supplier (supplier.in ());
 }
 
-CORBA::Boolean Messenger_i::send_message (
-    char const * user_name,
-    char const *subject,
-    char *&message)
+CORBA::Boolean
+Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {
   ACE_OS::printf("Message from: %s\nSubject:      %s\nMessage:      %s\n",
                  user_name, subject, message);
@@ -102,6 +98,5 @@ CORBA::Boolean Messenger_i::send_message (
 
   std::cout << "pushing " << std::endl;
   consumer_proxy_->push_structured_event (event);
-
-  return 1;
+  return true;
 }

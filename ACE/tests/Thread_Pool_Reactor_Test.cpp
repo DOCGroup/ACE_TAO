@@ -227,7 +227,7 @@ cli_worker (void *arg)
       for (size_t j = 0; j < cli_req_no; ++j)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%t) conn_worker handle %H, req %d\n",
+                      "(%t) conn_worker handle %H, req %B\n",
                       stream.get_handle (),
                       j + 1));
           if (stream.send_n (arg,
@@ -259,7 +259,7 @@ worker (void *)
   ACE_INET_Addr const addr (rendezvous);
 
   ACE_DEBUG((LM_DEBUG,
-             "(%t) Spawning %d client threads...\n",
+             "(%t) Spawning %B client threads...\n",
              cli_thrno));
   int const grp = ACE_Thread_Manager::instance ()->spawn_n (cli_thrno, &cli_worker, buf);
   ACE_TEST_ASSERT (grp != -1);
@@ -319,7 +319,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 
   ACE_DEBUG((LM_DEBUG,
-             ACE_TEXT ("(%t) Spawning %d server threads...\n"),
+             ACE_TEXT ("(%t) Spawning %B server threads...\n"),
              svr_thrno));
   ACE_Thread_Manager::instance ()->spawn_n (svr_thrno,
                                             svr_worker);

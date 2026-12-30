@@ -136,10 +136,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       actual_rate = ( double )recvd * ( double )8 / real_time;
 
       ACE_DEBUG ((LM_DEBUG,
-                 ACE_TEXT ("(%t) bytes = %d, usec = %f, rate = %0.00f Mbps\n"),
-                 recvd,
-                 real_time,
-                 actual_rate < 0 ? 0 : actual_rate ));
+                      ACE_TEXT ("(%t) bytes = %d, usec = %f, rate = %0.00f Mbps\n"),
+                      recvd,
+                      real_time,
+                      actual_rate < 0 ? 0 : actual_rate ));
     }
 
       // Close new endpoint (listening endpoint stays open).

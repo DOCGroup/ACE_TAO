@@ -71,7 +71,7 @@ namespace TAO
        * Protected destructor to enforce proper memory management
        * through the reference counting mechansim.
        */
-      ~QOPPolicy () override;
+      ~QOPPolicy () override = default;
 
     private:
       /// Quality of protection which can be specified for an object

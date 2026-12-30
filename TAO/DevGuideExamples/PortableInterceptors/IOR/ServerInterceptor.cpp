@@ -63,8 +63,8 @@ ServerInterceptor::receive_request (
                                             sc->context_data.get_buffer (),
                                             false);
 
-    CORBA::Any gid_as_any;
-    gid_as_any = *codec->decode (ocSeq);
+      CORBA::Any gid_as_any;
+      gid_as_any = *codec->decode (ocSeq);
 
     CORBA::Long gid;
     if (gid_as_any >>= gid)

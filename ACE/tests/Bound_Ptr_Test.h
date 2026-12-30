@@ -14,7 +14,7 @@
 
 struct Printer
 {
-  Printer (char const *message);
+  explicit Printer (char const *message);
   ~Printer () ;
 
   void print ();

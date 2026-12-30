@@ -50,7 +50,7 @@ ACE_TIMEPROBE_EVENT_DESCRIPTIONS (PP_Test_Client_Timeprobe_Description,
 
 #endif /* ACE_ENABLE_TIMEPROBES */
 
-PP_Test_Client::PP_Test_Client (int shutdown)
+PP_Test_Client::PP_Test_Client (bool shutdown)
   : orb_ (0),
     factory_key_ (0),
     loop_count_ (1),
@@ -68,7 +68,7 @@ PP_Test_Client::PP_Test_Client (int shutdown)
 // Reads the Cubit factory ior from a file
 
 int
-PP_Test_Client::read_ior (ACE_TCHAR *filename)
+PP_Test_Client::read_ior (ACE_TCHAR const *filename)
 {
   // Open the file for reading.
   this->f_handle_ = ACE_OS::open (filename,0);
@@ -88,7 +88,7 @@ PP_Test_Client::read_ior (ACE_TCHAR *filename)
   if (data == 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Unable to allocate memory to read ior: %p\n"),
+                         "Unable to allocate memory to read ior: %m\n"),
                         -1);
     }
 
@@ -129,9 +129,9 @@ PP_Test_Client::parse_args ()
         if (result < 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read ior from %s : %p\n",
-                               get_opts.opt_arg ()),
-                              -1);
+                                 "Unable to read ior from %s : %p\n",
+                                 get_opts.opt_arg ()),
+                                -1);
           }
         break;
       case 'k': // read the cubit IOR from the command-line.
@@ -247,7 +247,7 @@ PP_Test_Client::run ()
 }
 
 int
-PP_Test_Client::shutdown_server (int do_shutdown)
+PP_Test_Client::shutdown_server (bool do_shutdown)
 {
   try
     {
@@ -395,8 +395,7 @@ PP_Test_Client::init (int argc, ACE_TCHAR **argv)
       CORBA::Object_var factory_object =
         this->orb_->string_to_object (this->factory_key_);
 
-      this->factory_ =
-        Pluggable_Test_Factory::_narrow (factory_object.in());
+      this->factory_ = Pluggable_Test_Factory::_narrow (factory_object.in());
 
       if (CORBA::is_nil (this->factory_.in ()))
         {

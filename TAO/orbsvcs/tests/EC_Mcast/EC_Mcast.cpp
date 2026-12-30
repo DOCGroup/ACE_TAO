@@ -63,7 +63,7 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
       }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Execution parameters:\n"
+                  ACE_TEXT ("Execution parameters:\n")
                   "  event period = <%d> (usecs)\n"
                   "  event count = <%d>\n"
                   "  config file name = <%s>\n"
@@ -115,7 +115,8 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
             ACE_OS::fopen (this->pid_filename_, "w"), &ACE_OS::fclose);
           if (pid_file)
             {
-              ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
+              ACE_OS::fprintf (pid_file.get (), "%ld\n",
+                               static_cast<long> (ACE_OS::getpid ()));
             }
         }
 
@@ -135,7 +136,7 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
       CORBA::String_var str =
         this->orb_->object_to_string (ec.in ());
 
-      ACE_DEBUG ((LM_DEBUG, "The (local) EC IOR is <%s>\n", str.in ()));
+      ACE_DEBUG ((LM_DEBUG, "The (local) EC IOR is <%C>\n", str.in ()));
 
       poa_manager->activate ();
 
@@ -163,7 +164,7 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
       while (this->federations_running_ > 0)
         {
           this->orb_->perform_work ();
-        }
+            }
 
       this->dump_results ();
 
@@ -247,8 +248,7 @@ ECM_Driver::open_senders (RtecEventChannelAdmin::EventChannel_ptr ec)
   for (int i {}; i < this->all_federations_count_; ++i)
     {
       TAO_ECG_UDP_Out_Endpoint* clone {};
-      ACE_NEW (clone,
-               TAO_ECG_UDP_Out_Endpoint (this->endpoint_));
+      ACE_NEW (clone, TAO_ECG_UDP_Out_Endpoint (this->endpoint_));
 
       this->all_federations_[i]->open (clone, ec);
     }
@@ -271,8 +271,7 @@ ECM_Driver::open_receivers (RtecEventChannelAdmin::EventChannel_ptr ec)
     {
       TAO_ECG_Refcounted_Endpoint endpoint;
       TAO_ECG_UDP_Out_Endpoint* clone {};
-      ACE_NEW (clone,
-               TAO_ECG_UDP_Out_Endpoint (this->endpoint_));
+      ACE_NEW (clone, TAO_ECG_UDP_Out_Endpoint (this->endpoint_));
       endpoint.reset (clone);
 
       this->local_federations_[i]->open_receiver (ec,
@@ -380,7 +379,7 @@ ECM_Driver::parse_config_file ()
 
   if (cfg == nullptr)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "cannot open config file <%s>\n",
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("cannot open config file <%s>\n"),
                          this->config_filename_), -1);
     }
 
@@ -450,16 +449,14 @@ ECM_Driver::parse_config_file ()
       ACE_NEW_RETURN (supplier_names, char*[ns], -1);
       ACE_NEW_RETURN (consumer_names, char*[nc], -1);
 
-      if (this->parse_name_list (cfg, ns, supplier_names,
-                                 "reading supplier list"))
+      if (this->parse_name_list (cfg, ns, supplier_names, "reading supplier list"))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "error parsing supplier list for <%s>\n",
                              name), -1);
         }
 
-      if (this->parse_name_list (cfg, nc, consumer_names,
-                                 "reading consumer list"))
+      if (this->parse_name_list (cfg, nc, consumer_names, "reading consumer list"))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "error parsing consumer list for <%s>\n",
@@ -522,8 +519,7 @@ ECM_Driver::parse_name_list (FILE* file,
 }
 
 int
-ECM_Driver::skip_blanks (FILE* file,
-                         char const* error_msg)
+ECM_Driver::skip_blanks (FILE* file, char const* error_msg)
 {
   int c;
   // Consume all the blanks.
@@ -583,8 +579,7 @@ ECM_Federation::~ECM_Federation ()
 }
 
 void
-ECM_Federation::open (TAO_ECG_UDP_Out_Endpoint *endpoint,
-                      RtecEventChannelAdmin::EventChannel_ptr ec)
+ECM_Federation::open (TAO_ECG_UDP_Out_Endpoint *endpoint, RtecEventChannelAdmin::EventChannel_ptr ec)
 {
   RtecUDPAdmin::AddrServer_var addr_server =
     this->addr_server ();
@@ -643,13 +638,9 @@ ECM_Supplier::open (char const* name,
   ACE_SupplierQOS_Factory qos;
   for (int i {}; i < this->federation_->supplier_types (); ++i)
     {
-      qos.insert (this->supplier_id_,
-                  this->federation_->supplier_ipaddr (i),
-                  0, 1);
+      qos.insert (this->supplier_id_, this->federation_->supplier_ipaddr (i), 0, 1);
     }
-  qos.insert (this->supplier_id_,
-              ACE_ES_EVENT_SHUTDOWN,
-              0, 1);
+  qos.insert (this->supplier_id_, ACE_ES_EVENT_SHUTDOWN, 0, 1);
 
   RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
     ec->for_suppliers ();
@@ -689,14 +680,12 @@ ECM_Supplier::activate (RtecEventChannelAdmin::EventChannel_ptr ec,
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->for_consumers ();
 
-  this->supplier_proxy_ =
-    consumer_admin->obtain_push_supplier ();
+  this->supplier_proxy_ = consumer_admin->obtain_push_supplier ();
 
   RtecEventComm::PushConsumer_var cref =
     this->consumer_._this ();
 
-  this->supplier_proxy_->connect_push_consumer (cref.in (),
-                                                consumer_qos.get_ConsumerQOS ());
+  this->supplier_proxy_->connect_push_consumer (cref.in (), consumer_qos.get_ConsumerQOS ());
 }
 
 int
@@ -762,8 +751,7 @@ ECM_Consumer::connect (unsigned int *seed)
     return;
   }
 
-  this->supplier_proxy_ =
-    this->consumer_admin_->obtain_push_supplier ();
+  this->supplier_proxy_ = this->consumer_admin_->obtain_push_supplier ();
 
   ACE_ConsumerQOS_Factory qos;
   qos.start_disjunction_group ();
@@ -791,8 +779,7 @@ ECM_Consumer::connect (unsigned int *seed)
 
   RtecEventComm::PushConsumer_var objref = this->_this ();
 
-  this->supplier_proxy_->connect_push_consumer (objref.in (),
-                                                qos.get_ConsumerQOS ());
+  this->supplier_proxy_->connect_push_consumer (objref.in (), qos.get_ConsumerQOS ());
 }
 
 void
@@ -899,8 +886,7 @@ ECM_Local_Federation::close ()
 }
 
 void
-ECM_Local_Federation::activate (RtecEventChannelAdmin::EventChannel_ptr ec,
-                                RtecEventComm::Time interval)
+ECM_Local_Federation::activate (RtecEventChannelAdmin::EventChannel_ptr ec, RtecEventComm::Time interval)
 {
   this->supplier_.activate (ec, interval);
 }
@@ -1014,13 +1000,10 @@ ECM_Local_Federation::open_receiver (RtecEventChannelAdmin::EventChannel_ptr ec,
   ACE_SupplierQOS_Factory qos;
   for (int i {}; i < this->consumer_types (); ++i)
     {
-      qos.insert (source,
-                  this->consumer_ipaddr (i),
-                  0, 1);
+      qos.insert (source, this->consumer_ipaddr (i), 0, 1);
     }
 
-  RtecEventChannelAdmin::SupplierQOS qos_copy =
-    qos.get_SupplierQOS ();
+  RtecEventChannelAdmin::SupplierQOS qos_copy = qos.get_SupplierQOS ();
   this->receiver_->connect (qos_copy);
 }
 

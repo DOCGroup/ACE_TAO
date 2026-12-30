@@ -58,12 +58,12 @@ Concurrency_Service::parse_args (int argc, ACE_TCHAR **argv)
         break;
       default:
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT("usage:  %s")
-                           ACE_TEXT(" [-d]")
-                           ACE_TEXT(" [-o] <ior_output_file>")
-                           ACE_TEXT("\n"),
-                           argv[0]),
-                           1);
+                                 ACE_TEXT("usage:  %s")
+                                 ACE_TEXT(" [-d]")
+                                 ACE_TEXT(" [-o] <ior_output_file>")
+                                 ACE_TEXT("\n"),
+                                 argv[0]),
+                                1);
       }
   // Indicates successful persing of command line.
   return 0;

@@ -84,9 +84,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::ObjectId_var const oid = poa->activate_object (servant.in ());
     obj = poa->id_to_reference (oid.in ());
     CORBA::String_var const str = orb->object_to_string (obj.in ());
-    std::ofstream iorFile( ACE_TEXT_ALWAYS_CHAR(ior_output_file) );
-    iorFile << str.in() << std::endl;
-    iorFile.close();
+    std::ofstream ior_file( ACE_TEXT_ALWAYS_CHAR(ior_output_file) );
+    ior_file << str.in() << std::endl;
+    ior_file.close();
     std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR(ior_output_file) << std::endl;
 
     // Accept requests from clients.

@@ -124,10 +124,11 @@ ACE_Shared_Memory_Pool::commit_backing_store_name (size_t rounded_bytes,
   if (counter == this->max_segments_)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                        "ACE_Shared_Memory_Pool::commit_backing_store_name, exceeded max number of segments = %d, base = %u, offset = %u\n",
+                        "ACE_Shared_Memory_Pool::commit_backing_store_name, exceeded max number of segments = %B, base "
+                        "= %@, offset = %q\n",
                         counter,
                         this->shm_addr_table_[0],
-                        static_cast<unsigned int>(offset)),
+                        static_cast<ACE_INT64> (offset)),
                         -1);
     }
   else
@@ -222,11 +223,11 @@ ACE_Shared_Memory_Pool::handle_signal (int, siginfo_t *siginfo, ucontext_t *)
   if (shmem != address)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("(%P|%t) ACE_Shared_Memory_Pool::handle_signal, %p, shmem = %u, address = %u\n"),
-                         ACE_TEXT("shmat"),
-                         shmem,
-                         address),
-                        -1);
+                            ACE_TEXT("(%P|%t) ACE_Shared_Memory_Pool::handle_signal, %p, shmem = %@, address = %@\n"),
+                            ACE_TEXT("shmat"),
+                            shmem,
+                            address),
+                           -1);
     }
 
   // NOTE: this won't work if we dont have SIGINFO_T or SI_ADDR
@@ -263,9 +264,7 @@ ACE_Shared_Memory_Pool::ACE_Shared_Memory_Pool (
       // key.
       int segment_key {};
 #if !defined (ACE_LACKS_SSCANF)
-      int const result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (backing_store_name),
-                                   "%d",
-                                   &segment_key);
+      int const result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (backing_store_name), "%d", &segment_key);
 #else
       int const result {};
 #endif /* ACE_LACKS_SSCANF */
@@ -367,7 +366,7 @@ ACE_Shared_Memory_Pool::init_acquire (size_t nbytes,
       if (this->shm_addr_table_[0] == reinterpret_cast<void *> (-1))
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                            ACE_TEXT("(%P|%t) ACE_Shared_Memory_Pool::init_acquire, %p, base_addr = %u\n"),
+                            ACE_TEXT("(%P|%t) ACE_Shared_Memory_Pool::init_acquire, %p, base_addr = %@\n"),
                             ACE_TEXT("shmat"),
                             this->shm_addr_table_[0]),
                             0);
@@ -383,7 +382,7 @@ ACE_Shared_Memory_Pool::init_acquire (size_t nbytes,
       if (this->shm_addr_table_[0] == reinterpret_cast<char *> (-1))
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                            ACE_TEXT("(%P|%t) ACE_Shared_Memory_Pool::init_acquire, %p, base_addr = %u\n"),
+                            ACE_TEXT("(%P|%t) ACE_Shared_Memory_Pool::init_acquire, %p, base_addr = %@\n"),
                             ACE_TEXT("shmat"),
                             this->shm_addr_table_[0]), 0);
         }

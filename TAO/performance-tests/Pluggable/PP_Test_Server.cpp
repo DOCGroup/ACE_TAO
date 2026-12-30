@@ -97,8 +97,6 @@ int
 PP_Test_Server::run ()
 {
   int const result = this->orb_manager_.run ();
-
-
   if (result == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

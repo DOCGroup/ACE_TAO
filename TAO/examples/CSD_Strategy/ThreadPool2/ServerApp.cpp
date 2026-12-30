@@ -122,7 +122,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
               "(%P|%t) ServerApp is destroying the Root POA.\n"));
 
   // Tear-down the root poa and orb.
-  root_poa->destroy(1, 1);
+  root_poa->destroy (true, true);
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) ServerApp is destroying the ORB.\n"));
@@ -189,7 +189,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-ServerApp::usage_statement()
+ServerApp::usage_statement () const
 {
   ACE_ERROR ((LM_ERROR,
              "Usage:  %s [options]\n\n"
