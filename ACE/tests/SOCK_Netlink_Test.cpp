@@ -125,7 +125,11 @@ get_if_index (char const *const interface, int &if_index)
   struct ifreq if_req;
   ACE_OS::memset (std::addressof (if_req), 0, sizeof (struct ifreq));
 
-  ACE_OS::strncpy (if_req.ifr_name, static_cast<char const *> (interface), std::size (if_req.ifr_name));
+  if (interface == nullptr || ACE_OS::strlen (interface) >= std::size (if_req.ifr_name))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("get_if_index: invalid interface name length\n")), -1);
+    }
+  ACE_OS::strsncpy (if_req.ifr_name, interface, std::size (if_req.ifr_name));
 
   ACE_HANDLE const s = ACE_OS::socket (AF_INET,SOCK_DGRAM,0);
 
@@ -357,6 +361,12 @@ Secondary_Ipaddr_Handler::open (ACE_Reactor *const reactor,
                         -1);
     }
 
+  if (ACE_OS::strlen (ip_slash_mask) >= std::size (this->ip_buff_)
+      || ACE_OS::strlen (if_name) >= std::size (this->if_buff_))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Secondary_Ipaddr_Handler::open: input is too long\n")), -1);
+    }
+
   this->reactor (reactor);
 
   // Another option is to pass a zero pid to the address, to call open () on socket
@@ -368,12 +378,12 @@ Secondary_Ipaddr_Handler::open (ACE_Reactor *const reactor,
                             ACE_PROTOCOL_FAMILY_NETLINK,
                             NETLINK_ROUTE) == -1)
     {
-      //FUZZ: disable check_for_lack_ACE_OS
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("(%P|%t) Secondary_Ipaddr_Handler::open: - failed\n")
-                         ACE_TEXT("to initialize netlink socket bu open ().\n")),
-                        -1);
-      //FUZZ: enable check_for_lack_ACE_OS
+    //FUZZ: disable check_for_lack_ACE_OS
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT("(%P|%t) Secondary_Ipaddr_Handler::open: - failed\n")
+                       ACE_TEXT("to initialize netlink socket bu open ().\n")),
+                      -1);
+    //FUZZ: enable check_for_lack_ACE_OS
     }
 
   // register with the reactor for input
@@ -398,9 +408,8 @@ Secondary_Ipaddr_Handler::open (ACE_Reactor *const reactor,
 
   this->seq_ = ACE_OS::time (nullptr);
 
-  ACE_OS::strncpy (this->ip_buff_, ip_slash_mask, std::size (this->ip_buff_));
-
-  ACE_OS::strncpy (this->if_buff_, if_name, std::size (this->if_buff_));
+  ACE_OS::strsncpy (this->ip_buff_, ip_slash_mask, std::size (this->ip_buff_));
+  ACE_OS::strsncpy (this->if_buff_, if_name, std::size (this->if_buff_));
 
   return 0;
 }
@@ -515,9 +524,9 @@ Secondary_Ipaddr_Handler::handle_timeout (ACE_Time_Value const &,
                         -1);
     }
   else
-  {
-    this->command_status_ = COMMAND_TIMEOUT; //invalidate command status
-  }
+    {
+      this->command_status_ = COMMAND_TIMEOUT; //invalidate command status
+    }
 
   switch (this->state_)
     {
@@ -631,20 +640,23 @@ int
 Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const *const ip_slash_netmask)
 {
   ACE_OS::memset (std::addressof (inet_prefix), 0, sizeof inet_prefix);
-  char* slash =  const_cast <char *> (ACE_OS::strchr (ip_slash_netmask,  '/'));
+  char ip_buff[32];
+  if (ip_slash_netmask == nullptr || ACE_OS::strlen (ip_slash_netmask) >= std::size (ip_buff))
+    {
+      return -1;
+    }
+  ACE_OS::strsncpy (ip_buff, ip_slash_netmask, std::size (ip_buff));
+  char * const slash = ACE_OS::strchr (ip_buff, '/');
   if (slash)
-  {
-    *slash = '\0'; // The idea from Igor Potulnitsky
-  }
+    {
+      *slash = '\0';
+    }
 
   inet_prefix.family = AF_INET; // another option is AF_UNSPEC
   inet_prefix.bytelen = 4;
   inet_prefix.bitlen = -1;
 
-  char ip_buff[32];
-  ACE_OS::strncpy (ip_buff, ip_slash_netmask, std::size (ip_buff));
-
-  char* to_search = ip_buff, *dot {};
+  char* to_search = ip_buff, *dot = nullptr;
 
   for (int i = 0; i < 4; ++i)
     {
@@ -656,9 +668,9 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
               return -1;
             }
           else
-          {
-            *dot = '\0';
-          }
+            {
+              *dot = '\0';
+            }
         }
       int const num = ACE_OS::atoi (to_search);
       if (num < 0 || num > 255)
@@ -686,7 +698,6 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
       {
         inet_prefix.bitlen = mask_len;
       }
-      *slash = '/';
     }
   return 0;
 }
@@ -869,16 +880,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
   ACE_OS::memset (net_dev_name, 0, sizeof net_dev_name);
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("a:di:"));
-  int c = 0, ip_len = 0, if_len = 0;
+  int c = 0;
+  size_t ip_len {}, if_len {};
   while ((c = get_opt ()) != EOF)
     {
       switch (c)
         {
         case 'a':     // ip_slash_netmask_bits
-          ACE_OS::strcpy (ip_slash_mask,
-                          reinterpret_cast <char const *> (get_opt.opt_arg ()));
-
-          if (! (ip_len = ACE_OS::strlen (ip_slash_mask)))
+          ip_len = ACE_OS::strlen (get_opt.opt_arg ());
+          if (ip_len == 0 || ip_len >= std::size (ip_slash_mask))
             {
               ACE_ERROR ((LM_ERROR,
                           ACE_TEXT("%s, -a  should be followed by a dotted ipv4 addr slash netmask bits.\n")
@@ -886,6 +896,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                           ACE_TEXT("SOCK_Netlink_Test")));
               return -1;
             }
+          ACE_OS::strsncpy (ip_slash_mask, ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()), std::size (ip_slash_mask));
           break;
 
         case 'd':
@@ -893,15 +904,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
           break;
 
         case 'i':     // name of the interface
-          ACE_OS::strcpy (net_dev_name,
-                          reinterpret_cast <char const *> (get_opt.opt_arg ()));
-          if (! (if_len = ACE_OS::strlen (net_dev_name)))
+          if_len = ACE_OS::strlen (get_opt.opt_arg ());
+          if (if_len == 0 || if_len >= std::size (net_dev_name))
             {
               ACE_ERROR ((LM_ERROR,
                           ACE_TEXT("%s, -i  should be followed by a valid name of network interface.\n"),
                           ACE_TEXT("SOCK_Netlink_Test")));
               return -1;
             }
+          ACE_OS::strsncpy (net_dev_name, ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()), std::size (net_dev_name));
           break;
 
         default:

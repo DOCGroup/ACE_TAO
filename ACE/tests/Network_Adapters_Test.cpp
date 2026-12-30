@@ -8,6 +8,7 @@
 #include "ace/config-all.h"
 #include <iterator>
 #include <cstring>
+#include <iterator>
 #include "test_config.h"
 
 #if defined (ACE_HAS_ICMP_SUPPORT) && (ACE_HAS_ICMP_SUPPORT == 1) && \
@@ -360,9 +361,9 @@ Echo_Handler::dispatch_echo_checks (int first_call)
             {
               ACE_ERROR
                 ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) Echo_Handler::dispatch_echo_checks - ")
+                  ACE_TEXT ("(%P|%t) Echo_Handler::dispatch_echo_checks - ")
                     ACE_TEXT ("failed for this->remote_addrs_[%B].\n"),
-                    i));
+                  i));
             }
         }
     }
@@ -854,7 +855,7 @@ int
 Repeats_Handler::handle_timeout (ACE_Time_Value const &,
                                  void const *)
 {
-  ++this->counter_;
+  ++this->counter_ ;
   if (one_button_test && this->counter_ > 3)
     {
       ACE_OS::raise (SIGINT);
@@ -989,7 +990,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'b':     // ip-address of the interface to bind to
-          ACE_OS::strncpy (local_ip_to_bind, ACE_TEXT_ALWAYS_CHAR (get_opt.optarg), std::size (local_ip_to_bind));
+          if (ACE_OS::strlen (get_opt.optarg) >= std::size (local_ip_to_bind))
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("-b address is too long\n")), -1);
+            }
+          ACE_OS::strsncpy (local_ip_to_bind, ACE_TEXT_ALWAYS_CHAR (get_opt.optarg), std::size (local_ip_to_bind));
 
           if (!ACE_OS::strlen (local_ip_to_bind) ||
               b_temp_addr.set ((u_short)0, local_ip_to_bind) != 0)
