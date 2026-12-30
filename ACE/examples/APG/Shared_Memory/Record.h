@@ -9,12 +9,14 @@
 #include "ace/OS_NS_string.h"
 #include <cstring>
 #include <memory>
+#include <limits>
 #include "ace/Based_Pointer_T.h"
 
 // Listing 11 code/ch17
 class Record
 {
 public:
+  static constexpr size_t end_id = (std::numeric_limits<size_t>::max) ();
   Record () = default;
   ~Record () = default;
 
@@ -35,19 +37,19 @@ public:
       }
     return *this;
   }
-  Record (int id1, int id2, char *name)
+  Record (size_t id1, size_t id2, char *name)
     : id1_(id1), id2_(id2)
   {
     std::strcpy (recName_, name);
     this->name_ = recName_;
   }
   char *name () { return recName_; }
-  int id1 () const { return id1_; }
-  int id2 () const { return id2_; }
+  size_t id1 () const { return id1_; }
+  size_t id2 () const { return id2_; }
 
 private:
-  int id1_ {};
-  int id2_ {};
+  size_t id1_ {};
+  size_t id2_ {};
   char recName_[128] {};
   ACE_Based_Pointer_Basic<char> name_;
 };
