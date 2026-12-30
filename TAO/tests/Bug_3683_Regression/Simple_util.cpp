@@ -177,7 +177,7 @@ Client<ServerInterface>::Client ()
 
 // Reads the Server ior from a file
 template <class ServerInterface> int
-Client<ServerInterface>::read_ior (ACE_TCHAR *filename)
+Client<ServerInterface>::read_ior (ACE_TCHAR const *filename)
 {
   // Open the file for reading.
   ACE_HANDLE const f_handle = ACE_OS::open (filename, 0);
@@ -235,7 +235,7 @@ Client<ServerInterface>::parse_args ()
                             -1);
         break;
       case 'x': // read the flag for shutting down
-        this->do_shutdown_ = 1;
+        this->do_shutdown_ = true;
         break;
       case 'h':  // display help for use of the client.
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -310,8 +310,8 @@ Client<ServerInterface>::init (char const *,
   return 0;
 }
 
-template <class ServerInterface> int
-Client<ServerInterface>::do_shutdown ()
+template <class ServerInterface> bool
+Client<ServerInterface>::do_shutdown () const
 {
   // Returns the shutdwon flag
   return this->do_shutdown_;

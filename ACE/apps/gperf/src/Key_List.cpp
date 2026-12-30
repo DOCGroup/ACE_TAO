@@ -2294,9 +2294,9 @@ Key_List::dump ()
 
   ACE_DEBUG ((LM_DEBUG,
               "\nList contents are:\n(hash value, key length, slot, %*s, %*s, duplicates):\n",
-              keysig_width,
+              static_cast<int> (keysig_width),
               "keysig",
-              keyword_width,
+              static_cast<int> (keyword_width),
               "keyword"));
 
   for (List_Node *ptr = head; ptr; ptr = ptr->next)
@@ -2306,9 +2306,9 @@ Key_List::dump ()
                   ptr->hash_value,
                   ptr->length,
                   ptr->slot,
-                  keysig_width,
+                  static_cast<int> (keysig_width),
                   ptr->keysig.c_str (),
-                  keyword_width,
+                  static_cast<int> (keyword_width),
                   ptr->key.c_str ()));
 
       List_Node *dup = ptr->link;
@@ -2318,9 +2318,7 @@ Key_List::dump ()
                dup != nullptr;
                dup = dup->link)
             {
-              ACE_DEBUG ((LM_DEBUG,
-                          " %C",
-                          dup->key.c_str ()));
+              ACE_DEBUG ((LM_DEBUG, " %C", dup->key.c_str ()));
             }
         }
       ACE_DEBUG ((LM_DEBUG,

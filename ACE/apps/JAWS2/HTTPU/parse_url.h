@@ -42,7 +42,7 @@ public:
 
   int error () const { return( error_ ); }
 
-  int is_cgi () const;
+  bool is_cgi () const;
 
 private:
   void parse_url ();
@@ -64,7 +64,7 @@ private:
   char const *url_path_;
 
   int error_;
-  int is_cgi_;
+  bool is_cgi_;
 };
 
 #endif /* !defined (HTTPU_HTTP_PARSE_H) */

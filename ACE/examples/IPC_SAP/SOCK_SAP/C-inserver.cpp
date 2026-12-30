@@ -106,10 +106,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       /* Read data from client (terminate on error) */
 
       while ((r_bytes = ACE_OS::recv (n_handle, buf, sizeof buf)) > 0)
-        if (ACE_OS::write (ACE_STDOUT, buf, r_bytes) != r_bytes)
-          {
-            ACE_OS::perror (ACE_TEXT("write")), ACE_OS::exit (1);
-          }
+        {
+          if (ACE_OS::write (ACE_STDOUT, buf, r_bytes) != r_bytes)
+            {
+              ACE_OS::perror (ACE_TEXT("write")), ACE_OS::exit (1);
+            }
+        }
 
       if (ACE_OS::send (n_handle, "", 1) != 1)
       {

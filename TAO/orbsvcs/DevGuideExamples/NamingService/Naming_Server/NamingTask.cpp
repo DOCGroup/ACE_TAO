@@ -21,7 +21,7 @@ void NamingTask::waitInit ()
 
 void NamingTask::end ()
 {
-  orb_->shutdown(0);
+  orb_->shutdown (false);
   this->wait ();
 }
 

@@ -224,7 +224,7 @@ TAO::HTIOP::Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
+bool
 TAO::HTIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
   TAO::HTIOP::Endpoint const *endp =
@@ -233,7 +233,7 @@ TAO::HTIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
   {
-    return 0;
+    return false;
   }
 
   for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
@@ -257,7 +257,7 @@ TAO::HTIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
         }
     }
 
-  return 0;
+  return false;
 }
 
 int
@@ -438,10 +438,7 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
     }
   else
     {
-      if (this->hostname (orb_core,
-                          addr,
-                          this->hosts_[0],
-                          specified_hostname) != 0)
+      if (this->hostname (orb_core, addr, this->hosts_[0], specified_hostname) != 0)
       {
         return -1;
       }
@@ -563,8 +560,7 @@ TAO::HTIOP::Acceptor::open_i (ACE::HTBP::Addr const& addr,
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%P|%t) TAO::HTIOP::Acceptor::open_i ")
-                          ACE_TEXT ("- %p"),
-                          ACE_TEXT ("cannot open acceptor")));
+                          ACE_TEXT ("- %p"), ACE_TEXT ("cannot open acceptor")));
         }
       return -1;
     }
@@ -728,9 +724,7 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
 
       if_cnt = 1; // Force the network interface count to be one.
       delete [] inet_addrs;
-      ACE_NEW_RETURN (inet_addrs,
-                      ACE_INET_Addr[if_cnt],
-                      -1);
+      ACE_NEW_RETURN (inet_addrs, ACE_INET_Addr[if_cnt], -1);
     }
 
   // Scan for the loopback interface since it shouldn't be included in
@@ -890,9 +884,9 @@ int
 TAO::HTIOP::Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
-    {
-      return 0;  // No options to parse.  Not a problem.
-    }
+  {
+    return 0;  // No options to parse.  Not a problem.
+  }
 
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.
@@ -983,9 +977,9 @@ TAO::HTIOP::Acceptor::parse_options (char const *str)
           begin = end + 1;
         }
       else
-        {
-          break;  // No other options.
-        }
+      {
+        break;  // No other options.
+      }
     }
   return 0;
 }

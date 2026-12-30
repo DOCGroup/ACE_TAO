@@ -150,7 +150,7 @@ Sender::init (int argc,
                       -1);
   else
     ACE_DEBUG ((LM_DEBUG,
-                "File opened successfully\n"));
+              "File opened successfully\n"));
 
   // Register the sender mmdevice object with the ORB
   ACE_NEW_RETURN (this->sender_mmdevice_,
@@ -250,7 +250,7 @@ Sender::pace_data ()
               if (TAO_debug_level > 0)
                 {
                   ACE_DEBUG ((LM_DEBUG,
-                              "Elapsed Time = %d\n",
+                              "Elapsed Time = %Lu\n",
                               elapsed_time.msec ()));
                 }
 
@@ -265,7 +265,7 @@ Sender::pace_data ()
                   if (TAO_debug_level > 0)
                     {
                       ACE_DEBUG ((LM_DEBUG,
-                                  "Wait Time = %d\n",
+                                  "Wait Time = %Lu\n",
                                   wait_time.msec ()));
                     }
 

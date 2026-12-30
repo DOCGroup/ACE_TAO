@@ -58,8 +58,8 @@ JAWS_THYBRID_Concurrency::JAWS_THYBRID_Concurrency ()
   r = this->activate (THR_BOUND | THR_JOINABLE, this->min_number_of_threads_);
   if (r < 0)
     {
-      this->shutdown_task_ = 1;
-      this->error_ = 1;
+      this->shutdown_task_ = true;
+      this->error_ = true;
     }
 }
 
@@ -82,9 +82,9 @@ JAWS_THYBRID_Concurrency::putq (JAWS_Protocol_Handler *ph)
         {
           int r;
           r = this->activate ( THR_BOUND | THR_JOINABLE
-                             , 1 // number of threads
-                             , 1 // force active
-                             );
+                                       , 1 // number of threads
+                                       , 1 // force active
+                                       );
           if (r < 0)
             {
               // ACE_ERROR

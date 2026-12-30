@@ -214,14 +214,14 @@ Distributer::init (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
+bool
 Distributer::done () const
 {
   return this->done_;
 }
 
 void
-Distributer::done (int done)
+Distributer::done (bool done)
 {
   this->done_ = done;
 }

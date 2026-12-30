@@ -70,9 +70,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            &priority1);
         if (result == 0 || result == EOF)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to process <-a> option"),
-                              -1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Unable to process <-a> option"), -1);
           }
         break;
       case 'b':
@@ -103,9 +101,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            &protocol2);
         if (result == 0 || result == EOF)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to process <-f> option"),
-                              -1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Unable to process <-f> option"), -1);
           }
         break;
       case '?':
@@ -174,8 +170,7 @@ Task::svc ()
   try
     {
       // Priority Mapping Manager.
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("PriorityMappingManager");
+      CORBA::Object_var object = this->orb_->resolve_initial_references ("PriorityMappingManager");
       RTCORBA::PriorityMappingManager_var const mapping_manager =
         RTCORBA::PriorityMappingManager::_narrow (object.in ());
       if (check_for_nil (mapping_manager.in (), "Mapping Manager") == -1)
@@ -186,8 +181,7 @@ Task::svc ()
       RTCORBA::PriorityMapping * const pm = mapping_manager->mapping ();
 
       // RTCurrent.
-      object =
-        this->orb_->resolve_initial_references ("RTCurrent");
+      object = this->orb_->resolve_initial_references ("RTCurrent");
       RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
       if (check_for_nil (current.in (), "RTCurrent") == -1)
       {
@@ -281,8 +275,7 @@ Task::svc ()
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception (
-        "Unexpected exception in MT_Client_Protocol_Priority test client:");
+      ex._tao_print_exception ("Unexpected exception in MT_Client_Protocol_Priority test client:");
       return -1;
     }
 
@@ -330,15 +323,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           if (errno == EPERM)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot create thread with scheduling policy %s\n"
+                                 "Cannot create thread with scheduling policy %C\n"
                                  "because the user does not have the appropriate privileges, terminating program....\n"
                                  "Check svc.conf options and/or run as root\n",
                                  sched_policy_name (orb->orb_core ()->orb_params ()->ace_sched_policy ())),
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (0);
+            }
         }
 
       // Wait for task to exit.
@@ -348,8 +343,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception (
-        "Unexpected exception in MT_Client_Protocol_Priority test client:");
+      ex._tao_print_exception ("Unexpected exception in MT_Client_Protocol_Priority test client:");
       return -1;
     }
 
@@ -382,8 +376,7 @@ Worker_Thread::svc ()
       }
 
       // PolicyCurrent.
-      object =
-        this->orb_->resolve_initial_references ("PolicyCurrent");
+      object = this->orb_->resolve_initial_references ("PolicyCurrent");
       CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
       if (check_for_nil (policy_current.in (), "PolicyCurrent")
           == -1)
@@ -391,8 +384,7 @@ Worker_Thread::svc ()
         return 0;
       }
 
-      object =
-        this->orb_->resolve_initial_references ("RTCurrent");
+      object = this->orb_->resolve_initial_references ("RTCurrent");
 
       RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 

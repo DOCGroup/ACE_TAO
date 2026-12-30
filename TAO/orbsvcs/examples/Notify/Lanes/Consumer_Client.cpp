@@ -70,7 +70,7 @@ TAO_Notify_Lanes_Consumer_Client::initialize ()
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "No Event Channel active!\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("No Event Channel active!\n")));
       return;
     }
 
@@ -92,7 +92,7 @@ TAO_Notify_Lanes_Consumer_Client::initialize ()
 }
 
 PortableServer::POA_ptr
-TAO_Notify_Lanes_Consumer_Client::create_rt_poa ()
+TAO_Notify_Lanes_Consumer_Client::create_rt_poa () const
 {
   PortableServer::POA_var rt_poa {};
 
@@ -183,7 +183,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize an ORB
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       TAO_Notify_ORB_Objects orb_objects;
 
@@ -195,7 +195,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (client.parse_args (argc, argv) != 0)
         {
-          ACE_DEBUG ((LM_DEBUG, "Consumer_Client::Error parsing options\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Consumer_Client::Error parsing options\n")));
           return -1;
         }
 

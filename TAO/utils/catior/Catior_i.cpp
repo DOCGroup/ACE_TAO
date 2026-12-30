@@ -86,7 +86,7 @@ Catior_i::decode (ACE_CString const& aString, ACE_CString& output)
 }
 
 CORBA::Boolean
-Catior_i::catiiop (char* string)
+Catior_i::catiiop (char *string)
 {
   // NIL objref encodes as just "iiop:" ... which has already been
   // removed, so we see it as an empty string.
@@ -279,11 +279,12 @@ Catior_i::catior (char const * str)
       return TAO::TRAVERSE_CONTINUE;
     }
   else
-    while (profiles-- != 0)
-      {
-        ACE_OS::snprintf (buf, bufsize, "Profile number:\t%d\n",
-                                        ++profile_counter);
-        buffer_ += buf;
+    {
+      while (profiles-- != 0)
+        {
+          ACE_OS::snprintf (buf, bufsize, "Profile number:\t%d\n",
+                                          ++profile_counter);
+          buffer_ += buf;
 
           // We keep decoding until we find a valid IIOP profile.
           CORBA::ULong tag;
@@ -291,17 +292,17 @@ Catior_i::catior (char const * str)
           continue_decoding = stream.read_ulong (tag);
 
           // Get the profile ID tag.
-        if (!continue_decoding)
-          {
-            ACE_ERROR ((LM_ERROR, "cannot read profile tag\n"));
-            continue;
-          }
+          if (!continue_decoding)
+            {
+              ACE_ERROR ((LM_ERROR, "cannot read profile tag\n"));
+              continue;
+            }
 
-        ++trace_depth_;
-        if (tag == IOP::TAG_INTERNET_IOP)
-          {
-            continue_decoding = cat_iiop_profile (stream);
-          }
+          ++trace_depth_;
+          if (tag == IOP::TAG_INTERNET_IOP)
+            {
+              continue_decoding = cat_iiop_profile (stream);
+            }
         else if (tag == IOP::TAG_MULTIPLE_COMPONENTS)
             {
               continue_decoding = cat_multiple_components (stream);
@@ -335,15 +336,16 @@ Catior_i::catior (char const * str)
               continue_decoding = cat_nskfs_profile (stream);
             }
         else
-          {
-            indent ();
-            ACE_OS::snprintf (buf, bufsize,
-                        "Profile tag = %d (unknown protocol)\n", tag);
-            buffer_ += buf;
-            continue_decoding = cat_octet_seq("Profile body", stream);
-          }
-        --trace_depth_;
-      }
+            {
+              indent ();
+              ACE_OS::snprintf (buf, bufsize,
+                          "Profile tag = %d (unknown protocol)\n", tag);
+              buffer_ += buf;
+              continue_decoding = cat_octet_seq("Profile body", stream);
+            }
+          --trace_depth_;
+        }
+    }
   return true;
 }
 
@@ -357,7 +359,7 @@ Catior_i::catior (char const * str)
 // : interface_marker
 
 CORBA::Boolean
-Catior_i::catpoop (char* string)
+Catior_i::catpoop (char *string)
 {
   if (!string || !*string)
     {

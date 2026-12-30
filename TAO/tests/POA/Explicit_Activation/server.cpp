@@ -28,11 +28,11 @@ parse_args (int argc, ACE_TCHAR **argv)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-f ior_file"
-                           "\n",
-                           argv [0]),
-                          -1);
+                             "usage:  %s "
+                             "-f ior_file"
+                             "\n",
+                             argv [0]),
+                            -1);
       }
 
   // Indicates successful parsing of command line.
@@ -252,10 +252,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Activate third servant using its ObjectID.
-      test_i third_servant (orb.in (),
-                            second_poa.in ());
-      second_poa->activate_object_with_id (third_oid.in (),
-                                           &third_servant);
+      test_i third_servant (orb.in (), second_poa.in ());
+      second_poa->activate_object_with_id (third_oid.in (), &third_servant);
 
       poa_manager->activate ();
 

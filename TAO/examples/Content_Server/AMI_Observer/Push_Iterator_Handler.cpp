@@ -45,8 +45,7 @@ Push_Iterator_Handler::run (int *request_count,
     this->callback_servant_->_this ();
 
   // Activate this Reply Handler.
-  this->ami_handler_ =
-    this->_this ();
+  this->ami_handler_ = this->_this ();
 
   // Register the client callback with the server asynchronously.
   factory->sendc_register_callback (this->ami_handler_.in (),

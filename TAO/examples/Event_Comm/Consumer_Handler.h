@@ -47,11 +47,11 @@ public:
   void shutdown ();
 
   // = Accessors
-  Event_Comm::Consumer *receiver ();
-  Event_Comm::Notifier *notifier ();
+  Event_Comm::Consumer *receiver () const;
+  Event_Comm::Notifier *notifier () const;
 
   /// returns the ORB's reactor.
-  ACE_Reactor *reactor ();
+  ACE_Reactor *reactor () const;
 
 private:
   /// gets the notifier reference from the naming service.

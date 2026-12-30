@@ -66,7 +66,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker (Test::Transport::CurrentTest_ptr server, int niterations, int use_dii_too);
+  Worker (Test::Transport::CurrentTest_ptr server, int niterations, bool use_dii_too);
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
@@ -75,18 +75,18 @@ public:
 
 private:
   // The server.
-   Test::Transport::CurrentTest_var server_;
+  Test::Transport::CurrentTest_var server_ {};
 
   // The number of iterations on each client thread.
-  int niterations_;
+  int const niterations_;
 
   // Whether to use DII in addition to SII
-  int use_dii_too_;
+  bool const use_dii_too_;
 };
 
 Worker::Worker (Test::Transport::CurrentTest_ptr server,
                 int niterations,
-                int use_dii_too)
+                bool use_dii_too)
   :  server_ (Test::Transport::CurrentTest::_duplicate (server))
   ,  niterations_ (niterations)
   , use_dii_too_ (use_dii_too)

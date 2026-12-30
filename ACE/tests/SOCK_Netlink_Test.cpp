@@ -367,12 +367,14 @@ Secondary_Ipaddr_Handler::open (ACE_Reactor *const reactor,
   if (this->socket ().open (this->address_,
                             ACE_PROTOCOL_FAMILY_NETLINK,
                             NETLINK_ROUTE) == -1)
-    //FUZZ: disable check_for_lack_ACE_OS
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("(%P|%t) Secondary_Ipaddr_Handler::open: - failed\n")
-                       ACE_TEXT("to initialize netlink socket bu open ().\n")),
-                      -1);
-    //FUZZ: enable check_for_lack_ACE_OS
+    {
+      //FUZZ: disable check_for_lack_ACE_OS
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("(%P|%t) Secondary_Ipaddr_Handler::open: - failed\n")
+                         ACE_TEXT("to initialize netlink socket bu open ().\n")),
+                        -1);
+      //FUZZ: enable check_for_lack_ACE_OS
+    }
 
   // register with the reactor for input
   if (this->reactor ()->register_handler (this,
@@ -513,9 +515,9 @@ Secondary_Ipaddr_Handler::handle_timeout (ACE_Time_Value const &,
                         -1);
     }
   else
-    {
-      this->command_status_ = COMMAND_TIMEOUT; //invalidate command status
-    }
+  {
+    this->command_status_ = COMMAND_TIMEOUT; //invalidate command status
+  }
 
   switch (this->state_)
     {
@@ -631,9 +633,9 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
   ACE_OS::memset (std::addressof (inet_prefix), 0, sizeof inet_prefix);
   char* slash =  const_cast <char *> (ACE_OS::strchr (ip_slash_netmask,  '/'));
   if (slash)
-    {
-      *slash = '\0'; // The idea from Igor Potulnitsky
-    }
+  {
+    *slash = '\0'; // The idea from Igor Potulnitsky
+  }
 
   inet_prefix.family = AF_INET; // another option is AF_UNSPEC
   inet_prefix.bytelen = 4;
@@ -654,9 +656,9 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
               return -1;
             }
           else
-            {
-              *dot = '\0';
-            }
+          {
+            *dot = '\0';
+          }
         }
       int const num = ACE_OS::atoi (to_search);
       if (num < 0 || num > 255)

@@ -215,11 +215,11 @@ void
 CEC_Counting_Consumer_Task::stop ()
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
-  this->stop_flag_ = 1;
+  this->stop_flag_ = true;
 }
 
 CORBA::ULong
-CEC_Counting_Consumer_Task::pull_count ()
+CEC_Counting_Consumer_Task::pull_count () const
 {
   return this->pull_count_;
 }
@@ -236,13 +236,13 @@ CEC_Counting_Consumer_Task::run ()
     CORBA::Any_var event =
       this->consumer_->try_pull (has_event);
 
-    if (this->milliseconds_ != 0)
-      {
-        ACE_Time_Value tv (0, 1000 * this->milliseconds_);
-        ACE_OS::sleep (tv);
-      }
-    else
-      {
+      if (this->milliseconds_ != 0)
+        {
+          ACE_Time_Value tv (0, 1000 * this->milliseconds_);
+          ACE_OS::sleep (tv);
+        }
+      else
+        {
           // Sleep briefly to avoid spinning.
           ACE_OS::sleep (0);
         }

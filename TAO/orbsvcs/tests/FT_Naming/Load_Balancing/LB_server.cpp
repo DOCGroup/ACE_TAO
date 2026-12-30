@@ -33,19 +33,19 @@ LB_server::destroy ()
 }
 
 CORBA::ORB_ptr
-LB_server::orb ()
+LB_server::orb () const
 {
   return this->orb_.in ();
 }
 
 CORBA::Object_ptr
-LB_server::object_group ()
+LB_server::object_group () const
 {
   return this->object_group_.in ();
 }
 
 FT_Naming::NamingManager_ptr
-LB_server::naming_manager ()
+LB_server::naming_manager () const
 {
   return this->naming_manager_.in ();
 }
@@ -117,7 +117,7 @@ LB_server::start_orb_and_poa ()
       poa_manager->activate ();
 
       ACE_Time_Value timeout (10);
-      if (name_svc_.init (this->orb_.in (), std::addressof (timeout)) != 0)
+      if (this->name_svc_.init (this->orb_.in (), std::addressof (timeout)) != 0)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              ACE_TEXT ("LB_server: Could not connect to naming ")

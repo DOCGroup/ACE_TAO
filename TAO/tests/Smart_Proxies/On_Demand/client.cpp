@@ -21,20 +21,22 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'i':
-        options.ior = get_opts.opt_arg ();
-      break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-i "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'i':
+          options.ior = get_opts.opt_arg ();
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-i "
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   return 0;
 }
 
@@ -53,8 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-       CORBA::Object_var object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var object = orb->string_to_object (options.ior);
 
       // To use the smart proxy just enter it as a svc.conf
       // entry.

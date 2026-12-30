@@ -66,7 +66,7 @@ malloc_recurse (int count)
           if (Options::instance ()->debug ())
           {
             ACE_DEBUG ((LM_INFO,
-                        "(%P|%t) %u (alloc), size = %d\n",
+                        "(%P|%t) %@ (alloc), size = %d\n",
                         ptr,
                         alloc_size));
           }
@@ -77,7 +77,7 @@ malloc_recurse (int count)
           if (Options::instance ()->debug ())
           {
             ACE_DEBUG ((LM_INFO,
-                        "(%P|%t) %u (free), size = %d\n",
+                        "(%P|%t) %@ (free), size = %d\n",
                         ptr,
                         alloc_size));
           }

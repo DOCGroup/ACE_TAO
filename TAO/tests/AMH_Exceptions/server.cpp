@@ -11,7 +11,7 @@ class ST_AMH_Servant
   : public virtual POA_Test::AMH_Roundtrip
 {
 public:
-  ST_AMH_Servant (CORBA::ORB_ptr orb);
+  explicit ST_AMH_Servant (CORBA::ORB_ptr orb);
   ST_AMH_Servant (ST_AMH_Servant const &) = delete;
   ST_AMH_Servant &operator= (ST_AMH_Servant const &) = delete;
   ST_AMH_Servant (ST_AMH_Servant &&) = delete;
@@ -92,7 +92,7 @@ public:
 
 public:
   /// Accesor method (for servants) to the initialized ORB
-  CORBA::ORB_ptr orb () { return this->orb_.in (); }
+  CORBA::ORB_ptr orb () const { return this->orb_.in (); }
 
 protected:
   int argc_;
@@ -112,7 +112,7 @@ ST_AMH_Server::ST_AMH_Server (int argc, ACE_TCHAR **argv)
   : argc_ (argc)
   , argv_ (argv)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -150,7 +150,7 @@ ST_AMH_Server::start_orb_and_poa ()
       if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to initialize the POA.\n"),
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
                             1);
         }
 

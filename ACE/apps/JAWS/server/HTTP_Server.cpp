@@ -40,7 +40,8 @@ HTTP_Server::parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("p:n:t:i:b:c:"));
 
   while ((c = get_opt ()) != -1)
-    switch (c)
+    {
+      switch (c)
       {
       case 'p':
         this->port_ = ACE_OS::atoi (get_opt.opt_arg ());
@@ -107,6 +108,7 @@ HTTP_Server::parse_args (int argc, ACE_TCHAR *argv[])
         default:
         break;
       }
+    }
 
   // No magic numbers.
   if (this->port_ <= 0)

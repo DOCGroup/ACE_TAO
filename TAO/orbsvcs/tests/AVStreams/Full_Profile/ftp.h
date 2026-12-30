@@ -63,11 +63,11 @@ public:
   Client &operator= (Client &&) = delete;
   int init (int argc, ACE_TCHAR *argv[]);
   int run ();
-  FILE *file ();
+  FILE *file () const;
   char const *flowname ();
   TAO_StreamCtrl *streamctrl ();
-  AVStreams::protocolSpec protocols ();
-  char const *format ();
+  AVStreams::protocolSpec protocols () const;
+  char const *format () const;
   char const *address ();
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);

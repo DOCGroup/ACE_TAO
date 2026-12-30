@@ -166,7 +166,7 @@ Peer_Router_Context::~Peer_Router_Context ()
 }
 
 Peer_Router *
-Peer_Router_Context::peer_router ()
+Peer_Router_Context::peer_router () const
 {
   return this->peer_router_;
 }

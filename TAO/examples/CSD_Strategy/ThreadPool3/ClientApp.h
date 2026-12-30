@@ -19,7 +19,7 @@ class ClientApp
 
   private:
     int parse_args (int argc, ACE_TCHAR *argv[]);
-    void usage_statement();
+    void usage_statement () const;
 
     ACE_TString ior_;
 

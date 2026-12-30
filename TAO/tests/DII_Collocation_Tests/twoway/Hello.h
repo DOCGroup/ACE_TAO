@@ -8,8 +8,8 @@ class  Test_Simple_Test_i
   : public virtual POA_Test::Simple_Test
 {
 public:
-  Test_Simple_Test_i ();
-  ~Test_Simple_Test_i () override;
+  Test_Simple_Test_i () = default;
+  ~Test_Simple_Test_i () override = default;
   Test_Simple_Test_i (Test_Simple_Test_i const &) = delete;
   Test_Simple_Test_i (Test_Simple_Test_i &&) = delete;
   Test_Simple_Test_i &operator= (Test_Simple_Test_i const &) = delete;
@@ -82,7 +82,7 @@ public:
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   ACE_thread_t thr_id_;
 

@@ -57,7 +57,7 @@ JAWS_Hash_Bucket_DLCStack<EXT_ID, INT_ID>::
   this->reset ();
 }
 
-template <class EXT_ID, class INT_ID> int
+template <class EXT_ID, class INT_ID> bool
 JAWS_Hash_Bucket_DLCStack<EXT_ID, INT_ID>::
 is_empty () const
 {

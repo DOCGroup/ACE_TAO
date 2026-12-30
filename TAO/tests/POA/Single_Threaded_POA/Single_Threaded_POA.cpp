@@ -17,7 +17,8 @@
 class test_i : public virtual POA_test
 {
 public:
-  test_i (PortableServer::POA_ptr poa);
+  explicit test_i (PortableServer::POA_ptr poa);
+
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
@@ -29,7 +30,7 @@ public:
 
 private:
   PortableServer::POA_var poa_;
-  int called_self_;
+  bool called_self_ {};
 };
 
 test_i::test_i (PortableServer::POA_ptr poa)
@@ -51,7 +52,7 @@ test_i::method ()
 
   if (this->called_self_ == 0)
     {
-      this->called_self_ = 1;
+      this->called_self_ = true;
 
       ACE_DEBUG ((LM_DEBUG,
                   "Calling self from %t\n"));
@@ -75,7 +76,7 @@ test_i::_default_POA ()
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker (test_ptr t);
+  explicit Worker (test_ptr t);
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;

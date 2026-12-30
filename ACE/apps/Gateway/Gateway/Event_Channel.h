@@ -48,7 +48,7 @@ public:
    * block the connecting procedure directly, need not care
    * Options::blocking_semantics().
    */
-  int initiate_connection_connection (Connection_Handler *, int sync_directly = 0);
+  int initiate_connection_connection (Connection_Handler *, bool sync_directly = false);
 
   /// Complete the initialization of the @c Connection_Handler once it's
   /// connected to its Peer.

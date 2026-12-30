@@ -205,7 +205,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (argc < 2)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Usage: %s <agent-name> [<space-craft-name>={a, b, c}]\n",
+                  ACE_TEXT ("Usage: %s <agent-name> [<space-craft-name>={a, b, c}]\n"),
                   argv[0]));
       return 1;
     }
@@ -228,7 +228,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (ns == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Notification Service not found! check svc.conf\n"));
+                  ACE_TEXT ("Notification Service not found! check svc.conf\n")));
       return -1;
     }
 
@@ -241,7 +241,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (is_nil (factory.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  "Unable to create channel factory\n"));
+                  ACE_TEXT ("Unable to create channel factory\n")));
       return 1;
     }
 
@@ -285,7 +285,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     default:
       {
         ACE_ERROR ((LM_ERROR,
-                    "Space craft name should be either 'a', 'b', or 'c'.\n"));
+                    ACE_TEXT ("Space craft name should be either 'a', 'b', or 'c'.\n")));
         return 1;
       }
     }

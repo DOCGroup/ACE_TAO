@@ -1,4 +1,4 @@
-# include "Collocation_Tester.h"
+#include "Collocation_Tester.h"
 #include "ace/Get_Opt.h"
 
 ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");

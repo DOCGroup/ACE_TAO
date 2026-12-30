@@ -19,19 +19,19 @@ Generator::gen_short ()
 }
 
 CORBA::Long
-Generator::gen_long ()
+Generator::gen_long () const
 {
   return ::ACE_OS::rand () % TEST_BUFSIZE;
 }
 
 char *
-Generator::gen_string ()
+Generator::gen_string () const
 {
   return gen_string (TEST_BUFSIZE);
 }
 
 char *
-Generator::gen_string (int max_length)
+Generator::gen_string (int max_length) const
 {
   CORBA::ULong len = (CORBA::ULong) (::ACE_OS::rand () % max_length);
   char *buf = CORBA::string_alloc (len);

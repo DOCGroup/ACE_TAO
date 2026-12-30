@@ -69,7 +69,7 @@ int dead_member_rr_test (CORBA::ORB_ptr orb,
         if (CORBA::is_nil (basic.in ()))
           {
             ACE_ERROR ((LM_DEBUG,
-                              "Nil Test::Basic reference <%s>\n",
+                              ACE_TEXT ("Nil Test::Basic reference <%s>\n"),
                               group_ior));
             status = 1;
           }
@@ -137,13 +137,12 @@ int hang_member_rr_test (CORBA::ORB_ptr orb,
       CORBA::Object_var tmp =
         orb->string_to_object (group_ior);
 
-      Test::Basic_var basic =
-        Test::Basic::_narrow (tmp.in ());
+      Test::Basic_var basic = Test::Basic::_narrow (tmp.in ());
 
       if (CORBA::is_nil (basic.in ()))
         {
           ACE_ERROR ((LM_DEBUG,
-                             "Nil Test::Basic reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Basic reference <%s>\n"),
                              group_ior));
           status = 1;
         }
@@ -228,13 +227,12 @@ int dead_member_rand_test (CORBA::ORB_ptr orb,
       CORBA::Object_var tmp =
         orb->string_to_object (group_ior);
 
-      Test::Basic_var basic =
-        Test::Basic::_narrow (tmp.in ());
+      Test::Basic_var basic = Test::Basic::_narrow (tmp.in ());
 
       if (CORBA::is_nil (basic.in ()))
         {
           ACE_ERROR ((LM_DEBUG,
-                             "Nil Test::Basic reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Basic reference <%s>\n"),
                              group_ior));
           status = 1;
         }
@@ -307,13 +305,12 @@ int hang_member_rand_test (CORBA::ORB_ptr orb,
       CORBA::Object_var tmp =
         orb->string_to_object (group_ior);
 
-      Test::Basic_var basic =
-        Test::Basic::_narrow (tmp.in ());
+      Test::Basic_var basic = Test::Basic::_narrow (tmp.in ());
 
       if (CORBA::is_nil (basic.in ()))
         {
           ACE_ERROR ((LM_DEBUG,
-                             "Nil Test::Basic reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Basic reference <%s>\n"),
                              group_ior));
           status = 1;
         }
@@ -411,7 +408,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (basic.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Basic reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Basic reference <%s>\n"),
                              group_ior),
                             1);
         }
@@ -424,7 +421,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (direct_basic.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Basic direct reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Basic direct reference <%s>\n"),
                              direct_obj_ior),
                             1);
         }

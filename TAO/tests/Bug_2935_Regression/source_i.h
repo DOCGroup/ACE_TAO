@@ -22,7 +22,7 @@
 class Source_i
 {
 public:
-  Source_i (ThreeTier_ptr target);
+  explicit Source_i (ThreeTier_ptr target);
   ~Source_i () = default;
   Source_i (Source_i const &) = delete;
   Source_i &operator= (Source_i const &) = delete;
@@ -35,7 +35,7 @@ public:
   int run ();
 
 private:
-  ThreeTier_var target_;
+  ThreeTier_var target_ {};
 
   // Number of messages to send (make this configurable)
   unsigned long counter_;

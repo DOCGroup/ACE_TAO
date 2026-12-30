@@ -945,8 +945,7 @@ ACE_MLF_Scheduler_Strategy::instance ()
 {
   if (nullptr == ACE_MLF_Scheduler_Strategy::instance_)
   {
-    ACE_NEW_RETURN (ACE_MLF_Scheduler_Strategy::instance_,
-                    ACE_MLF_Scheduler_Strategy, nullptr);
+    ACE_NEW_RETURN (ACE_MLF_Scheduler_Strategy::instance_, ACE_MLF_Scheduler_Strategy, nullptr);
   }
 
   return ACE_MLF_Scheduler_Strategy::instance_;
@@ -1066,8 +1065,7 @@ ACE_EDF_Scheduler_Strategy::instance ()
 {
   if (nullptr == ACE_EDF_Scheduler_Strategy::instance_)
   {
-    ACE_NEW_RETURN (ACE_EDF_Scheduler_Strategy::instance_,
-                    ACE_EDF_Scheduler_Strategy, nullptr);
+    ACE_NEW_RETURN (ACE_EDF_Scheduler_Strategy::instance_, ACE_EDF_Scheduler_Strategy, nullptr);
   }
 
   return ACE_EDF_Scheduler_Strategy::instance_;

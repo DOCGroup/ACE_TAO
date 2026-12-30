@@ -197,9 +197,11 @@ ACE_Concurrency_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_ha
     }
 
   if (result == -1)
-    // The connection was already made; so this close is a "normal" close
-    // operation.
-    svc_handler->close (NORMAL_CLOSE_OPERATION);
+    {
+      // The connection was already made; so this close is a "normal" close
+      // operation.
+      svc_handler->close (NORMAL_CLOSE_OPERATION);
+    }
 
   return result;
 }
@@ -268,9 +270,11 @@ ACE_Reactive_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_handl
     }
 
   if (result == -1)
-    // The connection was already made; so this close is a "normal" close
-    // operation.
-    svc_handler->close (NORMAL_CLOSE_OPERATION);
+    {
+      // The connection was already made; so this close is a "normal" close
+      // operation.
+      svc_handler->close (NORMAL_CLOSE_OPERATION);
+    }
 
   return result;
 }
@@ -482,9 +486,11 @@ ACE_Process_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_handle
       // Close down the SOCK_Acceptor's handle since we don't need to
       // keep it open.
       if (this->acceptor_ != nullptr)
-        // Ignore the return value here...
-        (void) this->reactor_->remove_handler (this->acceptor_,
-                                               ACE_Event_Handler::ACCEPT_MASK);
+        {
+          // Ignore the return value here...
+          (void) this->reactor_->remove_handler (this->acceptor_,
+                                                 ACE_Event_Handler::ACCEPT_MASK);
+        }
 
       // Call up to our ancestor in the inheritance to do the
       // SVC_HANDLER initialization.

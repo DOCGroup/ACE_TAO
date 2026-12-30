@@ -13,8 +13,7 @@ Stock_Consumer::connect (RtecEventChannelAdmin::EventChannel_ptr event_channel,
     consumer_admin->obtain_push_supplier ();
 
   RtecEventComm::PushConsumer_var myself = this->_this ();
-  this->supplier_proxy_->connect_push_consumer (myself.in (),
-                                                subscriptions);
+  this->supplier_proxy_->connect_push_consumer (myself.in (), subscriptions);
 }
 
 void
@@ -27,11 +26,12 @@ Stock_Consumer::disconnect ()
 void
 Stock_Consumer::push (RtecEventComm::EventSet const &data)
 {
-  for (CORBA::ULong i = 0; i != data.length (); ++i) {
-    RtecEventComm::Event const &e = data[i];
+  for (CORBA::ULong i = 0; i != data.length (); ++i)
+    {
+      RtecEventComm::Event const &e = data[i];
 
-    Quoter::Event const *event {};
-    if ((e.data.any_value >>= event) == 0)
+      Quoter::Event const *event {};
+      if ((e.data.any_value >>= event) == 0)
       {
         continue; // Invalid event
       }

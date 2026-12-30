@@ -49,7 +49,7 @@ test (void *args)
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) = trying timed acquire on ")
-                  ACE_TEXT ("iteration %d\n"),
+                  ACE_TEXT ("iteration %B\n"),
                   i));
 
       ACE_Time_Value const delta (1, 0);  // One second timeout
@@ -97,12 +97,12 @@ test (void *args)
       // Now try the standard mutex.
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) = trying to acquire on iteration %d\n"),
+                  ACE_TEXT ("(%P|%t) = trying to acquire on iteration %B\n"),
                   i));
       result = mutex->acquire ();
       ACE_TEST_ASSERT (result == 0);
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) = acquired on iteration %d\n"),
+                  ACE_TEXT ("(%P|%t) = acquired on iteration %B\n"),
                   i));
 
       // Sleep for a random amount of time between 0 and 2 seconds.
@@ -113,7 +113,7 @@ test (void *args)
       result = mutex->release ();
       ACE_TEST_ASSERT (result == 0);
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) = released on iteration %d\n"),
+                  ACE_TEXT ("(%P|%t) = released on iteration %B\n"),
                   i));
 
       // FUZZ: disable check_for_ACE_Guard
@@ -122,7 +122,7 @@ test (void *args)
       // destruction.
       {
         // Construct an ACE_Guard to implicitly acquire the mutex.
-        ACE_Guard<ACE_TEST_MUTEX> guard (*mutex);
+        ACE_Guard<ACE_TEST_MUTEX> const guard (*mutex);
         ACE_TEST_ASSERT (guard.locked () != 0);
 
         // Perform some operation which might exit the current scope

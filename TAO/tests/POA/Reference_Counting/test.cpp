@@ -74,7 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           ACE_DEBUG ((LM_DEBUG, "Before id_to_servant:  %d\n", refCountBeforeIdToServant));
 
-          PortableServer::ServantBase_var srv = poa->id_to_servant (oid.in());
+          PortableServer::ServantBase_var srv = poa->id_to_servant (oid.in ());
 
           CORBA::ULong refCountAfterIdToServant =
             srv->_refcount_value ();

@@ -73,7 +73,7 @@ write_ior_to_file (CORBA::ORB_ptr orb,
       ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
 
     if (!output_file)
-      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", filename), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), filename), -1);
 
     ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
   }
@@ -103,14 +103,11 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
 
   // Priority Model policy.
   policies[2] =
-    rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED,
-                                          0);
+    rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED, 0);
 
   // Create the POA under the RootPOA.
-  PortableServer::POA_var poa =
-    root_poa->create_POA (poa_name,
-                          poa_manager,
-                          policies);
+  PortableServer::POA_var const poa =
+    root_poa->create_POA (poa_name, poa_manager, policies);
 
   // Creation of POAs is over. Destroy the Policy objects.
   for (CORBA::ULong i = 0;
@@ -121,9 +118,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
     }
 
   test_i *servant =
-    new test_i (orb,
-                poa.in (),
-                options.nap_time);
+    new test_i (orb, poa.in (), options.nap_time);
 
   PortableServer::ServantBase_var safe_servant (servant);
   ACE_UNUSED_ARG (safe_servant);
@@ -142,8 +137,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb, Server_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Server_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -157,7 +151,8 @@ private:
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb, Server_Options const &options)
+            CORBA::ORB_ptr orb,
+            Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
@@ -171,10 +166,10 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
+      PortableServer::POA_var const root_poa =
         PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var poa_manager =
+      PortableServer::POAManager_var const poa_manager =
         root_poa->the_POAManager ();
 
       object =
@@ -220,7 +215,7 @@ Task::svc ()
                                    max_buffered_requests,
                                    max_request_buffer_size);
 
-      CORBA::Policy_var threadpool_policy_1 =
+      CORBA::Policy_var const threadpool_policy_1 =
         rt_orb->create_threadpool_policy (threadpool_id_1);
 
       CORBA::Boolean allow_borrowing = false;
@@ -238,7 +233,7 @@ Task::svc ()
                                               max_buffered_requests,
                                               max_request_buffer_size);
 
-      CORBA::Policy_var threadpool_policy_2 =
+      CORBA::Policy_var const threadpool_policy_2 =
         rt_orb->create_threadpool_policy (threadpool_id_2);
 
       result =
@@ -302,11 +297,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in (), options);
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
-      long flags =
+      long const flags =
         THR_NEW_LWP |
         THR_JOINABLE |
         orb->orb_core ()->orb_params ()->thread_creation_flags ();
@@ -319,7 +313,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (errno == EPERM)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot create thread with scheduling policy %s\n"
+                                 "Cannot create thread with scheduling policy %C\n"
                                  "because the user does not have the appropriate privileges, terminating program....\n"
                                  "Check svc.conf options and/or run as root\n",
                                  sched_policy_name (orb->orb_core ()->orb_params ()->ace_sched_policy ())),

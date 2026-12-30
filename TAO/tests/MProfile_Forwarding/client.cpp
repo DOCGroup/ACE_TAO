@@ -34,7 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 }
 
 void
-run_test (Simple_Server_ptr server);
+run_test (Simple_Server_ptr const server);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -77,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void run_test (Simple_Server_ptr server)
+void run_test (Simple_Server_ptr const server)
 {
   for (int loop {}; loop < 10; loop++)
     {

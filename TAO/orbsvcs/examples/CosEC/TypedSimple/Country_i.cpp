@@ -16,7 +16,7 @@ void Country_i::update_population (char const * country,
 
 {
   //Add your implementation here
-  ACE_DEBUG ((LM_DEBUG, "Country %s has population %d\n",
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Country %C has population %d\n"),
               country, population));
 }
 
@@ -24,11 +24,11 @@ CORBA::Object_ptr
 Country_i::get_typed_consumer ()
 {
   //Add your implementation here
-  ACE_DEBUG ((LM_DEBUG, "Country_i::get_typed_consumer called...\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Country_i::get_typed_consumer called...\n")));
 
   Country_var const ret = this->_this ();
 
-  ACE_DEBUG ((LM_DEBUG, "...returning CORBA::Object_ptr for Country_i\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("...returning CORBA::Object_ptr for Country_i\n")));
 
   return Country::_duplicate (ret.in ());
 }
@@ -42,7 +42,7 @@ void
 Country_i::disconnect_push_consumer ()
 {
   //Add your implementation here
-  ACE_DEBUG ((LM_DEBUG, "Country_i::disconnect_push_consumer called...\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Country_i::disconnect_push_consumer called...\n")));
 
   // Deactivate the impl
   PortableServer::POA_var const t_poa = this->_default_POA ();

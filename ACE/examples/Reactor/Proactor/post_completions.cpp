@@ -87,7 +87,7 @@ public:
 
       // Print the completion details.
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) Completion sequence number %d, success : %d, error : %d, signal_number : %d, %u more to go\n",
+                  "(%t) Completion sequence number %B, success : %d, error : %d, signal_number : %d, %B more to go\n",
                   this->sequence_number_,
                   this->success_,
                   this->error_,
@@ -277,7 +277,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (size_t (0) != to_go)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Fail! Expected all completions to finish but %u to go\n",
+                  "Fail! Expected all completions to finish but %B to go\n",
                   to_go));
       status = 1;
     }

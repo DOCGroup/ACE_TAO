@@ -28,7 +28,7 @@ class Timer_imp
   void stop ();
 
   /// Returns time since timer started
-  CORBA::Float  elapsed_time ();
+  CORBA::Float elapsed_time () const;
 
  private:
   /// Static member function used for TimeOut callback.

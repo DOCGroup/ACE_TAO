@@ -437,7 +437,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
               (after - before).msec () > max_request_time)
             {
               ACE_DEBUG ((LM_DEBUG,
-                          "note: test() took %d ms, max is %d ms\n",
+                          "note: test() took %Lu ms, max is %u ms\n",
                           (after - before).msec (), max_request_time));
             }
 
@@ -528,7 +528,8 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
               if (ms > TIME_THRESHOLD)
                 {
                   ACE_DEBUG ((LM_DEBUG,
-                              "note: Buffered request took %dms\n", ms));
+                              "note: Buffered request took %Ldms\n",
+                              ms));
                 }
 
               ms = num_requests_sent * request_interval;
@@ -539,7 +540,8 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
             {
               ACE_DEBUG ((LM_DEBUG,
                           "note: Timeout expected in %d ms, "
-                          "but took %d ms\n", connect_timeout, ms));
+                          "but took %Ld ms\n", connect_timeout,
+                          ms));
             }
 
           return 0;
@@ -567,7 +569,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
               if (ms > TIME_THRESHOLD)
                 {
                   ACE_DEBUG ((LM_DEBUG,
-                              "note: Buffered request took %d ms\n",
+                              "note: Buffered request took %Ld ms\n",
                               ms));
                 }
 
@@ -579,7 +581,8 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
             {
               ACE_DEBUG ((LM_DEBUG,
                           "note: Timeout expected in %d ms, "
-                          "but took %d ms\n", connect_timeout, ms));
+                          "but took %Ld ms\n", connect_timeout,
+                          ms));
             }
 
           return 0;
@@ -589,9 +592,9 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
           ACE_ERROR_RETURN ((LM_ERROR, "Error: Unexpected\n"), 1);
         }
     }
-  catch (Exception &ex)
+  catch (Exception const &ex)
     {
-      ACE_ERROR ((LM_ERROR, "client: %s\n\nLast operation took %d ms.\n",
+      ACE_ERROR ((LM_ERROR, "client: %s\n\nLast operation took %Lu ms.\n",
                   ex._name(),
                   (ACE_High_Res_Timer::gettimeofday_hr () - before).msec ()));
     }

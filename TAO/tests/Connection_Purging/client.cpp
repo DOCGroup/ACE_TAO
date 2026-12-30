@@ -43,9 +43,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      int done {};
+      bool done {};
       test_var holder {};
-      for(int i = 0; !done; ++i)
+      for (int i = 0; !done; ++i)
         {
           ACE_TCHAR number[64] {};
           ACE_TString iorfile (ior);
@@ -90,7 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           else
             {
-              done = 1;
+              done = true;
             }
         }
 

@@ -33,7 +33,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class ServerImpl : public POA_MasterClient::Server
 {
 public:
-  ServerImpl (CORBA::ORB_ptr orb) : orb_ (CORBA::ORB::_duplicate (orb)) {}
+  explicit ServerImpl (CORBA::ORB_ptr orb)
+    : orb_ (CORBA::ORB::_duplicate (orb))
+  {
+  }
   ServerImpl (ServerImpl const &) = delete;
   ServerImpl (ServerImpl &&) = delete;
   ServerImpl &operator= (ServerImpl const &) = delete;
@@ -46,7 +49,7 @@ public:
     this->orb_->shutdown (false);
   }
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 int

@@ -189,13 +189,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                    "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Cannot open output file %s\n",
+                           ACE_TEXT ("Cannot open output file %s\n"),
                            output_file_name),
                           -1);
 
       else
         ACE_DEBUG ((LM_DEBUG,
-                    "File Opened Successfully\n"));
+                  "File Opened Successfully\n"));
 
       Receiver receiver;
       result =

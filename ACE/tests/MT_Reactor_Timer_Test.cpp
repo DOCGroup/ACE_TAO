@@ -127,7 +127,7 @@ Time_Handler::handle_timeout (ACE_Time_Value const &tv,
   ACE_GUARD_RETURN (ACE_Thread_Mutex, id_lock, this->lock_, 0);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("%T (%t): Timer #%d (id #%d) expired\n"),
+              ACE_TEXT ("%T (%t): Timer #%Ld (id #%Ld) expired\n"),
               time_tag,
               this->timer_id_[time_tag]));
 
@@ -246,7 +246,7 @@ Dispatch_Count_Handler::handle_timeout (ACE_Time_Value const &tv,
   // This case just tests to make sure the Reactor is counting timer
   // expiration correctly.
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("%T (%t): expiration %d\n"),
+              ACE_TEXT ("%T (%t): expiration %Ld\n"),
               value));
   return 0;
 }
@@ -297,16 +297,18 @@ run_main (int, ACE_TCHAR *[])
   Dispatch_Count_Handler callback;
 
   for (int i = ACE_MAX_TIMERS; i > 0; --i)
-    // Schedule a timeout to expire immediately.
-    if (r->schedule_timer (std::addressof (callback),
-                           reinterpret_cast <void const *> (static_cast <size_t> (i)),
-                           ACE_Time_Value (0)) == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("schedule_timer")),
-                          1);
-      }
+    {
+      // Schedule a timeout to expire immediately.
+      if (r->schedule_timer (std::addressof (callback),
+                             reinterpret_cast <void const *> (static_cast <size_t> (i)),
+                             ACE_Time_Value (0)) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("schedule_timer")),
+                            1);
+        }
+    }
 
   ACE_Time_Value no_waiting (0);
   size_t events {};
@@ -333,7 +335,7 @@ run_main (int, ACE_TCHAR *[])
   if (events < ACE_MAX_TIMERS + 2)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("expected %d events, got %d instead\n"),
+                  ACE_TEXT ("expected %B events, got %B instead\n"),
                   ACE_MAX_TIMERS + 2,
                   events));
     }
@@ -365,7 +367,7 @@ run_main (int, ACE_TCHAR *[])
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%p, errno is %d\n"),
-                  "wait ()",
+                  ACE_TEXT ("wait ()"),
                   ACE_ERRNO_GET));
       ACE_TEST_ASSERT (status != -1);
     }

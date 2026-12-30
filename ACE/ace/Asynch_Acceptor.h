@@ -170,7 +170,7 @@ public:
    * @c open() method's @a reissue_accept argument. That value can also
    * be changed using the @c reissue_accept() method.
    */
-  virtual int should_reissue_accept ();
+  virtual bool should_reissue_accept ();
 
   /// @name Low-level acceptor options
   /// @{
@@ -191,11 +191,11 @@ public:
 
   /// Get flag that indicates if a new accept should be reissued when a accept
   /// completes.
-  virtual int reissue_accept () const;
+  virtual bool reissue_accept () const;
 
   /// Set flag that indicates if a new accept should be reissued when a accept
   /// completes.
-  virtual void reissue_accept (int new_value);
+  virtual void reissue_accept (bool new_value);
 
   /// Get bytes to be read with the @c accept call.
   virtual size_t bytes_to_read () const;

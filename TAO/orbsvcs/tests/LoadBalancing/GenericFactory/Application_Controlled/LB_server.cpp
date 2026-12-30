@@ -17,7 +17,7 @@ LB_server::destroy ()
     {
       this->lm_->delete_object (this->fcid_.in ());
 
-      this->root_poa_->destroy (1, 1);
+      this->root_poa_->destroy (true, true);
 
       this->orb_->destroy ();
     }
@@ -31,25 +31,25 @@ LB_server::destroy ()
 }
 
 CORBA::ORB_ptr
-LB_server::orb ()
+LB_server::orb () const
 {
   return this->orb_.in ();
 }
 
 CORBA::Object_ptr
-LB_server::object_group ()
+LB_server::object_group () const
 {
   return this->object_group_.in ();
 }
 
 CosLoadBalancing::LoadManager_ptr
-LB_server::load_manager ()
+LB_server::load_manager () const
 {
   return this->lm_.in ();
 }
 
 int
-LB_server::write_ior_to_file (char const *ior)
+LB_server::write_ior_to_file (char const *ior) const
 {
   {
     std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (

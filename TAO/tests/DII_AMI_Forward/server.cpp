@@ -82,16 +82,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Forward_Test_i *server_impl = new Forward_Test_i (orb.in());
       servant = server_impl;
       Forward::Test_var const server = server_impl->_this ();
-
-      CORBA::String_var iorstr =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const iorstr = orb->object_to_string (server.in ());
 
       {
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (options.ior_filename, "w"), &ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", options.ior_filename), 1);
-        ACE_OS::fprintf (output_file.get (), "%s", iorstr.in());
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s\n"),
+                             options.ior_filename), 1);
+        ACE_OS::fprintf (output_file.get (), "%s", iorstr.in ());
       }
 
       poa_manager->activate ();

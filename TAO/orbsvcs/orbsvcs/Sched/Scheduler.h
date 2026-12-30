@@ -92,7 +92,7 @@ public:
 
   // = Utility function for outputting the textual representation of a
   //   status_t value to a FILE.
-  static void output (FILE *, status_t const);
+  static void output (FILE *, status_t);
 
   /// Initialize the scheduler.
   /**

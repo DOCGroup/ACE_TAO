@@ -6,20 +6,19 @@
 static ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 // Server IOR.
 
-static int shutdown_server {};
+static bool shutdown_server {};
 // Flag to tell server to shutdown.
 
 static CORBA::UShort call_count = 2;
 // # of nested calls to be made.
 
-static int quiet {};
+static bool quiet {};
 // The test is quiet...
 
 class Client_Task
 {
 public:
-  Client_Task (client_ptr c,
-               server_ptr s);
+  Client_Task (client_ptr const c, server_ptr const s);
   Client_Task (Client_Task const &) = delete;
   Client_Task (Client_Task &&) = delete;
   Client_Task &operator= (Client_Task const &) = delete;
@@ -33,8 +32,8 @@ private:
   server_var server_ {};
 };
 
-Client_Task::Client_Task (client_ptr c,
-                          server_ptr s)
+Client_Task::Client_Task (client_ptr const c,
+                          server_ptr const s)
   : client_ (client::_duplicate (c)),
     server_ (server::_duplicate (s))
 {
@@ -75,11 +74,11 @@ parse_args (int argc,
     switch (c)
       {
       case 'q':
-        quiet = 1;
+        quiet = true;
         break;
 
       case 'x':
-        shutdown_server = 1;
+        shutdown_server = true;
         break;
 
       case 'n':

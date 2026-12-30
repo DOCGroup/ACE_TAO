@@ -81,15 +81,15 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
       ACE_TCHAR const *service_name = ACE_TEXT ("CosEventService");
       ACE_TCHAR const *ior_file {};
       ACE_TCHAR const *pid_file {};
-      this->bind_to_naming_service_ = 1;
+      this->bind_to_naming_service_ = true;
       bool use_rebind {};
-      int disconnect_callbacks {};
+      bool disconnect_callbacks {};
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
       // Flag to create a typed event channel
       bool typed_ec {};
       // Flag to destroy the event channel on shutdown
-      int destroy {};
+      bool destroy {};
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
       while ((opt = get_opt ()) != EOF)
@@ -109,7 +109,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
               break;
 
             case 'x':
-              this->bind_to_naming_service_ = 0;
+              this->bind_to_naming_service_ = false;
               break;
 
             case 'r':
@@ -117,7 +117,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
               break;
 
             case 'b':
-              disconnect_callbacks = 1;
+              disconnect_callbacks = true;
               break;
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
@@ -126,7 +126,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
               break;
 
             case 'd':
-              destroy = 1;
+              destroy = true;
               break;
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
@@ -189,8 +189,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 
       this->ec_impl_->activate ();
 
-      CosEventChannelAdmin::EventChannel_var const event_channel =
-        this->ec_impl_->_this ();
+      CosEventChannelAdmin::EventChannel_var const event_channel = this->ec_impl_->_this ();
 
       if (ior_file != nullptr)
         {
@@ -219,8 +218,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 
       if (this->bind_to_naming_service_)
         {
-          CORBA::Object_var const obj =
-            orb->resolve_initial_references ("NameService");
+          CORBA::Object_var const obj = orb->resolve_initial_references ("NameService");
 
           this->naming_context_ =
             CosNaming::NamingContext::_narrow (obj.in ());
@@ -297,7 +295,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
                                                                              interface_repository.in ());
           if (destroy == 1)
             {
-              this->typed_attributes_->destroy_on_shutdown = 1;
+              this->typed_attributes_->destroy_on_shutdown = true;
             }
 
           this->typed_attributes_->disconnect_callbacks = disconnect_callbacks;
@@ -341,8 +339,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
             {
               CORBA::Object_var const obj = orb->resolve_initial_references ("NameService");
 
-              this->naming_context_ =
-                CosNaming::NamingContext::_narrow (obj.in ());
+              this->naming_context_ = CosNaming::NamingContext::_narrow (obj.in ());
 
               this->channel_name_.length (1);
               this->channel_name_[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(service_name));

@@ -13,7 +13,7 @@
 class ACE_Service_Gestalt_Test : public ACE_Service_Gestalt
 {
  public:
-  ACE_Service_Gestalt_Test (size_t n)
+  explicit ACE_Service_Gestalt_Test (size_t n)
     : ACE_Service_Gestalt (n)
     , teardown_ (false)
     {
@@ -63,7 +63,7 @@ class ACE_Service_Gestalt_Test : public ACE_Service_Gestalt
   }
 
 private:
-  bool teardown_;
+  bool const teardown_;
 };
 
 #endif /* SERVICE_CONFIGURATION_PER_ORB_H */

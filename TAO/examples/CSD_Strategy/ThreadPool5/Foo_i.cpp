@@ -80,7 +80,7 @@ void
 Foo_i::test_unbounded_string_arg (char const * message)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_unbounded_string_arg ")
-                       ACE_TEXT("got unbounded string %s\n"),
+                       ACE_TEXT("got unbounded string %C\n"),
                        message));
 }
 
@@ -88,7 +88,7 @@ void
 Foo_i::test_bounded_string_arg (char const * message)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_bounded_string_arg ")
-                       ACE_TEXT("got bounded string %s\n"),
+                       ACE_TEXT("got bounded string %C\n"),
                        message));
 }
 
@@ -139,11 +139,11 @@ void
 Foo_i::test_var_array_arg (::Var_Array const messages)
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_var_array_arg ")
-                       ACE_TEXT(" %s\n"), messages[0].in ()));
+                       ACE_TEXT(" %C\n"), messages[0].in ()));
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_var_array_arg ")
-                       ACE_TEXT(" %s\n"), messages[1].in ()));
+                       ACE_TEXT(" %C\n"), messages[1].in ()));
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_var_array_arg ")
-                       ACE_TEXT(" %s\n"), messages[2].in ()));
+                       ACE_TEXT(" %C\n"), messages[2].in ()));
 }
 
 void
@@ -187,13 +187,13 @@ Foo_i::done()
 }
 
 void
-Foo_i::active (bool flag)
+Foo_i::active (bool const flag)
 {
   active_ = flag;
 }
 
 bool
-Foo_i::active ()
+Foo_i::active () const
 {
   return active_.value ();
 }

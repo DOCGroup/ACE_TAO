@@ -97,7 +97,7 @@ public:
     supplier_ = CosEventChannelAdmin::ProxyPushSupplier::_unchecked_narrow(obj.in());
 
     id_ = poa->activate_object(this);
-    obj = poa->id_to_reference(id_.in());
+    obj = poa->id_to_reference(id_.in ());
     CosEventComm::PushConsumer_var const consumer = CosEventComm::PushConsumer::_narrow(obj.in());
 
     supplier_->connect_push_consumer (consumer.in ());
@@ -142,7 +142,7 @@ public:
         connected_ = false;
         poa_->deactivate_object (id_.in ());
         supplier_->disconnect_push_supplier ();
-        orb_->shutdown(0);
+        orb_->shutdown(false);
         std::cout << "Consumer disconnected." << std::endl;
       }
     } catch (CORBA::Exception const & e) {
@@ -181,7 +181,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
     notify_ior += ACE_TEXT_ALWAYS_CHAR (port);
     notify_ior += "/NotifyEventChannelFactory";
 
-    obj = orb->string_to_object(notify_ior.c_str());
+    obj = orb->string_to_object(notify_ior.c_str ());
     CosNotifyChannelAdmin::EventChannelFactory_var ecf
       = CosNotifyChannelAdmin::EventChannelFactory::_unchecked_narrow(obj.in());
 
@@ -197,7 +197,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
       orb->run(tvMaxRunTime);
     }
 
-    poa->destroy(1, 1);
+    poa->destroy(true, true);
     orb->destroy ();
 
     return 0;

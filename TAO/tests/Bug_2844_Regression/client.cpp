@@ -16,22 +16,24 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'k':
-        ior = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+        case 'k':
+          ior = get_opts.opt_arg ();
+          break;
 
-      case '?':
-      case 'h':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        case 'h':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-k <ior> "
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
 
   // Successful command line parsing.
   return 0;
@@ -48,8 +50,7 @@ perform_invocation (Test::Hello_ptr hello,
   // TypeCode state is managed correctly.
   for (unsigned int n {}; n < 2; ++n)
     {
-      CORBA::Any_var my_any =
-        hello->get_any (the_any);
+      CORBA::Any_var my_any = hello->get_any (the_any);
 
       T const *my_foo {};
       if (!(my_any.in () >>= my_foo))
@@ -130,7 +131,7 @@ struct Caller : public std::function<void(T)>
       }
   }
 
-  CORBA::ORB_var orb;
+  CORBA::ORB_var orb {};
   Test::Hello_var hello;
   bool success;
 };

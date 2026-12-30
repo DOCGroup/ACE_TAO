@@ -416,13 +416,13 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::dump () const
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_Timer_Hash_T::dump");
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntable_size_ = %d"), this->table_size_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntable_size_ = %B"), this->table_size_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nearliest_position_ = %d"), this->earliest_position_));
 
   for (size_t i {}; i < this->table_size_; ++i)
     if (!this->table_[i]->is_empty ())
       {
-        ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nBucket %d contains nodes"), i));
+        ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nBucket %B contains nodes"), i));
       }
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
@@ -677,12 +677,12 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (TYPE con
       for (iter.first ();
            !iter.isdone ();
            iter.next ())
-        if (iter.item ()->get_type () == type)
-          {
-            timer_ids[pos++] =
-              reinterpret_cast<Hash_Token<TYPE> *> (
-                const_cast<void *> (iter.item ()->get_act ()));
-          }
+        {
+          if (iter.item ()->get_type () == type)
+            {
+              timer_ids[pos++] = reinterpret_cast<Hash_Token<TYPE> *> (const_cast<void *> (iter.item ()->get_act ()));
+            }
+        }
     }
 
   if (pos > this->size_)
@@ -714,10 +714,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (TYPE con
   int cookie {};
 
   // cancel_type() called once per <type>.
-  this->upcall_functor ().cancel_type (*this,
-                                       type,
-                                       dont_call,
-                                       cookie);
+  this->upcall_functor ().cancel_type (*this, type, dont_call, cookie);
 
   for (i = 0;
        i < pos;

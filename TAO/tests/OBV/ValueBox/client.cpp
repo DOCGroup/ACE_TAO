@@ -343,8 +343,7 @@ int test_basic_invocations (Test * test_object)
         p2->_value(93);
 
         long lresult =
-          test_object->basic_op3(p1->_boxed_in(), p2->_boxed_inout(),
-                                 p3->_boxed_out());
+          test_object->basic_op3(p1->_boxed_in(), p2->_boxed_inout(), p3->_boxed_out());
 
         OBV_VERITY (p2->_value () == (93*3));
         OBV_VERITY (p3->_value () == (93*5));
@@ -362,17 +361,17 @@ int test_basic_invocations (Test * test_object)
       fail = 1;
     }
   if (p1)
-    {
-      p1->_remove_ref ();
-    }
+  {
+    p1->_remove_ref ();
+  }
   if (p2)
-    {
-      p2->_remove_ref ();
-    }
+  {
+    p2->_remove_ref ();
+  }
   if (p3)
-    {
-      p3->_remove_ref ();
-    }
+  {
+    p3->_remove_ref ();
+  }
 
   if (mp1)
   {
@@ -467,9 +466,7 @@ int test_boxed_string()
                   1);
   ACE_OS::memcpy(carray3, string1, ACE_OS::strlen(string1));
   VBstring *vbstring4 {};
-  ACE_NEW_RETURN (vbstring4,
-                  VBstring(carray3),
-                  1);
+  ACE_NEW_RETURN (vbstring4, VBstring(carray3), 1);
   OBV_VERITY ((*vbstring4)[0] == 'F');
   vbstring4->_remove_ref ();
 
@@ -542,17 +539,17 @@ int test_boxed_string_invocations (Test * test_object)
       fail = 1;
     }
   if (p1)
-    {
-      p1->_remove_ref ();
-    }
+  {
+    p1->_remove_ref ();
+  }
   if (p2)
-    {
-      p2->_remove_ref ();
-    }
+  {
+    p2->_remove_ref ();
+  }
   if (p3)
-    {
-      p3->_remove_ref ();
-    }
+  {
+    p3->_remove_ref ();
+  }
 
   return fail;
 }
@@ -588,22 +585,16 @@ int test_boxed_sequence ()
 
       // Create a sequence
       TDseqlong *temp2 {};
-      ACE_NEW_RETURN (temp2,
-                      TDseqlong(10, 3, longarray, 1),
-                      1);
+      ACE_NEW_RETURN (temp2, TDseqlong (10, 3, longarray, true), 1);
       TDseqlong_var seqlong1 (temp2);
       OBV_VERITY (seqlong1[0] == 101 && seqlong1[2] == 303);
 
       VBseqlong *vbseqlong3 {};
-      ACE_NEW_RETURN (vbseqlong3,
-                      VBseqlong(seqlong1.in()),
-                      1);
+      ACE_NEW_RETURN (vbseqlong3, VBseqlong(seqlong1.in()), 1);
 
       // Test sequence ctor.
       VBseqlong *vbseqlong4 {};
-      ACE_NEW_RETURN (vbseqlong4,
-                      VBseqlong(10, 3, longarray, 0),
-                      1);
+      ACE_NEW_RETURN (vbseqlong4, VBseqlong (10, 3, longarray, false), 1);
 
       // Test assignment and subscript operators
       vbseqlong2 = vbseqlong3;
@@ -723,17 +714,17 @@ int test_boxed_sequence_invocations (Test * test_object)
     }
 
   if (p1)
-    {
-      p1->_remove_ref ();
-    }
+  {
+    p1->_remove_ref ();
+  }
   if (p2)
-    {
-      p2->_remove_ref ();
-    }
+  {
+    p2->_remove_ref ();
+  }
   if (p3)
-    {
-      p3->_remove_ref ();
-    }
+  {
+    p3->_remove_ref ();
+  }
 
   return fail;
 }
@@ -756,15 +747,11 @@ int test_boxed_struct ()
 
   // Test the VBfixed_struct1 constructor
   VBfixed_struct1 *valuebox1 {};
-  ACE_NEW_RETURN (valuebox1,
-                  VBfixed_struct1 (*fixed_struct_a),
-                  1);
+  ACE_NEW_RETURN (valuebox1, VBfixed_struct1 (*fixed_struct_a), 1);
 
   // Test boxed copy ctor.
   VBfixed_struct1 *valuebox2_ptr {};
-  ACE_NEW_RETURN (valuebox2_ptr,
-                  VBfixed_struct1 (*valuebox1),
-                  1);
+  ACE_NEW_RETURN (valuebox2_ptr, VBfixed_struct1 (*valuebox1), 1);
   VBfixed_struct1_var valuebox2 = valuebox2_ptr;
 
   OBV_VERITY (valuebox1->l () == valuebox2->l ());
@@ -791,9 +778,7 @@ int test_boxed_struct ()
 
   // Make another VBfixed_struct1
   VBfixed_struct1 *valuebox3 {};
-  ACE_NEW_RETURN (valuebox3,
-                  VBfixed_struct1 (),
-                  1);
+  ACE_NEW_RETURN (valuebox3, VBfixed_struct1 (), 1);
 
   // Test assignment operator
   *valuebox3 = *fixed_struct_b;
@@ -1462,7 +1447,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (test_object.in ()))
       {
         ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Nil Test reference <%s>\n",
+                           ACE_TEXT ("Nil Test reference <%s>\n"),
                            options.ior),
                           1);
       }

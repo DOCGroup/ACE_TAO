@@ -181,7 +181,7 @@ private:
   ACE_TCHAR client_id_[ACE_MAXCLIENTIDLEN] {};
 
   /// Sleep hook.
-  void (*sleep_hook_)(void *);
+  void (*sleep_hook_)(void *) {};
 };
 
 // b..

@@ -77,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_ERROR ((LM_ERROR,
                           "The test_raise call didn't raise\n"));
             }
-          catch (Simple_Server::Failure &fail)
+          catch (Simple_Server::Failure const &fail)
             {
               ACE_UNUSED_ARG (fail);
               // Do nothing, this is the normal behavior...

@@ -20,7 +20,7 @@ public:
 
   char *create_and_activate_server () const;
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif // test_i_h

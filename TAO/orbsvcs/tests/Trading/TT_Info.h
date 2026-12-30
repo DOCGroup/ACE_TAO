@@ -189,11 +189,11 @@ class TAO_TTest_Export TT_Parse_Args
 
   ~TT_Parse_Args ();
 
-  int federated () const;
+  bool federated () const;
   // True if the test should test the federated features of the trading
   // service.
 
-  int quiet () const;
+  bool quiet () const;
   // True if the tests should supress all but the most essential output.
 
   /// Explicit IOR supplied by the user, or null if none was supplied.

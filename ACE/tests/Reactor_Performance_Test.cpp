@@ -211,9 +211,9 @@ client (void *arg)
 
   // Connection all <opt_nconnections> svc_handlers
   int const result = connector.connect_n (opt_nconnections,
-                                          writers.get (),
-                                          addresses.get (),
-                                          failed_svc_handlers.get ());
+                                    writers.get (),
+                                    addresses.get (),
+                                    failed_svc_handlers.get ());
   if (result == -1)
     {
       // Print out the connections that failed...
@@ -222,9 +222,9 @@ client (void *arg)
           {
             ACE_INET_Addr failed_addr = addresses.get()[i];
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%t) connection failed to %s, %d\n"),
-                        failed_addr.get_host_name (),
-                        failed_addr.get_port_number ()));
+                          ACE_TEXT ("(%t) connection failed to %C, %d\n"),
+                          failed_addr.get_host_name (),
+                          failed_addr.get_port_number ()));
           }
       return ACE_THR_FUNC_RETURN_NULL;
     }
@@ -325,9 +325,10 @@ run_main (int argc, ACE_TCHAR *argv[])
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("dswc:l:"), 1);
   for (int c; (c = getopt ()) != -1; )
-  //FUZZ: enble check_for_lack_ACE_OS
-    switch (c)
-      {
+    {
+      //FUZZ: enble check_for_lack_ACE_OS
+      switch (c)
+        {
       case 's':
         opt_select_reactor = 1;
         break;
@@ -343,7 +344,8 @@ run_main (int argc, ACE_TCHAR *argv[])
       case 'd':
         opt_debug = 1;
         break;
-      }
+        }
+    }
 
   // Sets up the correct reactor (based on platform and options).
   create_reactor ();

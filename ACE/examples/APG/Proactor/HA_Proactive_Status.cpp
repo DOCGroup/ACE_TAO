@@ -132,7 +132,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                               nullptr, // proactor
                               1))    // validate_new_connection
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("acceptor open")), 1);
+                         ACE_TEXT ("acceptor open")), 1);
   // Listing 5
 
 #if 0

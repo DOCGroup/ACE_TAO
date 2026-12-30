@@ -24,8 +24,8 @@ public:
   int svc () override;
 
 private:
-  Callback_var cbobj_;
-  CORBA::ORB_var orb_;
+  Callback_var cbobj_ {};
+  CORBA::ORB_var orb_ {};
   TAO_SYNCH_MUTEX lock_;
   ACE_Condition<TAO_SYNCH_MUTEX> cond_;
   bool going_ {};
@@ -58,7 +58,7 @@ public:
 
 private:
   /// The orb
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 /**
@@ -90,7 +90,7 @@ public:
 
 private:
   /// The ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Callback Object
   Caller *caller_ {};

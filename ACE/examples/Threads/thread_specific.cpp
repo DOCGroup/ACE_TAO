@@ -25,7 +25,7 @@ extern "C" void
 cleanup (void *ptr)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) in cleanup, ptr = %x\n",
+              "(%t) in cleanup, ptr = %@\n",
               ptr));
 
   delete reinterpret_cast<char *> (ptr);
@@ -76,9 +76,9 @@ worker (void *c)
                       ACE_THR_FUNC_RETURN_NULL);
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) in worker 1, key = %d, ip = %x\n",
+                  "(%t) in worker 1, key = %d, ip = %@\n",
                   key,
-                  ip));
+                  static_cast<void *> (ip)));
 
       {
         // tmp is workaround for gcc strict aliasing warning.
@@ -151,9 +151,9 @@ worker (void *c)
                       ACE_THR_FUNC_RETURN_NULL);
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) in worker 2, key = %d, ip = %x\n",
+                  "(%t) in worker 2, key = %d, ip = %@\n",
                   key,
-                  ip));
+                  static_cast<void *> (ip)));
 
       {
         // Tmp is workaround for GCC strict aliasing warning.

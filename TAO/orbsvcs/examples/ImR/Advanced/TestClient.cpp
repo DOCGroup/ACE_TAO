@@ -83,16 +83,15 @@ int TestClient::parseCommands (int argc, ACE_TCHAR *argv[])
     case '?':
     default:
       ACE_ERROR_RETURN ((LM_ERROR,
-        "usage:  %s\n"
-        "\t-s <startup pause in milliseconds>\n"
-        "\t-t <number of threads>\n"
-        "\t-i <number of iterations per thread>\n"
-        "\t-r <r><number of requests per string_to_object>\n"
-        "\t-x shutdown server orb at end of a string_to_object\n"
-        "\t-e <h><n> 'catch holding or no profile exceptions'\n"
-        "\n",
-        argv[0]),
-        -1);
+                         ACE_TEXT ("usage:  %s\n")
+                         ACE_TEXT ("\t-s <startup pause in milliseconds>\n")
+                         ACE_TEXT ("\t-t <number of threads>\n")
+                         ACE_TEXT ("\t-i <number of iterations per thread>\n")
+                         ACE_TEXT ("\t-r <r><number of requests per string_to_object>\n")
+                         ACE_TEXT ("\t-x shutdown server orb at end of a string_to_object\n")
+                         ACE_TEXT ("\t-e <h><n> 'catch holding or no profile exceptions'\n\n"),
+                         argv[0]),
+                        -1);
     }
   }
   return 0;
@@ -116,32 +115,32 @@ void TestClient::pause (int milliseconds)
 
 void TestClient::run()
 {
-  ACE_DEBUG((LM_DEBUG, "Starting Client.\n"));
+  ACE_DEBUG((LM_DEBUG, ACE_TEXT ("Starting Client.\n")));
   pause(startupPause_);
-  ACE_DEBUG((LM_DEBUG, "* Client started.\n"));
+  ACE_DEBUG((LM_DEBUG, ACE_TEXT ("* Client started.\n")));
 
   buildIORList();
 
   if (this->activate(THR_NEW_LWP, threadCount_) == -1)
   {
-    ACE_ERROR((LM_ERROR, "%p\n", "activate failed"));
+    ACE_ERROR((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("activate failed")));
   }
 
   this->wait ();
 
-  ACE_DEBUG((LM_DEBUG, "* Client ended.\n"));
+  ACE_DEBUG((LM_DEBUG, ACE_TEXT ("* Client ended.\n")));
 }
 
 // Read in the stringified object references into an array
 // Warning: The file may contain many separate IORs separated by linefeeds.
 void TestClient::buildIORList()
 {
-  FILE* iorFile = ACE_OS::fopen (iorFile_, "r");
-  if ( iorFile == 0 )
-    ACE_ERROR ((LM_ERROR, "Fail to open %s\n", iorFile_));
+  FILE* ior_file = ACE_OS::fopen (iorFile_, "r");
+  if ( ior_file == 0 )
+    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Fail to open %s\n"), iorFile_));
 
   ACE_TString ior;
-  while (getline(iorFile, ior) != EOF )
+  while (getline(ior_file, ior) != EOF )
   {
     if (ior.length () > 0)
       {
@@ -240,13 +239,13 @@ int TestClient::svc ()
     // Report expected exceptions
     if (holdingCount > 0)
     {
-      ACE_DEBUG((LM_DEBUG,"Client thread %d received %d holding error(s).\n",
+      ACE_DEBUG((LM_DEBUG,ACE_TEXT ("Client thread %d received %d holding error(s).\n"),
                  threadNum, holdingCount));
     }
 
     if (noProfileCount > 0)
     {
-      ACE_DEBUG((LM_DEBUG,"Client thread %d received %d no profile error(s).\n",
+      ACE_DEBUG((LM_DEBUG,ACE_TEXT ("Client thread %d received %d no profile error(s).\n"),
                  threadNum, noProfileCount));
     }
 

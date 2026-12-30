@@ -59,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (CORBA::is_nil (test.in ()))
         {
-          ACE_ERROR_RETURN ((LM_DEBUG, "Nil Test reference <%s>\n", options.ior), 1);
+          ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Nil Test reference <%s>\n"), options.ior), 1);
         }
 
       // Try a few times until we run out of "trys" or we no longer get

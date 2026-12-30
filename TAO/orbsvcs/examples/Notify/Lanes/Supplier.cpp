@@ -30,7 +30,8 @@ TAO_Notify_Lanes_Supplier::run ()
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
-    ACE_DEBUG ((LM_DEBUG, "(%P, %t) Waiting for %d consumers to connect...\n", this->expected_consumer_count_));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P, %t) Waiting for %d consumers to connect...\n"),
+                this->expected_consumer_count_));
 
     // Wait till the consumers are ready to go.
     while (this->consumer_count_ != this->expected_consumer_count_)
@@ -94,7 +95,7 @@ TAO_Notify_Lanes_Supplier::connect ()
   // Obtain the proxy.
   CosNotifyChannelAdmin::ProxyConsumer_var const proxyconsumer =
     this->admin_->obtain_notification_push_consumer (CosNotifyChannelAdmin::STRUCTURED_EVENT
-                                                     , proxy_consumer_id_);
+                                                     , this->proxy_consumer_id_);
 
   ACE_ASSERT (!CORBA::is_nil (proxyconsumer.in ()));
 
@@ -147,7 +148,7 @@ TAO_Notify_Lanes_Supplier::send_event (CosNotification::StructuredEvent const& e
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
-  proxy_consumer_->push_structured_event (event);
+  this->proxy_consumer_->push_structured_event (event);
 }
 
 void

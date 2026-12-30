@@ -1,6 +1,6 @@
 #include "Smart_Proxy_Impl.h"
 
-Smart_Test_Factory::Smart_Test_Factory (int one_shot_factory)
+Smart_Test_Factory::Smart_Test_Factory (bool one_shot_factory)
   : TAO_Test_Default_Proxy_Factory (one_shot_factory)
 {
   ACE_DEBUG ((LM_DEBUG,

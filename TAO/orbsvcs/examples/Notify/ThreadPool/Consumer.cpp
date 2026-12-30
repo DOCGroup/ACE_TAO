@@ -68,13 +68,16 @@ TAO_Notify_ThreadPool_Consumer::connect ()
       qos[0].value <<= tp_params;
 
       // Obtain the proxy. The QoS is applied to the POA in which the Proxy is hosted.
-      proxysupplier = admin_ext->obtain_notification_push_supplier_with_qos (CosNotifyChannelAdmin::STRUCTURED_EVENT
-                                                                                   , proxy_supplier_id_, qos);
+      proxysupplier = admin_ext->obtain_notification_push_supplier_with_qos (
+        CosNotifyChannelAdmin::STRUCTURED_EVENT,
+        this->proxy_supplier_id_,
+        qos);
     }
   else
     {
-      proxysupplier = this->admin_->obtain_notification_push_supplier (CosNotifyChannelAdmin::STRUCTURED_EVENT
-                                                                       , proxy_supplier_id_);
+      proxysupplier = this->admin_->obtain_notification_push_supplier (
+        CosNotifyChannelAdmin::STRUCTURED_EVENT,
+        this->proxy_supplier_id_);
     }
 
   ACE_ASSERT (!CORBA::is_nil (proxysupplier.in ()));
@@ -102,7 +105,8 @@ TAO_Notify_ThreadPool_Consumer::connect ()
 
   this->proxy_supplier_->subscription_change (added, removed);
 
-  ACE_DEBUG ((LM_DEBUG, "(%P,%t) Created Consumer %d with %d threads at the ProxySupplier\n", proxy_supplier_id_,
+  ACE_DEBUG ((LM_DEBUG, "(%P,%t) Created Consumer %d with %d threads at the ProxySupplier\n",
+              this->proxy_supplier_id_,
               this->proxy_supplier_thread_count_));
 }
 
@@ -120,7 +124,8 @@ TAO_Notify_ThreadPool_Consumer::offer_change (CosNotification::EventTypeSeq cons
 }
 
 void
-TAO_Notify_ThreadPool_Consumer::push_structured_event (CosNotification::StructuredEvent const& /*notification*/)
+TAO_Notify_ThreadPool_Consumer::push_structured_event (
+  CosNotification::StructuredEvent const& /*notification*/)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
@@ -161,7 +166,7 @@ TAO_Notify_ThreadPool_Consumer::dump_throughput ()
   ACE_High_Res_Timer::global_scale_factor_type gsf =
     ACE_High_Res_Timer::global_scale_factor ();
 
-  ACE_DEBUG ((LM_DEBUG, "(%P,%t) Consumer %d\n", proxy_supplier_id_));
+  ACE_DEBUG ((LM_DEBUG, "(%P,%t) Consumer %d\n", this->proxy_supplier_id_));
 
   ACE_Throughput_Stats::dump_throughput (ACE_TEXT ("Total"), gsf,
                                          t_last_ - t_first_,

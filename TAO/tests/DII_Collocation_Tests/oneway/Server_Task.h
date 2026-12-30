@@ -25,8 +25,7 @@ public:
                ACE_TCHAR const *simple_test_output,
                CORBA::ORB_ptr sorb,
                ACE_Manual_Event &me,
-               ACE_Thread_Manager *thr_mgr,
-               bool debug);
+               ACE_Thread_Manager *thr_mgr, bool debug);
 
   /// Thread entry point
   int svc () override;

@@ -37,7 +37,7 @@ public:
   char *token ();
 
   /// Number of tokens.
-  int num_tokens ();
+  int num_tokens () const;
 
   char const *operator [] (size_t index) const;
 
@@ -149,11 +149,11 @@ public:
 
   int set_local_sec_addr (char** local_sec_addr, int size);
   char** get_local_sec_addr ();
-  int num_local_sec_addrs ();
+  int num_local_sec_addrs () const;
 
   int set_peer_sec_addr (char** peer_sec_addr, int size);
   char** get_peer_sec_addr ();
-  int num_peer_sec_addrs ();
+  int num_peer_sec_addrs () const;
 
   int set_local_addr (ACE_Addr *local_addr);
   ACE_Addr *get_local_addr ();
@@ -182,7 +182,7 @@ public:
                      TAO_AV_Core::Flow_Component flow_component);
 
   /// returns true for a multicast address.
-  int is_multicast ();
+  bool is_multicast () const;
 
 protected:
   /// parses the flow protocol string with tokens separated by :
@@ -227,7 +227,7 @@ protected:
   /// flow protocol string.
   ACE_CString flow_protocol_;
 
-  int use_flow_protocol_;
+  bool use_flow_protocol_ {};
 
   /// The flowspec entry;
   ACE_CString entry_;

@@ -190,7 +190,7 @@ TAO_Offer_Importer::perform_queries_with_policies (TAO_Policy_Creator const & po
                 ACE_DEBUG ((LM_DEBUG, "*** Limits Applied:\n\n"));
               }
 
-              for (int length = limits_applied->length (), j = 0; j < length; ++j)
+              for (int length = limits_applied->length (), j {}; j < length; ++j)
                 {
                   char const *policy_name = (*limits_applied.ptr ())[j];
                   ACE_DEBUG ((LM_DEBUG, "%C\n",

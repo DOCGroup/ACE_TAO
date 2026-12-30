@@ -176,54 +176,40 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
 
       CosNotifyChannelAdmin::AdminID consumer_admin_id {};
       CosNotifyChannelAdmin::ConsumerAdmin_var ca =
-        ec->new_for_consumers(CosNotifyChannelAdmin::OR_OP,
-          consumer_admin_id);
+        ec->new_for_consumers(CosNotifyChannelAdmin::OR_OP, consumer_admin_id);
 
       CosNotifyChannelAdmin::AdminID supplier_admin_id {};
       CosNotifyChannelAdmin::SupplierAdmin_var sa =
-        ec->new_for_suppliers(CosNotifyChannelAdmin::OR_OP,
-          supplier_admin_id);
+        ec->new_for_suppliers(CosNotifyChannelAdmin::OR_OP, supplier_admin_id);
 
       CosNotifyChannelAdmin::ProxyID proxy_id {};
       CosNotifyChannelAdmin::ProxySupplier_var ps =
-        ca->obtain_notification_push_supplier(
-          CosNotifyChannelAdmin::STRUCTURED_EVENT,
-          proxy_id);
+        ca->obtain_notification_push_supplier(CosNotifyChannelAdmin::STRUCTURED_EVENT, proxy_id);
 
       CosNotifyChannelAdmin::StructuredProxyPushSupplier_var strps =
         CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (ps.in ());
 
-      ps = ca->obtain_notification_push_supplier(
-          CosNotifyChannelAdmin::SEQUENCE_EVENT,
-          proxy_id);
+      ps = ca->obtain_notification_push_supplier(CosNotifyChannelAdmin::SEQUENCE_EVENT, proxy_id);
 
       CosNotifyChannelAdmin::SequenceProxyPushSupplier_var seqps =
         CosNotifyChannelAdmin::SequenceProxyPushSupplier::_narrow (ps.in ());
 
-      ps = ca->obtain_notification_push_supplier(
-          CosNotifyChannelAdmin::ANY_EVENT,
-          proxy_id);
+      ps = ca->obtain_notification_push_supplier(CosNotifyChannelAdmin::ANY_EVENT, proxy_id);
 
       CosNotifyChannelAdmin::ProxyPushSupplier_var anyps =
         CosNotifyChannelAdmin::ProxyPushSupplier::_narrow (ps.in ());
 
       CosNotifyChannelAdmin::ProxyConsumer_var pc =
-        sa->obtain_notification_push_consumer(
-          CosNotifyChannelAdmin::STRUCTURED_EVENT,
-          proxy_id);
+        sa->obtain_notification_push_consumer(CosNotifyChannelAdmin::STRUCTURED_EVENT, proxy_id);
 
       CosNotifyChannelAdmin::StructuredProxyPushConsumer_var strpc = CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow(pc.in());
 
-      pc = sa->obtain_notification_push_consumer(
-          CosNotifyChannelAdmin::SEQUENCE_EVENT,
-          proxy_id);
+      pc = sa->obtain_notification_push_consumer(CosNotifyChannelAdmin::SEQUENCE_EVENT, proxy_id);
 
       CosNotifyChannelAdmin::SequenceProxyPushConsumer_var seqpc = CosNotifyChannelAdmin::SequenceProxyPushConsumer::_narrow(pc.in());
 
       pc =
-        sa->obtain_notification_push_consumer(
-          CosNotifyChannelAdmin::ANY_EVENT,
-          proxy_id);
+        sa->obtain_notification_push_consumer(CosNotifyChannelAdmin::ANY_EVENT, proxy_id);
 
       CosNotifyChannelAdmin::ProxyPushConsumer_var anypc = CosNotifyChannelAdmin::ProxyPushConsumer::_narrow(pc.in());
 
@@ -323,15 +309,14 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
     retval = 0;
   }
   catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception ("Error: Unexpected exception caught in main. ");
-    retval = -1;
-  }
+    {
+      ex._tao_print_exception ("Error: Unexpected exception caught in main. ");
+      retval = -1;
+    }
   catch (...)
-  {
-    ACE_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("Error : Unknown exception caught in main.") ));
-    retval = -2;
-  }
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Error : Unknown exception caught in main.")));
+      retval = -2;
+    }
   return retval;
 }

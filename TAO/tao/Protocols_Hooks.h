@@ -7,6 +7,7 @@
 #define TAO_PROTOCOLS_HOOKS_H
 
 #include /**/ "ace/pre.h"
+#include <string>
 
 #include "ace/Service_Object.h"
 
@@ -65,8 +66,8 @@ public:
   int dont_route_ {};
   int no_delay_ {};
   CORBA::Long preallocate_buffer_size_ {};
-  ACE_CString mmap_filename_;
-  ACE_CString mmap_lockname_;
+  std::string mmap_filename_;
+  std::string mmap_lockname_;
 };
 
 class TAO_Export TAO_DIOP_Protocol_Properties

@@ -144,17 +144,14 @@ UTF16_UCS2_Translator::read_wstring (ACE_InputCDR &cdr,
 }
 
 ACE_CDR::Boolean
-UTF16_UCS2_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
-                                           ACE_CDR::WChar *x,
-                                           ACE_CDR::ULong &length,
-                                           int)
+UTF16_UCS2_Translator::read_wchar_array_i (ACE_InputCDR & cdr, ACE_CDR::WChar *x, ACE_CDR::ULong &length, int)
 {
   bool must_swap {};
   char *buf {};
   static size_t const align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf) == 0)
     {
-      ACE_UTF16_T *sb = reinterpret_cast <ACE_UTF16_T *> (buf);
+      ACE_UTF16_T const * const sb = reinterpret_cast<ACE_UTF16_T const *> (buf);
 #if defined (ACE_LITTLE_ENDIAN)
           must_swap = true;
 #endif // ACE_LITTLE_ENDIAN
@@ -316,9 +313,7 @@ UTF16_UCS2_Translator::write_wchar_array (ACE_OutputCDR & cdr,
 }
 
 ACE_CDR::Boolean
-UTF16_UCS2_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
-                                           ACE_CDR::WChar const *x,
-                                           ACE_CDR::ULong length)
+UTF16_UCS2_Translator::write_wchar_array_i (ACE_OutputCDR & cdr, ACE_CDR::WChar const *x, ACE_CDR::ULong length)
 {
   if (length == 0)
   {
@@ -342,9 +337,7 @@ UTF16_UCS2_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
 }
 
 ACE_CDR::Boolean
-UTF16_UCS2_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
-                                           ACE_CDR::WChar const *x,
-                                           ACE_CDR::ULong length)
+UTF16_UCS2_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr, ACE_CDR::WChar const *x, ACE_CDR::ULong length)
 {
   if (length == 0)
   {

@@ -36,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-do_main (int argc, ACE_TCHAR *argv[], orbs_check_callback check)
+do_main (int argc, ACE_TCHAR *argv[], orbs_check_callback const check)
 {
   try
     {

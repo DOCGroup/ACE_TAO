@@ -159,7 +159,7 @@ TAO_UIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
     }
 }
 
-int
+bool
 TAO_UIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
   TAO_UIOP_Endpoint const *endp =
@@ -168,14 +168,14 @@ TAO_UIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
     {
-      return 0;
+      return false;
     }
 
   // For UNIX Files this is relatively cheap.
   ACE_UNIX_Addr address;
   if (this->base_acceptor_.acceptor ().get_local_addr (address) == -1)
     {
-      return 0;
+      return false;
     }
 
   return endp->object_addr () == address;
@@ -362,10 +362,10 @@ TAO_UIOP_Acceptor::rendezvous_point (ACE_UNIX_Addr &addr,
   if (length < std::strlen (rendezvous))
     {
       TAOLIB_DEBUG ((LM_WARNING,
-                  "TAO (%P|%t) - UIOP rendezvous point was truncated to <%s>\n"
-                  "since it was longer than %d characters long.\n",
-                  addr.get_path_name (),
-                  length));
+                "TAO (%P|%t) - UIOP rendezvous point was truncated to <%s>\n"
+                "since it was longer than %B characters long.\n",
+                addr.get_path_name (),
+                length));
     }
 }
 
@@ -453,10 +453,12 @@ TAO_UIOP_Acceptor::parse_options (char const *str)
   // Only check for endpoints after the protocol specification and
   // before the object key.
   for (size_t i {}; i < len; ++i)
-    if (options[i] == option_delimiter)
-      {
-        ++option_count;
-      }
+    {
+      if (options[i] == option_delimiter)
+        {
+          ++option_count;
+        }
+    }
 
   // The idea behind the following loop is to split the options into
   // (option, name) pairs.
@@ -531,9 +533,9 @@ TAO_UIOP_Acceptor::parse_options (char const *str)
             }
         }
       else
-        {
-          break;  // No other options.
-        }
+      {
+        break;  // No other options.
+      }
     }
   return 0;
 }

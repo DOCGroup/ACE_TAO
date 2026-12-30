@@ -4,15 +4,12 @@
 #include "tao/debug.h"
 #include "ace/Log_Msg.h"
 
-  CORBA::Boolean
-  ClientRequest_Interceptor::success_flag_ = 0;
+CORBA::Boolean ClientRequest_Interceptor::success_flag_ {};
 
   ClientRequest_Interceptor::ClientRequest_Interceptor ()
     : name_ ("ClientRequest_Interceptor")
   {
   }
-
-  ClientRequest_Interceptor::~ClientRequest_Interceptor () = default;
 
   char *
   ClientRequest_Interceptor::name ()
@@ -20,9 +17,9 @@
     return CORBA::string_dup (this->name_);
   }
 
-  void
-  ClientRequest_Interceptor::destroy ()
-  {
+void
+ClientRequest_Interceptor::destroy ()
+{
   // No-op
   }
 
@@ -34,10 +31,10 @@
     CORBA::String_var op =
       ri->operation ();
 
-
     ACE_DEBUG ((LM_DEBUG,
-               "TAO_FT (%P|%t): ClientRequest_Interceptor::send_poll called for operation: %C\n",
-                    op.in ()));
+              "TAO_FT (%P|%t): ClientRequest_Interceptor::send_poll called "
+              "for operation: %C\n",
+              op.in ()));
   }
 
   void
@@ -48,15 +45,14 @@
     CORBA::String_var op =
       ri->operation ();
 
-
     ACE_DEBUG ((LM_DEBUG,
-               "ClientRequest_Interceptor::send_request called for operation: %C - things are going well...\n",
-                    op.in ()));
+              "ClientRequest_Interceptor::send_request called for operation: "
+              "%C - things are going well...\n",
+              op.in ()));
   }
 
-  void
-  ClientRequest_Interceptor::receive_reply (
-    PortableInterceptor::ClientRequestInfo_ptr)
+void
+ClientRequest_Interceptor::receive_reply (PortableInterceptor::ClientRequestInfo_ptr)
 {
   // No-op
 }
@@ -73,9 +69,9 @@ ClientRequest_Interceptor::receive_exception (PortableInterceptor::ClientRequest
     // Print debug
     CORBA::String_var const op = ri->operation ();
 
-
     ACE_DEBUG ((LM_DEBUG,
-               "ClientRequest_Interceptor::receive_exception called for operation: %C - test has succeeded...\n",
-                op.in ()));
+              "ClientRequest_Interceptor::receive_exception called for "
+              "operation: %C - test has succeeded...\n",
+              op.in ()));
     success_flag_ = 1;
   }

@@ -117,6 +117,7 @@ class ServerTP : public ACE_Task_Base
 public:
   ServerTP &operator= (ServerTP const &) = delete;
   ServerTP &operator= (ServerTP &&) = delete;
+
   int svc () override
   {
     ACE_DEBUG ((LM_DEBUG,
@@ -164,20 +165,20 @@ class Client : public ACE_Task_Base
       for (size_t i = 0; i < cli_runs; ++i)
         send_work_to_server(buf);
 
-      shut_down();
+    this->shut_down ();
 
     return 0;
   }
 
-  private:
-    void send_work_to_server(ACE_TCHAR* arg)
-    {
+private:
+  void send_work_to_server (ACE_TCHAR const *arg)
+  {
       ACE_SOCK_Stream stream;
       ACE_SOCK_Connector connect;
       ACE_Time_Value delay (0, req_delay);
-      size_t const len = * reinterpret_cast<ACE_TCHAR *> (arg);
+      size_t const len = *arg;
 
-      for (size_t i = 0 ; i < cli_conn_no; ++i)
+      for (size_t i = 0; i < cli_conn_no; ++i)
         {
           if (connect.connect (stream, addr_) < 0)
             {
@@ -190,7 +191,7 @@ class Client : public ACE_Task_Base
           for (size_t j = 0; j < cli_req_no; ++j)
             {
               ACE_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("Sending work to server on handle %H, req %d\n"),
+                          ACE_TEXT ("Sending work to server on handle %H, req %B\n"),
                           stream.get_handle (),
                           j + 1));
               if (stream.send_n (arg,
@@ -258,7 +259,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Spawning %d server threads...\n"),
+              ACE_TEXT ("(%t) Spawning %B server threads...\n"),
               svr_thrno));
 
   ServerTP serverTP;

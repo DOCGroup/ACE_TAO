@@ -162,10 +162,12 @@ TAO_UTF8_Latin1_Translator::read_char_array (ACE_InputCDR & cdr,
   }
 
   for (size_t i {}; i < length; ++i)
-    if (!this->read_char(cdr,x[i]))
-      {
-        return 0;
-      }
+    {
+      if (!this->read_char(cdr,x[i]))
+        {
+          return false;
+        }
+    }
 
   return true;
 }

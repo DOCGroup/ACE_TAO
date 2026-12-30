@@ -35,7 +35,7 @@ private:
 };
 
 static void
-test_functionality (ACE_Timer_Queue *tq)
+test_functionality (ACE_Timer_Queue * const tq)
 {
   Example_Handler eh;
 

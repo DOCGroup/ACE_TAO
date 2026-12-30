@@ -17,7 +17,7 @@ HTTP_URL::HTTP_URL (ACE_URL_Addr const &url_addr,
   : url_addr_ (url_addr),
     containing_page_ (cp == nullptr ? this : cp)
 {
-  ACE_DEBUG ((LM_DEBUG, "HTTP_URL %s\n", url_addr.addr_to_string ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("HTTP_URL %s\n"), url_addr.addr_to_string ()));
 }
 
 ssize_t

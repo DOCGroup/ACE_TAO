@@ -45,7 +45,7 @@ namespace {
         unlink_in_destructor_(false),
         filename_ ()
     {
-      init_fl(file, flags, unlink_in_destructor);
+      this->init_fl (file, flags, unlink_in_destructor);
     }
 
     ~Lockable_File ()
@@ -344,7 +344,7 @@ Shared_Backing_Store::verify_unique_id (ACE_CString const& key,
         (extra_params[Shared_Backing_Store::REPO_ID].first ==
          this->repo_values_[Shared_Backing_Store::REPO_ID].first))
       {
-        repo_id = std::atoi(extra_params[Shared_Backing_Store::REPO_ID].second.c_str());
+        repo_id = std::atoi (extra_params[Shared_Backing_Store::REPO_ID].second.c_str ());
       }
     else
       {
@@ -401,7 +401,7 @@ Shared_Backing_Store::persistent_update (Server_Info_Ptr const& info, bool add)
   Lockable_File listing_lf;
   if (add)
     {
-      int const err = this->persist_listings (listing_lf);
+      int err = this->persist_listings (listing_lf);
       if (err != 0)
         {
           return err;
@@ -424,8 +424,9 @@ Shared_Backing_Store::persistent_update (Server_Info_Ptr const& info, bool add)
   FILE* fp = server_file.get_file();
   if (fp == nullptr)
     {
-      ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) Couldn't write to file %s\n"),
-        fname.c_str()));
+      ORBSVCS_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) Couldn't write to file %s\n"),
+                      fname.c_str()));
       //return -1;
     }
   // successful added file (if adding), so release the listing file lock
@@ -474,7 +475,7 @@ Shared_Backing_Store::persistent_update(Activator_Info_Ptr const& info, bool add
   Lockable_File listing_lf;
   if (add)
     {
-      int const err = this->persist_listings (listing_lf);
+      int err = this->persist_listings (listing_lf);
       if (err != 0)
         {
           return err;
@@ -839,7 +840,9 @@ Shared_Backing_Store::persist_listings (Lockable_File& listing_lf)
       ACE_OS::fopen (bfname.c_str(), ACE_TEXT("w")), &ACE_OS::fclose);
     if (!backup_file)
       {
-        ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT ("Couldn't write to file %s\n"), bfname.c_str()));
+        ORBSVCS_ERROR ((LM_ERROR,
+                      ACE_TEXT ("Couldn't write to file %s\n"),
+                      bfname.c_str()));
         return -1;
       }
 
@@ -870,8 +873,8 @@ Shared_Backing_Store::report_ior(PortableServer::POA_ptr imr_poa)
     if (!output_file)
       {
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
-          ACE_TEXT ("(%P|%t) ImR: Could not open file: %C\n"),
-          replica_filename.c_str ()), -1);
+        ACE_TEXT ("(%P|%t) ImR: Could not open file: %C\n"),
+        replica_filename.c_str ()), -1);
       }
 
     CORBA::String_var replica_ior = this->replicator_.ior ();

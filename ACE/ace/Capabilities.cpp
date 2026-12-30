@@ -202,7 +202,7 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
   return 0;
 }
 
-int
+bool
 ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
 {
   for (;;)
@@ -229,7 +229,7 @@ ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
       // We have found the required entry?
       if (ACE_OS::strcmp (nextname.c_str (), name) == 0)
         {
-          return 1;
+          return true;
         }
 
       // Skip puntuaction char if neccesary.
@@ -244,7 +244,7 @@ ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
           break;
         }
     }
-  return 0;
+  return false;
 }
 
 int
@@ -315,7 +315,7 @@ ACE_Capabilities::getval (ACE_TCHAR const *keyname, int &val)
   return 0;
 }
 
-static int
+static bool
 is_empty (ACE_TCHAR const *line)
 {
   while (*line && ACE_OS::ace_isspace (*line))
@@ -326,7 +326,7 @@ is_empty (ACE_TCHAR const *line)
   return *line == ACE_TEXT ('\0') || *line == ACE_TEXT ('#');
 }
 
-static int
+static bool
 is_line (ACE_TCHAR const *line)
 {
   while (*line && ACE_OS::ace_isspace (*line))
@@ -351,7 +351,7 @@ ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
                            -1);
     }
 
-  int done;
+  bool done {};
   ACE_TString line;
 
   while (0 == (done = (this->getline (capabilities_file.get (), line) == -1))

@@ -6,7 +6,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-  QtResource_Factory::QtResource_Factory (QApplication *qapp)
+  QtResource_Factory::QtResource_Factory (QApplication * const qapp)
     : qapp_ (qapp)
   {
   }

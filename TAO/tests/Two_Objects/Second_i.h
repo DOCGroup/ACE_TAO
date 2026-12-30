@@ -14,8 +14,7 @@ class Second_i
 public:
   Second_i & operator= (Second_i const &) = delete;
   Second_i & operator= (Second_i &&) = delete;
-  Second_i (CORBA::ORB_ptr orb,
-            CORBA::ULong len, ACE_Auto_Event &two_way_done);
+  Second_i (CORBA::ORB_ptr const orb, CORBA::ULong len, ACE_Auto_Event &two_way_done);
 
   Two_Objects_Test::Octet_Seq *twoway_method () override;
 
@@ -24,8 +23,8 @@ public:
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.
-  CORBA::ORB_var orb_;
-  CORBA::ULong length_;
+  CORBA::ORB_var orb_ {};
+  CORBA::ULong const length_;
   ACE_Auto_Event &two_way_done_;
 };
 

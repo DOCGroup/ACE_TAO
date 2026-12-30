@@ -9,8 +9,6 @@
 
 using DISTRIBUTER = ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex>;
 
-Signal_Handler::Signal_Handler () = default;
-
 int
 Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
 {
@@ -87,7 +85,7 @@ Distributer_Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flo
 {
   //if (TAO_debug_level > 0)
     ACE_DEBUG ((LM_DEBUG,
-                "Distributer_Receiver_StreamEndPoint::handle_connection_requested\n"));
+                  "Distributer_Receiver_StreamEndPoint::handle_connection_requested\n"));
 
   Connection_Manager &connection_manager =
     DISTRIBUTER::instance ()->connection_manager ();
@@ -104,8 +102,8 @@ Distributer_Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flo
 
       //if (TAO_debug_level > 0)
         ACE_DEBUG ((LM_DEBUG,
-                    "Handle Connection Requested flowname %C\n",
-                    entry.flowname ()));
+                      "Handle Connection Requested flowname %C\n",
+                      entry.flowname ()));
 
       ACE_CString const flowname (entry.flowname ());
 
@@ -125,7 +123,6 @@ Distributer_Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flo
     }
   return true;
 }
-
 
 Distributer_Receiver_Callback::Distributer_Receiver_Callback ()
   : frame_count_ (1)
@@ -356,7 +353,6 @@ Distributer::init (int argc,
   AVStreams::MMDevice_var distributer_receiver_mmdevice =
     this->distributer_receiver_mmdevice_->_this ();
 
-
   /// Bind to sender.
   this->connection_manager_.bind_to_sender (this->sender_name_,
                                             this->distributer_name_,
@@ -392,8 +388,7 @@ Distributer::shut_down ()
       DISTRIBUTER::instance ()->connection_manager ().unbind_receiver (this->sender_name_,
                                                                        this->distributer_name_,
                                                                        receiver_mmdevice.in ());
-      AVStreams::MMDevice_var sender_mmdevice =
-        this->distributer_sender_mmdevice_->_this ();
+      AVStreams::MMDevice_var sender_mmdevice = this->distributer_sender_mmdevice_->_this ();
 
       DISTRIBUTER::instance ()->connection_manager ().unbind_sender (this->distributer_name_,
                                                                      sender_mmdevice.in ());

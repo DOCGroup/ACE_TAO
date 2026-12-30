@@ -40,20 +40,22 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'v':
-        verbose = 1;
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-v "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'v':
+          verbose = true;
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-v "
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -166,9 +168,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // Implicitly create a POAManager instance which has an automatically
         // assigned name.
         PortableServer::POA_var const child_poa =
-        root_poa->create_POA ("childPOA2",
-                              PortableServer::POAManager::_nil (),
-                              policies);
+          root_poa->create_POA ("childPOA2",
+                                PortableServer::POAManager::_nil (),
+                                policies);
 
         PortableServer::POAManager_var const poa_manager_2
           = child_poa->the_POAManager ();
@@ -218,26 +220,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POAManager_var const root_poa_manager
           = root_poa->the_POAManager ();
 
-        for (CORBA::ULong i {}; i < managers->length(); ++i)
-        {
-          CORBA::String_var const name = managers[i]->get_id ();
-          if (verbose)
-            {
-              ACE_DEBUG ((LM_DEBUG,
-                          ACE_TEXT("Validate listed POAManager [%C]: "),
-                          name.in()));
-            }
-          pretest = fail;
+        for (CORBA::ULong i {}; i < managers->length (); ++i)
+          {
+            CORBA::String_var const name = managers[i]->get_id ();
+            if (verbose)
+              {
+                ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Validate listed POAManager [%C]: "), name.in()));
+              }
+            pretest = fail;
 
-          PortableServer::POAManager_ptr const tmp_pm = managers[i];
-          if ((std::strcmp (name.in (), "RootPOAManager") == 0
-            && tmp_pm == root_poa_manager.in ())
-            || (std::strcmp (name.in (), "POAManager1") == 0
-            && tmp_pm == poa_manager_1.in ())
-            || (std::strcmp (name.in (), poa_manager_2_name.in ()) == 0
-            && tmp_pm == poa_manager_2.in ()))
-            {
-              if (verbose)
+            PortableServer::POAManager_ptr const tmp_pm = managers[i];
+            if ((std::strcmp (name.in (), "RootPOAManager") == 0
+                 && tmp_pm == root_poa_manager.in ())
+                || (std::strcmp (name.in (), "POAManager1") == 0
+                    && tmp_pm == poa_manager_1.in ())
+                || (std::strcmp (name.in (), poa_manager_2_name.in ()) == 0
+                    && tmp_pm == poa_manager_2.in ()))
+              {
+                if (verbose)
                 {
                   ACE_DEBUG ((LM_DEBUG, ACE_TEXT("passed\n")));
                 }

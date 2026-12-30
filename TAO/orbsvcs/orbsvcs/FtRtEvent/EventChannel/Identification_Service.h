@@ -23,7 +23,7 @@ namespace FTRTEC
   class Identification_Service : public ACE_Service_Object
   {
   public:
-    Identification_Service();
+    Identification_Service() = default;
     ~Identification_Service() override = default;
     Identification_Service(Identification_Service const&) = delete;
     Identification_Service(Identification_Service&&) = delete;

@@ -69,21 +69,21 @@ public:
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Callback method <foo> called: result <%d>, out_arg <%d>\n",
+                      ACE_TEXT ("Callback method <foo> called: result <%d>, out_arg <%d>\n"),
                       ami_return_val,
                       out_l));
         }
       if (out_l != 931233)
         {
           ACE_ERROR ((LM_ERROR,
-                      "ERROR: out_l not 931233: %d\n",
+                      ACE_TEXT ("ERROR: out_l not 931233: %d\n"),
                       out_l));
           result = 1;
         }
       if (ami_return_val != 931234)
         {
           ACE_ERROR ((LM_ERROR,
-                      "ERROR: ami_return_val not 931234: %d\n",
+                      ACE_TEXT ("ERROR: ami_return_val not 931234: %d\n"),
                       ami_return_val));
           result = 1;
         }
@@ -92,8 +92,8 @@ public:
   void foo_excep (::Messaging::ExceptionHolder *excep_holder) override
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Callback method <foo_excep> called:\n"
-                  "Testing proper exception handling ...\n"));
+                  ACE_TEXT ("Callback method <foo_excep> called:\n")
+                  ACE_TEXT ("Testing proper exception handling ...\n")));
       try
         {
           excep_holder->raise_exception ();
@@ -101,18 +101,18 @@ public:
       catch (A::DidTheRightThing const &ex)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "... exception received successfully\n"));
+                      ACE_TEXT ("... exception received successfully\n")));
           if (ex.id != 42)
             {
               ACE_ERROR ((LM_ERROR,
-                          "ERROR: ex.id not 42: %d\n",
+                          ACE_TEXT ("ERROR: ex.id not 42: %d\n"),
                           ex.id));
               result = 1;
             }
           if (std::strcmp (ex.whatDidTheRightThing.in (), "Hello world") != 0)
             {
               ACE_ERROR ((LM_ERROR,
-                          "ERROR: ex.whatDidTheRightThing not ok: <%C>\n",
+                          ACE_TEXT ("ERROR: ex.whatDidTheRightThing not ok: <%C>\n"),
                           ex.whatDidTheRightThing.in ()));
               result = 1;
             }
@@ -121,7 +121,7 @@ public:
         {
           ex._tao_print_exception ("ERROR");
           ACE_ERROR ((LM_ERROR,
-                      "... caught the wrong exception -> ERROR\n"));
+                      ACE_TEXT ("... caught the wrong exception -> ERROR\n")));
         }
     };
 
@@ -129,32 +129,32 @@ public:
   void get_yadda (CORBA::Long result) override
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Callback method <get_yadda> called: result <%d>\n",
+                  ACE_TEXT ("Callback method <get_yadda> called: result <%d>\n"),
                   result));
     };
 
   void get_yadda_excep (::Messaging::ExceptionHolder *) override
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Callback method <get_yadda_excep> called:\n"));
+                  ACE_TEXT ("Callback method <get_yadda_excep> called:\n")));
     };
 
   void set_yadda () override
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Callback method <set_yadda> called:\n"));
+                  ACE_TEXT ("Callback method <set_yadda> called:\n")));
     };
 
   void set_yadda_excep (::Messaging::ExceptionHolder *) override
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Callback method <set_yadda_excep> called:\n"));
+                  ACE_TEXT ("Callback method <set_yadda_excep> called:\n")));
     };
 
   void inout_arg_test (char const *) override
   {
     ACE_DEBUG ((LM_DEBUG,
-                "Callback method <set_yadda_excep> called:\n"));
+                ACE_TEXT ("Callback method <set_yadda_excep> called:\n")));
   }
 
   void inout_arg_test_excep (::Messaging::ExceptionHolder *) override
@@ -191,7 +191,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (ami_test_var.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
                              ior),
                             1);
         }
@@ -211,23 +211,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Trigger the DidTheRightThing exception on the server side
       // by sending 0 to it.
       ACE_DEBUG ((LM_DEBUG,
-                  "Sending asynch message\n"));
+                  ACE_TEXT ("Sending asynch message\n")));
 
-      ami_test_var->sendc_foo (the_handler_var.in (),
-                               0,
-                               "Let's talk AMI.");
+      ami_test_var->sendc_foo (the_handler_var.in (), 0, "Let's talk AMI.");
 
       CORBA::Long l = 931247;
 
       for (ssize_t ni {}; ni < niterations; ni++)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Sending asynch message: %d\n",
+                      ACE_TEXT ("Sending asynch message: %b\n"),
                       ni));
 
-          ami_test_var->sendc_foo (the_handler_var.in (),
-                                   l,
-                                   "Let's talk AMI.");
+          ami_test_var->sendc_foo (the_handler_var.in (), l, "Let's talk AMI.");
         }
 
       // Begin test of attributes
@@ -242,42 +238,38 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "<%d> Asynchronous methods issued\n",
+                      ACE_TEXT ("<%d> Asynchronous methods issued\n"),
                       niterations));
         }
 
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Issuing a synchronous method to collect the AMI replies\n"));
+                      ACE_TEXT ("Issuing a synchronous method to collect the AMI replies\n")));
         }
 
-      CORBA::Long number = ami_test_var->foo (l,
-                                              l,
-                                              "Let's talk SMI.");
+      CORBA::Long number = ami_test_var->foo (l, l, "Let's talk SMI.");
 
       for (ssize_t ni {}; ni < niterations; ni++)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Sending another asynch message: %d\n",
+                      ACE_TEXT ("Sending another asynch message: %b\n"),
                       ni));
 
-          ami_test_var->sendc_foo (the_handler_var.in (),
-                                   l,
-                                   "Let's talk AMI.");
+          ami_test_var->sendc_foo (the_handler_var.in (), l, "Let's talk AMI.");
         }
 
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "<%d> more asynchronous methods issued\n",
+                      ACE_TEXT ("<%d> more asynchronous methods issued\n"),
                       niterations));
         }
 
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Issuing a synchronous method to collect the AMI replies again\n"));
+                      ACE_TEXT ("Issuing a synchronous method to collect the AMI replies again\n")));
         }
 
       number = ami_test_var->foo (l, l, "Let's talk SMI.");
@@ -285,7 +277,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Received the following number: %d\n",
+                      ACE_TEXT ("Received the following number: %d\n"),
                       number));
         }
 

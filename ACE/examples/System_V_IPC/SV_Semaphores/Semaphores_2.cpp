@@ -20,7 +20,7 @@ int const SEM_KEY_1 = ACE_DEFAULT_SEM_KEY + 1;
 int const SEM_KEY_2 = ACE_DEFAULT_SEM_KEY + 2;
 
 static int
-parent (char *shm)
+parent (char * const shm)
 {
   char *s = shm;
 
@@ -61,7 +61,7 @@ parent (char *shm)
 }
 
 static int
-child (char *shm)
+child (char const * const shm)
 {
   // Both semaphores are initially created with a count of 0, i.e.,
   // they are "locked."
@@ -73,6 +73,7 @@ child (char *shm)
   // can do non-blocking acquire() calls with the ACE System V
   // semaphore wrappers.
   while (mutex.tryacquire () == -1)
+  {
     if (errno == EAGAIN)
     {
       ACE_DEBUG ((LM_DEBUG, "spinning in child!\n"));
@@ -81,6 +82,7 @@ child (char *shm)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "child mutex.tryacquire"), 1);
     }
+  }
 
   for (char *s = (char *) shm; *s != '\0'; s++)
   {

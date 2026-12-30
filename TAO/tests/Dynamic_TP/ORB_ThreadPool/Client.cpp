@@ -14,8 +14,8 @@ public:
   int svc () override;
 
 private:
-  Test::Middle_var middle_;
-  CORBA::Short seconds_;
+  Test::Middle_var middle_ {};
+  CORBA::Short const seconds_;
 };
 
 MT_Requestor::MT_Requestor (Test::Middle_ptr m, CORBA::Short sec)
@@ -35,7 +35,7 @@ MT_Requestor::svc ()
                   retries));
       try
         {
-          this->middle_->call_delay(seconds_);
+          this->middle_->call_delay (this->seconds_);
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Client thread %t delay succeeded\n")));
           break;
@@ -43,7 +43,7 @@ MT_Requestor::svc ()
       catch (CORBA::Exception const &ex)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("Client thread %t caught %s\n"),
+                      ACE_TEXT ("Client thread %t caught %C\n"),
                       ex._name ()));
         }
     }
@@ -111,7 +111,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (middle.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Middle reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Middle reference <%s>\n"),
                              ior),
                             1);
         }

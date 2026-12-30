@@ -59,14 +59,16 @@ CC_LockSet::~CC_LockSet () = default;
 // Returns true if the requested lock mode is compatible with the
 // modes held. False otherwise.
 
-CORBA::Boolean CC_LockSet::compatible (CC_LockModeEnum mr)
+CORBA::Boolean CC_LockSet::compatible (CC_LockModeEnum mr) const
 {
   for (size_t i = CC_IR; i <= CC_W; ++i)
     if (this->lock_[i] > 0)
-      if (!this->compatible_[i][mr])
-        {
-          return false;
-        }
+      {
+        if (!this->compatible_[i][mr])
+          {
+            return false;
+          }
+      }
 
   return true;
 }
@@ -86,10 +88,12 @@ CC_LockSet::lock (CosConcurrencyControl::lock_mode mode)
   // @@ It's important to document somewhere that this code relies on
   // the FIFO properties of ACE_Token!
   if (this->lock_i (lm))
-    if (semaphore_.acquire () == -1)
-      {
-        throw CORBA::INTERNAL ();
-      }
+    {
+      if (semaphore_.acquire () == -1)
+        {
+          throw CORBA::INTERNAL ();
+        }
+    }
 }
 
 // Tries to lock. If it is not possible false is returned.
@@ -187,7 +191,9 @@ CC_LockSet::change_mode (CosConcurrencyControl::lock_mode held_mode,
   CC_LockModeEnum const lm_new = lmconvert (new_mode);
 
   if (!this->lock_held (lm_held)) // This lock is not held
-    throw CosConcurrencyControl::LockNotHeld();
+    {
+      throw CosConcurrencyControl::LockNotHeld();
+    }
   else if (this->change_mode_i (lm_held, lm_new))
     {
       this->unlock (held_mode);
@@ -282,7 +288,7 @@ CC_LockSet::lock_held (CC_LockModeEnum lm)
 }
 
 void
-CC_LockSet::dump ()
+CC_LockSet::dump () const
 {
   ORBSVCS_DEBUG ((LM_DEBUG,
               "waiting_calls_: %i, IR: %i, R: %i, U: %i, IW: %i, W: %i\n",

@@ -10,10 +10,10 @@
 #include "ace/OS_NS_stropts.h"
 
 // Name of the program.
-static ACE_TCHAR *program_name {};
+static ACE_TCHAR const * program_name {};
 
 // debug state on or off
-static int debug {};
+static bool debug {};
 
 static ACE_TCHAR const *rendezvous_fifo = ACE_TEXT("/tmp/foo_fifo");
 
