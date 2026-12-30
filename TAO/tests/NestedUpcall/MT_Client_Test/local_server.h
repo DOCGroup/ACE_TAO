@@ -50,7 +50,7 @@ public:
 
 private:
   /// reading the IOR of mt object in
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Parses the commandline arguments.
   int parse_args ();

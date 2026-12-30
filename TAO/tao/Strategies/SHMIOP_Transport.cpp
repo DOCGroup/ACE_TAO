@@ -115,7 +115,7 @@ TAO_SHMIOP_Transport::handle_input (TAO_Resume_Handle &rh,
                   this->id ()));
     }
 
-   // The buffer on the stack which will be used to hold the input
+  // The buffer on the stack which will be used to hold the input
   // messages, compensate shrink due to alignment
   char buf [TAO_MAXBUFSIZE + ACE_CDR::MAX_ALIGNMENT];
 

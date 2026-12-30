@@ -178,7 +178,8 @@ worker (void *args)
   ACE_Time_Value timeout (4);
 
   for (;;)
-    switch (reactor->handle_events (timeout))
+    {
+      switch (reactor->handle_events (timeout))
       {
       case -1:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -190,6 +191,7 @@ worker (void *args)
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Reactor shutdown\n")));
         return ACE_THR_FUNC_RETURN_NULL;
       }
+    }
 
   ACE_NOTREACHED (return ACE_THR_FUNC_RETURN_NULL);
 }

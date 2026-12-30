@@ -103,7 +103,7 @@ ACE_TSS_Emulation::ts_object (ACE_thread_key_t const key)
 
 #endif /* ACE_HAS_TSS_EMULATION */
 
-ACE_INLINE int
+ACE_INLINE bool
 ACE_OS::thr_equal (ACE_thread_t t1, ACE_thread_t t2)
 {
 #if defined (ACE_HAS_PTHREADS)
@@ -415,7 +415,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
 
 #   elif defined (ACE_HAS_WTHREADS) && defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
   int msec_timeout {};
-  if (timeout != 0)
+  if (timeout != nullptr)
     {
       ACE_Time_Value relative_time = timeout->to_relative_time ();
       // Watchout for situations where a context switch has caused the
@@ -1256,9 +1256,13 @@ ACE_OS::rw_unlock (ACE_rwlock_t *rw)
     }
 
   if (rw->ref_count_ > 0) // Releasing a reader.
+    {
     --rw->ref_count_;
+    }
   else if (rw->ref_count_ == -1) // Releasing a writer.
+    {
     rw->ref_count_ = 0;
+    }
   else
     {
       (void) ACE_OS::mutex_unlock (&rw->lock_);
@@ -1480,7 +1484,7 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
 #else
       ACE_OS::free (s->name_);
 #endif /* ACE_HAS_ALLOC_HOOKS */
-      s->name_ = 0;
+      s->name_ = nullptr;
     }
   int r1 = ACE_OS::close (s->fd_[0]);      /* ignore error */
   int r2 = ACE_OS::close (s->fd_[1]);      /* ignore error */
@@ -1549,7 +1553,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
 
   if (ACE_OS::mutex_init (&s->lock_, type, name,
                           static_cast<ACE_mutexattr_t *> (arg)) == 0
-      && (attributes == 0 ?
+      && (attributes == nullptr ?
           ACE_OS::cond_init (&s->count_nonzero_, static_cast<short> (type), name, arg) :
             ACE_OS::cond_init (&s->count_nonzero_, *attributes, name, arg)) == 0
       && ACE_OS::mutex_lock (&s->lock_) == 0)
@@ -1599,7 +1603,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
               return -1;
             }
           s->name_ = ACE_OS::strdup (name);
-          if (s->name_ == 0)
+          if (s->name_ == nullptr)
             {
               return -1;
             }
@@ -1610,12 +1614,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
         }
 
       s->sema_ = (sem_t *)
-        ACE_OS::mmap (0,
-                      sizeof (ACE_sema_t),
-                      PROT_RDWR,
-                      MAP_SHARED,
-                      fd,
-                      0);
+        ACE_OS::mmap (nullptr, sizeof (ACE_sema_t), PROT_RDWR, MAP_SHARED, fd, 0);
       ACE_OS::close (fd);
       if (s->sema_ == (sem_t *) MAP_FAILED)
         {
@@ -1687,20 +1686,20 @@ ACE_OS::sema_init (ACE_sema_t *s,
     {
       // Create systemwide unique name for semaphore
       char   uname[ACE_UNIQUE_NAME_LEN];
-      ACE_OS::unique_name ((void const *) s,
-                            uname,
-                            ACE_UNIQUE_NAME_LEN);
+      ACE_OS::unique_name ((void const *) s, uname, ACE_UNIQUE_NAME_LEN);
       name = &uname[0];
     }
 
-  s->name_ = 0;
+  s->name_ = nullptr;
   s->fd_[0] = s->fd_[1] = ACE_INVALID_HANDLE;
   bool creator = false;
 
   if (ACE_OS::mkfifo (ACE_TEXT_CHAR_TO_TCHAR (name), mode) < 0)
     {
       if (errno != EEXIST)    /* already exists OK else ERR */
+        {
         return -1;
+        }
       // check if this is a real FIFO, not just some other existing file
       ACE_stat fs;
       if (ACE_OS::stat (name, &fs))
@@ -1724,7 +1723,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
   if (type == USYNC_PROCESS)
     {
       s->name_ = ACE_OS::strdup (name);
-      if (s->name_ == 0)
+      if (s->name_ == nullptr)
         {
           if (creator)
             {
@@ -1783,7 +1782,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
 
   if (ACE_OS::mutex_init (&s->lock_, type, name,
                           static_cast<ACE_mutexattr_t *> (arg)) == 0
-      && (attributes == 0 ?
+      && (attributes == nullptr ?
           ACE_OS::cond_init (&s->count_nonzero_, static_cast<short> (type), name, arg) :
             ACE_OS::cond_init (&s->count_nonzero_, *attributes, name, arg)) == 0
       && ACE_OS::mutex_lock (&s->lock_) == 0)
@@ -1834,7 +1833,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
   ACE_UNUSED_ARG (arg);
   ACE_UNUSED_ARG (max);
   ACE_UNUSED_ARG (sa);
-  s->name_ = 0;
+  s->name_ = nullptr;
   s->sema_ = ::semCCreate (type, count);
   return s->sema_ ? 0 : -1;
 #  elif defined (ACE_INTEGRITY)
@@ -2109,8 +2108,10 @@ ACE_OS::sema_trywait (ACE_sema_t *s)
       // error
       return -1;
   else
+    {
     // got the semaphore
     return 0;
+    }
 #   elif defined (ACE_INTEGRITY)
   return ::TryToObtainSemaphore (*s) == Success ? 0 : -1;
 #   endif /* ACE_HAS_PTHREADS */
@@ -2206,7 +2207,9 @@ ACE_OS::sema_wait (ACE_sema_t *s, ACE_Time_Value &tv)
   ts = tv; // Calls ACE_Time_Value::operator timespec_t().
   ACE_OSCALL (::sem_timedwait (s->sema_, &ts), int, rc);
   if (rc == -1 && errno == ETIMEDOUT)
+    {
     errno = ETIME;  /* POSIX returns ETIMEDOUT but we need ETIME */
+    }
   return rc;
 #   elif !defined (ACE_DISABLE_POSIX_SEM_TIMEOUT_EMULATION)
   int result {};

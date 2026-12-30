@@ -28,8 +28,8 @@ class Job_i : public POA_Job
   int init (ACE_Arg_Shifter& arg_shifter);
 
   /// = Accessors
-  ACE_CString const& name ();
-  ACE_CString const& poa ();
+  ACE_CString const& name () const;
+  ACE_CString const& poa () const;
 
   /// Implements the Job::work operation.
   void work (CORBA::ULong work) override;

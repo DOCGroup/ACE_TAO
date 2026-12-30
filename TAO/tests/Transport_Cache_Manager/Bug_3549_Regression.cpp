@@ -58,7 +58,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
         {
           if (mytransport[i].purged_count () != 0)
             {
-              ACE_ERROR ((LM_ERROR, "ERROR Incorrect purged count %d for transport %d\n", mytransport[i].purged_count(), i));
+              ACE_ERROR ((LM_ERROR,
+                          "ERROR Incorrect purged count %d for transport %B\n",
+                          mytransport[i].purged_count (), i));
               ++result;
             }
         }

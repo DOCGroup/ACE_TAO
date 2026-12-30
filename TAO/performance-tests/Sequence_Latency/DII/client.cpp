@@ -406,7 +406,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Nil CORBA::Object reference <%s>\n",
+                             ACE_TEXT ("Nil CORBA::Object reference <%s>\n"),
                              ior),
                             1);
         }

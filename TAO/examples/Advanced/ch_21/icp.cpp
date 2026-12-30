@@ -68,9 +68,9 @@ ICP_online (unsigned long id)
     // Look for id in state map.
     StateMap::iterator pos = dstate.find (id);
     if (pos != dstate.end ())
-      {
-        return -1;                      // Already exists
-      }
+        {
+            return -1;                      // Already exists
+        }
 
     // Fill in state.
     DeviceState ds {};
@@ -96,9 +96,9 @@ ICP_offline (unsigned long id)
     // Look for id in state map
     StateMap::iterator pos = dstate.find (id);
     if (pos == dstate.end ())
-      {
-        return -1;                      // No such device
-      }
+        {
+            return -1;                      // No such device
+        }
     dstate.erase (id);
     return 0;
 }
@@ -134,13 +134,13 @@ vary_temp (long temp)
             delta = 1;
         }
     else
-      {
-        delta = 0;
-      }
+        {
+            delta = 0;
+        }
     if (ACE_OS::rand () % 2)
-      {
-        delta = -delta;
-      }
+        {
+            delta = -delta;
+        }
     return temp + delta;
 }
 
@@ -150,7 +150,7 @@ vary_temp (long temp)
 class ThermostatInSameRoom {
 public:
             ThermostatInSameRoom(
-                StateMap::iterator const & pos
+                StateMap::const_iterator pos
             ) : m_pos(pos) {}
     bool    operator()(
                 pair<unsigned long const, DeviceState> & p) const
@@ -162,7 +162,7 @@ public:
                 );
             }
 private:
-    StateMap::iterator const & m_pos;
+    StateMap::const_iterator m_pos;
 };
 
 // actual_temp() is a helper function to determine the actual
@@ -180,11 +180,11 @@ private:
 
 static
 long
-actual_temp(StateMap::iterator const & pos)
+actual_temp(StateMap::const_iterator pos)
 {
     long sum {};
     long count {};
-    StateMap::iterator where = std::find_if(
+    StateMap::const_iterator where = std::find_if(
                                     dstate.begin(), dstate.end(),
                                     ThermostatInSameRoom(pos)
                                );
@@ -224,11 +224,11 @@ int
 ICP_get (unsigned long   id, char const *attr, void *          value, size_t len)
 {
     // Look for id in state map
-    StateMap::iterator pos = dstate.find(id);
+    StateMap::const_iterator pos = dstate.find(id);
     if (pos == dstate.end ())
-      {
-        return -1;                      // No such device
-      }
+        {
+            return -1;                      // No such device
+        }
 
     // Depending on the attribute, return the
     // corresponding piece of state.
@@ -269,15 +269,13 @@ ICP_set (unsigned long id, char const *attr, void const *value)
     // Look for id in state map
     StateMap::iterator pos = dstate.find (id);
     if (pos == dstate.end ())
-      {
-        return -1;                      // No such device
-      }
+        {
+            return -1;                      // No such device
+        }
 
     // Change either location or nominal temp, depending on attr.
     if (std::strcmp (attr, "location") == 0) {
-        pos->second.location.assign(
-            static_cast<char const *> (value), MAXSTR - 1
-        );
+        pos->second.location.assign(static_cast<char const *> (value), MAXSTR - 1 );
     } else if (std::strcmp (attr, "nominal_temp") == 0) {
         if (pos->second.type != thermostat)
             return -1;                  // Must be thermostat
@@ -300,7 +298,7 @@ ICP_set (unsigned long id, char const *attr, void const *value)
 
 class ICP_Persist {
 public:
-    ICP_Persist(char const * file);
+    ICP_Persist(char const *file);
     ~ICP_Persist();
     ICP_Persist (ICP_Persist const&) = delete;
     ICP_Persist (ICP_Persist&&) = delete;
@@ -362,7 +360,7 @@ ICP_Persist::
     }
 
     // Write the state details for each device.
-    StateMap::iterator i;
+    StateMap::const_iterator i;
     for (i = dstate.begin(); i != dstate.end(); i++) {
         db << i->first << std::endl;
         db << static_cast<unsigned long> (i->second.type) << std::endl;

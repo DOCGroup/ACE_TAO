@@ -28,7 +28,7 @@ public:
   HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
 
-  int update_device (int device_id, char *commands)
+  int update_device (int device_id, char const *commands)
   {
     this->tokens_[device_id]->acquire ();
 

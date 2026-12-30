@@ -22,10 +22,7 @@ static constexpr u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 class Handler : public ACE_Event_Handler
 {
 public:
-  Handler (u_short udp_port,
-           char const *ip_addr,
-           ACE_TCHAR const *a_interface,
-           ACE_Reactor & );
+  Handler (u_short const udp_port, char const *ip_addr, ACE_TCHAR const *a_interface, ACE_Reactor & );
   ~Handler () override;
   Handler (Handler const &) = delete;
   Handler (Handler &&) = delete;
@@ -54,7 +51,7 @@ Handler::get_handle () const
 }
 
 int
-Handler::handle_input (ACE_HANDLE h)
+Handler::handle_input (ACE_HANDLE const h)
 {
   char buf[BUFSIZ];
 
@@ -96,7 +93,7 @@ Handler::handle_input (ACE_HANDLE h)
       if (result != -1)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "received datagram from host %s on port %d bytes = %d\n",
+                      "received datagram from host %C on port %d bytes = %b\n",
                       remote_addr.get_host_name (),
                       remote_addr.get_port_number (),
                       result));
@@ -114,7 +111,7 @@ Handler::handle_input (ACE_HANDLE h)
 }
 
 int
-Handler::handle_close (ACE_HANDLE h, ACE_Reactor_Mask)
+Handler::handle_close (ACE_HANDLE const h, ACE_Reactor_Mask)
 {
   if (h == ACE_STDIN)
     {
@@ -147,10 +144,7 @@ Handler::~Handler ()
     }
 }
 
-Handler::Handler (u_short udp_port,
-                  char const *ip_addr,
-                  ACE_TCHAR const *a_interface,
-                  ACE_Reactor &reactor)
+Handler::Handler (u_short const udp_port, char const *ip_addr, ACE_TCHAR const *a_interface, ACE_Reactor &reactor)
 {
   // Create multicast address to listen on.
 
@@ -190,27 +184,29 @@ Handler::Handler (u_short udp_port,
 }
 
 static void
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int const argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("i:u"));
 
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
-      {
-      case 'i':
-        INTERFACE = get_opt.opt_arg ();
-        break;
-      case 'u':
-        // usage same as unknown.
-        ACE_FALLTHROUGH;
-      default:
-        ACE_DEBUG ((LM_DEBUG,
-                    "%s -i interface\n",
-                    argv[0]));
-        ACE_OS::exit (1);
-      }
+    {
+      switch (c)
+        {
+        case 'i':
+          INTERFACE = get_opt.opt_arg ();
+          break;
+        case 'u':
+          // usage same as unknown.
+          ACE_FALLTHROUGH;
+        default:
+          ACE_DEBUG ((LM_DEBUG,
+                      "%s -i interface\n",
+                      argv[0]));
+          ACE_OS::exit (1);
+        }
+    }
 }
 
 int

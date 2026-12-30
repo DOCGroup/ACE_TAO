@@ -50,13 +50,15 @@ Notify_Push_Consumer::push_structured_event (
   CosNotification::StructuredEvent const& event)
 {
   messages_received_++;
-  ACE_DEBUG((LM_DEBUG, "{%d} domain = %s\n", messages_received_,
-    event.header.fixed_header.event_type.domain_name.in ()));
+  ACE_DEBUG ((LM_DEBUG,
+              "{%d} domain = %C\n",
+              this->messages_received_,
+              event.header.fixed_header.event_type.domain_name.in ()));
   this->client_.consumer_done (this);
 }
 
 int
-Notify_Push_Consumer::messages_received()
+Notify_Push_Consumer::messages_received () const
 {
-  return messages_received_;
+  return this->messages_received_;
 }

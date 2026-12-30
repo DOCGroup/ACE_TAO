@@ -6,7 +6,7 @@ class TReceiverImplementation : public POA_Receiver
 public:
   TReceiverImplementation (;
 
-  ~TReceiverImplementation () override;
+  ~TReceiverImplementation () override = default;
   TReceiverImplementation (TReceiverImplementation const&) = delete;
   TReceiverImplementation (TReceiverImplementation&&) = delete;
   TReceiverImplementation& operator= (TReceiverImplementation const&) = delete;

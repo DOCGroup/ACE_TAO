@@ -39,8 +39,8 @@ public:
   int svc () override
   {
     ACE_Thread_ID const id {};
-    thread_id_ = id;
-    while (1)
+    this->thread_id_ = id;
+    while (true)
       {
         ACE_Message_Block *mb = 0;
         if (this->getq (mb) == -1)
@@ -63,7 +63,7 @@ public:
   }
   // Listing 2
 
-  ACE_Thread_ID const& thread_id ()
+  ACE_Thread_ID const &thread_id () const
   {
     return this->thread_id_;
   }
@@ -93,7 +93,8 @@ private:
 class Manager : public ACE_Task<ACE_MT_SYNCH>, private IManager
 {
 public:
-  enum {POOL_SIZE = 5, MAX_TIMEOUT = 5};
+  static constexpr int POOL_SIZE = 5;
+  static constexpr int MAX_TIMEOUT = 5;
 
   Manager ()
     : shutdown_(0), workers_lock_(), workers_cond_(workers_lock_)
@@ -182,17 +183,17 @@ private:
     return 0;
   }
 
-  int done ();
+  bool done () const;
 
 private:
-  int shutdown_;
+  bool shutdown_ {};
   ACE_Thread_Mutex workers_lock_;
   ACE_Condition<ACE_Thread_Mutex> workers_cond_;
   ACE_Unbounded_Queue<Worker* > workers_;
 };
 // Listing 1
 
-int Manager::done ()
+bool Manager::done () const
 {
   return (shutdown_ == 1);
 }
@@ -235,7 +236,7 @@ Manager::shut_down ()
     }
   while (iter.advance ());
 
-  shutdown_ = 1;
+  shutdown_ = true;
 
   return 0;
 }

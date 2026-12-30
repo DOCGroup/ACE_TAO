@@ -18,7 +18,7 @@ int niterations = 5;
 int debug = 0;
 ACE_Atomic_Op<TAO_SYNCH_MUTEX, int> number_of_replies = 0;
 
-CORBA::Long in_number = 931232;
+CORBA::Long const in_number = 931232;
 char const *in_str = "Let's talk AMI.";
 int parameter_corruption = 0;
 
@@ -32,7 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'd':
-        debug = 1;
+        debug = true;
         break;
       case 'k':
         ior = get_opts.opt_arg ();
@@ -83,7 +83,7 @@ public:
   A::AMI_Test_var ami_test_var_;
 
   /// The number of iterations on each client thread.
-  int niterations_;
+  int const niterations_;
 
   /// Var for AMI_AMI_Test_ReplyHandler object.
   A::AMI_AMI_TestHandler_var the_handler_var_;
@@ -100,7 +100,7 @@ public:
       if (result == 0)
         {
           ACE_ERROR ((LM_ERROR, "ERROR: Callback method detected parameter corruption.\n"));
-          parameter_corruption = 1;
+          parameter_corruption = true;
         }
 
       int const reply = --number_of_replies;

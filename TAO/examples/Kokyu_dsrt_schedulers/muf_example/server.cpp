@@ -165,8 +165,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                    task_stats,
                                    enable_yield);
 
-      Simple_Server_var server =
-        server_impl._this ();
+      Simple_Server_var server = server_impl._this ();
 
       CORBA::String_var ior =
         orb->object_to_string (server.in ());
@@ -180,7 +179,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
           if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                                ior_output_file),
                               1);
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());

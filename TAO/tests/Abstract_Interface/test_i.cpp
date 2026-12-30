@@ -71,22 +71,19 @@ passer_i::pass_state (base_out outarg)
 
   // Create the root node.
   StringNode_var sn;
-  ACE_NEW (sn.inout (),
-           OBV_StringNode);
+  ACE_NEW (sn.inout (), OBV_StringNode);
   sn->name ("RootNode");
   tc->root (sn.in ());
 
   // Create the left leaf.
   StringNode_var l_dummy;
-  ACE_NEW (l_dummy.inout (),
-           OBV_StringNode);
+  ACE_NEW (l_dummy.inout (), OBV_StringNode);
   l_dummy->name ("LeftNode");
   sn->left (l_dummy.in ());
 
   // Create the right leaf.
   StringNode_var r_dummy;
-  ACE_NEW (r_dummy.inout (),
-           OBV_StringNode);
+  ACE_NEW (r_dummy.inout (), OBV_StringNode);
   r_dummy->name ("RightNode");
   sn->right (r_dummy.in ());
 

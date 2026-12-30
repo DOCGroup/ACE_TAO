@@ -79,7 +79,7 @@ int TestTask::svc ()
     FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
     if (output_file == 0)
       ACE_ERROR_RETURN ((LM_ERROR,
-                          "Cannot open output file for writing IOR: ns.ior\n"),
+                          ACE_TEXT ("Cannot open output file for writing IOR: ns.ior\n")),
                           1);
     ACE_OS::fprintf (output_file, "%s", namingServiceA_.ior ());
     ACE_OS::fclose (output_file);
@@ -98,7 +98,7 @@ int TestTask::svc ()
       CosNaming::NamingContext::_narrow (obj.in ());
 
     if (CORBA::is_nil(root.in())) {
-      ACE_ERROR ((LM_ERROR, "Error, Nil Naming Context reference\n"));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error, Nil Naming Context reference\n")));
       return 1;
     }
     // Bind the example Naming Context, if necessary
@@ -126,32 +126,32 @@ int TestTask::svc ()
     obj = poa->id_to_reference (oid.in ());
     root->rebind (name, obj.in ());
 
-    ACE_DEBUG ((LM_INFO, "Hello object bound in Naming Service B\n"));
+    ACE_DEBUG ((LM_INFO, ACE_TEXT ("Hello object bound in Naming Service B\n")));
 
     name.length (1);
     obj = orb_->string_to_object (namingServiceA_.ior ());
     root = CosNaming::NamingContext::_narrow (obj.in ());
     root->bind_context (name, example_nc.in ());
 
-    ACE_DEBUG ((LM_INFO, "'example' context of NS B bound in Naming Service A\n"));
+    ACE_DEBUG ((LM_INFO, ACE_TEXT ("'example' context of NS B bound in Naming Service A\n")));
 
     if (shutdown_ns_)
     {
       namingServiceB_.end();
 
-      ACE_DEBUG ((LM_INFO, "Naming Service B shut down\n"));
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("Naming Service B shut down\n")));
     }
 
     // Create shutdown server
     NsShutdown shutdown_servant(orb_.in ());
     PortableServer::ObjectId_var const shutdown_oid = poa->activate_object (std::addressof (shutdown_servant));
     obj = poa->id_to_reference (shutdown_oid.in ());
-    CORBA::String_var ior = orb_->object_to_string (obj.in ());
+    CORBA::String_var const ior = orb_->object_to_string (obj.in ());
 
     output_file= ACE_OS::fopen (ior_shutdown_file, "w");
     if (output_file == 0)
       ACE_ERROR_RETURN ((LM_ERROR,
-                          "Cannot open output file %s for writing IOR: %C\n",
+                          ACE_TEXT ("Cannot open output file %s for writing IOR: %C\n"),
                           ior_shutdown_file,
                           ior.in ()),
                           1);
@@ -168,7 +168,7 @@ int TestTask::svc ()
     namingServiceA_.end();
     if (!shutdown_ns_)
       {
-        namingServiceB_.end();
+        this->namingServiceB_.end ();
       }
 
       return 0;
@@ -187,7 +187,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   TestTask test_ (argc, argv);
   if (test_.activate () == -1)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "Unable to start test task.\n"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to start test task.\n")), -1);
     }
 
   // Wait tasks finish.

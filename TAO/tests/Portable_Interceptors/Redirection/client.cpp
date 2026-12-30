@@ -14,7 +14,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   if (argc != 5)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       "Wrong number of arguments.\n"),
+                       ACE_TEXT ("Wrong number of arguments.\n")),
                       -1);
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:s:"));
@@ -74,7 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
                              options.primary_ior),
                             1);
         }
@@ -83,13 +83,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (int i = 1; i <= 4; ++i)
         {
           ACE_DEBUG ((LM_INFO,
-                      "CLIENT: Issuing request %d.\n",
+                      ACE_TEXT ("CLIENT: Issuing request %d.\n"),
                       i));
 
           number = server->number ();
 
           ACE_DEBUG ((LM_INFO,
-                      "CLIENT: Request %d handled by object %d.\n",
+                      ACE_TEXT ("CLIENT: Request %d handled by object %d.\n"),
                       i,
                       number));
         }
@@ -106,7 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (status != -1)
     ACE_DEBUG ((LM_INFO,
-                "PortableInterceptor::Redirection test passed.\n"));
+                ACE_TEXT ("PortableInterceptor::Redirection test passed.\n")));
 
   return status;
 }

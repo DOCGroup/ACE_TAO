@@ -56,7 +56,7 @@ TAO_FT_Service_Callbacks::select_profile (TAO_MProfile const& mprofile,
 }
 
 CORBA::Boolean
-TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr obj)
+TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr const obj)
 {
   // Get the count
   CORBA::ULong const count = obj->_stubobj ()->base_profiles ().profile_count ();
@@ -88,11 +88,10 @@ TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr obj)
 }
 
 TAO_Service_Callbacks::Profile_Equivalence
-TAO_FT_Service_Callbacks::is_profile_equivalent (TAO_Profile const* this_p,
-                                                 TAO_Profile const* that_p)
+TAO_FT_Service_Callbacks::is_profile_equivalent (TAO_Profile const* const this_p,
+                                                 TAO_Profile const* const that_p)
 {
-  TAO_Tagged_Components const& this_comp =
-    this_p->tagged_components ();
+  TAO_Tagged_Components const& this_comp = this_p->tagged_components ();
 
   TAO_Tagged_Components const& that_comp =
     that_p->tagged_components ();
@@ -153,7 +152,7 @@ TAO_FT_Service_Callbacks::is_profile_equivalent (TAO_Profile const* this_p,
 }
 
 CORBA::ULong
-TAO_FT_Service_Callbacks::hash_ft (TAO_Profile *p, CORBA::ULong max)
+TAO_FT_Service_Callbacks::hash_ft (TAO_Profile * const p, CORBA::ULong const max)
 {
   // At this point we assume that all the checks for other things
   // within the profiles have been satisfied
@@ -217,8 +216,10 @@ TAO_FT_Service_Callbacks::is_permanent_forward_condition (CORBA::Object_ptr cons
           : stub->base_profiles();
 
       if (mprofile.profile_count () == 0)
-        // releasing lock
-        return false;
+        {
+          // releasing lock
+          return false;
+        }
 
       // assuming group-attributes are set for all profiles, check
       // only the first profile
@@ -291,8 +292,8 @@ TAO_FT_Service_Callbacks::raise_transient_failure (
 
 CORBA::Boolean
 TAO_FT_Service_Callbacks::restart_policy_check (
-    IOP::ServiceContextList& service_list,
-    TAO_Profile const* profile)
+    IOP::ServiceContextList const& service_list,
+    TAO_Profile const* const profile) const
 {
   // Check whether the IOP::FT_REQUEST exists within the service
   // context list and FT::FT_GROUP exists within the profile that we

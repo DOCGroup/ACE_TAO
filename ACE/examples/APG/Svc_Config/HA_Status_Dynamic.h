@@ -34,11 +34,11 @@ class HASTATUS_Export HA_Status : public ACE_Service_Object
 
     int fini () override;
 
-    int info (ACE_TCHAR **str, size_t len) const override;
+  int info (ACE_TCHAR **str, size_t len) const override;
 
-  private:
-    ACE_Acceptor<ClientHandler, ACE_SOCK_ACCEPTOR> acceptor_;
-    ACE_INET_Addr listen_addr_;
+private:
+  ACE_Acceptor<ClientHandler, ACE_SOCK_ACCEPTOR> acceptor_;
+  ACE_INET_Addr listen_addr_;
 };
 // Listing 1
 

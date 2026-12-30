@@ -16,6 +16,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c {};
 
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'k':
@@ -31,6 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
+  }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -57,9 +59,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::Long
        aL= 1,
-       bL,
+       bL {},
        cL= 3,
-       rL= 0;
+       rL {};
     ACE_DEBUG( (LM_INFO, ". Long()            "));
     rL= foo->TestLong( aL, bL, cL);
     ACE_DEBUG( (LM_INFO, "a is %d, b is %d, c is %d, r is %d:  ", aL, bL, cL, rL));
@@ -334,10 +336,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_DEBUG( (LM_INFO, ". Any()             "));
     rA= foo->TestAny( aA.in(), bA.out(), cA.inout());
     CORBA::Boolean
-       aB,
-       bB,
-       cB,
-       rB;
+       aB {},
+       bB {},
+       cB {},
+       rB {};
     ACE_DEBUG( (LM_INFO, "a is "));
     if (0 != (aB= (aA>>= aL)))
     {
@@ -405,7 +407,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG( (LM_INFO, ". MyArray()     "));
       Test::MyArray_var arr_ret = foo->TestArray (arr_a, arr_b.out (), arr_c);
-      CORBA::ULong zero (0), one (1); //Use ULong to avoid ambiguity
+      CORBA::ULong const zero (0), one (1); //Use ULong to avoid ambiguity
       if (arr_c[0].length () != 1 || arr_c[0][0] != 24)
         {
           ACE_DEBUG( (LM_ERROR, "arr_c[0] is wrong\n")); testFailed = true;

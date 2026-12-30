@@ -32,10 +32,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     name.length (1);
     name[0].id = CORBA::string_dup ("example");
     try {
-      CORBA::Object_var dummy = root->resolve( name );
+      CORBA::Object_var dummy = root->resolve(name);
     }
     catch(CosNaming::NamingContext::NotFound const&) {
-      CosNaming::NamingContext_var dummy = root->bind_new_context( name );
+      CosNaming::NamingContext_var dummy = root->bind_new_context(name);
     }
 
     // Bind the Messenger object

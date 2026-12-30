@@ -222,7 +222,6 @@ TAO_Stub::create_ior_info (IOP::IOR *&ior_info, CORBA::ULong &index)
       this->ior_info_ = tmp_info;
     }
 
-
   for (CORBA::ULong ind {};
        ind < this->base_profiles_.profile_count ();
        ++ind)

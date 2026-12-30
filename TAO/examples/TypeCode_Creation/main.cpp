@@ -59,10 +59,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       label_value = 0;
       foo_members[4].label <<= label_value;
 
-      CORBA::TypeCode_ptr foo_tc = orb->create_union_tc ("IDL:foo:1.0",
-                                                          "foo",
-                                                          CORBA::_tc_short,
-                                                          foo_members);
+      CORBA::TypeCode_ptr foo_tc = orb->create_union_tc ("IDL:foo:1.0", "foo", CORBA::_tc_short, foo_members);
 
       length = 2;
 
@@ -79,9 +76,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       bar_members[1].type_def = CORBA::IDLType::_nil ();
 
-      CORBA::TypeCode_var bar_tc = orb->create_struct_tc ("IDL:bar:1.0",
-                                                          "bar",
-                                                          bar_members);
+      CORBA::TypeCode_var bar_tc = orb->create_struct_tc ("IDL:bar:1.0", "bar", bar_members);
 
       // Check for equality with the typecode created by the IDL compiler.
       CORBA::Boolean eq = bar_tc->equal (_tc_bar);

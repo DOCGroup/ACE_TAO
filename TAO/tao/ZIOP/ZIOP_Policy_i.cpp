@@ -24,7 +24,7 @@ CompressorIdLevelListPolicy::CompressorIdLevelListPolicy ()
   , ::CORBA::Policy ()
   , ::ZIOP::CompressorIdLevelListPolicy ()
   , ::CORBA::LocalObject ()
-  , value_ (0)
+  , value_ {}
 {
 }
 

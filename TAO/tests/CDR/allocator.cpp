@@ -32,8 +32,7 @@ class Application_Simulator
 public:
   /// Constructor, limits the amount of fragmentation and memory this
   /// class takes.
-  Application_Simulator (int max_fragments,
-                    int max_fragment_size);
+  Application_Simulator (int const max_fragments, int const max_fragment_size);
   /// Destructor, releases any memory left behind.
   ~Application_Simulator ();
   Application_Simulator (Application_Simulator const&) = delete;
@@ -46,7 +45,7 @@ public:
    * releases some memory too, the amount of memory allocated and the
    * number of allocations is random.
    */
-  void upcall (unsigned int* seed);
+  void upcall (unsigned int *const seed);
 
 private:
   /// The allocated buffers.
@@ -56,7 +55,7 @@ private:
   int max_fragments_;
 
   /// The maximum size of any element of @c buffers_.
-  int max_fragment_size_;
+  int const max_fragment_size_;
 };
 
 int
@@ -164,10 +163,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               cdr_encoding.start_incr ();
 
               char buffer[DEFAULT_BUFFER_SIZE];
-              ACE_OutputCDR cdr (buffer, sizeof (buffer),
-                                TAO_ENCAP_BYTE_ORDER,
-                                buffer_allocator,
-                                dblock_allocator);
+              ACE_OutputCDR cdr (buffer, sizeof (buffer), TAO_ENCAP_BYTE_ORDER, buffer_allocator, dblock_allocator);
 
               for (int k {}; k < n; ++k)
                 {
@@ -230,7 +226,7 @@ Application_Simulator::~Application_Simulator ()
 }
 
 void
-Application_Simulator::upcall (unsigned int* seed)
+Application_Simulator::upcall (unsigned int *const seed)
 {
   for (char** i = this->buffers_;
        i != this->buffers_ + this->max_fragments_;

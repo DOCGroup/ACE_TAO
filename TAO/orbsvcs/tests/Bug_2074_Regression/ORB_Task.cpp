@@ -17,8 +17,7 @@ ORB_Task::svc ()
   try
   {
     CORBA::Object_var ncRef =
-        orb_->string_to_object (
-          "corbaloc:iiop:10.175.12.99:15025/NameService");
+        orb_->string_to_object ("corbaloc:iiop:10.175.12.99:15025/NameService");
 
       CORBA::PolicyList policies {};
 

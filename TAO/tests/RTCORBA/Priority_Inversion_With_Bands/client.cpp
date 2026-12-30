@@ -11,7 +11,7 @@ struct Client_Options
   ACE_TCHAR const *ior {ACE_TEXT("file://ior_1")};
   int iterations {12};
   CORBA::ULong work {2};
-  int make_banded_invocations {};
+  bool make_banded_invocations {};
 };
 
 int
@@ -63,8 +63,8 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb, Client_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
+
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -78,7 +78,8 @@ private:
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb, Client_Options const &options)
+            CORBA::ORB_ptr orb,
+            Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb)),
     options_ (options)
@@ -192,8 +193,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in (), options);
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
@@ -206,15 +206,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (errno == EPERM)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot create thread with scheduling policy %s\n"
+                                 "Cannot create thread with scheduling policy %C\n"
                                  "because the user does not have the appropriate privileges, terminating program....\n"
                                  "Check svc.conf options and/or run as root\n",
                                  sched_policy_name (orb->orb_core ()->orb_params ()->ace_sched_policy ())),
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (false);
+            }
         }
 
       // Wait for task to exit.

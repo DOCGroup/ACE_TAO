@@ -5,7 +5,7 @@ ACEXML_Element_Tree_Node::ACEXML_Element_Tree_Node ()
 }
 
 ACEXML_INLINE ACEXML_Element_Tree_Node *
-ACEXML_Element_Tree_Node::next ()
+ACEXML_Element_Tree_Node::next () const
 {
   return this->next_;
 }
@@ -40,7 +40,7 @@ ACEXML_Element_Tree_List_Node::ACEXML_Element_Tree_List_Node ()
 }
 
 ACEXML_INLINE ACEXML_Element_Tree_List_Node::LIST_TYPE
-ACEXML_Element_Tree_List_Node::get ()
+ACEXML_Element_Tree_List_Node::get () const
 {
   return this->type_;
 }
@@ -56,7 +56,7 @@ ACEXML_INLINE
 ACEXML_Element_Tree_List_Stack::ACEXML_Element_Tree_List_Stack () = default;
 
 ACEXML_INLINE ACEXML_Element_Tree_List_Node *
-ACEXML_Element_Tree_List_Stack::top ()
+ACEXML_Element_Tree_List_Stack::top () const
 {
   return this->top_;
 }
@@ -80,8 +80,8 @@ ACEXML_Element_Tree_List_Stack::pop ()
   return nullptr;
 }
 
-ACEXML_INLINE int
-ACEXML_Element_Tree_List_Stack::empty ()
+ACEXML_INLINE bool
+ACEXML_Element_Tree_List_Stack::empty () const
 {
   return this->top_ == nullptr;
 }

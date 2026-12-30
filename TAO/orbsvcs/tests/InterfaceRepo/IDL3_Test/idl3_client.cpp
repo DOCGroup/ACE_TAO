@@ -1179,7 +1179,7 @@ IDL3_Client::valuetype_attribute_test (
           return -1;
         }
 
-      CORBA::TCKind kind =
+      CORBA::TCKind const kind =
         desc->attributes[i].type->kind ();
 
       if (kind != ATTR_TC_KINDS[i])

@@ -138,7 +138,7 @@ Consumer_Handler::run ()
 }
 
 ACE_Reactor *
-Consumer_Handler::reactor()
+Consumer_Handler::reactor () const
 {
   // @@ Please see if there's a way to get to the Reactor without
   // using the TAO_ORB_Core_instance().
@@ -146,13 +146,13 @@ Consumer_Handler::reactor()
 }
 
 Event_Comm::Consumer_ptr
-Consumer_Handler::receiver ()
+Consumer_Handler::receiver () const
 {
   return this->receiver_.in ();
 }
 
 Event_Comm::Notifier_ptr
-Consumer_Handler::notifier ()
+Consumer_Handler::notifier () const
 {
   return this->notifier_.in ();
 }

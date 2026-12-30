@@ -91,9 +91,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Create an object
     PortableServer::Servant_var<Messenger_i> const servant = new Messenger_i;
-    PortableServer::ObjectId_var oid = poa->activate_object(servant.in());
-    CORBA::Object_var messenger_obj = poa->id_to_reference(oid.in());
-    root->rebind(name, messenger_obj.in());
+    PortableServer::ObjectId_var oid = poa->activate_object(servant.in ());
+    CORBA::Object_var messenger_object = poa->id_to_reference(oid.in());
+    root->rebind(name, messenger_object.in ());
 
     // Also try rebinding to a simple path.
     CosNaming::Name_var simp_name = root->to_name("Simple");
@@ -105,7 +105,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root->bind_new_context(simp_name.in());
     }
     simp_name = root->to_name("Simple/Messenger");
-    root->rebind(simp_name.in(), messenger_obj.in());
+    root->rebind(simp_name.in(), messenger_object.in());
 
     // Convert Name to String Name.
     CORBA::String_var str_name = root->to_string(name);

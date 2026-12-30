@@ -20,7 +20,7 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-int ACE_RAPI_Session::rsvp_error = 0;
+int ACE_RAPI_Session::rsvp_error {};
 
 // Call back function used by RAPI to report RSVP events. This
 // function translates the RAPI QoS parameters into the more generic
@@ -256,8 +256,8 @@ ACE_RAPI_Session::open (ACE_INET_Addr dest_addr,
                                         this,
                                         &rsvp_error)) == NULL_SID)
     ACELIB_ERROR_RETURN ((LM_ERROR,
-                       "rapi_session () call fails. Error\n"),
-                      -1);
+                            "rapi_session () call fails. Error\n"),
+                           -1);
   else
     {
       ACELIB_DEBUG ((LM_DEBUG,
@@ -293,7 +293,7 @@ ACE_RAPI_Session::close ()
 
 /// Returns the most recent QoS event.
 ACE_QoS_Session::RSVP_Event_Type
-ACE_RAPI_Session::rsvp_event_type ()
+ACE_RAPI_Session::rsvp_event_type () const
 {
   return this->rsvp_event_type_;
 }
@@ -465,8 +465,8 @@ ACE_RAPI_Session::receiving_qos (ACE_QoS const &ace_qos)
                        0) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             "(%N|%l)rapi_reserve () error:\n\tRESV Generation can't be started\n"),
-                            -1);
+                                "(%N|%l)rapi_reserve () error:\n\tRESV Generation can't be started\n"),
+                               -1);
         }
       else
         {
@@ -538,8 +538,8 @@ ACE_RAPI_Session::receiving_qos (ACE_QoS const &ace_qos)
                    flow_spec) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         "rapi_reserve () error:\n\tRESV Generation can't be started\n"),
-                        -1);
+                            "rapi_reserve () error:\n\tRESV Generation can't be started\n"),
+                           -1);
     }
   else
     {
@@ -648,7 +648,7 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // This is a GQoS session ID generator.
-int ACE_GQoS_Session::GQoS_session_id = 0;
+int ACE_GQoS_Session::GQoS_session_id {};
 
 ACE_GQoS_Session::ACE_GQoS_Session ()
 {
@@ -727,7 +727,7 @@ ACE_GQoS_Session::update_qos ()
 
 /// Returns the most recent QoS event.
 ACE_QoS_Session::RSVP_Event_Type
-ACE_GQoS_Session::rsvp_event_type ()
+ACE_GQoS_Session::rsvp_event_type () const
 {
   return this->rsvp_event_type_;
 }

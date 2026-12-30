@@ -55,14 +55,16 @@ Handle_R_Dgram::init (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("p:"), 0);
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
-      {
-      case 'p':
-        sidg.set (ACE_OS::atoi (get_opt.opt_arg ()));
-        break;
-      default:
-        break;
-      }
+    {
+      switch (c)
+        {
+        case 'p':
+          sidg.set (ACE_OS::atoi (get_opt.opt_arg ()));
+          break;
+        default:
+          break;
+        }
+    }
 
   if (this->open (sidg) == -1)
     {

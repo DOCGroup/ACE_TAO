@@ -48,7 +48,7 @@ Consumer_Handler::~Consumer_Handler ()
 
 // Reads the Server factory IOR from a file.
 int
-Consumer_Handler::read_ior (ACE_TCHAR *filename)
+Consumer_Handler::read_ior (ACE_TCHAR const *filename)
 {
   // Open the file for reading.
   ACE_HANDLE f_handle = ACE_OS::open (filename, 0);
@@ -67,7 +67,7 @@ Consumer_Handler::read_ior (ACE_TCHAR *filename)
   if (data == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Unable to read ior: %p\n"),
+                         "Unable to read ior: %m\n"),
                         -1);
     }
 
@@ -103,9 +103,9 @@ Consumer_Handler::parse_args ()
         if (result < 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read ior from %s : %p\n",
-                               get_opts.opt_arg ()),
-                              -1);
+                                 "Unable to read ior from %s : %p\n",
+                                 get_opts.opt_arg ()),
+                                -1);
           }
         break;
 
@@ -129,17 +129,17 @@ Consumer_Handler::parse_args ()
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " [-d]"
-                           " [-f ior-file]"
-                           " [-k ior]"
-                           " [-x]"
-                           " [-s]"
-                           " [-a stock_name]"
-                           " [-t threshold]"
-                           "\n",
-                           this->argv_[0]),
-                          -1);
+                             "usage:  %s"
+                             " [-d]"
+                             " [-f ior-file]"
+                             " [-k ior]"
+                             " [-x]"
+                             " [-s]"
+                             " [-a stock_name]"
+                             " [-t threshold]"
+                             "\n",
+                             this->argv_[0]),
+                            -1);
       }
 
   // Indicates successful parsing of command line.
@@ -323,8 +323,8 @@ Consumer_Handler::run ()
                                             this->consumer_var_.in ());
 
           // Note the registration.
-          this->registered_ = 1;
-          this->unregistered_ = 0;
+          this->registered_ = true;
+          this->unregistered_ = false;
 
           ACE_DEBUG ((LM_DEBUG,
                       "registeration done!\n"));

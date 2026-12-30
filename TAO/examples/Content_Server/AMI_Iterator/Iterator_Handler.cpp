@@ -144,7 +144,7 @@ Iterator_Handler::deactivate ()
 
 int
 Iterator_Handler::get_viewer (char *viewer,
-                              size_t length)
+                              size_t length) const
 {
   char const *const content_type = this->metadata_->content_type.in ();
 
@@ -210,7 +210,7 @@ Iterator_Handler::get_viewer (char *viewer,
 }
 
 int
-Iterator_Handler::spawn_viewer ()
+Iterator_Handler::spawn_viewer () const
 {
   char viewer[BUFSIZ];
 

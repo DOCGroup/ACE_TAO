@@ -29,8 +29,8 @@ EventSequenceConsumer_i::disconnect_sequence_push_consumer ()
   PortableServer::Current_var current =
     PortableServer::Current::_narrow (obj.in ());
   PortableServer::POA_var const poa = current->get_POA ();
-  PortableServer::ObjectId_var objectId = current->get_object_id();
-  poa->deactivate_object(objectId.in());
+  PortableServer::ObjectId_var const object_id = current->get_object_id ();
+  poa->deactivate_object (object_id.in ());
 }
 
 void

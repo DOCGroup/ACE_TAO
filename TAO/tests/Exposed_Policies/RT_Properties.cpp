@@ -72,7 +72,7 @@ RT_Properties::priority (RTCORBA::Priority priority)
 }
 
 RTCORBA::Priority
-RT_Properties::priority ()
+RT_Properties::priority () const
 {
   return this->priority_;
 }
@@ -84,7 +84,7 @@ RT_Properties::priority_bands (RTCORBA::PriorityBands const &priority_bands)
 }
 
 RTCORBA::PriorityBands const &
-RT_Properties::priority_bands ()
+RT_Properties::priority_bands () const
 {
   return this->priority_bands_;
 }
@@ -96,7 +96,7 @@ RT_Properties::ior_source (ACE_TCHAR const *s)
 }
 
 ACE_TCHAR const *
-RT_Properties::ior_source ()
+RT_Properties::ior_source () const
 {
   return this->ior_source_.c_str ();
 }

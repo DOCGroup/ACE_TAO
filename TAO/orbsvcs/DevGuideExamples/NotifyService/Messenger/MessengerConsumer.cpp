@@ -11,10 +11,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var naming_obj =
+      CORBA::Object_var const naming_obj =
         orb->resolve_initial_references ("NameService");
 
-      CosNaming::NamingContext_var naming_context =
+      CosNaming::NamingContext_var const naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
 
       CosNaming::Name name;
@@ -26,7 +26,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CosNotifyChannelAdmin::EventChannel::_narrow(ecObj.in());
 
       CosNotifyChannelAdmin::AdminID adminid;
-      CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
+      CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
         CosNotifyChannelAdmin::AND_OP;
 
       CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
@@ -39,11 +39,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in());
 
       PortableServer::Servant_var<StructuredEventConsumer_i> const servant = new StructuredEventConsumer_i (orb.in ());
-
-      PortableServer::ObjectId_var objectId = poa->activate_object (servant.in());
-
-      CORBA::Object_var const consumer_obj = poa->id_to_reference (objectId.in ());
-
+      PortableServer::ObjectId_var const object_id = poa->activate_object (servant.in ());
+      CORBA::Object_var const consumer_obj = poa->id_to_reference (object_id.in ());
       CosNotifyComm::StructuredPushConsumer_var const consumer =
         CosNotifyComm::StructuredPushConsumer::_narrow (consumer_obj.in ());
 
@@ -56,7 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CosNotifyChannelAdmin::StructuredProxyPushSupplier_var supplier_proxy;
       supplier_proxy = CosNotifyChannelAdmin::StructuredProxyPushSupplier::
-       _narrow(proxy_supplier.in());
+       _narrow(proxy_supplier.in ());
 
       supplier_proxy->connect_structured_push_consumer (consumer.in ());
 
@@ -68,7 +65,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       added[0].type_name = CORBA::string_dup ("examples");
       removed[0].domain_name = CORBA::string_dup ("*");
       removed[0].type_name = CORBA::string_dup ("*");
-
       supplier_proxy->subscription_change (added, removed);
 
       PortableServer::POAManager_var poa_manager = poa->the_POAManager();

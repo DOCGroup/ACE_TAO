@@ -15,9 +15,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Value::_tao_obv_static_repository_id (),
         new Value_init);
 
-       CORBA::Object_var const object = orb->resolve_initial_references ("CodecFactory");
+      CORBA::Object_var const object = orb->resolve_initial_references ("CodecFactory");
 
-       IOP::CodecFactory_var const codec_factory = IOP::CodecFactory::_narrow (object.in ());
+      IOP::CodecFactory_var const codec_factory = IOP::CodecFactory::_narrow (object.in ());
       IOP::Encoding const encoding {IOP::ENCODING_CDR_ENCAPS, 1, 2};
 
       IOP::Codec_var const codec = codec_factory->create_codec (encoding);

@@ -100,7 +100,7 @@ Test_Singleton::Test_Singleton (u_short variety)
   if (variety_ != current_++)
     {
       ACE_DEBUG ((LM_ERROR,
-                  ACE_TEXT ("ERROR: instance %u created out of order!\n"),
+                  ACE_TEXT ("ERROR: instance %d created out of order!\n"),
                  variety_));
       ++error;
     }
@@ -386,7 +386,7 @@ testUnloadingACELoggingStrategy (int, ACE_TCHAR *[])
   // these skew the scoreboard results.
   u_long const mask = ACE_LOG_MSG->priority_mask (ACE_Log_Msg::PROCESS);
   ACE_LOG_MSG->priority_mask (mask & ~LM_ERROR, ACE_Log_Msg::PROCESS);
-  ACE_DEBUG ((LM_DEBUG, "Was %x, now %x\n", mask, mask & ~LM_ERROR));
+  ACE_DEBUG ((LM_DEBUG, "Was %Lx, now %Lx\n", mask, mask & ~LM_ERROR));
   int const error_count = ACE_Service_Config::process_directive (load_logger);
   ACE_LOG_MSG->priority_mask (mask);
   if (error_count != 0)
@@ -514,7 +514,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
   repository.insert (std::addressof (s1));
@@ -522,7 +522,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
   repository.insert (std::addressof (s2));
@@ -530,7 +530,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
   if (repository.remove (ACE_TEXT ("1"), &result) != 0)
@@ -543,7 +543,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
   if (repository.array ()[1] != nullptr)
@@ -558,7 +558,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
   repository.remove (ACE_TEXT ("0"), &result);
@@ -574,7 +574,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
   repository.close ();
@@ -582,7 +582,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
 }

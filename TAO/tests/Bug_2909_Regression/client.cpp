@@ -30,7 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'd':
-        debug = 1;
+        debug = true;
         break;
       case 'k':
         ior = get_opts.opt_arg ();
@@ -81,7 +81,7 @@ public:
   A::AMI_Test_var ami_test_var_;
 
   /// The number of iterations on each client thread.
-  int niterations_;
+  int const niterations_;
 
   /// Var for AMI_AMI_Test_ReplyHandler object.
   A::AMI_AMI_TestHandler_var the_handler_var_;
@@ -296,7 +296,7 @@ Client::svc ()
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
-      invalid_exception = 1;
+      invalid_exception = true;
     }
   return 0;
 }

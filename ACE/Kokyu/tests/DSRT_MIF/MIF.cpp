@@ -47,7 +47,7 @@ class MyTask : public ACE_Task_Base
 public:
   MyTask (ACE_Barrier& bar,
           Kokyu::DSRT_Dispatcher<mif_scheduler_traits>* dispatcher,
-          mif_scheduler_traits::QoSDescriptor_t& qos,
+          mif_scheduler_traits::QoSDescriptor_t const &qos,
           int exec_duration)
     : barrier_ (bar),
       dispatcher_ (dispatcher),
@@ -107,9 +107,9 @@ int MyTask::svc ()
       {
         seconds_tracker.set (0, 0);
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) Currently running guid=%d")
-                    ACE_TEXT (", qos_.importance=%d\n"),
-                    guid_, qos_.importance_));
+                      ACE_TEXT ("(%t) Currently running guid=%d")
+                      ACE_TEXT (", qos_.importance=%Ld\n"),
+                      guid_, qos_.importance_));
       }
       timer.reset ();
       timer.start ();

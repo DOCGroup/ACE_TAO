@@ -50,6 +50,7 @@ struct ArgStruct
 {
   ArgStruct &operator= (ArgStruct const &) = delete;
   ArgStruct &operator= (ArgStruct &&) = delete;
+
   Stream_Ptr stream;
   ACE_CDR::ULong numIters {};
 };
@@ -113,10 +114,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
     ACE_CDR::Short reply {};
     if ((dataModeStream->send_n(&reply, ACE_CDR::SHORT_SIZE, nullptr, &bt)) == -1)
       {
-        ACE_ERROR_RETURN((LM_ERROR,
-                          ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("send_n")),
-                         0);
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("send_n")), 0);
       }
   } while (--numIterations);
 
@@ -178,8 +176,8 @@ static void run_server (ACE_HANDLE handle)
     // tcp case
     if (-1 == dataModeStream->set_option(IPPROTO_TCP, TCP_NODELAY, &nagle, sizeof nagle)){
       ACE_ERROR ((LM_ERROR,
-                  "%p\n",
-                  "set_option"));
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("set_option")));
       return;
     }
   }

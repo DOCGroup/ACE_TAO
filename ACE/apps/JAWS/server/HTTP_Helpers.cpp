@@ -19,7 +19,7 @@ HTTP_Helper::months_[12]=
 
 char const *HTTP_Helper::alphabet_ = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
-char * HTTP_Helper::date_string_ = 0;
+char * HTTP_Helper::date_string_ {};
 ACE_SYNCH_MUTEX HTTP_Helper::mutex_;
 
 ACE_SYNCH_MUTEX HTTP_Status_Code::lock_;
@@ -170,10 +170,12 @@ int
 HTTP_Helper::HTTP_month (char const *month)
 {
   for (size_t i = 0; i < 12; ++i)
-    if (std::strcmp (month, HTTP_Helper::months_[i]) == 0)
-      {
-        return i;
-      }
+    {
+      if (std::strcmp (month, HTTP_Helper::months_[i]) == 0)
+        {
+          return i;
+        }
+    }
 
   return -1;
 }

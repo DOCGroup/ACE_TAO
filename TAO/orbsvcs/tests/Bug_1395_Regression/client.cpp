@@ -52,7 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Server reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Server reference <%s>\n"),
                              ior),
                             1);
         }

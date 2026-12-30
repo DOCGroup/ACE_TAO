@@ -183,9 +183,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
             std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
               ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
             if (output_file)
-              {
-                ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-              }
+            {
+              ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+            }
           }
 
           CosNotifyChannelAdmin::SupplierAdmin_var admin =

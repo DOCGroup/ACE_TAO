@@ -25,7 +25,7 @@ Client_Task::make_iogr (char const *domain_id, CORBA::ULongLong group_id, CORBA:
 
   if (CORBA::is_nil (remote_server.in ()))
     {
-      ACE_ERROR ((LM_ERROR, "Error: Remote server is not started.\n"));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error: Remote server is not started.\n")));
       throw CORBA::INTERNAL ();
     }
 
@@ -34,7 +34,7 @@ Client_Task::make_iogr (char const *domain_id, CORBA::ULongLong group_id, CORBA:
 
   if (CORBA::is_nil (collocated_server.in ()))
     {
-      ACE_ERROR ((LM_ERROR, "Error: Collocated server is not started.\n"));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error: Collocated server is not started.\n")));
       throw CORBA::INTERNAL ();
     }
 
@@ -68,14 +68,11 @@ Client_Task::make_iogr (char const *domain_id, CORBA::ULongLong group_id, CORBA:
   TAO_FT_IOGR_Property iogr_prop (ft_tag_component);
 
   // Set the property
-  CORBA::Boolean retval = this->iorm_->set_property (&iogr_prop,
-                                              new_ref.in ());
+  CORBA::Boolean retval = this->iorm_->set_property (&iogr_prop, new_ref.in ());
 
   // Set the primary
   // See we are setting the second ior as the primary
-  retval = this->iorm_->set_primary (&iogr_prop,
-                              remote_server.in (),
-                              new_ref.in ());
+  retval = this->iorm_->set_primary (&iogr_prop, remote_server.in (), new_ref.in ());
 
   ACE_UNUSED_ARG (retval);
 
@@ -110,7 +107,9 @@ int Client_Task::svc ()
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-            "Object reference <%s> is nil\n", iorgr_string.in()), 1);
+                             ACE_TEXT ("Object reference <%C> is nil\n"),
+                             iorgr_string.in ()),
+                            1);
         }
 
       CORBA::Object_var remote_server (
@@ -127,7 +126,7 @@ int Client_Task::svc ()
 
       if (!collocated_server->_is_collocated ())
         {
-          ACE_DEBUG ((LM_ERROR, "Test has no sense, because collocation is disabled.\n"));
+          ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Test has no sense, because collocation is disabled.\n")));
         }
       else
         {

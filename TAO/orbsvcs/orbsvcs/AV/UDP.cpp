@@ -95,17 +95,17 @@ TAO_AV_UDP_Flow_Handler::change_qos(AVStreams::QoS qos)
   int ret {};
   CORBA::Long dscp {};
   CORBA::Long ecn {};
-  int dscp_flag=0;
+  bool dscp_flag = false;
   for(i=0; i < qos.QoSParams.length(); ++i)
     {
       if( std::strcmp( qos.QoSParams[i].property_name.in(), "Diffserv_Codepoint") == 0)
         {
           qos.QoSParams[i].property_value >>= dscp;
-          dscp_flag=1;
+          dscp_flag = true;
           // DSCP value can only be 6 bits wide
           if(!((dscp >= 0) && (dscp <= 63)))
             {
-              dscp_flag = 0;
+              dscp_flag = false;
               ORBSVCS_DEBUG((LM_DEBUG, "(%N,%l) ECN value can only be (0-3) not %d\n", ecn));
               return -1;
             }
@@ -455,12 +455,12 @@ TAO_AV_UDP_Acceptor::open_i (ACE_INET_Addr *inet_addr,
     {
       // this variable is only used for RTP/UDP; RFC 1889 requires an even/odd
       //  consecutive port pair
-      int get_new_port = 1;
+      bool get_new_port = true;
 
       while (get_new_port)
         {
           // assume the ports will be OK
-          get_new_port = 0;
+          get_new_port = false;
 
           result = TAO_AV_UDP_Connection_Setup::setup (flow_handler,
                                                        inet_addr,
@@ -487,7 +487,7 @@ TAO_AV_UDP_Acceptor::open_i (ACE_INET_Addr *inet_addr,
                       delete local_addr;
                       local_addr = nullptr;
                       delete flow_handler;
-                      get_new_port = 1;
+                      get_new_port = true;
                     }
                   else
                     {
@@ -513,7 +513,7 @@ TAO_AV_UDP_Acceptor::open_i (ACE_INET_Addr *inet_addr,
                           delete flow_handler;
                           delete local_control_addr;
                           delete control_flow_handler;
-                          get_new_port = 1;
+                          get_new_port = true;
                         }
                       else
                         {
@@ -651,12 +651,12 @@ TAO_AV_UDP_Connector::connect (TAO_FlowSpec_Entry *entry,
     {
       // this variable is only used for RTP/UDP; RFC 1889 requires an even/odd
       //  consecutive port pair
-      int get_new_port = 1;
+      bool get_new_port = true;
 
       while (get_new_port)
         {
           // assume the ports will be OK
-          get_new_port = 0;
+          get_new_port = false;
 
           ACE_Addr *addr;
           if ((addr = entry->get_peer_addr ()) != nullptr)
@@ -682,7 +682,7 @@ TAO_AV_UDP_Connector::connect (TAO_FlowSpec_Entry *entry,
                   delete local_addr;
                   local_addr = nullptr;
                   delete flow_handler;
-                  get_new_port = 1;
+                  get_new_port = true;
                 }
               else
                 {
@@ -701,9 +701,7 @@ TAO_AV_UDP_Connector::connect (TAO_FlowSpec_Entry *entry,
                           ACE_TString addr_str (ACE_TEXT_CHAR_TO_TCHAR(local_addr->get_host_name ()));
                           addr_str += ACE_TEXT(":");
                           addr_str += ACE_OS::itoa (local_addr->get_port_number () + 1, buf, 10);
-                          ACE_NEW_RETURN (local_control_addr,
-                                          ACE_INET_Addr (addr_str.c_str ()),
-                                          -1);
+                          ACE_NEW_RETURN (local_control_addr, ACE_INET_Addr (addr_str.c_str ()), -1);
                           local_control_addr->addr_to_string (buf, BUFSIZ);
                         }
 
@@ -732,7 +730,7 @@ TAO_AV_UDP_Connector::connect (TAO_FlowSpec_Entry *entry,
                       delete flow_handler;
                       delete local_control_addr;
                       delete control_flow_handler;
-                      get_new_port = 1;
+                      get_new_port = true;
                     }
                   else
                     {
@@ -836,12 +834,13 @@ TAO_AV_UDP_Connection_Setup::setup (TAO_AV_Flow_Handler *&flow_handler,
       // Now disable Multicast loopback.
       // @@Should we make this a policy?
 #if defined (ACE_HAS_IP_MULTICAST)
-      if (handler->get_mcast_socket ()->set_option (IP_MULTICAST_LOOP,
-                                                    0) < 0)
+      if (handler->get_mcast_socket ()->set_option (IP_MULTICAST_LOOP, 0) < 0)
+      {
         if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_UDP_MCast_Acceptor::multicast loop disable failed\n"));
         }
+      }
       // @@ This should also be policies.
 #endif /*ACE_HAS_IP_MULTICAST*/
 
@@ -885,9 +884,7 @@ TAO_AV_UDP_Connection_Setup::setup (TAO_AV_Flow_Handler *&flow_handler,
                         -1);
 
       TAO_AV_UDP_Flow_Handler *handler;
-      ACE_NEW_RETURN (handler,
-                      TAO_AV_UDP_Flow_Handler,
-                      -1);
+      ACE_NEW_RETURN (handler, TAO_AV_UDP_Flow_Handler, -1);
 
       flow_handler = handler;
 
@@ -913,11 +910,9 @@ TAO_AV_UDP_Connection_Setup::setup (TAO_AV_Flow_Handler *&flow_handler,
       {
         return 0;
       }
-      else if (handler->get_socket ()->set_option (SOL_SOCKET,
-                                                   SO_RCVBUF,
-                                                   (void *) &rcvbufsize,
-                                                   sizeof (rcvbufsize)) == -1
-               && errno != ENOTSUP)
+      else if (handler->get_socket ()->set_option (
+                 SOL_SOCKET, SO_RCVBUF, (void*)&rcvbufsize, sizeof (rcvbufsize)) == -1 &&
+               errno != ENOTSUP)
       {
         return 0;
       }

@@ -81,9 +81,7 @@ write_iors_to_file (char const *ior)
     if (!output_file)
       ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %s\n", ior_output_file), -1);
 
-    result = ACE_OS::fprintf (output_file.get (),
-                              "%s",
-                              ior);
+    result = ACE_OS::fprintf (output_file.get (), "%s", ior);
   }
 
   if (result != std::strlen (ior))

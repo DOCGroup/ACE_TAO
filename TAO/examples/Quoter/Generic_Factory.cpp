@@ -233,6 +233,7 @@ Quoter_Generic_Factory_Server::parse_args ()
   int exit_code {};
 
   while ((opt = get_opt ()) != EOF)
+  {
     switch (opt)
       {
       case 'd':  // debug flag.
@@ -258,6 +259,7 @@ Quoter_Generic_Factory_Server::parse_args ()
         ACE_OS::exit (exit_code);
         break;
       }
+  }
   return 0;
 }
 

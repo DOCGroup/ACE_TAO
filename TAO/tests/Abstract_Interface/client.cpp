@@ -16,8 +16,6 @@ struct Options
   test_select which_test {TEST_ALL};
 };
 
-
-
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
@@ -28,11 +26,11 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
     switch (c)
       {
       case 'k':
-              options.ior_input_file = get_opts.optarg;
-              break;
+        options.ior_input_file = get_opts.optarg;
+        break;
       case 'd':
-              options.debug = 1;
-              break;
+        options.debug = true;
+        break;
       case 's':
               options.which_test = TEST_STATE;
               break;
@@ -56,14 +54,14 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 }
 
 void
-dump_node (BaseNode* bn, int indent, Options const &options)
+dump_node (BaseNode * const bn, int const indent, Options const &options)
 {
   if (bn == nullptr)
     {
       return;
     }
 
-  StringNode * const sn = StringNode::_downcast (bn);
+  StringNode const * const sn = StringNode::_downcast (bn);
 
   if (options.debug)
     {
@@ -73,41 +71,38 @@ dump_node (BaseNode* bn, int indent, Options const &options)
 
       if (sn != nullptr)
         {
-          ACE_DEBUG ((LM_DEBUG, "%x <StringNode> %C\n",
+          ACE_DEBUG ((LM_DEBUG, "%@ <StringNode> %C\n",
                      bn,
                      sn->name ()));
         }
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "%x <BaseNode>\n",
+                      "%@ <BaseNode>\n",
                       bn));
         }
     }
 
-  dump_node (bn->left (),
-             indent + 1, options);
-  dump_node (bn->right (),
-             indent + 1, options);
+  dump_node (bn->left (), indent + 1, options);
+  dump_node (bn->right (), indent + 1, options);
 }
 
 void
-dump_tree (TreeController *tc, Options const &options)
+dump_tree (TreeController * const tc, Options const &options)
 {
   if (options.debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) start tree dump <%x>\n",
+                  "(%P|%t) start tree dump <%@>\n",
                   tc));
     }
 
-  dump_node (tc->root (),
-             1, options);
+  dump_node (tc->root (), 1, options);
 
   if (options.debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) end tree dump <%x>\n",
+                  "(%P|%t) end tree dump <%@>\n",
                   tc));
     }
 }

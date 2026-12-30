@@ -35,12 +35,12 @@ public:
 
   void go () override
   {
-    started_ = true;
+    this->started_ = true;
   }
 
   void done () override
   {
-    started_ = false;
+    this->started_ = false;
   }
 
   void wait_for_startup ()

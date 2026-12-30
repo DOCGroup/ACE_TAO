@@ -26,14 +26,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Any orb_timeout {};
       orb_timeout <<= timeout;
       policy_list.length (1);
-      policy_list[0] = Orb->create_policy(
-        Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE, orb_timeout);
+      policy_list[0] = Orb->create_policy(Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE, orb_timeout);
 
       policy_manager->set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
 
       // Now try to contact a server.
       // Use a remote machine that is unreachable on the network.
-      char const *obj_ref = "corbaloc:iiop:1.0@10.123.123.123:4567/NameService";
+      constexpr char obj_ref[] {"corbaloc:iiop:1.0@10.123.123.123:4567/NameService"};
 
       obj = Orb->string_to_object(obj_ref);
 

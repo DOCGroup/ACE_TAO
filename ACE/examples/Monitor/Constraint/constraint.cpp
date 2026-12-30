@@ -40,6 +40,7 @@ class Monitor_Checker : public ACE_Task_Base
 public:
   Monitor_Checker &operator= (Monitor_Checker const &) = delete;
   Monitor_Checker &operator= (Monitor_Checker &&) = delete;
+
   int svc () override
   {
     /// Get an instance of the MC service singleton.
@@ -84,12 +85,12 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */[])
   Trigger8k *trigger8k = new Trigger8k;
   long const id8 = bytes_monitor->add_constraint ("value > 8192", trigger8k);
 
-  ACE_DEBUG ((LM_DEBUG, "trigger8k id = %d\n", id8));
+  ACE_DEBUG ((LM_DEBUG, "trigger8k id = %Ld\n", id8));
 
   Trigger16k *trigger16k = new Trigger16k;
   long const id16 = bytes_monitor->add_constraint ("value > 16384", trigger16k);
 
-  ACE_DEBUG ((LM_DEBUG, "trigger16k id = %d\n", id16));
+  ACE_DEBUG ((LM_DEBUG, "trigger16k id = %Ld\n", id16));
 
   /// Create a query and register it to be called periodically.
   Monitor_Query query ("OS/Network/BytesReceived");

@@ -25,7 +25,7 @@ static char type[BUFSIZ];
 
 //FUZZ: disable check_for_lack_ACE_OS
 void
-bind (ACE_Naming_Context *ns_context, int result)
+bind (ACE_Naming_Context *const ns_context, int const result)
 {
 //FUZZ: enable check_for_lack_ACE_OS
 
@@ -51,7 +51,7 @@ bind (ACE_Naming_Context *ns_context, int result)
 }
 
 void
-rebind (ACE_Naming_Context *ns_context, int result)
+rebind (ACE_Naming_Context *const ns_context, int const result)
 {
   // do the rebinds
   for (int i = 1; i <= ACE_NS_MAX_ENTRIES; ++i)
@@ -68,7 +68,7 @@ rebind (ACE_Naming_Context *ns_context, int result)
 }
 
 void
-unbind (ACE_Naming_Context *ns_context, int result)
+unbind (ACE_Naming_Context *const ns_context, int const result)
 {
   // do the unbinds
   for (int i = 1; i <= ACE_NS_MAX_ENTRIES; ++i)
@@ -82,7 +82,7 @@ unbind (ACE_Naming_Context *ns_context, int result)
 }
 
 void
-find (ACE_Naming_Context *ns_context, int sign, int result)
+find (ACE_Naming_Context *const ns_context, int const sign, int const result)
 {
   char temp_val[BUFSIZ];
   char temp_type[BUFSIZ];
@@ -131,7 +131,7 @@ find (ACE_Naming_Context *ns_context, int sign, int result)
     }
 }
 
-void do_testing (int argc, ACE_TCHAR *argv[], int light)
+void do_testing (int argc, ACE_TCHAR *argv[], bool const light)
 {
   ACE_Profile_Timer timer;
 
@@ -179,10 +179,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Do testing with SYNC on
   ACE_DEBUG ((LM_DEBUG, "SYNC is ON\n"));
-  do_testing (argc, argv, 0);
+  do_testing (argc, argv, false);
 
   // Do testing with SYNC off
   ACE_DEBUG ((LM_DEBUG, "SYNC is OFF\n"));
-  do_testing (argc, argv, 1);
+  do_testing (argc, argv, true);
   return 0;
 }

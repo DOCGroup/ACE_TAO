@@ -170,6 +170,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
 
   for (int c; (c = getopt ()) != -1; )
   //FUZZ: enable check_for_lack_ACE_OS
+    {
     switch (c)
       {
       case 'p':
@@ -186,6 +187,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                            "(%P|%t) usage: %n [-p <port>] [-v]"),
                           -1);
       }
+    }
 
   return 0;
 }
@@ -214,7 +216,7 @@ Handler::open (void *)
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) client %s connected from %d on handle %H\n",
+              "(%P|%t) client %C connected from %d on handle %H\n",
               cli_addr.get_host_name (),
               cli_addr.get_port_number (),
               this->peer ().get_handle ()));
@@ -225,7 +227,7 @@ int
 Handler::close (u_long)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) closing down %x\n",
+              "(%P|%t) closing down %@\n",
               this));
   delete this;
   return 0;
@@ -378,7 +380,7 @@ Oneway_Handler::print_results ()
               et.system_time));
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("\t\tmessages = %d\n\t\ttotal bytes = %d\n\t\tmbits/sec = %f\n\t\tusec-per-message = %f\n"),
+              ACE_TEXT ("\t\tmessages = %B\n\t\ttotal bytes = %B\n\t\tmbits/sec = %f\n\t\tusec-per-message = %f\n"),
               this->message_count_,
               this->total_bytes_,
               (((double) this->total_bytes_ * 8) / et.real_time) / (double) (1024 * 1024),

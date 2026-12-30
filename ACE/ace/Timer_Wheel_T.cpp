@@ -674,7 +674,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::recalc_earliest
   // We will have to go around the wheel at most one time.
   for (u_int i {}; i < this->spoke_count_; ++i)
     {
-      ACE_Timer_Node_T<TYPE>* root = this->spokes_[spoke];
+      ACE_Timer_Node_T<TYPE>* const root = this->spokes_[spoke];
       ACE_Timer_Node_T<TYPE>* n = root->get_next ();
       if (n != root)
         {
@@ -712,7 +712,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
   ACELIB_DEBUG ((LM_DEBUG,
-    ACE_TEXT ("\nspoke_count_ = %d"), this->spoke_count_));
+    ACE_TEXT ("\nspoke_count_ = %u"), this->spoke_count_));
   ACELIB_DEBUG ((LM_DEBUG,
     ACE_TEXT ("\nresolution_ = %d"), 1 << this->res_bits_));
   ACELIB_DEBUG ((LM_DEBUG,

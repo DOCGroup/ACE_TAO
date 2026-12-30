@@ -5,6 +5,7 @@
 #ifndef EC_EVENT_SERVICE_H
 #define EC_EVENT_SERVICE_H
 #include /**/ "ace/pre.h"
+#include <string>
 
 #include "orbsvcs/RtecEventChannelAdminS.h"
 
@@ -31,7 +32,7 @@ public:
   Event_Service (Event_Service &&) = delete;
   Event_Service & operator= (Event_Service const &) = delete;
   Event_Service & operator= (Event_Service &&) = delete;
-  Event_Service ();
+  Event_Service () = default;
   ~Event_Service () override;
 
   /// Run the event service.
@@ -61,7 +62,7 @@ private:
   POA_RtecEventChannelAdmin::EventChannel *ec_impl_ {};
 
   /// The name we use to bind with the NameService
-  ACE_CString service_name_;
+  std::string service_name_ {};
 
   /// The name of the file were we output the Event_Service IOR.
   ACE_TString ior_file_name_;
@@ -70,7 +71,7 @@ private:
   ACE_TString pid_file_name_;
 
   /// The name of the servant we use when we use persistent IORs
-  ACE_CString object_id_;
+  std::string object_id_ {};
 
   /// Should we use a global scheduler or a local one or none?
   Sched_type_t scheduler_type_ {ES_SCHED_NONE};

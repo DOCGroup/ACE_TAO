@@ -33,8 +33,7 @@ ACE_Singleton<TYPE, ACE_LOCK>::dump ()
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_Singleton<TYPE, ACE_LOCK>::dump");
 
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("instance_ = %x"),
-              ACE_Singleton<TYPE, ACE_LOCK>::instance_i ()));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("instance_ = %@"), ACE_Singleton<TYPE, ACE_LOCK>::instance_i ()));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
@@ -80,8 +79,10 @@ ACE_Singleton<TYPE, ACE_LOCK>::instance ()
           static ACE_LOCK *lock {};
 #endif /* ACE_FACE_SAFETY_BASE */
           if (ACE_Object_Manager::get_singleton_lock (lock) != 0)
-            // Failed to acquire the lock!
-            return nullptr;
+            {
+              // Failed to acquire the lock!
+              return nullptr;
+            }
 
           ACE_GUARD_RETURN (ACE_LOCK, ace_mon, *lock, nullptr);
 
@@ -148,8 +149,7 @@ ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>::dump ()
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>::dump");
 
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("instance_ = %x"),
-              ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>::instance_i ()));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("instance_ = %@"), ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>::instance_i ()));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
@@ -197,8 +197,10 @@ ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>::instance ()
           static ACE_LOCK *lock {};
 #endif /* ACE_FACE_SAFETY_BASE */
           if (ACE_Object_Manager::get_singleton_lock (lock) != 0)
-            // Failed to acquire the lock!
-            return nullptr;
+            {
+              // Failed to acquire the lock!
+              return nullptr;
+            }
 
           ACE_GUARD_RETURN (ACE_LOCK, ace_mon, *lock, nullptr);
 #endif /* ACE_MT_SAFE */
@@ -234,8 +236,7 @@ ACE_TSS_Singleton<TYPE, ACE_LOCK>::dump ()
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_TSS_Singleton<TYPE, ACE_LOCK>::dump");
 
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("instance_ = %x"),
-              ACE_TSS_Singleton<TYPE, ACE_LOCK>::instance_i ()));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("instance_ = %@"), ACE_TSS_Singleton<TYPE, ACE_LOCK>::instance_i ()));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
@@ -281,8 +282,10 @@ ACE_TSS_Singleton<TYPE, ACE_LOCK>::instance ()
           static ACE_LOCK *lock {};
 #endif /* ACE_FACE_SAFETY_BASE */
           if (ACE_Object_Manager::get_singleton_lock (lock) != 0)
-            // Failed to acquire the lock!
-            return nullptr;
+            {
+              // Failed to acquire the lock!
+              return nullptr;
+            }
 
           ACE_GUARD_RETURN (ACE_LOCK, ace_mon, *lock, nullptr);
 
@@ -316,8 +319,7 @@ ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>::dump ()
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>::dump");
 
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("instance_ = %x"),
-              ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>::instance_i ()));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("instance_ = %@"), ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>::instance_i ()));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
@@ -366,8 +368,10 @@ ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>::instance ()
           static ACE_LOCK *lock {};
 #endif /* ACE_FACE_SAFETY_BASE */
           if (ACE_Object_Manager::get_singleton_lock (lock) != 0)
-            // Failed to acquire the lock!
-            return nullptr;
+            {
+              // Failed to acquire the lock!
+              return nullptr;
+            }
 
           ACE_GUARD_RETURN (ACE_LOCK, ace_mon, *lock, nullptr);
 #endif /* ACE_MT_SAFE */
@@ -414,8 +418,7 @@ ACE_DLL_Singleton_T<TYPE, ACE_LOCK>::dump ()
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_DLL_Singleton_T<TYPE, ACE_LOCK>::dump");
 
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("instance_ = %x"),
-              ACE_DLL_Singleton_T<TYPE, ACE_LOCK>::instance_i ()));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("instance_ = %@"), ACE_DLL_Singleton_T<TYPE, ACE_LOCK>::instance_i ()));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
@@ -465,8 +468,10 @@ ACE_DLL_Singleton_T<TYPE, ACE_LOCK>::instance ()
           static ACE_LOCK *lock {};
 #endif /* ACE_FACE_SAFETY_BASE */
           if (ACE_Object_Manager::get_singleton_lock (lock) != 0)
-            // Failed to acquire the lock!
-            return nullptr;
+            {
+              // Failed to acquire the lock!
+              return nullptr;
+            }
 
           ACE_GUARD_RETURN (ACE_LOCK, ace_mon, *lock, nullptr);
 #endif /* ACE_MT_SAFE */

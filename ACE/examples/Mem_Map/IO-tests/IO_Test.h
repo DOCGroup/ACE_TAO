@@ -21,7 +21,7 @@ public:
   IO_Test &operator= (IO_Test &&) = delete;
 
   // Return the name of the test
-  char const *name ();
+  char const *name () const;
 
   // Execute the IO test (note this is a pure virtual function...)
   virtual int run_test (int iterations,
@@ -67,8 +67,7 @@ public:
 class Block_Read_Write_Test : public IO_Test
 {
 public:
-  Block_Read_Write_Test (char const *name,
-                         ACE_Profile_Timer &tm);
+  Block_Read_Write_Test (char const *name, ACE_Profile_Timer &tm);
   Block_Read_Write_Test (Block_Read_Write_Test const &) = delete;
   Block_Read_Write_Test (Block_Read_Write_Test &&) = delete;
   Block_Read_Write_Test &operator= (Block_Read_Write_Test const &) = delete;
@@ -81,8 +80,7 @@ public:
 class Block_Fread_Fwrite_Test : public IO_Test
 {
 public:
-  Block_Fread_Fwrite_Test (char const *name,
-                           ACE_Profile_Timer &tm);
+  Block_Fread_Fwrite_Test (char const *name, ACE_Profile_Timer &tm);
   Block_Fread_Fwrite_Test (Block_Fread_Fwrite_Test const &) = delete;
   Block_Fread_Fwrite_Test (Block_Fread_Fwrite_Test &&) = delete;
   Block_Fread_Fwrite_Test &operator= (Block_Fread_Fwrite_Test const &) = delete;

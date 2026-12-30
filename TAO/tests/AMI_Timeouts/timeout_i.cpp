@@ -92,13 +92,13 @@ TimeoutHandler_i::reset_reply_excep_counter ()
 }
 
 unsigned short
-TimeoutHandler_i::reply_counter ()
+TimeoutHandler_i::reply_counter () const
 {
   return reply_counter_;
 }
 
 unsigned short
-TimeoutHandler_i::reply_excep_counter ()
+TimeoutHandler_i::reply_excep_counter () const
 {
   return reply_excep_counter_;
 }

@@ -75,7 +75,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                << full_name.in ()
                << " to " << price + 1 << endl;
         }
-        catch (Quoter::Invalid_Stock_Symbol &) {
+        catch (Quoter::Invalid_Stock_Symbol const &) {
           cerr << "Invalid stock symbol <"
                << argv[i] << ">" << endl;
         }

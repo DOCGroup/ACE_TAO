@@ -76,7 +76,7 @@ FilterClient::init_ORB (int argc, ACE_TCHAR *argv [])
   if (CORBA::is_nil (poa_object))
     {
       ACE_ERROR ((LM_ERROR,
-                  " (%P|%t) Unable to initialize the POA.\n"));
+                  ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")));
       return;
     }
   this->root_poa_ =
@@ -263,7 +263,7 @@ FilterClient::send_events ()
 
   event.filterable_data[3].name = CORBA::string_dup("targetlist");
   char const *ids[] = { "pc1", "pc2", "pc3" };
-  CORBA::StringSeq idseq(3, 3, const_cast<char**> (ids), 0);
+  CORBA::StringSeq idseq (3, 3, const_cast<char **> (ids), false);
   event.filterable_data[3].value <<= idseq;
 
   // any
@@ -317,7 +317,8 @@ Filter_StructuredPushConsumer::disconnect ()
 }
 
 void
-Filter_StructuredPushConsumer::offer_change (CosNotification::EventTypeSeq const & /*added*/,
+Filter_StructuredPushConsumer::offer_change (
+  CosNotification::EventTypeSeq const & /*added*/,
   CosNotification::EventTypeSeq const & /*removed*/)
 {
 }
@@ -335,7 +336,7 @@ Filter_StructuredPushConsumer::push_structured_event (CosNotification::Structure
 
 
     ACE_DEBUG ((LM_DEBUG,
-                "%C received event, %d\n", my_name_.fast_rep (), val));
+                ACE_TEXT ("%C received event, %d\n"), my_name_.fast_rep (), val));
 
     ACE_DEBUG ((LM_DEBUG,"event count %d\n", g_result_count.value ()));
 
@@ -397,7 +398,7 @@ Filter_StructuredPushSupplier::send_event
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
   ACE_DEBUG ((LM_DEBUG,
-              "%C is sending an event\n", my_name_.fast_rep ()));
+              ACE_TEXT ("%C is sending an event\n"), my_name_.fast_rep ()));
 
   proxy_consumer_->push_structured_event (event);
 }

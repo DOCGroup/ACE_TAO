@@ -242,9 +242,7 @@ TAO_Offer_Exporter::modify_offers ()
 
           for (CORBA::ULong i {}; i < length; i++)
             {
-              this->register_->modify (offer_id_seq[i],
-                                       del_list,
-                                       modify_list);
+              this->register_->modify (offer_id_seq[i], del_list, modify_list);
             }
         }
     }

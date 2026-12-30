@@ -66,8 +66,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::string_to_ObjectId ("Stock_Factory");
 
     // Activate the Stock_Factory object.
-    child_poa->activate_object_with_id (oid.in (),
-                                        std::addressof (stock_factory_i));
+    child_poa->activate_object_with_id (oid.in (), std::addressof (stock_factory_i));
 
     // Get the object reference.
     CORBA::Object_var stock_factory =

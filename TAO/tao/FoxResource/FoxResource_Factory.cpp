@@ -30,7 +30,7 @@ namespace TAO
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t) - ACE_FoxReactor created\n"));
+                           "TAO (%P|%t) - ACE_FoxReactor created\n"));
         }
     }
 

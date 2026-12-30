@@ -5,7 +5,6 @@ TestAppBase::TestAppBase (char const *name)
 {
 }
 
-
 TestAppBase::~TestAppBase () = default;
 
 

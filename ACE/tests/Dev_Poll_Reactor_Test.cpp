@@ -226,7 +226,7 @@ Server::handle_input (ACE_HANDLE /* handle */)
       bytes_read = this->peer ().recv (buf, end - buf);
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("****** bytes_read = %d\n"),
+                  ACE_TEXT ("****** bytes_read = %b\n"),
                   bytes_read));
 
       if (bytes_read == -1)
@@ -280,7 +280,6 @@ Server::handle_timeout (ACE_Time_Value const &,
 //   ACE_DEBUG ((LM_INFO,
 //               "SERVER HANDLE = %H\n",
 //               this->get_handle ()));
-
 
   ++this->call_count_;
 
@@ -473,10 +472,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): %p\n"),
+                         ACE_TEXT ("SIG_BLOCK failed")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);

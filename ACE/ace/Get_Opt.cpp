@@ -148,7 +148,7 @@ ACE_Get_Opt::ACE_Get_Opt (int argc,
           this->ordering_ = RETURN_IN_ORDER;
           break;
         case ':':
-          this->has_colon_ = 1;
+          this->has_colon_ = true;
           break;
         default:
           // Quit as soon as we see something else...
@@ -190,10 +190,12 @@ ACE_Get_Opt::nextchar_i ()
   ACE_TRACE ("ACE_Get_Opt::nextchar_i");
 
   if (this->ordering_ == PERMUTE_ARGS)
-    if (this->permute () == EOF)
-      {
-        return EOF;
-      }
+    {
+      if (this->permute () == EOF)
+        {
+          return EOF;
+        }
+    }
 
   // Update scanning pointer.
   if (this->optind >= this->argc_)
@@ -209,8 +211,10 @@ ACE_Get_Opt::nextchar_i ()
 
       if (this->ordering_ == REQUIRE_ORDER
           || this->ordering_ == PERMUTE_ARGS)
-        // If we permuted or require the options to be in order, we're done.
-        return EOF;
+        {
+          // If we permuted or require the options to be in order, we're done.
+          return EOF;
+        }
 
       // It must be RETURN_IN_ORDER...
       this->optarg = this->argv_[this->optind++];
@@ -306,8 +310,10 @@ ACE_Get_Opt::long_option_i ()
           // s must point to '=' which means there's an argument (well
           // close enough).
           if (pfound->has_arg_ != NO_ARG)
-            // Good, we want an argument and here it is.
-            this->optarg = ++s;
+            {
+              // Good, we want an argument and here it is.
+              this->optarg = ++s;
+            }
           else
             {
               // Whoops, we've got what looks like an argument, but we
@@ -330,8 +336,10 @@ ACE_Get_Opt::long_option_i ()
           // optional arguments for long options must use the "=" syntax,
           // so we won't get here in that case.
           if (this->optind < this->argc_)
-            // We still have some elements left, so use the next one.
-            this->optarg = this->argv_[this->optind++];
+            {
+              // We still have some elements left, so use the next one.
+              this->optarg = this->argv_[this->optind++];
+            }
           else
             {
               // All out of elements, so we have to punt...
@@ -453,8 +461,10 @@ ACE_Get_Opt::short_option_i ()
               opt = this->has_colon_ ? ':' : '?';
             }
           else
-            // Use the next argv-element as the argument.
-            this->optarg = this->argv_[this->optind++];
+            {
+              // Use the next argv-element as the argument.
+              this->optarg = this->argv_[this->optind++];
+            }
           this->nextchar_ = nullptr;
         }
     }
@@ -583,7 +593,9 @@ ACE_Get_Opt::long_option (ACE_TCHAR const *name,
               *this->optstring_ += ACE_TEXT (":");
             }
           else if (has_arg == ARG_OPTIONAL)
-            *this->optstring_ += ACE_TEXT ("::");
+            {
+              *this->optstring_ += ACE_TEXT ("::");
+            }
         }
     }
 

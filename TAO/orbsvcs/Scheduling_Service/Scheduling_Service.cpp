@@ -9,15 +9,11 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_unistd.h"
 
-TAO_Scheduling_Service::TAO_Scheduling_Service () = default;
-
 // Constructor taking the command-line arguments.
 TAO_Scheduling_Service::TAO_Scheduling_Service (int argc, ACE_TCHAR * argv[])
 {
   this->init (argc, argv);
 }
-
-TAO_Scheduling_Service::~TAO_Scheduling_Service () = default;
 
 // Initialize the Scheduling Service with the arguments.
 int
@@ -67,9 +63,7 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
             break;
 
           default:
-            ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               "TAO_Scheduling_Service::init: "
-                               "unrecognized Scheduler_Type"), -1);
+            ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_Scheduling_Service::init: " "unrecognized Scheduler_Type"), -1);
         }
 
       // Locate the naming service.
@@ -93,7 +87,7 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
       // Register the servant with the Naming Context....
       CosNaming::Name schedule_name (1);
       schedule_name.length (1);
-      schedule_name[0].id = CORBA::string_dup (this->service_name_.rep ());
+      schedule_name[0].id = CORBA::string_dup (this->service_name_.c_str ());
       naming_context->rebind (schedule_name, scheduler.in ());
 
       if (this->ior_file_name_.rep () != nullptr)

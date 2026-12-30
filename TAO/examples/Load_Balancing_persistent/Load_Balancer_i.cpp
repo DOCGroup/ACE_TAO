@@ -3,19 +3,19 @@
 #include <memory>
 #include "ace/Hash_Map_Manager_T.h"
 
-char const *rr_name_bind = "RR_Group";
+constexpr char const *rr_name_bind = "RR_Group";
 // Name binding for the location of the Round Robin info in the mem pool
 
-char const *random_name_bind = "Random_Group";
+constexpr char const *random_name_bind = "Random_Group";
 // Name binding for the location of the Random info in the mem pool
 
-char const *flags_name_bind = "FLAGS";
+constexpr char const *flags_name_bind = "FLAGS";
 // Name binding for the location of the flags info in the mem pool
 
-char const *dll_name_bind = "DLL_LIST";
+constexpr char const *dll_name_bind = "DLL_LIST";
 // Name binding for the DLL_LIst in the me_pool;
 
-char const *server_id_name_bind = "server_id";
+constexpr char const *server_id_name_bind = "server_id";
 // Some cookie that is used for appending names
 
 Object_Group_Factory_i::Object_Group_Factory_i (CORBA::ORB_ptr orb,
@@ -66,8 +66,7 @@ Object_Group_Factory_i::make_round_robin (char const *id)
       this->rr_groups_ = new (hash_map) HASH_MAP (this->mem_pool_);
 
       // Bind it in the mem pool with a name
-      if (this->mem_pool_->bind (rr_name_bind,
-                                 static_cast<void *> (this->rr_groups_)) != 0)
+      if (this->mem_pool_->bind (rr_name_bind, static_cast<void *> (this->rr_groups_)) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Unable to bind\n"),
@@ -117,8 +116,7 @@ Object_Group_Factory_i::unbind_round_robin (char const *id)
     {
       void *tmp_flags (nullptr);
 
-      if (this->mem_pool_->find (flags_name_bind,
-                                 tmp_flags) == -1)
+      if (this->mem_pool_->find (flags_name_bind, tmp_flags) == -1)
       {
         return;
       }
@@ -202,8 +200,7 @@ Object_Group_Factory_i::unbind_random (char const *id)
     {
       void *tmp_flags (nullptr);
 
-      if (this->mem_pool_->find (flags_name_bind,
-                                 tmp_flags) == -1)
+      if (this->mem_pool_->find (flags_name_bind, tmp_flags) == -1)
       {
         return;
       }
@@ -247,17 +244,11 @@ Object_Group_Factory_i::make_group (bool random, char const *id)
   // As we are sure that it is not in the list go ahead and insert it
   if (random)
     {
-      ACE_NEW_THROW_EX (group_servant,
-                        Random_Object_Group (id,
-                                             this->poa_.in ()),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (group_servant, Random_Object_Group (id, this->poa_.in ()), CORBA::NO_MEMORY ());
     }
   else
     {
-      ACE_NEW_THROW_EX (group_servant,
-                        RR_Object_Group (id,
-                                         this->poa_.in ()),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (group_servant, RR_Object_Group (id, this->poa_.in ()), CORBA::NO_MEMORY ());
     }
 
   // Register with the poa, begin using ref. counting.
@@ -405,11 +396,9 @@ Object_Group_Factory_i::resolve (char const *id)
   // Grab timestamp again.
   ACE_hrtime_t now = ACE_OS::gethrtime ();
 
-  this->throughput_.sample (0,
-                            now - latency_base);
+  this->throughput_.sample (0, now - latency_base);
 
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_OS::printf ("*=*=*=*=Aggregated result *=*=*=*=*=\n");
   this->throughput_.dump_results (ACE_TEXT("Aggregated"), gsf);
 
@@ -584,7 +573,7 @@ Object_Group_i::Object_Group_i (char const *id, PortableServer::POA_ptr poa)
   :poa_ (PortableServer::POA::_duplicate (poa)),
    member_id_list_ (0),
    members_ (0),
-   id_ (id),
+   id_ (id != nullptr ? id : ""),
    allocator_ (0)
 {
   if (!this->allocator_)
@@ -685,8 +674,7 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
 
 
   // Insert new member into <members_> and check for duplicates/failures.
-  int result = this->members_->trybind (*id_ptr,
-                                        ior_ptr);
+  int result = this->members_->trybind (*id_ptr, ior_ptr);
 
   if (result == 1)
     {
@@ -705,9 +693,7 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
 
   void *tmp_id_list (nullptr);
 
-  if (this->allocator_->find (id.c_str (),
-                              tmp_id_list)
-      == 0)
+  if (this->allocator_->find (id.c_str (), tmp_id_list) == 0)
     {
       this->member_id_list_ = reinterpret_cast <LIST *> (tmp_id_list);
     }
@@ -829,9 +815,7 @@ Object_Group_i::members ()
   CORBA::ULong len = this->members_->current_size ();
 
   // Allocate the list of <len> length.
-  ACE_NEW_THROW_EX (list,
-                    Load_Balancer::Member_ID_List (len),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (list, Load_Balancer::Member_ID_List (len), CORBA::NO_MEMORY ());
   list->length (len);
 
   // Create an iterator for <member_id_list_> to populate the list.

@@ -18,14 +18,14 @@ public:
 
   // = Set/get filtering criteria.
   void criteria (char const *criteria);
-  char const *criteria ();
+  char const *criteria () const;
 
   // = Set/get Event_Comm::Consumer object reference.
-  Event_Comm::Consumer *consumer ();
+  Event_Comm::Consumer *consumer () const;
   void consumer (Event_Comm::Consumer *);
 
   // = Set/get the compiled regular expression buffer.
-  char const *regexp ();
+  char const *regexp () const;
   void regexp (char *);
 
 private:
@@ -52,13 +52,13 @@ Consumer_Entry::criteria (char const *criteria)
 }
 
 char const *
-Consumer_Entry::criteria ()
+Consumer_Entry::criteria () const
 {
   return this->filtering_criteria_;
 }
 
 Event_Comm::Consumer *
-Consumer_Entry::consumer ()
+Consumer_Entry::consumer () const
 {
   return this->consumer_;
 }
@@ -70,7 +70,7 @@ Consumer_Entry::consumer (Event_Comm::Consumer *consumer)
 }
 
 char const *
-Consumer_Entry::regexp ()
+Consumer_Entry::regexp () const
 {
   return this->compiled_regexp_;
 }
@@ -166,7 +166,7 @@ Notifier_i::subscribe (Event_Comm::Consumer_ptr consumer_ref,
 
   for (MAP_ENTRY *me {}; mi.next (me) != 0; mi.advance ())
     {
-      Consumer_Entry * const nr_entry = me->int_id_;
+      Consumer_Entry const * const nr_entry = me->int_id_;
 
       // The <_is_equivalent> function checks if objects are the same.
       // NOTE: this call might not behave well on other ORBs since
@@ -217,7 +217,7 @@ Notifier_i::unsubscribe (Event_Comm::Consumer_ptr consumer_ref,
 
   Consumer_Entry *nr_entry = 0;
   MAP_ITERATOR mi (this->map_);
-  int found {};
+  bool found {};
 
   // Locate <Consumer_Entry> and free up resources.  @@ Note, we don't
   // properly handle deallocation of KEYS!
@@ -381,8 +381,6 @@ Notifier_i::push (Event_Comm::Event const &event)
 
 // -------------
 
-ShutdownCallback::~ShutdownCallback () = default;
-
 // -------------
 
 //FUZZ: disable check_for_lack_ACE_OS
@@ -391,8 +389,6 @@ Consumer_i::Consumer_i ()
 {
 }
 //FUZZ: enable check_for_lack_ACE_OS
-
-Consumer_i::~Consumer_i () = default;
 
 /// Informs the @a Consumer that the @a event has occurred.
 

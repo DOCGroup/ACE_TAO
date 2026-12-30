@@ -407,10 +407,12 @@ ACE_TP_Reactor::handle_socket_events (int &event_count,
   // NOTE: This check was performed in older versions of the
   // TP_Reactor. Looks like it is a waste..
   if (dispatch_info.event_handler_ != this->notify_handler_)
+    {
     if (this->suspend_i (dispatch_info.handle_) == -1)
       {
         return 0;
       }
+    }
 
   // Call add_reference() if needed.
   if (dispatch_info.reference_counting_required_)

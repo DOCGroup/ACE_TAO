@@ -2393,9 +2393,11 @@ ACE::record_and_set_non_blocking_mode (ACE_HANDLE handle, int &val)
   val = ACE::get_flags (handle);
 
   if (ACE_BIT_DISABLED (val, ACE_NONBLOCK))
+    {
     // Set the handle into non-blocking mode if it's not already in
     // it.
     ACE::set_flags (handle, ACE_NONBLOCK);
+}
 }
 
 void
@@ -2631,11 +2633,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   bool known_failure = false;
 
 #if defined (ACE_WIN32)
-  int n = ACE_OS::select (wr_handles.select_width (),
-                          0,
-                          wr_handles,
-                          ex_handles,
-                          timeout);
+  int n = ACE_OS::select (wr_handles.select_width (), nullptr, wr_handles, ex_handles, timeout);
 #else
 # if defined (ACE_HAS_POLL)
 
@@ -2644,17 +2642,13 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 # else
   int n {};
   if (is_tli)
-    n = ACE_OS::select (wr_handles.select_width (),
-                        rd_handles,
-                        wr_handles,
-                        0,
-                        timeout);
+    {
+      n = ACE_OS::select (wr_handles.select_width (), rd_handles, wr_handles, nullptr, timeout);
+    }
   else
-    n = ACE_OS::select (wr_handles.select_width (),
-                        0,
-                        wr_handles,
-                        0,
-                        timeout);
+    {
+      n = ACE_OS::select (wr_handles.select_width (), nullptr, wr_handles, nullptr, timeout);
+    }
 # endif /* ACE_HAS_POLL */
 #endif /* ACE_WIN32 */
 
@@ -2691,12 +2685,14 @@ ACE::handle_timed_complete (ACE_HANDLE h,
     }
 #else
   if (is_tli)
+    {
 # if defined (ACE_HAS_POLL)
       need_to_check = (fds.revents & POLLIN) && !(fds.revents & POLLOUT);
 # else
     need_to_check = rd_handles.is_set_checked (h) == 1
                     && wr_handles.is_set_checked (h) == 0;
 # endif /* ACE_HAS_POLL */
+    }
 
   else
 # if defined (ACE_HAS_POLL)
@@ -2708,7 +2704,9 @@ ACE::handle_timed_complete (ACE_HANDLE h,
       known_failure = (fds.revents & POLLERR);
     }
 # else
+    {
     need_to_check = true;
+    }
 # endif /* ACE_HAS_POLL */
 #endif /* ACE_WIN32 */
 
@@ -2801,9 +2799,7 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
 
 #else
       int const select_width = rd_handle.select_width ();
-      int n = ACE_OS::select (select_width,
-                              rd_handle, 0, 0,
-                              timeout);
+      int n = ACE_OS::select (select_width, rd_handle, nullptr, nullptr, timeout);
 #endif /* ACE_HAS_POLL */
 
       switch (n)
@@ -2856,7 +2852,9 @@ ACE::daemonize (ACE_TCHAR const pathname[],
       return -1;
     }
   else if (pid != 0)
+    {
     ACE_OS::exit (0); // Parent exits.
+    }
 
   // 1st child continues.
   ACE_OS::setsid (); // Become session leader.
@@ -2873,8 +2871,10 @@ ACE::daemonize (ACE_TCHAR const pathname[],
   // Second child continues.
 
   if (pathname != nullptr)
+    {
     // change working directory.
     ACE_OS::chdir (pathname);
+    }
 
   ACE_OS::umask (0); // clear our file mode creation mask.
 
@@ -2929,7 +2929,7 @@ ACE::fork (ACE_TCHAR const *program_name,
       // Another way to avoid zombies is to ignore or catch the
       // SIGCHLD signal; we don't use that approach here.
 
-      pid_t const pid = ACE_OS::fork ();
+      pid_t pid = ACE_OS::fork ();
       if (pid == 0)
         {
           // The child process forks again to create a grandchild.
@@ -3137,13 +3137,17 @@ ACE::is_prime (u_long const n,
                u_long const max_factor)
 {
   if (n > 3)
+    {
     for (u_long factor = min_factor;
          factor <= max_factor;
          ++factor)
+      {
       if (n / factor * factor == n)
         {
           return factor;
         }
+      }
+    }
 
   return 0;
 }
@@ -3678,7 +3682,9 @@ ACE::wild_match(char const *str, char const *pat, bool case_sensitive,
         }
     }
   if (*p == '*')
+  {
     while (*++p == '*') {}
+  }
 
   return *p == '\0';
 }

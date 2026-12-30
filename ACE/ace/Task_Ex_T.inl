@@ -10,7 +10,9 @@ ACE_Task_Ex<ACE_SYNCH_USE,ACE_MESSAGE_TYPE, TIME_POLICY>::water_marks (ACE_IO_Cn
       this->msg_queue_->low_water_mark (wm_size);
     }
   else /* cmd == ACE_IO_Cntl_Msg::SET_HWM */
-    this->msg_queue_->high_water_mark (wm_size);
+    {
+      this->msg_queue_->high_water_mark (wm_size);
+    }
 }
 
 template <ACE_SYNCH_DECL, class ACE_MESSAGE_TYPE, class TIME_POLICY> ACE_INLINE int

@@ -16,8 +16,8 @@ Messenger_i::~Messenger_i () = default;
 CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {
   std::cout << "Message from: " << user_name << std::endl
-       << "Subject:      " << subject << std::endl
-       << "Message:      " << message << std::endl;
-  return 1;
+            << "Subject:      " << subject << std::endl
+            << "Message:      " << message << std::endl;
+  return true;
 }
 

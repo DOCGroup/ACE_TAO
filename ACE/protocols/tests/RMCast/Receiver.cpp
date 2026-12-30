@@ -36,29 +36,23 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     Message expected_msg;
     expected_msg.sn = 0;
 
-    // VC6 does not know about the new rules.
-    //
+    for (unsigned short i = 0; i < payload_size; ++i)
     {
-      for (unsigned short i = 0; i < payload_size; ++i)
-      {
-        expected_msg.payload[i] = i;
-      }
+      expected_msg.payload[i] = i;
     }
+
 
     Status_List received (message_count);
     Status_List damaged (message_count);
     Status_List duplicate (message_count);
 
-    // VC6 does not know about new rules.
-    //
+    for (unsigned long i = 0; i < message_count; ++i)
     {
-      for (unsigned long i = 0; i < message_count; ++i)
-      {
-        received.push_back (0);
-        damaged.push_back (0);
-        duplicate.push_back (0);
-      }
+      received.push_back (0);
+      damaged.push_back (0);
+      duplicate.push_back (0);
     }
+
 
 
     Message msg {};
@@ -80,7 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       if (s != static_cast<ssize_t> (sizeof (msg)))
       {
-        ACE_ERROR ((LM_ERROR, "unexpected message size %d, expected %d\n",
+        ACE_ERROR ((LM_ERROR, "unexpected message size %b, expected %B\n",
                     s, sizeof (msg)));
         continue;
       }
@@ -147,12 +141,12 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     }
 
     ACE_DEBUG ((LM_DEBUG,
-                "lost      : %d\n"
-                "damaged   : %d\n"
-                "duplicate : %d\n",
-                lost_count,
-                damaged_count,
-                duplicate_count));
+                "lost      : %Q\n"
+                "damaged   : %Q\n"
+                "duplicate : %Q\n",
+                static_cast<ACE_UINT64> (lost_count),
+                static_cast<ACE_UINT64> (damaged_count),
+                static_cast<ACE_UINT64> (duplicate_count)));
 
     if (damaged_count != 0 || duplicate_count != 0)
     {
@@ -175,9 +169,9 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           ++count;
         }
         else
-          {
-            break; // Seen first ok message.
-          }
+        {
+          break; // Seen first ok message.
+        }
       }
 
       if (lost_count != count)

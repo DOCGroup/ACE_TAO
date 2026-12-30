@@ -91,12 +91,12 @@ Web_Crawler::run ()
                         -1);
     }
 
- if (cp->execute () != 0)
-   {
-     ACE_ERROR_RETURN ((LM_ERROR,
+  if (cp->execute () != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n", "execute"),
                         -1);
-   }
+    }
   return 0;
 }
 

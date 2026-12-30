@@ -181,10 +181,7 @@ TAO_ExtAttributeDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
       this->repo_->config ()->get_string_value (excepts_key,
                                                 stringified,
                                                 holder);
-      this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                           holder,
-                                           except_key,
-                                           false);
+      this->repo_->config ()->expand_path (this->repo_->root_key (), holder, except_key, false);
       this->repo_->config ()->get_string_value (except_key,
                                                 "name",
                                                 holder);
@@ -210,8 +207,7 @@ TAO_ExtAttributeDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
 }
 
 void
-TAO_ExtAttributeDef_i::exceptions (char const *sub_section,
-                                   CORBA::ExcDescriptionSeq const &exceptions)
+TAO_ExtAttributeDef_i::exceptions (char const *sub_section, CORBA::ExcDescriptionSeq const &exceptions)
 {
   this->repo_->config ()->remove_section (this->section_key_,
                                           sub_section,
@@ -234,9 +230,7 @@ TAO_ExtAttributeDef_i::exceptions (char const *sub_section,
                                                 exceptions[i].id.in (),
                                                 path);
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      this->repo_->config ()->set_string_value (new_key,
-                                                stringified,
-                                                path);
+      this->repo_->config ()->set_string_value (new_key, stringified, path);
     }
 }
 

@@ -110,7 +110,7 @@ BasicLog_Test::init_factory ()
   if (TAO_debug_level > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "The logger IOR is <%s>\n",
+                  "The logger IOR is <%C>\n",
                   str.in ()));
     }
 
@@ -195,7 +195,7 @@ BasicLog_Test::test_LogAction ()
     {
       ACE_DEBUG ((LM_DEBUG,"Correctly caught exception LogFull\n"));
 
-      CORBA::ULongLong const nrecords = basicLog_->get_n_records ();
+      CORBA::ULongLong nrecords = basicLog_->get_n_records ();
 
       ACE_DEBUG ((LM_ERROR,
                   "The number of records written was %d\n",
@@ -289,9 +289,9 @@ int BasicLog_Test::write_records (CORBA::ULongLong numberOfRecords)
         record[0] <<= t.in ();
         basicLog_->write_records(record);
         if (l == 0)
-          {
-            break; // silence an 'infinite loop' warning
-          }
+        {
+          break; // silence an 'infinite loop' warning
+        }
     }
   }
   else
@@ -318,7 +318,7 @@ int BasicLog_Test::write_records (CORBA::ULongLong numberOfRecords)
                basicLog_->get_current_size()));
 
 //dhanvey
-  CORBA::ULongLong const nrecords = basicLog_->get_n_records ();
+  CORBA::ULongLong nrecords = basicLog_->get_n_records ();
 
   ACE_DEBUG ((LM_ERROR,"The number of records in log is %d\n", ACE_U64_TO_U32(nrecords)));
 
@@ -333,7 +333,10 @@ BasicLog_Test::test_adminState()
     {
       this->write_records(0);
 
-      ACE_ERROR_RETURN((LM_ERROR,"Setting administrative state to lock failed.  DsLogAdmin::LogLocked not thrown.\n"),-1);
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Setting administrative state to lock failed.  "
+                         "DsLogAdmin::LogLocked not thrown.\n"),
+                        -1);
     }
   catch (DsLogAdmin::LogLocked const &)
     {
@@ -383,7 +386,7 @@ BasicLog_Test::test_logSize ()
     {
       basicLog_->set_max_size (10000);
 
-      CORBA::ULongLong const nrecords = basicLog_->get_n_records ();
+      CORBA::ULongLong nrecords = basicLog_->get_n_records ();
       int const i = this->write_records (0);
 
       ACE_DEBUG ((LM_DEBUG,
@@ -487,21 +490,23 @@ BasicLog_Test::parse_args (int argc, ACE_TCHAR *argv[])
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'd':  // debug flag
-        ++TAO_debug_level;
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " [-d]"
-                           "\n"
-                           "    -d: increase debug level\n",
-                           argv[0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'd':  // debug flag
+          ++TAO_debug_level;
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s"
+                             " [-d]"
+                             "\n"
+                             "    -d: increase debug level\n",
+                             argv[0]),
+                            -1);
+        }
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -698,7 +703,7 @@ BasicLog_Test::test_capacity_alarm_threshold ()
 
   basicLog_->set_capacity_alarm_thresholds (list);
 
-  CORBA::ULongLong const nrecords = basicLog_->get_n_records ();
+  CORBA::ULongLong nrecords = basicLog_->get_n_records ();
 
   ACE_DEBUG ((LM_ERROR,
               "The number of records is %d\n",

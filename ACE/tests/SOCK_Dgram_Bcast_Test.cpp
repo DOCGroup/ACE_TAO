@@ -94,7 +94,7 @@ int run_receiver ()
 {
   ACE_DEBUG
     ((LM_INFO,
-      ACE_TEXT ("Receiving datagrams from port %d with timeout %d ms\n"),
+      ACE_TEXT ("Receiving datagrams from port %d with timeout %Lu ms\n"),
       dgram_port, dgram_recv_timeout.msec ()));
 
   ACE_SOCK_Dgram socket;
@@ -111,7 +111,7 @@ int run_receiver ()
     else
       {
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("Cannot receive datagrams")), -1);
+                             ACE_TEXT ("Cannot receive datagrams")), -1);
       }
   else
     {
@@ -231,7 +231,8 @@ int run_main (int argc, ACE_TCHAR *argv[])
   int result {};
   ACE_Get_Opt opts (argc, argv, ACE_TEXT ("p:t:n:sra"));
   while ((opt = opts ()) != -1)
-    switch (opt)
+    {
+      switch (opt)
       {
       case 'a':
         auto_test_recv = 1;
@@ -262,6 +263,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
         print_usage ();
         return -1;
       }
+    }
   ACE_START_TEST (ACE_TEXT ("SOCK_Dgram_Bcast_Test"));
 
 #ifndef ACE_LACKS_IOCTL

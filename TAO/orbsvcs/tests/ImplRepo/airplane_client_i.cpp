@@ -64,11 +64,11 @@ Airplane_Client_i::get_planes (size_t count)
         {
           CORBA::String_var const response = this->server_->get_plane ();
 
-          ACE_DEBUG ((LM_DEBUG, "Plane %d is %C\n", i, response.in ()));
+          ACE_DEBUG ((LM_DEBUG, "Plane %B is %C\n", i, response.in ()));
         }
       catch (CORBA::Exception const &ex)
         {
-          ACE_ERROR ((LM_ERROR, "Plane %d exception:\n", i));
+          ACE_ERROR ((LM_ERROR, "Plane %B exception:\n", i));
           ex._tao_print_exception ("get_planes");
           rc = 1;
         }

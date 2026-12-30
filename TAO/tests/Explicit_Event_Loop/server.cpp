@@ -60,7 +60,7 @@ get_gmt ()
   tod.minute = time_p->tm_min;
   tod.second = time_p->tm_sec;
 
-  done = 1;
+  done = true;
 
   return tod;
 }
@@ -110,7 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const str = orb->object_to_string (tm.in ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  "%s\n",
+                  "%C\n",
                   str.in ()));
 
       if (options.ior_output_file != 0)
@@ -155,7 +155,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   catch (...)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "%s\n",
+                         "%C\n",
                          "client: an unknown exception was caught\n"),
                          1);
     }

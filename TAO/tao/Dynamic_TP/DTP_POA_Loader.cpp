@@ -1,4 +1,5 @@
 #include "tao/Dynamic_TP/DTP_POA_Loader.h"
+#include <string>
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
 
@@ -111,8 +112,8 @@ int
 TAO_DTP_POA_Loader::load_poa_map (ACE_TCHAR *map,
                                   TAO_CSD_Strategy_Repository *repo)
 {
-  ACE_CString poa_name;
-  ACE_CString config_name;
+  std::string poa_name;
+  std::string config_name;
   TAO_DTP_POA_Strategy *strategy_container {};
 
   ACE_TCHAR *sep = ACE_OS::strchr (map, ':');

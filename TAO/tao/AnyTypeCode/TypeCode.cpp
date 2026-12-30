@@ -34,7 +34,7 @@ CORBA::TypeCode::equal (TypeCode_ptr tc) const
       throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 13, CORBA::COMPLETED_NO);
     }
 
-  CORBA::TCKind const tc_kind = tc->kind ();
+  CORBA::TCKind tc_kind = tc->kind ();
 
   if (tc_kind != this->kind_)
   {

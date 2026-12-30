@@ -803,7 +803,7 @@ CORBA::Object::tao_object_initialize (CORBA::Object *obj)
 
       for (CORBA::ULong i {}; i != profile_count; ++i)
         {
-          IOP::TaggedProfile &tpfile = obj->ior_->profiles[i];
+          IOP::TaggedProfile const &tpfile = obj->ior_->profiles[i];
 
           // NOTE: This is a place for optimizations. Here we have an
           // 2 allocations and 2 copies. Future optimizations should
@@ -1081,6 +1081,6 @@ namespace TAO
   }
 } // close TAO namespace
 
-TAO::Object_Proxy_Broker * (*_TAO_Object_Proxy_Broker_Factory_function_pointer) () = nullptr;
+TAO::Object_Proxy_Broker * (*_TAO_Object_Proxy_Broker_Factory_function_pointer) () {};
 
 TAO_END_VERSIONED_NAMESPACE_DECL

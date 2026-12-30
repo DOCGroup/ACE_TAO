@@ -19,7 +19,7 @@ Collocation_Tester::~Collocation_Tester ()
 int
 Collocation_Tester::match_answer (char const *actual_answer,
                                   char const *right_answer,
-                                  char const *method_name)
+                                  char const *method_name) const
 {
   if (std::strcmp (actual_answer, right_answer))
     {
@@ -36,13 +36,13 @@ Collocation_Tester::match_answer (char const *actual_answer,
 }
 
 int
-Collocation_Tester::test_top ()
+Collocation_Tester::test_top () const
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<TOP>-------------------------------\n")));
   int failure {};
   int const call_num = 1;
-  Multiple::Top_var const top = Multiple::Top::_narrow (this->object_.in ());
+  Multiple::Top_var top = Multiple::Top::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (top.in ()))
     {
@@ -54,7 +54,7 @@ Collocation_Tester::test_top ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\n\nCalling all method supported by the Interface Top\n\n")));
 
-  CORBA::String_var const msg = top->top_quote ();
+  CORBA::String_var msg = top->top_quote ();
 
   failure += this->match_answer (Quote::top, msg.in (), "top_quote");
 
@@ -71,13 +71,13 @@ Collocation_Tester::test_top ()
 }
 
 int
-Collocation_Tester::test_right ()
+Collocation_Tester::test_right () const
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<RIGHT>-------------------------------\n")));
   int failure {};
   int const call_num = 2;
-  Multiple::Right_var const right = Multiple::Right::_narrow (this->object_.in ());
+  Multiple::Right_var right = Multiple::Right::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (right.in ()))
     {
@@ -110,7 +110,7 @@ Collocation_Tester::test_right ()
 }
 
 int
-Collocation_Tester::test_left ()
+Collocation_Tester::test_left () const
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<LEFT>-------------------------------\n")));
@@ -150,7 +150,7 @@ Collocation_Tester::test_left ()
 }
 
 int
-Collocation_Tester::test_bottom ()
+Collocation_Tester::test_bottom () const
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n-----------------------<BOTTOM>-------------------------------\n")));
@@ -198,7 +198,7 @@ Collocation_Tester::test_bottom ()
 }
 
 void
-Collocation_Tester::shutdown ()
+Collocation_Tester::shutdown () const
 {
   Multiple::Top_var const top = Multiple::Top::_narrow (this->object_.in ());
 
@@ -216,7 +216,7 @@ Collocation_Tester::shutdown ()
 }
 
 void
-Collocation_Tester::run ()
+Collocation_Tester::run () const
 {
   int failure_num = this->test_top ();
 

@@ -72,7 +72,7 @@ public:
 
 private:
   /// The ORB pseudo-reference (for shutdown).
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Factories for valuetypes.
   CORBA::ValueFactoryBase *vtp_factory_;

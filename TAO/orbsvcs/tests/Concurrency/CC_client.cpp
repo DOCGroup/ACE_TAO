@@ -74,7 +74,7 @@ CC_Client::read_ior (ACE_TCHAR *filename)
   if (this->cc_factory_key_ == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Unable to allocate memory to read ior: %p\n"),
+                         "Unable to allocate memory to read ior: %m\n"),
                         -1);
     }
    return 0;
@@ -117,9 +117,9 @@ CC_Client::parse_args ()
         if (result < 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read ior from %s : %p\n",
-                               get_opts.opt_arg ()),
-                              -1);
+                                 "Unable to read ior from %s : %p\n",
+                                 get_opts.opt_arg ()),
+                                -1);
           }
             break;
       case 'k': // read the cubit IOR from the command-line.
@@ -204,8 +204,8 @@ CC_Client::run ()
     {
       print_usage ();
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "No tests given\n"),
-                        -1);
+                           "No tests given\n"),
+                          -1);
     }
 
   return success;
@@ -275,10 +275,12 @@ CC_Client::check_extended_test_params(ACE_TCHAR *params)
               ++no_of_params;
             }
           else
-            if (!ACE_OS::ace_isdigit (*cp))
-              {
-                state = TAO_ERROR;
-              }
+            {
+              if (!ACE_OS::ace_isdigit (*cp))
+                {
+                  state = TAO_ERROR;
+                }
+            }
           break;
 
         case TAO_ARG:

@@ -10,8 +10,6 @@ ACE_High_Res_Timer last_frame_sent_time;
 ACE_Time_Value inter_frame_time;
 // The time that should lapse between two consecutive frames sent.
 
-FTP_Client_Callback::FTP_Client_Callback () = default;
-
 FTP_Client_StreamEndPoint::FTP_Client_StreamEndPoint () = default;
 
 int
@@ -113,13 +111,11 @@ Client::streamctrl ()
   return &this->streamctrl_;
 }
 
-
 int
 Client::frame_rate ()
 {
   return this->frame_rate_;
 }
-
 
 // Method to get the object reference of the server
 int
@@ -128,9 +124,8 @@ Client::bind_to_server ()
   // Initialize the naming services
   if (my_naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       " (%P|%t) Unable to initialize "
-                       "the TAO_Naming_Client.\n"),
-                      -1);
+                         " (%P|%t) Unable to initialize the TAO_Naming_Client.\n"),
+                        -1);
 
   CosNaming::Name server_mmdevice_name (1);
   server_mmdevice_name.length (1);
@@ -188,8 +183,8 @@ Client::init (int argc,
   // Resolve the object reference of the server from the Naming Service.
   if (result != 0)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%P|%t) Error binding to the naming service\n"),
-                      -1);
+                         "(%P|%t) Error binding to the naming service\n"),
+                        -1);
 
   // Create the Flow protocol name
   char flow_protocol_str [BUFSIZ];
@@ -371,8 +366,9 @@ Client::pace_data ()
           int result = this->protocol_object_->send_frame (&this->mb);
           if (result < 0)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "send failed:%p","FTP_Client_Flow_Handler::send\n"),
-                              -1);
+                                 "send failed:%p",
+                                 "FTP_Client_Flow_Handler::send\n"),
+                                -1);
           ACE_DEBUG ((LM_DEBUG, "Client::pace_data buffer sent successfully\n"));
 
           // Reset the mb.
@@ -384,7 +380,7 @@ Client::pace_data ()
       CLIENT::instance ()->streamctrl ()->destroy (stop_spec);
 
       // Shut the orb down.
-      TAO_AV_CORE::instance ()->orb ()->shutdown (0);
+      TAO_AV_CORE::instance ()->orb ()->shutdown (false);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -405,7 +401,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var obj
         = orb->resolve_initial_references ("RootPOA");
 
-
       //Get the POA_var object from Object_var
       PortableServer::POA_var root_poa
         = PortableServer::POA::_narrow (obj.in ());
@@ -416,8 +411,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       mgr->activate ();
 
       // Initialize the AV STream components.
-      TAO_AV_CORE::instance ()->init (orb.in (),
-                                      root_poa.in ());
+      TAO_AV_CORE::instance ()->init (orb.in (), root_poa.in ());
 
       // INitialize the Client.
       int result = 0;

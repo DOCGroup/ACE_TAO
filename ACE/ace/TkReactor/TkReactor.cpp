@@ -180,11 +180,7 @@ ACE_TkReactor::TkWaitForMultipleEvents (int width,
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
-  return ACE_OS::select (width,
-                         wait_set.rd_mask_,
-                         wait_set.wr_mask_,
-                         wait_set.ex_mask_,
-                         (ACE_Time_Value *) &ACE_Time_Value::zero);
+  return ACE_OS::select (width, wait_set.rd_mask_, wait_set.wr_mask_, wait_set.ex_mask_, &ACE_Time_Value::zero);
 }
 
 int
@@ -296,18 +292,13 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
 }
 
 int
-ACE_TkReactor::register_handler_i (ACE_Handle_Set const &handles,
-                                   ACE_Event_Handler *handler,
-                                   ACE_Reactor_Mask mask)
+ACE_TkReactor::register_handler_i (ACE_Handle_Set const &handles, ACE_Event_Handler *handler, ACE_Reactor_Mask mask)
 {
-  return ACE_Select_Reactor::register_handler_i (handles,
-                                                 handler,
-                                                 mask);
+  return ACE_Select_Reactor::register_handler_i (handles, handler, mask);
 }
 
 int
-ACE_TkReactor::remove_handler_i (ACE_HANDLE handle,
-                                 ACE_Reactor_Mask mask)
+ACE_TkReactor::remove_handler_i (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_TkReactor::remove_handler_i");
 
@@ -361,11 +352,9 @@ ACE_TkReactor::remove_TkFileHandler (ACE_HANDLE handle)
 }
 
 int
-ACE_TkReactor::remove_handler_i (ACE_Handle_Set const &handles,
-                                 ACE_Reactor_Mask mask)
+ACE_TkReactor::remove_handler_i (ACE_Handle_Set const &handles, ACE_Reactor_Mask mask)
 {
-  return ACE_Select_Reactor::remove_handler_i (handles,
-                                               mask);
+  return ACE_Select_Reactor::remove_handler_i (handles, mask);
 }
 
 /// These functions ensure that there is a Tk timeout for the first
@@ -378,10 +367,9 @@ ACE_TkReactor::reset_timeout ()
     {
       ::Tk_DeleteTimerHandler (this->timeout_);
     }
-  timeout_ = 0;
+  this->timeout_ = nullptr;
 
-  ACE_Time_Value *max_wait_time =
-    this->timer_queue_->calculate_timeout (0);
+  ACE_Time_Value const *max_wait_time = this->timer_queue_->calculate_timeout (0);
 
   if (max_wait_time)
     timeout_ = ::Tk_CreateTimerHandler (max_wait_time->msec (),
@@ -432,8 +420,7 @@ ACE_TkReactor::schedule_timer (ACE_Event_Handler *event_handler,
 }
 
 int
-ACE_TkReactor::cancel_timer (ACE_Event_Handler *handler,
-                             int dont_call_handle_close)
+ACE_TkReactor::cancel_timer (ACE_Event_Handler *handler, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_TkReactor::cancel_timer");
 
@@ -450,15 +437,11 @@ ACE_TkReactor::cancel_timer (ACE_Event_Handler *handler,
 }
 
 int
-ACE_TkReactor::cancel_timer (long timer_id,
-                             void const **arg,
-                             int dont_call_handle_close)
+ACE_TkReactor::cancel_timer (long timer_id, void const **arg, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_TkReactor::cancel_timer");
 
-  if (ACE_Select_Reactor::cancel_timer (timer_id,
-                                        arg,
-                                        dont_call_handle_close) == -1)
+  if (ACE_Select_Reactor::cancel_timer (timer_id, arg, dont_call_handle_close) == -1)
     {
       return -1;
     }

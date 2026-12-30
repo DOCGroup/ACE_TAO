@@ -109,7 +109,7 @@ Async_Timer_Queue::schedule (u_int microsecs)
 void
 Async_Timer_Queue::cancel (long timer_id)
 {
-  ACE_DEBUG ((LM_DEBUG, "canceling %d\n", timer_id));
+  ACE_DEBUG ((LM_DEBUG, "canceling %Ld\n", timer_id));
 
   void const *act {};
 

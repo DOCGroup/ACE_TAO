@@ -50,7 +50,7 @@ run_main (int, ACE_TCHAR *[])
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" there are %d interfaces\n"), how_many));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" there are %B interfaces\n"), how_many));
       int num_ipv4 {};
       int num_ipv6 {};
       for (size_t i = 0; i < how_many; ++i)

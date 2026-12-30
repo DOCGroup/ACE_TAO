@@ -3,8 +3,6 @@
 
 //============= "BaseValue" Value Type implimentation =======
 
-BaseValue_impl::~BaseValue_impl () = default;
-
 CORBA::ValueBase *
 BaseValue_impl::_copy_value ()
 {
@@ -38,8 +36,6 @@ CORBA::ValueBase * BaseValue_Factory::create_for_unmarshal ()
 
 //============= "Nested" Value Type implimentation =======
 
-NestedValue_impl::~NestedValue_impl () = default;
-
 CORBA::ValueBase * NestedValue_impl::_copy_value ()
 {
   CORBA::ValueBase *vb {};
@@ -64,8 +60,6 @@ CORBA::ValueBase * NestedValue_Factory::create_for_unmarshal ()
 
 //============= "Null" Value Type implimentation =======
 
-NullValue_impl::~NullValue_impl () = default;
-
 CORBA::ValueBase * NullValue_impl::_copy_value ()
 {
   CORBA::ValueBase *vb {};
@@ -86,8 +80,6 @@ CORBA::ValueBase * NullValue_Factory::create_for_unmarshal ()
 }
 
 //============= "Trunc" Value Type implimentation =======
-
-Trunc_impl::~Trunc_impl () = default;
 
 CORBA::ValueBase * Trunc_impl::_copy_value ()
 {

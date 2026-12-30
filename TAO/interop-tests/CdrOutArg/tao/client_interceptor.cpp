@@ -6,7 +6,7 @@
 #include <cstring>
 
 constexpr IOP::ServiceId service_id = 0xdeadbeef;
-char const *request_msg = "12345678";
+constexpr char request_msg[] = "12345678";
 
 Echo_Client_Request_Interceptor::
 Echo_Client_Request_Interceptor (char const *id)

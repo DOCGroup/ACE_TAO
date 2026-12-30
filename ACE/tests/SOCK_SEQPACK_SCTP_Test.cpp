@@ -145,11 +145,13 @@ Server (void *arg)
     // Negative test: make sure that we cannot send on a closed association.
     //
     if (-1 != Stream.send_n (&byte, 1))
+      {
       //FUZZ: disable check_for_lack_ACE_OS
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) Negative test fail: Association")
                   ACE_TEXT (".send_n succeeded after abort()\n")));
       //FUZZ: enable check_for_lack_ACE_OS
+  }
   }
 
   //

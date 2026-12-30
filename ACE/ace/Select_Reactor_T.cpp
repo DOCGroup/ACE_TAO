@@ -438,11 +438,15 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::open
     }
 
   if (result != -1)
+  {
     // We're all set to go.
     this->initialized_ = true;
+  }
   else
+  {
     // This will close down all the allocated resources properly.
     this->close ();
+  }
 
   return result;
 }
@@ -641,10 +645,12 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::remove_handler_i
   ACE_Handle_Set_Iterator handle_iter (handles);
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
+  {
     if (this->remove_handler_i (h, mask) == -1)
       {
         return -1;
       }
+  }
 
   return 0;
 }
@@ -660,10 +666,12 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::register_handler_i
 
   ACE_Handle_Set_Iterator handle_iter (handles);
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
+  {
     if (this->register_handler_i (h, handler, mask) == -1)
       {
         return -1;
       }
+  }
 
   return 0;
 }
@@ -680,6 +688,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::register_handler
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)
+  {
     if ((sigset.is_member (s) == 1)
         && this->signal_handler_->register_handler (s,
                                                     new_sh,
@@ -687,6 +696,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::register_handler
     {
       result = -1;
     }
+  }
 #else  /* ACE_NSIG <= 0 */
   ACE_UNUSED_ARG (sigset);
   ACE_UNUSED_ARG (new_sh);
@@ -704,11 +714,13 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::remove_handler
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)
+  {
     if ((sigset.is_member (s) == 1)
         && this->signal_handler_->remove_handler (s) == -1)
     {
       result = -1;
     }
+  }
 #else  /* ACE_NSIG <= 0 */
   ACE_UNUSED_ARG (sigset);
 #endif /* ACE_NSIG <= 0 */
@@ -1035,14 +1047,14 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::suspend_i (ACE_HANDLE handle)
 
 // Must be called with locks held
 
-template <class ACE_SELECT_REACTOR_TOKEN> int
+template <class ACE_SELECT_REACTOR_TOKEN> bool
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::is_suspended_i (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::is_suspended_i");
   ACE_Errno_Guard error (errno);
   if (this->handler_rep_.find (handle) == nullptr)
     {
-      return 0;
+      return false;
     }
 
   return this->suspend_set_.rd_mask_.is_set_checked (handle) == 1 ||
@@ -1400,8 +1412,10 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::dispatch
       // constraints than I/O handlers.  Ideally, the order of
       // dispatching should be a strategy...
       else if (this->dispatch_timer_handlers (other_handlers_dispatched) == -1)
+      {
         // State has changed or timer queue has failed, exit loop.
         break;
+      }
 
       // Check to see if there are no more I/O handles left to
       // dispatch AFTER we've handled the timers...
@@ -1419,17 +1433,21 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::dispatch
                (dispatch_set,
                 active_handle_count,
                 other_handlers_dispatched) == -1)
+      {
         // State has changed or a serious failure has occurred, so exit
         // loop.
         break;
+      }
 
       // Finally, dispatch the I/O handlers.
       else if (this->dispatch_io_handlers
                (dispatch_set,
                 active_handle_count,
                 io_handlers_dispatched) == -1)
+      {
         // State has changed, so exit loop.
         break;
+      }
 
       // if state changed, we need to re-eval active_handle_count,
       // so we will not end with an endless loop

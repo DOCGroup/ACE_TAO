@@ -39,8 +39,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
                            ACE_TEXT ("-a <orb1_args> ")
                            ACE_TEXT ("-b <orb2_args> ")
                            ACE_TEXT ("-y <mapping_file_for_orb1> ")
-                           ACE_TEXT ("-z <mapping_file_for_orb2>")
-                           ACE_TEXT ("\n"),
+                           ACE_TEXT ("-z <mapping_file_for_orb2>\n"),
                            argv [0]),
                           -1);
       }
@@ -57,7 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv, options) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot process args\n"),
+                             ACE_TEXT ("Cannot process args\n")),
                             1);
         }
 
@@ -110,7 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       bool status1 {};
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Sending mapped priorities to %s...\n",
+                  ACE_TEXT ("Sending mapped priorities to %s...\n"),
                   options.mapping_file1));
 
       while (rtCorbaPriority1 < RTCORBA::maxPriority)
@@ -123,7 +122,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (!status1)
             {
               ACE_ERROR ((LM_ERROR,
-                          "Could not map rtCorba priority %d "
+                          ACE_TEXT ("Could not map rtCorba priority %d ")
                           "to a native priority.\n",
                           rtCorbaPriority1));
             }
@@ -167,7 +166,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       bool status2 {};
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Sending mapped priorities to %s...\n",
+                  ACE_TEXT ("Sending mapped priorities to %s...\n"),
                   options.mapping_file2));
 
       while (rtCorbaPriority2 < RTCORBA::maxPriority)
@@ -180,7 +179,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (!status2)
             {
               ACE_ERROR ((LM_ERROR,
-                          "Could not map rtCorba priority %d "
+                          ACE_TEXT ("Could not map rtCorba priority %d ")
                           "to a native priority.\n",
                           rtCorbaPriority2));
             }

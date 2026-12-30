@@ -15,12 +15,12 @@ class CSD_PT_TestServant_Export Foo_Statistics
 
   void init (unsigned num_clients, unsigned num_loops);
 
-    void expected (unsigned op_num, unsigned count);
-    void actual (unsigned op_num, unsigned count);
+  void expected (unsigned op_num, unsigned count);
+  void actual (unsigned op_num, unsigned count);
 
-    bool actual_vs_expected();
+  bool actual_vs_expected () const;
 
-    unsigned total () const;
+  unsigned total () const;
 
 
   private:

@@ -180,7 +180,7 @@ namespace {
 
   struct IovecGuard
   {
-    IovecGuard(int const count, int const slot, buffer_len const max);
+    IovecGuard(const int count, const int slot, const buffer_len max);
     ~IovecGuard();
     char* getBufferAtOffset(ssize_t const offset);
 
@@ -331,6 +331,7 @@ Svc_Handler::send_data ()
           thresholdActualSend =
             this->send(all, ACE_TEXT ("identifying threshold"), true, true);
           if (thresholdActualSend <= static_cast<ssize_t>(tryThreshold)/2 + 1)
+            {
             if (shift <= 1)
               {
                 break;
@@ -342,9 +343,12 @@ Svc_Handler::send_data ()
                 tryThreshold = tryThreshold >> shift;
                 continue;
               }
+            }
           else if ((shift < startShift) && (shift > 1))
+            {
             // already narrowing in on value
             shift /= 2;
+            }
 
           tryThreshold = (tryThreshold << shift) | trailingMask;
           ACE_OS::sleep(0);
@@ -374,7 +378,7 @@ Svc_Handler::send_data ()
                           ACE_TEXT ("ENOBUFS condition logic, so this test ")
                           ACE_TEXT ("probably running into other socket ")
                           ACE_TEXT ("limitations and needs to be redesigned. ")
-                          ACE_TEXT ("Stuck sending %d.\n"),
+                          ACE_TEXT ("Stuck sending %b.\n"),
                           thresholdActualSend));
             }
           close ();
@@ -386,9 +390,9 @@ Svc_Handler::send_data ()
       if (ACE::debug())
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) identified a buffer with %d bytes ")
+                      ACE_TEXT ("(%P|%t) identified a buffer with %B bytes ")
                       ACE_TEXT ("hits the ENOBUFS condition.\n"),
-                      overThreshold));
+                      static_cast<size_t> (overThreshold)));
         }
 
 #if !defined (ACE_WIN32) || (defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0))
@@ -412,8 +416,10 @@ Svc_Handler::send_data ()
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT ("(%P|%t) logic should have sent the ")
                         ACE_TEXT ("complete first iovec, ")
-                        ACE_TEXT ("expected %d got %d out of %d\n"),
-                        underThreshold, result,all.totalBytes_ ));
+                        ACE_TEXT ("expected %B got %b out of %B\n"),
+                        static_cast<size_t> (underThreshold),
+                        result,
+                        static_cast<size_t> (all.totalBytes_)));
           }
       }
 
@@ -424,7 +430,7 @@ Svc_Handler::send_data ()
         if (!(result > 0))
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %d\n"),
+                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %b\n"),
                         send_desc, result));
             successful = false;
           }
@@ -437,7 +443,7 @@ Svc_Handler::send_data ()
         if (!(result > 0))
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %d\n"),
+                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %b\n"),
                         send_desc, result));
             successful = false;
           }
@@ -450,7 +456,7 @@ Svc_Handler::send_data ()
         if (!(result > 0))
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %d\n"),
+                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %b\n"),
                         send_desc, result));
             successful = false;
           }
@@ -464,7 +470,7 @@ Svc_Handler::send_data ()
         if (!(result > 0))
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %d\n"),
+                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %b\n"),
                         send_desc, result));
             successful = false;
           }
@@ -477,7 +483,7 @@ Svc_Handler::send_data ()
         if (!(result > 0))
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %d\n"),
+                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %b\n"),
                         send_desc, result));
             successful = false;
           }
@@ -490,7 +496,7 @@ Svc_Handler::send_data ()
         if (!(result > 0))
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %d\n"),
+                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %b\n"),
                         send_desc, result));
             successful = false;
           }
@@ -506,7 +512,7 @@ Svc_Handler::send_data ()
         if (!(result > 0))
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %d\n"),
+                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %b\n"),
                         send_desc, result));
             successful = false;
           }
@@ -519,7 +525,7 @@ Svc_Handler::send_data ()
         if (!(result > 0))
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %d\n"),
+                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %b\n"),
                         send_desc, result));
             successful = false;
           }
@@ -541,8 +547,10 @@ Svc_Handler::send_data ()
         if (result < 0 || static_cast<u_long>(result) != small_iov.totalBytes_)
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) %s: expected %d, got %d\n"),
-                        send_desc, small_iov.totalBytes_, result));
+                        ACE_TEXT ("(%P|%t) %s: expected %B, got %b\n"),
+                        send_desc,
+                        static_cast<size_t> (small_iov.totalBytes_),
+                        result));
             successful = false;
           }
       }
@@ -554,8 +562,10 @@ Svc_Handler::send_data ()
         if (result < 0 || (static_cast<u_long>(result) != array.totalBytes_))
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) %s: expected %d, got %d\n"),
-                        send_desc, array.totalBytes_, result));
+                        ACE_TEXT ("(%P|%t) %s: expected %B, got %b\n"),
+                        send_desc,
+                        static_cast<size_t> (array.totalBytes_),
+                        result));
             successful = false;
           }
       }
@@ -570,8 +580,10 @@ Svc_Handler::send_data ()
         if (result < 0 || static_cast<u_long>(result) != one.totalBytes_)
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) %s: expected %d, got %d\n"),
-                        send_desc, one.totalBytes_, result));
+                        ACE_TEXT ("(%P|%t) %s: expected %B, got %b\n"),
+                        send_desc,
+                        static_cast<size_t> (one.totalBytes_),
+                        result));
             successful = false;
           }
       }
@@ -613,8 +625,10 @@ Svc_Handler::send (IovecGuard& iovec_array,
   if (ACE::debug())
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) send, using %s for %s (%d bytes)\n"),
-                  send_func_name, send_desc, iovec_array.totalBytes_));
+                  ACE_TEXT ("(%P|%t) send, using %s for %s (%B bytes)\n"),
+                  send_func_name,
+                  send_desc,
+                  static_cast<size_t> (iovec_array.totalBytes_)));
     }
 
   if (!use_sendv && (iovec_array.iovcnt_ != 1))
@@ -627,11 +641,13 @@ Svc_Handler::send (IovecGuard& iovec_array,
     }
 
   if (expected_num_messages > 1)
+    {
     // need to indicate that the message is restarting
     if (this->send(RESTART_CHAR, send_desc) < 1)
       {
         return -1;
       }
+    }
 
   ssize_t actual_send_status;
 
@@ -720,8 +736,10 @@ Svc_Handler::send (IovecGuard& iovec_array,
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p, bytes sent are not consistent ")
-                  ACE_TEXT ("with the sendv logic, expected %d, got %d\n"),
-                  send_func_name, expectedBytes, sent_bytes));
+                  ACE_TEXT ("with the sendv logic, expected %B, got %B\n"),
+                  send_func_name,
+                  static_cast<size_t> (expectedBytes),
+                  static_cast<size_t> (sent_bytes)));
       return -1;
     }
 #endif /* ACE_WIN32 */
@@ -1142,7 +1160,7 @@ spawn_threads (ACCEPTOR *acceptor,
       if (errno == ETIME)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
+                      ACE_TEXT ("maximum wait time of %Lu msec exceeded\n"),
                                  max_wait.msec ()));
         }
       else

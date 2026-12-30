@@ -31,7 +31,8 @@ public:
   TAO_Notify_Lanes_Consumer& operator= (TAO_Notify_Lanes_Consumer&&) = delete;
 
   /// Init
-  void init (PortableServer::POA_var& poa, CosNotifyChannelAdmin::ConsumerAdmin_var& admin, ACE_CString& event_type);
+  void init (PortableServer::POA_var& poa, CosNotifyChannelAdmin::ConsumerAdmin_var const &admin,
+             std::string& event_type);
 
   /// Run
   void run ();
@@ -55,7 +56,7 @@ protected:
   CosNotifyChannelAdmin::ConsumerAdmin_var admin_ {};
 
   /// The Type the Consumer should subscribe to.
-  ACE_CString event_type_;
+  std::string event_type_;
 
   // = Methods
   ~TAO_Notify_Lanes_Consumer () override = default;
@@ -74,13 +75,10 @@ protected:
   void deactivate ();
 
   // = NotifyPublish method
-  void offer_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const& removed) override;
+  void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
   // = StructuredPushSupplier methods
-  void push_structured_event (
-        CosNotification::StructuredEvent const & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 
   void disconnect_structured_push_consumer () override;
 };

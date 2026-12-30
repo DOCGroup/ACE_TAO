@@ -703,6 +703,7 @@ ACE_AIOCB_Notify_Pipe_Manager::notify ()
   if (ret_val < 0)
     {
       if (errno != EWOULDBLOCK)
+        {
 #if 0
           ACELIB_ERROR ((LM_ERROR,
                          ACE_TEXT ("(%P %t):%p\n"),
@@ -710,6 +711,7 @@ ACE_AIOCB_Notify_Pipe_Manager::notify ()
                          ACE_TEXT ("Error:Writing on to notify pipe failed")));
 #endif /* 0 */
       return -1;
+    }
     }
 
   return 0;
@@ -734,11 +736,12 @@ ACE_AIOCB_Notify_Pipe_Manager::handle_read_stream
                                      1,   // enough to read 1 byte
                                      nullptr,   // ACT
                                      0) && errno != ECANCELED)
-    ACELIB_ERROR ((LM_ERROR,
+    {
+      ACELIB_ERROR ((LM_ERROR,
                 ACE_TEXT ("%N:%l:(%P | %t):%p\n"),
                 ACE_TEXT ("ACE_AIOCB_Notify_Pipe_Manager::handle_read_stream:")
                 ACE_TEXT ("Read from pipe failed")));
-
+    }
 
   // 2. Do the upcalls
   // this->posix_aiocb_proactor_->process_result_queue ();
@@ -865,22 +868,30 @@ int ACE_POSIX_AIOCB_Proactor::create_result_aiocb_list ()
 int ACE_POSIX_AIOCB_Proactor::delete_result_aiocb_list ()
 {
   if (aiocb_list_ == nullptr)  // already deleted
+    {
     return 0;
+    }
 
   size_t ai;
 
   // Try to cancel all uncompleted operations; POSIX systems may have
   // hidden system threads that still can work with our aiocbs!
   for (ai = 0; ai < aiocb_list_max_size_; ++ai)
+    {
     if (this->aiocb_list_[ai] != nullptr)  // active operation
+        {
       this->cancel_aiocb (result_list_[ai]);
+        }
+    }
 
   int num_pending {};
 
   for (ai = 0; ai < aiocb_list_max_size_; ++ai)
     {
       if (this->aiocb_list_[ai] == nullptr ) //  not active operation
+        {
         continue;
+        }
 
       // Get the error and return status of the aio_ operation.
       int error_status {};
@@ -993,7 +1004,7 @@ void ACE_POSIX_AIOCB_Proactor::check_max_aio_num ()
   }
 
   ACELIB_DEBUG ((LM_DEBUG,
-             "(%P | %t) ACE_POSIX_AIOCB_Proactor::Max Number of AIOs=%d\n",
+             "(%P | %t) ACE_POSIX_AIOCB_Proactor::Max Number of AIOs=%B\n",
               aiocb_list_max_size_));
 }
 
@@ -1297,24 +1308,34 @@ ACE_POSIX_AIOCB_Proactor::find_completed_aio_i (int &error_status, size_t &trans
   ACE_POSIX_Asynch_Result *asynch_result {};
 
   if (num_started_aio_ == 0)  // save time
+    {
     return nullptr;
+    }
 
   for (; count > 0; index++ , count--)
     {
       if (index >= aiocb_list_max_size_) // like a wheel
+        {
         index = 0;
+        }
 
       if (aiocb_list_[index] == nullptr) // Dont process null blocks.
+        {
         continue;
+        }
 
       if (0 != this->get_result_status (result_list_[index],
                                         error_status,
                                         transfer_count))  // completed
+        {
         break;
+        }
     } // end for
 
   if (count == 0) // all processed , nothing found
+    {
     return nullptr;
+    }
   asynch_result = result_list_[index];
 
   aiocb_list_[index] = nullptr;
@@ -1348,7 +1369,9 @@ ACE_POSIX_AIOCB_Proactor::start_aio (ACE_POSIX_Asynch_Result *result,
   int ret_val = (aiocb_list_cur_size_ >= aiocb_list_max_size_) ? -1 : 0;
 
   if (result == nullptr) // Just check the status of the list
+    {
     return ret_val;
+    }
 
   // Save operation code in the aiocb
   switch (op)
@@ -1447,10 +1470,12 @@ ACE_POSIX_AIOCB_Proactor::allocate_aio_slot (ACE_POSIX_Asynch_Result *result)
   else  //try to find free slot as usual, but starting from 1
     {
       for (i= 1; i < this->aiocb_list_max_size_; ++i)
+        {
         if (result_list_[i] == nullptr)
           {
             break;
           }
+    }
     }
 
   if (i >= this->aiocb_list_max_size_)
@@ -1508,7 +1533,9 @@ ACE_POSIX_AIOCB_Proactor::start_aio_i (ACE_POSIX_Asynch_Result *result)
   else // if (ret_val == -1)
     {
       if (errno == EAGAIN || errno == ENOMEM)  //Ok, it will be deferred AIO
+        {
         ret_val = 1;
+        }
       else
         {
           ACELIB_ERROR ((LM_ERROR,
@@ -1542,9 +1569,13 @@ ACE_POSIX_AIOCB_Proactor::start_deferred_aio ()
   size_t i {};
 
   for (i= 0; i < this->aiocb_list_max_size_; ++i)
+    {
     if (result_list_[i] !=nullptr       // check for
        && aiocb_list_[i]  ==nullptr)     // deferred AIO
+        {
       break;
+        }
+    }
 
   if (i >= this->aiocb_list_max_size_)
     {
@@ -1620,10 +1651,14 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
     for (ai = 0; ai < this->aiocb_list_max_size_; ++ai)
       {
         if (this->result_list_[ai] == nullptr)    // Skip empty slot
+          {
           continue;
+          }
 
         if (this->result_list_[ai]->aio_fildes != handle)  // Not ours
+          {
           continue;
+          }
 
         ++num_total;
 
@@ -1683,7 +1718,9 @@ ACE_POSIX_AIOCB_Proactor::cancel_aiocb (ACE_POSIX_Asynch_Result * result)
       return 1;
     }
   else // (rc == AIO_NOTCANCELED)
+    {
     return 2;
+}
 }
 
 #if defined(ACE_HAS_POSIX_REALTIME_SIGNALS)
@@ -1870,8 +1907,10 @@ ACE_POSIX_SIG_Proactor::create_asynch_timer
                                0);
         }
       else
+        {
         // + 1 to nullify loop increment.
         signal_number = si + 1;
+    }
     }
 
   ACE_Asynch_Result_Impl *implementation;
@@ -1915,9 +1954,7 @@ ACE_POSIX_SIG_Proactor::setup_signal_handler (int signal_number) const
   sigemptyset (&reaction.sa_mask);   // Nothing else to mask.
   reaction.sa_flags = SA_SIGINFO;    // Realtime flag.
   reaction.sa_sigaction = ACE_SIGNAL_C_FUNC (sig_handler); // (SIG_DFL);
-  int sigaction_return = ACE_OS::sigaction (signal_number,
-                                            &reaction,
-                                            0);
+  int sigaction_return = ACE_OS::sigaction (signal_number, &reaction, 0);
   if (sigaction_return == -1)
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT("Error:%p\n"),
@@ -1942,10 +1979,12 @@ ACE_POSIX_SIG_Proactor::allocate_aio_slot (ACE_POSIX_Asynch_Result *result)
 
   //try to find free slot as usual, starting from 0
   for (i = 0; i < this->aiocb_list_max_size_; ++i)
+    {
     if (result_list_[i] == nullptr)
       {
         break;
       }
+    }
 
   if (i >= this->aiocb_list_max_size_)
     {
@@ -1997,7 +2036,9 @@ ACE_POSIX_SIG_Proactor::handle_events_i (ACE_Time_Value const *timeout)
   while (result_sigwait == -1 && errno == EINTR);
 
   if (result_sigwait == -1)  // Not a timeout, not EINTR: tell caller of error
+    {
     return -1;
+    }
 
   // Decide what to do. We always check the completion queue since it's an
   // easy, quick check. What is decided here is whether to check for
@@ -2039,13 +2080,10 @@ ACE_POSIX_SIG_Proactor::handle_events_i (ACE_Time_Value const *timeout)
   int ret_que {};
 
   if (flg_aio)
+    {
     for (;; ++ret_aio)
       {
-        ACE_POSIX_Asynch_Result *asynch_result =
-          find_completed_aio (error_status,
-                              transfer_count,
-                              index,
-                              count);
+          ACE_POSIX_Asynch_Result *asynch_result = find_completed_aio (error_status, transfer_count, index, count);
 
         if (asynch_result == nullptr)
           {
@@ -2058,6 +2096,7 @@ ACE_POSIX_SIG_Proactor::handle_events_i (ACE_Time_Value const *timeout)
                                          nullptr,             // No completion key.
                                          error_status); // Error
       }
+    }
 
   // process post_completed results
   ret_que = this->process_result_queue ();

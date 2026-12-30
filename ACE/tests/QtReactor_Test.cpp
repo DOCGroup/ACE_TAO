@@ -324,7 +324,7 @@ int DgramHandler::handle_close (ACE_HANDLE handle, ACE_Reactor_Mask close_mask)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Unknown handle %H DgramHandler::handle_close "
-                            "with mask %x. My handle is %H\n"),
+                            "with mask %Lx. My handle is %H\n"),
                   handle,
                   close_mask,
                   peer_.get_handle ()));
@@ -531,7 +531,7 @@ int TCPConnectionHandler::handle_close (ACE_HANDLE handle,ACE_Reactor_Mask close
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Unknown handle %H TCPConnectionHandler::handle_close "
-                            "with mask %x. My handle is %H\n"),
+                            "with mask %Lx. My handle is %H\n"),
                   handle,
                   close_mask,
                   peer_.get_handle ()));
@@ -693,6 +693,7 @@ int HandlersRegister::registerTCPHandlers ()
                                            TCPClients_[ i ],
                                            addr,
                                            ACE_Synch_Options::asynch))
+        {
         if (errno != EWOULDBLOCK )
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -701,6 +702,7 @@ int HandlersRegister::registerTCPHandlers ()
                                i),
                               -1);
           }
+    }
     }
 
   return 0;

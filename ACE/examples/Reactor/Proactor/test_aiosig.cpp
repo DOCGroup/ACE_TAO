@@ -201,15 +201,19 @@ query_aio_completions ()
         }
 
       if (number_of_compleions == 0)
-        // Print the buffer.
-        printf ("Number of bytes transferred : %d\n The buffer : %s\n",
-                nbytes,
-                mb1);
+        {
+          // Print the buffer.
+          printf ("Number of bytes transferred : %d\n The buffer : %s\n",
+                  nbytes,
+                  mb1);
+        }
       else
-        // Print the buffer.
-        printf ("Number of bytes transferred : %d\n The buffer : %s\n",
-                nbytes,
-                mb2);
+        {
+          // Print the buffer.
+          printf ("Number of bytes transferred : %d\n The buffer : %s\n",
+                  nbytes,
+                  mb2);
+        }
     }
   return 0;
 }

@@ -48,7 +48,7 @@ CM_Client::receive (int timeout)
     {
       this->time_out_.sec (timeout);
       this->time_out_.usec (0);
-      this->top_ = std::addressof (time_out_);
+      this->top_ = std::addressof (this->time_out_);
     }
 
   while (Multicast_Manager::outstanding_hosts_remain ())

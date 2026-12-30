@@ -75,7 +75,7 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
 
       proxy_supplier_->connect_any_push_consumer (objref.in ());
 
-      orb_->run ();
+      this->orb_->run ();
 
       // We don't do any cleanup, it is hard to do it after shutdown,
       // and would complicate the example; plus it is almost
@@ -100,8 +100,8 @@ Consumer::push (CORBA::Any const &event)
   this->event_count_ ++;
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Consumer (%P|%t): %d log generated events received\n",
-                  this->event_count_));
+              ACE_TEXT ("Consumer (%P|%t): %u log generated events received\n"),
+              this->event_count_));
 }
 
 void

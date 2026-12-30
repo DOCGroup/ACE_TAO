@@ -77,7 +77,7 @@ Throughput_StructuredPushConsumer::push_structured_event (CosNotification::Struc
   if (push_count_ == test_client_->perconsumer_count_)
   {
     ACE_DEBUG ((LM_DEBUG,
-                "(%t)expected count reached\n"));
+                  "(%t)expected count reached\n"));
     test_client_->peer_done ();
   }
 }
@@ -408,11 +408,9 @@ Notify_Throughput::create_EC ()
       name.length (1);
       name[0].id = CORBA::string_dup (ec_name_.c_str ());
 
-      CORBA::Object_var obj =
-        this->naming_context_->resolve (name);
+      CORBA::Object_var obj = this->naming_context_->resolve (name);
 
-      this->ec_ =
-        CosNotifyChannelAdmin::EventChannel::_narrow (obj.in ());
+      this->ec_ = CosNotifyChannelAdmin::EventChannel::_narrow (obj.in ());
     }
   else
     {

@@ -22,7 +22,7 @@ class Sequence;
 class SequencePushConsumer : public TAO_Notify_Tests_SequencePushConsumer
 {
 public:
-  SequencePushConsumer (Sequence* client);
+  explicit SequencePushConsumer (Sequence *client);
 
   // = SequencePushConsumer methods
   void push_structured_events (CosNotification::EventBatch const &notifications) override;
@@ -34,7 +34,7 @@ protected:
 class SequencePushSupplier : public TAO_Notify_Tests_SequencePushSupplier
 {
 public:
-  SequencePushSupplier (Sequence * test_client);
+  explicit SequencePushSupplier (Sequence *test_client);
   ~SequencePushSupplier () override;
 
 protected:

@@ -115,9 +115,7 @@ TAO_IIOP_Connector::open (TAO_ORB_Core *orb_core)
   /// Our activation strategy
   TAO_IIOP_CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
 
-  ACE_NEW_RETURN (concurrency_strategy,
-                  TAO_IIOP_CONNECT_CONCURRENCY_STRATEGY (orb_core),
-                  -1);
+  ACE_NEW_RETURN (concurrency_strategy, TAO_IIOP_CONNECT_CONCURRENCY_STRATEGY (orb_core), -1);
 
   return this->base_connector_.open (this->orb_core ()->reactor (),
                                      connect_creation_strategy,
@@ -266,9 +264,9 @@ TAO_IIOP_Connector::make_parallel_connection (
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::")
-                  ACE_TEXT ("make_parallel_connection, ")
-                  ACE_TEXT ("to %d endpoints\n"), max_count));
+                     ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::")
+                     ACE_TEXT ("make_parallel_connection, ")
+                     ACE_TEXT ("to %u endpoints\n"), max_count));
     }
   TAO_IIOP_Endpoint **eplist = nullptr;
   TAO_IIOP_Connection_Handler **shlist = nullptr;
@@ -528,10 +526,10 @@ TAO_IIOP_Connector::complete_connection (int result,
               if (TAO_debug_level > 2)
                 {
                   TAOLIB_ERROR ((LM_ERROR,
-                              ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::")
-                              ACE_TEXT ("complete_connection, wait for completion ")
-                              ACE_TEXT ("failed for %d pending connects\n"),
-                              count));
+                                 ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::")
+                                 ACE_TEXT ("complete_connection, wait for completion ")
+                                 ACE_TEXT ("failed for %u pending connects\n"),
+                                 count));
                 }
             }
         }
@@ -750,7 +748,9 @@ TAO_IIOP_Connector::check_prefix (char const *endpoint)
 
   size_t const slot = std::strchr (endpoint, ':') - endpoint;
   if (slot == 0) // an empty string is valid for corbaloc.
-    return 0;
+    {
+      return 0;
+    }
 
   size_t const len0 = std::strlen (protocol[0]);
   size_t const len1 = std::strlen (protocol[1]);

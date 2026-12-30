@@ -21,7 +21,7 @@ void NamingTask::waitInit ()
 
 void NamingTask::end ()
 {
-  orb_->shutdown(0);
+  this->orb_->shutdown (false);
   this->wait ();
 }
 
@@ -53,8 +53,8 @@ int NamingTask::svc ()
                     TAO_NAMING_BASE_ADDR,
                     0) == 0)
     {
-      ACE_DEBUG ((LM_DEBUG, "The Naming Service Task is ready.\n"));
-      root_ = CosNaming::NamingContext::_duplicate (naming.operator->());
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The Naming Service Task is ready.\n")));
+      root_ = CosNaming::NamingContext::_duplicate (naming.operator-> ());
       initialized_ = true;
       // Accept requests
       orb_->run();

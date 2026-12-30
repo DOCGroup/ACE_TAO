@@ -17,8 +17,7 @@ class MTD_Task : public ACE_Task_Base
 {
 public:
   /// Create the task...
-  MTD_Task (CosEventChannelAdmin::EventChannel_ptr ec,
-        int use_callbacks);
+  MTD_Task (CosEventChannelAdmin::EventChannel_ptr ec, bool use_callbacks);
   MTD_Task (MTD_Task const &) = delete;
   MTD_Task (MTD_Task&&) = delete;
   MTD_Task& operator= (MTD_Task const &) = delete;
@@ -32,7 +31,7 @@ public:
 
 private:
   /// The event channel used on the test
-  CosEventChannelAdmin::EventChannel_var event_channel;
+  CosEventChannelAdmin::EventChannel_var event_channel {};
 
   /// Does the event channel send any callback messages when a client
   /// diconnects

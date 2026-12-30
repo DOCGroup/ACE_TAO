@@ -4,10 +4,9 @@
 struct Client_Options
 {
   int iterations {5};
-  int shutdown_server {};
+  bool shutdown_server {};
   ACE_TCHAR const *ior {};
 };
-
 
 static int
 parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
@@ -27,7 +26,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
         break;
 
       case 'x':
-        options.shutdown_server = 1;
+        options.shutdown_server = true;
         break;
 
       case '?':
@@ -42,7 +41,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
                           -1);
       }
 
-  if (options.ior == 0)
+  if (options.ior == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Error: No IOR specified\n"),

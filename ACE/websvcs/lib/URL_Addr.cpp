@@ -745,9 +745,7 @@ ACE_FTP_Addr::url_size (int flags) const
 }
 
 int
-ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer,
-                              size_t size,
-                              int flags) const
+ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer, size_t size, int flags) const
 {
   if (size < this->url_size (flags))
   {

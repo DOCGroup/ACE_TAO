@@ -32,11 +32,11 @@ Identity_Server::parse_args (int argc, ACE_TCHAR *argv[])
         this->group_factory_ior_ = get_opts.opt_arg ();
         break;
       case 'a': // number of objects to create/register with the random group.
-        random_objects_ = ACE_OS::atoi (get_opts.opt_arg ());
+        this->random_objects_ = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'o': // number of objects to create/register with round
                 //robin group.
-        rr_objects_ = ACE_OS::atoi (get_opts.opt_arg ());
+        this->rr_objects_ = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -79,7 +79,7 @@ Identity_Server::init (int argc,
 
       // Contact the <Object_Group_Factory> to create 2
       // <Object_Group>s, one random and one rr.
-      CORBA::ORB_var orb = orb_manager_.orb ();
+      CORBA::ORB_var orb = this->orb_manager_.orb ();
       CORBA::Object_var obj =
         orb->string_to_object (this->group_factory_ior_);
       Load_Balancer::Object_Group_Factory_var factory =
@@ -112,9 +112,9 @@ Identity_Server::init (int argc,
       // <Object_Group>s.
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Identity_Server: Registering %d object(s) "
-                  "with <Identity, Random> Object Group\n",
-                    random_objects_));
+                  ACE_TEXT ("Identity_Server: Registering %B object(s) with ")
+                  ACE_TEXT ("<Identity, Random> Object Group\n"),
+                  this->random_objects_));
       create_objects (random_objects_,
                       random_group.in ());
 
@@ -154,7 +154,7 @@ Identity_Server::create_objects (size_t number_of_objects,
                         Identity_i (ACE_TEXT_ALWAYS_CHAR(id)),
                         CORBA::NO_MEMORY ());
       PortableServer::ServantBase_var s = identity_servant;
-      orb_manager_.activate (identity_servant);
+      this->orb_manager_.activate (identity_servant);
 
       Load_Balancer::Member member;
       member.id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(id));

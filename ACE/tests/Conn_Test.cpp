@@ -474,7 +474,7 @@ server (void *arg)
 {
 #if defined (VXWORKS)
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) server stack size is %u\n"),
+              ACE_TEXT ("(%P|%t) server stack size is %B\n"),
               ACE_OS::thr_min_stack ()));
 #endif /* VXWORKS */
 
@@ -594,6 +594,7 @@ spawn_processes (ACCEPTOR *acceptor,
   client (static_cast<void *> (server_addr));
 
   for (i = 0; i < n_servers; ++i)
+    {
     // Shutdown the servers.
     if (ACE_OS::kill (children[i], SIGTERM) == -1)
       {
@@ -601,6 +602,7 @@ spawn_processes (ACCEPTOR *acceptor,
                     ACE_TEXT ("(%P|%t) %p for %d\n"),
                     ACE_TEXT ("kill"), children[i]));
       }
+    }
 
   pid_t child;
 
@@ -713,7 +715,7 @@ spawn_threads (ACCEPTOR *acceptor,
       if (errno == ETIME)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
+                      ACE_TEXT ("maximum wait time of %Lu msec exceeded\n"),
                                  max_wait.msec ()));
         }
       else
@@ -748,6 +750,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("c:i:s:"));
   for (int c; (c = getopt ()) != -1; )
+    {
     //FUZZ: enable check_for_lack_ACE_OS
     switch (c)
       {
@@ -761,6 +764,7 @@ run_main (int argc, ACE_TCHAR *argv[])
         n_servers = ACE_OS::atoi (getopt.opt_arg ());
         break;
       }
+    }
 
 #ifndef ACE_LACKS_ACCEPT
   // Acceptor

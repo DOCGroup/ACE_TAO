@@ -35,15 +35,14 @@ public:
 
   bool init (int argc, ACE_TCHAR *argv[]);
 
-  void run ();
+  void run () const;
 
 private:
   // -- Helper methods --
   void verify_reference (Counter_ptr counter,
-                         RT_Properties *rt_properties);
+                         RT_Properties *rt_properties) const;
 
-  CORBA::Boolean check_reference (CORBA::Object_ptr object,
-                                  char const *msg);
+  CORBA::Boolean check_reference (CORBA::Object_ptr object, char const *msg) const;
 
 private:
   CORBA::ORB_var orb_ {};

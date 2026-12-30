@@ -50,7 +50,7 @@ print_message (ACE_TCHAR const *message)
   ACE_Time_Value tv;
   timer->elapsed_time (tv);
   ACE_DEBUG ((LM_INFO,
-              ACE_TEXT ("%s: %u messages took %u msec (%f msec/message)\n"),
+              ACE_TEXT ("%s: %d messages took %Lu msec (%f msec/message)\n"),
               message,
               max_messages,
               tv.msec (),
@@ -205,9 +205,7 @@ single_thread_performance_test ()
 
   for (i = 0; i < max_messages; ++i)
     {
-      ACE_NEW_RETURN (send_block[i],
-                      User_Class (test_message),
-                      -1);
+      ACE_NEW_RETURN (send_block[i], User_Class (test_message), -1);
     }
 
   User_Class **receive_block_p {};
@@ -388,13 +386,15 @@ receiver (void *arg)
   ACE_NEW_RETURN (receive_block_p, User_Class *[max_messages], ACE_THR_FUNC_RETURN_ERROR);
 
   for (i = 0; i < max_messages; ++i)
-    if (queue_wrapper->q_->dequeue_head (receive_block_p[i]) == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("dequeue_head")),
-                          0);
-      }
+    {
+      if (queue_wrapper->q_->dequeue_head (receive_block_p[i]) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("dequeue_head")),
+                            0);
+        }
+    }
   timer->stop ();
 
   delete [] receive_block_p;
@@ -412,14 +412,16 @@ sender (void *arg)
 
   // Send the messages.
   for (i = 0; i < max_messages; ++i)
-    if (queue_wrapper->q_->
-        enqueue_tail (queue_wrapper->send_block_[i]) == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("enqueue")),
-                          0);
-      }
+    {
+      if (queue_wrapper->q_->
+          enqueue_tail (queue_wrapper->send_block_[i]) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("enqueue")),
+                            0);
+        }
+    }
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
@@ -436,9 +438,7 @@ performance_test ()
   // it here instead of in the sender, so that we can delete it after
   // the _receiver_ is done.
   User_Class **send_block {};
-  ACE_NEW_RETURN (send_block,
-                  User_Class *[max_messages],
-                  -1);
+  ACE_NEW_RETURN (send_block, User_Class *[max_messages], -1);
 
   for (i = 0; i < max_messages; ++i)
     {

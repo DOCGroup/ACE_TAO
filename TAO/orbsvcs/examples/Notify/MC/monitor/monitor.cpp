@@ -5,11 +5,11 @@
 #include "orbsvcs/Notify/MonitorControl/NotificationServiceMCC.h"
 
 static ACE_TCHAR const* monitor_ior {};
-static char const* shutdown_cmd = "shutdown";
-static char const* rm_consumer = "remove_consumer";
-static char const* rm_supplier = "remove_supplier";
-static char const* rm_consumeradmin = "remove_consumeradmin";
-static char const* rm_supplieradmin = "remove_supplieradmin";
+constexpr char shutdown_cmd[] = "shutdown";
+constexpr char rm_consumer[] = "remove_consumer";
+constexpr char rm_supplier[] = "remove_supplier";
+constexpr char rm_consumeradmin[] = "remove_consumeradmin";
+constexpr char rm_supplieradmin[] = "remove_supplieradmin";
 
 static int
 parse_args (int argc, ACE_TCHAR *argv[])

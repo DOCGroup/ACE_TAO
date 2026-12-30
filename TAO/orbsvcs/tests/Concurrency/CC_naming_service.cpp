@@ -34,7 +34,7 @@ CC_naming_service::Init(CORBA::ORB_var orb)
 {
   this->orb_ = orb;
 
-  int const success = init_naming_service ();
+  int const success = this->init_naming_service ();
   if (success < 0)
   {
     throw CORBA::INTERNAL ();
@@ -101,15 +101,14 @@ void
 CC_naming_service::bind_name (char const *n,
                               CORBA::Object_ptr obj)
 {
-  ACE_DEBUG ((LM_DEBUG, "CC_Client::bind_name\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("CC_Client::bind_name\n")));
 
   try
     {
       CosNaming::Name ns_name (1);
       ns_name.length (1);
       ns_name[0].id = CORBA::string_dup (n);
-      my_name_client_->bind (ns_name,
-                             obj);
+      my_name_client_->bind (ns_name, obj);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -118,7 +117,7 @@ CC_naming_service::bind_name (char const *n,
 }
 
 CosConcurrencyControl::LockSetFactory_var
-CC_naming_service::get_lock_set_factory ()
+CC_naming_service::get_lock_set_factory () const
 {
   return this->factory_;
 }
@@ -131,20 +130,18 @@ CC_naming_service::init_naming_service ()
       // Initialize the naming services
       if (my_name_client_.init (orb_.in ()) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to initialize "
+                           ACE_TEXT (" (%P|%t) Unable to initialize ")
                            "the TAO_Naming_Client.\n"),
                           -1);
 
-      CORBA::Object_var const factory_obj = get_obj_from_name ("CosConcurrency", "LockSetFactory");
+      CORBA::Object_var const factory_obj = this->get_obj_from_name ("CosConcurrency", "LockSetFactory");
 
-      this->factory_ =
-        CosConcurrencyControl::LockSetFactory::_narrow
-        (factory_obj.in ());
+      this->factory_ = CosConcurrencyControl::LockSetFactory::_narrow (factory_obj.in ());
 
       if (CORBA::is_nil (this->factory_.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " could not resolve lock set factory in Naming service\n"),
+                             ACE_TEXT (" could not resolve lock set factory in Naming service\n")),
                             -1);
         }
     }
@@ -157,4 +154,4 @@ CC_naming_service::init_naming_service ()
   return 0;
 }
 
-CC_naming_service* CC_naming_service::instance_ = 0;
+CC_naming_service *CC_naming_service::instance_ {};

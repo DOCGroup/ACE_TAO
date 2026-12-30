@@ -50,7 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "SERVER (%P): Unable to initialize the POA.\n"),
+                             ACE_TEXT ("SERVER (%P): Unable to initialize the POA.\n")),
                             1);
         }
 
@@ -100,7 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
             if (!output_file)
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "SERVER (%P): Cannot open output file "
+                                 ACE_TEXT ("SERVER (%P): Cannot open output file ")
                                  "for writing IOR: %s",
                                  ior_output_file),
                                 1);
@@ -108,13 +108,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
 
           ACE_DEBUG ((LM_DEBUG,
-                      "SERVER (%P): Activated as file://%s\n",
+                      ACE_TEXT ("SERVER (%P): Activated as file://%s\n"),
                       ior_output_file));
         }
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "SERVER (%P): Activated as <%s>\n",
+                      ACE_TEXT ("SERVER (%P): Activated as <%C>\n"),
                       ior.in ()));
         }
 
@@ -122,7 +122,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->run ();
 
-      ACE_DEBUG ((LM_DEBUG, "SERVER (%P): Event loop finished.\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("SERVER (%P): Event loop finished.\n")));
 
       persistent_poa->destroy (true, true);
 

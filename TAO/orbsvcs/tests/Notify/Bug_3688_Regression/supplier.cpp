@@ -1,7 +1,8 @@
 #include "common.h"
 #include "ace/OS_NS_unistd.h"
 
-namespace CosNotifyCommImpl{
+namespace CosNotifyCommImpl
+{
   class StructuredPushSupplier : public virtual POA_CosNotifyComm::StructuredPushSupplier
   {
   public:
@@ -15,7 +16,6 @@ namespace CosNotifyCommImpl{
     {};
   };
 }
-
 
 int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {

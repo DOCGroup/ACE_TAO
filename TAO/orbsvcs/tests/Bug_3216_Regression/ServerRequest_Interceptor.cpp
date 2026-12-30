@@ -16,9 +16,6 @@ TAO249_ServerRequest_Interceptor::TAO249_ServerRequest_Interceptor ()
 {
 }
 
-TAO249_ServerRequest_Interceptor::~TAO249_ServerRequest_Interceptor () = default;
-
-
 char *
 TAO249_ServerRequest_Interceptor::name ()
 {

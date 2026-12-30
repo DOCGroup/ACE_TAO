@@ -46,9 +46,10 @@ Client_Task::svc ()
       Test::Hello_var const hello_servant = Test::Hello::_narrow (object.in ());
       poa_manager->activate ();
 
-      ACE_DEBUG((LM_DEBUG,"Client (%t) optimize_collocation_objects=%d use_global_collocation=%d\n",
-                           corb_->orb_core()->optimize_collocation_objects(),
-                           corb_->orb_core()->use_global_collocation ()));
+      ACE_DEBUG ((LM_DEBUG,
+                  "Client (%t) optimize_collocation_objects=%d use_global_collocation=%d\n",
+                  this->corb_->orb_core ()->optimize_collocation_objects (),
+                  this->corb_->orb_core ()->use_global_collocation ()));
 
       CORBA::Object_var const tmp = this->corb_->string_to_object (input_);
 
@@ -65,7 +66,7 @@ Client_Task::svc ()
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Client starting\n"));
 
-      evNode->registerHello( hello_servant.in());
+      evNode->registerHello(hello_servant.in ());
 
       evNode->shutdown ();
     }

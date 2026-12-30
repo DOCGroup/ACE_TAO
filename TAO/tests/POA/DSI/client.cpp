@@ -15,7 +15,7 @@ struct Client_Options
 {
   char *ior {};
   ACE_TCHAR const *ior_file {};
-  int shutdown_server {};
+  bool shutdown_server {};
 };
 
 static int
@@ -36,7 +36,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
         break;
 
       case 'x':
-        options.shutdown_server = 1;
+        options.shutdown_server = true;
         break;
 
       case '?':
@@ -71,7 +71,7 @@ read_IOR_from_file (Client_Options &options)
   if (f_handle == ACE_INVALID_HANDLE)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Unable to open %s for reading\n",
+                         ACE_TEXT ("Unable to open %s for reading\n"),
                          options.ior_file),
                         -1);
     }
@@ -80,9 +80,7 @@ read_IOR_from_file (Client_Options &options)
   char *data = ior_buffer.read ();
 
   if (data == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to read ior\n"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "Unable to read ior\n"), -1);
 
   options.ior = ACE_OS::strdup (data);
   ior_buffer.alloc ()->free (data);
@@ -175,13 +173,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_OS::strcpy (str, "Database::Entry::find");
       // Find the employee
-      entry = database_agent->find_entry ("irfan",
-                                          "Employee");
+      entry = database_agent->find_entry ("irfan", "Employee");
 
       ACE_OS::strcpy (str, "Database::Entry::destroy");
       // Destroy the employee
-      database_agent->destroy_entry ("irfan",
-                                     "Employee");
+      database_agent->destroy_entry ("irfan", "Employee");
 
       ACE_OS::strcpy (str, "Shutdown server");
 

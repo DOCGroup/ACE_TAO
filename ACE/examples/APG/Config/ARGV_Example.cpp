@@ -46,7 +46,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     case ':':
       ACE_ERROR_RETURN
         ((LM_ERROR, ACE_TEXT ("-%c requires an argument\n"),
-          cmd_opts.opt_opt ()), -1);
+              cmd_opts.opt_opt ()), -1);
 
 
     default:

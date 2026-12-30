@@ -44,8 +44,8 @@ Input_Handler::Input_Handler (ACE_Timer_Queue *tq,
   this->tq_ = tq;
 }
 
-int
-Input_Handler::done ()
+bool
+Input_Handler::done () const
 {
   return this->done_;
 }
@@ -92,7 +92,7 @@ Input_Handler::cancel_timer (void *argument)
 int
 Input_Handler::shutdown_timer (void *)
 {
-  this->done_ = 1;
+  this->done_ = true;
   ACE_DEBUG ((LM_DEBUG,
               "Shutting down event loop\n"));
   return -1;
@@ -174,9 +174,7 @@ Reactor_Timer_Queue_Test_Driver::init ()
 
   ACE_Reactor::instance ()->timer_queue (std::addressof (timer_queue_));
 
-  ACE_Event_Handler::register_stdin_handler (&thandler_,
-                                             ACE_Reactor::instance (),
-                                             ACE_Thread_Manager::instance ());
+  ACE_Event_Handler::register_stdin_handler (&thandler_, ACE_Reactor::instance (), ACE_Thread_Manager::instance ());
 
   // print the menu of options.
   this->display_menu ();

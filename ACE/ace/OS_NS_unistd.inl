@@ -1031,7 +1031,9 @@ ACE_OS::swab (void const *src,
       to[ptr  ] = q;
     }
   if (ptr == length) /* I.e., if length is odd, */
-    to[ptr-1] = 0;   /* then pad with a NUL. */
+    {
+      to[ptr-1] = 0;   /* then pad with a NUL. */
+    }
 #elif defined (ACE_HAS_NONCONST_SWAB)
   char const *tmp = static_cast<char const*> (src);
   char *from = const_cast<char *> (tmp);

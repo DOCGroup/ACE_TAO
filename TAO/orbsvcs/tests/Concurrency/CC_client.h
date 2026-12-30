@@ -91,7 +91,7 @@ private:
   ACE_HANDLE f_handle_;
 
   /// Flag to tell server to shutdown.
-  int shutdown_;
+  bool shutdown_ {};
 
   /// Remember our orb.
   CORBA::ORB_var orb_;
@@ -111,17 +111,17 @@ private:
   int use_naming_service_;
 
   /// flag to tell which test should be run.
-  int run_basic_tests_;
+  bool run_basic_tests_ {};
 
   /// flag to tell which test should be run.
-  int run_extended_tests_;
+  bool run_extended_tests_ {};
 
   /// Parameters to the extended tests. The parameters are of the
   /// following format: &lt;test&gt;:&lt;parm1&gt;:&lt;parm2&gt;...
   ACE_TCHAR *extended_tests_params_ {};
 
   /// Flag to tell whethter to use a script file to run the tests.
-  int use_script_file_;
+  bool use_script_file_ {};
 
   /// The script file to run
   ACE_TCHAR *script_file_ {};

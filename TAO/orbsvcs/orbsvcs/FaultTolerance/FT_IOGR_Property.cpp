@@ -177,7 +177,6 @@ TAO_FT_IOGR_Property::set_primary (
 
   CORBA::ULong const count = ior2->_stubobj ()->base_profiles ().profile_count ();
 
-
   for (CORBA::ULong ctr {};
        ctr < count;
        ctr ++)
@@ -235,16 +234,16 @@ TAO_FT_IOGR_Property::set_primary (
 CORBA::Boolean
 TAO_FT_IOGR_Property::encode_properties (
     TAO_OutputCDR& cdr,
-    IOP::TaggedComponent& tagged_components)
+    IOP::TaggedComponent& tagged_components) const
 {
   if (this->ft_group_tagged_component_ == nullptr)
     {
       if (TAO_debug_level > 2)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             "TAO-FT (%P|%t) - The group tagged component ",
-                             "is null\n"),
-                            0);
+                                 "TAO-FT (%P|%t) - The group tagged component ",
+                                 "is null\n"),
+                                false);
         }
     }
 
@@ -287,11 +286,10 @@ TAO_FT_IOGR_Property::encode_properties (
 
 TAO_Profile *
 TAO_FT_IOGR_Property::get_primary_profile (
-    CORBA::Object_ptr ior)
+    CORBA::Object_ptr const ior) const
 {
   // Get the MProfile
-  TAO_MProfile &mprofile =
-    ior->_stubobj ()->base_profiles ();
+  TAO_MProfile &mprofile = ior->_stubobj ()->base_profiles ();
 
   // Looking for a tagged component with a PRIMARY flag.
   IOP::TaggedComponent tagged_components;

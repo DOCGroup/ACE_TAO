@@ -38,10 +38,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class ORB_Run_Task : public ACE_Task_Base
 {
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
 public:
-  ORB_Run_Task (CORBA::ORB_ptr orb)
+  explicit ORB_Run_Task (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
@@ -152,7 +152,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", ior_output_file), 1);
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s\n",
+                               ior_output_file),
+                              1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
