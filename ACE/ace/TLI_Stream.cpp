@@ -114,7 +114,9 @@ ACE_TLI_Stream::close ()
     }
   else
 #endif /* ACE_WIN32 */
-    return ACE_OS::t_close (fd);
+    {
+      return ACE_OS::t_close (fd);
+    }
 }
 
 ssize_t

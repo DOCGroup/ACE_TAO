@@ -41,7 +41,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // static data members
-ACE_Filecache *ACE_Filecache::cvf_ = nullptr;
+ACE_Filecache *ACE_Filecache::cvf_ {};
 
 void
 ACE_Filecache_Handle::init ()
@@ -95,8 +95,10 @@ ACE_Filecache_Handle::ACE_Filecache_Handle (ACE_TCHAR const *filename,
 ACE_Filecache_Handle::~ACE_Filecache_Handle ()
 {
   if (this->handle_ != ACE_INVALID_HANDLE)
-    // this was dup ()'d
-    ACE_OS::close (this->handle_);
+    {
+      // this was dup ()'d
+      ACE_OS::close (this->handle_);
+    }
 
   ACE_Filecache::instance ()->finish (this->file_);
 }
@@ -431,10 +433,10 @@ ACE_Filecache::finish (ACE_Filecache_Object *&file)
 #if 0
         int result = this->hash_.bind (file->filename (), file);
 
-          if (result == 0)
-            {
-              file->acquire ();
-            }
+        if (result == 0)
+          {
+            file->acquire ();
+          }
 #else
         // Last one using a stale file is resposible for deleting it.
         if (file->stale_)

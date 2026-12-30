@@ -25,8 +25,9 @@ Simple_Server_i::echo (CORBA::Long x,
   sleep_duration.stop ();
   ACE_hrtime_t usec {};
   sleep_duration.elapsed_microseconds (usec);
-  ACE_DEBUG ((LM_DEBUG, "server (%P) actually slept for %d sec and %d msecs.\n",
-              usec / 1000000, (usec % 1000000) / 1000));
+  ACE_DEBUG ((LM_DEBUG, "server (%P) actually slept for %Q sec and %Q msecs.\n",
+              static_cast<ACE_UINT64> (usec / 1000000),
+              static_cast<ACE_UINT64> ((usec % 1000000) / 1000)));
 
   return x;
 }

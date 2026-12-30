@@ -12,6 +12,7 @@ class CanceledTask : public ACE_Task<ACE_MT_SYNCH>
 public:
   CanceledTask &operator= (CanceledTask const &) = delete;
   CanceledTask &operator= (CanceledTask &&) = delete;
+
   int svc () override
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Starting thread\n")));

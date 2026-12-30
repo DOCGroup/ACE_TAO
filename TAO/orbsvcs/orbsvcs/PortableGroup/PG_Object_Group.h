@@ -15,6 +15,8 @@
 #include /**/ "ace/pre.h"
 
 #include "orbsvcs/PortableGroup/portablegroup_export.h"
+#include <optional>
+#include <string>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
@@ -238,8 +240,7 @@ namespace TAO
     /**
      * @@TODO DOC
      */
-    virtual int has_member_at (PortableGroup::Location const & location );
-
+    virtual bool has_member_at (PortableGroup::Location const & location);
 
     /**
      * Tell the object group that it should distribute updates to the object
@@ -249,7 +250,8 @@ namespace TAO
 
     virtual void set_name (char const * group_name);
 
-    virtual char const * get_name ();
+    /// Return an owned copy of the name, or std::nullopt if no name is assigned.
+    virtual std::optional<std::string> get_name ();
 
   private:
     int increment_version ();
@@ -299,7 +301,7 @@ namespace TAO
     /// boolean true if empty group
     int empty_;
 
-    ACE_CString role_;
+    std::string role_;
 
 
     PortableGroup::TypeId_var type_id_;

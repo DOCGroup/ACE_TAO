@@ -8,8 +8,6 @@
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "ace/Null_Mutex.h"
 
-DatabaseImpl::Simpler_Database_Malloc::Simpler_Database_Malloc () = default;
-
 DatabaseImpl::Simpler_Database_Malloc::~Simpler_Database_Malloc ()
 {
   this->remove ();
@@ -28,8 +26,6 @@ DatabaseImpl::Entry::Entry (CORBA::ORB_ptr orb,
   this->poa_current_ =
     PortableServer::Current::_narrow (obj.in ());
 }
-
-DatabaseImpl::Entry::~Entry () = default;
 
 void
 DatabaseImpl::Entry::invoke (CORBA::ServerRequest_ptr request)
@@ -116,8 +112,6 @@ DatabaseImpl::Agent::Agent (CORBA::ORB_ptr orb,
 {
   this->poa_->set_servant (std::addressof (this->common_servant_));
 }
-
-DatabaseImpl::Agent::~Agent () = default;
 
 Database::Entry_ptr
 DatabaseImpl::Agent::create_entry (char const *key,
@@ -275,9 +269,9 @@ DatabaseImpl::Agent::_default_POA ()
 char *
 DatabaseImpl::entry_type_to_repository_id (char const *entry_type)
 {
-  static char const *prefix = "IDL:Database/";
+  static constexpr char prefix[] = "IDL:Database/";
   static int prefix_length = ACE_OS::strlen (prefix);
-  static char const *suffix = ":1.0";
+  static constexpr char suffix[] = ":1.0";
   static int suffix_length = ACE_OS::strlen (prefix);
 
   int len =

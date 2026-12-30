@@ -7,7 +7,7 @@
 /// Obtains the server reference through a multicast IOR.
 class ior_mcast_Client_i
 {
- public:
+public:
   ior_mcast_Client_i () = default;
   ~ior_mcast_Client_i () = default;
   ior_mcast_Client_i (ior_mcast_Client_i const&) = delete;

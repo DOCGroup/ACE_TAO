@@ -51,7 +51,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (basic.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Basic reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Basic reference <%s>\n"),
                              ior),
                             1);
         }
@@ -61,7 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::String_var the_string =
             basic->get_string ();
 
-          ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Client request handled by object at <%s>\n",
+          ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Client request handled by object at <%C>\n",
                       the_string.in ()));
         }
 

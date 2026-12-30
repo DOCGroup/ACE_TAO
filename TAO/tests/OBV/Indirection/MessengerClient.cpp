@@ -2,9 +2,9 @@
 #include "Factory.h"
 #include <iostream>
 
-const char* server_ior = "file://server.ior";
+constexpr char server_ior[] = "file://server.ior";
 using namespace demo::value::idl;
-char const* IOR = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+constexpr char IOR[] = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
 
 int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
   try {

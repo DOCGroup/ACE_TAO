@@ -70,7 +70,7 @@ namespace TAO
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.
        */
-      ~SecurityManager () override;
+      ~SecurityManager () override = default;
 
     private:
       /// The ORB-specific SecurityLevel3::CredentialsCurator

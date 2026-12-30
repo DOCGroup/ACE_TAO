@@ -291,8 +291,10 @@ TAO_Persistent_Naming_Context::~TAO_Persistent_Naming_Context ()
       persistent_context_->destroy ();
     }
   else if (this->destroyed_ == 1)
-    // Remove the underlying data structure from persistent storage.
-    persistent_context_->destroy ();
+    {
+      // Remove the underlying data structure from persistent storage.
+      persistent_context_->destroy ();
+    }
 }
 
 void

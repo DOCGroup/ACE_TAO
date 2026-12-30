@@ -47,5 +47,5 @@ Middle_i::Middle_i (Inner_ptr inner)
 char *
 Middle_i::get_the_answer (char const *question)
 {
-  return inner_->answer (question);
+  return this->inner_->answer (question);
 }

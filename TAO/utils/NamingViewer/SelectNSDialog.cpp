@@ -23,7 +23,7 @@ CSelectNSDialog::CSelectNSDialog(CWnd* pParent /*=NULL*/)
   //{{AFX_DATA_INIT(CSelectNSDialog)
     // NOTE: the ClassWizard will add member initialization here
   //}}AFX_DATA_INIT
-  m_pConfig = 0;
+  m_pConfig = nullptr;
 }
 
 void CSelectNSDialog::DoDataExchange(CDataExchange* pDX)
@@ -48,7 +48,7 @@ END_MESSAGE_MAP()
 void CSelectNSDialog::OnOK()
 {
   // TODO: Add extra validation here
-  int index = m_Servers.GetCurSel();
+  int const index = m_Servers.GetCurSel();
   if(index == LB_ERR)
   {
     AfxMessageBox(ACE_TEXT ("You must select a server or cancel"));

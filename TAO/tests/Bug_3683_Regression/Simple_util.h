@@ -8,6 +8,7 @@
 #define TAO_UTIL_H
 
 #include "tao/Utils/ORB_Manager.h"
+#include <string>
 #include "ace/Get_Opt.h"
 #include "ace/Read_Buffer.h"
 #include "tao/Intrusive_Ref_Count_Handle_T.h"
@@ -99,10 +100,10 @@ public:
   int init (char const *name, int argc, ACE_TCHAR *argv[]);
 
   /// Return the interface object pointer.
-  ServerInterface *operator-> () { return server_.in (); }
+  ServerInterface *operator-> () const { return server_.in (); }
 
   /// Returns the shutdown flag.
-  int do_shutdown ();
+  bool do_shutdown () const;
 
   /// Fills in the shutdwon flag.
   void do_shutdown (int);
@@ -110,14 +111,14 @@ public:
   /// Initialize naming service
   int obtain_initial_references (char const *name);
 
-  CORBA::ORB_ptr orb ()
+  CORBA::ORB_ptr orb () const
     {
       return CORBA::ORB::_duplicate (this->orb_.in ());
     }
 
 private:
   /// Function to read the server IOR from a file.
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Parses the arguments passed on the command line.
   int parse_args ();
@@ -132,7 +133,7 @@ private:
   ACE_TCHAR **argv_ {};
 
   /// IOR of the obj ref of the server.
-  ACE_CString ior_;
+  std::string ior_ {};
 
   /// Server object
   using ServerInterface_var = TAO_Intrusive_Ref_Count_Handle<ServerInterface>;
@@ -142,7 +143,7 @@ private:
   int naming_ {};
 
   /// Flag for shutting down the server
-  int do_shutdown_ {};
+  bool do_shutdown_ {};
 };
 
 #include "Simple_util.cpp"

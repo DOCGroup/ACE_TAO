@@ -20,7 +20,7 @@
 
 // Indicates whether this application is responsible for destroying
 // the Event Channel it's using upon exit.
-int destroy_ec_flag {};
+bool destroy_ec_flag {};
 
 /**
  * @class Heartbeat_Application
@@ -87,7 +87,7 @@ private:
   class Timeout_Handler : public ACE_Event_Handler
   {
   public:
-    Timeout_Handler (Heartbeat_Application *recv);
+    explicit Timeout_Handler (Heartbeat_Application *recv);
     Timeout_Handler (Timeout_Handler const &) = delete;
     Timeout_Handler (Timeout_Handler &&) = delete;
     Timeout_Handler &operator= (Timeout_Handler const &) = delete;
@@ -118,7 +118,7 @@ private:
   /// @}
 
   /// Flag indicating whether this object has been fully initialized.
-  int initialized_;
+  bool initialized_ {};
 
   /// Helper object for receiving timeouts from Reactor.
   Timeout_Handler timeout_handler_;
@@ -254,7 +254,7 @@ Heartbeat_Application::init (CORBA::ORB_var orb,
       throw CORBA::INTERNAL ();
     }
 
-  this->initialized_ = 1;
+  this->initialized_ = true;
 }
 
 int
@@ -461,7 +461,7 @@ Heartbeat_Application::shutdown ()
     return;
   }
 
-  this->initialized_ = 0;
+  this->initialized_ = false;
 
   // Deregister from Reactor.
   this->stop_timeouts ();
@@ -541,7 +541,7 @@ parse_args (int argc, ACE_TCHAR ** argv)
       switch (opt)
         {
         case 'd':
-          destroy_ec_flag = 1;
+          destroy_ec_flag = true;
           break;
 
         case '?':

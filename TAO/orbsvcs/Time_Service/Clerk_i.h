@@ -24,14 +24,12 @@
 class Clerk_i
 {
 public:
-  enum {
-    // Pre-allocate slots for this many servers. The capacity grows on
-    // demand.
-    DEFAULT_SERVER_COUNT = 8
-  };
+  // Pre-allocate slots for this many servers. The capacity grows on
+  // demand.
+  static constexpr size_t DEFAULT_SERVER_COUNT {8};
 
-  Clerk_i ();
-  ~Clerk_i ();
+  Clerk_i () = default;
+  ~Clerk_i () = default;
 
   Clerk_i (Clerk_i const &) = delete;
   Clerk_i (Clerk_i &&) = delete;

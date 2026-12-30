@@ -33,7 +33,7 @@ namespace {
   CORBA::Long makeNVPList (NVPList& nvp, ACEXML_Attributes* attrs)
   {
     CORBA::Long id {};
-    for (size_t i {}; i < attrs->getLength (); ++i)
+  for (size_t i {}; i < attrs->getLength (); ++i)
     {
       ACE_CString name = ACE_TEXT_ALWAYS_CHAR(attrs->getQName (i));
       ACE_CString value = ACE_TEXT_ALWAYS_CHAR(attrs->getValue (i));
@@ -187,7 +187,7 @@ namespace TAO_Notify
                 ACE_TEXT("(%P|%t) XML_Loader: Element %s\n"),
                 name
                 ));
-            }
+}
 
           ACE_CString cname (ACE_TEXT_ALWAYS_CHAR(name));
           Topology_Object* next = cur->load_child (cname, id, attrs);

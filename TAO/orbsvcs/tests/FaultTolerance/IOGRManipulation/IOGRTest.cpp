@@ -11,8 +11,8 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_DEBUG ((LM_DEBUG, "---------------------------------------------\n"));
-  ACE_DEBUG ((LM_DEBUG, "Running the IOGRManipulation Tests.\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("---------------------------------------------\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Running the IOGRManipulation Tests.\n")));
 
   try
     {
@@ -165,8 +165,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG, "IORManipulation Tests Successfully Completed!\n"));
-  ACE_DEBUG ((LM_DEBUG, "---------------------------------------------\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IORManipulation Tests Successfully Completed!\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("---------------------------------------------\n")));
 
   return 0;
 }

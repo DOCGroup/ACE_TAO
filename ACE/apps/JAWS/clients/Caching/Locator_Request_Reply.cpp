@@ -244,25 +244,25 @@ ACE_URL_Locator_Request::dump () const
 
   if (this->code_ < ACE_URL_Locator::INVALID_OPERATION)
     {
-      ACE_DEBUG ((LM_DEBUG, "%s Request:\n", ACE_URL_Locator::opname[this->code_]));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%C Request:\n"), ACE_URL_Locator::opname[this->code_]));
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "Invalid Operation: %d\n", this->code_));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Invalid Operation: %u\n"), this->code_));
     }
 
   if (this->how_ < ACE_URL_Locator::INVALID_SELECTION)
     {
-      ACE_DEBUG ((LM_DEBUG, "Select: %s\n", ACE_URL_Locator::selection_name[this->how_]));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Select: %C\n"), ACE_URL_Locator::selection_name[this->how_]));
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "Invalid selection method: %d\n", this->how_));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Invalid selection method: %d\n"), this->how_));
     }
 
-  ACE_DEBUG ((LM_DEBUG, "At most %d reply.\n", this->how_many_));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("At most %d reply.\n"), this->how_many_));
 
-  ACE_DEBUG ((LM_DEBUG, "Valid pointer pattern: %x\n", this->valid_ptr_));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Valid pointer pattern: %x\n"), this->valid_ptr_));
 
   ACE_DEBUG ((LM_DEBUG, "Property sequence 1: %x\n", this->seq1_));
   if (this->seq1_ != nullptr)
@@ -286,22 +286,22 @@ ACE_URL_Locator_Request::dump () const
 
   if (this->id_.length () > 0)
     {
-      ACE_DEBUG ((LM_DEBUG, "Offer ID: %s\n",
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Offer ID: %C\n"),
                   std::unique_ptr<char[]> (this->id_.char_rep ()).get ()));
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "Offer ID: \"\"\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Offer ID: \"\"\n")));
     }
 
   if (this->url_.length () > 0)
     {
-      ACE_DEBUG ((LM_DEBUG, "URL: %s\n",
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("URL: %C\n"),
                   std::unique_ptr<char[]> (this->url_.char_rep ()).get ()));
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "URL: \"\"\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("URL: \"\"\n")));
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_END_DUMP));
@@ -462,25 +462,25 @@ ACE_URL_Locator_Reply::dump () const
 
   if (this->code_ < ACE_URL_Locator::INVALID_OPERATION)
     {
-      ACE_DEBUG ((LM_DEBUG, "Original request: %s\n", ACE_URL_Locator::opname[this->code_]));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Original request: %C\n"), ACE_URL_Locator::opname[this->code_]));
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "Invalid Original Request: %d\n", this->code_));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Invalid Original Request: %u\n"), this->code_));
     }
 
   if (this->status_ < ACE_URL_Locator::MAX_URL_ERROR)
     {
-      ACE_DEBUG ((LM_DEBUG, "Reply status: %s\n", ACE_URL_Locator::err_name[this->status_]));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Reply status: %C\n"), ACE_URL_Locator::err_name[this->status_]));
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "Invalid reply status: %d\n", this->status_));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Invalid reply status: %d\n"), this->status_));
     }
 
-  ACE_DEBUG ((LM_DEBUG, "Number of offers: %d\n", this->num_offers_));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Number of offers: %B\n"), this->num_offers_));
 
-  ACE_DEBUG ((LM_DEBUG, "Valid pointer pattern: %x\n", this->valid_ptr_));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Valid pointer pattern: %x\n"), this->valid_ptr_));
 
   ACE_DEBUG ((LM_DEBUG, "Offer: %x\n", this->offer_));
   if (this->offer_ != nullptr)
@@ -490,10 +490,12 @@ ACE_URL_Locator_Reply::dump () const
 
   ACE_DEBUG ((LM_DEBUG, "Offer sequence: %x\n", this->offers_));
   if (this->offers_ != nullptr)
-    for (size_t i = 0; i < this->offers_->size (); ++i)
-      {
-        (*this->offers_)[i].dump ();
-      }
+    {
+      for (size_t i = 0; i < this->offers_->size (); ++i)
+        {
+          (*this->offers_)[i].dump ();
+        }
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 }

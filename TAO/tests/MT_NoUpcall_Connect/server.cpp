@@ -40,7 +40,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb_ = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var obj = orb_->resolve_initial_references("RootPOA");
+      CORBA::Object_var obj = orb_->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
       PortableServer::POAManager_var const mgr = poa->the_POAManager ();
       mgr->activate ();
@@ -52,8 +52,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::ServantBase_var const base_var = intf_i;
       PortableServer::ObjectId_var const intfId_var = poa->activate_object (base_var.in ());
 
-      obj = poa->id_to_reference(intfId_var.in());
-      Test_Idl::SharedIntf_var const intf_var = Test_Idl::SharedIntf::_narrow(obj.in());
+      obj = poa->id_to_reference(intfId_var.in ());
+      Test_Idl::SharedIntf_var const intf_var = Test_Idl::SharedIntf::_narrow(obj.in ());
       CORBA::String_var const intfString_var = orb_->object_to_string (intf_var.in ());
 
       // Output the IOR to the <ior_output_file>
@@ -71,7 +71,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Worker worker;
       if (worker.activate () != 0)
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "(%P|%t) %p\n", "Cannot activate server thread(s)"),
+                         ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("Cannot activate server thread(s)")),
                         -1);
 
       worker.thr_mgr()->wait ();

@@ -17,8 +17,6 @@ Basic_Logging_Service::Basic_Logging_Service ()
   // No-Op.
 }
 
-Basic_Logging_Service::~Basic_Logging_Service () = default;
-
 void
 Basic_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv[])
 {
@@ -101,11 +99,10 @@ Basic_Logging_Service::init (int argc, ACE_TCHAR * argv[])
 
   if (true)
     {
-      CORBA::Object_var table_object =
+      CORBA::Object_var const table_object =
         this->orb_->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var adapter =
-        IORTable::Table::_narrow (table_object.in ());
+  IORTable::Table_var const adapter = IORTable::Table::_narrow (table_object.in ());
 
       adapter->bind ("BasicLogService", ior.in ());
     }

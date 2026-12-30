@@ -19,7 +19,7 @@ public:
   void waitInit ();
   void end ();
 
-  char const * ior ();
+  char const *ior () const;
 
 private:
   CORBA::ORB_var orb_ {};

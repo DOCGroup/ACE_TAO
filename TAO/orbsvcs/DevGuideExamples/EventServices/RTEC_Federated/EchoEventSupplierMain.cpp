@@ -80,7 +80,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     TAO_EC_Event_Channel_Attributes attributes (poa.in (), poa.in ());
     PortableServer::Servant_var<TAO_EC_Event_Channel> const ec_impl = new TAO_EC_Event_Channel (attributes);
     ec_impl->activate ();
-    PortableServer::ObjectId_var oid = poa->activate_object(ec_impl.in());
+    PortableServer::ObjectId_var oid = poa->activate_object(ec_impl.in ());
     CORBA::Object_var const ec_obj = poa->id_to_reference(oid.in());
     RtecEventChannelAdmin::EventChannel_var const ec = RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
 
@@ -100,7 +100,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::Servant_var<EchoEventSupplier_i> const servant = new EchoEventSupplier_i (orb.in ());
 
     // Register it with the RootPOA.
-    oid = poa->activate_object(servant.in());
+    oid = poa->activate_object(servant.in ());
     CORBA::Object_var const supplier_obj = poa->id_to_reference(oid.in());
     RtecEventComm::PushSupplier_var const supplier = RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
 
@@ -162,9 +162,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (ok) {
             gateway->init (remote_ec.in (), ec.in ());
 
-            PortableServer::ObjectId_var gateway_oid =
+            PortableServer::ObjectId_var const gateway_oid =
               poa->activate_object (gateway.in ());
-            CORBA::Object_var gateway_obj =
+            CORBA::Object_var const gateway_obj =
               poa->id_to_reference (gateway_oid.in ());
             RtecEventChannelAdmin::Observer_var obs =
               RtecEventChannelAdmin::Observer::_narrow (gateway_obj.in ());
@@ -174,10 +174,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             gateway_initialized = true;
             std::cout << "Gateway initialized\n";
             if (iorfile != nullptr) {
-              CORBA::String_var str = orb->object_to_string( ec.in() );
-              std::ofstream iorFile( ACE_TEXT_ALWAYS_CHAR(iorfile) );
-              iorFile << str.in() << std::endl;
-              iorFile.close();
+              CORBA::String_var str = orb->object_to_string(ec.in ());
+              std::ofstream ior_file( ACE_TEXT_ALWAYS_CHAR(iorfile) );
+              ior_file << str.in() << std::endl;
+              ior_file.close();
             }
           }
         } catch (CosNaming::NamingContext::NotFound const &) {
@@ -191,9 +191,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     return 0;
   }
   catch (CORBA::Exception const &exc)
-  {
-    std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
-  }
+    {
+      std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
+    }
 
   return 1;
 }

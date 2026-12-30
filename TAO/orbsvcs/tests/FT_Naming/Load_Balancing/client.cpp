@@ -51,9 +51,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         if (name_svc.init (orb.in (), std::addressof (timeout)) != 0)
           {
             ACE_ERROR_RETURN ((LM_DEBUG,
-                               ACE_TEXT ("client: Could not connect to ")
-                               ACE_TEXT ("naming service.\n")),
-                              1);
+                                 ACE_TEXT ("client: Could not connect to naming service.\n")),
+                                1);
           }
       }
       catch (CORBA::Exception const &ex)
@@ -97,8 +96,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               1);
           }
 
-        try {
-          CORBA::String_var const the_string = basic->get_string ();
+          try
+            {
+              CORBA::String_var const the_string = basic->get_string ();
 
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%P|%t) - Client request handled ")

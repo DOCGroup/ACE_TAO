@@ -43,4 +43,4 @@ public:
   void operator delete (void *ptr);
 };
 
-# endif /* NEWSWEEK_H */
+#endif /* NEWSWEEK_H */

@@ -128,7 +128,7 @@ protected:
 
 private:
   /// If the controlling is in thread's svc() or not.
-  int in_thread_;
+  bool in_thread_ {};
 };
 
 /**
@@ -164,7 +164,7 @@ protected:
 
 private:
   /// If the controlling is in thread's svc() or not.
-  int in_thread_;
+  bool in_thread_ {};
 };
 
 #endif /* CONCRETE_CONNECTION_HANDLER */

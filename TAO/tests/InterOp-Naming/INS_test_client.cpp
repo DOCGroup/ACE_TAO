@@ -18,7 +18,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (argc < 2)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "No Name specified to be resolved\n"));
+                      ACE_TEXT ("No Name specified to be resolved\n")));
           return -1;
         }
 
@@ -36,12 +36,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               if (length > 0)
                 {
                   ACE_DEBUG ((LM_INFO,
-                              "Listing initial references...\n"));
+                              ACE_TEXT ("Listing initial references...\n")));
 
                   for (CORBA::ULong n {}; n < length; ++n)
                     {
                       ACE_DEBUG ((LM_DEBUG,
-                                  "  Reference %u: %C\n",
+                                  ACE_TEXT ("  Reference %u: %C\n"),
                                   n,
                                   static_cast<char const *> (list [n])));
                     }
@@ -64,8 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               if (CORBA::is_nil (objref.in ()))
                 {
                   ACE_ERROR_RETURN ((LM_ERROR,
-                                     " (%P|%t) Unable to resolve the "
-                                     "given name.\n"),
+                                     ACE_TEXT (" (%P|%t) Unable to resolve the given name.\n")),
                                     -1);
                 }
 
@@ -74,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               CORBA::String_var iorstr =
                 orb->object_to_string (server.in ());
               ACE_DEBUG ((LM_DEBUG,
-                          "Resolved IOR for %s : %C\n",
+                          ACE_TEXT ("Resolved IOR for %s : %C\n"),
                           argv [i],
                           iorstr.in ()));
 
@@ -82,14 +81,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 server->test_ins ();
 
               ACE_DEBUG ((LM_DEBUG,
-                          "\nResult of Remote Call : %C\n",
+                          ACE_TEXT ("\nResult of Remote Call : %C\n"),
                           test_ins_result.in ()));
             }
         }
     }
   catch (CORBA::ORB::InvalidName const &)
     {
-      ACE_DEBUG ((LM_DEBUG, "Cannot resolve <%s>\n", argv[i]));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Cannot resolve <%s>\n"), argv[i]));
     }
   catch (CORBA::Exception const &ex)
     {

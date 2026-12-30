@@ -40,7 +40,7 @@ Client_Task::svc ()
         {
           exception = true;
           ACE_DEBUG ((LM_DEBUG, "OK: Client_Task Expected exception received\n"));
-          corb_->destroy ();
+          this->corb_->destroy ();
           return 0;
         }
     }

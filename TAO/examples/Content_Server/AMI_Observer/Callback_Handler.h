@@ -95,7 +95,7 @@ private:
   CORBA::ULong chunk_index_ {};
 
   /// Flag that indicates all chunks of data have been sent.
-  int last_chunk_;
+  bool last_chunk_ {};
 };
 
 #endif  /* CALLBACK_HANDLER_H */

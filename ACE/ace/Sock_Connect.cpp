@@ -189,13 +189,15 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
           return -1;
         }
       else
-        std::memcpy (&ip_addr.sin_addr.s_addr,
+        {
+          std::memcpy (&ip_addr.sin_addr.s_addr,
 # ifdef ACE_HOSTENT_H_ADDR
-                    hp->ACE_HOSTENT_H_ADDR,
+                       hp->ACE_HOSTENT_H_ADDR,
 # else
-                    hp->h_addr,
+                       hp->h_addr,
 # endif
-                    hp->h_length);
+                       hp->h_length);
+        }
     }
   else
     {
@@ -412,21 +414,23 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
                  {
                    // we got an FQDN from an alias. use this
                    if (std::strlen (*q) >= len)
-                     // the hostname is too huge to fit into a
-                     // buffer of size MAXHOSTNAMELEN
-                     // should we check other aliases as well
-                     // before bailing out prematurely?
-                     // for right now, let's do it. this (short name)
-                     // is atleast better than embedding the IP
-                     // address in the profile
-                     continue;
+                     {
+                       // the hostname is too huge to fit into a
+                       // buffer of size MAXHOSTNAMELEN
+                       // should we check other aliases as well
+                       // before bailing out prematurely?
+                       // for right now, let's do it. this (short name)
+                       // is atleast better than embedding the IP
+                       // address in the profile
+                       continue;
+                     }
 
                    if (ACE::debug ())
                      {
                        ACELIB_DEBUG ((LM_DEBUG,
-                                   ACE_TEXT ("(%P|%t) - ACE::get_fqdn, ")
-                                   ACE_TEXT ("found fqdn within alias as %C\n"),
-                                   *q));
+                                      ACE_TEXT ("(%P|%t) - ACE::get_fqdn, ")
+                                      ACE_TEXT ("found fqdn within alias as %C\n"),
+                                      *q));
                      }
                    ACE_OS::strcpy (hostname, *q);
 
@@ -902,8 +906,7 @@ ACE::count_interfaces (ACE_HANDLE handle, size_t &how_many)
       ACELIB_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("%p\n"),
                            ACE_TEXT ("ACE::count_interfaces:")
-                           ACE_TEXT ("ioctl - SIOCGLIFNUM failed")),
-                          -1);
+                           ACE_TEXT ("ioctl - SIOCGLIFNUM failed")), -1);
     }
 # if defined (SIOCGLIFNUM)
   how_many = if_num.lifn_count;

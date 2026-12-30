@@ -15,12 +15,12 @@ public:
   test_i &operator= (test_i &&) = delete;
 
   // = The skeleton methods
-  void send_stuff (char const* string) override;
+  void send_stuff (char const *string) override;
 
   void shutdown () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #include /**/ "ace/post.h"

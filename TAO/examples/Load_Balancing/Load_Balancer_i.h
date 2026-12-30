@@ -8,6 +8,7 @@
 #define LOAD_BALANCER_I_H_
 
 #include "Load_BalancerS.h"
+#include <string>
 #include "ace/Hash_Map_Manager.h"
 #include "ace/SString.h"
 #include "ace/Synch.h"
@@ -88,7 +89,7 @@ public:
    * group from being included in lists returned from @c random_groups
    * and @c round_robin_groups methods.
    */
-  void remove_group (ACE_CString const &id, bool random);
+  void remove_group (std::string const &id, bool random);
 
 private:
   // = Helper methods.
@@ -111,7 +112,7 @@ private:
 
   /// Typedef for ease of use: hash map associating group ids to
   /// <Object_Group> references.
-  using HASH_MAP = ACE_Hash_Map_Manager<ACE_CString, Load_Balancer::Object_Group_var, ACE_Null_Mutex>;
+  using HASH_MAP = ACE_Hash_Map_Manager<std::string, Load_Balancer::Object_Group_var, ACE_Null_Mutex>;
 
   /// Map containing all random @c Object_Group instances created by this factory.
   HASH_MAP random_groups_;
@@ -185,9 +186,9 @@ public:
 
 protected:
   /// Typedefs for ease of use.
-  using LIST = ACE_DLList<ACE_CString>;
-  using ITERATOR = ACE_DLList_Iterator<ACE_CString>;
-  using HASH_MAP = ACE_Hash_Map_Manager<ACE_CString, CORBA::Object_var, ACE_Null_Mutex>;
+  using LIST = ACE_DLList<std::string>;
+  using ITERATOR = ACE_DLList_Iterator<std::string>;
+  using HASH_MAP = ACE_Hash_Map_Manager<std::string, CORBA::Object_var, ACE_Null_Mutex>;
 
   /// List of ids of all the members of this group.
   LIST member_id_list_;
@@ -203,7 +204,7 @@ protected:
   // <members_> is useful for doing id-based look-up.
 
   /// This group's id.
-  ACE_CString id_;
+  std::string id_;
 
   /**
    * Pointer to the @c Object_Group_Factory servant, which created this

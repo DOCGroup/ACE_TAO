@@ -87,7 +87,7 @@ Dgram_Endpoint::handle_input (ACE_HANDLE)
     {
       buf[n] = 0;
       ACE_DEBUG ((LM_DEBUG,
-                  "Received buf of size %d = %s\n",
+                  "Received buf of size %b = %s\n",
                   n,
                   buf));
     }
@@ -134,9 +134,9 @@ run_test (u_short localport)
     if (ret < 0)
       {
         ACE_ERROR_RETURN ((LM_DEBUG,
-                           "(%P|%t) %p\n",
-                           "handle_events"),
-                          -1);
+                             "(%P|%t) %p\n",
+                             "handle_events"),
+                            -1);
       }
     /* We have timed out without handling an event, break out of loop */
     if (ret == 0)

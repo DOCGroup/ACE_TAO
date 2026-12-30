@@ -74,7 +74,7 @@ public:
   class Simple_Queue
   {
   public:
-    Simple_Queue ();
+    Simple_Queue () = default;
     Simple_Queue (MQ_Struct *mq);
 
     int init (MQ_Struct *mq, ACE_MEM_SAP::MALLOC_TYPE *malloc);

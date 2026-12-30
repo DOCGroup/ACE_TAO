@@ -18,8 +18,8 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
     switch (c)
       {
       case 'o':
-              options.ior_output_file = get_opts.optarg;
-              break;
+        options.ior_output_file = get_opts.optarg;
+        break;
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -104,7 +104,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
-      if (options.ior_output_file != 0)
+      if (options.ior_output_file != nullptr)
         {
           std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
             ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);

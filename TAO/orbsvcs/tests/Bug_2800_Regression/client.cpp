@@ -50,11 +50,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (root.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil NamingService reference\n"),
+                             ACE_TEXT ("Nil NamingService reference\n")),
                             1);
         }
 
-      ACE_DEBUG ((LM_INFO, "**** Narrowed root NamingContext\n"));
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("**** Narrowed root NamingContext\n")));
 
       CosNaming::Name name;
       name.length (2);
@@ -64,27 +64,27 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       try
         {
           tmp = root->resolve (name);
-          ACE_DEBUG ((LM_INFO, "**** Resolved #example/Hello\n"));
+          ACE_DEBUG ((LM_INFO, ACE_TEXT ("**** Resolved #example/Hello\n")));
 
           Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
           if (CORBA::is_nil (hello.in ()))
             {
               ACE_ERROR_RETURN ((LM_DEBUG,
-                                 "Nil Test::Hello reference\n"),
+                                 ACE_TEXT ("Nil Test::Hello reference\n")),
                                 1);
             }
 
           CORBA::String_var const the_string = hello->get_string ();
 
-          ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) - string returned <%C>\n"),
                       the_string.in ()));
 
           hello->shutdown ();
         }
       catch (CosNaming::NamingContext::CannotProceed const &)
         {
-          ACE_DEBUG ((LM_DEBUG, "Caught correct exception\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Caught correct exception\n")));
         }
 
       if (shutdown_nsmain)
@@ -93,7 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           Test::NsShutdown_var const shutdown = Test::NsShutdown::_narrow (shutdowntmp.in ());
 
-          ACE_DEBUG ((LM_DEBUG, "Shutdown nsmain\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Shutdown nsmain\n")));
           shutdown->shutdown ();
         }
 

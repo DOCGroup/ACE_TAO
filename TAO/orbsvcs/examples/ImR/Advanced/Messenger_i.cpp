@@ -29,5 +29,5 @@ CORBA::Long Messenger_i::send_message (CORBA::Long thread,
 
 void Messenger_i::shutdownOrb ()
 {
-  orb_->shutdown(0);
+  orb_->shutdown (false);
 }

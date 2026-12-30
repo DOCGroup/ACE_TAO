@@ -7,7 +7,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_CEC_MT_Dispatching::TAO_CEC_MT_Dispatching (int nthreads,
                                                 int thread_creation_flags,
                                                 int thread_priority,
-                                                int force_activate,
+                                                bool force_activate,
                                                 bool shutdown_completion)
   :  nthreads_ (nthreads),
      thread_creation_flags_ (thread_creation_flags),
@@ -29,7 +29,7 @@ TAO_CEC_MT_Dispatching::activate ()
     return;
   }
 
-  this->active_ = 1;
+  this->active_ = true;
 
   if (this->task_.activate (this->thread_creation_flags_,
                             this->nthreads_,

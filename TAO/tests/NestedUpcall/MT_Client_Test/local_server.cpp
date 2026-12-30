@@ -47,7 +47,7 @@ MT_Server::MT_Server ()
 
 // Reads the MT Object IOR from a file
 int
-MT_Server::read_ior (ACE_TCHAR *filename)
+MT_Server::read_ior (ACE_TCHAR const *filename)
 {
   // Open the file for reading.
   ACE_HANDLE const f_handle = ACE_OS::open (filename, 0);
@@ -114,7 +114,7 @@ MT_Server::parse_args ()
                            " [-n] number of client threads\n"
                            " [-s] number of server iterations\n"
                            "\n",
-                           argv_ [0]),
+                           this->argv_[0]),
                           -1);
       }
 
@@ -147,8 +147,7 @@ MT_Server::init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr)
       // ~~ check for the return value here
 
       this->str_  =
-        this->orb_manager_ptr_->activate_under_child_poa ("MT",
-                                                          &this->mT_Object_i_);
+        this->orb_manager_ptr_->activate_under_child_poa ("MT", &this->mT_Object_i_);
 
 #if 0
       ACE_DEBUG ((LM_DEBUG,
@@ -268,8 +267,7 @@ MT_Server::run_ORB_briefly ()
               MT_Object_var tmp =
                 MT_Object::_narrow (object_act.in ());
 
-              this->mT_Object_var_->yadda (0,
-                                           tmp.in ());
+              this->mT_Object_var_->yadda (0, tmp.in ());
             }
         }
       catch (CORBA::Exception const &ex)

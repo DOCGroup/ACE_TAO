@@ -19,7 +19,7 @@ class Simple_C
   : public virtual POA_Baz::AMH_C
 {
 public:
-  Simple_C (CORBA::ORB_ptr orb);
+  explicit Simple_C (CORBA::ORB_ptr orb);
   Simple_C (Simple_C const &) = delete;
   Simple_C &operator= (Simple_C const &) = delete;
   Simple_C (Simple_C &&) = delete;
@@ -32,7 +32,7 @@ public:
   void shutdown (Baz::AMH_CResponseHandler_ptr) override;
 
 protected:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 /*** Servant Definition ***/

@@ -15,7 +15,7 @@ class Host_Elem
 public:
   char const *host_name;
   in_addr host_addr;
-  int checked_off;
+  bool checked_off {};
   Host_Elem *next;
 
   Host_Elem (char const *h_name, Host_Elem *n);

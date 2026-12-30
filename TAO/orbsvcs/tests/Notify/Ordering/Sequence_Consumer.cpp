@@ -126,7 +126,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     ACE_UNUSED_ARG(status);
     ACE_ASSERT(status == 0);
 
-    CosNotifyChannelAdmin::EventChannel_var ec =
+    CosNotifyChannelAdmin::EventChannel_var const ec =
       client.create_event_channel ("MyEventChannel", 1);
 
     CORBA::ORB_ptr orb = client.orb ();

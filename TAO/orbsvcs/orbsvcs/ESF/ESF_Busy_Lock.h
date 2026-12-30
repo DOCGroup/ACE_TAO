@@ -38,7 +38,7 @@ class TAO_ESF_Busy_Lock_Adapter
 public:
   TAO_ESF_Busy_Lock_Adapter &operator= (TAO_ESF_Busy_Lock_Adapter const &) = delete;
   TAO_ESF_Busy_Lock_Adapter &operator= (TAO_ESF_Busy_Lock_Adapter &&) = delete;
-  TAO_ESF_Busy_Lock_Adapter (Adaptee* adaptee);
+  TAO_ESF_Busy_Lock_Adapter (Adaptee *adaptee);
 
   /**
    * @name The ACE_Lock methods

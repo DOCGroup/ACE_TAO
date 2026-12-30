@@ -74,7 +74,7 @@ ACE::HTBP::Session::local_addr () const
 
 ACE_INLINE
 void
-ACE::HTBP::Session::proxy_addr (ACE_INET_Addr *pa, int destroy)
+ACE::HTBP::Session::proxy_addr (ACE_INET_Addr *pa, bool destroy)
 {
   if (this->destroy_proxy_addr_)
     {

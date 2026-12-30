@@ -67,7 +67,8 @@ Handle_Thr_Acceptor<SVH, PR_AC_2>::init (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("p:t:"), 0);
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
+    {
+      switch (c)
       {
       case 'p':
         local_addr.set (ACE_OS::atoi (get_opt.opt_arg ()));
@@ -78,6 +79,7 @@ Handle_Thr_Acceptor<SVH, PR_AC_2>::init (int argc, ACE_TCHAR *argv[])
       default:
         break;
       }
+    }
 
   // Initialize the threading strategy.
   if (this->thr_strategy_.open (std::addressof (this->thr_mgr_),

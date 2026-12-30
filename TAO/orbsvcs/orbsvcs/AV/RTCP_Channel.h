@@ -128,7 +128,7 @@ private:
   ACE_UINT32 last_sr_time_ {};
 
   /// Flag to indicate whether or not the source is active.
-  int active_;
+  bool active_ {};
 
   /// This is a counter to indicate the number of reporting intervals that have
   /// passed since data has been received.  After 32, declare the source inactive.

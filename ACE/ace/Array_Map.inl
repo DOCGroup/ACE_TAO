@@ -13,8 +13,7 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::ACE_Array_Map (
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
 ACE_INLINE ACE_Array_Map<Key, Value, EqualTo, Alloc> &
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::operator= (
-  ACE_Array_Map<Key, Value, EqualTo, Alloc> const & map)
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::operator= (ACE_Array_Map<Key, Value, EqualTo, Alloc> const &map)
 {
   // Strongly exception-safe assignment.
 

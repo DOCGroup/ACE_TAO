@@ -47,16 +47,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //
       ACE_DEBUG((LM_DEBUG, ". Get primitive ()\n"));
       CORBA::PrimitiveDef_var voidPrimitive =
-         ifr->get_primitive( CORBA::pk_void) ;
+         ifr->get_primitive(CORBA::pk_void) ;
       ACE_DEBUG((LM_DEBUG, ". Get primitive (char)\n"));
       CORBA::PrimitiveDef_var charPrimitive =
-         ifr->get_primitive( CORBA::pk_char) ;
+         ifr->get_primitive(CORBA::pk_char) ;
       ACE_DEBUG((LM_DEBUG, ". Get primitive (long)\n"));
       CORBA::PrimitiveDef_var longPrimitive =
-         ifr->get_primitive( CORBA::pk_long) ;
+         ifr->get_primitive(CORBA::pk_long) ;
       ACE_DEBUG((LM_DEBUG, ". Get primitive (short)\n"));
       CORBA::PrimitiveDef_var shortPrimitive =
-         ifr->get_primitive( CORBA::pk_short) ;
+         ifr->get_primitive(CORBA::pk_short) ;
 
       ACE_DEBUG((LM_DEBUG, ". create 3 parameters\n"));
       // The operation has three parameters...
@@ -132,7 +132,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          failed = true;
       }
 
-      CORBA::NamedValue_ptr nv = opList->item( 0 ) ;
+      CORBA::NamedValue_ptr nv = opList->item(0) ;
       if(std::strcmp( nv->name(), "p1") != 0 )
       {
          ACE_DEBUG((LM_DEBUG, "Test failed: param 1 wrong name\n"));
@@ -153,7 +153,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          failed = true;
       }
 
-      nv = opList->item( 1 ) ;
+      nv = opList->item(1) ;
       if(std::strcmp( nv->name(), "p2") != 0 )
       {
          ACE_DEBUG((LM_DEBUG, "Test failed: param 2 wrong name\n"));
@@ -174,7 +174,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          failed = true;
       }
 
-      nv = opList->item( 2 ) ;
+      nv = opList->item(2) ;
       if(std::strcmp( nv->name(), "p3") != 0 )
       {
          ACE_DEBUG((LM_DEBUG, "Test failed: param 3 wrong name\n"));
@@ -208,6 +208,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         return 1;
       }
+
       ACE_DEBUG ((LM_DEBUG, ". seems OK\n"));
    }
    catch (CORBA::Exception const &ex)

@@ -46,7 +46,7 @@ TAO_CSD_Default_Servant_Dispatcher::create_Root_POA (
       return nullptr;
     }
 
-  CSD_Framework::Strategy_var const strategy = repo->find (name);
+  CSD_Framework::Strategy_var const strategy = repo->find (std::string (name.c_str ()));
 
   if (! ::CORBA::is_nil (strategy.in ()))
     {

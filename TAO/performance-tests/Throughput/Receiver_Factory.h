@@ -9,7 +9,7 @@ class Receiver_Factory
   : public virtual POA_Test::Receiver_Factory
 {
 public:
-  Receiver_Factory (CORBA::ORB_ptr orb);
+  explicit Receiver_Factory (CORBA::ORB_ptr orb);
   Receiver_Factory (Receiver_Factory const &) = delete;
   Receiver_Factory (Receiver_Factory &&) = delete;
   Receiver_Factory &operator= (Receiver_Factory const &) = delete;

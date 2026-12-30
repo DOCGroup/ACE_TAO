@@ -32,8 +32,8 @@
 class interop_WChar_Passer_i : public virtual POA_interop::WChar_Passer
 {
 public:
-  interop_WChar_Passer_i (CORBA::ORB_ptr o, int verbose);
-  ~interop_WChar_Passer_i () override;
+  interop_WChar_Passer_i (CORBA::ORB_ptr o, bool verbose);
+  ~interop_WChar_Passer_i () override = default;
   interop_WChar_Passer_i (interop_WChar_Passer_i const &) = delete;
   interop_WChar_Passer_i (interop_WChar_Passer_i &&) = delete;
   interop_WChar_Passer_i &operator= (interop_WChar_Passer_i const &) = delete;

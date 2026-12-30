@@ -46,7 +46,7 @@ Server_Worker::test_main (int argc, ACE_TCHAR *argv[])
   try
     {
       // Making sure there are no stale ior files to confuse a client
-      ACE_OS::unlink (ior_file_.c_str ());
+      ACE_OS::unlink (this->ior_file_.c_str ());
 
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
@@ -63,7 +63,7 @@ Server_Worker::test_main (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (this->parse_args (argc, argv) != 0)
       {
         return 1;
       }
@@ -92,11 +92,13 @@ Server_Worker::test_main (int argc, ACE_TCHAR *argv[])
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (ior_file_.c_str (), "w"), &ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                            ACE_TEXT ("(%P|%t) Cannot open output file %s for writing IOR: %C"),
-                            ior_file_.c_str (),
-                            ior.in ()),
-                            1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("(%P|%t) Cannot open output file %s for writing IOR: %C"),
+                               this->ior_file_.c_str (),
+                               ior.in ()),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 

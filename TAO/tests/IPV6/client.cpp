@@ -8,7 +8,6 @@ struct Client_Options
   bool expect_error {};
 };
 
-
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
@@ -60,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Hello reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Hello reference <%s>\n"),
                              options.ior),
                             1);
         }
@@ -78,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       if (options.expect_error)
         {
-          ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - expected exception occurred!\n%s\n",
+          ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - expected exception occurred!\n%C\n",
                       ex._info().c_str()));
 
           return 0;

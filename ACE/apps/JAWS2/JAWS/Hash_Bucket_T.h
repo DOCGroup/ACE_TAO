@@ -60,7 +60,7 @@ public:
   JAWS_Hash_Bucket_DLCStack &operator= (JAWS_Hash_Bucket_DLCStack const &) = delete;
   JAWS_Hash_Bucket_DLCStack &operator= (JAWS_Hash_Bucket_DLCStack &&) = delete;
 
-  int is_empty () const;
+  bool is_empty () const;
   // Returns 1 if the container is empty, otherwise returns 0.
 
   /// Add an item at the head of the list and return the inserted item.

@@ -16,15 +16,13 @@ class ServerApp
 
   private:
     int parse_args (int argc, ACE_TCHAR *argv[]);
-    void usage_statement();
+    void usage_statement() const;
 
     Foo_ptr
     create_foo(PortableServer::POA_ptr poa, char const *servant_name);
 
     Callback_ptr
-    create_callback(
-      PortableServer::POA_ptr poa,
-      char const* servant_name);
+    create_callback(PortableServer::POA_ptr poa, char const *servant_name);
 
 
     ACE_TString exe_name_;

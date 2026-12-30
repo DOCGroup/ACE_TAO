@@ -33,7 +33,7 @@ public:
   int write_to_files ();
 
   /// Return the pointer to the copy of our ORB
-  CORBA::ORB_ptr orb ();
+  CORBA::ORB_ptr orb () const;
 
 private:
   /// Write the merged IOGRs to a file
@@ -42,7 +42,7 @@ private:
   /// Sets the properties for the profiles
   int set_properties (TAO_IOP::TAO_IOR_Manipulation_ptr iorm,
                       CORBA::Object_ptr merged_set,
-                      CORBA::Object_ptr primary, CORBA::ULong version);
+                      CORBA::Object_ptr primary, CORBA::ULong const version);
 
   /// Our ORB
   CORBA::ORB_var orb_ {};

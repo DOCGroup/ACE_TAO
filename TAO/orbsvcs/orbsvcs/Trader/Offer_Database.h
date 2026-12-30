@@ -70,7 +70,7 @@ public:
    * pointer to a location in offer_id, so DON'T DELETE IT.
    */
   CosTrading::Offer* lookup_offer (CosTrading::OfferId const offer_id,
-                                   char*& type_name);
+                                   char const *& type_name);
 
   /// Return an iterator that will traverse and return all the offer
   /// ids in the service type map.
@@ -110,7 +110,7 @@ private:
   /// Take in a previously generated offer id and return the type
   /// and id that were used to generate the offer id.
   static void parse_offer_id (CosTrading::OfferId const offer_id,
-                              char* &service_type,
+                              char const *&service_type,
                               CORBA::ULong& id);
 
   LOCK_TYPE db_lock_;
@@ -143,7 +143,7 @@ public:
   ~TAO_Service_Offer_Iterator ();
 
   /// Returns 1 if there are more offers, 0 otherwise.
-  int has_more_offers ();
+  bool has_more_offers ();
 
   /// Get the id for the current offer.
   CosTrading::OfferId get_id ();

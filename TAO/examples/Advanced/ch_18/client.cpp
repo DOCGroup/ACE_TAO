@@ -189,7 +189,9 @@ static void
 set_temp (CCS::Thermostat_ptr tmstat, CCS::TempType new_temp)
 {
     if (CORBA::is_nil(tmstat))  // Don't call via nil reference
-        return;
+        {
+            return;
+        }
 
     CCS::AssetType const anum = tmstat->asset_num ();
     try {
@@ -284,7 +286,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // Find first thermostat in list.
         CCS::Thermostat_var tmstat;
         for (   i = 0;
-                i < list->length() && CORBA::is_nil(tmstat.in());
+                i < list->length() && CORBA::is_nil(tmstat.in ());
                 i++) {
             tmstat = CCS::Thermostat::_narrow (list[i]);
         }
@@ -326,9 +328,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         for ( i = 0; i < list->length(); i++) {
             tmstat = CCS::Thermostat::_narrow (list[i]);
             if (CORBA::is_nil(tmstat.in()))
-              {
-                continue;                   // Skip thermometers
-              }
+            {
+              continue;                   // Skip thermometers
+            }
             len = tss.length ();
             tss.length (len + 1);
             tss[len] = tmstat;

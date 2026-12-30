@@ -34,7 +34,7 @@ Factory_Trader::Factory_Trader (int debug_level)
       this->trader_ptr_ = TAO_Trader_Factory::create_trader (argc, nullptr);
       this->support_Attributes_ptr_ = std::addressof (trader_ptr_->support_attributes ());
       // this pointer is deleted when the trader_ptr is deleted
-      this->trading_Components_ptr_ = std::addressof (trader_ptr_->trading_components ());
+      this->trading_Components_ptr_ = std::addressof (this->trader_ptr_->trading_components ());
       // this pointer is deleted when the trader_ptr is deleted
 
       // Set the service type repository

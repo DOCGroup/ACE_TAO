@@ -29,7 +29,7 @@ Supplier::timeout_occurred ()
       event[0].header.ttl    = 1;
     }
 
-  consumer_proxy_->push (event);
+  this->consumer_proxy_->push (event);
 }
 
 void
@@ -53,7 +53,7 @@ Timeout_Consumer::push (RtecEventComm::EventSet const &events)
     }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) Timeout Event received\n"));
-  supplier_impl_->timeout_occurred ();
+  this->supplier_impl_->timeout_occurred ();
 }
 
 void

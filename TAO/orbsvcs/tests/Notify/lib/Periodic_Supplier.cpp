@@ -290,7 +290,7 @@ TAO_Notify_Tests_Periodic_Supplier::handle_svc ()
 
           if (TAO_debug_level > 0)
           {
-            ACE_DEBUG ((LM_DEBUG, "(%t) sleep time = %d uSec, missed %d deadlines\n", sleep_time, missed));
+            ACE_DEBUG ((LM_DEBUG, "(%t) sleep time = %Ld uSec, missed %Ld deadlines\n", sleep_time, missed));
           }
 
           ACE_Time_Value t_sleep (0, sleep_time);
@@ -345,7 +345,7 @@ TAO_Notify_Tests_Periodic_Supplier::svc ()
 }
 
 void
-TAO_Notify_Tests_Periodic_Supplier::dump_stats (ACE_TCHAR* msg, int dump_samples)
+TAO_Notify_Tests_Periodic_Supplier::dump_stats (ACE_TCHAR const *msg, bool dump_samples)
 {
   ACE_TCHAR buf[BUFSIZ];
   ACE_OS::sprintf (buf, ACE_TEXT("%s.dat"), this->name_.c_str ());

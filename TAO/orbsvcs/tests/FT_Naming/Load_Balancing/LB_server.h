@@ -54,13 +54,13 @@ public:
   TAO_Naming_Client &name_svc ();
 
   /// Return the ORB used by this server.
-  CORBA::ORB_ptr orb ();
+  CORBA::ORB_ptr orb () const;
 
   /// Return the current object group reference.
-  CORBA::Object_ptr object_group ();
+  CORBA::Object_ptr object_group () const;
 
   /// Return the Naming Manager reference.
-  FT_Naming::NamingManager_ptr naming_manager ();
+  FT_Naming::NamingManager_ptr naming_manager () const;
 
 private:
     int parse_args (int, ACE_TCHAR **);

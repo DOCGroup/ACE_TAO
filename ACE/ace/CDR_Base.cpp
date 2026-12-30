@@ -1303,10 +1303,12 @@ int ACE_CDR::Fixed::lshift (int digits)
 {
   int bytes {};
   for (; bytes < digits / 2; ++bytes)
-    if (this->value_[bytes])
-      {
-        break;
-      }
+    {
+      if (this->value_[bytes])
+        {
+          break;
+        }
+    }
 
   int shifted {};
   if ((digits % 2) && !(this->value_[bytes] & 0xf0))
@@ -1612,15 +1614,17 @@ ACE_CDR::Fixed ACE_CDR::Fixed::div_helper2 (Fixed const &rhs, Fixed &r) const
       r = *this;
     }
   else if (this->digits_ == rhs.digits_)
-    if (*this < rhs)
-      {
-        r = *this;
-      }
-    else
-      {
-        r = *this - rhs;
-        return from_integer (LongLong (1));
-      }
+    {
+      if (*this < rhs)
+        {
+          r = *this;
+        }
+      else
+        {
+          r = *this - rhs;
+          return from_integer (LongLong (1));
+        }
+    }
   else if (this->digits_ == rhs.digits_ + 1)
     {
       return this->div_helper1 (rhs, r);
@@ -1693,7 +1697,9 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator++ ()
     {
       this->value_[15] = (this->value_[15] & 0xf0) | POSITIVE;
       if (!!--*this) // decrement and check if result is nonzero
-        this->value_[15] = (this->value_[15] & 0xf0) | NEGATIVE;
+        {
+          this->value_[15] = (this->value_[15] & 0xf0) | NEGATIVE;
+        }
     }
   else
     {
@@ -1801,18 +1807,22 @@ bool ACE_CDR::Fixed::less (ACE_CDR::Fixed const &rhs) const
   if (a_int_dig > b_int_dig)
     {
       for (int i = 1; i <= a_int_dig - b_int_dig; ++i)
-        if (a.digit (a.digits_ - i))
-          {
-            return false;
-          }
+        {
+          if (a.digit (a.digits_ - i))
+            {
+              return false;
+            }
+        }
     }
   else if (a_int_dig < b_int_dig)
     {
       for (int i = 1; i <= b_int_dig - a_int_dig; ++i)
-        if (b.digit (b.digits_ - i))
-          {
-            return true;
-          }
+        {
+          if (b.digit (b.digits_ - i))
+            {
+              return true;
+            }
+        }
     }
 
   int const common_frac = (std::min) (a.scale_, b.scale_),
@@ -1821,22 +1831,28 @@ bool ACE_CDR::Fixed::less (ACE_CDR::Fixed const &rhs) const
     b_off = b.scale_ - common_frac; // b's offset (more scale than a)
 
   for (int i = 1; i <= common_dig; ++i)
-    if (a.digit (a_off + common_dig - i) < b.digit (b_off + common_dig - i))
-      {
-        return true;
-      }
+    {
+      if (a.digit (a_off + common_dig - i) < b.digit (b_off + common_dig - i))
+        {
+          return true;
+        }
+    }
 
   for (int i = 1; i <= a_off; ++i)
-    if (a.digit (a_off - i))
-      {
-        return false;
-      }
+    {
+      if (a.digit (a_off - i))
+        {
+          return false;
+        }
+    }
 
   for (int i = 1; i <= b_off; ++i)
-    if (b.digit (b_off - i))
-      {
-        return true;
-      }
+    {
+      if (b.digit (b_off - i))
+        {
+          return true;
+        }
+    }
 
   return false;
 }
@@ -1863,31 +1879,39 @@ bool ACE_CDR::Fixed::equal (ACE_CDR::Fixed const &rhs) const
     more_end = more.end ();
 
   for (ACE_CDR::Octet i {}; i < scale_diff; ++i)
-    if (more_iter == more_end || *more_iter++)
-      {
-        return false; // digits in more that are missing in fewer must be 0
-      }
+    {
+      if (more_iter == more_end || *more_iter++)
+        {
+          return false; // digits in more that are missing in fewer must be 0
+        }
+    }
 
   ACE_CDR::Fixed::ConstIterator fewer_iter = fewer.begin (),
     fewer_end = fewer.end ();
 
   while (more_iter != more_end && fewer_iter != fewer_end)
-    if (*more_iter++ != *fewer_iter++)
-      {
-        return false; // digits in common must match
-      }
+    {
+      if (*more_iter++ != *fewer_iter++)
+        {
+          return false; // digits in common must match
+        }
+    }
 
   while (more_iter != more_end)
-    if (*more_iter++)
-      {
-        return false; // extra (more significant) digits in more must be 0
-      }
+    {
+      if (*more_iter++)
+        {
+          return false; // extra (more significant) digits in more must be 0
+        }
+    }
 
   while (fewer_iter != fewer_end)
-    if (*fewer_iter++)
-      {
-        return false; // extra (more significant) digits in fewer must be 0
-      }
+    {
+      if (*fewer_iter++)
+        {
+          return false; // extra (more significant) digits in fewer must be 0
+        }
+    }
 
   return true;
 }

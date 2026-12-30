@@ -6,7 +6,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-  XtResource_Factory::XtResource_Factory (XtAppContext p_context)
+  XtResource_Factory::XtResource_Factory (XtAppContext const p_context)
     : context_ (p_context)
   {
   }
@@ -18,8 +18,8 @@ namespace TAO
     if (!this->context_)
     {
       TAOLIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("TAO (%P|%t) - XtAppContext is undefined.")
-                  ACE_TEXT (" Cannot create ACE_XtReactor\n")));
+                       ACE_TEXT ("TAO (%P|%t) - XtAppContext is undefined.")
+                       ACE_TEXT (" Cannot create ACE_XtReactor\n")));
       return nullptr; // Private and undefined;
     }
 
@@ -32,7 +32,7 @@ namespace TAO
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t) - ACE_XtReactor created\n"));
+                           "TAO (%P|%t) - ACE_XtReactor created\n"));
         }
     }
 

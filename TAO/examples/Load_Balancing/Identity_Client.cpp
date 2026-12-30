@@ -96,7 +96,7 @@ Identity_Client::run ()
   ACE_DEBUG ((LM_DEBUG, "Identity_Client: Initialized\n"));
 
   // Contact the <Object_Group_Factory> to obtain an <Object_Group>.
-  CORBA::ORB_var orb = orb_manager_.orb ();
+  CORBA::ORB_var orb = this->orb_manager_.orb ();
   CORBA::Object_var obj =
     orb->string_to_object (this->group_factory_ior_);
   Load_Balancer::Object_Group_Factory_var factory =
@@ -141,7 +141,7 @@ Identity_Client::run ()
     object_group->members ();
 
   ACE_DEBUG ((LM_DEBUG,
-              "Identity_Client: The Group contains %d members:\n",
+              "Identity_Client: The Group contains %u members:\n",
               id_list->length ()));
   for (CORBA::ULong i {}; i < id_list->length (); ++i)
     ACE_DEBUG ((LM_DEBUG, "                 <%C>\n",
@@ -155,10 +155,10 @@ Identity_Client::run ()
   CORBA::String_var identity;
 
   ACE_DEBUG ((LM_DEBUG,
-              "Identity_Client: Performing %d invocation(s), "
-              "consulting the <%C> Group\n"
-              "                 for Identity object "
-              "to use before each invocation\n",
+              ACE_TEXT ("Identity_Client: Performing %B invocation(s), ")
+              ACE_TEXT ("consulting the <%C> Group\n")
+              ACE_TEXT ("                 for Identity object ")
+              ACE_TEXT ("to use before each invocation\n"),
               this->number_of_invocations_,
               group_name));
 

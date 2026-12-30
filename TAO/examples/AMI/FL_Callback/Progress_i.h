@@ -64,7 +64,7 @@ class Progress_i : public POA_Progress
 {
 public:
   /// ctor
-  Progress_i (Progress_Window* window);
+  Progress_i (Progress_Window *window);
   Progress_i (Progress_i const &) = delete;
   Progress_i &operator= (Progress_i const &) = delete;
   Progress_i (Progress_i &&) = delete;

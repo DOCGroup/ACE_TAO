@@ -34,7 +34,7 @@ ACE_XTI_ATM_Mcast::add_leaf (ACE_TLI_Stream &current_stream,
   ACE_TRACE ("ACE_XTI_ATM_Mcast::add_leaf");
 
   struct netbuf call_req;
-  memset(&call_req, 0, sizeof(call_req));
+  memset(&call_req, 0, sizeof (call_req));
   call_req.len = remote_sap.get_size ();
   call_req.buf = static_cast<char *> (remote_sap.get_addr ());
 

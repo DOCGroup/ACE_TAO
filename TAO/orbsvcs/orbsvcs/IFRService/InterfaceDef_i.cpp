@@ -107,8 +107,7 @@ TAO_InterfaceDef_i::describe_i ()
   ifd.version = holder.fast_rep ();
 
   CORBA::ULong i {};
-  CORBA::InterfaceDefSeq_var bases =
-    this->base_interfaces_i ();
+  CORBA::InterfaceDefSeq_var bases = this->base_interfaces_i ();
 
   CORBA::ULong length = bases->length ();
   CORBA::RepositoryIdSeq repo_ids (length);
@@ -121,9 +120,9 @@ TAO_InterfaceDef_i::describe_i ()
       char * const base_path = TAO_IFR_Service_Utils::reference_to_path (bases[i]);
 
       this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                           base_path,
-                                           base_key,
-                                           false);
+                                                   base_path,
+                                                   base_key,
+                                                   false);
 
       TAO_InterfaceDef_i impl (this->repo_);
       impl.section_key (base_key);
@@ -181,8 +180,7 @@ TAO_InterfaceDef_i::base_interfaces_i ()
   std::deque<CORBA::DefinitionKind> kind_queue;
   std::deque<ACE_TString> path_queue;
 
-  this->base_interfaces_recursive (kind_queue,
-                                   path_queue);
+  this->base_interfaces_recursive (kind_queue, path_queue);
 
   CORBA::ULong size = static_cast<CORBA::ULong> (kind_queue.size ());
 
@@ -267,10 +265,7 @@ TAO_InterfaceDef_i::base_interfaces_i (CORBA::InterfaceDefSeq const &base_interf
       char * const inherited_path =
         TAO_IFR_Service_Utils::reference_to_path (base_interfaces[i]);
 
-      this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                           inherited_path,
-                                           base_key,
-                                           false);
+      this->repo_->config ()->expand_path (this->repo_->root_key (), inherited_path, base_key, false);
 
       TAO_InterfaceDef_i impl (this->repo_);
       impl.section_key (base_key);
@@ -335,9 +330,9 @@ TAO_InterfaceDef_i::is_a_i (char const *interface_id)
       base_path = TAO_IFR_Service_Utils::reference_to_path (bases[i]);
 
       this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                           base_path,
-                                           base_key,
-                                           false);
+                                                   base_path,
+                                                   base_key,
+                                                   false);
 
       TAO_InterfaceDef_i impl (this->repo_);
       impl.section_key (base_key);
@@ -519,8 +514,7 @@ TAO_InterfaceDef_i::describe_interface_i ()
   //   make_description() call.
   this->section_key (key_holder);
 
-  CORBA::InterfaceDefSeq_var bases =
-    this->base_interfaces_i ();
+  CORBA::InterfaceDefSeq_var bases = this->base_interfaces_i ();
 
   CORBA::ULong length = bases->length ();
 
@@ -537,9 +531,9 @@ TAO_InterfaceDef_i::describe_interface_i ()
       base_path = TAO_IFR_Service_Utils::reference_to_path (bases[i]);
 
       this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                           base_path,
-                                           base_key,
-                                           false);
+                                                   base_path,
+                                                   base_key,
+                                                   false);
 
       TAO_InterfaceDef_i impl (this->repo_);
       impl.section_key (base_key);
@@ -742,9 +736,7 @@ TAO_InterfaceDef_i::create_operation_i (char const *id,
                                                     "name",
                                                     params[i].name.in ());
           char * const type_path =
-            TAO_IFR_Service_Utils::reference_to_path (
-                params[i].type_def.in ()
-              );
+            TAO_IFR_Service_Utils::reference_to_path (params[i].type_def.in () );
 
           this->repo_->config ()->set_string_value (param_key,
                                                     "type_path",
@@ -776,8 +768,7 @@ TAO_InterfaceDef_i::create_operation_i (char const *id,
 
       for (i = 0; i < length; ++i)
         {
-          type_path =
-            TAO_IFR_Service_Utils::reference_to_path (exceptions[i]);
+          type_path = TAO_IFR_Service_Utils::reference_to_path (exceptions[i]);
 
           char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->set_string_value (excepts_key,
@@ -813,8 +804,7 @@ TAO_InterfaceDef_i::create_operation_i (char const *id,
                                           path.c_str (),
                                           this->repo_);
 
-  CORBA::OperationDef_var retval =
-    CORBA::OperationDef::_narrow (obj.in ());
+  CORBA::OperationDef_var retval = CORBA::OperationDef::_narrow (obj.in ());
 
   return retval._retn ();
 }
@@ -832,9 +822,7 @@ TAO_InterfaceDef_i::interface_contents (
                                             id);
 
   ACE_TString path;
-  this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (),
-                                            id.c_str (),
-                                            path);
+  this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (), id.c_str (), path);
 
   ACE_TString section_name;
   int index {};
@@ -854,10 +842,7 @@ TAO_InterfaceDef_i::interface_contents (
       // Only if we have any.
       if (status == 0)
         {
-          while (this->repo_->config ()->enumerate_sections (attrs_key,
-                                                             index++,
-                                                             section_name)
-                  == 0)
+          while (this->repo_->config ()->enumerate_sections (attrs_key, index++, section_name) == 0)
             {
               kind_queue.push_back (CORBA::dk_Attribute);
 
@@ -884,10 +869,7 @@ TAO_InterfaceDef_i::interface_contents (
       // Only if we have any.
       if (status == 0)
         {
-          while (this->repo_->config ()->enumerate_sections (ops_key,
-                                                             index++,
-                                                             section_name)
-                  == 0)
+          while (this->repo_->config ()->enumerate_sections (ops_key, index++, section_name) == 0)
             {
               kind_queue.push_back (CORBA::dk_Operation);
 
@@ -915,11 +897,7 @@ TAO_InterfaceDef_i::interface_contents (
           ACE_Configuration::VALUETYPE type;
           index = 0;
 
-          while (this->repo_->config ()->enumerate_values (inherited_key,
-                                                           index++,
-                                                           section_name,
-                                                           type)
-                  == 0)
+          while (this->repo_->config ()->enumerate_values (inherited_key, index++, section_name, type) == 0)
             {
               this->repo_->config ()->get_string_value (inherited_key,
                                                         section_name.c_str (),
@@ -933,10 +911,7 @@ TAO_InterfaceDef_i::interface_contents (
               TAO_InterfaceDef_i base_iface (this->repo_);
               base_iface.section_key (base_key);
 
-              base_iface.interface_contents (kind_queue,
-                                             path_queue,
-                                             limit_type,
-                                             exclude_inherited);
+              base_iface.interface_contents (kind_queue, path_queue, limit_type, exclude_inherited);
             }
         }
     }
@@ -986,21 +961,11 @@ TAO_InterfaceDef_i::base_interfaces_recursive (
   CORBA::DefinitionKind def_kind = CORBA::dk_none;
   ACE_Configuration_Section_Key base_key;
 
-  while (this->repo_->config ()->enumerate_values (inherited_key,
-                                                   index++,
-                                                   section_name,
-                                                   type)
-          == 0)
+  while (this->repo_->config ()->enumerate_values (inherited_key, index++, section_name, type) == 0)
     {
-      this->repo_->config ()->get_string_value (inherited_key,
-                                                section_name.c_str (),
-                                                inherited_path);
+      this->repo_->config ()->get_string_value (inherited_key, section_name.c_str (), inherited_path);
 
-      status =
-        this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                             inherited_path,
-                                             base_key,
-                                             false);
+      status = this->repo_->config ()->expand_path (this->repo_->root_key (), inherited_path, base_key, false);
 
       if (status == 0)
         {
@@ -1093,11 +1058,7 @@ TAO_InterfaceDef_i::inherited_operations (std::deque<ACE_Configuration_Section_K
       path_name = path_queue.front ();
       path_queue.pop_front ();
 
-      status =
-        this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                             path_name,
-                                             base_key,
-                                             false);
+      status = this->repo_->config ()->expand_path (this->repo_->root_key (), path_name, base_key, false);
 
       if (status == 0)
         {

@@ -57,7 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (longDoubleTest.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::LongDoubleTest reference <%s>\n",
+                             ACE_TEXT ("Nil Test::LongDoubleTest reference <%s>\n"),
                              options.ior),
                             1);
         }

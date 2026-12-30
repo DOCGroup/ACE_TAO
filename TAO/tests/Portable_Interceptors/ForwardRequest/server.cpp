@@ -161,10 +161,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // IOR 2
       output_file= ACE_OS::fopen (ior2_file, "w");
       if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s",
-                           ior2.in ()),
-                          1);
+        ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %C", ior2.in ()), 1);
       ACE_OS::fprintf (output_file, "%s", ior2.in ());
       ACE_OS::fclose (output_file);
 

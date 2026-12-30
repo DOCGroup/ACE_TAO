@@ -37,8 +37,8 @@ public:
   walkapp &operator= (walkapp const &) = delete;
   walkapp &operator= (walkapp &&) = delete;
   walkapp (int argc, char **argv); // process command line args
-  int valid() const;             // verify transaction can proceed
-  int run();                     //  issue transaction
+  bool valid () const;            // verify transaction can proceed
+  int run ();                     // issue transaction
   static void usage ();           // operator help message
 
 private:
@@ -50,7 +50,7 @@ private:
   OctetStr community_;
   Snmp snmp_;
   UdpTarget target_;
-  int valid_;
+  bool valid_ {};
 };
 
 // main entry point
@@ -65,9 +65,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 1;
 }
 
-int walkapp::valid() const
+bool walkapp::valid () const
 {
- return valid_;
+  return this->valid_;
 }
 
 walkapp::walkapp(int argc, char *argv[]): valid_(0)
@@ -86,9 +86,7 @@ walkapp::walkapp(int argc, char *argv[]): valid_(0)
    }
 
    ACE_Argv_Type_Converter to_tchar (argc, argv);
-   ACE_Get_Opt get_opt (argc,
-                        to_tchar.get_TCHAR_argv (),
-                        ACE_TEXT ("o:c:r:t:"));
+   ACE_Get_Opt get_opt (argc, to_tchar.get_TCHAR_argv (), ACE_TEXT ("o:c:r:t:"));
    for (int c; (c = get_opt ()) != -1; )
      switch (c)
        {
@@ -122,9 +120,10 @@ walkapp::walkapp(int argc, char *argv[]): valid_(0)
     {
       vb.set_oid (req); // set the Oid portion of the Vb
     }
-  else {
-     vb.set_oid (def_oid); // set the Oid portion of the Vb
-  }
+  else
+    {
+      vb.set_oid (def_oid); // set the Oid portion of the Vb
+    }
   pdu_ += vb;
   vb.get_oid (oid_); // store for later use
   valid_ = 1;
@@ -152,15 +151,15 @@ public:
    MibIter &operator= (MibIter &&) = delete;
    // Pdu must contain initial oid to begin with
    MibIter(Snmp *snmp, Pdu& pdu, UdpTarget* target);
-   int next(Vb& vb, char *&err_reason);   // return next oid in mib
+   int next(Vb &vb, char const *&err_reason);   // return next oid in mib
 
  private:
   Snmp *snmp_;
   UdpTarget *target_;
   Pdu pdu_;
   Vb vb_;
-  int first_;  // flag to obtain first entry
-  int valid_;  // flag to obtain first entry
+  bool first_ {}; // flag to obtain first entry
+  bool valid_ {}; // flag to obtain first entry
 };
 
 MibIter::MibIter(Snmp* snmp, Pdu& pdu, UdpTarget *target):
@@ -173,11 +172,11 @@ MibIter::MibIter(Snmp* snmp, Pdu& pdu, UdpTarget *target):
   pdu.get_vb (vb, 0);
   vb.get_oid (oid);
   if (oid.valid())
-    valid_ = 1;
+    this->valid_ = true;
 }
 
 // return vb of next oid in agent tree, return 1 else return 0, reason set
-int MibIter::next(Vb& vb, char *& reason)
+int MibIter::next(Vb& vb, char const *& reason)
 {
   int rc {};
 
@@ -187,7 +186,7 @@ int MibIter::next(Vb& vb, char *& reason)
   // 1. poll for value
   if (first_ == 0) {
     rc = snmp_->get( pdu_, *target_);
-    first_++;
+    first_ = true;
   }
   else {
    rc = snmp_->get_next( pdu_, *target_);
@@ -205,12 +204,12 @@ int MibIter::next(Vb& vb, char *& reason)
   }
 
   // 3. return vb to caller
-  pdu_.get_vb(vb, 0);
+  this->pdu_.get_vb (vb, 0);
   Oid nextoid {};
   vb.get_oid (nextoid); // and setup next oid to get
   Vb nextvb (nextoid);
-  pdu_.delete_all_vbs();
-  pdu_ += nextvb; // can't do set_vb as there are no entries to replace
+  this->pdu_.delete_all_vbs ();
+  this->pdu_ += nextvb; // can't do set_vb as there are no entries to replace
 
   return 1; // ok
 }
@@ -249,7 +248,7 @@ int walkapp::run ()
          community_.to_string() << " ]"<< endl;
 
    MibIter iter(&snmp_, pdu_, &target_);
-   char *err_str {};
+   char const *err_str {};
    Vb vb {};
    unsigned ctr = 0;
    while (iter.next(vb, err_str))  {

@@ -19,7 +19,7 @@ namespace CosNotifyCommImpl{
 
     void push_structured_event (CosNotification::StructuredEvent const& event) override
     {
-      received_ = true;
+      this->received_ = true;
       std::cout << "Received an event...," << std::endl;
       std::cout << "event.header.fixed_header.event_type.domain_name = "
                 << event.header.fixed_header.event_type.domain_name << std::endl;
@@ -34,7 +34,7 @@ namespace CosNotifyCommImpl{
     void offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
     {};
 
-    bool received_events ()
+    bool received_events () const
     {
       return this->received_;
     };
@@ -72,7 +72,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
   {
     PortableServer::POAManager_var poa_manager;
 
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
     CORBA::Object_var poa_obj = orb->resolve_initial_references("RootPOA");
     PortableServer::POA_var root_poa = PortableServer::POA::_narrow(poa_obj.in());
@@ -149,7 +149,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
     CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints(constraints);
 
-    pps->add_filter(filter.in());
+    pps->add_filter(filter.in ());
 
     std::cout << "Attached a filter to ProxyPushSupplier" << std::endl;
     std::cout << "The filter's event_types[0].domain_name = " << event_types[0].domain_name << std::endl;

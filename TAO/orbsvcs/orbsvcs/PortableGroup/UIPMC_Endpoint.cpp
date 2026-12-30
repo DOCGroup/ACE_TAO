@@ -87,14 +87,10 @@ TAO_UIPMC_Endpoint::addr_to_string (char *buffer, size_t length)
 
 #if defined (ACE_HAS_IPV6)
   if (this->object_addr_.get_type () == AF_INET6)
-    ACE_OS::sprintf (buffer, "[%s]:%u",
-                     tmp,
-                     this->port_);
+    ACE_OS::sprintf (buffer, "[%s]:%u", tmp, this->port_);
   else
 #endif /* ACE_HAS_IPV6 */
-  ACE_OS::sprintf (buffer, "%s:%u",
-                   tmp,
-                   this->port_);
+  ACE_OS::sprintf (buffer, "%s:%u", tmp, this->port_);
 
   return 0;
 }

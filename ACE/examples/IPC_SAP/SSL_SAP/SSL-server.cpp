@@ -57,7 +57,7 @@ twoway_server (void *arg)
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) client %s connected from %d\n",
+              "(%P|%t) client %C connected from %d\n",
               cli_addr.get_host_name (),
               cli_addr.get_port_number ()));
 
@@ -178,7 +178,7 @@ oneway_server (void *arg)
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) client %s connected from %d\n",
+              "(%P|%t) client %C connected from %d\n",
               cli_addr.get_host_name (),
               cli_addr.get_port_number ()));
 
@@ -275,8 +275,8 @@ oneway_server (void *arg)
   double const messages_per_sec = double (message_count) / et.real_time;
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("\t\tmessages = %d\n")
-              ACE_TEXT ("\t\ttotal bytes = %d\n")
+              ACE_TEXT ("\t\tmessages = %B\n")
+              ACE_TEXT ("\t\ttotal bytes = %B\n")
               ACE_TEXT ("\t\tmbits/sec = %f\n")
               ACE_TEXT ("\t\tusec-per-message = %f\n")
               ACE_TEXT ("\t\tmessages-per-second = %0.00f\n"),

@@ -48,7 +48,7 @@ TAO_Time_Policy_Manager::parse_args (int argc, ACE_TCHAR* argv[])
           ++curarg;
           if (curarg < argc)
             {
-              ACE_TCHAR* name = argv[curarg];
+              ACE_TCHAR const *name = argv[curarg];
 
               if (ACE_OS::strcasecmp (name,
                                       ACE_TEXT("OS")) == 0)

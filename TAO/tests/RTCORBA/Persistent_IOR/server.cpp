@@ -66,7 +66,7 @@ struct Server_Options
   ACE_TCHAR const *persistent_ior {ACE_TEXT ("persistent_ior")};
   ACE_TCHAR const *transient_ior {ACE_TEXT ("transient_ior")};
   ACE_TCHAR const *tp_persistent_ior {ACE_TEXT ("tp_persistent_ior")};
-  int debug {};
+  bool debug {};
   CORBA::ULong stacksize {};
   CORBA::ULong static_threads {2};
   CORBA::ULong dynamic_threads {};
@@ -131,8 +131,7 @@ write_iors_to_file (CORBA::Object_ptr object,
       throw CORBA::INTERNAL ();
     }
 
-  CORBA::String_var ior =
-    orb->object_to_string (object);
+  CORBA::String_var ior = orb->object_to_string (object);
 
   if (options.debug)
     {
@@ -165,8 +164,7 @@ create_poa_and_servant_with_persistent_policy (CORBA::ORB_ptr orb,
     root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
   policies.length (policies.length () + 1);
-  policies[policies.length () - 1] =
-    implicit_activation_policy;
+  policies[policies.length () - 1] = implicit_activation_policy;
 
   policies.length (policies.length () + 1);
   policies[policies.length () - 1] =
@@ -197,19 +195,19 @@ void
 create_poa_and_servant_with_tp_policy (CORBA::ORB_ptr orb,
                                        RTCORBA::RTORB_ptr rt_orb,
                                        PortableServer::POA_ptr root_poa,
-                                       PortableServer::POAManager_ptr poa_manager, Server_Options const &options)
+                                       PortableServer::POAManager_ptr poa_manager,
+                                       Server_Options const &options)
 {
-  RTCORBA::ThreadpoolId threadpool_id =
-    rt_orb->create_threadpool (options.stacksize,
-                               options.static_threads,
-                               options.dynamic_threads,
-                               options.default_thread_priority,
-                               options.allow_request_buffering,
-                               options.max_buffered_requests,
-                               options.max_request_buffer_size);
+  RTCORBA::ThreadpoolId threadpool_id = rt_orb->create_threadpool (
+    options.stacksize,
+    options.static_threads,
+    options.dynamic_threads,
+    options.default_thread_priority,
+    options.allow_request_buffering,
+    options.max_buffered_requests,
+    options.max_request_buffer_size);
 
-  CORBA::Policy_var threadpool_policy =
-    rt_orb->create_threadpool_policy (threadpool_id);
+  CORBA::Policy_var threadpool_policy = rt_orb->create_threadpool_policy (threadpool_id);
 
   CORBA::Policy_var implicit_activation_policy =
     root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
@@ -217,8 +215,7 @@ create_poa_and_servant_with_tp_policy (CORBA::ORB_ptr orb,
   CORBA::PolicyList policies;
 
   policies.length (policies.length () + 1);
-  policies[policies.length () - 1] =
-    implicit_activation_policy;
+  policies[policies.length () - 1] = implicit_activation_policy;
 
   policies.length (policies.length () + 1);
   policies[policies.length () - 1] =
@@ -249,35 +246,32 @@ void
 create_poa_with_tp_and_persistent_policy (CORBA::ORB_ptr orb,
                                           RTCORBA::RTORB_ptr rt_orb,
                                           PortableServer::POA_ptr root_poa,
-                                          PortableServer::POAManager_ptr poa_manager, Server_Options const &options)
+                                          PortableServer::POAManager_ptr poa_manager,
+                                          Server_Options const &options)
 {
-  RTCORBA::ThreadpoolId threadpool_id =
-    rt_orb->create_threadpool (options.stacksize,
-                               options.static_threads,
-                               options.dynamic_threads,
-                               options.default_thread_priority,
-                               options.allow_request_buffering,
-                               options.max_buffered_requests,
-                               options.max_request_buffer_size);
+  RTCORBA::ThreadpoolId threadpool_id = rt_orb->create_threadpool (
+    options.stacksize,
+    options.static_threads,
+    options.dynamic_threads,
+    options.default_thread_priority,
+    options.allow_request_buffering,
+    options.max_buffered_requests,
+    options.max_request_buffer_size);
 
-  CORBA::Policy_var threadpool_policy =
-    rt_orb->create_threadpool_policy (threadpool_id);
+  CORBA::Policy_var threadpool_policy = rt_orb->create_threadpool_policy (threadpool_id);
 
   CORBA::Policy_var implicit_activation_policy =
     root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
-  CORBA::Policy_var lifespan_policy =
-    root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
+  CORBA::Policy_var lifespan_policy = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
   CORBA::PolicyList policies;
 
   policies.length (policies.length () + 1);
-  policies[policies.length () - 1] =
-    implicit_activation_policy;
+  policies[policies.length () - 1] = implicit_activation_policy;
 
   policies.length (policies.length () + 1);
-  policies[policies.length () - 1] =
-    threadpool_policy;
+  policies[policies.length () - 1] = threadpool_policy;
 
   policies.length (policies.length () + 1);
   policies[policies.length () - 1] =
@@ -319,43 +313,29 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return result;
       }
 
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RTORB");
+      CORBA::Object_var object = orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
-      object =
-        orb->resolve_initial_references ("RTCurrent");
+      object = orb->resolve_initial_references ("RTCurrent");
 
       RTCORBA::Current_var current =
         RTCORBA::Current::_narrow (object.in ());
 
-      options.default_thread_priority =
-        get_implicit_thread_CORBA_priority (orb.in ());
+      options.default_thread_priority = get_implicit_thread_CORBA_priority (orb.in ());
 
-      object =
-        orb->resolve_initial_references ("RootPOA");
+      object = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
-      create_poa_and_servant_with_tp_policy (orb.in (),
-                                             rt_orb.in (),
-                                             root_poa.in (),
-                                             poa_manager.in (), options);
+      create_poa_and_servant_with_tp_policy (orb.in (), rt_orb.in (), root_poa.in (), poa_manager.in (), options);
 
-      create_poa_and_servant_with_persistent_policy (orb.in (),
-                                                     root_poa.in (),
-                                                     poa_manager.in (), options);
+      create_poa_and_servant_with_persistent_policy (orb.in (), root_poa.in (), poa_manager.in (), options);
 
-      create_poa_with_tp_and_persistent_policy (orb.in (),
-                                                rt_orb.in (),
-                                                root_poa.in (),
-                                                poa_manager.in (), options);
+      create_poa_with_tp_and_persistent_policy (orb.in (), rt_orb.in (), root_poa.in (), poa_manager.in (), options);
 
       poa_manager->activate ();
 

@@ -103,7 +103,7 @@ Thread_Task::svc ()
       std::memcpy (&count, id->get_buffer (), id->length ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Starting Distributable Thread %d with 3 nested scheduling segments....\n",
+                  "Starting Distributable Thread %B with 3 nested scheduling segments....\n",
                   count));
 
       //Start - Nested Scheduling Segment
@@ -120,9 +120,9 @@ Thread_Task::svc ()
         this->current_->current_scheduling_segment_names ();
 
       {
-        ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, *lock_, -1);
+        ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, *this->lock_, -1);
         ACE_DEBUG ((LM_DEBUG,
-                    "Segment Names for DT %d :\n",
+                    "Segment Names for DT %B :\n",
                     count));
 
         for (unsigned int i = 0; i < segment_name_list->length (); i ++)
@@ -142,19 +142,19 @@ Thread_Task::svc ()
       //End - Nested Scheduling Segment
 
       ACE_DEBUG ((LM_DEBUG,
-                  "DT %d terminated ...\n",
+                  "DT %B terminated ...\n",
                   count));
 
       {
-        ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, *shutdown_lock_,-1);
-        --active_thread_count_;
-        if (active_thread_count_ == 0)
+        ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, *this->shutdown_lock_, -1);
+        --this->active_thread_count_;
+        if (this->active_thread_count_ == 0)
           {
             // Without this sleep, we will occasionally get BAD_INV_ORDER
             // exceptions on fast dual processor machines.
             ACE_OS::sleep (1);
 
-            orb_->shutdown (false);
+            this->orb_->shutdown (false);
           }
       }
     }

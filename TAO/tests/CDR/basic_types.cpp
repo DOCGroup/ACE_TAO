@@ -142,9 +142,7 @@ struct CDR_Test_Types
   CORBA::Double d;
   CORBA::Any any;
 
-  enum {
-    ARRAY_SIZE = 10
-  };
+  static constexpr int ARRAY_SIZE = 10;
 
   CORBA::Short a[ARRAY_SIZE];
 };
@@ -369,30 +367,30 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int opt {};
 
       while ((opt = get_opt ()) != EOF)
-              {
-                switch (opt)
-                  {
-                    case 'd':
-                      ++TAO_debug_level;
-                      break;
-                    case 'n':
-                      n = ACE_OS::atoi (get_opt.opt_arg ());
-                      break;
-                    case 'l':
-                      nloops = ACE_OS::atoi (get_opt.opt_arg ());
-                      break;
-                    case '?':
-                    default:
-                      ACE_DEBUG ((LM_DEBUG,
-                                  "Usage: %s "
-                                  "-d debug"
-                                  "-n <num> "
-                                  "-l <loops> "
-                                  "\n",
-                                  argv[0]));
-                      return -1;
-                    }
-              }
+        {
+          switch (opt)
+            {
+            case 'd':
+              ++TAO_debug_level;
+              break;
+            case 'n':
+              n = ACE_OS::atoi (get_opt.opt_arg ());
+              break;
+            case 'l':
+              nloops = ACE_OS::atoi (get_opt.opt_arg ());
+              break;
+            case '?':
+            default:
+              ACE_DEBUG ((LM_DEBUG,
+                          "Usage: %s "
+                          "-d debug"
+                          "-n <num> "
+                          "-l <loops> "
+                          "\n",
+                          argv[0]));
+              return -1;
+            }
+        }
 
       for (int i {}; i < nloops; ++i)
               {

@@ -46,10 +46,11 @@ void setup_object_group(TAO_FTEC_Event_Channel* es,
           es->create_group(member_list, 0);
         }
 
-      else { // BACKUP
-        FtRtecEventChannelAdmin::EventChannel_var primary =
-          resolve<FtRtecEventChannelAdmin::EventChannel>(naming_context,
-            FTRTEC::Identification_Service::instance()->name());
+      else // BACKUP
+        {
+          FtRtecEventChannelAdmin::EventChannel_var primary =
+            resolve<FtRtecEventChannelAdmin::EventChannel>(naming_context,
+              FTRTEC::Identification_Service::instance()->name());
 
           ORBSVCS_DEBUG((LM_DEBUG, "Got Primary address from Naming Service\n"));
 

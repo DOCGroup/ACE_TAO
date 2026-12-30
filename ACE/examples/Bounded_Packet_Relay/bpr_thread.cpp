@@ -72,9 +72,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   std::unique_ptr <INPUT_CALLBACK> const callback (input_callback);
   if (input_device->set_send_input_msg_cmd (input_callback) < 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "failed to register input callback"),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "failed to register input callback"), -1);
     }
 
   // Construct a new bounded packet relay driver.  Auto ptr ensures

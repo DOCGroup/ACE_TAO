@@ -30,7 +30,7 @@ public:
   sig_i (sig_i&&) = delete;
   sig_i& operator= (sig_i const&) = delete;
   sig_i& operator= (sig_i&&) = delete;
-  sig_i(CORBA::ORB_ptr orb)
+  explicit sig_i (CORBA::ORB_ptr orb)
     : orb_(orb)
     , started_(false)
   {
@@ -74,6 +74,7 @@ class Supplier_Client : public Notify_Test_Client
 public:
   Supplier_Client& operator= (Supplier_Client const&) = delete;
   Supplier_Client& operator= (Supplier_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
@@ -114,7 +115,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR* argv[])
 
 
 static CosNotifyChannelAdmin::SupplierAdmin_ptr
-create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
+create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr const ec)
 {
   CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::SupplierAdmin_var const admin = ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, adminid);
@@ -186,9 +187,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       if (count >= max)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "ERROR: Timed out waiting for the "
-                             "second notify service\n"),
-                            1);
+                                 "ERROR: Timed out waiting for the second notify service\n"),
+                                1);
         }
       ACE_OS::sleep (2);
 
@@ -214,7 +214,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       sig_impl.reset( new sig_i(orb));
       sig_var const sig = sig_impl->_this ();
 
-      CORBA::String_var ior =
+      CORBA::String_var const ior =
         orb->object_to_string (sig.in ());
 
       // If the ior_output_file exists, output the ior to it
@@ -224,7 +224,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
           ACE_ERROR_RETURN ((LM_ERROR,
-          "Cannot open output file %s for "
+          ACE_TEXT ("Cannot open output file %s for ")
           "writing IOR: %C",
           ior_output_file,
           ior.in ()),
@@ -232,7 +232,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      CosNotifyChannelAdmin::SupplierAdmin_var admin =
+      CosNotifyChannelAdmin::SupplierAdmin_var const admin =
         create_supplieradmin (ec.in ());
       if (!CORBA::is_nil (admin.in ()))
       {

@@ -28,8 +28,8 @@ public:
   JAWS_Cache_Heap &operator= (JAWS_Cache_Heap const &) = delete;
   JAWS_Cache_Heap &operator= (JAWS_Cache_Heap &&) = delete;
 
-  int is_empty () const;
-  int is_full () const;
+  bool is_empty () const;
+  bool is_full () const;
 
   size_t size () const;
   size_t maxsize () const;
@@ -75,7 +75,7 @@ class JAWS_Cache_Heap_Item
 
 public:
   JAWS_Cache_Heap_Item (EXT_ID const &ext_id, JAWS_Cache_Object *const &int_id);
-  unsigned int priority ();
+  unsigned int priority () const;
 
 private:
   EXT_ID ext_id_;

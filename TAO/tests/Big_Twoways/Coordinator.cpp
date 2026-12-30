@@ -13,7 +13,7 @@ Coordinator::~Coordinator ()
   delete[] this->peers_;
 }
 
-int
+bool
 Coordinator::has_all_peers () const
 {
   return this->peer_count_ == this->peer_max_;

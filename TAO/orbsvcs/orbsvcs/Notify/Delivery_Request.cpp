@@ -31,8 +31,8 @@ Delivery_Request::Delivery_Request (Routing_Slip_Ptr const & routing_slip, size_
   if (DEBUG_LEVEL > 8)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("(%P|%t) Delivery_Request:: constructor\n")
-        ));
+                      ACE_TEXT ("(%P|%t) Delivery_Request:: constructor\n")
+                      ));
     }
 }
 
@@ -41,8 +41,8 @@ Delivery_Request::~Delivery_Request ()
   if (DEBUG_LEVEL > 8)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("(%P|%t) Delivery_Request:: destructor\n")
-        ));
+                      ACE_TEXT ("(%P|%t) Delivery_Request:: destructor\n")
+                      ));
     }
 }
 

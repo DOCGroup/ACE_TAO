@@ -30,29 +30,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     Message expected_msg {};
     expected_msg.sn = 0;
 
-    // VC6 does not know about the new rules.
-    //
+    for (unsigned short i = 0; i < payload_size; i++)
     {
-      for (unsigned short i = 0; i < payload_size; i++)
-      {
-        expected_msg.payload[i] = i;
-      }
+      expected_msg.payload[i] = i;
     }
+
 
     Status_List received (message_count);
     Status_List damaged (message_count);
     Status_List duplicate (message_count);
 
-    // VC6 does not know about new rules.
-    //
+    for (unsigned int i = 0; i < message_count; ++i)
     {
-      for (unsigned int i = 0; i < message_count; ++i)
-      {
-        received.push_back (0);
-        damaged.push_back (0);
-        duplicate.push_back (0);
-      }
+      received.push_back (0);
+      damaged.push_back (0);
+      duplicate.push_back (0);
     }
+
 
 
     Message msg {};
@@ -71,7 +65,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 
       if (s == -1 && errno == ENOENT)
       {
-        ACE_ERROR ((LM_ERROR, "unavailable message detected\n"));
+        ACE_ERROR ((LM_ERROR, ACE_TEXT ("unavailable message detected\n")));
 
           // Receive it.
         socket.recv (&msg, sizeof (msg));
@@ -81,15 +75,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 
       if (s != static_cast<ssize_t> (sizeof (msg)))
       {
-        ACE_ERROR ((LM_ERROR, "unexpected message size %d, expected %d\n",
-                    s, sizeof (msg)));
+        ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("unexpected message size %b, expected %B\n"),
+                      s, sizeof (msg)));
         continue;
       }
 
       if (socket.recv (&msg, sizeof (msg)) != s)
       {
         ACE_ERROR ((LM_ERROR,
-                    "recv() reported different size than size()\n"));
+                    ACE_TEXT ("recv() reported different size than size()\n")));
         continue;
       }
 
@@ -155,7 +150,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       (sizeof (msg) * message_count) / (time.msec () == 0 ? 1 : time.msec ());
 
     ACE_DEBUG ((LM_DEBUG,
-                "lost       : %d\n"
+                "lost       : %u\n"
                 "damaged    : %d\n"
                 "duplicate  : %d\n"
                 "throughput : %d KB/sec\n",
@@ -197,7 +192,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
   catch (args const&)
   {
     ACE_ERROR ((LM_ERROR,
-                "usage: %s <IPv4 multicast address>:<port>\n", argv[0]));
+                ACE_TEXT ("usage: %s <IPv4 multicast address>:<port>\n"), argv[0]));
   }
 
   return 1;

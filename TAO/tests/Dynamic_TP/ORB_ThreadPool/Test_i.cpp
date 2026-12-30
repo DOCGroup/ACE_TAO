@@ -74,6 +74,6 @@ Middle_i::call_delay (CORBA::Short sec)
 void
 Middle_i::shutdown ()
 {
-  sleeper_->shutdown ();
+  this->sleeper_->shutdown ();
   this->orb_->shutdown (false);
 }

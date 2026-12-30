@@ -109,8 +109,7 @@ perform_invocation (Test::Hello_ptr hello, CORBA::Any const& the_any)
   // TypeCode state is managed correctly.
   for (unsigned int n {}; n < 2; ++n)
     {
-      CORBA::Any_var my_any =
-        hello->get_any (the_any);
+      CORBA::Any_var my_any = hello->get_any (the_any);
 
       T const *my_foo {};
       if (!(my_any.in () >>= my_foo))
@@ -147,7 +146,7 @@ recursive_struct_test (CORBA::ORB_ptr /* orb */,
                        Test::Hello_ptr hello)
 {
   ACE_DEBUG ((LM_INFO,
-              "Executing recursive struct test\n"));
+              ACE_TEXT ("Executing recursive struct test\n")));
 
   Test::RecursiveStruct foo {};
 
@@ -167,7 +166,7 @@ nested_recursive_struct_test (CORBA::ORB_ptr /* orb */,
                              Test::Hello_ptr hello)
 {
   ACE_DEBUG ((LM_INFO,
-              "Executing nested recursive struct test\n"));
+              ACE_TEXT ("Executing nested recursive struct test\n")));
 
   Test::NestedRecursiveStruct foo {};
 
@@ -188,7 +187,7 @@ recursive_union_test (CORBA::ORB_ptr /* orb */,
                       Test::Hello_ptr hello)
 {
   ACE_DEBUG ((LM_INFO,
-              "Executing recursive union test\n"));
+              ACE_TEXT ("Executing recursive union test\n")));
 
   CORBA::Any the_any {};
 
@@ -288,10 +287,10 @@ indirectly_recursive_valuetype_test (CORBA::ORB_ptr /* orb */,
                                      Test::Hello_ptr /* hello */)
 {
   ACE_DEBUG ((LM_INFO,
-              "Executing indirectly recursive valuetype test\n"));
+              ACE_TEXT ("Executing indirectly recursive valuetype test\n")));
 
   ACE_DEBUG ((LM_WARNING,
-              "  Currently unimplemented.\n"));
+              ACE_TEXT ("  Currently unimplemented.\n")));
 }
 
 void
@@ -299,10 +298,10 @@ directly_recursive_valuetype_test (CORBA::ORB_ptr /* orb */,
                                    Test::Hello_ptr /* hello */)
 {
   ACE_DEBUG ((LM_INFO,
-              "Executing directly recursive valuetype test\n"));
+              ACE_TEXT ("Executing directly recursive valuetype test\n")));
 
   ACE_DEBUG ((LM_WARNING,
-              "  Currently unimplemented.\n"));
+              ACE_TEXT ("  Currently unimplemented.\n")));
 }
 
 #if TAO_HAS_MINIMUM_CORBA == 0
@@ -312,7 +311,7 @@ recursive_struct_typecodefactory_test (CORBA::ORB_ptr orb,
                                        Test::Hello_ptr hello)
 {
   ACE_DEBUG ((LM_INFO,
-              "Executing recursive struct via TypeCodeFactory test\n"));
+              ACE_TEXT ("Executing recursive struct via TypeCodeFactory test\n")));
 
   Test::RecursiveStruct foo {};
 
@@ -355,10 +354,10 @@ recursive_union_typecodefactory_test (CORBA::ORB_ptr /* orb */,
                                       Test::Hello_ptr /* hello */)
 {
   ACE_DEBUG ((LM_INFO,
-              "Executing recursive union via TypeCodeFactory test\n"));
+              ACE_TEXT ("Executing recursive union via TypeCodeFactory test\n")));
 
   ACE_DEBUG ((LM_WARNING,
-              "  Currently unimplemented.\n"));
+              ACE_TEXT ("  Currently unimplemented.\n")));
 }
 
 void
@@ -367,11 +366,11 @@ indirectly_recursive_valuetype_typecodefactory_test (
   Test::Hello_ptr /* hello */)
 {
   ACE_DEBUG ((LM_INFO,
-              "Executing indirectly recursive valuetype via "
+              ACE_TEXT ("Executing indirectly recursive valuetype via ")
               "TypeCodeFactory test\n"));
 
   ACE_DEBUG ((LM_WARNING,
-              "  Currently unimplemented.\n"));
+              ACE_TEXT ("  Currently unimplemented.\n")));
 }
 
 void
@@ -379,11 +378,11 @@ directly_recursive_valuetype_typecodefactory_test (CORBA::ORB_ptr /* orb */,
                                                    Test::Hello_ptr /* hello */)
 {
   ACE_DEBUG ((LM_INFO,
-              "Executing directly recursive valuetype via "
+              ACE_TEXT ("Executing directly recursive valuetype via ")
               "TypeCodeFactory test\n"));
 
   ACE_DEBUG ((LM_WARNING,
-              "  Currently unimplemented.\n"));
+              ACE_TEXT ("  Currently unimplemented.\n")));
 }
 
 #endif  /* TAO_HAS_MINIMUM_CORBA == 0 */
@@ -447,7 +446,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Hello reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Hello reference <%s>\n"),
                              options.ior),
                             1);
         }

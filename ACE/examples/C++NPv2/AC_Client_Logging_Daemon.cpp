@@ -151,7 +151,11 @@ int AC_Output_Handler::open (void *connector) {
       == ACE_Message_Queue_Base::ACTIVATED) {
     msg_queue ()->high_water_mark (QUEUE_MAX);
     return activate (THR_SCOPE_SYSTEM);
-  } else return 0;
+  }
+  else
+  {
+    return 0;
+  }
 }
 
 int AC_Output_Handler::put (ACE_Message_Block *mb,
@@ -197,7 +201,11 @@ int AC_Output_Handler::svc () {
           break;
         }
         continue;
-      } else if (errno != EWOULDBLOCK) break;
+      }
+      else if (errno != EWOULDBLOCK)
+        {
+          break;
+        }
       else if (message_index == 0)
         {
           continue;
@@ -230,7 +238,7 @@ int AC_Output_Handler::svc () {
 
 int AC_Output_Handler::send (ACE_Message_Block *chunk[], size_t &count) {
   iovec iov[ACE_IOV_MAX];
-  size_t iov_size;
+  size_t iov_size = 0;
   int result = 0;
 
   for (iov_size = 0; iov_size < count; ++iov_size) {
@@ -239,10 +247,12 @@ int AC_Output_Handler::send (ACE_Message_Block *chunk[], size_t &count) {
       ACE_Utils::truncate_cast<u_long> (chunk[iov_size]->length ());
   }
   while (peer ().sendv_n (iov, ACE_Utils::truncate_cast<int> (iov_size)) == -1)
+  {
     if (connector_->reconnect () == -1) {
       result = -1;
       break;
     }
+  }
 
   while (iov_size > 0) {
     chunk[--iov_size]->release (); chunk[iov_size] = nullptr;
@@ -358,9 +368,9 @@ int AC_CLD_Connector::connect_svc_handler
   if (PARENT::connect_svc_handler
       (svc_handler, remote_addr, timeout,
        local_addr, reuse_addr, flags, perms) == -1)
-    {
-      return -1;
-    }
+  {
+    return -1;
+  }
   SSL_clear (ssl_);
 #if defined (ACE_WIN32)
   // ACE_WIN32 is the only platform where ACE_HANDLE is not an int.
@@ -374,9 +384,9 @@ int AC_CLD_Connector::connect_svc_handler
 
   if (SSL_connect (ssl_) == -1
       || SSL_shutdown (ssl_) == -1)
-    {
-      return -1;
-    }
+  {
+    return -1;
+  }
   remote_addr_ = remote_addr;
   return 0;
 }
@@ -430,6 +440,7 @@ int AC_Client_Logging_Daemon::init
                        ACE_Get_Opt::ARG_REQUIRED);
 
   for (int c; (c = get_opt ()) != -1;)
+  {
     switch (c) {
     case 'p': // Client logging daemon acceptor port number.
       cld_port = static_cast<u_short> (ACE_OS::atoi (get_opt.opt_arg ()));
@@ -442,6 +453,7 @@ int AC_Client_Logging_Daemon::init
         (sld_host, get_opt.opt_arg (), MAXHOSTNAMELEN);
       break;
     }
+  }
 
   ACE_INET_Addr cld_addr (cld_port);
   ACE_INET_Addr sld_addr (sld_port, sld_host);

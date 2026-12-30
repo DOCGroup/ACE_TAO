@@ -19,19 +19,19 @@ ACE_URL_Locator_Request::~ACE_URL_Locator_Request ()
   delete [] this->buffer_;
 }
 
-ACE_INLINE const  int
+ACE_INLINE int
 ACE_URL_Locator_Request::how () const
 {
   return this-> how_;
 }
 
-ACE_INLINE const  int
+ACE_INLINE int
 ACE_URL_Locator_Request::how_many () const
 {
   return this->how_many_;
 }
 
-ACE_INLINE const u_int
+ACE_INLINE u_int
 ACE_URL_Locator_Request::opcode () const
 {
   return this->code_;
@@ -96,7 +96,7 @@ ACE_URL_Locator_Reply::~ACE_URL_Locator_Reply ()
   delete [] this->buffer_;
 }
 
-ACE_INLINE const size_t
+ACE_INLINE size_t
 ACE_URL_Locator_Reply::num_offers () const
 {
   return this->num_offers_;
@@ -114,13 +114,13 @@ ACE_URL_Locator_Reply::offers () const
   return this->offers_;
 }
 
-ACE_INLINE const u_int
+ACE_INLINE u_int
 ACE_URL_Locator_Reply::opcode () const
 {
   return this->code_;
 }
 
-ACE_INLINE const u_int
+ACE_INLINE u_int
 ACE_URL_Locator_Reply::status () const
 {
   return this->status_;

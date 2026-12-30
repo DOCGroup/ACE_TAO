@@ -32,7 +32,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Long const m = test->get ();
       assertTrue (m == (n + 1));
 
-      ACE_DEBUG ((LM_DEBUG, "All tests ran successfully.\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("All tests ran successfully.\n")));
 
       return 0;
     }

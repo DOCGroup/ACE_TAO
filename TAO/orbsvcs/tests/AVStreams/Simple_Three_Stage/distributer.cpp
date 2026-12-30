@@ -278,14 +278,14 @@ Distributer::receiver_streamctrl ()
   return this->receiver_streamctrl_;
 }
 
-int
+bool
 Distributer::done () const
 {
   return this->done_;
 }
 
 void
-Distributer::done (int done)
+Distributer::done (bool done)
 {
   this->done_ = done;
 }

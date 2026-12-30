@@ -29,9 +29,9 @@ CORBA::Long
 Simple_Server_i::test_method (CORBA::Boolean do_callback)
 {
   if (do_callback)
-    {
-      this->flag_ = 1;
-    }
+  {
+    this->flag_ = true;
+  }
 
   return 0;
 }
@@ -59,9 +59,9 @@ Simple_Server_i::call_client ()
           if (cur_connections > pre_call_connections)
             {
               ACE_ERROR ((LM_ERROR,
-                          "(%P|%t) TEST OUTPUT: expected to find %d "
+                          "(%P|%t) TEST OUTPUT: expected to find %B "
                           "connections in the transport cache, but found "
-                          "%d instead.  Aborting.\n",
+                          "%B instead.  Aborting.\n",
                           pre_call_connections,
                           cur_connections));
 
@@ -70,7 +70,7 @@ Simple_Server_i::call_client ()
         }
 
       this->callback_->shutdown ();
-      this->flag_ = 0;
+      this->flag_ = false;
 
       return 1;
     }

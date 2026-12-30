@@ -108,7 +108,7 @@ PMC_Usr::process ()
             {
               return;
             }
-          }
+        }
 
       for (np = prp->get_drwho_list ();
            np != nullptr;
@@ -123,7 +123,7 @@ PMC_Usr::process ()
             {
               return;
             }
-          }
+        }
     }
 }
 

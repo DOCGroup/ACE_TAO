@@ -23,7 +23,7 @@ int nthreads = 5;
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker (CORBA::ORB_ptr orb);
+  explicit Worker (CORBA::ORB_ptr orb);
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
@@ -34,7 +34,7 @@ public:
 
 private:
   // The orb
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 int
@@ -127,8 +127,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       worker.thr_mgr ()->wait ();
 
-      root_poa->destroy (true,  // ethernalize objects
-                         false); // wait for completion
+      root_poa->destroy (true, false); // wait for completion
 
       orb->destroy ();
 

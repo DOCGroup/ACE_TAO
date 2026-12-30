@@ -31,6 +31,7 @@ Peer_Handler<PEER_STREAM>::open (void *)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("please enter input..: ")));
 
   if (this->reactor ())
+    {
 
 #if defined (ACE_WIN32)
       // On Win32, the stdin HANDLE must be registered directly (and not
@@ -44,6 +45,7 @@ Peer_Handler<PEER_STREAM>::open (void *)
                                           this,
                                           ACE_Event_Handler::READ_MASK);
 #endif /* ACE_WIN32 */
+    }
   else
     {
       while (this->connected () != -1)
@@ -169,7 +171,7 @@ Peer_Handler<PEER_STREAM>::handle_close (ACE_HANDLE h,
                                      ACE_Reactor_Mask mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("closing down handle %H with mask %d\n"),
+              ACE_TEXT ("closing down handle %H with mask %Lu\n"),
               h,
               mask));
 
@@ -186,6 +188,7 @@ Peer_Handler<PEER_STREAM>::handle_close (ACE_HANDLE h,
       ACE_OS::rewind (stdin);
 
       if (this->reactor ())
+        {
 #if defined (ACE_WIN32)
           // On Win32, the std handle must be registered directly (and not
           // as a socket)
@@ -198,6 +201,7 @@ Peer_Handler<PEER_STREAM>::handle_close (ACE_HANDLE h,
                                                      this,
                                                      ACE_Event_Handler::READ_MASK);
 #endif /* ACE_WIN32 */
+        }
       else
         {
           delete this;

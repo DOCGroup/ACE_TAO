@@ -28,9 +28,8 @@ Supplier::parse_args (int argc, ACE_TCHAR *argv [])
         case '?':
         default:
           ACE_DEBUG ((LM_DEBUG,
-                      "Usage: %s "
-                      " -n <COS Event Service name>"
-                      "\n",
+                      ACE_TEXT ("Usage: %s ")
+                      ACE_TEXT (" -n <COS Event Service name>\n"),
                       argv[0]));
           return -1;
         }
@@ -118,7 +117,7 @@ Supplier::run ()
       this->connect ();
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P):sending %d events...\n",
+                  ACE_TEXT ("(%P):sending %d events...\n"),
                   this->event_count_));
 
       for (int count = this->event_count_;
@@ -129,7 +128,7 @@ Supplier::run ()
         }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P):Done!. exiting now..\n"));
+                  ACE_TEXT ("(%P):Done!. exiting now..\n")));
 
       this->close ();
     }

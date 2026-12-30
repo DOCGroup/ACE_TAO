@@ -48,7 +48,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class OrbThread : public ACE_Task_Base
 {
 public:
-  OrbThread (CORBA::ORB_ptr orb)
+  explicit OrbThread (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }

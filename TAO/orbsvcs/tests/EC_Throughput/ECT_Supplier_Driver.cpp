@@ -74,7 +74,7 @@ ECT_Supplier_Driver::run (int argc, ACE_TCHAR* argv[])
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Execution parameters:\n"
+                      ACE_TEXT ("Execution parameters:\n")
                       "  suppliers = <%d>\n"
                       "  burst count = <%d>\n"
                       "  burst size = <%d>\n"

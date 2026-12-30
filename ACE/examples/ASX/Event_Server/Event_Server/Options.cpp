@@ -8,7 +8,6 @@
 
 #include "Options.h"
 
-
 /* static */
 Options *Options::instance_ = nullptr;
 
@@ -35,8 +34,6 @@ Options::Options ()
     supplier_port_ (ACE_DEFAULT_SERVER_PORT + 1)
 {
 }
-
-Options::~Options () = default;
 
 void Options::print_results ()
 {
@@ -108,6 +105,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
   int c {};
 
   while ((c = get_opt ()) != EOF)
+  {
   //FUZZ: enable check_for_lack_ACE_OS
     switch (c)
       {
@@ -118,7 +116,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         this->consumer_port (ACE_OS::atoi (get_opt.opt_arg ()));
         break;
       case 'd':
-        this->debugging_ = 1;
+        this->debugging_ = true;
         break;
       case 'H':
         this->high_water_mark (ACE_OS::atoi (get_opt.opt_arg ()));
@@ -157,7 +155,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         this->thr_count (ACE_OS::atoi (get_opt.opt_arg ()));
         break;
       case 'v':
-        this->verbosity_ = 1;
+        this->verbosity_ = true;
         break;
       default:
         ACE_OS::fprintf (stderr, "%s\n"
@@ -178,26 +176,27 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         /* NOTREACHED */
         break;
       }
+  }
 
   if (this->verbose ())
-    {
-      ACE_OS::printf ("%8d = initial concurrency hint\n"
-                      ACE_SIZE_T_FORMAT_SPECIFIER_ASCII " = total iterations\n"
-                      ACE_SIZE_T_FORMAT_SPECIFIER_ASCII " = thread count\n"
-                      ACE_SIZE_T_FORMAT_SPECIFIER_ASCII " = low water mark\n"
-                      ACE_SIZE_T_FORMAT_SPECIFIER_ASCII " = high water mark\n"
-                      ACE_SIZE_T_FORMAT_SPECIFIER_ASCII " = message_size\n"
-                      ACE_SIZE_T_FORMAT_SPECIFIER_ASCII " = initial queue length\n"
-                      "%8d = THR_BOUND\n"
-                      "%8d = THR_NEW_LWP\n",
-                      ACE_Thread::getconcurrency (),
-                      this->iterations (),
-                      this->thr_count (),
-                      this->low_water_mark (),
-                      this->high_water_mark (),
-                      this->message_size (),
-                      this->initial_queue_length (),
-                      (this->t_flags () & THR_BOUND) != 0,
-                      (this->t_flags () & THR_NEW_LWP) != 0);
-    }
+  {
+    ACE_OS::printf ("%8d = initial concurrency hint\n"
+                    ACE_SIZE_T_FORMAT_SPECIFIER_ASCII " = total iterations\n"
+                    ACE_SIZE_T_FORMAT_SPECIFIER_ASCII " = thread count\n"
+                    ACE_SIZE_T_FORMAT_SPECIFIER_ASCII " = low water mark\n"
+                    ACE_SIZE_T_FORMAT_SPECIFIER_ASCII " = high water mark\n"
+                    ACE_SIZE_T_FORMAT_SPECIFIER_ASCII " = message_size\n"
+                    ACE_SIZE_T_FORMAT_SPECIFIER_ASCII " = initial queue length\n"
+                    "%8d = THR_BOUND\n"
+                    "%8d = THR_NEW_LWP\n",
+                    ACE_Thread::getconcurrency (),
+                    this->iterations (),
+                    this->thr_count (),
+                    this->low_water_mark (),
+                    this->high_water_mark (),
+                    this->message_size (),
+                    this->initial_queue_length (),
+                    (this->t_flags () & THR_BOUND) != 0,
+                    (this->t_flags () & THR_NEW_LWP) != 0);
+  }
 }

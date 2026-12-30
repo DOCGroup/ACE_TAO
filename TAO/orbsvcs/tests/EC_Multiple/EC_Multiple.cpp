@@ -94,7 +94,7 @@ print_priority_info (char const* const name)
     {
       // This thread's LWP is in the RT class.
       ACE_DEBUG ((LM_DEBUG,
-                  "RT class; priority: %d, quantum: %u msec\n",
+                  "RT class; priority: %d, quantum: %Lu msec\n",
                   sched_params.priority (),
                   sched_params.quantum ().msec ()));
     }
@@ -142,7 +142,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
       }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Execution parameters:\n"
+                  ACE_TEXT ("Execution parameters:\n")
                   "  lcl name = <%C>\n"
                   "  rmt name = <%C>\n"
                   "  scheduler type = <%d>\n"
@@ -465,8 +465,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
           CORBA::Object_var tmpobj =
             naming_context->resolve (rsch_name);
 
-          RtecScheduler::Scheduler_var remote_sch =
-            RtecScheduler::Scheduler::_narrow (tmpobj.in ());
+          RtecScheduler::Scheduler_var remote_sch = RtecScheduler::Scheduler::_narrow (tmpobj.in ());
 
           this->connect_ecg (local_ec.in (),
                              remote_ec.in (),
@@ -502,7 +501,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
       // Acquire the mutex for the ready mutex, blocking any supplier
       // that may start after this point.
       ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ready_mon, this->ready_mtx_, 1);
-      this->ready_ = 1;
+      this->ready_ = true;
       this->test_start_ = ACE_OS::gethrtime ();
       this->ready_cnd_.broadcast ();
       ready_mon.release ();
@@ -588,8 +587,7 @@ Test_ECG::get_ec (CosNaming::NamingContext_ptr naming_context,
   channel_name.length (1);
   channel_name[0].id = CORBA::string_dup (buf);
 
-  CORBA::Object_var ec_ptr =
-    naming_context->resolve (channel_name);
+  CORBA::Object_var ec_ptr = naming_context->resolve (channel_name);
   if (CORBA::is_nil (ec_ptr.in ()))
   {
     return RtecEventChannelAdmin::EventChannel::_nil ();
@@ -761,8 +759,7 @@ Test_ECG::connect_ecg (RtecEventChannelAdmin::EventChannel_ptr local_ec,
                        RtecEventChannelAdmin::EventChannel_ptr remote_ec,
                        RtecScheduler::Scheduler_ptr remote_sch)
 {
-  RtecScheduler::Scheduler_ptr local_sch =
-    ACE_Scheduler_Factory::server ();
+  RtecScheduler::Scheduler_ptr local_sch = ACE_Scheduler_Factory::server ();
 
   // ECG name.
   int const bufsize = 512;
@@ -1071,7 +1068,7 @@ Test_ECG::parse_args (int argc, ACE_TCHAR *argv [])
           break;
 
         case 'x':
-          this->short_circuit_ = 1;
+          this->short_circuit_ = true;
           break;
 
         case 'i':
@@ -1221,11 +1218,9 @@ Test_Supplier::open (char const* name,
   this->event_b_ = event_b;
   this->message_count_ = message_count;
 
-  RtecScheduler::Scheduler_ptr server =
-    ACE_Scheduler_Factory::server ();
+  RtecScheduler::Scheduler_ptr server = ACE_Scheduler_Factory::server ();
 
-  RtecScheduler::handle_t rt_info =
-    server->create (name);
+  RtecScheduler::handle_t rt_info = server->create (name);
 
   // The execution times are set to reasonable values, but
   // actually they are changed on the real execution, i.e. we
@@ -1318,16 +1313,13 @@ Test_Supplier::activate (char const* name,
 
   // Also connect our consumer for timeout events from the EC.
   int interval = rate / 10;
-  ACE_Time_Value tv_timeout (interval / ACE_ONE_SECOND_IN_USECS,
-                             interval % ACE_ONE_SECOND_IN_USECS);
+  ACE_Time_Value tv_timeout (interval / ACE_ONE_SECOND_IN_USECS, interval % ACE_ONE_SECOND_IN_USECS);
   TimeBase::TimeT timeout;
   ORBSVCS_Time::Time_Value_to_TimeT (timeout, tv_timeout);
 
   ACE_ConsumerQOS_Factory consumer_qos;
   consumer_qos.start_disjunction_group ();
-  consumer_qos.insert_time (ACE_ES_EVENT_INTERVAL_TIMEOUT,
-                            timeout,
-                            rt_info);
+  consumer_qos.insert_time (ACE_ES_EVENT_INTERVAL_TIMEOUT, timeout, rt_info);
 
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->for_consumers ();
@@ -1335,12 +1327,9 @@ Test_Supplier::activate (char const* name,
   this->supplier_proxy_ =
     consumer_admin->obtain_push_supplier ();
 
-  RtecEventComm::PushConsumer_var cref =
-    this->consumer_._this ();
+  RtecEventComm::PushConsumer_var cref = this->consumer_._this ();
 
-  this->supplier_proxy_->connect_push_consumer (
-       cref.in (),
-       consumer_qos.get_ConsumerQOS ());
+  this->supplier_proxy_->connect_push_consumer (cref.in (), consumer_qos.get_ConsumerQOS ());
 }
 
 void

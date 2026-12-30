@@ -85,7 +85,7 @@ RTP_Packet::RTP_Packet(char* buffer, int length)
       (this->pt() == RTP_PT_L16_STEREO) ||
       (this->pt() == RTP_PT_L16_MONO))
     {
-      for (int i {}; i < payload_size_; i+=2)
+      for (int i {}; i < payload_size_; i += 2)
         {
           *(ACE_UINT16*)&this->host_byte_order_payload_[i] = ntohs(*(ACE_UINT16*)&this->packet_[index]);
           index+=2;
@@ -122,9 +122,9 @@ RTP_Packet::RTP_Packet(unsigned char padding,
   }
 
   if (csrc_count > 15)
-    {
-      csrc_count = 15; // Only 15 contributing sources can be specified.
-    }
+  {
+    csrc_count = 15; // Only 15 contributing sources can be specified.
+  }
 
   if (csrc_list != nullptr)
     for (unsigned char i {}; i<csrc_count; i++)
@@ -167,7 +167,7 @@ RTP_Packet::RTP_Packet(unsigned char padding,
       (this->pt() == RTP_PT_L16_STEREO) ||
       (this->pt() == RTP_PT_L16_MONO))
     {
-      for (int i {}; i<this->payload_size_; i+=2)
+      for (int i {}; i < this->payload_size_; i += 2)
         {
           *(ACE_UINT16*)&this->packet_[index] = htons(*(ACE_UINT16*)&data[i]);
           index+=2;
@@ -265,7 +265,7 @@ RTP_Packet::get_frame_info (TAO_AV_frame_info *frame_info)
   frame_info->format = static_cast<CORBA::Octet> (this->pt());
 }
 
-int
+bool
 RTP_Packet::is_valid ()
 {
   // taken from RFC 1889 - Appendix A.1
@@ -273,13 +273,13 @@ RTP_Packet::is_valid ()
   // make sure the RTP version is correct
   if (this->ver() != RTP_VERSION)
     {
-      return 0;
+      return false;
     }
 
   // make sure the payload type is not SR or RR
   if ((this->pt() == RTCP_PT_SR) || (this->pt() == RTCP_PT_RR))
     {
-      return 0;
+      return false;
     }
 
   // if the p bit is set, the last octet of the packet must contain a valid
@@ -288,14 +288,14 @@ RTP_Packet::is_valid ()
   if (this->pad() != 0)
     if ((unsigned int)this->packet_[this->packet_size_] >=
         (this->packet_size_ - (12 + this->cc() + this->extension_bytes_)))
-      return 0;
+      return false;
 
   // If there is an extension, it is ignored (taken care of in constructor)
 
   // The length of the packet must be consistent with CC and payload type (if
   // payloads have a known length)
 
-  return 1;
+  return true;
 }
 
 void
@@ -344,7 +344,7 @@ TAO_AV_RTP_Object::handle_input ()
     {
       if ((errno == EADDRNOTAVAIL) || (errno == ECONNRESET))
         {
-          this->connection_gone_ = 1;
+          this->connection_gone_ = true;
           return -1;
         }
       else
@@ -625,7 +625,7 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
   iovec send_iov[ACE_IOV_MAX];
   send_iov [0].iov_base = data_ptr;
   send_iov [0].iov_len  = data_length;
-  for (int i=1;i<iovcnt; ++i)
+  for (int i = 1; i < iovcnt; ++i)
     {
       send_iov[i] = iov[i];
     }

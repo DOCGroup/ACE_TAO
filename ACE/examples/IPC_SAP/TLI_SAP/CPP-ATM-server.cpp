@@ -26,8 +26,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       case '?':
       case 'h':
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Usage: %s [-s selector]\n", argv[0]),
-                          1);
+                             "Usage: %s [-s selector]\n", argv[0]),
+                            1);
       } // switch
     } // while getopt
 
@@ -88,14 +88,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (int r_bytes;
            (r_bytes = new_stream.recv (buf, sizeof buf, 0)) > 0; )
-        if (ACE_OS::write (ACE_STDOUT,
-                           buf,
-                           r_bytes) != r_bytes)
-          {
-            ACE_ERROR ((LM_ERROR,
-                        "%p\n",
-                        "ACE::send_n"));
-          }
+        {
+          if (ACE_OS::write (ACE_STDOUT, buf, r_bytes) != r_bytes)
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "%p\n",
+                          "ACE::send_n"));
+            }
+        }
 
       // Close new endpoint (listening endpoint stays open).
       if (new_stream.close () == -1)

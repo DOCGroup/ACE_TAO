@@ -457,8 +457,8 @@ TAO_DynStruct_i::from_any (CORBA::Any const& any)
           TAO_InputCDR unk_in (in);
           TAO::Unknown_IDL_Type *unk = nullptr;
           ACE_NEW (unk,
-                   TAO::Unknown_IDL_Type (field_tc.in (),
-                                          unk_in));
+               TAO::Unknown_IDL_Type (field_tc.in (),
+                                      unk_in));
           field_any.replace (unk);
 
           this->da_members_[i]->destroy ();

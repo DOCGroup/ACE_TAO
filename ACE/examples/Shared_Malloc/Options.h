@@ -24,18 +24,18 @@ public:
   // Parse the arguments.
 
   // = Accessor methods.
-  char const *program_name ();
-  char const *slave_name ();
-  int debug ();
-  int exec_slave ();
-  size_t iteration_count ();
-  int use_sbrk ();
-  int use_shmem ();
-  size_t max_msg_size ();
-  size_t spawn_count ();
-  int spawn_threads ();
-  int use_mmap ();
-  int child ();
+  char const *program_name () const;
+  char const *slave_name () const;
+  bool debug () const;
+  bool exec_slave () const;
+  size_t iteration_count () const;
+  bool use_sbrk () const;
+  bool use_shmem () const;
+  size_t max_msg_size () const;
+  size_t spawn_count () const;
+  bool spawn_threads () const;
+  bool use_mmap () const;
+  bool child () const;
 
 private:
   Options ();

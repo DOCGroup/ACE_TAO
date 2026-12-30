@@ -41,8 +41,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Thread_Manager *thr_mgr = ACE_Thread_Manager::instance ();
 
   int const grp_id = thr_mgr->spawn_n (n_threads, worker,
-                                       reinterpret_cast<void *> (n_iterations),
-                                       THR_NEW_LWP | THR_DETACHED);
+                                 reinterpret_cast<void *> (n_iterations),
+                                 THR_NEW_LWP | THR_DETACHED);
 
   // Wait for 2 seconds and then suspend every thread in the group.
   ACE_OS::sleep (2);

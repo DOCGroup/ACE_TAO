@@ -9,6 +9,7 @@
 #define TAO_STORABLE_BASE_H
 
 #include "tao/TAO_Export.h"
+#include <string>
 #include "tao/orbconf.h"
 #include "tao/CDR.h"
 
@@ -83,7 +84,7 @@ namespace TAO
 
     bool fail () const;
 
-    static ACE_CString state_as_string (Storable_State state);
+    static std::string state_as_string (Storable_State state);
 
     virtual void rewind () = 0;
 
@@ -93,8 +94,8 @@ namespace TAO
     /// Returns 0 on success, otherwise EOF
     virtual int sync () = 0;
 
-    virtual Storable_Base& operator << (ACE_CString const&) = 0;
-    virtual Storable_Base& operator >> (ACE_CString&) = 0;
+    virtual Storable_Base& operator << (std::string const &) = 0;
+    virtual Storable_Base& operator >> (std::string &) = 0;
     virtual Storable_Base& operator << (ACE_UINT32 ) = 0;
     virtual Storable_Base& operator >> (ACE_UINT32 &) = 0;
     virtual Storable_Base& operator << (ACE_UINT64 ) = 0;
@@ -131,13 +132,13 @@ namespace TAO
   {
   public:
     Storable_Exception () = delete;
-    Storable_Exception (ACE_CString const & file_name);
+    Storable_Exception (std::string const &file_name);
     virtual ~Storable_Exception ();
 
-    ACE_CString const & get_file_name () const;
+    std::string const & get_file_name () const;
 
   private:
-    ACE_CString file_name_;
+    std::string file_name_;
   };
 
   /// Exception thrown when an error is encountered
@@ -146,8 +147,7 @@ namespace TAO
   {
   public:
     Storable_Read_Exception () = delete;
-    Storable_Read_Exception (Storable_Base::Storable_State state,
-                             ACE_CString const & file_name);
+    Storable_Read_Exception (Storable_Base::Storable_State state, std::string const &file_name);
 
     Storable_Base::Storable_State get_state () const;
 
@@ -161,8 +161,7 @@ namespace TAO
   {
   public:
     Storable_Write_Exception () = delete;
-    Storable_Write_Exception (Storable_Base::Storable_State state,
-                              ACE_CString const & file_name);
+    Storable_Write_Exception (Storable_Base::Storable_State state, std::string const &file_name);
 
     Storable_Base::Storable_State get_state () const;
 
