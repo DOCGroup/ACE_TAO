@@ -10,7 +10,7 @@ Consumer::Consumer ()
 int
 Consumer::parse_args (int argc, ACE_TCHAR *argv [])
 {
- ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("n:c:"));
+  ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("n:c:"));
   int opt {};
 
   while ((opt = get_opt ()) != EOF)
@@ -28,10 +28,9 @@ Consumer::parse_args (int argc, ACE_TCHAR *argv [])
         case '?':
         default:
           ACE_DEBUG ((LM_DEBUG,
-                      "Usage: %s "
-                      " -n <COS Event Service name>"
-                      " -c event_count"
-                      "\n",
+                      ACE_TEXT ("Usage: %s ")
+                      ACE_TEXT (" -n <COS Event Service name>")
+                      ACE_TEXT (" -c event_count\n"),
                       argv[0]));
           return -1;
         }
@@ -91,11 +90,11 @@ void
 Consumer::push (CORBA::Any const &)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%P):%s\n",
-              " - In Consumer::push"));
+              ACE_TEXT ("(%P):%s\n"),
+              ACE_TEXT (" - In Consumer::push")));
 
   ACE_DEBUG ((LM_DEBUG,
-              "Event count = %d\n",
+              ACE_TEXT ("Event count = %d\n"),
               this->event_count_));
 
   this->event_count_ = this->event_count_ - 1;
@@ -104,8 +103,8 @@ Consumer::push (CORBA::Any const &)
   if (this->event_count_ == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P):%s\n",
-                  "exiting the consumer."));
+                  ACE_TEXT ("(%P):%s\n"),
+                  ACE_TEXT ("exiting the consumer.")));
 
       this->close ();
 
@@ -159,7 +158,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   }
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P): %s\n", "Started the consumer.."));
+              ACE_TEXT ("(%P): %s\n"), ACE_TEXT ("Started the consumer..")));
 
   cons.runORB ();
 

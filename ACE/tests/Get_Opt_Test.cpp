@@ -142,7 +142,7 @@ parse_args (int test_number,
             ACE_ERROR_RETURN ((LM_ERROR, "  Long option doesn't exist.\n"), 1);
           }
 
-          ACE_DEBUG ((LM_INFO, "   Found long option \"%s\" %s %s\n",
+          ACE_DEBUG ((LM_INFO, ACE_TEXT ("   Found long option \"%s\" %s %s\n"),
                       get_opt.long_option (),
                       get_opt.opt_arg () ? ACE_TEXT ("with argument:")
                                          : ACE_TEXT (""),
@@ -171,7 +171,7 @@ parse_args (int test_number,
         case 'l':
           // This short options was set automatically added to optstring.
           ACE_DEBUG ((LM_INFO,
-                      "   Found option '%s' with optional argument \"%s\"\n",
+                      ACE_TEXT ("   Found option '%s' with optional argument \"%s\"\n"),
                       get_opt.last_option (),
                       get_opt.opt_arg () ? get_opt.opt_arg ()
                                          : ACE_TEXT ("default")));
@@ -186,7 +186,7 @@ parse_args (int test_number,
         case -10:
           // we found the short option that isn't alpha numeric.
           ACE_DEBUG ((LM_INFO,
-                      "   Found option '%s' with optional argument \"%s\"\n",
+                      ACE_TEXT ("   Found option '%s' with optional argument \"%s\"\n"),
                       get_opt.last_option (),
                       get_opt.opt_arg () ? get_opt.opt_arg ()
                                          : ACE_TEXT ("default")));
@@ -225,8 +225,8 @@ parse_args (int test_number,
 
   // Now print them all so we can examine the permuted cmd line.
   for (index = 0; index < args.argc (); ++index)
-    ACE_DEBUG ((LM_INFO, "   argv[%u] \"%s\"\n",
-                index, args.argv ()[index]));
+    ACE_DEBUG ((LM_INFO, "   argv[%d] \"%s\"\n",
+                  index, args.argv ()[index]));
   return 0;
 }
 

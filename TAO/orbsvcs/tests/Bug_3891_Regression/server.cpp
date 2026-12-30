@@ -25,7 +25,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (CORBA::is_nil (root_poa.in ()))
         {
-          ACE_ERROR_RETURN ((LM_ERROR, " (%P|%t) Panic: nil RootPOA\n"), 1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT (" (%P|%t) Panic: nil RootPOA\n")), 1);
         }
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
@@ -60,7 +60,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (!obj->_stubobj ()->type_id.in () ||
           std::strcmp (obj->_stubobj ()->type_id.in (), hello_impl->_repository_id ()))
         {
-          ACE_ERROR_RETURN ((LM_ERROR, "ERROR: type_id is incorrect\n"), 1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ERROR: type_id is incorrect\n")), 1);
         }
 
       root_poa->destroy (true, true);

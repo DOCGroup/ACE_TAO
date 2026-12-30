@@ -147,7 +147,7 @@ public:
   void wait ();
 
   /// Does @a mprofile belong to us?
-  int is_collocated (TAO_MProfile const &mprofile);
+  bool is_collocated (TAO_MProfile const &mprofile);
 
   /// Create the static threads - only called once.
   int create_static_threads ();
@@ -300,7 +300,7 @@ public:
   void shutting_down ();
 
   /// Does @a mprofile belong to us?
-  int is_collocated (TAO_MProfile const &mprofile);
+  bool is_collocated (TAO_MProfile const &mprofile);
 
   /// Create the static threads - only called once.
   int create_static_threads ();
@@ -319,7 +319,7 @@ public:
   CORBA::ULong max_buffered_requests () const;
   CORBA::ULong max_request_buffer_size () const;
 
-  TAO_Thread_Lane **lanes ();
+  TAO_Thread_Lane **lanes () const;
   CORBA::ULong number_of_lanes () const;
   /// @}
 
@@ -365,7 +365,7 @@ public:
   void wait ();
 
   /// Does @a mprofile belong to us?
-  int is_collocated (TAO_MProfile const &mprofile);
+  bool is_collocated (TAO_MProfile const &mprofile);
 
   /// Create a threadpool without lanes.
   RTCORBA::ThreadpoolId

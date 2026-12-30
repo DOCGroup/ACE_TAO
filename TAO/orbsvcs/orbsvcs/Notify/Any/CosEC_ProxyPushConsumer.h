@@ -49,7 +49,7 @@ public:
 protected:
   ///= CosNotifyChannelAdmin::ProxyPushConsumer methods
 
-  void push (CORBA::Any const & data) override;
+  void push (CORBA::Any const &data) override;
 
   void connect_push_supplier (CosEventComm::PushSupplier_ptr push_supplier) override;
 

@@ -63,8 +63,8 @@ public:
   ACE_Future<char const*> name ();
   void end ();
 
-  u_long work_i (u_long, int);
-  char const *name_i ();
+  u_long work_i (u_long, int) const;
+  char const *name_i () const;
 
 private:
   char *name_;
@@ -246,8 +246,7 @@ Scheduler::end ()
 
 // Here's where the Work takes place.
 u_long
-Scheduler::work_i (u_long param,
-                   int count)
+Scheduler::work_i (u_long param, int count) const
 {
   ACE_UNUSED_ARG (count);
 
@@ -255,7 +254,7 @@ Scheduler::work_i (u_long param,
 }
 
 char const *
-Scheduler::name_i ()
+Scheduler::name_i () const
 {
   char *the_name;
 
@@ -269,8 +268,10 @@ ACE_Future<char const *>
 Scheduler::name ()
 {
   if (this->scheduler_)
-    // Delegate to the Scheduler.
-    return this->scheduler_->name ();
+    {
+      // Delegate to the Scheduler.
+      return this->scheduler_->name ();
+    }
   else
     {
       ACE_Future<char const*> new_future;

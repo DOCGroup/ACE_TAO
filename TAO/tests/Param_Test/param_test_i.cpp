@@ -122,10 +122,12 @@ Param_Test_i::test_unbounded_wstring (CORBA::WChar const *ws1,
   CORBA::ULong const len = ACE_OS::wslen (ws2);
   CORBA::WChar *tmp = CORBA::wstring_alloc (2*len);
   for (CORBA::ULong i {}; i < 2; ++i)
-    for (CORBA::ULong j {}; j < len; ++j)
-      {
-        tmp[j + i*len] = ws2[j];
-      }
+    {
+      for (CORBA::ULong j {}; j < len; ++j)
+        {
+          tmp[j + i*len] = ws2[j];
+        }
+    }
   tmp[2*len] = 0;
   CORBA::wstring_free (ws2);
   ws2 = tmp;
@@ -145,10 +147,12 @@ Param_Test_i::test_bounded_wstring (CORBA::WChar const *ws1,
   CORBA::ULong const len = ACE_OS::wslen (ws2);
   CORBA::WChar *tmp = CORBA::wstring_alloc (2*len);
   for (CORBA::ULong i {}; i < 2; ++i)
-    for (CORBA::ULong j {}; j < len; ++j)
-      {
-        tmp[j + i*len] = ws2[j];
-      }
+    {
+      for (CORBA::ULong j {}; j < len; ++j)
+        {
+          tmp[j + i*len] = ws2[j];
+        }
+    }
   tmp[2*len] = 0;
   CORBA::wstring_free (ws2);
   ws2 = tmp;
@@ -249,7 +253,7 @@ Param_Test_i::test_strseq (CORBA::StringSeq const &s1,
       for (CORBA::ULong i {}; (i < s2.length ()); ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Element #%d\n"
+                      "Element #%u\n"
                       "in : %C\n",
                       i,
                       (s2[i]? (char const *)s2[i]:"<nul>")));
@@ -440,8 +444,8 @@ Param_Test_i::test_coffe_mix (Param_Test::Coffee_Mix const & s1,
 
 #if 0
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %u\n"
+              "length = %u\n",
               s1.maximum (),
               s1.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
@@ -451,11 +455,11 @@ Param_Test_i::test_coffe_mix (Param_Test::Coffee_Mix const & s1,
       if (CORBA::is_nil (c))
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Element #%d is nil\n", i));
+                      "Element #%u is nil\n", i));
           continue;
         }
       ACE_DEBUG ((LM_DEBUG,
-                  "Element #%d\n"
+                  "Element #%u\n"
                   "\ttype = <%s>\n",
                   i,
                   c->_interface_repository_id ()));
@@ -480,8 +484,8 @@ Param_Test_i::test_bounded_coffe_mix (Param_Test::Bounded_Coffee_Mix const & s1,
 
 #if 0
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %u\n"
+              "length = %u\n",
               s1.maximum (),
               s1.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
@@ -491,11 +495,11 @@ Param_Test_i::test_bounded_coffe_mix (Param_Test::Bounded_Coffee_Mix const & s1,
       if (CORBA::is_nil (c))
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Element #%d is nil\n", i));
+                      "Element #%u is nil\n", i));
           continue;
         }
       ACE_DEBUG ((LM_DEBUG,
-                  "Element #%d\n"
+                  "Element #%u\n"
                   "\ttype = <%s>\n",
                   i,
                   c->_interface_repository_id ()));

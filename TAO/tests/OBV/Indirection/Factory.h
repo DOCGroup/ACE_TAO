@@ -7,30 +7,30 @@ class NodeFactory : public CORBA::ValueFactoryBase
  public:
   NodeFactory& operator= (NodeFactory const&) = delete;
   NodeFactory& operator= (NodeFactory&&) = delete;
+
   static void register_new_factory (CORBA::ORB& orb);
   CORBA::ValueBase *create_for_unmarshal () override;
 };
-
 
 class BoxedValueFactory : public CORBA::ValueFactoryBase
 {
  public:
   BoxedValueFactory& operator= (BoxedValueFactory const&) = delete;
   BoxedValueFactory& operator= (BoxedValueFactory&&) = delete;
+
   static void register_new_factory (CORBA::ORB& orb);
   CORBA::ValueBase *create_for_unmarshal () override;
 };
-
 
 class BaseValueFactory : public CORBA::ValueFactoryBase
 {
  public:
   BaseValueFactory& operator= (BaseValueFactory const&) = delete;
   BaseValueFactory& operator= (BaseValueFactory&&) = delete;
+
   static void register_new_factory (CORBA::ORB& orb);
   CORBA::ValueBase *create_for_unmarshal () override;
 };
-
 
 class TValueFactory : public CORBA::ValueFactoryBase
 {

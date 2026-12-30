@@ -53,9 +53,9 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   PortableServer::POAManager_var const mgr = poa->the_POAManager ();
 
   mgr->activate ();
-  PortableServer::ObjectId_var objectId = poa->activate_object (servant);
+  PortableServer::ObjectId_var const object_id = poa->activate_object (servant);
 
-  CORBA::Object_var const supplier_obj = poa->id_to_reference (objectId.in ());
+  CORBA::Object_var const supplier_obj = poa->id_to_reference (object_id.in ());
 
   CosNotifyComm::StructuredPushSupplier_var const supplier =
     CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
@@ -66,20 +66,16 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   consumer_proxy_->connect_structured_push_supplier (supplier.in ());
 }
 
-
-Messenger_i::~Messenger_i () = default;
-
 CORBA::Boolean Messenger_i::send_message (
     char const *user_name,
     char const *subject,
     char *& message)
 {
   ACE_OS::printf("Message from: %s\nSubject:      %s\nMessage:      %s\n",
-                 user_name, subject, message);
+               user_name, subject, message);
   //cout << "Message from: " << user_name << endl;
   //cout << "Subject:      " << subject << endl;
   //cout << "Message:      " << message << endl;
-
 
   // Event Definition
   CosNotification::StructuredEvent event;

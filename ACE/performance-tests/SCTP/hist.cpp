@@ -237,8 +237,7 @@ void report_to(FILE *strm, hist_t *hist) {
   if (hist->num_outer)
   {
     ACE_OS::fprintf(strm, "outliers:\n");
-    for(i = 0; i < hist->num_outer; i++) ACE_OS::fprintf(strm, "\t%12.3f\n",
-                                                         hist->outer[i]);
+    for(i = 0; i < hist->num_outer; i++) ACE_OS::fprintf(strm, "\t%12.3f\n", hist->outer[i]);
   }
   ACE_OS::fprintf(strm, "\n\n");
 }
@@ -306,7 +305,7 @@ void add_histogram(HIST dest, HIST source) {
       }
    }
 
-   for(i=0;i<source->num_outer;++i)
+   for (i = 0; i < source->num_outer; ++i)
       record(source->outer[i],dest);
 
    set_min(dest, get_min(source));

@@ -120,8 +120,7 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
   // created handle. This is because the newly created handle will
   // inherit the properties of the listen handle, including its event
   // associations.
-  int reset_new_handle =
-    ACE_Reactor::instance ()->uses_event_associations ();
+  bool const reset_new_handle = ACE_Reactor::instance ()->uses_event_associations ();
 
   if (this->accept (this->new_remote_stream, // stream
                     nullptr, // remote address
@@ -146,7 +145,7 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
     }
 
   ACE_DEBUG ((LM_INFO,
-              "accepted from host %s at port %d\n",
+              "accepted from host %C at port %d\n",
               sa.get_host_name (),
               sa.get_port_number ()));
 

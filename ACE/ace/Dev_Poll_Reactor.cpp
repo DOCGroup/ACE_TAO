@@ -249,7 +249,9 @@ ACE_Dev_Poll_Reactor_Notify::read_notify_pipe (ACE_HANDLE handle,
                                                           next);
 
       if (result <= 0)   // Nothing dequeued or error
-        return result;
+        {
+          return result;
+        }
 
       // If it's just a wake-up, toss it and see if there's anything else.
       if (buffer.eh_ != nullptr)
@@ -262,9 +264,11 @@ ACE_Dev_Poll_Reactor_Notify::read_notify_pipe (ACE_HANDLE handle,
   // in case the notification limit stops dequeuing notifies before
   // emptying the queue.
   if (more_messages_queued)
-    (void) ACE::send (this->notification_pipe_.write_handle (),
-                      &next,
-                      1); /* one byte is enough */
+    {
+      (void) ACE::send (this->notification_pipe_.write_handle (),
+                        &next,
+                        1); /* one byte is enough */
+    }
   return 1;
 #else
   to_read = sizeof buffer;
@@ -359,7 +363,7 @@ ACE_Dev_Poll_Reactor_Notify::dispatch_notify (ACE_Notification_Buffer &buffer)
         default:
           // Should we bail out if we get an invalid mask?
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("dispatch_notify invalid mask = %d\n"),
+                      ACE_TEXT ("dispatch_notify invalid mask = %Lu\n"),
                       buffer.mask_));
         }
       if (result == -1)
@@ -834,11 +838,15 @@ ACE_Dev_Poll_Reactor::open (size_t size,
     }
 
   if (result != -1)
-    // We're all set to go.
-    this->initialized_ = true;
+    {
+      // We're all set to go.
+      this->initialized_ = true;
+    }
   else
-    // This will close down all the allocated resources properly.
-    (void) this->close ();
+    {
+      // This will close down all the allocated resources properly.
+      (void) this->close ();
+    }
 
   return result;
 }
@@ -997,8 +1005,10 @@ ACE_Dev_Poll_Reactor::work_pending_i (ACE_Time_Value * max_wait_time)
 #else
   if (this->start_pfds_ != this->end_pfds_)
 #endif /* ACE_HAS_EVENT_POLL */
-    return 1;  // We still have work_pending (). Do not poll for
-               // additional events.
+    {
+      return 1;  // We still have work_pending (). Do not poll for
+                 // additional events.
+    }
 
   ACE_Time_Value timer_buf (0);
   ACE_Time_Value *this_timeout =
@@ -1262,7 +1272,7 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
       Event_Tuple *info {};
       ACE_Reactor_Mask disp_mask {};
       ACE_Event_Handler *eh {};
-      int (ACE_Event_Handler::*callback)(ACE_HANDLE) = nullptr;
+      int (ACE_Event_Handler::*callback)(ACE_HANDLE) {};
 #ifndef ACE_HAS_DEV_POLL
       bool reactor_resumes_eh = false;
 #endif /* !ACE_HAS_DEV_POLL */
@@ -1270,7 +1280,9 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
         ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, grd, this->repo_lock_, -1);
         info = this->handler_rep_.find (handle);
         if (info == nullptr)   // No registered handler any longer
-          return 0;
+          {
+            return 0;
+          }
 
         // It is possible another thread has changed (and possibly re-armed)
         // this handle mask before current thread obtained the repo lock.
@@ -1539,12 +1551,12 @@ ACE_Dev_Poll_Reactor::register_handler_i (ACE_HANDLE handle,
 
       Event_Tuple *info = this->handler_rep_.find (handle);
 
-     struct epoll_event epev;
-     std::memset (&epev, 0, sizeof (epev));
-     static constexpr int op = EPOLL_CTL_ADD;
+      struct epoll_event epev;
+      std::memset (&epev, 0, sizeof (epev));
+      static constexpr int op = EPOLL_CTL_ADD;
 
-     epev.data.fd = handle;
-     epev.events  = this->reactor_mask_to_poll_event (mask);
+      epev.data.fd = handle;
+      epev.events  = this->reactor_mask_to_poll_event (mask);
       // All but the notify handler get registered with oneshot to facilitate
       // auto suspend before the upcall. See dispatch_io_event for more
       // information.
@@ -1628,10 +1640,12 @@ ACE_Dev_Poll_Reactor::register_handler (ACE_Handle_Set const &handle_set,
   for (ACE_HANDLE h = handle_iter ();
        h != ACE_INVALID_HANDLE;
        h = handle_iter ())
-    if (this->register_handler_i (h, event_handler, mask) == -1)
-      {
-        return -1;
-      }
+    {
+      if (this->register_handler_i (h, event_handler, mask) == -1)
+        {
+          return -1;
+        }
+    }
 
   return 0;
 }
@@ -1664,13 +1678,15 @@ ACE_Dev_Poll_Reactor::register_handler (ACE_Sig_Set const &sigset,
 #if (ACE_NSIG > 0)
 
   for (int s = 1; s < ACE_NSIG; ++s)
-    if ((sigset.is_member (s) == 1)
-        && this->signal_handler_->register_handler (s,
-                                                    new_sh,
-                                                    new_disp) == -1)
-      {
-        result = -1;
-      }
+    {
+      if ((sigset.is_member (s) == 1)
+          && this->signal_handler_->register_handler (s,
+                                                      new_sh,
+                                                      new_disp) == -1)
+        {
+          result = -1;
+        }
+    }
 
 #else  /* ACE_NSIG <= 0 */
 
@@ -1719,7 +1735,9 @@ ACE_Dev_Poll_Reactor::remove_handler_i (ACE_HANDLE handle,
   bool handle_reg_changed = true;
   Event_Tuple *info = this->handler_rep_.find (handle);
   if (info == nullptr && eh == nullptr)  // Nothing to work with
-    return -1;
+    {
+      return -1;
+    }
   if (info != nullptr && (eh == nullptr || info->event_handler == eh))
     {
       if (this->mask_ops_i (handle, mask, ACE_Reactor::CLR_MASK) == -1)
@@ -1797,11 +1815,13 @@ ACE_Dev_Poll_Reactor::remove_handler (ACE_Sig_Set const &sigset)
 #if (ACE_NSIG > 0)
 
   for (int s = 1; s < ACE_NSIG; ++s)
-    if ((sigset.is_member (s) == 1)
-        && this->signal_handler_->remove_handler (s) == -1)
-      {
-        result = -1;
-      }
+    {
+      if ((sigset.is_member (s) == 1)
+          && this->signal_handler_->remove_handler (s) == -1)
+        {
+          result = -1;
+        }
+    }
 
 #else  /* ACE_NSIG <= 0 */
 
@@ -1851,10 +1871,12 @@ ACE_Dev_Poll_Reactor::suspend_handler (ACE_Handle_Set const &handles)
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, grd, this->repo_lock_, -1));
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
-    if (this->suspend_handler_i (h) == -1)
-      {
-        return -1;
-      }
+    {
+      if (this->suspend_handler_i (h) == -1)
+        {
+          return -1;
+        }
+    }
 
   return 0;
 }
@@ -1974,10 +1996,12 @@ ACE_Dev_Poll_Reactor::resume_handler (ACE_Handle_Set const &handles)
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, grd, this->repo_lock_, -1));
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
-    if (this->resume_handler_i (h) == -1)
-      {
-        return -1;
-      }
+    {
+      if (this->resume_handler_i (h) == -1)
+        {
+          return -1;
+        }
+    }
 
   return 0;
 }
@@ -2299,7 +2323,9 @@ ACE_Dev_Poll_Reactor::handler (int signum,
       return -1;
     }
   else if (eh != nullptr)
-    *eh = handler;
+    {
+      *eh = handler;
+    }
 
   return 0;
 }
@@ -2580,7 +2606,7 @@ ACE_Dev_Poll_Reactor::dump () const
               ACE_TEXT ("initialized_ = %d"),
               this->initialized_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("poll_fd_ = %H"), this->poll_fd_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("size_ = %u"), this->handler_rep_.size ()));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("size_ = %B"), this->handler_rep_.size ()));
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("deactivated_ = %d"),
               this->deactivated_));
@@ -2596,9 +2622,9 @@ ACE_Dev_Poll_Reactor::reactor_mask_to_poll_event (ACE_Reactor_Mask mask)
   if (mask == ACE_Event_Handler::NULL_MASK)
     // No event.  Remove from interest set.
 #if defined (ACE_HAS_EVENT_POLL)
-    return EPOLL_CTL_DEL;
+      return EPOLL_CTL_DEL;
 #else
-    return POLLREMOVE;
+      return POLLREMOVE;
 #endif /* ACE_HAS_EVENT_POLL */
 
   short events {};

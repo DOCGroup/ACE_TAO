@@ -108,10 +108,12 @@ TAO_Optimized_Connection_Endpoint_Selector::select_endpoint
                   // thread-safe way to coerse stub to this profile.
                   stub->reset_profiles ();
                   while (stub->profile_in_use () != p)
-                    if (stub->next_profile_retry () == 0)
-                      {
-                        break;
-                      }
+                    {
+                      if (stub->next_profile_retry () == 0)
+                        {
+                          break;
+                        }
+                    }
                 }
               return;
             }

@@ -70,18 +70,18 @@ public:
 
   /// Flag which notes whether the consumer has got registered with the
   /// Notifier-server.
-  int registered_;
+  bool registered_ {};
 
   /// Flag which notes whether the consumer has got unregistered from
   /// the Notifier-server.
-  int unregistered_;
+  bool unregistered_ {};
 
 private:
   /// Our orb.
   CORBA::ORB_var orb_ {};
 
   /// Function to read the server IOR from a file.
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Parse the command line arguments.  Returns 0 on success, -1 on
   /// error.
@@ -101,7 +101,7 @@ private:
   ACE_TCHAR *ior_;
 
   /// Flag for server shutdown.
-  int shutdown_;
+  bool shutdown_ {};
 
   /// An instance of the name client used for resolving the factory
   /// objects.

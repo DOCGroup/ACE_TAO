@@ -26,7 +26,7 @@ Server_Task::svc ()
 
       if (CORBA::is_nil (poa_object.in ()))
         {
-          ACE_ERROR_RETURN ((LM_ERROR, " (%P|%t) Unable to initialize the POA.\n"), 1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")), 1);
         }
 
       PortableServer::POA_var root_poa =
@@ -58,7 +58,7 @@ Server_Task::svc ()
         if (output_file)
           {
             ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-            ACE_DEBUG ((LM_ERROR, "(%P): Server's IOR was written to file: %s.\n", output_));
+            ACE_DEBUG ((LM_ERROR, ACE_TEXT ("(%P): Server's IOR was written to file: %s.\n"), output_));
           }
       }
 
@@ -67,7 +67,7 @@ Server_Task::svc ()
 
       this->sorb_->run ();
 
-      ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("event loop finished\n")));
 
       root_poa->destroy (true, true);
     }

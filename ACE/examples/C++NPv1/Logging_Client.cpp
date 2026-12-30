@@ -29,6 +29,7 @@ private:
 public:
   Logging_Client &operator= (Logging_Client const &) = delete;
   Logging_Client &operator= (Logging_Client &&) = delete;
+
   ACE_SOCK_Stream &peer () { return logging_peer_; }
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -92,8 +93,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   }
   if (result == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR, "lookup %s, %p\n",
-                       logger_port == 0 ? "ace_logger" : argv[1],
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("lookup %s, %p\n"),
+                       logger_port == 0 ? ACE_TEXT ("ace_logger") : argv[1],
                        logger_host), 1);
   }
 
@@ -102,7 +103,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (connector.connect (logging_client.peer (), server_addr) < 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "connect()"), 1);
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("connect()")), 1);
   }
 
 #if defined (ACE_WIN32) && defined (ACE_USES_OLD_IOSTREAMS)
@@ -119,7 +120,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (logging_client.send (log_record) == -1)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n", "logging_client.send()"), 1);
+                           ACE_TEXT ("%p\n"), ACE_TEXT ("logging_client.send()")), 1);
       }
   }
 #else
@@ -141,7 +142,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (logging_client.send (log_record) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n", "logging_client.send()"), 1);
+                         ACE_TEXT ("%p\n"), ACE_TEXT ("logging_client.send()")), 1);
     }
   }
 #endif

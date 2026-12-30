@@ -11,6 +11,6 @@ char *
 INS_i::test_ins ()
 {
   ACE_DEBUG ((LM_DEBUG,
-              "Inside Operation\n"));
+              ACE_TEXT ("Inside Operation\n")));
   return CORBA::string_dup ("Success");
 }

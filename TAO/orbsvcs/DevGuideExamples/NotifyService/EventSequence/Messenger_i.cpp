@@ -21,15 +21,13 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   CosNotification::AdminProperties initial_admin {};
 
   CosNotifyChannelAdmin::EventChannel_var ec =
-    notify_factory->create_channel (initial_qos,
-    initial_admin,
-    id);
+    notify_factory->create_channel (initial_qos, initial_admin, id);
 
   CosNaming::Name_var name = naming_context->to_name("MyEventChannel");
   naming_context->rebind(name.in(), ec.in());
 
   CosNotifyChannelAdmin::AdminID adminid;
-  CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
+  CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
     CosNotifyChannelAdmin::AND_OP;
 
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin =
@@ -47,17 +45,14 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   PortableServer::POAManager_var mgr = poa->the_POAManager();
   mgr->activate ();
 
-  PortableServer::ObjectId_var objectId = poa->activate_object(supplier_.get());
-  CORBA::Object_var const supplier_obj = poa->id_to_reference(objectId.in());
+  PortableServer::ObjectId_var const object_id = poa->activate_object(supplier_.get ());
+  CORBA::Object_var const supplier_obj = poa->id_to_reference(object_id.in ());
 
   CosNotifyComm::SequencePushSupplier_var const supplier =
     CosNotifyComm::SequencePushSupplier::_narrow (supplier_obj.in ());
   consumer_proxy_ = CosNotifyChannelAdmin::SequenceProxyPushConsumer::_narrow (proxy_consumer.in ());
   consumer_proxy_->connect_sequence_push_supplier (supplier.in ());
 }
-
-
-Messenger_i::~Messenger_i () = default;
 
 CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {

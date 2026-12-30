@@ -145,8 +145,10 @@ CORBA::Environment::exception_type () const
 
   char const * const id = this->exception_->_rep_id ();
 
-  if ((std::strncmp (id, sysex_prefix, sizeof sysex_prefix - 1) == 0
-       && std::strncmp (id + sizeof sysex_prefix - 1, typecode_extra, sizeof typecode_extra - 1) != 0))
+  if ((std::strncmp (id,
+                     sysex_prefix, sizeof sysex_prefix - 1) == 0
+       && std::strncmp (id + sizeof sysex_prefix - 1,
+                        typecode_extra, sizeof typecode_extra - 1) != 0))
     {
       return CORBA::SYSTEM_EXCEPTION;
     }
@@ -189,12 +191,14 @@ CORBA::Environment::print_exception (char const *info,
           x2->_tao_print_system_exception ();
         }
       else
-        // @@ we can use the exception's typecode to dump all the data
-        // held within it ...
+        {
+          // @@ we can use the exception's typecode to dump all the data
+          // held within it ...
 
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO: (%P|%t) user exception, ID '%C'\n"),
-                    id));
+          TAOLIB_ERROR ((LM_ERROR,
+                         ACE_TEXT ("TAO: (%P|%t) user exception, ID '%C'\n"),
+                         id));
+        }
     }
   else
     {

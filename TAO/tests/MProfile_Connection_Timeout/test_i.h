@@ -32,7 +32,7 @@ public:
   void shutdown () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif /* TAO_MPROFILE_CONNECTION_TIMEOUT_TEST_I_H */

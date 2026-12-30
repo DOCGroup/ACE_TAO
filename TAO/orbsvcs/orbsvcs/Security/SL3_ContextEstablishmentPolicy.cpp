@@ -18,8 +18,6 @@ TAO::SL3::ContextEstablishmentPolicy::ContextEstablishmentPolicy (
 {
 }
 
-TAO::SL3::ContextEstablishmentPolicy::~ContextEstablishmentPolicy () = default;
-
 SecurityLevel3::CredsDirective
 TAO::SL3::ContextEstablishmentPolicy::creds_directive ()
 {

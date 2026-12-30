@@ -214,11 +214,15 @@ ACE_Registry::Naming_Context::bind_new (ACE_TString const &name,
   Object temp;
   long result = this->resolve (name, temp);
   if (result == 0)
-    // resolve succeeded
-    result = -1;
+    {
+      // resolve succeeded
+      result = -1;
+    }
   else
-    // resolve failed
-    result = this->bind (name, object);
+    {
+      // resolve failed
+      result = this->bind (name, object);
+    }
   return result;
 }
 
@@ -265,8 +269,10 @@ ACE_Registry::Naming_Context::rebind (ACE_TString const &name,
   // find the old one first
   long result = this->resolve (name, old_object);
   if (result == 0)
-    // no need to delete first
-    result = this->bind (name, new_object);
+    {
+      // no need to delete first
+      result = this->bind (name, new_object);
+    }
   return result;
 }
 
@@ -566,16 +572,18 @@ ACE_TString
 ACE_Registry::make_string (Name const &const_name)
 {
   ACE_TString string;
-  Name &name = const_cast<Name &> (const_name);
+  Name const &name = const_name;
 
   // Iterator through the components of name
-  for (Name::iterator iterator = name.begin ();
+  for (Name::const_iterator iterator = name.begin ();
        iterator != name.end ();
        ++iterator)
     {
       if (iterator != name.begin ())
-        // If this is not the first component, we will add separators
-        string += STRING_SEPARATOR;
+        {
+          // If this is not the first component, we will add separators
+          string += STRING_SEPARATOR;
+        }
       Name_Component const &component = *iterator;
       // Add to string
       string += component.id_;
@@ -796,8 +804,10 @@ ACE_Registry::Binding_Iterator::next_one (Binding &binding)
   long result = this->next_n (how_many, list);
 
   if (result == 0)
-    // Success
-    binding = (*list.begin ());
+    {
+      // Success
+      binding = (*list.begin ());
+    }
 
   return result;
 }
@@ -863,10 +873,10 @@ ACE_Registry::Binding_Iterator::Object_Iteration::next_n (u_long how_many,
                                            this->index_,
                                            string,
                                            &size,
-                                           0,
-                                           0,
-                                           0,
-                                           0);
+                                           nullptr,
+                                           nullptr,
+                                           nullptr,
+                                           nullptr);
       switch (result)
         {
         case ERROR_SUCCESS:
@@ -932,14 +942,14 @@ ACE_Registry::Binding_Iterator::Context_Iteration::next_n (u_long how_many,
     {
       ACE_TCHAR string [ACE_Registry::Naming_Context::MAX_CONTEXT_NAME_SIZE];
       u_long size = std::size (string);
-      long result = ACE_TEXT_RegEnumKeyEx (this->parent_->naming_context (). key (),
+      long result = ACE_TEXT_RegEnumKeyEx (this->parent_->naming_context ().key (),
                                            this->index_,
                                            string,
                                            &size,
-                                           0,
-                                           0,
-                                           0,
-                                           0);
+                                           nullptr,
+                                           nullptr,
+                                           nullptr,
+                                           nullptr);
       switch (result)
         {
         case ERROR_SUCCESS:
@@ -1011,9 +1021,9 @@ ACE_Predefined_Naming_Contexts::connect (ACE_Registry::Naming_Context &naming_co
 {
   long result = -1;
 
-  if (machine_name != 0 && ACE_OS::strcmp (ACE_TEXT ("localhost"), machine_name) == 0)
+  if (machine_name != nullptr && ACE_OS::strcmp (ACE_TEXT ("localhost"), machine_name) == 0)
     {
-      machine_name = 0;
+      machine_name = nullptr;
     }
 
   if (predefined == HKEY_LOCAL_MACHINE || predefined == HKEY_USERS)
@@ -1026,7 +1036,7 @@ ACE_Predefined_Naming_Contexts::connect (ACE_Registry::Naming_Context &naming_co
   if (predefined == HKEY_CURRENT_USER || predefined == HKEY_CLASSES_ROOT)
     {
       // Make sure that for these types, the machine is local
-      if (machine_name == 0 ||
+      if (machine_name == nullptr ||
           ACE_Predefined_Naming_Contexts::is_local_host (machine_name))
         {
           naming_context.key_ = predefined;
@@ -1043,7 +1053,7 @@ ACE_Predefined_Naming_Contexts::connect (ACE_Registry::Naming_Context &naming_co
 
 /// Check if @a machine_name is the local host
 /* static */
-int
+bool
 ACE_Predefined_Naming_Contexts::is_local_host (ACE_TCHAR const *machine_name)
 {
   ACE_TCHAR local_host[MAXHOSTNAMELEN];

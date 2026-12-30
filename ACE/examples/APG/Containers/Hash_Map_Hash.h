@@ -12,7 +12,7 @@ public:
 
   KeyType (KeyType const& kt) { this->val_ = kt.val_; }
 
-  operator int () const { return val_; }
+  operator int () const { return this->val_; }
 
 private:
   int val_ {};

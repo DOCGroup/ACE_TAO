@@ -37,7 +37,7 @@ public:
 
   ACE_Protocol_ID protocol () const;
 
-  int multicast_flag () const;
+  bool multicast_flag () const;
 
 private:
   // Command line arguments.

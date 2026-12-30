@@ -7,6 +7,8 @@
 #ifndef LOAD_BALANCER_I_H_
 #define LOAD_BALANCER_I_H_
 
+#include <string>
+#include "ace/Functor_String.h"
 #include "Load_BalancerS.h"
 #include "ace/Hash_Map_With_Allocator_T.h"
 #include "ace/SString.h"
@@ -242,7 +244,7 @@ protected:
   // <members_> is useful for doing id-based look-up.
 
   /// This group's id.
-  ACE_CString id_;
+  std::string id_;
 
   /// Pointer to the location where I can allocate memory...
   ALLOCATOR *allocator_;

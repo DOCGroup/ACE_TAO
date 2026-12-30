@@ -19,7 +19,7 @@
 #include "ace/OS_NS_sys_time.h"
 
 // Eager buffering option.
-static int eager_buffering {};
+static bool eager_buffering {};
 
 // Name of file contains ior.
 static ACE_TCHAR const *IOR = ACE_TEXT ("file://ior");
@@ -41,7 +41,7 @@ static u_long interval = 500;
 
 // Flag indicates whether to shutdown remote server or not upon client
 // shutdown.
-static int shutdown_server {};
+static bool shutdown_server {};
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
@@ -53,7 +53,7 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'e':
-        eager_buffering = 1;
+        eager_buffering = true;
         break;
 
       case 'k':
@@ -81,7 +81,7 @@ parse_args (int argc, ACE_TCHAR **argv)
         break;
 
       case 'x':
-        shutdown_server = 1;
+        shutdown_server = true;
         break;
 
       case '?':
@@ -201,7 +201,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               end = ACE_OS::gettimeofday ();
 
               ACE_DEBUG ((LM_DEBUG,
-                          "client:\t%d took\t%dms\n",
+                          "client:\t%d took\t%Lums\n",
                           i, (end - start).msec ()));
 
               // Interval between successive calls.

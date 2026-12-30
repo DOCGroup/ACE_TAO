@@ -39,8 +39,7 @@ public:
   /// we need this because it is a pure virtual method in
   /// its parent class
   void invoke (CORBA::ServerRequest_ptr request) override;
-  virtual void invoke (CORBA::ServerRequest_ptr request,
-                       TAO_AMH_DSI_Response_Handler_ptr rh);
+  virtual void invoke (CORBA::ServerRequest_ptr request, TAO_AMH_DSI_Response_Handler_ptr rh);
 
   CORBA::RepositoryId _primary_interface (
       PortableServer::ObjectId const &oid,
@@ -50,13 +49,13 @@ public:
 
 private:
   /// The ORB.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   /// Target object, forward requests to it...
-  CORBA::Object_var target_;
+  CORBA::Object_var target_ {};
 
   /// The POA
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var poa_ {};
 };
 
 #if defined(__ACE_INLINE__)

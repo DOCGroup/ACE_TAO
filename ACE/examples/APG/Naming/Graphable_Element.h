@@ -25,7 +25,7 @@ public:
     return this->when_;
   }
 
-  inline float temp ()
+  inline float temp () const
   {
     return this->temp_;
   }

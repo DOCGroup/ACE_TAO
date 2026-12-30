@@ -11,7 +11,7 @@ public:
   test_i & operator= (test_i const &) = delete;
   test_i & operator= (test_i &&) = delete;
   // = The skeleton methods
-  void send_stuff (char const* string) override;
+  void send_stuff (char const * string) override;
 
 private:
 };

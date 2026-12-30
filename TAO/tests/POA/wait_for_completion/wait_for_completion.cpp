@@ -11,6 +11,7 @@ class test_i : public POA_test
 public:
   test_i &operator= (test_i const &) = delete;
   test_i &operator= (test_i &&) = delete;
+
   void destroy_poa () override;
 
   void test_poa (PortableServer::POA_ptr poa);
@@ -78,7 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       test_var const test_object = test::_narrow (object_act.in ());
 
-      int expected_exception_raised {};
+      bool expected_exception_raised {};
 
       try
         {
@@ -89,7 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       catch (CORBA::BAD_INV_ORDER const &)
         {
           // This is the correct exception! Ignore
-          expected_exception_raised = 1;
+          expected_exception_raised = true;
         }
       catch (CORBA::Exception const &ex)
         {

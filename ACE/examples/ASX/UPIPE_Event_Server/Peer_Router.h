@@ -31,7 +31,7 @@ public:
   Acceptor_Factory (Acceptor_Factory &&) = delete;
   Acceptor_Factory &operator= (Acceptor_Factory const &) = delete;
   Acceptor_Factory &operator= (Acceptor_Factory &&) = delete;
-  Peer_Router<PEER_HANDLER, KEY> *router ();
+  Peer_Router<PEER_HANDLER, KEY> *router () const;
 
   /// Initialize the acceptor when it is linked dynamically.
   int init (int argc, ACE_TCHAR *argv[]) override;

@@ -27,13 +27,13 @@ extern "C" {
 
 // Set default values
 ACE_CDR::ULong Options_Manager::test_iterations=1000000;
-ACE_CDR::Boolean Options_Manager::test_enable_nagle=0;
+ACE_CDR::Boolean Options_Manager::test_enable_nagle {};
 ACE_CDR::Long Options_Manager::test_transport_protocol=IPPROTO_SCTP;
 ACE_CDR::Double Options_Manager::histogram_min_bin=0.0;
 ACE_CDR::Double Options_Manager::histogram_max_bin=10000.0;
 ACE_CDR::ULong Options_Manager::histogram_num_outliers=100;
 ACE_CDR::ULong Options_Manager::histogram_bin_count=1000;
-ACE_CDR::UShort Options_Manager::client_port = 0;
+ACE_CDR::UShort Options_Manager::client_port {};
 ACE_CDR::ULong Options_Manager::client_connect_addr=INADDR_ANY;
 ACE_CDR::UShort Options_Manager::server_port = 45453;
 ACE_TCHAR Options_Manager::server_host[Options_Manager::string_len];

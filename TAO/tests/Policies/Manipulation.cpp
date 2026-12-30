@@ -201,8 +201,7 @@ Manipulation::perform_iteration (unsigned int *seed,
                 Messaging::SYNC_SCOPE_POLICY_TYPE;
             }
 
-          policy = this->orb_->create_policy (policy_type,
-                                              any);
+          policy = this->orb_->create_policy (policy_type, any);
 
           CORBA::SetOverrideType override_type = CORBA::SET_OVERRIDE;
           if (operation == ADD_OBJECT_POLICY
@@ -220,8 +219,7 @@ Manipulation::perform_iteration (unsigned int *seed,
               || operation == SET_OBJECT_POLICY)
             {
               CORBA::Object_var tmp =
-                this->test_->_set_policy_overrides (policy_list,
-                                                    override_type);
+                this->test_->_set_policy_overrides (policy_list, override_type);
             }
           else if (operation == ADD_CURRENT_POLICY
                    || operation == SET_CURRENT_POLICY)
@@ -278,13 +276,10 @@ Manipulation::svc ()
 {
   try
     {
-      unsigned int seed =
-        static_cast<unsigned int> (ACE_OS::gethrtime ());
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("ORBPolicyManager");
+      unsigned int seed = static_cast<unsigned int> (ACE_OS::gethrtime ());
+      CORBA::Object_var object = this->orb_->resolve_initial_references ("ORBPolicyManager");
 
-      CORBA::PolicyManager_var policy_manager =
-        CORBA::PolicyManager::_narrow (object.in ());
+      CORBA::PolicyManager_var policy_manager = CORBA::PolicyManager::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("PolicyCurrent");
@@ -295,10 +290,7 @@ Manipulation::svc ()
       for (int i = 0; i != this->niterations_; ++i)
         {
           CORBA::PolicyList_var policies;
-          this->perform_iteration (&seed,
-                                   policies,
-                                   policy_manager.in (),
-                                   policy_current.in ());
+          this->perform_iteration (&seed, policies, policy_manager.in (), policy_current.in ());
         }
     }
   catch (CORBA::Exception const& ex)

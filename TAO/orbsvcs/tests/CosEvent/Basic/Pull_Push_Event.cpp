@@ -97,7 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       task_01.stop ();
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Events pulled (so far) by Consumer/01 = %d\n",
+                  "Events pulled (so far) by Consumer/01 = %u\n",
                   consumer_task_01.pull_count ()));
 
       tv = ACE_Time_Value (5, 0);

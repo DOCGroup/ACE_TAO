@@ -182,9 +182,7 @@ void
 CORBA::Request::send_deferred ()
 {
   {
-    ACE_GUARD (TAO_SYNCH_MUTEX,
-               ace_mon,
-               this->lock_);
+    ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
     this->response_received_ = false;
   }
@@ -333,8 +331,7 @@ CORBA::Request::poll_response ()
 }
 
 void
-CORBA::Request::handle_response (TAO_InputCDR &incoming,
-                                 GIOP::ReplyStatusType reply_status)
+CORBA::Request::handle_response (TAO_InputCDR &incoming, GIOP::ReplyStatusType reply_status)
 {
   // If this request was created by a gateway, then result_
   // and/or args_ are shared by a CORBA::ServerRequest, whose

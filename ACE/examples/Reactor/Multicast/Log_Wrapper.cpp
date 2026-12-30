@@ -12,14 +12,11 @@
 #include "ace/OS_NS_stdlib.h"
 #include <memory>
 
-
 Log_Wrapper::Log_Wrapper ()
 {
   sequence_number_ = 0;
   this->log_msg_.app_id = ACE_OS::getpid ();
 }
-
-Log_Wrapper::~Log_Wrapper () = default;
 
 /// Sets the host address in the log record and joins the multicast group.
 int
@@ -62,13 +59,13 @@ Log_Wrapper::log_message (Log_Priority type, char *message)
   this->log_msg_.type = type;
   // Casting time() to long will start causing bad results sometime in 2038
   // but the receiver isn't looking at the time, so who cares?
-  this->log_msg_.time = static_cast<long> (ACE_OS::time (0));
+  this->log_msg_.time = static_cast<long> (ACE_OS::time (nullptr));
   this->log_msg_.msg_length =
     ACE_Utils::truncate_cast<ACE_INT32> (std::strlen (message) + 1);
   this->log_msg_.sequence_number = ACE_HTONL(sequence_number_);
 
   iovec iovp[2];
-  iovp[0].iov_base = reinterpret_cast<char*> (std::addressof (log_msg_));
+  iovp[0].iov_base = reinterpret_cast<char *> (std::addressof (this->log_msg_));
   iovp[0].iov_len  = sizeof (log_msg_);
   iovp[1].iov_base = message;
   iovp[1].iov_len  = log_msg_.msg_length;

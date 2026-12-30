@@ -172,10 +172,7 @@ FileImpl::Descriptor::read (CORBA::Long num_bytes)
 
   if (length > 0)
     {
-      return new File::Descriptor::DataBuffer (length,
-                                               length,
-                                               buffer,
-                                               1);
+      return new File::Descriptor::DataBuffer (length, length, buffer, true);
     }
 
   File::Descriptor::DataBuffer::freebuf (buffer);

@@ -5,7 +5,7 @@
 #include "ace/OS_NS_string.h"
 
 constexpr IOP::ServiceId service_id = 0x08154711;
-char const * const request_msg = "TEST 0123456789 TEST";
+constexpr char request_msg[] = "TEST 0123456789 TEST";
 
 Echo_Client_Request_Interceptor::
 Echo_Client_Request_Interceptor ()

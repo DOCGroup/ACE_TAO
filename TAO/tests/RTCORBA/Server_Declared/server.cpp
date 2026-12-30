@@ -62,8 +62,7 @@ Test_i::test_method (CORBA::Short priority)
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "Server_Declared priority: %d  "
-              "Servant thread priority: %d\n",
+              "Server_Declared priority: %d  Servant thread priority: %d\n",
               priority, servant_thread_priority));
 }
 
@@ -184,7 +183,7 @@ create_object (RTPortableServer::POA_ptr poa,
         ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
       if (!output_file)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s",
+                           ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                            filename),
                           -1);
       ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
@@ -196,8 +195,7 @@ create_object (RTPortableServer::POA_ptr poa,
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb, Server_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Server_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -205,13 +203,14 @@ public:
 
   int svc () override;
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 private:
   Server_Options const options_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb, Server_Options const &options)
+            CORBA::ORB_ptr orb,
+            Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
@@ -248,11 +247,8 @@ Task::svc ()
       // servant to create several objects).
       CORBA::PolicyList poa_policy_list;
       poa_policy_list.length (2);
-      poa_policy_list[0] = rt_orb->create_priority_model_policy (RTCORBA::SERVER_DECLARED,
-                                              this->options_.poa_priority);
-
-      poa_policy_list[1] =
-        root_poa->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
+      poa_policy_list[0] = rt_orb->create_priority_model_policy (RTCORBA::SERVER_DECLARED, this->options_.poa_priority);
+      poa_policy_list[1] = root_poa->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
 
       PortableServer::POA_var const child_poa = root_poa->create_POA ("Child_POA", poa_manager.in (), poa_policy_list);
       RTPortableServer::POA_var const rt_poa = RTPortableServer::POA::_narrow (child_poa.in ());
@@ -275,8 +271,11 @@ Task::svc ()
 
       // Create object 2 (override POA's priority).
       ACE_DEBUG ((LM_DEBUG, "\nActivated object two as "));
-      result = create_object (rt_poa.in (), this->orb_.in (), &server_impl,
-                              this->options_.object_priority, this->options_.ior_output_file2);
+      result = create_object (rt_poa.in (),
+                              this->orb_.in (),
+                              &server_impl,
+                              this->options_.object_priority,
+                              this->options_.ior_output_file2);
       if (result == -1)
       {
         return -1;
@@ -321,11 +320,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in (), options);
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
-      long flags =
+      long const flags =
         THR_NEW_LWP |
         THR_JOINABLE |
         orb->orb_core ()->orb_params ()->thread_creation_flags ();
@@ -338,8 +336,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (errno == EPERM)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot create thread with scheduling policy %s\n"
-                                 "because the user does not have the appropriate privileges, terminating program....\n"
+                                 "Cannot create thread with scheduling policy %C\n"
+                                 "because the user does not have the appropriate privileges, "
+                                 "terminating program....\n"
                                  "Check svc.conf options and/or run as root\n",
                                  sched_policy_name (orb->orb_core ()->orb_params ()->ace_sched_policy ())),
                                 2);

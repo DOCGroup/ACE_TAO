@@ -299,7 +299,7 @@ Acceptor::on_new_receiver (Receiver &rcvr)
   ++this->sessions_;
   this->list_receivers_[rcvr.index_] = std::addressof (rcvr);
   ACE_DEBUG ((LM_DEBUG,
-              "Receiver::CTOR sessions_=%d\n",
+              "Receiver::CTOR sessions_=%B\n",
               this->sessions_));
 }
 
@@ -333,7 +333,7 @@ Acceptor::on_delete_receiver (Receiver &rcvr)
                     rcvr.get_total_r ());
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Receiver::~DTOR index=%d snd=%s rcv=%s sessions_=%d\n"),
+              ACE_TEXT ("Receiver::~DTOR index=%B snd=%s rcv=%s sessions_=%B\n"),
               rcvr.index_,
               bufs,
               bufr,
@@ -366,13 +366,13 @@ Acceptor::make_svc_handler (Receiver *&sh)
     }
 
   for (size_t i = 0; i < MAX_RECEIVERS; ++i)
-    if (this->list_receivers_ [i] == nullptr)
-      {
-        ACE_NEW_RETURN (sh,
-                        Receiver (this , i),
-                        -1);
-        return 0;
-      }
+    {
+      if (this->list_receivers_ [i] == nullptr)
+        {
+          ACE_NEW_RETURN (sh, Receiver (this , i), -1);
+          return 0;
+        }
+    }
   return -1;
 }
 
@@ -525,10 +525,10 @@ Receiver::handle_input (ACE_HANDLE h)
     {
       LogLocker log_lock;
 
-      ACE_DEBUG ((LM_DEBUG, "**** Receiver::handle_input () SessionId=%d****\n", index_));
+      ACE_DEBUG ((LM_DEBUG, "**** Receiver::handle_input () SessionId=%B****\n", index_));
       ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_to_read", BUFSIZ));
       ACE_DEBUG ((LM_DEBUG, "%C = %H\n", "handle", h));
-      ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_transferred", res));
+      ACE_DEBUG ((LM_DEBUG, "%C = %b\n", "bytes_transferred", res));
       ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "error", err));
       ACE_DEBUG ((LM_DEBUG, "%C = %s\n", "message_block", mb->rd_ptr ()));
       ACE_DEBUG ((LM_DEBUG, "**** end of message ****************\n"));
@@ -623,10 +623,10 @@ Receiver::handle_output (ACE_HANDLE h)
         {
           LogLocker log_lock;
 
-          ACE_DEBUG ((LM_DEBUG, "**** Receiver::handle_output () SessionId=%d****\n", index_));
-          ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_to_write", bytes));
+          ACE_DEBUG ((LM_DEBUG, "**** Receiver::handle_output () SessionId=%B****\n", index_));
+          ACE_DEBUG ((LM_DEBUG, "%C = %B\n", "bytes_to_write", bytes));
           ACE_DEBUG ((LM_DEBUG, "%C = %H\n", "handle", h));
-          ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_transferred", res));
+          ACE_DEBUG ((LM_DEBUG, "%C = %b\n", "bytes_transferred", res));
           ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "error", err));
           ACE_DEBUG ((LM_DEBUG, "%C = %s\n", "message_block", mb->rd_ptr ()));
           ACE_DEBUG ((LM_DEBUG, "**** end of message ****************\n"));
@@ -699,7 +699,7 @@ Connector::on_new_sender (Sender & sndr)
   ++this->sessions_;
   this->list_senders_[sndr.index_] = std::addressof (sndr);
   ACE_DEBUG ((LM_DEBUG,
-              "Sender::CTOR sessions_=%d\n",
+              "Sender::CTOR sessions_=%B\n",
               this->sessions_));
 }
 
@@ -732,7 +732,7 @@ Connector::on_delete_sender (Sender & sndr)
                     sndr.get_total_r ());
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Sender::~DTOR index=%d snd=%s rcv=%s sessions_=%d\n"),
+              ACE_TEXT ("Sender::~DTOR index=%B snd=%s rcv=%s sessions_=%B\n"),
               sndr.index_,
               bufs,
               bufr,
@@ -782,13 +782,13 @@ Connector::make_svc_handler (Sender * & sh)
     }
 
   for (size_t i = 0; i < MAX_SENDERS; ++i)
-    if (this->list_senders_ [i] == nullptr)
-      {
-        ACE_NEW_RETURN (sh,
-                        Sender (this , i),
-                        -1);
-        return 0;
-      }
+    {
+      if (this->list_senders_ [i] == nullptr)
+        {
+          ACE_NEW_RETURN (sh, Sender (this , i), -1);
+          return 0;
+        }
+    }
 
   return -1;
 }
@@ -982,10 +982,10 @@ Sender::handle_input (ACE_HANDLE h)
     {
       LogLocker log_lock;
 
-      ACE_DEBUG ((LM_DEBUG, "**** Sender::handle_input () SessionId=%d****\n", index_));
+      ACE_DEBUG ((LM_DEBUG, "**** Sender::handle_input () SessionId=%B****\n", index_));
       ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_to_read", BUFSIZ));
       ACE_DEBUG ((LM_DEBUG, "%C = %H\n", "handle", h));
-      ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_transferred", res));
+      ACE_DEBUG ((LM_DEBUG, "%C = %b\n", "bytes_transferred", res));
       ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "error", err));
       ACE_DEBUG ((LM_DEBUG, "%C = %s\n", "message_block", mb->rd_ptr ()));
       ACE_DEBUG ((LM_DEBUG, "**** end of message ****************\n"));
@@ -1064,10 +1064,10 @@ Sender::handle_output (ACE_HANDLE h)
         {
           LogLocker log_lock;
 
-          ACE_DEBUG ((LM_DEBUG, "**** Sender::handle_output () SessionId=%d****\n", index_));
-          ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_to_write", bytes));
+          ACE_DEBUG ((LM_DEBUG, "**** Sender::handle_output () SessionId=%B****\n", index_));
+          ACE_DEBUG ((LM_DEBUG, "%C = %B\n", "bytes_to_write", bytes));
           ACE_DEBUG ((LM_DEBUG, "%C = %H\n", "handle", h));
-          ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_transferred", res));
+          ACE_DEBUG ((LM_DEBUG, "%C = %b\n", "bytes_transferred", res));
           ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "error", err));
           ACE_DEBUG ((LM_DEBUG, "%C = %s\n", "message_block", mb->rd_ptr ()));
           ACE_DEBUG ((LM_DEBUG, "**** end of message ****************\n"));
@@ -1233,10 +1233,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): %p\n"),
+                         ACE_TEXT ("SIG_BLOCK failed")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG(sigmin);
   ACE_UNUSED_ARG(sigmax);

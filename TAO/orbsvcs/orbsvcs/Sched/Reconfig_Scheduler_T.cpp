@@ -34,7 +34,7 @@ using COMP_FUNC = int (*) (void const *, void const *);
 
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
-TAO_Reconfig_Scheduler (int enforce_schedule_stability,
+TAO_Reconfig_Scheduler (bool enforce_schedule_stability,
                         CORBA::Double const & critical_utilization_threshold,
                         CORBA::Double const & noncritical_utilization_threshold)
   : config_info_count_ (0),
@@ -72,7 +72,7 @@ TAO_Reconfig_Scheduler (int config_count,
                         int dependency_count,
                         ACE_Scheduler_Factory::POD_Dependency_Info dependency_infos[],
                         u_long stability_flags,
-                        int enforce_schedule_stability,
+                        bool enforce_schedule_stability,
                         CORBA::Double const & critical_utilization_threshold,
                         CORBA::Double const & noncritical_utilization_threshold)
   : config_info_count_ (0),
@@ -1537,16 +1537,13 @@ create_i (char const *entry_point,
     }
 
   // Create a new scheduling entry for the RT_Info.
-  ACE_NEW_THROW_EX (new_sched_entry,
-                    TAO_Reconfig_Scheduler_Entry (*new_rt_info),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (new_sched_entry, TAO_Reconfig_Scheduler_Entry (*new_rt_info), CORBA::NO_MEMORY ());
 
   // Make sure the new scheduling entry is cleaned up if we exit abruptly.
   std::unique_ptr<TAO_Reconfig_Scheduler_Entry> new_sched_entry_ptr (new_sched_entry);
 
   // Maintain the size of the entry pointer array.
-  maintain_scheduling_array (entry_ptr_array_, entry_ptr_array_size_,
-                             handle);
+  maintain_scheduling_array (entry_ptr_array_, entry_ptr_array_size_, handle);
 
 
   // Store the new entry in the scheduling entry pointer array.
@@ -1559,8 +1556,7 @@ create_i (char const *entry_point,
   new_sched_entry_ptr.release ();
 
   // Connect the entry to the RT_Info.
-  new_rt_info->volatile_token =
-    static_cast<CORBA::ULongLong> (reinterpret_cast<ptrdiff_t> (new_sched_entry));
+  new_rt_info->volatile_token = static_cast<CORBA::ULongLong> (reinterpret_cast<ptrdiff_t> (new_sched_entry));
 
   // With everything safely registered in the map and tree, just
   // update the next handle and info counter and return the new info.
@@ -2019,7 +2015,7 @@ unmap_dependency_i (RtecScheduler::handle_t key,
       if (dependency_set)
         {
           int prev_length =  dependency_set->length ();
-          int found {};
+          bool found {};
           for (int i {}; i < prev_length; ++i)
             {
               if ((*dependency_set) [i].rt_info == handle
@@ -2028,7 +2024,7 @@ unmap_dependency_i (RtecScheduler::handle_t key,
                 {
                   // we found the dependency to delete: set our
                   // found flag to true and compact the array
-                  found = 1;
+                  found = true;
                   for (int j = i+1; j < prev_length; ++j)
                     {
                       (*dependency_set) [j - 1].rt_info = (*dependency_set) [j].rt_info;
@@ -2085,7 +2081,7 @@ map_dependency_enable_state_i (RtecScheduler::handle_t key,
       if (dependency_set)
         {
           int set_length =  dependency_set->length ();
-          int found {};
+          bool found {};
           for (int i {}; i < set_length; ++i)
             {
               if ((*dependency_set) [i].rt_info == handle
@@ -2093,7 +2089,7 @@ map_dependency_enable_state_i (RtecScheduler::handle_t key,
                   &&  (*dependency_set) [i].dependency_type == dependency_type)
                 {
                   // we found the dependency to update
-                  found = 1;
+                  found = true;
                   (*dependency_set) [i].enabled = enabled;
                   break;
                 }
@@ -2175,8 +2171,7 @@ detect_cycles_i ()
   // Traverse entries in reverse topological order,
   // looking for strongly connected components (cycles).
   TAO_RSE_SCC_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>
-    scc_visitor (this->called_dependency_set_map_,
-                   this->rt_info_map_);
+    scc_visitor (this->called_dependency_set_map_, this->rt_info_map_);
   for (int i {}; i < this->rt_info_count_; ++i)
     {
       // Each new top level entry marks a potential new cycle.
@@ -2233,14 +2228,11 @@ perform_admission_i ()
   // Traverse tuples in admission order, updating the associate tuple
   // for each thread delineator.
 #if defined (SCHEDULER_LOGGING)
-  ACE_Scheduler_Factory::log_scheduling_tuples(tuple_ptr_array_,
-                                               this->rt_info_tuple_count_,
-                                               "sorted_admit_tuples.txt");
+  ACE_Scheduler_Factory::log_scheduling_tuples(tuple_ptr_array_, this->rt_info_tuple_count_, "sorted_admit_tuples.txt");
 #endif
 
   TAO_Tuple_Admission_Visitor<RECONFIG_SCHED_STRATEGY>
-    admit_visitor (critical_utilization_threshold_,
-                   noncritical_utilization_threshold_);
+    admit_visitor (critical_utilization_threshold_, noncritical_utilization_threshold_);
 
   for (i = 0; i < this->rt_info_tuple_count_; ++i)
     {
@@ -2313,8 +2305,7 @@ propagate_criticalities_i ()
   // time from called nodes to calling node at each step.
 
   TAO_RSE_Criticality_Propagation_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>
-    crit_prop_visitor (this->crit_dependency_set_map_,
-                  this->rt_info_map_);
+    crit_prop_visitor (this->crit_dependency_set_map_, this->rt_info_map_);
   int i;
   for (i = 0; i<this->rt_info_count_; ++i)
     {
@@ -2384,8 +2375,7 @@ assign_priorities_i ()
   ORBSVCS_DEBUG ((LM_DEBUG, "Scheduler::entry ptr array before sorting is\n"));
   for (i = 0; i < this->rt_info_count_; ++i)
     {
-      RtecScheduler::RT_Info* rt_info_ptr =
-        this->entry_ptr_array_[i]->actual_rt_info ();
+      RtecScheduler::RT_Info* rt_info_ptr = this->entry_ptr_array_[i]->actual_rt_info ();
       ORBSVCS_DEBUG ((LM_DEBUG,
                   " %s [%d] crit=%d,prio=%d,preemption_prio=%d,subprio=%d\n",
                   rt_info_ptr->entry_point.in (),
@@ -2409,8 +2399,7 @@ assign_priorities_i ()
   ORBSVCS_DEBUG ((LM_DEBUG, "Scheduler::qsorted array is\n"));
   for (i = 0; i < this->rt_info_count_; ++i)
     {
-      RtecScheduler::RT_Info* rt_info_ptr =
-        this->entry_ptr_array_[i]->actual_rt_info ();
+      RtecScheduler::RT_Info* rt_info_ptr = this->entry_ptr_array_[i]->actual_rt_info ();
       ORBSVCS_DEBUG ((LM_DEBUG,
                   " %s [%d] crit=%d,prio=%d,preemption_prio=%d,subprio=%d\n",
                   rt_info_ptr->entry_point.in (),

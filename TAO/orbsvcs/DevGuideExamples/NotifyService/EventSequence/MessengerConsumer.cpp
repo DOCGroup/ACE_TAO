@@ -13,7 +13,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
 
-    CosNaming::NamingContextExt_var naming_context =
+    CosNaming::NamingContextExt_var const naming_context =
       CosNaming::NamingContextExt::_narrow (obj.in ());
 
     obj = naming_context->resolve_str ("MyEventChannel");
@@ -21,7 +21,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosNotifyChannelAdmin::EventChannel::_narrow (obj.in ());
 
     CosNotifyChannelAdmin::AdminID adminid;
-    CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
+    CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
       CosNotifyChannelAdmin::AND_OP;
 
     CosNotifyChannelAdmin::ConsumerAdmin_var const consumer_admin =
@@ -30,15 +30,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     obj = orb->resolve_initial_references ("RootPOA");
 
-    PortableServer::POA_var poa = PortableServer::POA::_narrow (obj.in());
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in());
 
-    PortableServer::Servant_var<EventSequenceConsumer_i> servant =
+    PortableServer::Servant_var<EventSequenceConsumer_i> const servant =
       new EventSequenceConsumer_i (orb.in ());
 
-    PortableServer::ObjectId_var objectId = poa->activate_object(servant.in());
+    PortableServer::ObjectId_var const object_id = poa->activate_object(servant.in ());
 
-    obj = poa->id_to_reference (objectId.in());
-    CosNotifyComm::SequencePushConsumer_var consumer =
+    obj = poa->id_to_reference (object_id.in ());
+    CosNotifyComm::SequencePushConsumer_var const consumer =
       CosNotifyComm::SequencePushConsumer::_narrow (obj.in ());
 
     CosNotifyChannelAdmin::ProxyID consumeradmin_proxy_id;
@@ -51,7 +51,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyChannelAdmin::SequenceProxyPushSupplier_var const supplier_proxy =
       CosNotifyChannelAdmin::SequenceProxyPushSupplier::_narrow (proxy_supplier.in ());
 
-    supplier_proxy->connect_sequence_push_consumer(consumer.in());
+    supplier_proxy->connect_sequence_push_consumer(consumer.in ());
 
     CosNotification::EventTypeSeq added (1);
     CosNotification::EventTypeSeq removed (1);

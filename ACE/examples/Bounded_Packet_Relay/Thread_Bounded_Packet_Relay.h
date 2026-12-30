@@ -63,7 +63,7 @@ public:
                              size_t read_length,
                              char const* text,
                              int logging = 0);
-  ~Text_Input_Device_Wrapper () override;
+  ~Text_Input_Device_Wrapper () override = default;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper const &) = delete;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper &&) = delete;
   Text_Input_Device_Wrapper &operator= (Text_Input_Device_Wrapper const &) = delete;
@@ -236,7 +236,7 @@ public:
 
   BPR_Handler_Base (Bounded_Packet_Relay &relay,
                     Thread_Timer_Queue &queue);
-  ~BPR_Handler_Base () override;
+  ~BPR_Handler_Base () override = default;
   BPR_Handler_Base (BPR_Handler_Base const &) = delete;
   BPR_Handler_Base (BPR_Handler_Base &&) = delete;
   BPR_Handler_Base &operator= (BPR_Handler_Base const &) = delete;
@@ -283,7 +283,7 @@ public:
                 Bounded_Packet_Relay &relay,
                 Thread_Timer_Queue &queue,
                 Thread_Bounded_Packet_Relay_Driver &driver);
-  ~Send_Handler () override;
+  ~Send_Handler () override = default;
   Send_Handler (Send_Handler const &) = delete;
   Send_Handler (Send_Handler &&) = delete;
   Send_Handler &operator= (Send_Handler const &) = delete;
@@ -327,7 +327,7 @@ public:
   Termination_Handler (Bounded_Packet_Relay &relay,
                        Thread_Timer_Queue &queue,
                        Thread_Bounded_Packet_Relay_Driver &driver);
-  ~Termination_Handler () override;
+  ~Termination_Handler () override = default;
   Termination_Handler (Termination_Handler const &) = delete;
   Termination_Handler (Termination_Handler &&) = delete;
   Termination_Handler &operator= (Termination_Handler const &) = delete;
@@ -363,7 +363,7 @@ public:
   using MYCOMMAND = ACE_Command_Callback<User_Input_Task, User_Input_Task::ACTION>;
 
   Thread_Bounded_Packet_Relay_Driver (Bounded_Packet_Relay *relay);
-  ~Thread_Bounded_Packet_Relay_Driver () override;
+  ~Thread_Bounded_Packet_Relay_Driver () override = default;
   Thread_Bounded_Packet_Relay_Driver (Thread_Bounded_Packet_Relay_Driver const &) = delete;
   Thread_Bounded_Packet_Relay_Driver (Thread_Bounded_Packet_Relay_Driver &&) = delete;
   Thread_Bounded_Packet_Relay_Driver &operator= (Thread_Bounded_Packet_Relay_Driver const &) = delete;

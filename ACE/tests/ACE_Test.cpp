@@ -23,7 +23,10 @@ log2_test ()
       result = ACE::log2(values [i]);
       if (result != results [i])
         {
-          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Log2 error: input %d, output %d, expected %d\n"), values [i], result, results [i]));
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Log2 error: input %Lu, output %Lu, expected %Lu\n"),
+                      values[i],
+                      result,
+                      results[i]));
           ++error_count;
         }
     }

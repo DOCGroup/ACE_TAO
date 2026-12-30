@@ -146,7 +146,7 @@ TAO_PropertySet_Tester::test_define_property ()
   CORBA::String newstr;
   anyval >>= newstr;
   ACE_DEBUG ((LM_DEBUG,
-              "Main: String :  %s, From any :  %s\n",
+              "Main: String :  %C, From any :  %C\n",
               strvar.in (),
               newstr));
   property_set_.define_property ("string_property",
@@ -206,7 +206,7 @@ TAO_PropertySet_Tester::test_get_property_value ()
       CORBA::String str;
       *anyptr >>= str;
       ACE_DEBUG ((LM_DEBUG,
-                  "Str %s\n", str));
+                  "Str %C\n", str));
     }
   else
     ACE_DEBUG ((LM_DEBUG,
@@ -259,7 +259,7 @@ TAO_PropertySet_Tester::test_delete_properties ()
   prop_names [2] = CORBA::string_dup ("long_property");
   prop_names [3] = CORBA::string_dup ("float_property");
   ACE_DEBUG ((LM_DEBUG,
-              "Length of sequence %d, Maxlength : %d\n",
+              "Length of sequence %u, Maxlength : %u\n",
               prop_names.length (),
               prop_names.maximum ()));
   property_set_.delete_properties (prop_names);
@@ -358,7 +358,7 @@ TAO_PropertyNamesIterator_Tester::test_next_one ()
   int ret = iterator_.next_one (strvar.out ());
   while (ret != 0)
     {
-      ACE_DEBUG ((LM_DEBUG, "Str : %s\n", strvar.in ()));
+      ACE_DEBUG ((LM_DEBUG, "Str : %C\n", strvar.in ()));
       ret = iterator_.next_one (strvar.out ());
     }
   return 0;
@@ -380,7 +380,7 @@ TAO_PropertyNamesIterator_Tester::test_next_n (size_t n)
 {
   CosPropertyService::PropertyNames_var pnames_var;
   ACE_DEBUG ((LM_DEBUG,
-              "Checking next_n (), next %d\n",
+              "Checking next_n (), next %B\n",
               n));
   int ret = iterator_.next_n (n, pnames_var.out ());
   if (ret == 0)
@@ -392,7 +392,7 @@ TAO_PropertyNamesIterator_Tester::test_next_n (size_t n)
     }
   for (size_t i {}; i < pnames_var.in ().length (); i++)
     ACE_DEBUG ((LM_DEBUG,
-                "str %s\n",
+                "str %C\n",
                 static_cast<char const*> (pnames_var[i])));
   return 0;
 }
@@ -402,9 +402,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb_var = CORBA::ORB_init (argc,
-                                                argv,
-                                                "internet");
+      CORBA::ORB_var const orb_var = CORBA::ORB_init (argc, argv, "internet");
 
       ACE_DEBUG ((LM_DEBUG,
                   "\nTAO_PropertySet Testing\n"));

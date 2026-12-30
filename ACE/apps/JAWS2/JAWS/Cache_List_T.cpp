@@ -28,13 +28,13 @@ JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::~JAWS_Cache_List ()
   this->allocator_ = nullptr;
 }
 
-template <class EXT_ID, class FACT, class H_FN, class E_FN> int
+template <class EXT_ID, class FACT, class H_FN, class E_FN> bool
 JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::is_empty () const
 {
   return (this->size_ == 0);
 }
 
-template <class EXT_ID, class FACT, class H_FN, class E_FN> int
+template <class EXT_ID, class FACT, class H_FN, class E_FN> bool
 JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::is_full () const
 {
   return (this->size_ == this->maxsize_);
@@ -215,7 +215,7 @@ JAWS_Cache_List_Item (EXT_ID const &ext_id, JAWS_Cache_Object *const &int_id)
 }
 
 template <class EXT_ID, class FACT, class H_FN, class E_FN> unsigned int
-JAWS_Cache_List_Item<EXT_ID,FACT,H_FN,E_FN>::priority ()
+JAWS_Cache_List_Item<EXT_ID,FACT,H_FN,E_FN>::priority () const
 {
   return this->int_id_->priority ();
 }

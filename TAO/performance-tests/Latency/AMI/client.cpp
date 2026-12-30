@@ -105,7 +105,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (roundtrip.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Nil Test::Roundtrip reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Roundtrip reference <%s>\n"),
                              ior),
                             1);
         }
@@ -131,8 +131,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       for (int i = 0; i != niterations; ++i)
          {
-           roundtrip->sendc_test_method (roundtrip_handler.in (),
-                                         ACE_OS::gethrtime ());
+           roundtrip->sendc_test_method (roundtrip_handler.in (), ACE_OS::gethrtime ());
            if (orb->work_pending ())
            {
               orb->perform_work ();

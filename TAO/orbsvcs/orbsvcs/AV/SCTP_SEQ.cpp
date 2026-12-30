@@ -738,7 +738,7 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
   int ret {};
   CORBA::Long dscp {};
   CORBA::Long ecn {};
-  int dscp_flag=0;
+  bool dscp_flag = false;
   for(i=0; i < qos.QoSParams.length(); ++i)
     {
       if( std::strcmp( qos.QoSParams[i].property_name.in(), "Diffserv_Codepoint") == 0)
@@ -747,11 +747,11 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
           ORBSVCS_DEBUG ((LM_DEBUG,
                       "DSCP %d\n",
                       dscp));
-          dscp_flag=1;
+          dscp_flag = true;
           // DSCP value can only be 6 bits wide
           if(!((dscp >= 0) && (dscp <= 63)))
             {
-              dscp_flag = 0;
+              dscp_flag = false;
               ORBSVCS_DEBUG((LM_DEBUG, "(%N,%l) ECN value can only be (0-3) not %d\n", ecn));
               return -1;
             }
@@ -894,17 +894,14 @@ TAO_AV_SCTP_SEQ_Flow_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
                                                     TAO_AV_Transport *transport)
 {
   TAO_AV_Callback *callback {};
-  if( endpoint->get_callback (entry->flowname (), callback) ) {
-    ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%N,%l) Invalid callback\n"), 0);
-  }
+  if (endpoint->get_callback (entry->flowname (), callback))
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%N,%l) Invalid callback\n"), nullptr);
+    }
 
   TAO_AV_SCTP_SEQ_Object *object {};
-  ACE_NEW_RETURN (object,
-                  TAO_AV_SCTP_SEQ_Object (callback,
-                                          transport),
-                  nullptr);
-  callback->open (object,
-                  handler);
+  ACE_NEW_RETURN (object, TAO_AV_SCTP_SEQ_Object (callback, transport), nullptr);
+  callback->open (object, handler);
   endpoint->set_protocol_object (entry->flowname (),
                                  object);
 

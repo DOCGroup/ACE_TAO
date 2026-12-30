@@ -54,7 +54,7 @@ CC_Lock::try_lock ()
       if (errno == EBUSY)
         {
           --lock_held_;
-          return 0;
+          return false;
         }
       else
       {
@@ -117,25 +117,25 @@ CC_Lock::set_mode (CosConcurrencyControl::lock_mode mode)
 }
 
 CORBA::Boolean
-CC_Lock::Compatible (CC_Lock const &other)
+CC_Lock::Compatible (CC_Lock const & other) const
 {
   return this->Compatible (other.mode_);
 }
 
 CORBA::Boolean
-CC_Lock::Compatible (CosConcurrencyControl::lock_mode mode)
+CC_Lock::Compatible (CosConcurrencyControl::lock_mode mode) const
 {
   return compatible_[this->mode_][mode];
 }
 
 CosConcurrencyControl::lock_mode
-CC_Lock::GetMode ()
+CC_Lock::GetMode () const
 {
   return mode_;
 }
 
 int
-CC_Lock::GetLocksHeld ()
+CC_Lock::GetLocksHeld () const
 {
   return this->lock_held_;
 }
@@ -147,7 +147,7 @@ CC_Lock::DecLocksHeld ()
 }
 
 void
-CC_Lock::dump ()
+CC_Lock::dump () const
 {
   ORBSVCS_DEBUG ((LM_DEBUG,
               "mode_ %i, lock_held_: %i\n",
@@ -217,7 +217,7 @@ void CC_LockModeIterator::Next ()
 }
 
 CORBA::Boolean
-CC_LockModeIterator::IsDone ()
+CC_LockModeIterator::IsDone () const
 {
   if (current_ == CosConcurrencyControl::write)
     return 1;
@@ -226,7 +226,7 @@ CC_LockModeIterator::IsDone ()
 }
 
 CosConcurrencyControl::lock_mode
-CC_LockModeIterator::GetLockMode ()
+CC_LockModeIterator::GetLockMode () const
 {
   return current_;
 }

@@ -56,8 +56,7 @@ ACE_UTF8_Encoding_Converter::from_utf8 (ACE_Byte const *source,
 {
   if (this->native_ != nullptr)
     {
-      return this->native_->from_utf8 (source, source_size,
-                                      target, target_size, strict);
+      return this->native_->from_utf8 (source, source_size, target, target_size, strict);
     }
 
   ACE_TCHAR* targetStart = static_cast<ACE_TCHAR*> (target);

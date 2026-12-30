@@ -15,6 +15,7 @@ class test_i : public POA_test
 public:
   test_i &operator= (test_i const &) = delete;
   test_i &operator= (test_i &&) = delete;
+
   void deactivate_self () override;
 
   PortableServer::POA_ptr _default_POA () override;
@@ -36,7 +37,7 @@ test_i::deactivate_self ()
   this->poa_->deactivate_object (this->id_);
 
   // Exception flag
-  int expected_exception_raised {};
+  bool expected_exception_raised {};
 
   try
     {
@@ -45,7 +46,7 @@ test_i::deactivate_self ()
   catch (PortableServer::POA::ObjectNotActive const &)
     {
       // This is the correct exception! Ignore
-      expected_exception_raised = 1;
+      expected_exception_raised = true;
     }
   catch (CORBA::Exception const &ex)
     {
@@ -65,7 +66,7 @@ test_object_deactivation (PortableServer::POA_ptr poa,
                           PortableServer::ObjectId const &id)
 {
   test_i servant;
-  int expected_exception_raised {};
+  bool expected_exception_raised {};
 
   PortableServer::ObjectId_var const invalid_id = PortableServer::string_to_ObjectId ("invalid id");
 
@@ -76,7 +77,7 @@ test_object_deactivation (PortableServer::POA_ptr poa,
   catch (PortableServer::POA::ObjectNotActive const &)
     {
       // This is the correct exception! Ignore
-      expected_exception_raised = 1;
+      expected_exception_raised = true;
     }
   catch (CORBA::Exception const &ex)
     {
@@ -94,7 +95,7 @@ test_object_deactivation (PortableServer::POA_ptr poa,
   poa->deactivate_object (id);
 
   // Reset flag
-  expected_exception_raised = 0;
+  expected_exception_raised = false;
 
   try
     {
@@ -103,7 +104,7 @@ test_object_deactivation (PortableServer::POA_ptr poa,
   catch (PortableServer::POA::ObjectNotActive const &)
     {
       // This is the correct exception! Ignore
-      expected_exception_raised = 1;
+      expected_exception_raised = true;
     }
   catch (CORBA::Exception const &ex)
     {

@@ -19,9 +19,9 @@ Client_Request_Interceptor::send_request (
     this->client_side_test (ri);
 
   if (!client_side)
-    {
-      return;  // Don't continue if the server side is being tested.
-    }
+  {
+    return;  // Don't continue if the server side is being tested.
+  }
 
   ACE_DEBUG ((LM_INFO,
               "%C.send_request",
@@ -77,9 +77,9 @@ Client_Request_Interceptor::send_poll (
     this->client_side_test (ri);
 
   if (!client_side)
-    {
-      return;  // Don't continue if the server side is being tested.
-    }
+  {
+    return;  // Don't continue if the server side is being tested.
+  }
 
   ACE_DEBUG ((LM_INFO,
               "%C.send_poll\n",
@@ -96,9 +96,9 @@ Client_Request_Interceptor::receive_reply (
     this->client_side_test (ri);
 
   if (!client_side)
-    {
-      return;  // Don't continue if the server side is being tested.
-    }
+  {
+    return;  // Don't continue if the server side is being tested.
+  }
 
   ++this->ending_interception_point_count_;
 
@@ -154,15 +154,13 @@ Client_Request_Interceptor::receive_exception (
     this->client_side_test (ri);
 
   if (!client_side)
-    {
-      return;  // Don't continue if the server side is being tested.
-    }
+  {
+    return;  // Don't continue if the server side is being tested.
+  }
 
   ++this->ending_interception_point_count_;
 
-  ACE_DEBUG ((LM_INFO,
-              "%C.receive_exception",
-              this->name_.in ()));
+  ACE_DEBUG ((LM_INFO, "%C.receive_exception", this->name_.in ()));
 
   if (std::strcmp ("CLIENT B", this->name_.in ()) == 0)
     {
@@ -234,9 +232,9 @@ Client_Request_Interceptor::receive_other (
     this->client_side_test (ri);
 
   if (!client_side)
-    {
-      return;  // Don't continue if the server side is being tested.
-    }
+  {
+    return;  // Don't continue if the server side is being tested.
+  }
 
   ++this->ending_interception_point_count_;
 
@@ -251,5 +249,5 @@ Client_Request_Interceptor::client_side_test (
 {
   CORBA::String_var op = info->operation ();
 
-  return std::strcmp (op.in (), "client_test") == 0 ? 1 : 0;
+  return std::strcmp (op.in (), "client_test") == 0;
 }

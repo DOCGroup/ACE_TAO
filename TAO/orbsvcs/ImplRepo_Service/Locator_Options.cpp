@@ -498,12 +498,7 @@ Options::load_registry_options ()
 #if defined (ACE_WIN32)
   HKEY key {};
   // Create or open the parameters key
-  LONG err = ACE_TEXT_RegOpenKeyEx (SERVICE_REG_ROOT,
-                             SERVICE_REG_PATH,
-                             0,
-                             KEY_READ,
-                             &key
-                             );
+  LONG err = ACE_TEXT_RegOpenKeyEx (SERVICE_REG_ROOT, SERVICE_REG_PATH, 0, KEY_READ, &key );
   if (err != ERROR_SUCCESS)
     {
       // If there aren't any saved parameters, then that's ok.
@@ -551,8 +546,7 @@ Options::load_registry_options ()
 
   tmp = 0;
   sz = sizeof(tmp);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("PingInterval"), 0, &type,
-    (LPBYTE) &tmp, &sz);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("PingInterval"), 0, &type, (LPBYTE) &tmp, &sz);
   if (err == ERROR_SUCCESS)
     {
       ACE_ASSERT (type == REG_DWORD);
@@ -628,8 +622,7 @@ Options::load_registry_options ()
     }
 
   sz = sizeof(imr_type_);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("ImrType"), 0, &type,
-    (LPBYTE) &this->imr_type_ , &sz);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("ImrType"), 0, &type, (LPBYTE) &this->imr_type_ , &sz);
   if (err == ERROR_SUCCESS)
     {
       ACE_ASSERT (type == REG_DWORD);
@@ -647,8 +640,7 @@ Options::load_registry_options ()
 
   tmp = 0;
   sz = sizeof(tmp);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("FtUpdateDelay"), 0, &type,
-    (LPBYTE) &tmp, &sz);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("FtUpdateDelay"), 0, &type, (LPBYTE) &tmp, &sz);
   if (err == ERROR_SUCCESS)
     {
       ACE_ASSERT (type == REG_DWORD);

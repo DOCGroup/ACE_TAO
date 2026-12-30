@@ -59,7 +59,7 @@ private:
   CORBA::ORB_var orb_ {};
 
   /// Function to read the Notifier IOR from a file.
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Parses the arguments passed on the command line.
   int parse_args ();
@@ -72,7 +72,7 @@ private:
    ACE_Reactor *reactor_used () const;
 
   /// This method used for getting stock information from a file.
-  int read_file (ACE_TCHAR *filename);
+  int read_file (ACE_TCHAR const *filename);
 
   /// # of arguments on the command line.
   int argc_ {};

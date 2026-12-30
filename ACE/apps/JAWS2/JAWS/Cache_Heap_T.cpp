@@ -55,13 +55,13 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::~JAWS_Cache_Heap ()
   this->allocator_ = nullptr;
 }
 
-template <class EXT_ID, class FACT, class H_FN, class E_FN> int
+template <class EXT_ID, class FACT, class H_FN, class E_FN> bool
 JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::is_empty () const
 {
   return (this->size_ == 0);
 }
 
-template <class EXT_ID, class FACT, class H_FN, class E_FN> int
+template <class EXT_ID, class FACT, class H_FN, class E_FN> bool
 JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::is_full () const
 {
   return (this->size_ == this->maxsize_);
@@ -222,7 +222,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::remove (EXT_ID &ext_id,
       return -1;
     }
 
-  Cache_Heap_Item *item = this->heap_[0];
+  Cache_Heap_Item * item = this->heap_[0];
   item->int_id_->heap_item (nullptr);
 
   this->remove_i ();
@@ -246,7 +246,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::remove (void *item)
       return 0;
     }
 
-  Cache_Heap_Item *real_item = static_cast<Cache_Heap_Item *> (item);
+  Cache_Heap_Item * const real_item = static_cast<Cache_Heap_Item *> (item);
 
   // Make sure the item is where it thinks it is.
   if (this->heap_[real_item->heap_idx_] != real_item)
@@ -299,7 +299,7 @@ JAWS_Cache_Heap_Item (EXT_ID const &ext_id, JAWS_Cache_Object *const &int_id)
 }
 
 template <class EXT_ID, class FACT, class H_FN, class E_FN> unsigned int
-JAWS_Cache_Heap_Item<EXT_ID,FACT,H_FN,E_FN>::priority ()
+JAWS_Cache_Heap_Item<EXT_ID,FACT,H_FN,E_FN>::priority () const
 {
   return this->int_id_->priority ();
 }

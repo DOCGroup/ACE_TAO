@@ -1,4 +1,5 @@
 #include "TestS.h"
+#include <string>
 #include "tao/IORManipulation/IORManip_IIOP_Filter.h"
 #include "tao/Stub.h"
 
@@ -7,14 +8,15 @@ class Filter_Localhost : public TAO_IORManip_IIOP_Filter
 public:
   Filter_Localhost &operator= (Filter_Localhost const &) = delete;
   Filter_Localhost &operator= (Filter_Localhost &&) = delete;
+
   CORBA::Boolean profile_info_matches (TAO_IORManip_IIOP_Filter::Profile_Info const &pinfo) override;
 };
 
 CORBA::Boolean
 Filter_Localhost::profile_info_matches (TAO_IORManip_IIOP_Filter::Profile_Info const &pinfo)
 {
-  static ACE_CString const localhost ("localhost");
-  static ACE_CString const localip ("127.0.0.1");
+  static std::string const localhost ("localhost");
+  static std::string const localip ("127.0.0.1");
   return (pinfo.host_name_ != localhost && pinfo.host_name_ != localip);
 }
 

@@ -97,10 +97,7 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
         {
           char *stringified = TAO_IFR_Service_Utils::int_to_string (j);
           status =
-            this->repo_->config ()->open_section (ops_key,
-                                                  stringified,
-                                                  false,
-                                                  op_key);
+            this->repo_->config ()->open_section (ops_key, stringified, false, op_key);
 
           if (status == 0)
             {
@@ -156,10 +153,7 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
           ACE_Configuration_Section_Key attr_key;
           char *stringified = TAO_IFR_Service_Utils::int_to_string (j);
           status =
-            this->repo_->config ()->open_section (attrs_key,
-                                                  stringified,
-                                                  false,
-                                                  attr_key);
+            this->repo_->config ()->open_section (attrs_key, stringified, false, attr_key);
 
           if (status == 0)
             {
@@ -233,13 +227,7 @@ TAO_InterfaceAttrExtension_i::create_ext_attribute (
 
   this->update_key ();
 
-  return this->create_ext_attribute_i (id,
-                                       name,
-                                       version,
-                                       type,
-                                       mode,
-                                       get_exceptions,
-                                       set_exceptions);
+  return this->create_ext_attribute_i (id, name, version, type, mode, get_exceptions, set_exceptions);
 }
 
 CORBA::ExtAttributeDef_ptr

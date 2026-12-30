@@ -71,16 +71,16 @@ public:
                                  TimeBase::TimeT upper) override;
 
   /// Return the globally synchronized time.
-  CORBA::ULongLong get_time ();
+  CORBA::ULongLong get_time () const;
 
   /// Returns the time displacement factor.
-  CORBA::Short time_displacement_factor ();
+  CORBA::Short time_displacement_factor () const;
 
   /// Set the TDF.
   void time_displacement_factor (CORBA::Short);
 
   /// Get method for inaccuracy.
-  TimeBase::InaccuracyT inaccuracy ();
+  TimeBase::InaccuracyT inaccuracy () const;
 
   /// Set method for inaccuracy.
   void inaccuracy (TimeBase::InaccuracyT inaccuracy);

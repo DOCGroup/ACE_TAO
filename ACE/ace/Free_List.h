@@ -126,6 +126,12 @@ protected:
 
   /// Synchronization variable for ACE_Timer_Queue.
   ACE_LOCK mutex_;
+
+private:
+#if defined (__GNUC__)
+  __attribute__ ((noinline))
+#endif
+  static void delete_element (T *element);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -28,7 +28,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
     switch (c)
       {
       case 'x':
-        options.shutdown = 1;
+        options.shutdown = true;
         break;
 
       case 'k':
@@ -160,7 +160,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       worker.thr_mgr ()->wait ();
 
       if (worker.received_ex_kind () != options.expected_exception_kind
-        || worker.num_received_ex () != options.expected_exceptions)
+          || worker.num_received_ex () != options.expected_exceptions)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
           ("(%P|%t)client: test failed - expected is different from received. "
@@ -199,7 +199,7 @@ Worker::svc ()
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR ((LM_ERROR,
-                      "Object reference <%s> is nil.\n",
+                      ACE_TEXT ("Object reference <%s> is nil.\n"),
                       this->options_.ior));
           return 0;
         }

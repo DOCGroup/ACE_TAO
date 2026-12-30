@@ -126,7 +126,7 @@ int
 TAO_Muxed_TMS::dispatch_reply (TAO_Pluggable_Reply_Params &params)
 {
   int result {};
-  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd(nullptr);
+  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd {};
 
   // Grab the reply dispatcher for this id.
   {
@@ -176,7 +176,7 @@ int
 TAO_Muxed_TMS::reply_timed_out (CORBA::ULong request_id)
 {
   int result {};
-  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd(nullptr);
+  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd {};
 
   // Grab the reply dispatcher for this id.
   {

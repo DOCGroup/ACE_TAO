@@ -121,7 +121,7 @@ public:
   int svc () override;
 
   void stop ();
-  CORBA::ULong pull_count ();
+  CORBA::ULong pull_count () const;
 
   /// Run a single iteration of the test
   void run ();
@@ -138,7 +138,7 @@ private:
 
   /// If nonzero, pause for @c milliseconds_ before each
   /// event.
-  int milliseconds_;
+  int const milliseconds_;
 
   TAO_SYNCH_MUTEX lock_;
 };

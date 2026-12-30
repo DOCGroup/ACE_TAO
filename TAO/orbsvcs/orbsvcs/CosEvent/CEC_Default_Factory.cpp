@@ -52,7 +52,7 @@ TAO_CEC_Default_Factory::init_svcs ()
 }
 
 int
-TAO_CEC_Default_Factory::parse_collection_arg (ACE_TCHAR* opt)
+TAO_CEC_Default_Factory::parse_collection_arg (ACE_TCHAR *opt)
 {
   int collection_type {};
   int synch_type {};

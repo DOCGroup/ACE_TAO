@@ -63,7 +63,7 @@ initialize (TEST_MALLOC *allocator)
   ACE_ALLOCATOR_RETURN (ptr,
                         allocator->malloc (sizeof (Test_Data)),
                         nullptr);
-  Test_Data * const data2 = new (ptr) Test_Data;
+  Test_Data *const data2 = new (ptr) Test_Data {};
 
   data1->next_ = nullptr;
   data1->i1_ = 111;
@@ -78,7 +78,7 @@ initialize (TEST_MALLOC *allocator)
   ACE_ALLOCATOR_RETURN (ptr,
                         allocator->malloc (sizeof (Long_Test)),
                         nullptr);
-  Long_Test *lt = new (ptr) Long_Test;
+  Long_Test *lt = new (ptr) Long_Test {};
 
   lt->array_[0] = 1000;
   lt->array_[1] = 1001;
@@ -95,7 +95,7 @@ initialize (TEST_MALLOC *allocator)
   ACE_ALLOCATOR_RETURN (ptr,
                         allocator->malloc (sizeof (Long_Test)),
                         nullptr);
-  lt = new (ptr) Long_Test;
+  lt = new (ptr) Long_Test {};
 
   lt->array_[0] = 2000;
   lt->array_[1] = 2001;
@@ -155,8 +155,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // This is the first time in, so we allocate the memory and bind it
   // to the name "foo".
-  if (allocator->find ("foo",
-                       data) == -1)
+  if (allocator->find ("foo", data) == -1)
     {
       data = initialize (allocator.get ());
 

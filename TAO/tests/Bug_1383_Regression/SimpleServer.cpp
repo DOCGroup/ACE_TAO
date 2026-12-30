@@ -15,7 +15,7 @@ void advertise (CORBA::ORB_ptr orb, CORBA::Object_ptr obj)
     }
   else
     {
-      iorTable->rebind("Simple", str.in());
+      iorTable->rebind("Simple", str.in ());
       ACE_DEBUG ((LM_DEBUG, "regisered\n"));
     }
   // we could also advertise the object reference to a naming and/or

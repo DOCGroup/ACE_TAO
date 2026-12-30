@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <string>
 #include "orbsvcs/Notify/Method_Request_Dispatch.h"
 #include "orbsvcs/Notify/ProxySupplier.h"
 #include "orbsvcs/Notify/Consumer.h"
@@ -59,9 +60,9 @@ TAO_Notify_Method_Request_Dispatch::~TAO_Notify_Method_Request_Dispatch () = def
 int TAO_Notify_Method_Request_Dispatch::execute_i ()
 {
   if (this->proxy_supplier_->has_shutdown ())
-    {
-      return 0; // If we were shutdown while waiting in the queue, return with no action.
-    }
+  {
+    return 0; // If we were shutdown while waiting in the queue, return with no action.
+  }
 
   if (this->filtering_ == 1)
     {
@@ -116,7 +117,7 @@ TAO_Notify_Method_Request_Dispatch::unmarshal (
 {
   bool ok = true;
   TAO_Notify_Method_Request_Dispatch_Queueable * result {};
-  ACE_CString textpath;
+  std::string textpath;
   CORBA::ULong count;
   if (cdr.read_ulong (count))
   {

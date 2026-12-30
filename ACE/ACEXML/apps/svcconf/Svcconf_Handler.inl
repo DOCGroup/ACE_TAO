@@ -30,7 +30,7 @@ ACE_Parsed_Info::name (ACEXML_Char const *n)
 }
 
 ACE_INLINE ACEXML_Char const *
-ACE_Parsed_Info::name ()
+ACE_Parsed_Info::name () const
 {
   return this->name_;
 }
@@ -47,7 +47,7 @@ ACE_Parsed_Info::service_type (int type)
 }
 
 ACE_INLINE int
-ACE_Parsed_Info::service_type ()
+ACE_Parsed_Info::service_type () const
 {
   return this->service_type_;
 }
@@ -60,7 +60,7 @@ ACE_Parsed_Info::active (bool a)
 }
 
 ACE_INLINE bool
-ACE_Parsed_Info::active ()
+ACE_Parsed_Info::active () const
 {
   return this->active_;
 }
@@ -77,7 +77,7 @@ ACE_Parsed_Info::path (ACEXML_Char const *p)
 }
 
 ACE_INLINE ACEXML_Char const *
-ACE_Parsed_Info::path ()
+ACE_Parsed_Info::path () const
 {
   return this->path_;
 }
@@ -94,7 +94,7 @@ ACE_Parsed_Info::init_func (ACEXML_Char const *n)
 }
 
 ACE_INLINE ACEXML_Char const *
-ACE_Parsed_Info::init_func ()
+ACE_Parsed_Info::init_func () const
 {
   return this->init_func_;
 }
@@ -111,7 +111,7 @@ ACE_Parsed_Info::init_params (ACEXML_Char const *n)
 }
 
 ACE_INLINE ACEXML_Char const *
-ACE_Parsed_Info::init_params ()
+ACE_Parsed_Info::init_params () const
 {
   return this->init_params_;
 }

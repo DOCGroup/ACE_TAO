@@ -22,14 +22,14 @@ public:
                    size_t start,
                    size_t length) override;
 
-  ACEXML_Char const *get_test_string ()
+  ACEXML_Char const *get_test_string () const
     { return Basic_Content_Tester::test_string_; }
 
 private:
-  static ACEXML_Char const *test_string_;
+  static ACEXML_Char const * const test_string_;
 };
 
-ACEXML_Char const * Basic_Content_Tester::test_string_ =
+ACEXML_Char const * const Basic_Content_Tester::test_string_ =
   ACE_TEXT ("<?xml version=\"1.0\"?>")
   ACE_TEXT ("<translation type=\"unfinished\">Example\n")
   ACE_TEXT ("d&apos;internationalisation</translation>");

@@ -1,4 +1,5 @@
 #include "ace/Service_Config.h"
+#include <string>
 #include "tao/Strategies/advanced_resource.h"
 
 #include "tao/Strategies/UIOP_Factory.h"
@@ -161,17 +162,21 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
               this->reactor_type_ = TAO_REACTOR_SELECT_ST;
             }
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("wfmo")) == 0)
+            {
 #if defined(ACE_WIN32)
               this->reactor_type_ = TAO_REACTOR_WFMO;
 #else
               this->report_unsupported_error (ACE_TEXT ("WFMO Reactor"));
 #endif /* ACE_WIN32 */
+            }
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("msg_wfmo")) == 0)
+            {
 #if defined(ACE_WIN32) && !defined (ACE_LACKS_MSG_WFMO)
               this->reactor_type_ = TAO_REACTOR_MSGWFMO;
 #else
               this->report_unsupported_error (ACE_TEXT ("MsgWFMO Reactor"));
 #endif /* ACE_WIN32 && !ACE_LACKS_MSG_WFMO */
+            }
 
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("tp")) == 0)
             {
@@ -279,9 +284,11 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
           arg_shifter.consume_arg ();
         }
       else
-        // Any arguments that don't match are ignored so that they can
-        // be passed to the TAO_Default_Resource_Factory.
-        arg_shifter.ignore_arg ();
+        {
+          // Any arguments that don't match are ignored so that they can
+          // be passed to the TAO_Default_Resource_Factory.
+          arg_shifter.ignore_arg ();
+        }
     }
 
   // If -ORBReactorThreadQueue was passed, make sure it matches the
@@ -396,7 +403,7 @@ TAO_Advanced_Resource_Factory::init_protocol_factories ()
 
   for (; factory != end; ++factory)
     {
-      ACE_CString const &name = (*factory)->protocol_name ();
+      std::string const &name = (*factory)->protocol_name ();
 
       (*factory)->factory (
         ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (name.c_str ()));

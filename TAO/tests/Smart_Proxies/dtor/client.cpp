@@ -21,7 +21,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
       {
       case 'i':
         options.ior = get_opts.opt_arg ();
-      break;
+        break;
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -49,22 +49,21 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var obj = orb->string_to_object (options.ior);
 
       // Force a scope to observe destruction of the smart proxy.
-    {
-      Test_Smart_Factory *test_factory {};
-      ACE_NEW_RETURN (test_factory,
-                      Test_Smart_Factory,
-                      -1);
+      {
+        Test_Smart_Factory *test_factory {};
+        ACE_NEW_RETURN (test_factory, Test_Smart_Factory, -1);
 
         ACE_UNUSED_ARG (test_factory);
 
         Test_var server = Test::_narrow (obj.in ());
 
-      if (CORBA::is_nil (server.in())) {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Object reference <%s> is nil.\n",
-                           options.ior),
-                          1);
-      }
+        if (CORBA::is_nil (server.in ()))
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Object reference <%s> is nil.\n",
+                               options.ior),
+                              1);
+          }
 
         server->hello (3);
 
@@ -75,8 +74,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (ne)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Not a Messenger object reference\n"),
-                            1);
+                               "Not a Messenger object reference\n"),
+                              1);
         }
       else
       {
@@ -95,7 +94,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // here we should get the smart proxy destructor printout
     if (!dtor_called) {
       ACE_ERROR_RETURN ((LM_ERROR,
-                        "The Smart proxy is not deleted\n"), 1);
+                             "The Smart proxy is not deleted\n"), 1);
     }
 
     orb->destroy ();

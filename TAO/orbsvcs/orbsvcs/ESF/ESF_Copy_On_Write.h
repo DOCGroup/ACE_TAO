@@ -83,7 +83,7 @@ public:
   TAO_ESF_Copy_On_Write_Write_Guard (ACE_SYNCH_MUTEX_T &mutex,
                                      ACE_SYNCH_CONDITION_T &cond,
                                      int &pending_writes,
-                                     int &writing_flag,
+                                     bool &writing_flag,
                                      Collection*& collection);
   ~TAO_ESF_Copy_On_Write_Write_Guard ();
   TAO_ESF_Copy_On_Write_Write_Guard (TAO_ESF_Copy_On_Write_Write_Guard const &) = delete;
@@ -97,7 +97,7 @@ private:
   ACE_SYNCH_MUTEX_T &mutex;
   ACE_SYNCH_CONDITION_T &cond;
   int &pending_writes;
-  int &writing_flag;
+  bool &writing_flag;
   Collection *&collection;
 };
 
@@ -146,7 +146,7 @@ private:
    * threads can use the collection simulatenously, but only one
    * change it.
    */
-  int writing_;
+  bool writing_ {};
 
   /// A condition variable to wait to synchronize multiple writers.
   ACE_SYNCH_CONDITION_T cond_;

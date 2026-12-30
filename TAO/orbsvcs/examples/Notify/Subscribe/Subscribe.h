@@ -115,7 +115,7 @@ class Subscribe_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  Subscribe_StructuredPushConsumer (Subscribe* subscribe);
+  Subscribe_StructuredPushConsumer (Subscribe *subscribe);
   Subscribe_StructuredPushConsumer (Subscribe_StructuredPushConsumer const &) = delete;
   Subscribe_StructuredPushConsumer &operator= (Subscribe_StructuredPushConsumer const &) = delete;
   Subscribe_StructuredPushConsumer (Subscribe_StructuredPushConsumer &&) = delete;
@@ -147,13 +147,11 @@ protected:
   ~Subscribe_StructuredPushConsumer () override = default;
 
   // = NotifyPublish method
-    void offer_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed) override;
+    void offer_change (CosNotification::EventTypeSeq const &added,
+                       CosNotification::EventTypeSeq const &removed) override;
 
   // = StructuredPushSupplier methods
-  void push_structured_event (
-        CosNotification::StructuredEvent const & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
   void disconnect_structured_push_consumer () override;
 };
@@ -179,7 +177,7 @@ public:
   void disconnect ();
 
   /// Send one event.
-  virtual void send_event (CosNotification::StructuredEvent const& event);
+  virtual void send_event (CosNotification::StructuredEvent const &event);
 
 protected:
   /// The proxy that we are connected to.
@@ -192,9 +190,8 @@ protected:
   ~Subscribe_StructuredPushSupplier () override = default;
 
   // = NotifySubscribe
-  void subscription_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const &removed) override;
+  void subscription_change (CosNotification::EventTypeSeq const &added,
+                            CosNotification::EventTypeSeq const &removed) override;
 
   // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;

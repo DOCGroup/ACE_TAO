@@ -54,19 +54,27 @@ TAO_GIOP_Message_Generator_Parser_12::write_request_header (
   else if (response_flags == CORBA::Octet (Messaging::SYNC_NONE)
            || response_flags == CORBA::Octet (Messaging::SYNC_WITH_TRANSPORT)
            || response_flags == CORBA::Octet (TAO::SYNC_DELAYED_BUFFERING))
-    // No response required.
-    msg << ACE_OutputCDR::from_octet (0);
+    {
+      // No response required.
+      msg << ACE_OutputCDR::from_octet (0);
+    }
 
   else if (response_flags == CORBA::Octet (Messaging::SYNC_WITH_SERVER))
-    // Return before dispatching to the servant
-    msg << ACE_OutputCDR::from_octet (1);
+    {
+      // Return before dispatching to the servant
+      msg << ACE_OutputCDR::from_octet (1);
+    }
 
   else if (response_flags == CORBA::Octet (Messaging::SYNC_WITH_TARGET))
-    // Return after dispatching servant.
-    msg << ACE_OutputCDR::from_octet (3);
+    {
+      // Return after dispatching servant.
+      msg << ACE_OutputCDR::from_octet (3);
+    }
   else
-    // Until more flags are defined by the OMG.
-    return false;
+    {
+      // Until more flags are defined by the OMG.
+      return false;
+    }
 
   // The reserved field
   CORBA::Octet reserved[3] = {0, 0, 0};
@@ -120,7 +128,7 @@ TAO_GIOP_Message_Generator_Parser_12::write_locate_request_header (
   // here.
   // We need to align the pointer
   //  if (msg.align_write_ptr (TAO_GIOP_MESSAGE_ALIGN_PTR) == -1)
-  //  return 0;
+  //  return false;
 
   // Return success
   return true;

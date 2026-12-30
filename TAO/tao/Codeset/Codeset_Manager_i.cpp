@@ -91,7 +91,7 @@ TAO_Codeset_Manager_i::set_tcs (TAO_Profile &theProfile,
 {
   /// If tcs is already set on the transport then do not process,
   /// use existing transport as CDR have translators set.
-  TAO_Tagged_Components& theTaggedComp = theProfile.tagged_components ();
+  TAO_Tagged_Components const &theTaggedComp = theProfile.tagged_components ();
 
   CONV_FRAME::CodeSetComponentInfo remote;
 
@@ -162,7 +162,7 @@ TAO_Codeset_Manager_i::process_service_context (TAO_ServerRequest &request)
 {
   // Get the service Context from an object of TAO_ServerRequest
   // and set the TCS values on the Transport
-  TAO_Service_Context &service_cntx = request.request_service_context ();
+  TAO_Service_Context const &service_cntx = request.request_service_context ();
   IOP::ServiceContext context;
   context.context_id = IOP::CodeSets;
 
@@ -266,9 +266,8 @@ TAO_Codeset_Manager_i::generate_service_context (TAO_Operation_Details &opd,
 }
 
 /// Checks whether the NCS is a part of CCS
-int
-TAO_Codeset_Manager_i::isElementOf (CONV_FRAME::CodeSetId id,
-                                    CONV_FRAME::CodeSetComponent &cs_comp)
+bool
+TAO_Codeset_Manager_i::isElementOf (CONV_FRAME::CodeSetId id, CONV_FRAME::CodeSetComponent const &cs_comp) const
 {
   for (CORBA::ULong i {};
        i < cs_comp.conversion_code_sets.length ();
@@ -276,19 +275,19 @@ TAO_Codeset_Manager_i::isElementOf (CONV_FRAME::CodeSetId id,
     {
       if (id == cs_comp.conversion_code_sets[i])
       {
-        return 1;
+        return true;
       }
     }
 
-  return 0;
+  return false;
 }
 
 /// Find the Intersection of Client and Server CCS's
 CONV_FRAME::CodeSetId
-TAO_Codeset_Manager_i::intersectionOf (CONV_FRAME::CodeSetComponent &cs_comp1,
-                                       CONV_FRAME::CodeSetComponent &cs_comp2)
+TAO_Codeset_Manager_i::intersectionOf (CONV_FRAME::CodeSetComponent const &cs_comp1,
+                                       CONV_FRAME::CodeSetComponent const &cs_comp2) const
 {
-  for(CORBA::ULong index {};
+  for (CORBA::ULong index {};
        index < cs_comp1.conversion_code_sets.length();
        ++index )
     {
@@ -303,7 +302,7 @@ TAO_Codeset_Manager_i::intersectionOf (CONV_FRAME::CodeSetComponent &cs_comp1,
 
 int
 TAO_Codeset_Manager_i::isCompatible(CONV_FRAME::CodeSetId cs1,
-                                    CONV_FRAME::CodeSetId cs2 )
+                                    CONV_FRAME::CodeSetId cs2 ) const
 {
   // Call the is_compatible method of ACE_Codeset_Registry
   return ACE_Codeset_Registry::is_compatible(cs1,cs2);
@@ -311,8 +310,8 @@ TAO_Codeset_Manager_i::isCompatible(CONV_FRAME::CodeSetId cs1,
 
 /// returns the TCS for Char / Wchar
 CONV_FRAME::CodeSetId
-TAO_Codeset_Manager_i::computeTCS (CONV_FRAME::CodeSetComponent &remote,
-                                   CONV_FRAME::CodeSetComponent &local)
+TAO_Codeset_Manager_i::computeTCS (CONV_FRAME::CodeSetComponent const &remote,
+                                   CONV_FRAME::CodeSetComponent const &local) const
 {
   if (remote.native_code_set == local.native_code_set)
     {
@@ -403,8 +402,7 @@ TAO_Codeset_Manager_i::open(TAO_ORB_Core& core)
   core.service_context_registry ().bind (IOP::CodeSets, h);
 
   // add in from the service configurator
-  this->codeset_info_.ForCharData.native_code_set =
-    this->char_descriptor_.ncs();
+  this->codeset_info_.ForCharData.native_code_set = this->char_descriptor_.ncs();
   this->codeset_info_.ForWcharData.native_code_set =
     this->wchar_descriptor_.ncs();
   ACE_OutputCDR::wchar_maxbytes(this->wchar_descriptor_.max_bytes());
@@ -525,8 +523,8 @@ TAO_Codeset_Manager_i::get_wchar_trans (CONV_FRAME::CodeSetId tcs)
 }
 
 TAO_Codeset_Translator_Base *
-TAO_Codeset_Manager_i::get_translator_i (TAO_Codeset_Descriptor& cd,
-                                         CONV_FRAME::CodeSetId tcs)
+TAO_Codeset_Manager_i::get_translator_i (TAO_Codeset_Descriptor const &cd,
+                                         CONV_FRAME::CodeSetId tcs) const
 {
   for (TAO_Codeset_Descriptor::Translator_Node *tlist = cd.translators();
        tlist; tlist = tlist->next_)

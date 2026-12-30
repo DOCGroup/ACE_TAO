@@ -34,12 +34,12 @@ public:
 
   void go () override
   {
-    started_ = true;
+    this->started_ = true;
   }
 
   void done () override
   {
-    started_ = false;
+    this->started_ = false;
   }
 
   void wait_for_startup ()
@@ -68,6 +68,7 @@ class Supplier_Client : public Notify_Test_Client
 public:
   Supplier_Client& operator= (Supplier_Client const&) = delete;
   Supplier_Client& operator= (Supplier_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
@@ -147,9 +148,7 @@ send_event (int id)
 static void create_supplier (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                              PortableServer::POA_ptr poa)
 {
-  ACE_NEW_THROW_EX (supplier,
-                    TAO_Notify_Tests_StructuredPushSupplier (),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_StructuredPushSupplier (), CORBA::NO_MEMORY ());
 
   supplier->init (poa);
   supplier->connect (admin);

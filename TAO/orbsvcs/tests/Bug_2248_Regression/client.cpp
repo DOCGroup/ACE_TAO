@@ -224,7 +224,7 @@ int
 Manager::set_properties (TAO_IOP::TAO_IOR_Manipulation_ptr iorm,
                          CORBA::Object_ptr merged_set,
                          CORBA::Object_ptr primary,
-                         CORBA::ULong version)
+                         CORBA::ULong const version)
 {
   FT::TagFTGroupTaggedComponent ft_tag_component;
 
@@ -235,7 +235,7 @@ Manager::set_properties (TAO_IOP::TAO_IOR_Manipulation_ptr iorm,
   ft_tag_component.component_version.minor = static_cast<CORBA::Octet> (0);
 
   // Domain id
-  char const *id = "iogr_testing";
+  constexpr char id[] {"iogr_testing"};
   ft_tag_component.group_domain_id = id;
 
   // Object group id
@@ -256,8 +256,7 @@ Manager::set_properties (TAO_IOP::TAO_IOR_Manipulation_ptr iorm,
   // See we are setting the second ior as the primary
   if (retval != 0)
     {
-      retval = iorm->set_property (&iogr_prop,
-                                    merged_set);
+      retval = iorm->set_property (&iogr_prop, merged_set);
     }
 
   return 0;
@@ -301,7 +300,7 @@ Manager::write_to_file (CORBA::Object_ptr ior, ACE_TCHAR const *ior_output_file)
         ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
       if (!output_file)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s",
+                           ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                            ior_output_file),
                           1);
       ACE_OS::fprintf (output_file.get (), "%s", iorref.in ());
@@ -311,7 +310,7 @@ Manager::write_to_file (CORBA::Object_ptr ior, ACE_TCHAR const *ior_output_file)
 }
 
 CORBA::ORB_ptr
-Manager::orb ()
+Manager::orb () const
 {
   return this->orb_.in ();
 }

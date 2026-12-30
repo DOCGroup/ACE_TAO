@@ -51,7 +51,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (root_poa.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Server panic: nil RootPOA\n"),
+                             ACE_TEXT (" (%P|%t) Server panic: nil RootPOA\n")),
                             1);
         }
 
@@ -68,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test::Sleeper_var const sleeper = Test::Sleeper::_narrow (object.in ());
       CORBA::String_var const ior = orb->object_to_string (sleeper.in ());
 
-      ACE_DEBUG ((LM_DEBUG,"Server calling poa_manager::activate()\n"));
+      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling poa_manager::activate()\n")));
       poa_manager->activate ();
 
       // Output the IOR to the <ior_output_file>
@@ -77,15 +77,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file %s for writing IOR: %C",
+                             ACE_TEXT ("Cannot open output file %s for writing IOR: %C"),
                              ior_output_file,
                              ior.in ()),
                                 1);
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      TAO_ORB_Core_TSS_Resources &tss =
-        *orb->orb_core ()->get_tss_resources ();
+      TAO_ORB_Core_TSS_Resources const &tss = *orb->orb_core ()->get_tss_resources ();
 
       // The API calls it a lane but DTP Thread Pools
       // are always a single lane.
@@ -93,17 +92,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (pool == nullptr)
         {
-          ACE_DEBUG ((LM_DEBUG,"Server calling orb->run()\n"));
+          ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling orb->run()\n")));
           orb->run ();
         }
       else
         {
           ACE_OS::sleep (1);
-          ACE_DEBUG ((LM_DEBUG,"Server calling pool->wait()\n"));
+          ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling pool->wait()\n")));
           pool->wait ();
         }
 
-      ACE_DEBUG ((LM_DEBUG, "(%P|%t) Server - event loop finished\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Server - event loop finished\n")));
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)

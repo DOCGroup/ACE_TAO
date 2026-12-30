@@ -44,8 +44,8 @@ public:
   void method (CORBA::ULong reply_number) override
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "client: AMI Reply %d @ %T\n",
-                  reply_number));
+                ACE_TEXT ("client: AMI Reply %u @ %T\n"),
+                reply_number));
 
       // Last reply flips the flag.
       if (reply_number == iterations)
@@ -138,7 +138,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 
   if (IOR == 0)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       "Please specify the IOR for the servant\n"), -1);
+                       ACE_TEXT ("Please specify the IOR for the servant\n")), -1);
 
   // Without AMI, replies are immediate.
   if (!invoke_ami_style)
@@ -262,7 +262,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (CORBA::ULong i = 1; i <= iterations; ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "client: Iteration %d @ %T\n",
+                      ACE_TEXT ("client: Iteration %u @ %T\n"),
                       i));
 
           if (invoke_ami_style)
@@ -280,7 +280,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                    reply_number);
 
               ACE_DEBUG ((LM_DEBUG,
-                          "client: Regular Reply %d @ %T\n",
+                          ACE_TEXT ("client: Regular Reply %u @ %T\n"),
                           reply_number));
             }
 

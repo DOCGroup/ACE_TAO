@@ -54,7 +54,7 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
       }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Execution parameters:\n"
+                  ACE_TEXT ("Execution parameters:\n")
                   "  suppliers = <%d>\n"
                   "  event count = <%d>\n"
                   "  event period = <%d>\n"

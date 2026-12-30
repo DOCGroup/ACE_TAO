@@ -162,7 +162,7 @@ Sender::init (int argc,
                       -1);
   else
     ACE_DEBUG ((LM_DEBUG,
-                "File opened successfully\n"));
+              "File opened successfully\n"));
 
   // Resolve the object reference of the receiver from the Naming Service.
   result = this->bind_to_receiver ();
@@ -272,8 +272,8 @@ Sender::pace_data ()
 
           if (n < 0)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Sender::pace_data fread failed\n"),
-                              -1);
+                                     "Sender::pace_data fread failed\n"),
+                                    -1);
 
           if (n == 0)
             {
@@ -303,7 +303,7 @@ Sender::pace_data ()
               if (TAO_debug_level > 0)
                 {
                   ACE_DEBUG ((LM_DEBUG,
-                              "Elapsed Time = %d\n",
+                              "Elapsed Time = %Lu\n",
                               elapsed_time.msec ()));
                 }
 
@@ -318,7 +318,7 @@ Sender::pace_data ()
                   if (TAO_debug_level > 0)
                     {
                       ACE_DEBUG ((LM_DEBUG,
-                                  "Wait Time = %d\n",
+                                  "Wait Time = %Lu\n",
                                   wait_time.msec ()));
                     }
 
@@ -394,8 +394,7 @@ ACE_TMAIN (int argc,
 
       // Initialize the Sender.
       int result = 0;
-      result = SENDER::instance ()->init (argc,
-                                          argv);
+      result = SENDER::instance ()->init (argc, argv);
 
       if (result < 0)
         {

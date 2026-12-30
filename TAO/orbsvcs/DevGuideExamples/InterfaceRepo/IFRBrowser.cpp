@@ -27,10 +27,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-    CORBA::Object_var obj =
+    CORBA::Object_var const obj =
       orb->resolve_initial_references("InterfaceRepository");
 
-    CORBA::Repository_var ifrRepo = CORBA::Repository::_narrow(obj.in());
+    CORBA::Repository_var ifrRepo = CORBA::Repository::_narrow(obj.in ());
 
     if (CORBA::is_nil(ifrRepo.in()))
     {
@@ -174,7 +174,7 @@ void listInterface (CORBA::InterfaceDef_ptr interfaceDef)
       ));
   }
 
-  ACE_DEBUG((LM_INFO, "\n\t}\n"));
+  ACE_DEBUG((LM_INFO, ACE_TEXT ("\n\t}\n")));
 }
 
 void listOperation (CORBA::OperationDescription const * operationDescr)
@@ -200,20 +200,20 @@ void listOperation (CORBA::OperationDescription const * operationDescr)
   CORBA::ULong paramsCount = params->length();
   if (paramsCount > 0)
   {
-    ACE_DEBUG((LM_INFO, "\n\t\t(\n\t\t"));
+    ACE_DEBUG((LM_INFO, ACE_TEXT ("\n\t\t(\n\t\t")));
     for(CORBA::ULong i =0; i < paramsCount; ++i)
     {
       listParameter(&((*params)[i]));
       if(i < (paramsCount - 1))
       {
-        ACE_DEBUG((LM_INFO, ",\n\t\t"));
+        ACE_DEBUG((LM_INFO, ACE_TEXT (",\n\t\t")));
       }
     }
-    ACE_DEBUG((LM_INFO, "\n\t\t);\n"));
+    ACE_DEBUG((LM_INFO, ACE_TEXT ("\n\t\t);\n")));
   }
   else
   {
-    ACE_DEBUG((LM_INFO, "();\n"));
+    ACE_DEBUG((LM_INFO, ACE_TEXT ("();\n")));
   }
 }
 

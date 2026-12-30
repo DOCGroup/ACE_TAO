@@ -3,8 +3,6 @@
 
 // Implementation of the valuetype member functions.
 
-Event_impl::Event_impl () = default;
-
 Event_impl::Event_impl (CORBA::Long value)
 {
   this->value_ (value);

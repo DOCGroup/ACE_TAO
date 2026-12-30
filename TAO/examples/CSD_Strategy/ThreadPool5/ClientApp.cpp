@@ -186,13 +186,13 @@ ClientApp::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-ClientApp::usage_statement()
+ClientApp::usage_statement () const
 {
   ACE_ERROR((LM_ERROR,
-             "Usage:  %s [options]\n\n"
-             "OPTIONS:\n\n"
-             "\t[-i <ior>]\n"
-             "\t[-?]\n\n",
+             ACE_TEXT ("Usage:  %s [options]\n\n")
+             ACE_TEXT ("OPTIONS:\n\n")
+             ACE_TEXT ("\t[-i <ior>]\n")
+             ACE_TEXT ("\t[-?]\n\n"),
              this->exe_name_.c_str()));
 }
 

@@ -117,8 +117,7 @@ TAO_POA_RT_Policy_Validator::validate_server_protocol (TAO_Policy_Set &policies)
           TAO_Thread_Lane_Resources &resources =
             thread_lane_resources_manager.default_lane_resources ();
 
-          TAO_Acceptor_Registry &acceptor_registry =
-            resources.acceptor_registry ();
+          TAO_Acceptor_Registry &acceptor_registry = resources.acceptor_registry ();
 
           for (TAO_AcceptorSetIterator a = acceptor_registry.begin ();
                a != acceptor_registry.end ();
@@ -241,13 +240,13 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       // Check 3.
       if (rt_priority_model == TAO::Portable_Server::Cached_Policies::SERVER_DECLARED)
         {
-          int match {};
+          bool match {};
           for (CORBA::ULong i {}; i < bands.length (); ++i)
             {
               if (priority <= bands[i].high &&
                   priority >= bands[i].low)
                 {
-                  match = 1;
+                  match = true;
                   break;
                 }
             }
@@ -430,8 +429,7 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_thread_pool (TAO_Thread
           TAO_Thread_Lane_Resources &resources =
             lanes[i]->resources ();
 
-          TAO_Acceptor_Registry &acceptor_registry =
-            resources.acceptor_registry ();
+          TAO_Acceptor_Registry &acceptor_registry = resources.acceptor_registry ();
 
           TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (protocols,
                                                                                       acceptor_registry,
@@ -516,8 +514,7 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (RTCO
 
 /* static */
 TAO_Thread_Pool *
-TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core,
-                                                  TAO_Policy_Set &policies)
+TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core, TAO_Policy_Set &policies)
 {
   CORBA::Policy_var const policy = policies.get_cached_policy (TAO_CACHED_POLICY_THREADPOOL);
 
@@ -545,8 +542,7 @@ TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core,
 
   TAO_Thread_Pool_Manager & tp_manager = tao_rt_orb->tp_manager ();
 
-  TAO_Thread_Pool * const thread_pool =
-    tp_manager.get_threadpool (thread_pool_id);
+  TAO_Thread_Pool * const thread_pool = tp_manager.get_threadpool (thread_pool_id);
 
   if (thread_pool == nullptr)
     {

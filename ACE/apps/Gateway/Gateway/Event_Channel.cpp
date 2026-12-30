@@ -60,11 +60,13 @@ Event_Channel::compute_performance_statistics ()
           total_bytes_out += connection_handler->total_bytes ();
         }
       else // connection_handler->connection_role () == 'S'
-        total_bytes_in += connection_handler->total_bytes ();
+        {
+          total_bytes_in += connection_handler->total_bytes ();
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) after %d seconds, \ntotal_bytes_in = %d\ntotal_bytes_out = %d\n",
+              "(%t) after %Ld seconds, \ntotal_bytes_in = %B\ntotal_bytes_out = %B\n",
               Options::instance ()->performance_window (),
               total_bytes_in,
               total_bytes_out));
@@ -175,11 +177,13 @@ Event_Channel::routing_event (Event_Key *forwarding_address,
 
   if (this->efd_.find (*forwarding_address,
                        dispatch_set) == -1)
-    // Failure.
-    ACE_ERROR ((LM_DEBUG,
-                "(%t) find failed on connection id = %d, type = %d\n",
-                forwarding_address->connection_id_,
-                forwarding_address->type_));
+    {
+      // Failure.
+      ACE_ERROR ((LM_DEBUG,
+                  "(%t) find failed on connection id = %d, type = %d\n",
+                  forwarding_address->connection_id_,
+                  forwarding_address->type_));
+    }
   else
     {
       // Check to see if there are any consumers.
@@ -217,9 +221,11 @@ Event_Channel::routing_event (Event_Key *forwarding_address,
                   if ((*connection_handler)->put (dup_msg) == -1)
                     {
                       if (errno == EWOULDBLOCK) // The queue has filled up!
-                        ACE_ERROR ((LM_ERROR,
-                                    "(%t) %p\n",
-                                    "gateway is flow controlled, so we're dropping events"));
+                        {
+                          ACE_ERROR ((LM_ERROR,
+                                      "(%t) %p\n",
+                                      "gateway is flow controlled, so we're dropping events"));
+                        }
                       else
                         {
                           ACE_ERROR ((LM_ERROR,
@@ -239,15 +245,16 @@ Event_Channel::routing_event (Event_Key *forwarding_address,
 }
 
 int
-Event_Channel::initiate_connection_connection (Connection_Handler *connection_handler,
-                                               int sync_directly)
+Event_Channel::initiate_connection_connection (Connection_Handler *connection_handler, bool sync_directly)
 {
   ACE_Synch_Options synch_options;
 
   if (sync_directly)
     // In separated connection handler thread, connection can be
     // initiated by block mode (synch mode) directly.
-    synch_options = ACE_Synch_Options::synch;
+    {
+      synch_options = ACE_Synch_Options::synch;
+    }
   else if (Options::instance ()->blocking_semantics () == ACE_NONBLOCK)
     {
       synch_options = ACE_Synch_Options::asynch;
@@ -269,15 +276,14 @@ Event_Channel::complete_connection_connection (Connection_Handler *connection_ha
     Options::instance ()->socket_queue_size ();
 
   if (socket_queue_size > 0)
-    if (connection_handler->peer ().set_option (SOL_SOCKET,
-                                                option,
-                                                &socket_queue_size,
-                                                sizeof (int)) == -1)
-      {
-        ACE_ERROR ((LM_ERROR,
-                    "(%t) %p\n",
-                    "set_option"));
-      }
+    {
+      if (connection_handler->peer ().set_option (SOL_SOCKET, option, &socket_queue_size, sizeof (int)) == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t) %p\n",
+                      "set_option"));
+        }
+    }
 
   connection_handler->thr_mgr (ACE_Thread_Manager::instance ());
 
@@ -373,9 +379,9 @@ Event_Channel::initiate_connector ()
           Connection_Handler *connection_handler = me->int_id_;
 
           if (this->initiate_connection_connection (connection_handler) == -1)
-            {
-              continue; // Failures are handled elsewhere...
-            }
+          {
+            continue; // Failures are handled elsewhere...
+          }
         }
     }
 }
@@ -388,7 +394,7 @@ Event_Channel::initiate_acceptors ()
 {
   if (Options::instance ()->enabled (Options::CONSUMER_ACCEPTOR))
     {
-      ACE_INET_Addr
+      ACE_INET_Addr const
         consumer_addr (Options::instance ()->consumer_acceptor_port ());
       if (this->consumer_acceptor_.open
           (consumer_addr,
@@ -409,7 +415,7 @@ Event_Channel::initiate_acceptors ()
     }
   if (Options::instance ()->enabled (Options::SUPPLIER_ACCEPTOR))
     {
-      ACE_INET_Addr
+      ACE_INET_Addr const
         supplier_addr (Options::instance ()->supplier_acceptor_port ());
       if (this->supplier_acceptor_.open
           (supplier_addr,

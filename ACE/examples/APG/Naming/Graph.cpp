@@ -1,7 +1,7 @@
 #include "ace/Log_Msg.h"
 #include "Graph.h"
 
-void Graph::graph (char *filename, Graphable_Element_List &data)
+void Graph::graph (char const *filename, Graphable_Element_List &data)
 {
   data.sort ();
 

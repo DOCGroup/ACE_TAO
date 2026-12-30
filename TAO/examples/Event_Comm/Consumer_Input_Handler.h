@@ -46,10 +46,10 @@ public:
   int close ();
 
   /// Report whether the Consumer initiated the shutdown.
-  int consumer_initiated_shutdown ();
+  bool consumer_initiated_shutdown () const;
 
   /// Indicate that the Consumer initiated the shutdown.
-  void consumer_initiated_shutdown (int);
+  void consumer_initiated_shutdown (bool);
 
 private:
   /// Pointer to the <Consumer_Handler> that receives notifications
@@ -57,7 +57,7 @@ private:
     Consumer_Handler *receiver_handler_ {};
 
   /// Keep track of whether the Consumer initiated the shutdown.
-  int consumer_initiated_shutdown_;
+  bool consumer_initiated_shutdown_ {};
 };
 
 #endif /* CONSUMER_INPUT_HANDLER_H */

@@ -56,13 +56,12 @@ Basic::init_ORB (int argc, ACE_TCHAR *argv[])
   if (CORBA::is_nil (poa_object.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  " (%P|%t) Unable to initialize the POA.\n"));
+                  ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")));
     }
 
-  root_poa_ =
-    PortableServer::POA::_narrow (poa_object.in ());
+  this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::POAManager_var const poa_manager = root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 }

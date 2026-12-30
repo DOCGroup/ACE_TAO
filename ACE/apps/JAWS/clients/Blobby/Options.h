@@ -49,7 +49,7 @@ public:
   char operation_;
 
   /// turns on verbosity
-  int debug_;
+  bool debug_ {};
 
 protected:
   Options ();

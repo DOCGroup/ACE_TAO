@@ -28,8 +28,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
+    {
+      switch (c)
+        {
       case 'o':
         ior_output_file = get_opts.opt_arg ();
         break;
@@ -69,8 +70,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "\n",
                            argv [0]),
                           -1);
-      }
-
+        }
+    }
 
   // If no protocols are specified use the default...
   if (ping_protocols.length () == 0)
@@ -121,8 +122,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       TAO_MMDevice (reactive_strategy),
                       1);
 
-      AVStreams::MMDevice_var mmdevice =
-        mmdevice_impl->_this ();
+      AVStreams::MMDevice_var mmdevice = mmdevice_impl->_this ();
 
       CORBA::String_var ior =
         orb->object_to_string (mmdevice.in ());
@@ -144,18 +144,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       Ping_Recv_FDev *ping_fdev_impl {};
-      ACE_NEW_RETURN (ping_fdev_impl,
-                      Ping_Recv_FDev ("Ping"),
-                      1);
+      ACE_NEW_RETURN (ping_fdev_impl, Ping_Recv_FDev ("Ping"), 1);
       Pong_Send_FDev *pong_fdev_impl {};
-      ACE_NEW_RETURN (pong_fdev_impl,
-                      Pong_Send_FDev ("Pong"),
-                      1);
+      ACE_NEW_RETURN (pong_fdev_impl, Pong_Send_FDev ("Pong"), 1);
 
       AVStreams::FDev_var ping_fdev =
         ping_fdev_impl->_this ();
-      AVStreams::FDev_var pong_fdev =
-        pong_fdev_impl->_this ();
+      AVStreams::FDev_var pong_fdev = pong_fdev_impl->_this ();
 
       mmdevice->add_fdev (ping_fdev.in ());
 

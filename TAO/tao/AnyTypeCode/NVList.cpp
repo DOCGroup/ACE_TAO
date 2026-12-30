@@ -214,9 +214,7 @@ CORBA::NVList::add_element (CORBA::Flags flags)
   CORBA::NamedValue_ptr nv {};
 
   // allocate a new NamedValue
-  ACE_NEW_THROW_EX (nv,
-                    CORBA::NamedValue,
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (nv, CORBA::NamedValue, CORBA::NO_MEMORY ());
 
   // Set the flags and add it to the list.
   nv->flags_ = flags;

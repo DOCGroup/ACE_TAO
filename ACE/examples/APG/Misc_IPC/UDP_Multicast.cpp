@@ -11,7 +11,7 @@
 
 int send_multicast (ACE_INET_Addr const &mcast_addr)
 {
-  char const *message = "this is the message!\n";
+  constexpr char message[] = "this is the message!\n";
   ACE_SOCK_Dgram_Mcast udp {};
   if (-1 == udp.join (mcast_addr))
     {

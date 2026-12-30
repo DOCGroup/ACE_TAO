@@ -68,7 +68,7 @@ Consumer::push (RtecEventComm::EventSet const &events)
   if (this->event_count_ % 100 == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Consumer (%P|%t): %d events received\n",
+                  "Consumer (%P|%t): %u events received\n",
                   this->event_count_));
     }
 }

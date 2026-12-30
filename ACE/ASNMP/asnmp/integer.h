@@ -54,7 +54,7 @@ public:
   SnmpUInt32 &operator= (SnmpUInt32 const &uli);
 
   /// otherwise, behave like an unsigned long int
-  operator unsigned long();
+  operator unsigned long() const;
 
   /// get a printable ASCII value
   char const *to_string () override;
@@ -103,7 +103,7 @@ public:
   SnmpInt32 &operator= (SnmpInt32 const &li);
 
   /// otherwise, behave like a long int
-  operator long();
+  operator long() const;
 
   /// create a new instance of this Value
   SnmpSyntax *clone() const override;

@@ -193,9 +193,7 @@ TAO_Queued_Data::duplicate (TAO_Queued_Data &sqd)
                   "Using global pool for allocation\n"));
     }
 
-  ACE_NEW_RETURN (qd,
-                  TAO_Queued_Data (sqd),
-                  nullptr);
+  ACE_NEW_RETURN (qd, TAO_Queued_Data (sqd), nullptr);
 
   return qd;
 }

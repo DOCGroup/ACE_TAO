@@ -41,7 +41,7 @@ TAO_EC_Kokyu_Filter_Builder::build (
   CORBA::ULong i {}, found {};
   CORBA::ULong pos {};
   CORBA::Long npos = -1;
-  int establish_final_consumer_dependency {};
+  bool establish_final_consumer_dependency {};
 
   CORBA::Object_var tmp =
     this->event_channel_->scheduler ();
@@ -75,7 +75,7 @@ TAO_EC_Kokyu_Filter_Builder::build (
         case ACE_ES_BITMASK_DESIGNATOR:
         case ACE_ES_MASKED_TYPE_DESIGNATOR:
         case ACE_ES_NULL_DESIGNATOR:
-          establish_final_consumer_dependency = 1;
+          establish_final_consumer_dependency = true;
           continue;
 
         case ACE_ES_GLOBAL_DESIGNATOR:
@@ -439,8 +439,7 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
       ++pos;
 
       char buf[64];
-      ACE_OS::sprintf (buf, "TIMEOUT:%umsec",
-                       static_cast<u_int> ((e.header.creation_time / 10000)));
+      ACE_OS::sprintf (buf, "TIMEOUT:%umsec", static_cast<u_int> ((e.header.creation_time / 10000)));
       name = buf;
 
       return;

@@ -71,7 +71,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Register and activate Simple servant
     PortableServer::ObjectId_var id = poa->activate_object(svt.in());
-    obj = poa->id_to_reference(id.in());
+    obj = poa->id_to_reference(id.in ());
     Simple_var server = Simple::_narrow(obj.in());
 
     CORBA::String_var ior = orb->object_to_string(server.in());

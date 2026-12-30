@@ -17,7 +17,7 @@
 #include "ace/OS_NS_stdio.h"
 
 static int
-test_write (TAO_OutputCDR &cdr, int n)
+test_write (TAO_OutputCDR &cdr, int const n)
 {
   CORBA::Long const l = 0xdeadbeef;
 
@@ -36,7 +36,7 @@ test_write (TAO_OutputCDR &cdr, int n)
 }
 
 static int
-test_read (TAO_InputCDR &cdr, int n)
+test_read (TAO_InputCDR &cdr, int const n)
 {
   CORBA::Long xl {};
 

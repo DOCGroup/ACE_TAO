@@ -63,8 +63,7 @@ AdminProperties_Task::svc ()
 
  ACE_DEBUG ((LM_DEBUG, "\n1 supplier sending %d events...\n", event_count));
 
-
- for (int i {} ; i < event_count; ++i)
+ for (int i {}; i < event_count; ++i)
    {
      event.filterable_data[0].value <<= (CORBA::Long)i;
 
@@ -103,8 +102,8 @@ AdminProperties_StructuredPushConsumer::AdminProperties_StructuredPushConsumer (
 }
 
 void
-AdminProperties_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const & /*notification*/
-                                                               )
+AdminProperties_StructuredPushConsumer::push_structured_event (
+  CosNotification::StructuredEvent const & /*notification*/)
 {
   ++events_received_;
 

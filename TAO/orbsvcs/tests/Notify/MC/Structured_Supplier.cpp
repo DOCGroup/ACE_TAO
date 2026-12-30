@@ -130,15 +130,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::ORB_ptr orb = client.orb ();
           CORBA::Object_var const object = orb->string_to_object (ior);
 
-          MonitorTestInterface_var sig =
-            MonitorTestInterface::_narrow (object.in ());
+          MonitorTestInterface_var sig = MonitorTestInterface::_narrow (object.in ());
 
           if (CORBA::is_nil (sig.in ()))
             {
-              ACE_ERROR_RETURN ((LM_ERROR, "Error: Structured Supplier: Narrow to MonitorTestInterface failed.\n"),1);
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Error: Structured Supplier: Narrow to MonitorTestInterface failed.\n")),1);
             }
-          CosNotifyChannelAdmin::SupplierAdmin_var admin =
-            create_supplieradmin (ec.in ());
+          CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
           if (!CORBA::is_nil (admin.in ()))
             {
               create_suppliers (admin.in (), client.root_poa ());

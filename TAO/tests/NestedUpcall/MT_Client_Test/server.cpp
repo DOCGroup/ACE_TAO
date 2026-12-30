@@ -21,7 +21,7 @@ public:
   TestShutdown (TestShutdown &&) = delete;
   TestShutdown &operator= (TestShutdown const &) = delete;
   TestShutdown &operator= (TestShutdown &&) = delete;
-  TestShutdown (CORBA::ORB_ptr orb)
+  explicit TestShutdown (CORBA::ORB_ptr orb)
     : orb_(CORBA::ORB::_duplicate (orb))
   {
 #if !defined(ACE_LACKS_UNIX_SIGNALS)
@@ -84,7 +84,7 @@ MT_Object_Server::parse_args ()
                            " [-d]"
                            " [-o] <ior_output_file>"
                            "\n",
-                           argv_ [0]),
+                           this->argv_[0]),
                           1);
       }
 

@@ -78,7 +78,7 @@ public:
 private:
   /// The PICurrent slot ID allocated to this application during ORB
   /// initialization.
-  PortableInterceptor::SlotId slot_id_;
+  PortableInterceptor::SlotId const slot_id_;
 
   /// Reference to the PICurrent object.
   PortableInterceptor::Current_var pi_current_;

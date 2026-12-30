@@ -72,10 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          server_orb.c_str ());
 
       ACE_Manual_Event me;
-      Server_Task server_task (options.output,
-                               sorb.in (),
-                               me,
-                               ACE_Thread_Manager::instance ());
+      Server_Task server_task (options.output, sorb.in (), me, ACE_Thread_Manager::instance ());
 
       if (server_task.activate (THR_NEW_LWP | THR_JOINABLE,
                                 1,
@@ -97,9 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                corb.in (),
                                ACE_Thread_Manager::instance ());
 
-      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE,
-                                1,
-                                1) == -1)
+      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
         }

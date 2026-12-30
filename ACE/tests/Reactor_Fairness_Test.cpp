@@ -56,7 +56,7 @@ namespace {
 
     void report (ACE_HANDLE h, unsigned int chunks)
     {
-      std::pair<ACE_HANDLE, unsigned int> newval (h, chunks);
+      std::pair<ACE_HANDLE, unsigned int> const newval (h, chunks);
       reports.insert (newval);
     }
 
@@ -64,7 +64,7 @@ namespace {
     int analyze_reports ()
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Results (%d entries):\n"),
+                  ACE_TEXT ("Results (%B entries):\n"),
                   reports.size()));
       unsigned int max_chunks = 0;
       unsigned int min_chunks = ACE_Numeric_Limits<unsigned int>::max();
@@ -348,22 +348,24 @@ run_main (int argc, ACE_TCHAR *argv[])
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("c:s:t:d"), 1);
   for (int c; (c = getopt ()) != -1; )
-  //FUZZ: enble check_for_lack_ACE_OS
-    switch (c)
-      {
-      case 'c':
-        opt_nconnections = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 's':
-        opt_secs = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 't':
-        opt_reactor_threads = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'd':
-        opt_debug = 1;
-        break;
-      }
+    {
+      //FUZZ: enble check_for_lack_ACE_OS
+      switch (c)
+        {
+        case 'c':
+          opt_nconnections = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 's':
+          opt_secs = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 't':
+          opt_reactor_threads = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'd':
+          opt_debug = 1;
+          break;
+        }
+    }
 
   // Run the test once for each reactor type available.
   int fails = 0;

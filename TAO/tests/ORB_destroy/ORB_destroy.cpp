@@ -34,7 +34,7 @@ test_with_regular_poa_manager (int argc,
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (obj.in ());
 
-      PortableServer::POAManager_var poa_manager =
+      PortableServer::POAManager_var const poa_manager =
         root_poa->the_POAManager ();
 
       poa_manager->activate ();
@@ -65,7 +65,7 @@ test_without_poa_manager (int argc,
 {
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv, options.orb_name);
 
       CORBA::Object_var obj =
@@ -75,14 +75,14 @@ test_without_poa_manager (int argc,
         PortableServer::POA::_narrow (obj.in ());
 
       if (options.destroy_poa)
-        {
-          root_poa->destroy (true, true);
-        }
+      {
+        root_poa->destroy (true, true);
+      }
 
       if (options.destroy_orb)
-        {
-          orb->destroy ();
-        }
+      {
+        orb->destroy ();
+      }
     }
   catch (CORBA::Exception const &ex)
     {

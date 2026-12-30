@@ -21,7 +21,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
+                           ACE_TEXT ("usage:  %s ")
                            "-k <ior> "
                            "\n",
                            argv [0]),
@@ -63,11 +63,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           server->method (obj.in ());
 
-          ACE_DEBUG ((LM_DEBUG, "Test passed !!\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Test passed !!\n")));
         }
       catch (CORBA::SystemException const &marshal)
         {
-          ACE_DEBUG ((LM_ERROR, "Test Failed - Regression. "
+          ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Test Failed - Regression. ")
                       "Sending UIPMC object ref to server failed with:\n"));
           marshal._tao_print_exception ("Exception :\n");
           result = 1;

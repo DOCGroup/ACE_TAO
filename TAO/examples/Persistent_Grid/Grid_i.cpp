@@ -29,17 +29,14 @@ Grid_i::Grid_i (CORBA::Short x,
   else
     {
       // Allocate memory for the matrix.
-      ACE_ALLOCATOR (array_,
-                     static_cast<CORBA::Long **> (mem_pool->malloc (y * sizeof (CORBA::Long *))));
+      ACE_ALLOCATOR (array_, static_cast<CORBA::Long **> (mem_pool->malloc (y * sizeof (CORBA::Long *))));
       //array_ = (CORBA::Long **) mem_pool->malloc (y * sizeof (CORBA::Long *));
 
       if (array_ != 0)
         {
           for (int ctr = 0; ctr < y; ++ctr)
             {
-              ACE_ALLOCATOR (array_[ctr],
-                             static_cast<CORBA::Long *> (mem_pool->malloc (x *
-                                                                sizeof (CORBA::Long))));
+              ACE_ALLOCATOR (array_[ctr], static_cast<CORBA::Long *> (mem_pool->malloc (x * sizeof (CORBA::Long))));
             }
 
           mem_pool->bind ("Array", array_);
@@ -150,8 +147,7 @@ Grid_Factory_i::~Grid_Factory_i ()
 // Make a <Grid>.
 
 Grid_ptr
-Grid_Factory_i::make_grid (CORBA::Short width,
-                           CORBA::Short height)
+Grid_Factory_i::make_grid (CORBA::Short width, CORBA::Short height)
 {
   ACE_DEBUG ((LM_DEBUG,
               " (%P|%t) Making a new Grid\n"));

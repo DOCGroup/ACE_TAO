@@ -2,7 +2,7 @@
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
 
-ACEXML_Print_Handler::ACEXML_Print_Handler (ACEXML_Char* fileName)
+ACEXML_Print_Handler::ACEXML_Print_Handler (ACEXML_Char const *fileName)
   : fileName_(ACE::strnew (fileName)),
     locator_ (0)
 {
@@ -19,7 +19,8 @@ ACEXML_Print_Handler::characters (ACEXML_Char const *cdata,
                                   size_t length)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("* Event characters () ** start: %u  end: %u ***************\n%s\n- End event characters () ---------------\n"),
+              ACE_TEXT ("* Event characters () ** start: %B  end: %B ***************\n%s\n")
+              ACE_TEXT ("- End event characters () ---------------\n"),
               start, length, cdata));
 }
 
@@ -102,8 +103,8 @@ ACEXML_Print_Handler::startElement (ACEXML_Char const *uri,
     for (size_t i = 0; i < alist->getLength (); ++i)
       {
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("    %s = \"%s\"\n"),
-                    alist->getQName (i), alist->getValue (i)));
+                        ACE_TEXT ("    %s = \"%s\"\n"),
+                        alist->getQName (i), alist->getValue (i)));
       }
 }
 

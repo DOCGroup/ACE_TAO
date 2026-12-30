@@ -87,7 +87,7 @@ void
 RtEC_Based_CosEC::startup (int argc, ACE_TCHAR *argv[])
 {
   ACE_DEBUG ((LM_DEBUG,
-              "Starting up the CosEvent Service...\n"));
+              ACE_TEXT ("Starting up the CosEvent Service...\n")));
 
   // initialize the ORB.
   this->init_ORB (argc, argv);
@@ -115,7 +115,7 @@ RtEC_Based_CosEC::startup (int argc, ACE_TCHAR *argv[])
   CORBA::String_var const str = this->orb_->object_to_string (obj.in ());
 
   ACE_DEBUG ((LM_DEBUG,
-              "The CosEC IOR is <%s>\n", str.in ()));
+              ACE_TEXT ("The CosEC IOR is <%C>\n"), str.in ()));
 
   CosNaming::Name name (1);
   name.length (1);
@@ -125,7 +125,7 @@ RtEC_Based_CosEC::startup (int argc, ACE_TCHAR *argv[])
                          obj.in ());
 
   ACE_DEBUG ((LM_DEBUG,
-              "Registered with the naming service as: %s\n",
+              ACE_TEXT ("Registered with the naming service as: %s\n"),
               this->service_name));
 }
 
@@ -201,14 +201,14 @@ RtEC_Based_CosEC::resolve_naming_service ()
 int
 RtEC_Based_CosEC::run ()
 {
-  ACE_DEBUG ((LM_DEBUG, "%s: Running the CosEventService\n", __FILE__));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%C: Running the CosEventService\n"), __FILE__));
   try
     {
       this->orb_->run ();
     }
   catch (CORBA::Exception const &)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "run"), 1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("run")), 1);
     }
 
   return 0;
@@ -250,7 +250,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           service.shutdown ();
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Failed to run the CosEventService.\n"),
+                             ACE_TEXT ("Failed to run the CosEventService.\n")),
                             1);
         }
     }

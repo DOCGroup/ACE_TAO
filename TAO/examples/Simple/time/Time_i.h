@@ -40,7 +40,6 @@ public:
 private:
   /// ORB pointer.
   CORBA::ORB_var orb_ {};
-
 };
 
 #endif /* TIME_I_H */

@@ -1,11 +1,12 @@
 #include "tao/Resource_Factory.h"
+#include <string>
 #include "tao/Protocol_Factory.h"
 #include "tao/orbconf.h"
 #include "ace/ACE.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Protocol_Item::TAO_Protocol_Item (ACE_CString const &name)
+TAO_Protocol_Item::TAO_Protocol_Item (std::string const &name)
   : name_ (name),
     factory_ (nullptr),
     factory_owner_ (0)
@@ -18,14 +19,14 @@ TAO_Protocol_Item::~TAO_Protocol_Item ()
     delete this->factory_;
 }
 
-ACE_CString const &
-TAO_Protocol_Item::protocol_name ()
+std::string const &
+TAO_Protocol_Item::protocol_name () const
 {
   return this->name_;
 }
 
 TAO_Protocol_Factory *
-TAO_Protocol_Item::factory ()
+TAO_Protocol_Item::factory () const
 {
   return this->factory_;
 }

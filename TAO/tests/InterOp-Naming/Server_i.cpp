@@ -60,7 +60,7 @@ Server_i::add_IOR_to_table (CORBA::String_var ior)
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Adding (KEY:IOR) %C:%C\n",
+                      ACE_TEXT ("Adding (KEY:IOR) %C:%C\n"),
                       this->ins_,
                       ior.in ()));
         }
@@ -90,8 +90,8 @@ Server_i::init (int argc, ACE_TCHAR *argv[])
   if (result == -1)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "init_child_poa"),
+                       ACE_TEXT ("%p\n"),
+                       ACE_TEXT ("init_child_poa")),
                       -1);
   }
 
@@ -115,13 +115,13 @@ Server_i::init (int argc, ACE_TCHAR *argv[])
                                                      std::addressof (this->servant_));
 
       ACE_DEBUG ((LM_DEBUG,
-                  "The IOR is: <%C>\n",
+                  ACE_TEXT ("The IOR is: <%C>\n"),
                   str.in ()));
 
       if (this->ins_)
         if (this->add_IOR_to_table (str) != 0)
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "test_for_ins (): failed\n"),
+                             ACE_TEXT ("test_for_ins (): failed\n")),
                             -1);
 
       if (this->ior_output_file_)
@@ -151,7 +151,7 @@ Server_i::run ()
   if (result == -1)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
-                       "Server_i::run"),
+                       ACE_TEXT ("Server_i::run")),
                       -1);
   }
 

@@ -35,7 +35,7 @@ class ClientRequestInterceptor2
     public virtual ::CORBA::LocalObject
 {
 public:
-  ClientRequestInterceptor2 (PortableInterceptor::SlotId slot_id);
+  explicit ClientRequestInterceptor2 (PortableInterceptor::SlotId slot_id);
   ClientRequestInterceptor2 (ClientRequestInterceptor2 const &) = delete;
   ClientRequestInterceptor2 (ClientRequestInterceptor2 &&) = delete;
   ClientRequestInterceptor2 &operator= (ClientRequestInterceptor2 const &) = delete;
@@ -74,7 +74,7 @@ public:
 private:
   /// The PICurrent slot ID allocated to this application during ORB
   /// initialization.
-  PortableInterceptor::SlotId slot_id_;
+  PortableInterceptor::SlotId const slot_id_;
 };
 
 #if defined(_MSC_VER)

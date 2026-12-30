@@ -54,9 +54,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Pong_Options &options)
 }
 
 void
-run_client (CORBA::ORB_ptr orb,
-            PingObject_ptr server,
-            PingObject_ptr callback, Pong_Options const &options)
+run_client (CORBA::ORB_ptr orb, PingObject_ptr server, PingObject_ptr callback, Pong_Options const &options)
 {
   // Run the client requests in a separate routine to isolate the
   // exceptions...
@@ -149,7 +147,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
                              options.ior),
                             1);
         }
@@ -164,9 +162,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 
       // If the ior_output_file exists, output the ior to it
-      run_client (orb.in (),
-                  server.in (),
-                  callback.in (), options);
+      run_client (orb.in (), server.in (), callback.in (), options);
 
       persistent_poa->destroy (true, true);
 

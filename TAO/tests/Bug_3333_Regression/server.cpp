@@ -40,7 +40,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
   try
     {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - ORB_init\n"));
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - Obtain RootPOA\n"));
@@ -107,9 +107,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       if (output_file == nullptr)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s\n",
-                             ior_output_file),
-                             1);
+                               "Cannot open output file for writing IOR: %s\n",
+                               ior_output_file),
+                              1);
         }
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
@@ -117,9 +117,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       output_file = ACE_OS::fopen (ior_output_file2, "w");
       if (output_file == nullptr)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s\n",
-                           ior_output_file2),
-                           1);
+                               "Cannot open output file for writing IOR: %s\n",
+                               ior_output_file2),
+                              1);
       ACE_OS::fprintf (output_file, "%s", forward_forever.c_str ());
       ACE_OS::fclose (output_file);
 

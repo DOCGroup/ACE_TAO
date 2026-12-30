@@ -13,6 +13,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c {};
 
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'k':
@@ -28,6 +29,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
+  }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -35,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class ThreadPool : public ACE_Task_Base
 {
 public:
-  ThreadPool (CORBA::ORB_ptr orb);
+  explicit ThreadPool (CORBA::ORB_ptr orb);
   ThreadPool (ThreadPool const &) = delete;
   ThreadPool &operator= (ThreadPool const &) = delete;
   ThreadPool (ThreadPool &&) = delete;
@@ -43,7 +45,7 @@ public:
 
   int svc () override;
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 int

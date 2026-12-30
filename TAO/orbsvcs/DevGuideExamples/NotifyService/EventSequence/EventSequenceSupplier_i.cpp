@@ -9,11 +9,11 @@ EventSequenceSupplier_i::EventSequenceSupplier_i (CORBA::ORB_ptr orb)
 void
 EventSequenceSupplier_i::disconnect_sequence_push_supplier ()
 {
-   CORBA::Object_var const obj = orb_->resolve_initial_references ("POACurrent");
-   PortableServer::Current_var const current = PortableServer::Current::_narrow (obj.in ());
-   PortableServer::POA_var const poa = current->get_POA ();
-   PortableServer::ObjectId_var objectId = current->get_object_id ();
-   poa->deactivate_object (objectId.in());
+  CORBA::Object_var const obj = orb_->resolve_initial_references ("POACurrent");
+  PortableServer::Current_var const current = PortableServer::Current::_narrow (obj.in ());
+  PortableServer::POA_var const poa = current->get_POA ();
+  PortableServer::ObjectId_var const object_id = current->get_object_id ();
+  poa->deactivate_object (object_id.in ());
 }
 
 void
