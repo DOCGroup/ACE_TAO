@@ -34,15 +34,15 @@ public:
 
   /// Print out when timeouts occur.
   int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg) override
-    {
-      ACE_UNUSED_ARG (tv);
-      ACE_DEBUG ((LM_DEBUG,
-                  "%d timeout occurred for %s.\n",
-                  ++count_,
-                  static_cast<char const *> (arg)));
-      return 0;
-    }
+                      void const *arg) override
+  {
+    ACE_UNUSED_ARG (tv);
+    ACE_DEBUG ((LM_DEBUG,
+                "%d timeout occurred for %s.\n",
+                ++count_,
+                static_cast<char const *> (arg)));
+    return 0;
+  }
 
 private:
   int count_ {};

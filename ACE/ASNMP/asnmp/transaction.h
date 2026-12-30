@@ -31,7 +31,7 @@ class ASNMP_Export transaction : public ACE_Event_Handler
 
 public:
   transaction (Pdu const &pdu, UdpTarget const &target, ACE_SOCK_Dgram &io);
-  transaction(ACE_SOCK_Dgram& io);
+  transaction(ACE_SOCK_Dgram &io);
   ~transaction();
   transaction &operator= (transaction const &) = delete;
   transaction (transaction &&) = delete;

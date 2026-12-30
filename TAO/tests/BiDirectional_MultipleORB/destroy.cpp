@@ -81,9 +81,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     result = test_with_bidir_poa (argc, argv, "poa_1", 1);
     ACE_ASSERT (result == 0);
 
-    result = test_with_bidir_poa (argc, argv, "poa_2", 1);
-    ACE_ASSERT (result == 0);
-  }
+      result = test_with_bidir_poa (argc, argv, "poa_2", true);
+      ACE_ASSERT (result == 0);
+    }
   ACE_DEBUG ((LM_DEBUG, "Completed OK\n"));
   return result;
 }

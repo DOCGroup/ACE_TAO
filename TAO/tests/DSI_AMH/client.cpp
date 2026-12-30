@@ -7,7 +7,7 @@ struct Client_Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
   int iterations {100};
-  int do_shutdown {1};
+  bool do_shutdown {true};
 };
 
 int
@@ -20,7 +20,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
     switch (c)
       {
       case 'x':
-        options.do_shutdown = 0;
+        options.do_shutdown = false;
         break;
 
       case 'k':
@@ -66,7 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (roundtrip.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Nil Test::Roundtrip reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Roundtrip reference <%s>\n"),
                              options.ior),
                             1);
         }
@@ -82,7 +82,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
         }
       ACE_DEBUG ((LM_DEBUG, "test finished\n"));
-
 
       if (options.do_shutdown)
         {

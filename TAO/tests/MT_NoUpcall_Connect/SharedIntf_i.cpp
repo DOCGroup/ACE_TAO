@@ -23,12 +23,11 @@ Test_Idl_SharedIntf_i::do_upcall ()
 {
    ACE_DEBUG((LM_DEBUG,"(%P|%t) Test_Idl_SharedIntf::do_upcall called\n"));
 
-   CORBA::Object_var obj =
-     orb_->resolve_initial_references ("ORBPolicyManager");
+  CORBA::Object_var obj = orb_->resolve_initial_references ("ORBPolicyManager");
 
   CORBA::PolicyManager_var const policy_manager_ = CORBA::PolicyManager::_narrow (obj.in ());
 
-   constexpr TimeBase::TimeT timeout = 10000 * 100;
+  constexpr TimeBase::TimeT timeout = 10000 * 100;
 
    CORBA::Any any_orb;
    any_orb <<= timeout;
@@ -44,7 +43,7 @@ Test_Idl_SharedIntf_i::do_upcall ()
 
 
    obj = this->orb_->string_to_object (this->upper_ior.in());
-   Test_Idl::SharedIntf_var const upper = Test_Idl::SharedIntf::_narrow (obj.in());
+   Test_Idl::SharedIntf_var const upper = Test_Idl::SharedIntf::_narrow (obj.in ());
    upper->ping ();
    ACE_DEBUG((LM_DEBUG,"(%P|%t) Test_Idl_SharedIntf::do_upcall returning\n"));
 }

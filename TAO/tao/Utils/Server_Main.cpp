@@ -50,7 +50,7 @@ TAO::Utils::Server_Main<SERVANT>::run (int argc, ACE_TCHAR *argv[]) const
         if (result == 0)
         {
           TAOLIB_ERROR ((LM_INFO,
-            "%T %C (%P|%t) Ready %C\n", this->name_.c_str (), servant.identity ()));
+                                 "%T %C (%P|%t) Ready %C\n", this->name_.c_str (), servant.identity ()));
 
           //////////////////////////////////
           // Run the event loop for the ORB.
@@ -71,9 +71,9 @@ TAO::Utils::Server_Main<SERVANT>::run (int argc, ACE_TCHAR *argv[]) const
           orb->shutdown (true);
 
           TAOLIB_ERROR ((LM_INFO,
-                      "%T %C (%P|%t) Terminated normally. %C\n",
-                      this->name_.c_str (),
-                      servant.identity ()));
+                                 "%T %C (%P|%t) Terminated normally. %C\n",
+                                 this->name_.c_str (),
+                                 servant.identity ()));
         }
         else
         {
@@ -85,7 +85,7 @@ TAO::Utils::Server_Main<SERVANT>::run (int argc, ACE_TCHAR *argv[]) const
       else
       {
         TAOLIB_ERROR ((LM_ERROR,
-          "%T %C (%P|%t) ORB manager init failed\n", this->name_.c_str ()));
+                             "%T %C (%P|%t) ORB manager init failed\n", this->name_.c_str ()));
         result = -1;
       }
     }

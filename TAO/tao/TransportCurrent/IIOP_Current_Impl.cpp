@@ -16,7 +16,7 @@ namespace TAO
   namespace Transport
   {
     TAO_IIOP_Connection_Handler *
-    IIOP_Current_Impl::handler ()
+    IIOP_Current_Impl::handler () const
     {
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
       TAO_Transport const * const t = this->transport ();

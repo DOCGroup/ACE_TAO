@@ -10,7 +10,7 @@ Callback::test_oneway ()
 }
 
 bool
-Callback::received_callback ()
+Callback::received_callback () const
 {
   return received_callback_;
 }

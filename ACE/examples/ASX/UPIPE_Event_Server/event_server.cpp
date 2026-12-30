@@ -123,7 +123,7 @@ consumer (void *)
                   << static_cast<char> (* (mb_p->rd_ptr ())) << endl;
             }
           c_stream.close ();
-          done = 1;
+          done = true;
         }
     }
 
@@ -138,13 +138,13 @@ consumer (void *)
   }
 
     ACE_DEBUG ((LM_INFO,
-                ACE_TEXT ("consumer got %d messages of size %d ")
-                ACE_TEXT ("within %: seconds\n"),
-                cnt, msiz, secs));
+              ACE_TEXT ("consumer got %d messages of size %d ")
+              ACE_TEXT ("within %: seconds\n"),
+              cnt, msiz, secs));
 
-    ACE_OS::sleep (2);
-    cout << "consumer terminating " << endl;
-    return ACE_THR_FUNC_RETURN_NULL;
+  ACE_OS::sleep (2);
+  cout << "consumer terminating " << endl;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static ACE_THR_FUNC_RETURN

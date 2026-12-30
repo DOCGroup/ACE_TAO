@@ -173,13 +173,13 @@ template <class KEY, class DATA>
 JAWS_Assoc_Array_Iterator<KEY,DATA>::~JAWS_Assoc_Array_Iterator () = default;
 
 template <class KEY, class DATA> KEY *
-JAWS_Assoc_Array_Iterator<KEY,DATA>::key ()
+JAWS_Assoc_Array_Iterator<KEY,DATA>::key () const
 {
   return this->aa_.k_array_[this->i_];
 }
 
 template <class KEY, class DATA> DATA *
-JAWS_Assoc_Array_Iterator<KEY,DATA>::data ()
+JAWS_Assoc_Array_Iterator<KEY,DATA>::data () const
 {
   return this->aa_.d_array_[this->i_];
 }
@@ -257,8 +257,8 @@ JAWS_Assoc_Array_Iterator<KEY,DATA>::previous ()
   return 1;
 }
 
-template <class KEY, class DATA> int
-JAWS_Assoc_Array_Iterator<KEY,DATA>::is_done ()
+template <class KEY, class DATA> bool
+JAWS_Assoc_Array_Iterator<KEY,DATA>::is_done () const
 {
   return (this->j_ == this->aa_.maxsize_);
 }

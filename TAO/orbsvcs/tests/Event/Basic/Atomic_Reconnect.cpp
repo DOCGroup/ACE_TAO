@@ -236,7 +236,7 @@ Consumer::push (RtecEventComm::EventSet const & events)
     }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
-  ++this->event_count;
+    ++this->event_count;
 
   // ACE_DEBUG ((LM_DEBUG,
   //               "Consumer %C has received %d events\n",

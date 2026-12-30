@@ -58,9 +58,7 @@ Test_DynAny::run_test ()
                             -1);
         }
 
-      DynAnyAnalyzer analyzer (this->orb_.in (),
-                               dynany_factory.in (),
-                               debug_);
+      DynAnyAnalyzer analyzer (this->orb_.in (), dynany_factory.in (), debug_);
 
       ACE_DEBUG ((LM_DEBUG,
                   "testing: fixed DynAny creation and value access\n"));

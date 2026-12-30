@@ -95,7 +95,7 @@ Options::connector_host () const
   return this->connector_host_;
 }
 
-int
+bool
 Options::enabled (int option) const
 {
   return ACE_BIT_ENABLED (this->options_, option);
@@ -118,22 +118,26 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                                                    ACE_TEXT ("|"));
                  flag != nullptr;
                  flag = ACE_OS::strtok (nullptr, ACE_TEXT ("|")))
-              if (ACE_OS::strncasecmp (flag, ACE_TEXT ("C"), 1) == 0)
-                {
-                  ACE_SET_BITS (this->options_,
-                                Options::CONSUMER_ACCEPTOR);
-                  if (ACE_OS::strlen (flag) > 1)
-                    // Set the Consumer Acceptor port number.
-                    this->consumer_acceptor_port_ = ACE_OS::atoi (flag + 2);
-                }
-              else if (ACE_OS::strncasecmp (flag, ACE_TEXT ("S"), 1) == 0)
-                {
-                  ACE_SET_BITS (this->options_,
-                                Options::SUPPLIER_ACCEPTOR);
-                  if (ACE_OS::strlen (flag) > 1)
-                    // Set the Supplier Acceptor port number.
-                    this->supplier_acceptor_port_ = ACE_OS::atoi (flag + 2);
-                }
+              {
+                if (ACE_OS::strncasecmp (flag, ACE_TEXT ("C"), 1) == 0)
+                  {
+                    ACE_SET_BITS (this->options_, Options::CONSUMER_ACCEPTOR);
+                    if (ACE_OS::strlen (flag) > 1)
+                      {
+                        // Set the Consumer Acceptor port number.
+                        this->consumer_acceptor_port_ = ACE_OS::atoi (flag + 2);
+                      }
+                  }
+                else if (ACE_OS::strncasecmp (flag, ACE_TEXT ("S"), 1) == 0)
+                  {
+                    ACE_SET_BITS (this->options_, Options::SUPPLIER_ACCEPTOR);
+                    if (ACE_OS::strlen (flag) > 1)
+                      {
+                        // Set the Supplier Acceptor port number.
+                        this->supplier_acceptor_port_ = ACE_OS::atoi (flag + 2);
+                      }
+                  }
+              }
           }
           break;
         case 'c':
@@ -144,22 +148,26 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                                                    ACE_TEXT ("|"));
                  flag != nullptr;
                  flag = ACE_OS::strtok (nullptr, ACE_TEXT ("|")))
-              if (ACE_OS::strncasecmp (flag, ACE_TEXT ("C"), 1) == 0)
-                {
-                  ACE_SET_BITS (this->options_,
-                                Options::CONSUMER_CONNECTOR);
-                  if (ACE_OS::strlen (flag) > 1)
-                    // Set the Consumer Connector port number.
-                    this->consumer_connector_port_ = ACE_OS::atoi (flag + 2);
-                }
-              else if (ACE_OS::strncasecmp (flag, ACE_TEXT ("S"), 1) == 0)
-                {
-                  ACE_SET_BITS (this->options_,
-                                Options::SUPPLIER_CONNECTOR);
-                  if (ACE_OS::strlen (flag) > 1)
-                    // Set the Supplier Connector port number.
-                    this->supplier_connector_port_ = ACE_OS::atoi (flag + 2);
-                }
+              {
+                if (ACE_OS::strncasecmp (flag, ACE_TEXT ("C"), 1) == 0)
+                  {
+                    ACE_SET_BITS (this->options_, Options::CONSUMER_CONNECTOR);
+                    if (ACE_OS::strlen (flag) > 1)
+                      {
+                        // Set the Consumer Connector port number.
+                        this->consumer_connector_port_ = ACE_OS::atoi (flag + 2);
+                      }
+                  }
+                else if (ACE_OS::strncasecmp (flag, ACE_TEXT ("S"), 1) == 0)
+                  {
+                    ACE_SET_BITS (this->options_, Options::SUPPLIER_CONNECTOR);
+                    if (ACE_OS::strlen (flag) > 1)
+                      {
+                        // Set the Supplier Connector port number.
+                        this->supplier_connector_port_ = ACE_OS::atoi (flag + 2);
+                      }
+                  }
+              }
           }
           break;
         case 'C':

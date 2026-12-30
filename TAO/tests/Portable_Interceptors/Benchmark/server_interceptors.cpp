@@ -179,8 +179,7 @@ Vault_Server_Request_Dynamic_Interceptor::receive_request (
 
   if (std::strcmp (op.in (), "authenticate") == 0)
     {
-      Dynamic::ParameterList_var paramlist =
-        ri->arguments ();
+      Dynamic::ParameterList_var const paramlist = ri->arguments ();
 
       char const *user {};
       CORBA::ULong i {};  // index -- explicitly used to avoid

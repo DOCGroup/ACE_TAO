@@ -12,6 +12,7 @@ struct Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
 };
+
 static int exit_status {};
 unsigned long const ITERATIONS = 100;
 
@@ -22,7 +23,8 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
+    {
+      switch (c)
       {
       case 'k':
         options.ior = get_opts.opt_arg ();
@@ -37,6 +39,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
                            argv [0]),
                           -1);
       }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -115,7 +118,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR ((LM_ERROR,
                       "ERROR: Mismatched count of requests and responses "
-                      " (request = %d, response = %d)\n",
+                      " (request = %Lu, response = %Lu)\n",
                       request_count, response_count));
         }
 
@@ -152,14 +155,14 @@ test_synchronous (Test::Echo_ptr echo)
     }
 
   unsigned long const total_request_count = Echo_Client_Request_Interceptor::request_count - initial_request_count;
-  unsigned long const total_reply_count = Echo_Client_Request_Interceptor::reply_count - initial_reply_count;
+  unsigned long total_reply_count = Echo_Client_Request_Interceptor::reply_count - initial_reply_count;
 
   if (total_request_count != ITERATIONS || total_reply_count != ITERATIONS)
     {
       ACE_ERROR ((LM_ERROR,
-                 "ERROR: Invalid or mismatched request/reply "
-                 "count (request = %d, reply = %d)\n",
-                 total_request_count, total_reply_count));
+                  "ERROR: Invalid or mismatched request/reply "
+                  "count (request = %Lu, reply = %Lu)\n",
+                  total_request_count, total_reply_count));
       exit_status = 1;
     }
 
@@ -209,9 +212,9 @@ test_ami (CORBA::ORB_ptr orb,
   if (total_request_count != ITERATIONS || total_other_count != ITERATIONS)
     {
       ACE_ERROR ((LM_ERROR,
-                 "ERROR: In test_ami () unexpected request/other "
-                 "count (request = %d, other = %d)\n",
-                 total_request_count, total_other_count));
+                  "ERROR: In test_ami () unexpected request/other "
+                  "count (request = %Lu, other = %Lu)\n",
+                  total_request_count, total_other_count));
       exit_status = 1;
     }
 
@@ -235,9 +238,9 @@ test_ami (CORBA::ORB_ptr orb,
   if (total_request_count != 2 * ITERATIONS || total_reply_count != ITERATIONS)
     {
       ACE_ERROR ((LM_ERROR,
-                 "ERROR: In test_ami () unexpected request/reply "
-                 "count (request = %d, reply = %d)\n",
-                 total_request_count, total_reply_count));
+                  "ERROR: In test_ami () unexpected request/reply "
+                  "count (request = %Lu, reply = %Lu)\n",
+                  total_request_count, total_reply_count));
       exit_status = 1;
     }
 }

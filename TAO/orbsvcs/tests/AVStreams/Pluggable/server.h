@@ -61,8 +61,7 @@ public:
   Server &operator= (Server &&) = delete;
 
   /// Initialize data components.
-  int init (int argc,
-            ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]);
 
 protected:
   /// The Naming Service Client.

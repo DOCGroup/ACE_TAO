@@ -96,14 +96,12 @@ Server::init (int,
   if (this->my_naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Unable to initialize "
-                         "the TAO_Naming_Client\n"),
+                         "Unable to initialize the TAO_Naming_Client\n"),
                         -1);
     }
 
   // Register the server object with the naming server.
-  this->my_naming_client_->rebind (server_mmdevice_name,
-                                   mmdevice.in ());
+  this->my_naming_client_->rebind (server_mmdevice_name, mmdevice.in ());
 
   return 0;
 }
@@ -140,8 +138,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB first.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc,
-                                            argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       int result =
         parse_args (argc,
@@ -175,8 +172,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       mgr->activate ();
 
       // Initialize the AVStreams components.
-      TAO_AV_CORE::instance ()->init (orb.in (),
-                                      root_poa.in ());
+      TAO_AV_CORE::instance ()->init (orb.in (), root_poa.in ());
 
       Server server;
       result =
@@ -194,7 +190,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       }
 
-      orb->shutdown(1);
+      orb->shutdown(true);
     }
   catch (CORBA::Exception const &ex)
     {

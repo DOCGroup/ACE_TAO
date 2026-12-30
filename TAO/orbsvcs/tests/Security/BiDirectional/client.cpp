@@ -125,7 +125,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // A  method to kickstart callbacks from the server
       CORBA::Long r =
-        server->test_method (1);
+        server->test_method (true);
 
       if (r != 0)
         {
@@ -143,12 +143,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (cur_connections > pre_call_connections)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Expected %d ")
-                      ACE_TEXT ("connections in the transport cache, but found ")
-                      ACE_TEXT ("%d instead.  Aborting.\n"),
+                      ACE_TEXT ("(%P|%t) Expected %B connections in the transport cache, ")
+                      ACE_TEXT ("but found %B instead.  Aborting.\n"),
                       pre_call_connections,
                       cur_connections));
-
           ACE_OS::abort ();
         }
 

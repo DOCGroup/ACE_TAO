@@ -40,8 +40,6 @@ Event_factory::create_for_unmarshal ()
 
 // Temperature implementation  ===================================
 
-Temperature_impl::Temperature_impl () = default;
-
 Temperature_impl::Temperature_impl (CORBA::Float temp)
 {
   this->temperature_ (temp);
@@ -72,9 +70,7 @@ Temperature_factory::create_for_unmarshal ()
 
 // Position implementation  ======================================
 
-Position_impl::Position_impl () = default;
-
-Position_impl::Position_impl (Point &p)
+Position_impl::Position_impl (Point const &p)
 {
   this->xyz (p);
   // Does a copy of the p array
@@ -141,8 +137,6 @@ Position_factory::create_for_unmarshal ()
 }
 
 // Log_Msg implementation  ===================================
-
-Log_Msg_impl::Log_Msg_impl () = default;
 
 Log_Msg_impl::Log_Msg_impl (CORBA::Short u, char const *m)
 {
@@ -366,8 +360,6 @@ Event_List_Iterator::advance ()
 // Checkpoint server side --------------------------------------------
 
 // Criterion classes implementation ----------------------------------
-
-Temperature_Criterion_impl::Temperature_Criterion_impl () = default;
 
 Temperature_Criterion_impl::
 Temperature_Criterion_impl (CORBA::ULong origin_id, CORBA::Float temp)

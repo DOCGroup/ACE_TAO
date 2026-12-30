@@ -101,7 +101,9 @@ public:
 protected:
   /// Find an idle handle.
   int find (ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR> &search_addr,
-            ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry);
+            ACE_Hash_Map_Entry<
+              ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>,
+              std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry);
 
   /// Remove from cache (non-locking version).
   int purge_i (void const *recycling_act) override;
@@ -115,8 +117,7 @@ protected:
   ACE_Recyclable_State recycle_state_i (void const *recycling_act) const override;
 
   /// Cleanup hint and reset @c *act_holder to zero if @a act_holder != 0.
-  int cleanup_hint_i (void const *recycling_act,
-                      void **act_holder) override;
+  int cleanup_hint_i (void const *recycling_act, void **act_holder) override;
 
   /// @name Connection helpers
   /// @{
@@ -127,7 +128,9 @@ protected:
                     bool reuse_addr,
                     int flags,
                     int perms,
-                    ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry,
+                    ACE_Hash_Map_Entry<
+                      ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>,
+                      std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
                     int &found);
 
   virtual int find_or_create_svc_handler_i (SVC_HANDLER *&sh,

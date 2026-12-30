@@ -18,7 +18,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   bool error {};
-  for(int i = 1; i < argc; ++i)
+  for (int i = 1; i < argc; ++i)
     {
       if (ACE_OS::strncasecmp (argv[i], ACE_TEXT ("-ORB"), 4) != 0)
         {
@@ -46,7 +46,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                 argv[i] = const_cast<ACE_TCHAR*> (ACE_TEXT("static Server_Strategy_Factory \"-ORBConcurrency thread-per-connection\""));
 #else
                 ACE_DEBUG ((LM_DEBUG, "NOTE: Non-threaded build.  "
-                                      "Defaulting to single threaded.\n"));
+                                        "Defaulting to single threaded.\n"));
 #endif /* ACE_HAS_THREADS */
               else
               {

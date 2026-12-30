@@ -59,8 +59,8 @@ class ACE_OS_Thread_Descriptor;
 class ACE_OS_Log_Msg_Attributes;
 typedef void (*ACE_INIT_LOG_MSG_HOOK) (ACE_OS_Log_Msg_Attributes &attr
 # if defined (ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS)
-                                       , ACE_SEH_EXCEPT_HANDLER selector
-                                       , ACE_SEH_EXCEPT_HANDLER handler
+                                        , ACE_SEH_EXCEPT_HANDLER selector
+                                        , ACE_SEH_EXCEPT_HANDLER handler
 # endif /* ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
                                        );
 typedef void (*ACE_INHERIT_LOG_MSG_HOOK) (ACE_OS_Thread_Descriptor*,

@@ -29,11 +29,15 @@ Iterator_Factory_i::get_iterator (char const *pathname,
   if (iterator_servant->init () != 0)
     {
       if (errno == EACCES)
-        // HTTP 1.1 "Forbidden".
-        throw Web_Server::Error_Result (403);
+        {
+          // HTTP 1.1 "Forbidden".
+          throw Web_Server::Error_Result (403);
+        }
       else
-        // HTTP 1.1 "Internal Server Error".
-        throw Web_Server::Error_Result (500);
+        {
+          // HTTP 1.1 "Internal Server Error".
+          throw Web_Server::Error_Result (500);
+        }
     }
 
   // Activate the Content_Iterator object.

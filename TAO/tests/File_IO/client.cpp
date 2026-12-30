@@ -163,7 +163,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (input_file == ACE_INVALID_HANDLE)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open input file for reading IOR: %s\n",
+                           ACE_TEXT ("Cannot open input file for reading IOR: %s\n"),
                            options.ior_file),
                           -1);
       }
@@ -190,6 +190,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           thread_manager->wait ();
           return -1;
         }
+
       thread_manager->wait ();
     }
   catch (CORBA::Exception const &ex)

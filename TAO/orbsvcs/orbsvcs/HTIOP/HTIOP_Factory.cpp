@@ -1,4 +1,5 @@
 #include "orbsvcs/HTIOP/HTIOP_Factory.h"
+#include <string>
 #include "orbsvcs/HTIOP/HTIOP_Acceptor.h"
 #include "orbsvcs/HTIOP/HTIOP_Connector.h"
 #include "orbsvcs/HTIOP/HTIOP_Profile.h"
@@ -25,7 +26,7 @@ TAO::HTIOP::Protocol_Factory::~Protocol_Factory ()
 }
 
 int
-TAO::HTIOP::Protocol_Factory::match_prefix (ACE_CString const &prefix)
+TAO::HTIOP::Protocol_Factory::match_prefix (std::string const &prefix)
 {
   // Check for the proper prefix for this protocol.
   return (ACE_OS::strcasecmp (prefix.c_str (), ::the_prefix) == 0);
@@ -53,29 +54,33 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
   ACE_TCHAR const *proxy_host {};
 
   ACE_stat statbuf;
-  int use_registry {};
+  bool use_registry {};
 
   for (int i {}; i < argc; i++)
     {
       if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-config")) == 0)
         {
           if (++i < argc)
-            if (ACE_OS::stat (argv[i],&statbuf) != -1)
-              {
-                config_file = argv[i];
-              }
+            {
+              if (ACE_OS::stat (argv[i],&statbuf) != -1)
+                {
+                  config_file = argv[i];
+                }
+            }
         }
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-env_persist")) == 0)
         {
           if (++i < argc)
-            if (ACE_OS::stat (argv[i],&statbuf) != -1)
-              {
-                persist_file = argv[i];
-              }
+            {
+              if (ACE_OS::stat (argv[i],&statbuf) != -1)
+                {
+                  persist_file = argv[i];
+                }
+            }
         }
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-win32_reg")) == 0)
         {
-          use_registry = 1;
+          use_registry = true;
         }
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-inside")) == 0)
         {
@@ -95,10 +100,12 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-proxy_host")) == 0)
         {
           if (++i < argc)
-            if (ACE_OS::stat (argv[i],&statbuf) != -1)
-              {
-                proxy_host = argv[i];
-              }
+            {
+              if (ACE_OS::stat (argv[i],&statbuf) != -1)
+                {
+                  proxy_host = argv[i];
+                }
+            }
         }
     }
 

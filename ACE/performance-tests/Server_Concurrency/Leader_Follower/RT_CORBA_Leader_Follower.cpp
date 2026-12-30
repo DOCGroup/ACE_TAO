@@ -132,7 +132,7 @@ Leader_Follower_Task::Leader_Follower_Task (Synchronisers &synch)
 }
 
 int
-Leader_Follower_Task::processed ()
+Leader_Follower_Task::processed () const
 {
   return this->messages_consumed_;
 }
@@ -315,7 +315,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_DEBUG ((LM_DEBUG,
                       "(%P|%t) - Activate failed  for RT class "
-                      " - Using default priority for thread [%d]\n",
+                      " - Using default priority for thread [%B]\n",
                       i));
 
           flags = THR_BOUND;
@@ -351,13 +351,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       );
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) Throughput is [%f]\n",
-              1000000000 / elapsed_time_per_invocation));
+                  "(%P|%t) Throughput is [%f]\n",
+                  1000000000 / elapsed_time_per_invocation));
 
   for (i = 0; i < number_of_threads; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Message consumed in thread [%d] is [%d]\n",
+                  "Message consumed in thread [%B] is [%d]\n",
                   i, leader_followers[i]->processed ()));
       delete leader_followers[i];
     }

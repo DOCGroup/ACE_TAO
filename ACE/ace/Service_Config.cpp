@@ -136,7 +136,7 @@ ACE_Service_Config_Guard::~ACE_Service_Config_Guard ()
 ACE_ALLOC_HOOK_DEFINE (ACE_Service_Config)
 
 // Set the signal handler to point to the handle_signal() function.
-ACE_Sig_Adapter *ACE_Service_Config::signal_handler_ = nullptr;
+ACE_Sig_Adapter *ACE_Service_Config::signal_handler_ {};
 
 // Trigger a reconfiguration.
 sig_atomic_t ACE_Service_Config::reconfig_occurred_ = 0;
@@ -144,7 +144,7 @@ sig_atomic_t ACE_Service_Config::reconfig_occurred_ = 0;
 // = Set by command-line options.
 
 /// Pathname of file to write process id.
-ACE_TCHAR *ACE_Service_Config::pid_file_name_ = nullptr;
+ACE_TCHAR *ACE_Service_Config::pid_file_name_ {};
 
 /// Shall we become a daemon process?
 bool ACE_Service_Config::be_a_daemon_ = false;
@@ -195,17 +195,16 @@ ACE_Service_Config::parse_args_i (int argc, ACE_TCHAR *argv[])
             // There's no point in dealing with this on NT since it
             // doesn't really support signals very well...
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
-          ACE_Service_Config::signum_ =
-            ACE_OS::atoi (getopt.opt_arg ());
+            ACE_Service_Config::signum_ = ACE_OS::atoi (getopt.opt_arg ());
 
-          if (ACE_Reactor::instance ()->register_handler
-              (ACE_Service_Config::signum_,
-               ACE_Service_Config::signal_handler_) == -1)
-            {
-              ACELIB_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("cannot obtain signal handler\n")),
-                                -1);
-            }
+            if (ACE_Reactor::instance ()->register_handler
+                (ACE_Service_Config::signum_,
+                 ACE_Service_Config::signal_handler_) == -1)
+              {
+                ACELIB_ERROR_RETURN ((LM_ERROR,
+                                      ACE_TEXT ("cannot obtain signal handler\n")),
+                                     -1);
+              }
 #endif /* ACE_LACKS_UNIX_SIGNALS */
             break;
           }

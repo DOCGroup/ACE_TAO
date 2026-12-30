@@ -26,7 +26,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       temp_initializer->set_slot_data ();
 
       CORBA::Object_var naming_obj =
-        orb->resolve_initial_references( "NameService" );
+        orb->resolve_initial_references("NameService");
       CosNaming::NamingContext_var const root = CosNaming::NamingContext::_narrow( naming_obj.in() );
       if ( CORBA::is_nil(root.in() ) ) {
         std::cerr << "Couldn't find Naming Service." << std::endl;
@@ -41,7 +41,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var obj = CORBA::Object::_nil();
       while ( CORBA::is_nil( obj.in() ) ) {
         try {
-          obj = root->resolve( name );
+          obj = root->resolve(name);
         } catch (CosNaming::NamingContext::NotFound const &) {
           // Sleep for a second and try again
           ACE_OS::sleep (1);

@@ -18,9 +18,9 @@ public:
   void short_sleep () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
-  bool simulate_crashes_;
+  bool const simulate_crashes_;
 
   ACE_Atomic_Op<TAO_SYNCH_MUTEX,long> atomic_counter_;
 };

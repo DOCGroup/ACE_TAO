@@ -850,7 +850,7 @@ public:
   static int release_key (ACE_thread_key_t key);
 
   /// Check a key for validity.
-  static int is_key (ACE_thread_key_t key);
+  static bool is_key (ACE_thread_key_t key);
 
   /// Returns the exit hook associated with the key.  Does _not_ check
   /// for a valid key.
@@ -906,7 +906,7 @@ private:
 
 #   if defined (ACE_HAS_THREAD_SPECIFIC_STORAGE)
   /// Location of current thread's TSS array.
-  static void **tss_base (void* ts_storage[] = 0, u_int *ts_created = nullptr);
+  static void **tss_base (void* ts_storage[] = {}, u_int *ts_created = {});
 #   else  /* ! ACE_HAS_THREAD_SPECIFIC_STORAGE */
   /// Location of current thread's TSS array.
   static void **&tss_base ();
@@ -1039,7 +1039,7 @@ public:
 
   /// Return whether the specific key is marked as in use.
   /// Returns 1 if the key is been marked, 0 if not.
-  int is_set (ACE_thread_key_t const key) const;
+  bool is_set (ACE_thread_key_t const key) const;
 
 private:
   /// For a given key, find the word and bit number that represent it.
@@ -1635,7 +1635,7 @@ namespace ACE_OS {
                   char const **thr_name = nullptr);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  int thr_equal (ACE_thread_t t1, ACE_thread_t t2);
+  bool thr_equal (ACE_thread_t t1, ACE_thread_t t2);
 
   extern ACE_Export
   void thr_exit (ACE_THR_FUNC_RETURN status = ACE_THR_FUNC_RETURN_NULL);

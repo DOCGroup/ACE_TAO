@@ -74,10 +74,10 @@ private:
 
   /// Get the name of the viewer associated with the file being
   /// retrieved.
-  int get_viewer (char *viewer, size_t length);
+  int get_viewer (char *viewer, size_t length) const;
 
   /// Spawn an external view to display the retrieved file.
-  int spawn_viewer ();
+  int spawn_viewer () const;
 
 private:
   /// The Addr corresponding to the retrieved file.

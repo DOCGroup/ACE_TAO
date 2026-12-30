@@ -27,16 +27,16 @@ check_wstring_constant (CORBA::Repository_ptr repository,
   // A leading byte-order mark may be preserved by the active WChar translator.
   size_t const start = wstring[0] == static_cast<CORBA::WChar> (0xfeff) ? 1 : 0;
   for (size_t i = 0; i < expected_length; ++i)
-    if (wstring[start + i] != expected[i])
-      {
-        std::fprintf (stderr,
-                      "wrong wide string value for %s at index %zu: got %u, expected %u\n",
-                      id,
-                      i,
-                      static_cast<unsigned int> (wstring[start + i]),
-                      static_cast<unsigned int> (expected[i]));
-        return false;
-      }
+    {
+      if (wstring[start + i] != expected[i])
+        {
+          std::fprintf (stderr,
+                        "wrong wide string value for %s at index %zu: got %u, expected %u\n",
+                        id, i, static_cast<unsigned int> (wstring[start + i]),
+                        static_cast<unsigned int> (expected[i]));
+          return false;
+        }
+    }
 
   return wstring[start + expected_length] == 0;
 }

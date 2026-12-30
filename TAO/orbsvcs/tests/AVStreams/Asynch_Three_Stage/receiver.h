@@ -88,7 +88,7 @@ public:
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Name of the output file.
-  ACE_TString output_file_name ();
+  ACE_TString output_file_name () const;
 
 protected:
   /// Connection manager.

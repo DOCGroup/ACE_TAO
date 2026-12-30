@@ -202,7 +202,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
       if (!output_file)
         ACE_ERROR_RETURN ((LM_ERROR,
-        "Cannot open output file %s for "
+        ACE_TEXT ("Cannot open output file %s for ")
         "writing IOR: %C",
         ior_output_file,
         ior.in ()),

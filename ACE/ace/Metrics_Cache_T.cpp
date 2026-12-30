@@ -97,21 +97,21 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::is_event (ACE_Metrics_Timeprobe<ACE_
                                                       ACE_METRICS_TIMEPROBE_DATA_TYPE const &t,
                                                       ACE_Metrics_Timeprobe<ACE_LOCK,
                                                       ALLOCATOR>::
-                                                      event_id id)
+                                                      event_id id) const
 {
   return (t.event_.event_number_ ==  static_cast<u_long> (id)) ? 1 : 0;
 }
 
 template <class ACE_LOCK, class ALLOCATOR>
 char const *
-ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_name ()
+ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_name () const
 {
    return name_;
 }
 
 template <class ACE_LOCK, class ALLOCATOR>
 void
-ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_name (char * name)
+ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_name (char const *name)
 {
   char * name_tmp {};
   ACE_NEW_MALLOC_ARRAY (name_tmp,
@@ -129,8 +129,8 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_name (char * name)
 }
 
 template <class ACE_LOCK, class ALLOCATOR>
-u_int
-ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_id ()
+u_bool
+ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_id () const
 {
   return id_;
 }

@@ -71,9 +71,7 @@ ACE_Pipe::recvv_n (iovec iov[], int n) const
                         iov,
                         n);
 #else
-  return ACE_OS::readv (this->read_handle (),
-                        iov,
-                        n);
+  return ACE_OS::readv (this->read_handle (), iov, n);
 #endif /* ACE_WIN32 */
 }
 

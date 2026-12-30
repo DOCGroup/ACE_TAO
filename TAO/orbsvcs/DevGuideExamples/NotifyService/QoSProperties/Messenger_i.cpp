@@ -69,9 +69,9 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   PortableServer::POAManager_var mgr = poa->the_POAManager ();
 
   mgr->activate ();
-  PortableServer::ObjectId_var objectId = poa->activate_object (servant);
+  PortableServer::ObjectId_var object_id = poa->activate_object (servant);
 
-  CORBA::Object_var supplier_obj = poa->id_to_reference (objectId.in ());
+  CORBA::Object_var supplier_obj = poa->id_to_reference (object_id.in ());
 
   CosNotifyComm::StructuredPushSupplier_var supplier =
     CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());

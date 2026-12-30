@@ -55,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n",
+                             ACE_TEXT ("Test failed - Not regression - Unexpected Nil Test::Hello reference <%s>\n"),
                              ior),
                             1);
         }
@@ -67,7 +67,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (root_poa.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Test failed - Not regression - unexpected nil RootPOA\n"),
+                             ACE_TEXT (" (%P|%t) Test failed - Not regression - unexpected nil RootPOA\n")),
                             1);
         }
 
@@ -93,7 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       catch (Test::MyException const& my_ex)
         {
           ACE_UNUSED_ARG (my_ex);
-          ACE_DEBUG ((LM_DEBUG, "Client catches a MyException, as expected. No problem !\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client catches a MyException, as expected. No problem !\n")));
         }
 
       result = !hello->call_me_back (me.in ());
@@ -111,11 +111,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (result)
     {
-      ACE_DEBUG ((LM_ERROR, "Error: REGRESSION identified!!!\n"));
+      ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Error: REGRESSION identified!!!\n")));
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "Test passed !!!\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Test passed !!!\n")));
     }
   return result;
 }

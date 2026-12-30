@@ -22,7 +22,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    CosNaming::NamingContext_var naming_context =
+    CosNaming::NamingContext_var const naming_context =
       CosNaming::NamingContext::_narrow (naming_obj.in ());
 
     CosNaming::Name name(1);
@@ -39,7 +39,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     CosNotifyChannelAdmin::AdminID adminid;
-    CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
+    CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
       CosNotifyChannelAdmin::AND_OP;
 
     CosNotifyChannelAdmin::ConsumerAdmin_var const consumer_admin =
@@ -82,7 +82,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     consumer_admin->subscription_change (added, removed);
 
-    CORBA::Object_var poa_object =
+    CORBA::Object_var const poa_object =
       orb->resolve_initial_references("RootPOA");
 
     if (CORBA::is_nil (poa_object.in())) {
@@ -90,13 +90,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    PortableServer::POA_var poa =
-      PortableServer::POA::_narrow(poa_object.in());
+    PortableServer::POA_var const poa =
+      PortableServer::POA::_narrow(poa_object.in ());
 
-    PortableServer::Servant_var<StructuredEventConsumer_i> servant =
-      new StructuredEventConsumer_i(orb.in());
+    PortableServer::Servant_var<StructuredEventConsumer_i> const servant =
+      new StructuredEventConsumer_i(orb.in ());
 
-    PortableServer::ObjectId_var oid = poa->activate_object(servant.in());
+    PortableServer::ObjectId_var oid = poa->activate_object(servant.in ());
     CORBA::Object_var consumer_obj = poa->id_to_reference(oid.in());
     CosNotifyComm::StructuredPushConsumer_var consumer =
       CosNotifyComm::StructuredPushConsumer::_narrow(consumer_obj.in());
@@ -113,7 +113,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // The proxy that we are connected to.
     CosNotifyChannelAdmin::StructuredProxyPushSupplier_var supplier_proxy;
     supplier_proxy = CosNotifyChannelAdmin::StructuredProxyPushSupplier::
-      _narrow(proxy_supplier.in());
+      _narrow(proxy_supplier.in ());
 
     if (CORBA::is_nil (supplier_proxy.in())) {
       std::cerr << "Unable to create structured push supplier proxy" << std::endl;

@@ -105,7 +105,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (root_poa.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Panic: nil RootPOA\n"),
+                             ACE_TEXT (" (%P|%t) Panic: nil RootPOA\n")),
                             1);
         }
 
@@ -131,10 +131,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("TAO (%P|%t) - Server : min_threads_ = %d\n"), dtp_config.min_threads_));
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("TAO (%P|%t) - Server : init_threads_ = %d\n"), dtp_config.init_threads_));
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("TAO (%P|%t) - Server : max_threads_ = %d\n"), dtp_config.max_threads_));
-      ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : stack_size_ = %d\n"),dtp_config.stack_size_));
+      ACE_DEBUG ((LM_INFO,
+                  ACE_TEXT ("TAO (%P|%t) - Server : stack_size_ = %B\n"),
+                  dtp_config.stack_size_));
       ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : timeout_ = %d\n"),dtp_config.timeout_.sec()));
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("TAO (%P|%t) - Server : queue_depth_ = %d\n"), dtp_config.queue_depth_));
-      ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : sleep_sec = %d\n"),options.sleep_sec));
+      ACE_DEBUG ((LM_INFO,
+                  ACE_TEXT ("TAO (%P|%t) - Server : sleep_sec = %d\n"),
+                  options.sleep_sec));
 
   // Create the thread pool servant dispatching strategy object, and
   // hold it in a (local) smart pointer variable.
@@ -163,7 +167,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
-      ACE_DEBUG ((LM_DEBUG,"Server calling poa_manager::activate()\n"));
+      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling poa_manager::activate()\n")));
       poa_manager->activate ();
 
       // Output the IOR to the <ior_output_file>
@@ -172,7 +176,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file %s for writing IOR: %C",
+                             ACE_TEXT ("Cannot open output file %s for writing IOR: %C"),
                              options.ior_output_file,
                              ior.in ()),
                                 1);
@@ -180,14 +184,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
 
-      ACE_DEBUG ((LM_DEBUG,"Server calling hello->sleep_sec()\n"));
+      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling hello->sleep_sec()\n")));
       // Set the sleep time for the Hello object
       hello->sleep_sec (options.sleep_sec);
 
-      ACE_DEBUG ((LM_DEBUG,"Server calling orb::run()\n"));
+      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling orb::run()\n")));
       orb->run ();
 
-      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) server - event loop finished\n")));
       // Wait for all CSD task threads exit.
       ACE_Thread_Manager::instance ()->wait ();
 

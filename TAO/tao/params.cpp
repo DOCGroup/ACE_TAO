@@ -361,7 +361,7 @@ TAO_ORB_Parameters::use_ipv6_link_local () const
 void
 TAO_ORB_Parameters::protocols_hooks_name (char const *s)
 {
-  this->protocols_hooks_name_ = s;
+  this->protocols_hooks_name_ = s != nullptr ? s : "";
 }
 
 char const *
@@ -373,7 +373,7 @@ TAO_ORB_Parameters::protocols_hooks_name () const
 void
 TAO_ORB_Parameters::thread_lane_resources_manager_factory_name (char const *s)
 {
-  this->thread_lane_resources_manager_factory_name_ = s;
+  this->thread_lane_resources_manager_factory_name_ = s != nullptr ? s : "";
 }
 
 char const *
@@ -385,7 +385,7 @@ TAO_ORB_Parameters::thread_lane_resources_manager_factory_name () const
 void
 TAO_ORB_Parameters::dynamic_thread_pool_config_name (char const *s)
 {
-  this->dynamic_thread_pool_config_name_ = s;
+  this->dynamic_thread_pool_config_name_ = s != nullptr ? s : "";
 }
 
 char const *
@@ -397,7 +397,7 @@ TAO_ORB_Parameters::dynamic_thread_pool_config_name () const
 void
 TAO_ORB_Parameters::stub_factory_name (char const *s)
 {
-  this->stub_factory_name_ = s;
+  this->stub_factory_name_ = s != nullptr ? s : "";
 }
 
 char const *
@@ -409,7 +409,7 @@ TAO_ORB_Parameters::stub_factory_name () const
 void
 TAO_ORB_Parameters::poa_factory_name (char const *s)
 {
-  this->poa_factory_name_ = s;
+  this->poa_factory_name_ = s != nullptr ? s : "";
 }
 
 char const *
@@ -433,7 +433,7 @@ TAO_ORB_Parameters::poa_factory_directive () const
 void
 TAO_ORB_Parameters::endpoint_selector_factory_name (char const *s)
 {
-  this->endpoint_selector_factory_name_ = s;
+  this->endpoint_selector_factory_name_ = s != nullptr ? s : "";
 }
 
 char const *

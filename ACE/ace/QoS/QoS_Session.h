@@ -112,7 +112,7 @@ public:
   virtual void rsvp_event_type (RSVP_Event_Type event_type) = 0;
 
   /// Get the last QoS event.
-  virtual RSVP_Event_Type rsvp_event_type () = 0;
+  virtual RSVP_Event_Type rsvp_event_type () const = 0;
 
   /// Get the destination address for this session.
   virtual ACE_INET_Addr dest_addr () const = 0;
@@ -132,13 +132,12 @@ public:
   /// Set the source port for this session.
   virtual void source_addr (ACE_INET_Addr *source_addr) = 0;
 
-
   /**
    * Returns the version of the underlying RSVP implementation. Is
    * meaningful only when the underlying implementation has
    * versioning.
    */
-  virtual int version () = 0;
+  virtual int version () const = 0;
 
 protected:
   /// Source port if this is a Sender session. Used for rapi_sender ().

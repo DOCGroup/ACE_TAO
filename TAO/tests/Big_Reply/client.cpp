@@ -1,7 +1,6 @@
 #include "Client_Task.h"
 #include "ace/Get_Opt.h"
 
-
 struct Client_Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
@@ -57,7 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (reply_gen.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil coordinator reference <%s>\n",
+                             ACE_TEXT ("Nil coordinator reference <%s>\n"),
                              options.ior),
                             1);
         }
@@ -66,13 +65,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                10,
                                ACE_Thread_Manager::instance ());
 
-      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, 1) == -1)
+      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, true) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
         }
       ACE_Thread_Manager::instance ()->wait ();
 
-      ACE_DEBUG ((LM_DEBUG, "Got all the replies...\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Got all the replies...\n")));
 
       if (options.server_shutdown)
         {

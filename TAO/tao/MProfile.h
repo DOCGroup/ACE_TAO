@@ -184,7 +184,7 @@ protected:
 protected:
   /// Return the complete list of profiles, this object retains
   /// ownership!
-  TAO_Profile **pfiles () const;
+  TAO_Profile *const *pfiles () const;
 
 
 private:

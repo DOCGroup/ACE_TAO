@@ -23,7 +23,7 @@ class RND_Consumer
   : public POA_RtecEventComm::PushConsumer
 {
 public:
-  RND_Consumer (RND_Driver *driver);
+  explicit RND_Consumer (RND_Driver *driver);
   RND_Consumer (RND_Consumer const &) = delete;
   RND_Consumer &operator= (RND_Consumer const &) = delete;
   RND_Consumer (RND_Consumer &&) = delete;
@@ -56,7 +56,7 @@ RND_Consumer::RND_Consumer (RND_Driver *driver)
 class RND_Timer : public RND_Consumer
 {
 public:
-  RND_Timer (RND_Driver *driver);
+  explicit RND_Timer (RND_Driver *driver);
   RND_Timer (RND_Timer const &) = delete;
   RND_Timer &operator= (RND_Timer const &) = delete;
   RND_Timer (RND_Timer &&) = delete;
@@ -79,7 +79,7 @@ class RND_Supplier
   , public ACE_Task_Base
 {
 public:
-  RND_Supplier (int verbose);
+  explicit RND_Supplier (bool verbose);
   RND_Supplier (RND_Supplier const &) = delete;
   RND_Supplier &operator= (RND_Supplier const &) = delete;
   RND_Supplier (RND_Supplier &&) = delete;
@@ -110,7 +110,7 @@ private:
 };
 
 inline
-RND_Supplier::RND_Supplier (int verbose)
+RND_Supplier::RND_Supplier (bool verbose)
   : verbose_ (verbose)
 {
 }
@@ -158,7 +158,7 @@ private:
   int max_recursion_;
 
   /// Be verbose about the progress of the test
-  int verbose_;
+  bool verbose_;
 
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin_;
   RtecEventChannelAdmin::SupplierAdmin_var supplier_admin_;

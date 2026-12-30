@@ -31,4 +31,4 @@ public:
   char *get_time () override;
 };
 
-#endif /* MESSENGERI_H_  */
+#endif /* MESSENGERI_H_ */

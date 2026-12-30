@@ -68,14 +68,14 @@ test_i::method ()
         if (lane)
           {
             ACE_DEBUG ((LM_DEBUG,
-                        "test_i::method request in thread %t (pool id = %d; lane id = %d)\n",
-                        lane->pool ().id (),
-                        lane->id ()));
+                      "test_i::method request in thread %t (pool id = %d; lane id = %d)\n",
+                      lane->pool ().id (),
+                      lane->id ()));
           }
         else
           {
             ACE_DEBUG ((LM_DEBUG,
-                        "test_i::method request in thread %t (default thread pool)\n"));
+                      "test_i::method request in thread %t (default thread pool)\n"));
           }
       }
 }
@@ -180,8 +180,7 @@ vanilla_poa (CORBA::ORB_ptr orb,
     root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
   policies.length (policies.length () + 1);
-  policies[policies.length () - 1] =
-    implicit_activation_policy;
+  policies[policies.length () - 1] = implicit_activation_policy;
 
   PortableServer::POA_var const poa =
     root_poa->create_POA ("child",
@@ -256,17 +255,12 @@ rt_poa (CORBA::ORB_ptr orb,
     root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
   policies.length (policies.length () + 1);
-  policies[policies.length () - 1] =
-    priority_model_policy;
+  policies[policies.length () - 1] = priority_model_policy;
 
   policies.length (policies.length () + 1);
-  policies[policies.length () - 1] =
-    implicit_activation_policy;
+  policies[policies.length () - 1] = implicit_activation_policy;
 
-  PortableServer::POA_var const poa =
-    root_poa->create_POA ("rt_poa",
-                          poa_manager,
-                          policies);
+  PortableServer::POA_var const poa = root_poa->create_POA ("rt_poa", poa_manager, policies);
 
   test_i *servant {};
   ACE_NEW_THROW_EX (servant,
@@ -313,8 +307,7 @@ Task::svc ()
 {
   try
     {
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("RTORB");
+      CORBA::Object_var object = this->orb_->resolve_initial_references ("RTORB");
 
       RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
@@ -393,8 +386,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (0);
+            }
         }
 
       // Wait for task to exit.

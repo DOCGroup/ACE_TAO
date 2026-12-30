@@ -4,8 +4,8 @@
 struct Client_Options
 {
   ACE_TCHAR const *ior_input_file { ACE_TEXT ("file://test.ior") };
-  int debug {};
-  int do_shutdown {};
+  bool debug {};
+  bool do_shutdown {};
 };
 
 static obvmod::tcOffset1 *vt1 = 0;
@@ -50,9 +50,7 @@ register_factories (CORBA::ORB_ptr orb)
   factory5->_remove_ref ();
 
   obvmod::tcOffset0000007_init *factory7 {};
-  ACE_NEW_RETURN (factory7,
-                  obvmod::tcOffset0000007_init,
-                  -1);
+  ACE_NEW_RETURN (factory7, obvmod::tcOffset0000007_init, -1);
 
   orb->register_value_factory (factory7->tao_repository_id (),
                                factory7);
@@ -62,8 +60,7 @@ register_factories (CORBA::ORB_ptr orb)
 }
 
 int
-run_test (test_ptr objref,
-          CORBA::Long offset, Client_Options const &options)
+run_test (test_ptr objref, CORBA::Long offset, Client_Options const& options)
 {
   CORBA::Any_var result = objref->get_value (offset);
 
@@ -118,7 +115,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
     switch (c)
       {
       case 'd':
-        options.debug = 1;
+        options.debug = true;
         break;
 
       case 'k':
@@ -126,7 +123,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
         break;
 
       case 'x':
-        options.do_shutdown = 1;
+        options.do_shutdown = true;
         break;
 
       case '?':

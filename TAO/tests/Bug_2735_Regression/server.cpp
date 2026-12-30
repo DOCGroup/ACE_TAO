@@ -3,11 +3,10 @@
 #include "ace/Service_Config.h"
 #include "ace/Log_Msg.h"
 
-static ACE_TCHAR const *server_strat =
+static ACE_TCHAR const *const server_strat =
   ACE_STATIC_SERVICE_DIRECTIVE ("Server_Strategy_Factory",
                                 "-ORBConcurrency thread-per-connection");
-static ACE_TCHAR const *foo_strat =
-  ACE_STATIC_SERVICE_DIRECTIVE ("Foo_Strategy_Factory", "");
+static ACE_TCHAR const *const foo_strat = ACE_STATIC_SERVICE_DIRECTIVE ("Foo_Strategy_Factory", "");
 
 enum Factory_Strategy { SERVER_STRATEGY, FOO_STRATEGY };
 

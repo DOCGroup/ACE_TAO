@@ -25,10 +25,7 @@ Timer_imp::start ()
     }
 
   // Register a function to be called in interval_ milliseconds
-  this->id_ = XtAppAddTimeOut (this->app_,
-                               this->interval_,
-                               &Timer_imp::tick_callback,
-                               static_cast<XtPointer> (this));
+  this->id_ = XtAppAddTimeOut (this->app_, this->interval_, &Timer_imp::tick_callback, static_cast<XtPointer> (this));
 }
 
 void
@@ -44,7 +41,7 @@ Timer_imp::stop ()
 }
 
 CORBA::Float
-Timer_imp::elapsed_time()
+Timer_imp::elapsed_time () const
 {
     return (static_cast<CORBA::Float> (counter_) * interval_ / 1000.0);
 }
@@ -68,14 +65,11 @@ Timer_imp::tick ()
   this->report_time (this->elapsed_time ());
 
   // Reinstall the timeout callback
-  this->id_ = XtAppAddTimeOut (app_,
-                               interval_,
-                               &Timer_imp::tick_callback,
-                               static_cast<XtPointer> (this));
+  this->id_ = XtAppAddTimeOut (this->app_, this->interval_, &Timer_imp::tick_callback, static_cast<XtPointer> (this));
 }
 
 void
 Timer_imp::report_time (CORBA::Float time)
 {
-  stopwatch_->set_time (time);
+  this->stopwatch_->set_time (time);
 }

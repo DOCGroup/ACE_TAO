@@ -296,7 +296,7 @@ Client::set_client_protocols_policies (int debug)
 {
   CORBA::PolicyList policies;
 
-  int const result = get_protocols ("client", protocols_file, this->rt_orb_.in (), policies, debug);
+  int result = get_protocols ("client", protocols_file, this->rt_orb_.in (), policies, debug);
   if (result != 0)
     {
       ACE_ERROR ((LM_ERROR,
@@ -314,7 +314,7 @@ Client::set_priority_bands (int debug)
 {
   CORBA::PolicyList policies;
 
-  int const result = get_priority_bands ("client", bands_file, this->rt_orb_.in (), policies, debug);
+  int result = get_priority_bands ("client", bands_file, this->rt_orb_.in (), policies, debug);
   if (result != 0)
     {
       ACE_ERROR ((LM_ERROR,
@@ -396,8 +396,7 @@ Task::svc ()
       object =
         this->orb_->string_to_object (ior);
 
-      test_var test =
-        test::_narrow (object.in ());
+      test_var test = test::_narrow (object.in ());
 
       Client client (test.in (),
                      this->orb_.in (),
@@ -504,8 +503,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (0);
+            }
         }
 
       // Wait for task to exit.

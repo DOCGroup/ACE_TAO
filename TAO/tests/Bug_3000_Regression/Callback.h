@@ -17,9 +17,9 @@ public:
 
   void test_oneway () override;
 
-  bool received_callback ();
+  bool received_callback () const;
 
- private:
+private:
   bool received_callback_ {};
 };
 

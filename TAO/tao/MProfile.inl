@@ -99,8 +99,10 @@ ACE_INLINE TAO_Profile *
 TAO_MProfile::get_prev ()
 {
   if (last_ == 0 || current_ <= 1)
-    // No List of BeginningOfList
-    return nullptr;
+    {
+      // No List of BeginningOfList
+      return nullptr;
+    }
   if (current_ > 1)
     {
       --current_;
@@ -131,8 +133,10 @@ TAO_MProfile::get_current_profile ()
       return nullptr;
     }
   if (current_ == 0)
-    // means list has not been read before.
-    current_ = 1;
+    {
+      // means list has not been read before.
+      current_ = 1;
+    }
 
   return pfiles_[current_ - 1];
 }
@@ -221,7 +225,7 @@ TAO_MProfile::get_profile (CORBA::ULong slot) const
   return this->pfiles_[slot];
 }
 
-ACE_INLINE TAO_Profile **
+ACE_INLINE TAO_Profile *const *
 TAO_MProfile::pfiles () const
 {
   return this->pfiles_;

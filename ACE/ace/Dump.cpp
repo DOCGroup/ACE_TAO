@@ -84,8 +84,10 @@ ACE_ODB::dump_objects ()
   for (int i {}; i < this->current_size_; ++i)
     {
       if (this->object_table_[i].this_ != nullptr)
-        // Dump the state of the object.
-        this->object_table_[i].dumper_->dump ();
+        {
+          // Dump the state of the object.
+          this->object_table_[i].dumper_->dump ();
+        }
     }
 }
 
@@ -142,6 +144,6 @@ ACE_ODB::remove_object (void const *this_ptr)
     }
 }
 
-ACE_ODB *ACE_ODB::instance_ = nullptr;
+ACE_ODB *ACE_ODB::instance_ {};
 
 ACE_END_VERSIONED_NAMESPACE_DECL

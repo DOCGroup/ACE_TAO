@@ -56,7 +56,7 @@ Task_Stats::end_time (ACE_UINT64 time)
 }
 
 void
-Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int dump_samples)
+Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, bool dump_samples)
 {
   std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (ACE_OS::fopen (file_name, "w"), &ACE_OS::fclose);
   if (!output_file)
@@ -76,13 +76,11 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
   char out_msg[BUFSIZ];
 
   if (ACE::is_equal (seconds, 0.0) || samples_count_ == 0)
-  {
-        ACE_OS::sprintf (out_msg,
-                   "# No samples recorded\n");
-        ACE_OS::fprintf (output_file.get (), "%s",out_msg);
-
-        return;
-  }
+    {
+      ACE_OS::sprintf (out_msg, "# No samples recorded\n");
+      ACE_OS::fprintf (output_file.get (), "%s", out_msg);
+      return;
+    }
 
   double const t_avg = samples_count_ / seconds;
 
@@ -91,7 +89,7 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
                    ACE_SIZE_T_FORMAT_SPECIFIER_ASCII
                    " samples in %.2f seconds]\n",
                    t_avg, samples_count_, seconds);
-  ACE_OS::fprintf (output_file.get (), "%s",out_msg);
+  ACE_OS::fprintf (output_file.get (), "%s", out_msg);
 
   // Calc the mean.
   size_t i {};
@@ -142,7 +140,8 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
         {
           ACE_UINT32 const val_1 = Task_Stats::diff_usec (base_time_, time_inv_[i]);
 
-          ACE_OS::fprintf (output_file.get (), "%u \t %u\n",val_1, ACE_CU64_TO_CU32 (time_exec_[i]));
+          ACE_OS::fprintf (output_file.get (), "%u \t %u\n", val_1,
+                           ACE_CU64_TO_CU32 (time_exec_[i]));
         }
     }
 }

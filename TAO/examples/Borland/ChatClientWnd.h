@@ -54,7 +54,7 @@ private:
 public:    // User declarations
   TChatClientWindow& operator= (TChatClientWindow const&) = delete;
   TChatClientWindow& operator= (TChatClientWindow&&) = delete;
-  __fastcall TChatClientWindow (TComponent* Owner);
+  __fastcall TChatClientWindow (TComponent *Owner);
 
 protected: // Message handlers
   void __fastcall WMMessageReceived (TMessage& Message);

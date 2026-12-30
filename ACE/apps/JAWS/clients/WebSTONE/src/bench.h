@@ -224,8 +224,8 @@ extern void rqstat_times(rqst_stats_t *rs, rqst_timer_t *rt);
 /* routines in errexit.c */
 
 void errexit(char const *, ...);
-extern int returnerr(char const *, ...);
-extern int d_printf(char const *, ...);
+extern int returnerr(const char *, ...);
+extern int d_printf(const char *, ...);
 extern char *neterrstr();
 
 /* routines in get.c */
@@ -251,7 +251,7 @@ extern double   timevaldouble(struct timeval *);
 extern void     doubletimeval(double const, struct timeval *);
 
 extern void     addtime(struct timeval *, struct timeval *);
-extern void     compdifftime(struct timeval *, struct timeval *, struct timeval *);
+extern void     compdifftime(const struct timeval *, const struct timeval *, struct timeval *);
 extern void     mintime(struct timeval *, struct timeval *);
 extern void     maxtime(struct timeval *, struct timeval *);
 extern void     avgtime(struct timeval *, int, struct timeval *);

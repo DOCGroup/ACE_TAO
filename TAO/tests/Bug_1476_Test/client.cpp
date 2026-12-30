@@ -83,6 +83,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Options options {};
+
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "test");
@@ -227,8 +228,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::Exception const &ex)
     {
-      ACE_ERROR ((LM_ERROR, "ERROR: Exception caught: %s\"%s\"\n"
-      , ex._name(), ex._rep_id ()));
+      ACE_ERROR ((LM_ERROR,
+                  "ERROR: Exception caught: %s\"%s\"\n",
+                  ex._name (), ex._rep_id ()));
       return 1;
     }
 

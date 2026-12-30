@@ -43,10 +43,10 @@ private:
   PortableServer::POA_var poa_;
 
   /// Value for low priority.
-  RTCORBA::Priority low_priority_;
+  RTCORBA::Priority const low_priority_;
 
   /// Value for high priority.
-  RTCORBA::Priority high_priority_;
+  RTCORBA::Priority const high_priority_;
 
   /// RTCORBA Current.
   RTCORBA::Current_var rt_current_;

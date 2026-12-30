@@ -23,7 +23,7 @@
 #include "ace/OS_NS_ctype.h"
 
 /// Constructor for Iterator.
-Iterator::Iterator (char *s,
+Iterator::Iterator (char const *s,
                     int lo,
                     int hi,
                     int word_end,

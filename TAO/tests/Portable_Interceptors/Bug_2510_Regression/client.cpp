@@ -38,7 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 
 static ACE_THR_FUNC_RETURN run_test (void *data)
 {
-    Test_Interceptors::Visual_ptr const server = static_cast<Test_Interceptors::Visual_ptr> (data);
+  Test_Interceptors::Visual_ptr const server = static_cast<Test_Interceptors::Visual_ptr> (data);
 
   try
     {
@@ -69,14 +69,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-        if (parse_args (argc, argv, options) != 0)
-        {
-          return 1;
-        }
+      if (parse_args (argc, argv, options) != 0)
+      {
+        return 1;
+      }
 
         CORBA::Object_var const object = orb->string_to_object (options.ior);
 
-        Test_Interceptors::Visual_var const server = Test_Interceptors::Visual::_narrow (object.in ());
+      Test_Interceptors::Visual_var const server = Test_Interceptors::Visual::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

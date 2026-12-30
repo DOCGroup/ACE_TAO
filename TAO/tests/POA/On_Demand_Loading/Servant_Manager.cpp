@@ -52,8 +52,8 @@ ServantManager_i::obtain_servant (ACE_TCHAR const *str,
   if (this->servant_map_.bind (oid.in (),
                                dll) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "Bind failed"),
+                       ACE_TEXT ("%p\n"),
+                       ACE_TEXT ("Bind failed")),
                       0);
   // Now that the dll name is available we open the dll.
   if (dll->open (dllname_.c_str ()) == -1)
@@ -161,8 +161,8 @@ ServantManager_i::destroy_servant (PortableServer::Servant servant,
   if (this->servant_map_.unbind (oid,
                                  dll) == -1)
     ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "Unbind failed!\n"));
+                ACE_TEXT ("%p\n"),
+                ACE_TEXT ("Unbind failed!\n")));
   delete dll;
 }
 

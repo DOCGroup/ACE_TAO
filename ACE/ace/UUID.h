@@ -172,7 +172,7 @@ namespace ACE_Utils
 
       /// MAC-address within the UUID.
       UUID_Node node_;
-    } uuid_;
+    } uuid_ {};
 
     ACE_CString thr_id_;
     ACE_CString pid_;

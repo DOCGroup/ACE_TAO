@@ -85,12 +85,10 @@ public:
 
 private:
   /// An helper function that gets the primary profile from @a ior.
-  TAO_Profile *get_primary_profile (CORBA::Object_ptr ior);
+  TAO_Profile *get_primary_profile (CORBA::Object_ptr const ior) const;
 
   /// An helper method for encoding the proeprties
-  CORBA::Boolean encode_properties (
-      TAO_OutputCDR &cdr,
-      IOP::TaggedComponent& tagged_components);
+  CORBA::Boolean encode_properties (TAO_OutputCDR &cdr, IOP::TaggedComponent& tagged_components) const;
 
 private:
   /// Hold the reference to the FT group tagged component

@@ -34,8 +34,6 @@ Text_Input_Device_Wrapper::Text_Input_Device_Wrapper (ACE_Thread_Manager *input_
 {
 }
 
-Text_Input_Device_Wrapper::~Text_Input_Device_Wrapper () = default;
-
 // Modifies device settings based on passed pointer to a u_long.
 
 int
@@ -179,12 +177,14 @@ int
 User_Input_Task::svc ()
 {
   for (;;)
-    // Call back to the driver's implementation of how to read and
-    // parse input.
-    if (this->driver_.get_next_request () == -1)
-      {
-        break;
-      }
+    {
+      // Call back to the driver's implementation of how to read and
+      // parse input.
+      if (this->driver_.get_next_request () == -1)
+        {
+          break;
+        }
+    }
 
   // We are done.
   this->relay_->end_transmission (Bounded_Packet_Relay::CANCELLED);
@@ -465,8 +465,6 @@ BPR_Handler_Base::BPR_Handler_Base (Bounded_Packet_Relay &relay,
 {
 }
 
-BPR_Handler_Base::~BPR_Handler_Base () = default;
-
 // Helper method: clears all timers.
 
 int
@@ -499,8 +497,6 @@ Send_Handler::Send_Handler (u_long send_count,
     driver_ (driver)
 {
 }
-
-Send_Handler::~Send_Handler () = default;
 
 // Call back hook.
 
@@ -582,8 +578,6 @@ Termination_Handler::Termination_Handler (Bounded_Packet_Relay &relay,
 {
 }
 
-Termination_Handler::~Termination_Handler () = default;
-
 // Call back hook.
 
 int
@@ -618,8 +612,6 @@ Thread_Bounded_Packet_Relay_Driver::Thread_Bounded_Packet_Relay_Driver (Bounded_
   : input_task_ (relay, &timer_queue_, *this)
 {
 }
-
-Thread_Bounded_Packet_Relay_Driver::~Thread_Bounded_Packet_Relay_Driver () = default;
 
 // Display the user menu.
 
@@ -710,15 +702,11 @@ Thread_Bounded_Packet_Relay_Driver::init ()
                   -1);
   if (this->input_task_.activate () == -1)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "cannot activate input task"),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "cannot activate input task"), -1);
     }
   else if (this->timer_queue_.activate () == -1)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "cannot activate timer queue"),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "cannot activate timer queue"), -1);
     }
   else if (ACE_Thread_Manager::instance ()->wait () == -1)
     {

@@ -5,7 +5,7 @@
 #include "tao/Compression/bzip2/Bzip2Compressor_Factory.h"
 
 bool
-test_invalid_compression_factory (Compression::CompressionManager_ptr cm)
+test_invalid_compression_factory (Compression::CompressionManager_ptr const cm)
 {
   bool succeed {};
   try
@@ -24,7 +24,7 @@ test_invalid_compression_factory (Compression::CompressionManager_ptr cm)
   if (!succeed)
   {
     ACE_ERROR ((LM_ERROR,
-                "(%t) ERROR, get invalid compression factory failed\n"));
+                ACE_TEXT ("(%t) ERROR, get invalid compression factory failed\n")));
   }
 
   return succeed;
@@ -32,8 +32,8 @@ test_invalid_compression_factory (Compression::CompressionManager_ptr cm)
 
 bool
 test_duplicate_compression_factory (
-  Compression::CompressionManager_ptr cm,
-  Compression::CompressorFactory_ptr cf)
+  Compression::CompressionManager_ptr const cm,
+  Compression::CompressorFactory_ptr const cf)
 {
   bool succeed {};
   try
@@ -52,15 +52,14 @@ test_duplicate_compression_factory (
   if (!succeed)
   {
     ACE_ERROR ((LM_ERROR,
-                "(%t) ERROR, register duplicate factory failed\n"));
+                ACE_TEXT ("(%t) ERROR, register duplicate factory failed\n")));
   }
 
   return succeed;
 }
 
 bool
-test_register_nil_compression_factory (
-  Compression::CompressionManager_ptr cm)
+test_register_nil_compression_factory (Compression::CompressionManager_ptr const cm)
 {
   bool succeed {};
   try
@@ -82,15 +81,14 @@ test_register_nil_compression_factory (
   if (!succeed)
   {
     ACE_ERROR ((LM_ERROR,
-                "(%t) ERROR, register nill factory failed\n"));
+                ACE_TEXT ("(%t) ERROR, register nill factory failed\n")));
   }
 
   return succeed;
 }
 
 bool
-test_compression (CORBA::ULong nelements,
-              Compression::CompressionManager_ptr cm)
+test_compression (CORBA::ULong const nelements, Compression::CompressionManager_ptr const cm)
 {
   bool succeed {};
 
@@ -115,7 +113,7 @@ test_compression (CORBA::ULong nelements,
 
   if (decompress != mytest)
     {
-      ACE_ERROR ((LM_ERROR, "Error, decompress not working\n"));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error, decompress not working\n")));
     }
   else
     {
@@ -143,7 +141,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (manager.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Panic: nil compression manager\n"),
+                             ACE_TEXT (" (%P|%t) Panic: nil compression manager\n")),
                             1);
         }
 

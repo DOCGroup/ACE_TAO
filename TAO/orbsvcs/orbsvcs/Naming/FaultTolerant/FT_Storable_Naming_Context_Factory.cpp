@@ -17,7 +17,7 @@ TAO_FT_Storable_Naming_Context_Factory (size_t hash_table_size,
 }
 
 TAO_FT_Naming_Replication_Manager *
-TAO_FT_Storable_Naming_Context_Factory::replicator ()
+TAO_FT_Storable_Naming_Context_Factory::replicator () const
 {
   return this->replicator_;
 }

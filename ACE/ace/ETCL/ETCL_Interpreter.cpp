@@ -45,10 +45,10 @@ ETCL_Interpreter::build_tree (char const *constraints)
   return return_value;
 }
 
-int
+bool
 ETCL_Interpreter::is_empty_string (char const *str)
 {
-  int return_value {};
+  bool return_value {};
 
   if (str != nullptr)
     {
@@ -66,16 +66,16 @@ ETCL_Interpreter::is_empty_string (char const *str)
 
       if (str[i] == '\0')
         {
-          return_value = 1;
+          return_value = true;
         }
     }
 
   return return_value;
 }
 
-char* Lex_String_Input::string_ = nullptr;
-char* Lex_String_Input::current_ = nullptr;
-char* Lex_String_Input::end_ = nullptr;
+char const *Lex_String_Input::string_ {};
+char const *Lex_String_Input::current_ {};
+char const *Lex_String_Input::end_ {};
 
 // Routine to have Lex read its input from the constraint string.
 
@@ -98,7 +98,7 @@ Lex_String_Input::copy_into (char *buf, int max_size)
 }
 
 void
-Lex_String_Input::reset (char* input_string)
+Lex_String_Input::reset (char const *input_string)
 {
   Lex_String_Input::string_ = input_string;
   Lex_String_Input::current_ = input_string;

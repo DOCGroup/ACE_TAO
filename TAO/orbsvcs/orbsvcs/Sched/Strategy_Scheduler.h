@@ -238,7 +238,7 @@ public:
   ACE_RMS_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
   ~ACE_RMS_Scheduler_Strategy () override;
 
-    /// Returns an instance of the strategy.
+  /// Returns an instance of the strategy.
   static ACE_RMS_Scheduler_Strategy *instance ();
 
   /**

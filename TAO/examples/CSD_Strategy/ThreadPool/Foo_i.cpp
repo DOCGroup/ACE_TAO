@@ -11,7 +11,7 @@ Foo_i::Foo_i (unsigned num_clients)
     count_op5_(0)
 {
   ACE_DEBUG ((LM_DEBUG,
-             "(%P|%t) Number of clients for Foo_i servant: %d\n",
+              "(%P|%t) Number of clients for Foo_i servant: %u\n",
              num_clients));
 }
 
@@ -66,8 +66,8 @@ Foo_i::done ()
   unsigned const num_left = --this->num_clients_;
 
   ACE_DEBUG ((LM_DEBUG,
-             "(%P|%t) A client has reported that it is done(). "
-             "There are %d clients left.\n", num_left));
+              "(%P|%t) A client has reported that it is done(). "
+              "There are %u clients left.\n", num_left));
 
   if (num_left == 0)
     {

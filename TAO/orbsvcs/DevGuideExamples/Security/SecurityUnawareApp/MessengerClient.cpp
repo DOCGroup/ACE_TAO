@@ -41,7 +41,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     // Destringify ior
-    CORBA::Object_var obj = orb->string_to_object( ior );
+    CORBA::Object_var obj = orb->string_to_object(ior);
     if (CORBA::is_nil(obj.in())) {
       std::cerr << "Nil Messenger reference" << std::endl;
       return 1;
@@ -54,11 +54,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    CORBA::String_var message = CORBA::string_dup(
-      "Implementing security policy now!" );
-    messenger->send_message( "Chief of Security",
-                             "New Directive",
-                             message.inout() );
+    CORBA::String_var message = CORBA::string_dup("Implementing security policy now!");
+    messenger->send_message("Chief of Security", "New Directive", message.inout ());
     std::cout << "message was sent" << std::endl;
   }
 

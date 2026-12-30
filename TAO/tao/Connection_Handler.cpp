@@ -167,8 +167,9 @@ TAO_Connection_Handler::svc_i ()
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t) - Connection_Handler::svc_i - "
-                         "loop <%d> shutdown = %d\n", current_timeout.msec (), this->is_closed_));
+                         "TAO (%P|%t) - Connection_Handler::svc_i - "
+                         "loop <%Lu> shutdown = %d\n",
+                         current_timeout.msec (), this->is_closed_));
         }
       if (this->is_closed_)
         {

@@ -22,13 +22,13 @@ public:
     ACE_OS::strncpy (this->mtext_, text, MSGSZ);
   }
 
-  long pid () { return this->pid_; }
+  long pid () const { return this->pid_; }
   void pid (long p) { this->pid_ = p; }
-  char *user () { return this->username_; }
+  char const *user () const { return this->username_; }
   void user (char user[]) { ACE_OS::strncpy (this->username_, user, 9); }
-  char *text () { return this->mtext_; }
+  char const *text () const { return this->mtext_; }
   void text (char text[]) { ACE_OS::strncpy (this->mtext_, text, MSGSZ); }
-  int length () { return sizeof *this - sizeof this->mtext_ + std::strlen (this->mtext_) + 1; }
+  int length () const { return sizeof *this - sizeof this->mtext_ + std::strlen (this->mtext_) + 1; }
 
 protected:
   long pid_;

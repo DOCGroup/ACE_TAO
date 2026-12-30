@@ -128,7 +128,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           ThreeTier_var const server = ThreeTier::_narrow (object.in ());
 
-          CORBA::String_var const ior = orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
           {
             std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (

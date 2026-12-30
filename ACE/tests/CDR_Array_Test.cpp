@@ -278,7 +278,12 @@ CDR_Test<T, H>::ttoh (T const & t, char* s)
   unsigned char const *const p =
     reinterpret_cast<unsigned char const*> (&t);
 
-  static char const digits[16] = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' };
+  static char const digits[16] = {
+    '0', '1', '2', '3',
+    '4', '5', '6', '7',
+    '8', '9', 'a', 'b',
+    'c', 'd', 'e', 'f'
+  };
 
   unsigned char const* q;
   for (q = p; q < p + H::size (); ++q)

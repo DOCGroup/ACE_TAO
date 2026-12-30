@@ -47,6 +47,7 @@ class Servant_Activator : public PortableServer::ServantActivator
 public:
   Servant_Activator &operator= (Servant_Activator const &) = delete;
   Servant_Activator &operator= (Servant_Activator &&) = delete;
+
   PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
                                      PortableServer::POA_ptr poa) override;
 

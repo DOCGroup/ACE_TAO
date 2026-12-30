@@ -110,7 +110,7 @@ public:
   void source_addr (ACE_INET_Addr *source_addr) override;
 
   /// RAPI version. Returned value = 100 * major-version + minor-version.
-  int version () override;
+  int version () const override;
 
   /// The factory is a friend so it can create this object through
   /// the only private constructor.
@@ -225,10 +225,10 @@ public:
   void rsvp_event_type (RSVP_Event_Type event_type) override;
 
   /// Get the last QoS event.
-  RSVP_Event_Type rsvp_event_type () override;
+  RSVP_Event_Type rsvp_event_type () const override;
 
   /// GQoS version.
-  int version () override;
+  int version () const override;
 
   /// The factory is a friend so it can create this object through
   /// the only private constructor.

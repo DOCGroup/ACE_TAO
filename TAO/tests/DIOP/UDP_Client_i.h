@@ -33,9 +33,9 @@ private:
   int svc () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
-  UDP_var udp_;
+  UDP_var udp_ {};
 
   UDP_var udpHandler_;
 

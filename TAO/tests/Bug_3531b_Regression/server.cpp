@@ -66,7 +66,6 @@ public:
   virtual int execute (Worker *) = 0;
 };
 
-
 //////////////////////////////////////////////////////////////////////
 // NOTE: Do *NOT* put the same msg into the msg queue more than once.
 // This will confuse the msg queue and result it in dropping messages
@@ -244,8 +243,7 @@ ACE_STATIC_SVC_DEFINE (Test_Resource_Factory,
                        0)
 ACE_STATIC_SVC_REQUIRE (Test_Resource_Factory);
 
-int load_test_resources =
-ACE_Service_Config::process_directive (ace_svc_desc_Test_Resource_Factory);
+int const load_test_resources = ACE_Service_Config::process_directive (ace_svc_desc_Test_Resource_Factory);
 
 class Test_LF_Event: public TAO_LF_Event
 {
@@ -293,9 +291,7 @@ protected:
 class Test_Transport : public TAO_Transport
 {
 public:
-  Test_Transport (CORBA::ULong tag,
-                  TAO_ORB_Core *orb_core)
-    : TAO_Transport (tag, orb_core)
+  Test_Transport (CORBA::ULong const tag, TAO_ORB_Core *const orb_core) : TAO_Transport (tag, orb_core)
   {}
 
   int send_message (TAO_OutputCDR &,
@@ -365,7 +361,7 @@ public:
 class TSS_Assert: public Command
 {
 public:
-  TSS_Assert (TAO_ORB_Core *orb_core, int elt_count, int clt_count, bool leader_available)
+  TSS_Assert (TAO_ORB_Core *orb_core, int const elt_count, int const clt_count, bool const leader_available)
     : orb_core_ (orb_core),
       elt_count_ (elt_count),
       clt_count_ (clt_count),
@@ -386,7 +382,7 @@ public:
     return 0;
   }
 private:
-  TAO_ORB_Core*        orb_core_;
+  TAO_ORB_Core *const orb_core_;
   int const elt_count_;
   int const clt_count_;
   bool const leader_available_;
@@ -494,7 +490,7 @@ private:
 class Set_Upcall_Thread: public Command
 {
 public:
-  Set_Upcall_Thread (TAO_Leader_Follower& lf)
+  explicit Set_Upcall_Thread (TAO_Leader_Follower &lf)
     : lf_ (lf)
   {}
 
@@ -526,7 +522,7 @@ void synch_with_worker (Worker &worker)
 }
 
 // 1 - Simple event loop thread test
-void Test_1 (TAO_ORB_Core* orb_core)
+void Test_1 (TAO_ORB_Core *const orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
@@ -548,7 +544,7 @@ void Test_1 (TAO_ORB_Core* orb_core)
 }
 
 // 2 - Nested event loop threads - no set_upcall_thread call
-void Test_2 (TAO_ORB_Core* orb_core)
+void Test_2 (TAO_ORB_Core *const orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
@@ -576,7 +572,7 @@ void Test_2 (TAO_ORB_Core* orb_core)
 }
 
 // 3 - Nested event loop threads - with set_upcall_thread call
-void Test_3 (TAO_ORB_Core* orb_core)
+void Test_3 (TAO_ORB_Core *const orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
@@ -607,7 +603,7 @@ void Test_3 (TAO_ORB_Core* orb_core)
 }
 
 // 4 - client leader thread
-void Test_4 (TAO_ORB_Core* orb_core)
+void Test_4 (TAO_ORB_Core *const orb_core)
 {
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
@@ -646,7 +642,7 @@ void Test_4 (TAO_ORB_Core* orb_core)
 }
 
 // 5 - nested client leader thread
-void Test_5 (TAO_ORB_Core* orb_core)
+void Test_5 (TAO_ORB_Core *const orb_core)
 {
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
@@ -707,7 +703,7 @@ void Test_5 (TAO_ORB_Core* orb_core)
 }
 
 // 6 - nested client leader thread with set_upcall_thread
-void Test_6 (TAO_ORB_Core* orb_core)
+void Test_6 (TAO_ORB_Core *const orb_core)
 {
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
@@ -772,7 +768,7 @@ void Test_6 (TAO_ORB_Core* orb_core)
 }
 
 // 7 - 2 client leader threads with set_upcall_thread
-void Test_7 (TAO_ORB_Core* orb_core)
+void Test_7 (TAO_ORB_Core *const orb_core)
 {
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
@@ -840,7 +836,7 @@ void Test_7 (TAO_ORB_Core* orb_core)
 }
 
 // 8 - client becomes leader when event loop thread dispatched
-void Test_8 (TAO_ORB_Core* orb_core)
+void Test_8 (TAO_ORB_Core *const orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
@@ -905,7 +901,7 @@ void Test_8 (TAO_ORB_Core* orb_core)
 }
 
 // 9 - client leader thread then event loop thread
-void Test_9 (TAO_ORB_Core* orb_core)
+void Test_9 (TAO_ORB_Core *const orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
@@ -986,7 +982,7 @@ void Test_9 (TAO_ORB_Core* orb_core)
 }
 
 // 10 - ET1437460 (second problem)
-void Test_10 (TAO_ORB_Core* orb_core )
+void Test_10 (TAO_ORB_Core *const orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();

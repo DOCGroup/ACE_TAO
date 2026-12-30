@@ -13,27 +13,21 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
 template<typename InputIterator>
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::ACE_Array_Map (InputIterator f,
-                                                          InputIterator l)
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::ACE_Array_Map (InputIterator f, InputIterator l)
   : size_ (l - f)
   , capacity_ (size_)
-  , nodes_ (size_ == 0 ? 0 : this->alloc_.allocate (size_))
+  , nodes_ (size_ == 0 ? nullptr : this->alloc_.allocate (size_))
 {
-  (void) std::uninitialized_copy (f,
-                                  l,
-                                  this->begin ());
+  (void) std::uninitialized_copy (f, l, this->begin ());
 }
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::ACE_Array_Map (
-  ACE_Array_Map<Key, Value, EqualTo, Alloc> const & map)
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::ACE_Array_Map (ACE_Array_Map<Key, Value, EqualTo, Alloc> const &map)
   : size_ (map.size_)
   , capacity_ (map.size_)
-  , nodes_ (size_ == 0 ? 0 : this->alloc_.allocate (size_))
+  , nodes_ (size_ == 0 ? nullptr : this->alloc_.allocate (size_))
 {
-  (void) std::uninitialized_copy (map.begin (),
-                                  map.end (),
-                                  this->begin ());
+  (void) std::uninitialized_copy (map.begin (), map.end (), this->begin ());
 }
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
@@ -44,7 +38,7 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::~ACE_Array_Map ()
     (nodes_ + idx)->~value_type();
   }
 
-  alloc_.deallocate(this->nodes_, capacity_);
+  alloc_.deallocate (this->nodes_, capacity_);
 }
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
@@ -77,7 +71,7 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::insert (
       i = this->begin () + old_size;
       *i = x;
 
-       ++this->size_;
+      ++this->size_;
 
       inserted = true;
     }
@@ -146,10 +140,12 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::erase (
   typename ACE_Array_Map<Key, Value, EqualTo, Alloc>::iterator last)
 {
   if (this->begin () <= first && first < last && last < this->end ())
-    for (iterator i = first; i != last; ++i)
-      {
-        this->erase (i);
-      }
+    {
+      for (iterator i = first; i != last; ++i)
+        {
+          this->erase (i);
+        }
+    }
 }
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
@@ -169,10 +165,12 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::find (
   EqualTo eq;
 
   for (iterator i = this->begin (); i != the_end; ++i)
-    if (eq (k, i->first))
-      {
-        return i;
-      }
+    {
+      if (eq (k, i->first))
+        {
+          return i;
+        }
+    }
 
   return this->end ();
 }
@@ -187,10 +185,12 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::find (
   EqualTo eq;
 
   for (const_iterator i = this->begin (); i != the_end; ++i)
-    if (eq (k, i->first))
-      {
-        return i;
-      }
+    {
+      if (eq (k, i->first))
+        {
+          return i;
+        }
+    }
 
   return this->end ();
 }
@@ -209,9 +209,7 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::grow (
 
       ACE_Array_Map<Key, Value, EqualTo, Alloc> temp (this->size () + s);
 
-      std::copy (this->begin (),
-                 this->end (),
-                 temp.begin ());
+      std::copy (this->begin (), this->end (), temp.begin ());
 
       size_type const n = this->size ();  // Do not swap out the size
                                           // since we bypassed the
@@ -242,8 +240,7 @@ bool
 operator< (ACE_Array_Map<Key, Value, EqualTo, Alloc> const & lhs,
            ACE_Array_Map<Key, Value, EqualTo, Alloc> const & rhs)
 {
-  return std::lexicographical_compare (lhs.begin (), lhs.end (),
-                                       rhs.begin (), rhs.end ());
+  return std::lexicographical_compare (lhs.begin (), lhs.end (), rhs.begin (), rhs.end ());
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

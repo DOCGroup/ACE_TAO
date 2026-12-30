@@ -70,7 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (int i = 1; i <= 25; ++i)
         {
           ACE_DEBUG ((LM_INFO,
-                      "CLIENT: Issuing request %d.\n",
+                      "CLIENT: Issuing request %u.\n",
                       i));
 
           number += server->number ();

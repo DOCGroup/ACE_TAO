@@ -38,7 +38,7 @@ namespace
 {                                                                       \
   char buffer[Fixed::MAX_STRING_SIZE];                                  \
   (OBJ).to_string (buffer, sizeof buffer);                                \
-  if (std::strcmp (STR, buffer)) {                                   \
+  if (std::strcmp (STR, buffer)) {                                      \
     failed = true;                                                      \
     ACE_ERROR ((LM_ERROR, "FAILED conversion to string at line %l\n")); \
     log (os, #OBJ, STR, OBJ);                                           \

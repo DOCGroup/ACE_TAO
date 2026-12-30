@@ -111,9 +111,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       iors [1] = name2;
 
       CORBA::Object_var const merged = iorm->merge_iors (iors);
-        Callee_var doubleCallee = Callee::_unchecked_narrow(merged.in());
+        Callee_var doubleCallee = Callee::_unchecked_narrow(merged.in ());
 
-      ACE_DEBUG ((LM_DEBUG, "Profile count is %d\n",
+      ACE_DEBUG ((LM_DEBUG, "Profile count is %u\n",
                   iorm->get_profile_count (merged.in ())));
 
       simple->registerCallee(doubleCallee.in ());

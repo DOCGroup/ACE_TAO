@@ -374,7 +374,7 @@ protected:
    * valid.  The path separator is allowed, except for the first character,
    * if @a allow_path is true.
    */
-  int validate_name (ACE_TCHAR const* name, int allow_path = 0);
+  int validate_name (ACE_TCHAR const * name, int allow_path = false);
 
   /**
    * Test to see if @a name is valid.  The default value for a key can be
@@ -529,7 +529,6 @@ public:
 
   /// Copy ctor
   ACE_Configuration_ExtId (ACE_Configuration_ExtId const & rhs);
-
   ~ACE_Configuration_ExtId () = default;
   ACE_Configuration_ExtId& operator= (ACE_Configuration_ExtId const & rhs);
 
@@ -581,9 +580,7 @@ public:
 
   /// Copy ctor
   ACE_Configuration_Value_IntId (ACE_Configuration_Value_IntId const & rhs);
-
   ~ACE_Configuration_Value_IntId () = default;
-
   ACE_Configuration_Value_IntId& operator= (
     ACE_Configuration_Value_IntId const & rhs);
 
@@ -627,9 +624,7 @@ public:
 
   /// Copy ctor
   ACE_Configuration_Section_IntId (ACE_Configuration_Section_IntId const & rhs);
-
   ~ACE_Configuration_Section_IntId () = default;
-
   ACE_Configuration_Section_IntId& operator= (
     ACE_Configuration_Section_IntId const & rhs);
 
@@ -661,7 +656,7 @@ class ACE_Export ACE_Configuration_Section_Key_Heap
 {
 public:
   /// Constructor based on the full path of the section
-  ACE_Configuration_Section_Key_Heap (ACE_TCHAR const* path);
+  ACE_Configuration_Section_Key_Heap (ACE_TCHAR const * path);
 
   /// The path itself
   ACE_TCHAR* path_;

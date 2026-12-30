@@ -336,20 +336,18 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
       else
         {
           static constexpr size_t mb_size = 2048;
-          ACE_NEW_RETURN (cdr,
-                          TAO_InputCDR (mb_size),
-                          false);
+          ACE_NEW_RETURN (cdr, TAO_InputCDR (mb_size), false);
 
       // To avoid duplicating and copying the data block, allow the
       // TAO_OutputCDR to share the data block of TAO_InputCDR's message block.
-          ACE_Message_Block * const mb = const_cast<ACE_Message_Block *> (cdr->start ());
-          TAO_OutputCDR outcdr (mb);
+      ACE_Message_Block * const mb = const_cast<ACE_Message_Block *> (cdr->start ());
+      TAO_OutputCDR outcdr (mb);
 
           if (! from_non_const->marshal_args (outcdr))
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT("(%P|%T) TAO::CSD::FW_Server_Request_Wrapper::")
-                          ACE_TEXT("clone TAO_Operation_Details failed\n")));
+                      ACE_TEXT("(%P|%T) TAO::CSD::FW_Server_Request_Wrapper::")
+                      ACE_TEXT("clone TAO_Operation_Details failed\n")));
               return false;
             }
 
@@ -357,9 +355,9 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
       // held by the message block owned by the TAO_InputCDR.  We need to
       // make sure that the results of marshaling are propagated back to the
       // message block in the TAO_InputCDR.
-          ACE_Message_Block const * const begin = outcdr.begin ();
-          if (begin == outcdr.current ())
-            {
+      ACE_Message_Block const * const begin = outcdr.begin ();
+      if (begin == outcdr.current ())
+        {
           // A chain was not made, so we can just adjust the read and write
           // pointers
           mb->rd_ptr (begin->rd_ptr ());
@@ -385,8 +383,8 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
                                         from_non_const->opname_len_,
                                         cloned_args,
                                         num_cloned_args,
-                                        0,
-                                        0),
+                                        false,
+                                        nullptr),
                   false);
 
 

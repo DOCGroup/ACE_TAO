@@ -77,8 +77,7 @@ public:
 
   // Overwrite the process creation method to include connection
   // counting
-  virtual int activate_svc_handler (Counting_Service *svc_handler,
-                                    void *arg = nullptr);
+  virtual int activate_svc_handler (Counting_Service *svc_handler, void *arg = {});
 };
 
 /**

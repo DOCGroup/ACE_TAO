@@ -66,7 +66,7 @@ encode_decode_stream (ACE_Byte const * stream, size_t length)
     if (decodeBuf[i] != stream[i])
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Encoded->Decoded stream differs from original stream\n")));
+                      ACE_TEXT ("Encoded->Decoded stream differs from original stream\n")));
       return -1;
     }
   return 0;

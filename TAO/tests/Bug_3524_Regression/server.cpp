@@ -20,11 +20,11 @@ parse_args (int argc, ACE_TCHAR * argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("usage:  %s ")
-                           ACE_TEXT ("-o <iorfile>")
-                           ACE_TEXT ("\n"),
-                           argv [0]),
-                          -1);
+                             ACE_TEXT ("usage:  %s ")
+                             ACE_TEXT ("-o <iorfile>")
+                             ACE_TEXT ("\n"),
+                             argv [0]),
+                            -1);
       }
   // Indicates successful parsing of the command line
   return 0;
@@ -90,10 +90,8 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
           if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("Cannot open output file ")
-                                 ACE_TEXT ("for writing IOR: %s"),
-                                 ior_output_file),
-                                1);
+                               ACE_TEXT ("Cannot open output file ")
+                               ACE_TEXT ("for writing IOR: %s"), ior_output_file), 1);
             }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }

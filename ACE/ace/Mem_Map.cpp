@@ -27,9 +27,9 @@ ACE_Mem_Map::dump () const
   ACE_TRACE ("ACE_Mem_Map::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("base_addr_ = %x"), this->base_addr_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("base_addr_ = %@"), this->base_addr_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nfilename_ = %s"), this->filename_));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nlength_ = %d"), this->length_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nlength_ = %B"), this->length_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nhandle_ = %H"), this->handle_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nfile_mapping_ = %H"), this->file_mapping_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nclose_handle_ = %d"), this->close_handle_));
@@ -207,9 +207,7 @@ ACE_Mem_Map::open (ACE_TCHAR const *file_name,
     }
   else
     {
-      ACE_OS::strsncpy (this->filename_,
-                        file_name,
-                        MAXPATHLEN);
+      ACE_OS::strsncpy (this->filename_, file_name, MAXPATHLEN);
 
       this->close_handle_ = true;
       return 0;
@@ -238,13 +236,7 @@ ACE_Mem_Map::map (ACE_TCHAR const *file_name,
       return -1;
     }
   else
-    return this->map_it (this->handle (),
-                         len,
-                         prot,
-                         share,
-                         addr,
-                         offset,
-                         sa);
+    return this->map_it (this->handle (), len, prot, share, addr, offset, sa);
 }
 
 ACE_Mem_Map::ACE_Mem_Map ()
@@ -275,15 +267,7 @@ ACE_Mem_Map::ACE_Mem_Map (ACE_TCHAR const *file_name,
     close_handle_ (false)
 {
   ACE_TRACE ("ACE_Mem_Map::ACE_Mem_Map");
-  if (this->map (file_name,
-                 len,
-                 flags,
-                 mode,
-                 prot,
-                 share,
-                 addr,
-                 offset,
-                 sa) < 0)
+  if (this->map (file_name, len, flags, mode, prot, share, addr, offset, sa) < 0)
     {
       ACELIB_ERROR ((LM_ERROR,
                      ACE_TEXT ("%p\n"),
@@ -309,13 +293,7 @@ ACE_Mem_Map::ACE_Mem_Map (ACE_HANDLE handle,
   ACE_TRACE ("ACE_Mem_Map::ACE_Mem_Map");
 
   std::memset (this->filename_, 0, sizeof this->filename_);
-  if (this->map (handle,
-                 len,
-                 prot,
-                 share,
-                 addr,
-                 offset,
-                 sa) < 0)
+  if (this->map (handle, len, prot, share, addr, offset, sa) < 0)
     {
       ACELIB_ERROR ((LM_ERROR,
                      ACE_TEXT ("%p\n"),

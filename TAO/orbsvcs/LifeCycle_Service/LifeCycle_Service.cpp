@@ -60,7 +60,6 @@ Life_Cycle_Service_Server::init (int argc,
     ORBSVCS_ERROR_RETURN ((LM_ERROR, "%p\n", "activate_poa_manager"), -1);
   }
 
-
   this->parse_args (command.get_argc (), command.get_TCHAR_argv ());
 
   ACE_NEW_RETURN (this->life_Cycle_Service_i_ptr_,
@@ -99,7 +98,7 @@ Life_Cycle_Service_Server::init (int argc,
       namingContext_var_ = CosNaming::NamingContext::_narrow (namingObj_var.in ());
 
 
-      if (CORBA::is_nil (namingContext_var_.in ()))
+      if (CORBA::is_nil (this->namingContext_var_.in ()))
         {
           ORBSVCS_ERROR ((LM_ERROR,
                      "LifeCycle_Service: Unable get the Naming Service.\n"));
@@ -144,7 +143,7 @@ Life_Cycle_Service_Server::run ()
                   ACE_TEXT("\nLifeCycle Service: Life_Cycle_Service_Server is running\n")));
     }
 
-  orb_manager_.orb()->run ();
+  this->orb_manager_.orb ()->run ();
 
   return 0;
 }
@@ -158,27 +157,29 @@ Life_Cycle_Service_Server::parse_args (int argc,
   int exit_code {};
 
   while ((opt = get_opt ()) != EOF)
-    switch (opt)
-      {
-      case 'd':  // debug flag.
-        this->debug_level_ = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        exit_code = 1;
-        ORBSVCS_ERROR ((LM_ERROR,
-                    "%s: unknown arg, -%c\n",
-                    argv[0], char(opt)));
-        ACE_FALLTHROUGH;
-      case '?':
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("usage:  %s")
-                    ACE_TEXT(" [-d] <debug level> - Set the debug level\n")
-                    ACE_TEXT(" [-?]               - Prints this message\n")
-                    ACE_TEXT("\n"),
-                    argv[0]));
-        ACE_OS::exit (exit_code);
-        break;
-      }
+    {
+      switch (opt)
+        {
+        case 'd':  // debug flag.
+          this->debug_level_ = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          exit_code = 1;
+          ORBSVCS_ERROR ((LM_ERROR,
+                      "%s: unknown arg, -%c\n",
+                      argv[0], char(opt)));
+          ACE_FALLTHROUGH;
+        case '?':
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT("usage:  %s")
+                      ACE_TEXT(" [-d] <debug level> - Set the debug level\n")
+                      ACE_TEXT(" [-?]               - Prints this message\n")
+                      ACE_TEXT("\n"),
+                      argv[0]));
+          ACE_OS::exit (exit_code);
+          break;
+        }
+    }
   return 0;
 }
 

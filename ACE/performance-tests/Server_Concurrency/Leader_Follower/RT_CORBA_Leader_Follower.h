@@ -23,7 +23,7 @@
 
 enum DEBUGGING_RANGE
 {
-  DEBUG_NONE = 0,
+  DEBUG_NONE,
   DEBUG
 };
 
@@ -81,10 +81,10 @@ public:
   Leader_Follower_Task (Leader_Follower_Task &&) = delete;
   Leader_Follower_Task &operator= (Leader_Follower_Task &&) = delete;
   /// Ctor with a mutex and a condition variable
-  Leader_Follower_Task (Synchronisers &synch);
+  explicit Leader_Follower_Task (Synchronisers &synch);
 
   /// Messages consumed
-  int processed ();
+  int processed () const;
 
   /// Method that is run by a daemon thread
   int svc () override;

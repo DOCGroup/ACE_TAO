@@ -41,7 +41,7 @@ namespace {
     qos[i].name = "PacingInterval";
     qos[i++].value <<= static_cast<TimeBase::TimeT> (42000); // 4.2ms
     qos[i].name = "StopTimeSupported";
-    qos[i++].value <<= Any::from_boolean(0);
+    qos[i++].value <<= Any::from_boolean(false);
     qos.length (i);
   }
   void init_admin_props(CN::AdminProperties& admin) {
@@ -54,18 +54,18 @@ namespace {
     admin[i].name = "MaxSuppliers";
     admin[i++].value <<= (Long) 1;
     admin[i].name = "RejectNewEvents";
-    admin[i++].value <<= Any::from_boolean(1);
+    admin[i++].value <<= Any::from_boolean(true);
   }
   void setUp()
   {
     ACE_ARGV av;
     int ac = 0;
     orb = ORB_init(ac, av.argv());
-    ACE_ASSERT(! is_nil(orb.in()));
+    ACE_ASSERT(!is_nil (orb.in ()));
     Object_var obj = orb->string_to_object(NOTIFY_IOR);
     ACE_ASSERT(! is_nil(obj.in()));
     ecf = CNCA::EventChannelFactory::_narrow(obj.in());
-    ACE_ASSERT(! is_nil(ecf.in()));
+    ACE_ASSERT(!is_nil (ecf.in ()));
   }
 
   void tearDown()

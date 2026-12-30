@@ -176,7 +176,7 @@ public:
   ACE_Service_Object_Ptr &operator= (ACE_Service_Object_Ptr &&) = delete;
 
   /// Smart pointer to access the underlying ACE_Service_Object.
-  ACE_Service_Object *operator-> ();
+  ACE_Service_Object *operator-> () const;
 
 private:
   /// Holds the service object until we're done.

@@ -61,7 +61,7 @@ SO_Group::add_executable (char const *path)
     ACE_OS::memset (line,0,max_line_length);
     int len {};
     int nread {};
-    int bogus = 0;
+    bool bogus = false;
 
     // Skip initial whitespace.
     while ((nread = ACE_OS::read (pipe[0], line,1)) == 1
@@ -83,7 +83,7 @@ SO_Group::add_executable (char const *path)
       {
         if (!bogus && ++len == max_line_length)
           {
-            bogus = 1;
+            bogus = true;
             break;
           }
       }
@@ -94,7 +94,7 @@ SO_Group::add_executable (char const *path)
       }
 
     line[len] = 0;
-    char * dot = ACE_OS::strchr (line,'.');
+    char * dot = ACE_OS::strchr (line, '.');
 
     if (dot != nullptr)
       {
@@ -104,7 +104,7 @@ SO_Group::add_executable (char const *path)
     char * const libname = line + 3; // skip over "lib"
 
     // check to see if this is a new library
-    int found = 0;
+    bool found = false;
 
     for (int i = 0; !found && i < num_libs_; ++i)
       {
@@ -130,7 +130,7 @@ SO_Group::add_executable (char const *path)
         {
           if (!bogus && ++len == max_line_length)
             {
-              bogus = 1;
+              bogus = true;
               break;
             }
         }
@@ -161,7 +161,7 @@ SO_Group::add_executable (char const *path)
   proc.wait ();
   ACE_OS::close (pipe[0]);
 
-  undef_wrapper_.add_source(path,1);
+  undef_wrapper_.add_source (path, true);
   // now do the ldd, iterate over the results to add new libs, etc.
 }
 
@@ -209,7 +209,7 @@ SO_Group::list_libs ()
   {
     if (libs_[i]->has_modules ())
       {
-        ACE_DEBUG ((LM_DEBUG, "  %s\n", libs_[i]->name ().c_str ()));
+        ACE_DEBUG ((LM_DEBUG, "  %C\n", libs_[i]->name ().c_str ()));
       }
   }
 }

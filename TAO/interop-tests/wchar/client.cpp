@@ -47,7 +47,7 @@ int const TBD_0  = 0x80000000; // update ALL_TESTS if this is defined
 constexpr int ALL_TESTS              = 0x00007FFF;
 
 // The length of this array determines which tests are run for "all tests"
-char const * test_name[] =
+constexpr char const *test_name[] =
   {
     "wchar_to_server",
     "wstring_to_server",
@@ -69,8 +69,8 @@ char const * test_name[] =
 constexpr int LAST_TEST = std::size (test_name);
 ACE_TCHAR const *ior = ACE_TEXT ("file://IOR");
 int tests_to_run {};
-int verbose {};
-int kill_server {};
+bool verbose {};
+bool kill_server {};
 int data_set {};
 
 #if defined (ACE_HAS_WCHAR) || defined (ACE_HAS_XPG4_MULTIBYTE_CHAR)
@@ -134,8 +134,7 @@ run_one_test (interop::WChar_Passer_ptr server,
     case ANY_WCHAR_FROM_SERVER:
       {
         CORBA::WChar wc {};
-        CORBA::Any_var const test = server->any_from_server (data_set,
-                                                       interop::is_wchar);
+        CORBA::Any_var const test = server->any_from_server (data_set, interop::is_wchar);
         if (test >>= CORBA::Any::to_wchar(wc))
           {
             return ref.match_wchar (data_set, wc);
@@ -151,8 +150,7 @@ run_one_test (interop::WChar_Passer_ptr server,
     case ANY_WSTRING_FROM_SERVER:
       {
         CORBA::WChar const *ws {};
-        CORBA::Any_var const test = server->any_from_server (data_set,
-                                                       interop::is_wstring);
+        CORBA::Any_var const test = server->any_from_server (data_set, interop::is_wstring);
         if (test >>= ws)
           {
             return ref.match_wstring (data_set, ws);
@@ -175,11 +173,10 @@ run_one_test (interop::WChar_Passer_ptr server,
       {
         interop::wstructseq_var const wsList =
           server->wstructseq_from_server (data_set);
-        int result = 1;
+        bool result = true;
 
-        for (CORBA::ULong i = 0; i < wsList->length(); ++i)
-          result &= ref.match_wstring (data_set,
-                                       wsList[i].st_string.in ());
+        for (CORBA::ULong i = 0; i < wsList->length (); ++i)
+          result &= ref.match_wstring (data_set, wsList[i].st_string.in ());
 
         return result;
       }
@@ -267,13 +264,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
       default:
         {
           ACE_ERROR ((LM_ERROR,
-                      "usage:  %s "
-                      "-k <ior> "
-                      "[-t <0 <= test_num < %d>][ -t ...] "
-                      "[-v] "
-                      "[-x] "
-                      "\n",
-                      argv [0], LAST_TEST));
+                        "usage:  %s "
+                        "-k <ior> "
+                        "[-t <0 <= test_num < %d>][ -t ...] "
+                        "[-v] "
+                        "[-x] "
+                        "\n",
+                        argv [0], LAST_TEST));
           ACE_ERROR ((LM_ERROR, "Available tests:\n"));
           for (int i = 0; i < LAST_TEST; ++i)
             ACE_ERROR ((LM_ERROR, " %d - %s\n",i, test_name[i]));
@@ -326,9 +323,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     short result = run_tests (server.in());
     CORBA::String_var const server_orb = server->orb_name ();
     ACE_ERROR ((LM_ERROR,
-                "wchar_interop test (TAO client, %C server) %C\n",
-                server_orb.in (),
-                (result ? "passed" : "failed")));
+                  "wchar_interop test (TAO client, %C server) %C\n",
+                  server_orb.in (),
+                  (result ? "passed" : "failed")));
     if (kill_server)
     {
       server->shutdown ();

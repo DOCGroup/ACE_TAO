@@ -34,18 +34,20 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
-      {
-      case 'n':
-        n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 't':
-        n_threads = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        print_usage_and_die ();
-        break;
-      }
+    {
+      switch (c)
+        {
+        case 'n':
+          n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 't':
+          n_threads = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 static void
@@ -76,8 +78,7 @@ recursive_worker (size_t nesting_level,
 static ACE_THR_FUNC_RETURN
 worker (void *arg)
 {
-  ACE_Recursive_Thread_Mutex *rm
-    = static_cast<ACE_Recursive_Thread_Mutex *> (arg);
+  ACE_Recursive_Thread_Mutex * const rm = static_cast<ACE_Recursive_Thread_Mutex *> (arg);
 
   recursive_worker (0, rm);
   return ACE_THR_FUNC_RETURN_NULL;

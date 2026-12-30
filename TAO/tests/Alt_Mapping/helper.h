@@ -23,9 +23,9 @@ public:
   Generator &operator= (Generator &&) = delete;
 
   CORBA::Short gen_short ();
-  CORBA::Long gen_long ();
-  char* gen_string ();
-  char* gen_string (int maxlength);
+  CORBA::Long gen_long () const;
+  char* gen_string () const;
+  char* gen_string (int maxlength) const;
   CORBA::WChar* gen_wstring ();
   CORBA::WChar* gen_wstring (int maxlength);
   Alt_Mapping::Fixed_Struct const gen_fixed_struct ();

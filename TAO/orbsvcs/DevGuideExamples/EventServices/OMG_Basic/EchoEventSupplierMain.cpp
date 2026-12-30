@@ -45,10 +45,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     CORBA::String_var const eventData = CORBA::string_dup ("Hello, world.");
 
     // Send one event per second. (approx)
-    while (1) {
-      // Insert the event data into an any.
-      CORBA::Any any;
-      any <<= eventData;
+    while (true)
+      {
+        // Insert the event data into an any.
+        CORBA::Any any;
+        any <<= eventData;
 
         // Now push the event to the consumer
         consumer->push (any);

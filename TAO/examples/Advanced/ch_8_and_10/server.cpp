@@ -105,7 +105,7 @@ Thermometer_impl::
         ICP_offline (m_anum);         // Mark device as off-line
     }
     catch (...) {
-        assert (0);      // Prevent exceptions from escaping
+        assert (false);  // Prevent exceptions from escaping
     }
 }
 
@@ -264,7 +264,7 @@ Controller_impl::list ()
     // Loop over the m_assets map and create a
     // reference for each device.
     CORBA::ULong count {};
-    AssetMap::iterator i;
+    AssetMap::const_iterator i;
     for (i = m_assets.begin (); i != m_assets.end (); i++)
         listv[count++] = i->second->_this ();
     return listv._retn ();
@@ -284,9 +284,9 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
     // it back again.
     for (CORBA::ULong i {}; i < tlist.length (); i++) {
         if (CORBA::is_nil (tlist[i]))
-          {
-            continue;                       // Skip nil references
-          }
+            {
+                continue;                       // Skip nil references
+            }
 
         // Read nominal temp and update it.
         CCS::TempType tnom = tlist[i]->get_nominal ();
@@ -322,7 +322,7 @@ find (CCS::Controller::SearchSeq & slist)
     // Loop over input list and look up each device.
     CORBA::ULong const listlen = slist.length ();
     for (CORBA::ULong i {}; i < listlen; i++) {
-        AssetMap::iterator where;   // Iterator for asset map
+        AssetMap::const_iterator where;   // Iterator for asset map
         int num_found = 0;          // Num matched per iteration
 
         // Assume we will not find a matching device.

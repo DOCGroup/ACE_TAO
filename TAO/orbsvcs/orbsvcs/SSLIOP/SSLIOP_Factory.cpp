@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <string>
 #include <cstring>
 #include "orbsvcs/SSLIOP/SSLIOP_Factory.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Acceptor.h"
@@ -250,7 +251,7 @@ TAO::SSLIOP::Protocol_Factory::Protocol_Factory ()
 TAO::SSLIOP::Protocol_Factory::~Protocol_Factory () = default;
 
 int
-TAO::SSLIOP::Protocol_Factory::match_prefix (ACE_CString const &prefix)
+TAO::SSLIOP::Protocol_Factory::match_prefix (std::string const &prefix)
 {
   // Check for the proper prefix for this protocol.
   return (ACE_OS::strcasecmp (prefix.c_str (), ::the_prefix[0]) == 0)

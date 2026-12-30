@@ -98,14 +98,14 @@ Sender::parse_args (int argc,
 #ifdef ACE_HAS_RAPI
             if (this->protocol_ != ACE_CString ("QoS_UDP"))
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "When rapi=1 protocol must be QoS_UDP\n"),
-                                -1);
+                               "When rapi=1 protocol must be QoS_UDP\n"),
+                              -1);
 #else
             if (this->protocol_ == ACE_CString ("QoS_UDP"))
               {
                 ACE_ERROR_RETURN ((LM_ERROR,
-                                   "When rapi=0 protocol must not be QoS_UDP\n"),
-                                  -1);
+                                 "When rapi=0 protocol must not be QoS_UDP\n"),
+                                -1);
               }
 #endif //ACE_HAS_RAPI
             break;
@@ -143,7 +143,6 @@ Sender::fill_qos (AVStreams::streamQoS &qos)
 
 #ifdef ACE_HAS_RAPI
   qos[0].QoSParams.length (10);
-
   qos[0].QoSParams[0].property_name = CORBA::string_dup ("Service_Type");
   qos [0].QoSParams [0].property_value <<= (CORBA::Short) 1;//ACE_SERVICETYPE_CONTROLLEDLOAD;
 
@@ -331,9 +330,7 @@ Sender::init (int argc,
                                   flow_spec);
 
   if (bind_result == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "streamctrl::bind_devs failed\n"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "streamctrl::bind_devs failed\n"), -1);
 
   return 0;
 }
@@ -369,9 +366,7 @@ Sender::pace_data ()
                                  this->input_file_);
 
           if (n < 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Sender::pace_data fread failed\n"),
-                              -1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Sender::pace_data fread failed\n"), -1);
 
           if (n == 0)
             {
@@ -463,7 +458,7 @@ Sender::pace_data ()
       this->streamctrl_->destroy (stop_spec);
 
       // Shut the orb down.
-      TAO_AV_CORE::instance ()->orb ()->shutdown (0);
+      TAO_AV_CORE::instance ()->orb ()->shutdown (false);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -494,13 +489,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       mgr->activate ();
 
       // Initialize the AV Stream components.
-      TAO_AV_CORE::instance ()->init (orb.in (),
-                                      root_poa.in ());
+      TAO_AV_CORE::instance ()->init (orb.in (), root_poa.in ());
 
       // Initialize the Sender.
       int result = 0;
-      result = SENDER::instance ()->init (argc,
-                                          argv);
+      result = SENDER::instance ()->init (argc, argv);
 
       if (result < 0)
         ACE_ERROR_RETURN ((LM_ERROR,

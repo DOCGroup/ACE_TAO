@@ -181,8 +181,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             {
               ACE_OS::sprintf (user_id_str, "id %d", i);
               obj_id = PortableServer::string_to_ObjectId (user_id_str);
-              object = user_id_poa->create_reference_with_id (obj_id.in(),
-                                                              "IDL:ID_Check:1.0");
+              object = user_id_poa->create_reference_with_id (obj_id.in(), "IDL:ID_Check:1.0");
               refs[i] = ID_Check::_narrow (object.in ());
               servant->set_id (i, obj_id);
             }

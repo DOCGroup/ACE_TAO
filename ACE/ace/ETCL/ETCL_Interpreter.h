@@ -44,7 +44,7 @@ protected:
   /// representing @a constraints from the tokens returned by it.
   int build_tree (char const *constraints);
 
-  static int is_empty_string (char const* str);
+  static bool is_empty_string (char const *str);
 
   /// The root of the expression tree, not equal to null if build_tree
   /// successfully builds a tree from the constraints.
@@ -79,16 +79,16 @@ class Lex_String_Input
 public:
   Lex_String_Input () = delete;
   /// Reset the lex input.
-  static void reset (char* input_string);
+  static void reset (char const *input_string);
 
   /// Method lex will call to read from the input string.
   static int copy_into (char *buf, int max_size);
 
 private:
   /// Pointers to keep track of the input string.
-  static char* string_;
-  static char* current_;
-  static char* end_;
+  static char const *string_;
+  static char const *current_;
+  static char const *end_;
 };
 
 /// The union used by lex and bison to build the Abstract Syntax Tree.

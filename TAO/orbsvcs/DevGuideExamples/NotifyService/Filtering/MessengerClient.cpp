@@ -33,22 +33,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    CORBA::String_var message = CORBA::string_dup(
-      "We are experiencing network problems.");
-    messenger->send_message ("sysadmin@company.com",
-                             "urgent",
-                             message.inout());
+    CORBA::String_var message = CORBA::string_dup("We are experiencing network problems.");
+    messenger->send_message ("sysadmin@company.com", "urgent", message.inout ());
 
     message = CORBA::string_dup ("Where can I get TAO?");
-    messenger->send_message ("person@company.com",
-                             "OCI's Distribution of TAO",
-                             message.inout ());
+    messenger->send_message ("person@company.com", "OCI's Distribution of TAO", message.inout ());
 
-    message = CORBA::string_dup(
-      "Please contact sales@company.com regarding your request.");
-    messenger->send_message ("sysadmin@company.com",
-                             "OCI's Distribution of TAO",
-                             message.inout ());
+    message = CORBA::string_dup("Please contact sales@company.com regarding your request.");
+    messenger->send_message ("sysadmin@company.com", "OCI's Distribution of TAO", message.inout ());
   }
   catch(CORBA::Exception const& ex) {
     std::cerr << "Caught a CORBA exception: " << ex << std::endl;
