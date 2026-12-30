@@ -22,8 +22,6 @@ TAO249_ServerRequest_Interceptor2::TAO249_ServerRequest_Interceptor2 ()
 {
 }
 
-TAO249_ServerRequest_Interceptor2::~TAO249_ServerRequest_Interceptor2 () = default;
-
 char *
 TAO249_ServerRequest_Interceptor2::name ()
 {
@@ -54,7 +52,6 @@ TAO249_ServerRequest_Interceptor2::receive_request (PortableInterceptor::ServerR
 
   IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
 
-
   TAO_InputCDR cdr (reinterpret_cast <char const*>
                                      (sc->context_data.get_buffer ()
                                       ),
@@ -74,9 +71,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (PortableInterceptor::ServerR
     throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
   }
 
-
-  TimeBase::TimeT const now = get_now ();
-
+  TimeBase::TimeT const now = this->get_now ();
   if (now > ftrsc.expiration_time)
     {
       // We have passed the exp time... there should be no more retries received after this point...

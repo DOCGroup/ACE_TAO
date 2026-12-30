@@ -91,8 +91,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var object = orb->string_to_object (ior);
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -163,9 +162,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "client(%P) Set the ORB policies\n"));
 
           policy_list.length (1);
-          policy_list[0] =
-            orb->create_policy (Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
-                                any_orb);
+          policy_list[0] = orb->create_policy (Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE, any_orb);
 
           policy_manager->set_policy_overrides (policy_list,
                                                 CORBA::SET_OVERRIDE);
@@ -178,9 +175,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "client(%P) Set the thread policies\n"));
 
           policy_list.length (1);
-          policy_list[0] =
-            orb->create_policy (Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
-                                any_thread);
+          policy_list[0] = orb->create_policy (Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE, any_thread);
 
           policy_current->set_policy_overrides (policy_list,
                                                 CORBA::SET_OVERRIDE);
@@ -200,8 +195,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policy_list.length (0);
       policy_manager->set_policy_overrides (policy_list,
                                             CORBA::SET_OVERRIDE);
-      policy_current->set_policy_overrides (policy_list,
-                                            CORBA::SET_OVERRIDE);
+      policy_current->set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
 
       send_echo (none, orb.in (), server.in (), 0);
 

@@ -24,15 +24,17 @@ Consumer_Config_File_Parser::read_entry (Consumer_Config_Info &entry,
   // have our connection id.
 
   while ((result = this->getint (entry.connection_id_)) != FPRT::RT_SUCCESS)
-    if (result == FPRT::RT_EOFILE)
-      {
-        return FPRT::RT_EOFILE;
-      }
-    else if (result == FPRT::RT_EOLINE
-             || result == FPRT::RT_COMMENT)
-      {
-        ++line_number;
-      }
+    {
+      if (result == FPRT::RT_EOFILE)
+        {
+          return FPRT::RT_EOFILE;
+        }
+      else if (result == FPRT::RT_EOLINE
+               || result == FPRT::RT_COMMENT)
+        {
+          ++line_number;
+        }
+    }
 
   // Get the payload type.
   result = this->getint (entry.type_);
@@ -74,15 +76,17 @@ Connection_Config_File_Parser::read_entry (Connection_Config_Info &entry,
   // have our connection id
 
   while ((result = this->getint (entry.connection_id_)) != FPRT::RT_SUCCESS)
-    if (result == FPRT::RT_EOFILE)
-      {
-        return FPRT::RT_EOFILE;
-      }
-    else if (result == FPRT::RT_EOLINE
-             || result == FPRT::RT_COMMENT)
-      {
-        ++line_number;
-      }
+    {
+      if (result == FPRT::RT_EOFILE)
+        {
+          return FPRT::RT_EOFILE;
+        }
+      else if (result == FPRT::RT_EOLINE
+               || result == FPRT::RT_COMMENT)
+        {
+          ++line_number;
+        }
+    }
 
   // Get the hostname.
   result = this->getword (entry.host_);
@@ -117,8 +121,10 @@ Connection_Config_File_Parser::read_entry (Connection_Config_Info &entry,
           entry.remote_port_ = Options::instance ()->supplier_connector_port ();
         }
       else
-        // Yikes, this is a *weird* error!
-        entry.remote_port_ = 0;
+        {
+          // Yikes, this is a *weird* error!
+          entry.remote_port_ = 0;
+        }
     }
   else if (result != FPRT::RT_SUCCESS)
     {
@@ -211,14 +217,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "%d\t%s\t%d\t%c\t%d\t%d\t%d\n",
-                      entry.connection_id_,
-                      entry.host_,
-                      entry.remote_port_,
-                      entry.connection_role_,
-                      entry.max_retry_timeout_,
-                      entry.local_port_,
-                      entry.priority_));
+                        "%d\t%s\t%d\t%c\t%d\t%d\t%d\n",
+                        entry.connection_id_,
+                        entry.host_,
+                        entry.remote_port_,
+                        entry.connection_role_,
+                        entry.max_retry_timeout_,
+                        entry.local_port_,
+                        entry.priority_));
         }
 
     connection_config_file.close ();
@@ -246,16 +252,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "%d\t%d\t",
-                      entry.connection_id_,
-                      entry.type_));
+                          "%d\t%d\t",
+                          entry.connection_id_,
+                          entry.type_));
 
           while (--entry.total_consumers_ >= 0)
             ACE_DEBUG ((LM_DEBUG,
                         "%d,",
                         entry.consumers_[entry.total_consumers_]));
           ACE_DEBUG ((LM_DEBUG,
-                      "\n"));
+                          "\n"));
         }
 
     consumer_config_file.close ();

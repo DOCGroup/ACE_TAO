@@ -83,11 +83,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           me,
           ACE_Thread_Manager::instance ());
 
-        if (server_task.activate (THR_NEW_LWP | THR_JOINABLE,
-          1,
-          1) == -1)
+        if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 1, true) == -1)
           {
-            ACE_ERROR ((LM_ERROR, "Error activating server task\n"));
+            ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error activating server task\n")));
           }
 
         // Wait for the server thread to do some processing
@@ -97,11 +95,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_Thread_Manager::instance (),
           collocated_ior_file, server_ior_file);
 
-        if (client_task.activate (THR_NEW_LWP | THR_JOINABLE,
-          1,
-          1) == -1)
+        if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 1, true) == -1)
           {
-            ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
+            ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error activating client task\n")));
           }
 
         ACE_Thread_Manager::instance ()->wait ();

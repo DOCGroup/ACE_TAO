@@ -24,10 +24,10 @@ public:
   int run ();
 
   /// Returns the ORB.
-  CORBA::ORB_ptr orb ();
+  CORBA::ORB_ptr orb () const;
 
   /// Returns the server object.
-  CORBA::Object_ptr server ();
+  CORBA::Object_ptr server () const;
   // Server's accessor.
 
 private:

@@ -151,7 +151,7 @@ int TAO::FT_FaultDetectorFactory_i::parse_args (int argc, ACE_TCHAR * argv[])
       }
       case 'q':
       {
-        this->quit_on_idle_ = 1;
+        this->quit_on_idle_ = true;
         break;
       }
 
@@ -192,7 +192,7 @@ int TAO::FT_FaultDetectorFactory_i::idle (int & result)
       ORBSVCS_ERROR (( LM_INFO,
         "FaultDetectorFactory exits due to quit on idle option.\n"
         ));
-      quit = 1;
+      quit = true;
     }
   }
 
@@ -282,7 +282,7 @@ int TAO::FT_FaultDetectorFactory_i::init (CORBA::ORB_ptr orb)
           ORBSVCS_DEBUG ((LM_DEBUG,
             "FaultDetector Registration complete.\n"
             ));
-          this->registered_ = 1;
+          this->registered_ = true;
         }
         else
         {
@@ -358,7 +358,7 @@ int TAO::FT_FaultDetectorFactory_i::fini ()
     this->factory_registry_->unregister_factory(
       FT::FAULT_DETECTOR_ROLE_NAME,
       this->location_);
-    this->registered_ = 0;
+    this->registered_ = false;
   }
   return 0;
 }
@@ -368,7 +368,7 @@ CORBA::ULong TAO::FT_FaultDetectorFactory_i::allocate_id ()
   CORBA::ULong id = this->detectors_.size();
   if (this->empty_slots_ != 0)
   {
-    for(CORBA::ULong pos {}; pos < id; ++pos)
+    for (CORBA::ULong pos {}; pos < id; ++pos)
     {
       if (this->detectors_[pos] == nullptr)
       {
@@ -463,7 +463,7 @@ void TAO::FT_FaultDetectorFactory_i::shutdown ()
   METHOD_ENTRY(TAO::FT_FaultDetectorFactory_i::shutdown);
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->internals_);
   shutdown_i ();
-  this->quit_requested_ = 1;
+  this->quit_requested_ = true;
   METHOD_RETURN(TAO::FT_FaultDetectorFactory_i::shutdown);
 }
 

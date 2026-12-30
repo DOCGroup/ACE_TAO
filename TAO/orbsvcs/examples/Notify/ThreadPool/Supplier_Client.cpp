@@ -215,8 +215,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       long flags = THR_NEW_LWP | THR_JOINABLE;
 
-      flags |=
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      flags |= orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Both tasks initialize themselves at priority 0.
       if (orb_run_task.activate (flags) == -1 || client.activate (flags) == -1)

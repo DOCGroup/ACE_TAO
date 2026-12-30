@@ -98,23 +98,23 @@ Task_State::parse_args (int argc,ACE_TCHAR *argv[])
           {
           case CB_OCTET:
             ACE_DEBUG ((LM_DEBUG,
-                        "Testing Octets\n"));
+                          "Testing Octets\n"));
             datatype_ = CB_OCTET;
             break;
           case CB_LONG:
             ACE_DEBUG ((LM_DEBUG,
-                        "Testing Longs\n"));
+                          "Testing Longs\n"));
             datatype_ = CB_LONG;
             break;
           case CB_STRUCT:
             ACE_DEBUG ((LM_DEBUG,
-                        "Testing Structs\n"));
+                          "Testing Structs\n"));
             datatype_ = CB_STRUCT;
             break;
           case CB_SHORT:
           default:
             ACE_DEBUG ((LM_DEBUG,
-                        "Testing Shorts\n"));
+                          "Testing Shorts\n"));
             datatype_ = CB_SHORT;
             break;
           }
@@ -129,21 +129,35 @@ Task_State::parse_args (int argc,ACE_TCHAR *argv[])
     case '?':
     default:
       ACE_DEBUG ((LM_DEBUG, "usage:  %s\t"
-                  "[<ORB OPTIONS>]        // ORB options, e.g., \"-ORBobjrefstyle url\"                               \n\t\t\t"
-                  "[-d <datatype>]        // what datatype to use for calls:  Octet=0, Short=1, Long=2, Struct=3      \n\t\t\t"
-                  "[-n <num_calls>]       // number of CORBA calls to make.                                           \n\t\t\t"
-                  "[-t <num_of_clients>]  // number of client threads to create                                       \n\t\t\t"
-                  "[-f <ior_file>]        // specify the file from which we read the object references (iors), if any.\n\t\t\t"
-                  "[-r]                   // run thread-per-rate test.                                                \n\t\t\t"
-                  "[-o]                   // makes client use oneway calls.  By default, twoway calls are used.       \n\t\t\t"
-                  "[-x]                   // makes a call to servant to shutdown                                      \n\t\t\t"
-                  "[-u <requests> ]       // run the client utilization test for a number of <requests>               \n\t\t\t"
-                  "[-1]                   // run the one-to-n test.                                                   \n\t\t\t"
-                  "[-g <granularity>]     // choose the granularity of the timing of CORBA calls                      \n\t\t\t"
-                  "[-c]                   // run the number of context switches test.                                 \n\t\t\t"
-                  "[-l]                   // use direct function calls, as opposed to CORBA requests.  ONLY to be used with -u option.\n\t\t\t"
-                  "[-m]                   // use multiple priorities for the low priority clients.                   \n"
-                  ,argv [0]));
+                    "[<ORB OPTIONS>]        // ORB options, e.g., \"-ORBobjrefstyle url\"                              "
+                    " \n\t\t\t"
+                    "[-d <datatype>]        // what datatype to use for calls:  Octet=0, Short=1, Long=2, Struct=3     "
+                    " \n\t\t\t"
+                    "[-n <num_calls>]       // number of CORBA calls to make.                                          "
+                    " \n\t\t\t"
+                    "[-t <num_of_clients>]  // number of client threads to create                                      "
+                    " \n\t\t\t"
+                    "[-f <ior_file>]        // specify the file from which we read the object references (iors), if "
+                    "any.\n\t\t\t"
+                    "[-r]                   // run thread-per-rate test.                                               "
+                    " \n\t\t\t"
+                    "[-o]                   // makes client use oneway calls.  By default, twoway calls are used.      "
+                    " \n\t\t\t"
+                    "[-x]                   // makes a call to servant to shutdown                                     "
+                    " \n\t\t\t"
+                    "[-u <requests> ]       // run the client utilization test for a number of <requests>              "
+                    " \n\t\t\t"
+                    "[-1]                   // run the one-to-n test.                                                  "
+                    " \n\t\t\t"
+                    "[-g <granularity>]     // choose the granularity of the timing of CORBA calls                     "
+                    " \n\t\t\t"
+                    "[-c]                   // run the number of context switches test.                                "
+                    " \n\t\t\t"
+                    "[-l]                   // use direct function calls, as opposed to CORBA requests.  ONLY to be "
+                    "used with -u option.\n\t\t\t"
+                    "[-m]                   // use multiple priorities for the low priority clients.                   "
+                    "\n"
+                    ,argv [0]));
       return -1;
     }
 
@@ -206,12 +220,12 @@ Task_State::parse_args (int argc,ACE_TCHAR *argv[])
   if (thread_per_rate_ == 0)
     {
       if (use_utilization_test_ == 1)
-        // If we are to use the utilization test, include it in the
-        // barrier count.  See description of this variable in header
-        // file.
-        ACE_NEW_RETURN (barrier_,
-                        ACE_Barrier (thread_count_ + 2),
-                        -1);
+        {
+          // If we are to use the utilization test, include it in the
+          // barrier count.  See description of this variable in header
+          // file.
+          ACE_NEW_RETURN (barrier_, ACE_Barrier (thread_count_ + 2), -1);
+        }
       else
         {
           ACE_NEW_RETURN (barrier_,
@@ -526,45 +540,47 @@ Client::find_frequency ()
           }
       }
     else
-      switch (this->id_)
-        {
-        case CB_20HZ_CONSUMER:
-          this->frequency_ = CB_20HZ_CONSUMER_RATE;
-          ACE_DEBUG ((LM_DEBUG,
-                      "(%t) I'm a %u Hz frequency client, "
-                      "my id is %u.\n",
-                      CB_20HZ_CONSUMER_RATE,
-                      this->id_));
-          break;
-        case CB_10HZ_CONSUMER:
-          this->frequency_ = CB_10HZ_CONSUMER_RATE;
-          ACE_DEBUG ((LM_DEBUG,
-                      "(%t) I'm a %u Hz frequency client, "
-                      "my id is %u.\n",
-                      CB_10HZ_CONSUMER_RATE,
-                      this->id_));
-          break;
-        case CB_5HZ_CONSUMER:
-          this->frequency_ = CB_5HZ_CONSUMER_RATE;
-          ACE_DEBUG ((LM_DEBUG,
-                      "(%t) I'm a %u Hz frequency client, "
-                      "my id is %u.\n",
-                      CB_5HZ_CONSUMER_RATE,
-                      this->id_));
-          break;
-        case CB_1HZ_CONSUMER:
-          this->frequency_ = CB_1HZ_CONSUMER_RATE;
-          ACE_DEBUG ((LM_DEBUG,
-                      "(%t) I'm a %u Hz frequency client, "
-                      "my id is %u.\n",
-                      CB_1HZ_CONSUMER_RATE,
-                      this->id_));
-          break;
-        default:
-          ACE_DEBUG ((LM_DEBUG,
-                      "(%t) Invalid Thread ID!!!!\n",
-                      this->id_));
-        }
+      {
+        switch (this->id_)
+          {
+          case CB_20HZ_CONSUMER:
+            this->frequency_ = CB_20HZ_CONSUMER_RATE;
+            ACE_DEBUG ((LM_DEBUG,
+                        "(%t) I'm a %u Hz frequency client, "
+                        "my id is %u.\n",
+                        CB_20HZ_CONSUMER_RATE,
+                        this->id_));
+            break;
+          case CB_10HZ_CONSUMER:
+            this->frequency_ = CB_10HZ_CONSUMER_RATE;
+            ACE_DEBUG ((LM_DEBUG,
+                        "(%t) I'm a %u Hz frequency client, "
+                        "my id is %u.\n",
+                        CB_10HZ_CONSUMER_RATE,
+                        this->id_));
+            break;
+          case CB_5HZ_CONSUMER:
+            this->frequency_ = CB_5HZ_CONSUMER_RATE;
+            ACE_DEBUG ((LM_DEBUG,
+                        "(%t) I'm a %u Hz frequency client, "
+                        "my id is %u.\n",
+                        CB_5HZ_CONSUMER_RATE,
+                        this->id_));
+            break;
+          case CB_1HZ_CONSUMER:
+            this->frequency_ = CB_1HZ_CONSUMER_RATE;
+            ACE_DEBUG ((LM_DEBUG,
+                        "(%t) I'm a %u Hz frequency client, "
+                        "my id is %u.\n",
+                        CB_1HZ_CONSUMER_RATE,
+                        this->id_));
+            break;
+          default:
+            ACE_DEBUG ((LM_DEBUG,
+                        "(%t) Invalid Thread ID!!!!\n",
+                        this->id_));
+          }
+      }
 }
 
 CORBA::ORB_ptr

@@ -49,8 +49,7 @@ TAO_UIPMC_Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
     return -1;
   }
 
-  TAO_UIPMC_Endpoint *uipmc_endpoint =
-    dynamic_cast<TAO_UIPMC_Endpoint *> (endpoint);
+  TAO_UIPMC_Endpoint const *uipmc_endpoint = dynamic_cast<TAO_UIPMC_Endpoint const *> (endpoint);
 
   if (uipmc_endpoint == nullptr)
   {

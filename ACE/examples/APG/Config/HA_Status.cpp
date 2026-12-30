@@ -16,6 +16,7 @@ class HA_Status : public ACE_Service_Object
 public:
   HA_Status &operator= (HA_Status const &) = delete;
   HA_Status &operator= (HA_Status &&) = delete;
+
   int init (int argc, ACE_TCHAR *argv[]) override;
 
 private:
@@ -49,7 +50,7 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
     case ':':
       ACE_ERROR_RETURN
         ((LM_ERROR, ACE_TEXT ("-%c requires an argument\n"),
-          cmd_opts.opt_opt ()), -1);
+              cmd_opts.opt_opt ()), -1);
     default:
       ACE_ERROR_RETURN
         ((LM_ERROR, ACE_TEXT ("Parse error.\n")), -1);

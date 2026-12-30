@@ -24,9 +24,9 @@ class Endpoint
 {
 public:
   Endpoint ();
-  Endpoint (Endpoint const &other);
-  Endpoint (char const *addr, EndpointRole role = ER_UNKNOWN);
-  void assign (char const *addr, EndpointRole role = ER_UNKNOWN);
+  Endpoint (const Endpoint &other);
+  Endpoint (const char *addr, EndpointRole role = ER_UNKNOWN);
+  void assign (const char *addr, EndpointRole role = ER_UNKNOWN);
   Endpoint & operator = (Endpoint const &other);
   bool operator == (Endpoint const &other) const;
   bool operator < (Endpoint const &other) const;
@@ -62,7 +62,7 @@ class PeerProcess
 {
 public:
   static char *nextIdent(bool is_server);
-  PeerProcess (size_t offset, ACE_CString const &time, bool is_server);
+  PeerProcess (size_t offset, const ACE_CString &time, bool is_server);
 
   virtual ~PeerProcess ();
 

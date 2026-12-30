@@ -18,8 +18,6 @@ Svc_Handler::Svc_Handler ()
   this->mb_.size (BUFSIZ);
 }
 
-Svc_Handler::~Svc_Handler () = default;
-
 int
 Svc_Handler::open (void *)
 {
@@ -44,7 +42,7 @@ Svc_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
 
       // Print out the message received from the server.
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) message size %d.\n"),
+                  ACE_TEXT ("(%t) message size %B.\n"),
                   result.message_block ().length ()));
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%C"),
@@ -67,8 +65,6 @@ IPC_Server::IPC_Server ()
 {
   ACE_OS::strcpy (rendezvous_, ACE_TEXT ("acepipe"));
 }
-
-IPC_Server::~IPC_Server () = default;
 
 int
 IPC_Server::handle_signal (int, siginfo_t *, ucontext_t *)
@@ -136,11 +132,12 @@ IPC_Server::parse_args (int argc, ACE_TCHAR *argv[])
                            sizeof (rendezvous_) / sizeof (ACE_TCHAR));
           break;
         case 't':
-          n_threads_ = ACE_OS::atoi (get_opt.opt_arg ());
-                                     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s == %d.\n"),
-                                     get_opt.opt_arg (),
-                                     n_threads_));
-          ACE_Proactor::instance (2 * n_threads_);
+          this->n_threads_ = ACE_OS::atoi (get_opt.opt_arg ());
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("%s == %d.\n"),
+                      get_opt.opt_arg (),
+                      this->n_threads_));
+          ACE_Proactor::instance (2 * this->n_threads_);
           // This is a lame way to tell the proactor how many threads
           // we'll be using.
           break;
@@ -188,14 +185,14 @@ IPC_Server::svc ()
       else
         {
           // Run single-threaded.
-          if (n_threads_ <= 1)
+          if (this->n_threads_ <= 1)
             {
               run_reactor_event_loop (nullptr);
             }
           else
             {
               if (ACE_Thread_Manager::instance ()->spawn_n
-                   (n_threads_,
+                   (this->n_threads_,
                     run_reactor_event_loop,
                     nullptr,
                     THR_NEW_LWP) == -1)

@@ -289,10 +289,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (protocol_chosen)
         {
-          poa =
-            root_poa->create_POA ("Child_POA",
-                                  poa_manager.in (),
-                                  poa_policy_list);
+          poa = root_poa->create_POA ("Child_POA", poa_manager.in (), poa_policy_list);
         }
 
       else

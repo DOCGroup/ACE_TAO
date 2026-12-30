@@ -147,7 +147,7 @@ vary_temp (long temp)
 class ThermostatInSameRoom
 {
 public:
-  ThermostatInSameRoom (StateMap::iterator const &pos):
+  ThermostatInSameRoom (StateMap::const_iterator pos):
     m_pos (pos) {}
   bool operator () (pair<unsigned long const, DeviceState> &p) const
   {
@@ -155,7 +155,7 @@ public:
       && p.second.location == m_pos->second.location;
   }
 private:
-  StateMap::iterator const & m_pos;
+  StateMap::const_iterator m_pos;
 };
 
 // actual_temp () is a helper function to determine the actual
@@ -173,11 +173,11 @@ private:
 
 static
 long
-actual_temp (StateMap::iterator const & pos)
+actual_temp (StateMap::const_iterator pos)
 {
   long sum {};
   long count {};
-  StateMap::iterator where = std::find_if (dstate.begin (), dstate.end (),
+  StateMap::const_iterator where = std::find_if (dstate.begin (), dstate.end (),
                                       ThermostatInSameRoom (pos));
   while  (where != dstate.end ())
     {
@@ -214,7 +214,7 @@ int
 ICP_get (unsigned long id, char const *attr, void *value, size_t len)
 {
   // Look for id in state map
-  StateMap::iterator pos = dstate.find (id);
+  StateMap::const_iterator pos = dstate.find (id);
   if (pos == dstate.end ())
     {
       return -1;                          // No such device

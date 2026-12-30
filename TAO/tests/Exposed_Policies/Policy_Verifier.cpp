@@ -118,7 +118,7 @@ Policy_Verifier::init (int argc, ACE_TCHAR *argv[])
 }
 
 void
-Policy_Verifier::run ()
+Policy_Verifier::run () const
 {
   this->verify_reference (this->base_object_.in (),
                           this->rt_poa_properties_);
@@ -129,12 +129,11 @@ Policy_Verifier::run ()
 
 void
 Policy_Verifier::verify_reference (Counter_ptr object,
-                                   RT_Properties *rt_properties)
+                                   RT_Properties *rt_properties) const
 {
   try
     {
-      CORBA::Policy_var policy_var =
-        object->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
+      CORBA::Policy_var policy_var = object->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
 
       if (Policy_Verifier::check_reference (policy_var.in (), "Unable to get Priority Policy.\n"))
         {
@@ -229,7 +228,7 @@ Policy_Verifier::verify_reference (Counter_ptr object,
 
 CORBA::Boolean
 Policy_Verifier::check_reference (CORBA::Object_ptr object,
-                                  char const *msg)
+                                  char const *msg) const
 {
   if (CORBA::is_nil (object))
     {

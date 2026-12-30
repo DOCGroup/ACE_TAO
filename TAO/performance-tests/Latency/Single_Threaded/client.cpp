@@ -99,14 +99,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (roundtrip.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Nil Test::Roundtrip reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Roundtrip reference <%s>\n"),
                              ior),
                             1);
         }
 
       for (int j = 0; j < 100; ++j)
         {
-          ACE_hrtime_t start {};
+          ACE_hrtime_t const start {};
           (void) roundtrip->test_method (start);
         }
 

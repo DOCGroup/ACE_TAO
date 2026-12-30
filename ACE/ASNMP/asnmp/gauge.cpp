@@ -89,7 +89,7 @@ SnmpSyntax& Gauge32::operator=( SnmpSyntax &in_val)
 }
 
 /// Otherwise, act as an unsigned long.
-Gauge32::operator unsigned long()
+Gauge32::operator unsigned long() const
 {
   return smival.value.uNumber;
 }

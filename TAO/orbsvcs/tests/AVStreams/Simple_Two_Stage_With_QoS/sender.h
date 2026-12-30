@@ -25,13 +25,11 @@ public:
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
   /// Create the application callback and return its handle to
   /// AVStreams for further application callbacks.
-  int get_callback (char const *flowname,
-                    TAO_AV_Callback *&callback) override;
+  int get_callback (char const *flowname, TAO_AV_Callback *&callback) override;
 
   /// Set protocol object corresponding to the transport protocol
   /// chosen.
-  int set_protocol_object (char const *flowname,
-                           TAO_AV_Protocol_Object *object) override;
+  int set_protocol_object (char const *flowname, TAO_AV_Protocol_Object *object) override;
   CORBA::Boolean modify_QoS (AVStreams::streamQoS &new_qos,
                              AVStreams::flowSpec const &/* the_flows */) override;
 protected:
@@ -53,8 +51,7 @@ public:
   Sender &operator= (Sender &&) = delete;
 
   /// Method to initialize the various data components.
-  int init (int argc,
-            ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]);
 
   /// Method to pace and send data from a file.
   int pace_data ();

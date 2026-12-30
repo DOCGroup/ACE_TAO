@@ -7,6 +7,7 @@
 #define TAO_Notify_CONSUMER_CLIENT_H
 
 #include /**/ "ace/pre.h"
+#include <string>
 
 #include "ORB_Objects.h"
 
@@ -46,7 +47,7 @@ public:
 
 protected:
   /// Create an RT POA with a single lane at the specified RT Priority.
-  PortableServer::POA_ptr create_rt_poa ();
+  PortableServer::POA_ptr create_rt_poa () const;
 
   /// ORB Objects.
   TAO_Notify_ORB_Objects orb_objects_;
@@ -64,7 +65,7 @@ protected:
   TAO_Notify_Lanes_Consumer* consumer_ {};
 
   /// The Type the Consumer should subscribe to.
-  ACE_CString event_type_;
+  std::string event_type_;
 };
 
 #include /**/ "ace/post.h"

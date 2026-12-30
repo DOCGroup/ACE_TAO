@@ -49,8 +49,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // 1. Construct a profile with at least 2 *alternate* endpoints
 
-  ACE_INET_Addr addr (9238, "localhost"), addr2 (9239, "localhost"),
-    addr3 (9240, "localhost");
+  ACE_INET_Addr const addr (9238, "localhost"), addr2 (9239, "localhost"), addr3 (9240, "localhost");
   TAO::ObjectKey const okey {};
   TAO_GIOP_Message_Version const version {};
   IIOP_Profile_var test_profile (

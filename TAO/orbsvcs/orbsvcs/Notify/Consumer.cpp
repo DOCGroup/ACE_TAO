@@ -105,11 +105,11 @@ TAO_Notify_Consumer::enqueue_request (
   if (DEBUG_LEVEL  > 3)
     {
       ORBSVCS_DEBUG ( (LM_DEBUG,
-        ACE_TEXT ("Consumer %d: enqueue_request (%d) @%@.\n"),
-        static_cast<int> (this->proxy ()->id ()),
-        request->sequence (),
-        request
-        ));
+      ACE_TEXT ("Consumer %d: enqueue_request (%d) @%@.\n"),
+      static_cast<int> (this->proxy ()->id ()),
+      request->sequence (),
+      request
+      ));
     }
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, *this->proxy_lock ());
   this->pending_events().enqueue_tail (queue_entry);

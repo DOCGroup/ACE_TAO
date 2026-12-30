@@ -159,7 +159,7 @@ TestServer::TestServer (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[])
 {
   parseCommands (argc, argv);
 
-  verifyEnvironment();
+  this->verifyEnvironment ();
 
   // We really do not want the current directory set by the
   // activator. baseDir_ is where all the operation files are.
@@ -266,19 +266,18 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
     case '?':
     default:
       ACE_ERROR_RETURN ((LM_ERROR,
-        "usage:  %s\n"
-        "\t-d <startup pause in milliseconds>\n"
-        "\t-t 'use IOR Table'\n"
-        "\t-o 'write the IOR file'\n"
-        "\t-s <startup pause in milliseconds>\n"
-        "\t-a <activation pause in milliseconds>\n"
-        "\t-r <run pause in milliseconds>\n"
-        "\t-p <number of POAS>\n"
-        "\t-n <number of objects per POA>\n"
-        "\t-x <number of seconds from last hit till exit>\n"
-        "\t-e <expected_env_var_name>=<value> 'can be repeated'\n"
-        "\t-w <expected_working_directory>\n"
-        "\n",
+                         ACE_TEXT ("usage:  %s\n")
+                         ACE_TEXT ("\t-d <startup pause in milliseconds>\n")
+                         ACE_TEXT ("\t-t 'use IOR Table'\n")
+                         ACE_TEXT ("\t-o 'write the IOR file'\n")
+                         ACE_TEXT ("\t-s <startup pause in milliseconds>\n")
+                         ACE_TEXT ("\t-a <activation pause in milliseconds>\n")
+                         ACE_TEXT ("\t-r <run pause in milliseconds>\n")
+                         ACE_TEXT ("\t-p <number of POAS>\n")
+                         ACE_TEXT ("\t-n <number of objects per POA>\n")
+                         ACE_TEXT ("\t-x <number of seconds from last hit till exit>\n")
+                         ACE_TEXT ("\t-e <expected_env_var_name>=<value> 'can be repeated'\n")
+                         ACE_TEXT ("\t-w <expected_working_directory>\n\n"),
         argv[0]),
         -1);
     }
@@ -297,7 +296,7 @@ bool TestServer::verifyEnvironment () const
   string const currentDir = getWorkingPath ();
   if (expectedDir_.empty() == false && currentDir != expectedDir_)
   {
-    ACE_DEBUG((LM_DEBUG, "Error: directory paths (%C,%C) do not match.\n",
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("Error: directory paths (%C,%C) do not match.\n"),
                currentDir.c_str(), expectedDir_.c_str()));
     err |= true;
   }
@@ -308,13 +307,13 @@ bool TestServer::verifyEnvironment () const
     char const* realValue = ACE_OS::getenv(expectedEnv_[i].first.c_str()) ;
     if (realValue == nullptr)
     {
-      ACE_DEBUG((LM_DEBUG, "Error, env variable '%C' not found\n",
+      ACE_DEBUG((LM_DEBUG, ACE_TEXT ("Error, env variable '%C' not found\n"),
                  expectedEnv_[i].first.c_str()));
       err |= true;
     }
     else if (expectedEnv_[i].second != realValue)
     {
-      ACE_DEBUG((LM_DEBUG, "Error, env variable '%C' values (%C,%C) do not match.\n",
+      ACE_DEBUG((LM_DEBUG, ACE_TEXT ("Error, env variable '%C' values (%C,%C) do not match.\n"),
                  expectedEnv_[i].first.c_str(), realValue, expectedEnv_[i].second.c_str()));
       err |= true;
     }
@@ -360,7 +359,7 @@ void TestServer::run ()
     return;
   }
 
-  ACE_DEBUG((LM_DEBUG, "* Server (%d.%d) started.\n",
+  ACE_DEBUG((LM_DEBUG, ACE_TEXT ("* Server (%d.%d) started.\n"),
              serverID_, serverInstanceID_));
 
   if (useIORTable_ == true)
@@ -390,12 +389,12 @@ void TestServer::run ()
 
   if (orb_->orb_core()->has_shutdown() != 0)
   {
-    ACE_DEBUG((LM_DEBUG, "* Server (%d.%d) ended.\n",
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("* Server (%d.%d) ended.\n"),
                serverID_, serverInstanceID_));
   }
   else
   {
-    ACE_DEBUG((LM_DEBUG, "* Server (%d.%d) self terminated.\n",
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("* Server (%d.%d) self terminated.\n"),
                serverID_, serverInstanceID_));
   }
 }
@@ -428,7 +427,7 @@ bool TestServer::registerWithManager ()
       int diff = manager->endRetry();
       if (diff != 0)
       {
-        ACE_DEBUG((LM_DEBUG, "* Server Error: Not all retry attempts were made.\n"));
+        ACE_DEBUG((LM_DEBUG, ACE_TEXT ("* Server Error: Not all retry attempts were made.\n")));
       }
       return false;
     }
@@ -437,7 +436,7 @@ bool TestServer::registerWithManager ()
       serverInstanceID_  = manager->registerServer();
       if (serverInstanceID_ == -1)
       {
-        ACE_DEBUG((LM_DEBUG, "* Server (%d,%d) could not register.\n",
+        ACE_DEBUG((LM_DEBUG, ACE_TEXT ("* Server (%d,%d) could not register.\n"),
                    serverID_, serverInstanceID_));
         return false;
       }
@@ -472,7 +471,7 @@ void TestServer::buildObjects ()
       poaName = poaStream.str ();
     }
 
-    ACE_DEBUG((LM_DEBUG, "* Creating POA: %C\n", poaName.c_str()));
+    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("* Creating POA: %C\n"), poaName.c_str()));
 
     PortableServer::POA_var sub_poa = root_->create_POA (poaName.c_str (), mgr_.in (), policies);
 
@@ -487,7 +486,7 @@ void TestServer::buildObjects ()
         objStream << "OBJ_" << serverID_ << "_" << (i + 1) << "_" << (j + 1);
         objName = objStream.str ();
       }
-      ACE_DEBUG((LM_DEBUG, "* Activating Obj: %C\n", objName.c_str()));
+      ACE_DEBUG((LM_DEBUG, ACE_TEXT ("* Activating Obj: %C\n"), objName.c_str()));
 
       PortableServer::ObjectId_var oid = PortableServer::string_to_ObjectId (objName.c_str ());
       sub_poa->activate_object_with_id (oid.in (), servant_.in ());

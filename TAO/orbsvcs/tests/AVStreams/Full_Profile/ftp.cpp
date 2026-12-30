@@ -50,7 +50,7 @@ FTP_Client_Callback::handle_timeout (void *)
                   AVStreams::flowSpec stop_spec (1);
                   CLIENT::instance ()->streamctrl ()->stop (stop_spec);
                   //CLIENT::instance ()->streamctrl ()->destroy (stop_spec);
-                  TAO_AV_CORE::instance ()->orb ()->shutdown (0);
+                  TAO_AV_CORE::instance ()->orb ()->shutdown (false);
                   return 0;
                 }
               else
@@ -162,7 +162,7 @@ Client::parse_args (int argc,
 }
 
 FILE *
-Client::file ()
+Client::file () const
 {
   return this->fp_;
 }
@@ -174,7 +174,7 @@ Client::flowname ()
 }
 
 AVStreams::protocolSpec
-Client::protocols ()
+Client::protocols () const
 {
   AVStreams::protocolSpec protocols (1);
   protocols.length (1);
@@ -185,7 +185,7 @@ Client::protocols ()
 }
 
 char const *
-Client::format ()
+Client::format () const
 {
   return "UNS:ftp";
 }
@@ -209,8 +209,7 @@ Client::Client ()
     orb_ (TAO_AV_CORE::instance ()->orb ()),
     poa_ (TAO_AV_CORE::instance ()->poa ())
 {
-  endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (),
-                           TAO_AV_CORE::instance ()->poa ());
+  endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ());
 }
 
 int
@@ -239,7 +238,7 @@ Client::init (int argc, ACE_TCHAR *argv[])
 
       fep_a_obj_ = this->fep_a_->_this ();
 
-      CORBA::String_var s1 = sep_a_->add_fep( fep_a_obj_.in());
+      CORBA::String_var s1 = this->sep_a_->add_fep (this->fep_a_obj_.in ());
 
       ACE_DEBUG ((LM_DEBUG, "(%N,%l) Added flowendpoint named: %C\n", s1.in ()));
 
@@ -247,7 +246,7 @@ Client::init (int argc, ACE_TCHAR *argv[])
 
       if (this->fp_ != 0)
         {
-          ACE_DEBUG ((LM_DEBUG,"file opened successfully\n"));
+          ACE_DEBUG ((LM_DEBUG, "file opened successfully\n"));
         }
       else
         {
@@ -295,11 +294,14 @@ Client::run ()
       ACE_Time_Value elapsed {};
       timer.start ();
 
-
       CORBA::Object_var obj_b = this->orb_->string_to_object ("corbaname:rir:#Server_StreamEndPoint_b");
       AVStreams::StreamEndPoint_B_var sep_b = AVStreams::StreamEndPoint_B::_narrow (obj_b.in ());
 
-      CORBA::Boolean const result = this->streamctrl_.bind (sep_a_.in(), sep_b.in (), the_qos.inout (), flow_spec);
+      CORBA::Boolean const result =
+        this->streamctrl_.bind (this->sep_a_.in (),
+                                sep_b.in (),
+                                the_qos.inout (),
+                                flow_spec);
 
       timer.stop ();
       timer.elapsed_time (elapsed);

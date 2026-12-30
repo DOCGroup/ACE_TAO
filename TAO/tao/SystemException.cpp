@@ -374,9 +374,7 @@ CORBA::SystemException::_info () const
         default:
           {
             // 7 bits of some other errno.
-            ACE_OS::sprintf (unknown_errno,
-                             "low 7 bits of errno: %3u %s",
-                             minor_code, ACE_OS::strerror (minor_code));
+            ACE_OS::sprintf (unknown_errno, "low 7 bits of errno: %3u %s", minor_code, ACE_OS::strerror (minor_code));
 
             errno_indication = unknown_errno;
           }

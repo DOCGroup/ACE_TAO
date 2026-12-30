@@ -20,7 +20,7 @@ public:
 
   /// parses args.
   int
-  Demux_Stats::parse_args (int argc_, char * argv_ []);
+  Demux_Stats::parse_args (int argc_, char *argv_ []);
 
 private :
 

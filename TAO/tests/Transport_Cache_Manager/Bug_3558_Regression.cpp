@@ -51,7 +51,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 
      if (my_cache.current_size () != cache_maximum)
        {
-         ACE_ERROR ((LM_ERROR, "ERROR Incorrect cache size %d\n", my_cache.current_size ()));
+         ACE_ERROR ((LM_ERROR, "ERROR Incorrect cache size %B\n",
+                      my_cache.current_size ()));
          ++result;
        }
 

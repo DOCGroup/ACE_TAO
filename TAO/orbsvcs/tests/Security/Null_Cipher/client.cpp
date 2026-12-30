@@ -26,8 +26,7 @@ null_cipher_test (CORBA::ORB_ptr orb,
   // Create an object reference that uses plain IIOP (i.e. no
   // protection).
   CORBA::Object_var object =
-    obj->_set_policy_overrides (policy_list,
-                                CORBA::SET_OVERRIDE);
+    obj->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
 
   Foo_var server =
     Foo::_narrow (object.in ());
@@ -35,8 +34,7 @@ null_cipher_test (CORBA::ORB_ptr orb,
   if (CORBA::is_nil (server.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  "(%P|%t) ERROR: Object reference <%s> is "
-                  "nil.\n",
+                  ACE_TEXT ("(%P|%t) ERROR: Object reference <%s> is nil.\n"),
                   ior));
       throw CORBA::INTERNAL ();
     }
@@ -49,8 +47,7 @@ null_cipher_test (CORBA::ORB_ptr orb,
   catch (CORBA::NO_PERMISSION const &)
     {
       ACE_DEBUG ((LM_INFO,
-                  "(%P|%t) Received CORBA::NO_PERMISSION from "
-                  "server\n"));
+                  ACE_TEXT ("(%P|%t) Received CORBA::NO_PERMISSION from server\n")));
     }
 }
 
@@ -106,8 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "\n"
-              "Secure_Invocation test passed.\n"));
+              ACE_TEXT ("\nSecure_Invocation test passed.\n")));
 
   return 0;
 }

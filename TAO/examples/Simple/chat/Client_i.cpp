@@ -226,9 +226,9 @@ Client_i::read_ior (ACE_TCHAR const *filename)
 
   if (data == 0)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Unable to read ior (%p)\n"),
-                       ACE_TEXT ("read")),
-                      -1);
+                         ACE_TEXT ("Unable to read ior (%p)\n"),
+                         ACE_TEXT ("read")),
+                        -1);
 
   this->ior_ = data;
   ior_buffer.alloc ()->free (data);

@@ -925,9 +925,7 @@ TAO_Log_Constraint_Visitor::visit_in (
           if (bag.expr_type () == ETCL_COMPONENT)
             {
               CORBA::Any_ptr any_ptr = nullptr;
-              ACE_NEW_RETURN (any_ptr,
-                              CORBA::Any,
-                              -1);
+              ACE_NEW_RETURN (any_ptr, CORBA::Any, -1);
 
               CORBA::Any_var component = any_ptr;
               component->replace (bag);
@@ -1178,8 +1176,7 @@ TAO_Log_Constraint_Visitor::any_does_contain (
 }
 
 CORBA::Boolean
-TAO_Log_Constraint_Visitor::simple_type_match (int expr_type,
-                                               CORBA::TCKind tc_kind)
+TAO_Log_Constraint_Visitor::simple_type_match (int expr_type, CORBA::TCKind tc_kind)
 {
   switch (expr_type)
   {

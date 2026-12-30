@@ -373,9 +373,8 @@ DualEC_Supplier::run_weap_thread (void *arg)
 
       if (weap_iter.done ())
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "DualEC_Supplier::run_event_thread: "
-                             "there is no navigation data\n"), 0);
+          ACE_ERROR_RETURN ((LM_ERROR, "DualEC_Supplier::run_event_thread: there is no navigation data\n"),
+                            0);
         }
 
       CORBA::Any any;
@@ -1017,13 +1016,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (ACE_OS::last_error () == EPERM)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "%s: user is not superuser, "
-                      "so remain in time-sharing class\n", argv[0]));
+                        "%s: user is not superuser, "
+                        "so remain in time-sharing class\n", argv[0]));
         }
       else
         {
           ACE_ERROR ((LM_ERROR,
-                      "%s: ACE_OS::sched_params failed\n", argv[0]));
+                        "%s: ACE_OS::sched_params failed\n", argv[0]));
         }
     }
 

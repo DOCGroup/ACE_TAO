@@ -1,4 +1,5 @@
 #include "tao/CSD_Framework/CSD_Strategy_Repository.h"
+#include <string>
 #include "tao/debug.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -23,7 +24,7 @@ TAO_CSD_Strategy_Repository::init (int, ACE_TCHAR **)
 }
 
 CSD_Framework::Strategy_ptr
-TAO_CSD_Strategy_Repository::find (ACE_CString const &name)
+TAO_CSD_Strategy_Repository::find (std::string const &name)
 {
   if (this->strategy_list_head_ != nullptr)
     {
@@ -38,8 +39,7 @@ TAO_CSD_Strategy_Repository::find (ACE_CString const &name)
 }
 
 int
-TAO_CSD_Strategy_Repository::add_strategy (ACE_CString const &name,
-                                           CSD_Framework::Strategy_ptr strat)
+TAO_CSD_Strategy_Repository::add_strategy (std::string const &name, CSD_Framework::Strategy_ptr strat)
 {
   Strategy_Node *node {};
   ACE_NEW_RETURN (node, Strategy_Node (name, strat), -1);
@@ -57,7 +57,7 @@ TAO_CSD_Strategy_Repository::add_strategy (ACE_CString const &name,
   return 0;
 }
 
-TAO_CSD_Strategy_Repository::Strategy_Node::Strategy_Node (ACE_CString const &name,
+TAO_CSD_Strategy_Repository::Strategy_Node::Strategy_Node (std::string const &name,
                                            CSD_Framework::Strategy_ptr strat)
   : poa_name_ (name),
     strategy_(CSD_Framework::Strategy::_duplicate(strat))
@@ -80,7 +80,7 @@ TAO_CSD_Strategy_Repository::Strategy_Node::add_node(Strategy_Node *node)
 }
 
 TAO_CSD_Strategy_Repository::Strategy_Node *
-TAO_CSD_Strategy_Repository::Strategy_Node::find(ACE_CString const &name)
+TAO_CSD_Strategy_Repository::Strategy_Node::find(std::string const &name)
 {
   if (this->poa_name_ == name)
     return this;

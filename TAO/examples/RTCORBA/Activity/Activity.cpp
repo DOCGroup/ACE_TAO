@@ -127,7 +127,7 @@ Activity::activate_poa_list ()
 
   for (int i = 0; i < count; ++i)
     {
-      list[i]->activate (this->rt_orb_.in(), this->root_poa_.in ());
+      list[i]->activate (this->rt_orb_.in (), this->root_poa_.in ());
     }
 }
 

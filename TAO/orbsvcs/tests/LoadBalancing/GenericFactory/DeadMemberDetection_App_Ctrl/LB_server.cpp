@@ -27,7 +27,7 @@ LB_server::destroy ()
         this->lm_->delete_object (this->fcid_.in ());
       }
 
-      this->root_poa_->destroy (1, 1);
+      this->root_poa_->destroy (true, true);
 
       this->orb_->destroy ();
     }
@@ -136,9 +136,7 @@ LB_server::create_object_group ()
         PortableGroup::MEMB_APP_CTRL;
       property.val <<= msv;
 
-      this->object_group_ = this->lm_->create_object (repository_id,
-                                                      criteria,
-                                                      this->fcid_.out ());
+      this->object_group_ = this->lm_->create_object (repository_id, criteria, this->fcid_.out ());
 
       CORBA::String_var ior =
         this->orb_->object_to_string (this->object_group_.in ());
@@ -181,9 +179,7 @@ LB_server::register_servant (Basic *servant, char const *loc)
 
       location[0].id = CORBA::string_dup (loc);
 
-      this->lm_->add_member (this->object_group_.in (),
-                             location,
-                             basic.in ());
+      this->lm_->add_member (this->object_group_.in (), location, basic.in ());
     }
   catch (CORBA::Exception const &ex)
     {

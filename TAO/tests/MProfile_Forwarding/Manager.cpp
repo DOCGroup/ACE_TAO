@@ -232,7 +232,7 @@ Manager::make_iors_register ()
         ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
       if (!output_file)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s",
+                           ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                            ior_output_file),
                           1);
       ACE_OS::fprintf (output_file.get (), "%s", iorref1.in ());

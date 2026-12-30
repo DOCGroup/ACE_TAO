@@ -55,9 +55,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
       CORBA::String_var const str = orb->object_to_string (messenger_obj.in ());
 
-      std::ofstream iorFile (ACE_TEXT_ALWAYS_CHAR(ior_file));
-      iorFile << str.in () << std::endl;
-      iorFile.close ();
+      std::ofstream output_file (ACE_TEXT_ALWAYS_CHAR (ior_file));
+      output_file << str.in () << std::endl;
+      output_file.close ();
       std::cout << "IOR written to file Messenger.ior " << std::endl;
 
       orb->run ();

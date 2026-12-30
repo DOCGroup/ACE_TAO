@@ -44,10 +44,10 @@ public:
   Pdu();
 
   /// constructor with vbs and count
-  Pdu( Vb* pvbs, int const pvb_count);
+  Pdu(Vb *pvbs, int pvb_count);
 
   /// constructor with another Pdu instance
-  Pdu( Pdu const &pdu);
+  Pdu(Pdu const &pdu);
   ~Pdu();
 
   /// assignment to another Pdu object overloaded
@@ -187,7 +187,7 @@ private:
 class ASNMP_Export VbIter
 {
 public:
-  VbIter(Pdu& pdu);
+  VbIter(Pdu &pdu);
   VbIter &operator= (VbIter const &) = delete;
   VbIter (VbIter &&) = delete;
   VbIter &operator= (VbIter &&) = delete;

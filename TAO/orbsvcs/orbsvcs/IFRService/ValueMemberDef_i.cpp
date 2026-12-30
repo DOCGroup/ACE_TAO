@@ -62,9 +62,7 @@ TAO_ValueMemberDef_i::describe_i ()
   vm.access = static_cast<CORBA::Visibility> (val);
 
   CORBA::Contained::Description *retval {};
-  ACE_NEW_RETURN (retval,
-                  CORBA::Contained::Description,
-                  0);
+  ACE_NEW_RETURN (retval, CORBA::Contained::Description, 0);
 
   retval->kind = CORBA::dk_ValueMember;
   retval->value <<= vm;

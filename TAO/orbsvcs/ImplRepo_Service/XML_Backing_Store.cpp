@@ -226,7 +226,7 @@ XML_Backing_Store::load_file (ACE_TString const& filename,
     err = fstm->use_stream(open_file,
                            filename.c_str());
   else
-    err = fstm->open (filename.c_str());
+    err = fstm->open (filename.c_str ());
 
   if (debug > 9)
     {

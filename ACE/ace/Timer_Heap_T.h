@@ -104,10 +104,10 @@ public:
    * @param time_policy The time policy used by this timer queue.
    */
   ACE_Timer_Heap_T (size_t size,
-                    bool preallocated = false,
-                    FUNCTOR *upcall_functor = nullptr,
-                    ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist = nullptr,
-                    TIME_POLICY const &time_policy = TIME_POLICY());
+                             bool preallocated = false,
+                             FUNCTOR *upcall_functor = {},
+                             ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist = {},
+                             TIME_POLICY const &time_policy = TIME_POLICY());
 
   /**
    * Default constructor. @c upcall_functor is the instance of the

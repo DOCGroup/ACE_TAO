@@ -42,12 +42,18 @@ Grid_Client_i::parse_args (int argc,
         break;
       }
 
-  if (width_ == 0 )
-    width_ = Grid::DEFAULT_SIZE;
-  if (height_ == 0 )
-    height_ = Grid::DEFAULT_SIZE;
-  if (value_ == 0 )
-    value_ = Grid::DEFAULT_VALUE;
+  if (this->width_ == 0)
+  {
+    this->width_ = Grid::DEFAULT_SIZE;
+  }
+  if (this->height_ == 0)
+  {
+    this->height_ = Grid::DEFAULT_SIZE;
+  }
+  if (this->value_ == 0)
+  {
+    this->value_ = Grid::DEFAULT_VALUE;
+  }
   return 0;
 }
 
@@ -57,7 +63,7 @@ Grid_Client_i::run (char const *name,
                     ACE_TCHAR *argv[])
 {
   // Initialize the client.
-  if (client.init (name, argc, argv) == -1)
+  if (this->client.init (name, argc, argv) == -1)
   {
     return -1;
   }
@@ -69,8 +75,7 @@ Grid_Client_i::run (char const *name,
   try
     {
       // Make the Grid.
-
-      Grid_ptr const grid = client->make_grid (width_, height_);
+      Grid_ptr const grid = this->client->make_grid (this->width_, this->height_);
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Made the grid successfully\n"));

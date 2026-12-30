@@ -57,9 +57,9 @@ ACE_MEM_SAP::create_shm_malloc (ACE_TCHAR const *name,
   ACE_TRACE ("ACE_MEM_SAP::create_shm_malloc");
 
   if (this->shm_malloc_ != nullptr)
-    {
-      return -1;                  // already initialized.
-    }
+  {
+    return -1;                  // already initialized.
+  }
 
   ACE_NEW_RETURN (this->shm_malloc_,
                   MALLOC_TYPE (name,
@@ -86,11 +86,13 @@ ACE_MEM_SAP::close_shm_malloc ()
   int const retv = -1;
 
   if (this->shm_malloc_ != nullptr)
-    if (this->shm_malloc_->release (1) == 0)
-      {
-        ACE_Process_Mutex::unlink (this->shm_malloc_->memory_pool ().
-                                   mmap ().filename ());
-      }
+    {
+      if (this->shm_malloc_->release (1) == 0)
+        {
+          ACE_Process_Mutex::unlink (this->shm_malloc_->memory_pool ().
+                                     mmap ().filename ());
+        }
+    }
 
   delete this->shm_malloc_;
   this->shm_malloc_ = nullptr;

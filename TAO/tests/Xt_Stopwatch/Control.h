@@ -27,10 +27,10 @@ class Control
   virtual void manage ();
 
   /// Return the start widget
-  Widget& startwidget ();
+  Widget& startwidget () const;
 
   /// Return the stop widget..
-  Widget& stopwidget ();
+  Widget& stopwidget () const;
 
  private:
   /// A frame widget...

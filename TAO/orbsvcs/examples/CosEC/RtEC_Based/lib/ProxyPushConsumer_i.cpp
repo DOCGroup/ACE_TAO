@@ -57,10 +57,10 @@ TAO_CosEC_PushSupplierWrapper::disconnect_push_supplier ()
   this->supplier_->disconnect_push_supplier ();
 
   // Deactivate the supplier proxy
-  PortableServer::POA_var poa =
+  PortableServer::POA_var const poa =
     this->_default_POA ();
 
-  PortableServer::ObjectId_var id =
+  PortableServer::ObjectId_var const id =
     poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
@@ -69,7 +69,8 @@ TAO_CosEC_PushSupplierWrapper::disconnect_push_supplier ()
   // list.
 }
 
-TAO_CosEC_ProxyPushConsumer_i::TAO_CosEC_ProxyPushConsumer_i (RtecEventChannelAdmin::SupplierQOS const &qos,
+TAO_CosEC_ProxyPushConsumer_i::TAO_CosEC_ProxyPushConsumer_i
+  (RtecEventChannelAdmin::SupplierQOS const &qos,
    RtecEventChannelAdmin::ProxyPushConsumer_ptr proxypushconsumer)
   : qos_ (qos),
     proxypushconsumer_ (RtecEventChannelAdmin::ProxyPushConsumer::_duplicate (proxypushconsumer)),
@@ -156,8 +157,8 @@ TAO_CosEC_ProxyPushConsumer_i::connect_push_supplier (CosEventComm::PushSupplier
   this->wrapper_ = auto_wrapper.release ();
 }
 
-int
-TAO_CosEC_ProxyPushConsumer_i::connected ()
+bool
+TAO_CosEC_ProxyPushConsumer_i::connected () const
 {
   return this->wrapper_ == 0 ? 0 : 1;
 }

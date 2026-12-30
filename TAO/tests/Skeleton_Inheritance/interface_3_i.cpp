@@ -1,6 +1,6 @@
 #include "interface_3_i.h"
 
-interface_3_i::interface_3_i (CORBA::ORB_ptr orb)
+interface_3_i::interface_3_i (CORBA::ORB_ptr const orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }

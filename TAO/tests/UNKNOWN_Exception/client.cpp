@@ -59,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       test->normal_method ();
 
-      int unknown_exception_raised {};
+      bool unknown_exception_raised {};
 
       try
         {
@@ -67,7 +67,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       catch (CORBA::UNKNOWN const &)
         {
-          unknown_exception_raised = 1;
+          unknown_exception_raised = true;
 
           ACE_DEBUG ((LM_DEBUG,
                       "\nCORBA::UNKNOWN was thrown by the server during test::unknown_exception_in_method()\n"

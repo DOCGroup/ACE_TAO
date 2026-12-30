@@ -18,7 +18,7 @@ public:
   DeathHandler &operator= (DeathHandler const &) = delete;
   DeathHandler &operator= (DeathHandler &&) = delete;
 
-  int handle_exit (ACE_Process * process) override
+  int handle_exit (ACE_Process * const process) override
   {
     ACE_TRACE ("DeathHandler::handle_exit");
 

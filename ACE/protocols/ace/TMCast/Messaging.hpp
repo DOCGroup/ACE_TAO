@@ -15,8 +15,7 @@ namespace ACE_TMCast
   public:
     Message& operator= (Message const&) = delete;
     Message& operator= (Message&&) = delete;
-    virtual
-    ~Message () = default;
+    virtual ~Message () = default;
   };
 
   using MessagePtr = ACE_Strong_Bound_Ptr<Message, ACE_SYNCH_MUTEX>;

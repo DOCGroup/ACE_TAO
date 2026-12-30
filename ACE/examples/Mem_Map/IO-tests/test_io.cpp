@@ -44,7 +44,7 @@ print_usage_and_die ()
 // Clean up the output file on exit from a signal.
 
 extern "C" void
-cleanup (int = 0)
+cleanup (int)
 {
   if (remove_output)
     ACE_OS::unlink (output_filename);
@@ -163,8 +163,7 @@ run_tests (int iterations, FILE *input_fp, FILE *output_fp)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  program_name = ACE::basename (argv[0],
-                                ACE_DIRECTORY_SEPARATOR_CHAR);
+  program_name = ACE::basename (argv[0], ACE_DIRECTORY_SEPARATOR_CHAR);
   parse_args (argc, argv);
 
   ACE_Sig_Action sa ((ACE_SignalHandler) cleanup, SIGINT);
@@ -204,8 +203,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (ACE_OS::fclose (input_file.release ()) == -1
       || ACE_OS::fclose (output_file.release ()) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fclose")),
-                      -1);
-  cleanup ();
+                        -1);
+  cleanup (0);
   return 0;
 }
 #else

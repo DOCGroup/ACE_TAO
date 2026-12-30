@@ -167,10 +167,14 @@ TAO_LB_CPU_Load_Average_Monitor::loads ()
           load = loadavg[0] / num_processors;
         }
       else
-        throw CORBA::TRANSIENT ();  // Correct exception?
+        {
+          throw CORBA::TRANSIENT ();  // Correct exception?
+        }
     }
   else
+  {
     throw CORBA::TRANSIENT ();  // Correct exception?
+  }
 
 #elif defined (__NetBSD__) || defined (__APPLE__)
 

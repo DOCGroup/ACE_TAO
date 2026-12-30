@@ -35,7 +35,7 @@ Quoter_Server::parse_args ()
                            " [-d] <debug level>"
                            " [-n] <num of Quoter objects>"
                            "\n",
-                           argv_ [0]),
+                           this->argv_[0]),
                           1);
       }
 
@@ -108,7 +108,7 @@ Quoter_Server::init (int argc,
 
       // Get Object reference for first_foo_impl object.
       exception_message = "While quoter_Factor::_this";
-      Stock::Quoter_Factory_var quoter_Factory_var = quoter_Factory_i_ptr_->_this ();
+      Stock::Quoter_Factory_var quoter_Factory_var = this->quoter_Factory_i_ptr_->_this ();
 
       // Stringify the object reference and print it out.
       exception_message = "While object_to_string";
@@ -174,7 +174,7 @@ Quoter_Server::init_naming_service ()
       quoterFactoryContextName[0].id = CORBA::string_dup ("Quoter_Factory");
 
       exception_message = "While using factory _this";
-      Stock::Quoter_Factory_var quoter_factory_var = quoter_Factory_i_ptr_->_this ();
+      Stock::Quoter_Factory_var quoter_factory_var = this->quoter_Factory_i_ptr_->_this ();
 
       exception_message = "While binding factory";
       quoterNameContext->bind (quoterFactoryContextName,

@@ -29,53 +29,31 @@ class Foo_i : public virtual POA_Foo
 
     void op5 () override;
 
-    CORBA::Boolean op6 (
-        char const * user_name,
-        char *& message
-      ) override;
+    CORBA::Boolean op6 (char const *user_name, char *&message) override;
 
-    void test_unbounded_string_arg (
-        char const * message
-      ) override;
+    void test_unbounded_string_arg (char const *message) override;
 
-    void test_bounded_string_arg (
-        char const * message
-      ) override;
+    void test_bounded_string_arg (char const *message) override;
 
-    void test_fixed_array_arg (const ::Fixed_Array message) override;
+    void test_fixed_array_arg (::Fixed_Array const message) override;
 
-    void test_var_array_arg (const ::Var_Array messages) override;
+    void test_var_array_arg (::Var_Array const messages) override;
 
-    void test_bounded_var_size_arg (
-        const ::Bounded_Var_Size & message
-      ) override;
+    void test_bounded_var_size_arg (::Bounded_Var_Size const &message) override;
 
-    void test_unbounded_var_size_arg (
-        const ::Unbounded_Var_Size & message
-      ) override;
+    void test_unbounded_var_size_arg (::Unbounded_Var_Size const &message) override;
 
-    void test_fixed_size_arg (
-        const ::TimeOfDay & t
-      ) override;
+    void test_fixed_size_arg (::TimeOfDay const &t) override;
 
-    void test_fixed_size_arg_two_way (
-        const ::TimeOfDay & t
-      ) override;
+    void test_fixed_size_arg_two_way (::TimeOfDay const &t) override;
 
-    void test_special_basic_arg (
-        ::CORBA::Boolean value
-      ) override;
+    void test_special_basic_arg (::CORBA::Boolean value) override;
 
-    void test_objref_arg (
-        ::Callback_ptr cb
-      ) override;
+    void test_objref_arg (::Callback_ptr cb) override;
 
-    void callback_object (
-        ::Callback_ptr cb
-      ) override;
+    void callback_object (::Callback_ptr cb) override;
 
-    void test_callback (
-      ) override;
+    void test_callback () override;
 
     void done () override;
 

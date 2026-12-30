@@ -53,9 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
                            "K_%05d_%05d",
                            (int) ACE_OS::getpid (),
                            l);
-          ACE_OS::sprintf (val,
-                           "Val%05d",
-                           l);
+          ACE_OS::sprintf (val, "Val%05d", l);
           i = ns.bind (key,
                        val,
                        type);

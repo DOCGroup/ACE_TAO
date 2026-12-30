@@ -49,7 +49,7 @@ public:
 private:
   /// If set then both low priority and high priority suppliers
   /// generate the same events.
-  int same_events_;
+  bool same_events_ {};
 };
 
 #endif /* EC_INVERSION_H */

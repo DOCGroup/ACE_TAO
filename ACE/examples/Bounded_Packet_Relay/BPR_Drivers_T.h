@@ -78,31 +78,31 @@ public:
   virtual int init () = 0;
 
   /// Get count of packets to send in a transmission.
-  u_long packet_count ();
+  u_long packet_count () const;
 
   /// Set count of packets to send in a transmission.
   void packet_count (u_long pc);
 
   /// Get rate at which input packets are to arrive.
-  u_long arrival_period ();
+  u_long arrival_period () const;
 
   /// Set rate at which input packets are to arrive.
   void arrival_period (u_long ap);
 
   /// Get rate at which packets are to be relayed (usec).
-  u_long send_period ();
+  u_long send_period () const;
 
   /// Set rate at which packets are to be relayed (usec).
   void send_period (u_long sp);
 
   /// Get limit on the duration of the transmission (usec).
-  u_long duration_limit ();
+  u_long duration_limit () const;
 
   /// Set limit on the duration of the transmission (usec).
   void duration_limit (u_long dl);
 
   /// Get logging level.
-  int logging_level ();
+  int logging_level () const;
 
   /// Set logging level.
   void logging_level (int ll);

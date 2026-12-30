@@ -38,15 +38,15 @@ parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "\nusage:  %s\n"
-                           "-f forward to IOR\n"
-                           "-o output file for IOR\n"
-                           "\n",
-                           argv [0]),
-                          -1);
+                             "\nusage:  %s\n"
+                             "-f forward to IOR\n"
+                             "-o output file for IOR\n"
+                             "\n",
+                             argv [0]),
+                            -1);
       }
 
-  if (options.ior_output_file == 0)
+  if (options.ior_output_file == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "output IOR file not specified\n"),
@@ -94,14 +94,12 @@ setup_poa (PortableServer::POA_ptr root_poa)
 }
 
 ServantActivator *
-create_servant_manager (CORBA::ORB_ptr orb,
-                        PortableServer::POA_ptr child_poa, Server_Options const &options)
+create_servant_manager (CORBA::ORB_ptr orb, PortableServer::POA_ptr child_poa, Server_Options const &options)
 {
   CORBA::Object_var forward_to;
   if (options.forward_to_ior)
     {
-      forward_to =
-        orb->string_to_object (options.forward_to_ior);
+      forward_to = orb->string_to_object (options.forward_to_ior);
     }
 
   ServantActivator *activator {};
@@ -143,7 +141,9 @@ create_servant_manager (CORBA::ORB_ptr orb,
       ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
     if (!output_file)
       {
-        ACE_ERROR ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", options.ior_output_file));
+        ACE_ERROR ((LM_ERROR,
+                    "Cannot open output file for writing IOR: %s\n",
+                    options.ior_output_file));
       }
     else
       {
@@ -187,7 +187,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ServantActivator *manager =
         create_servant_manager (orb.in (),
-                                child_poa.in (), options);
+                                child_poa.in (),
+                                options);
 
       poa_manager->activate ();
 

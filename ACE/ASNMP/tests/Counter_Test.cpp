@@ -83,19 +83,19 @@ static void  TestCounter()
    ACE_ASSERT(c8 != nullptr);
    delete c8;
 
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c1(\"\") [%u]\n",
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c1(\"\") [%Lu]\n",
     static_cast<unsigned long> (c1)));
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c2(\"%u\") [%u]\n",
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c2(\"%Ld\") [%Lu]\n",
     l, static_cast<unsigned long> (c2)));
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c3(\"%u\") [%u]\n",
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c3(\"%Ld\") [%Lu]\n",
     nl, static_cast<unsigned long> (c3)));
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c4(\"%u\") [%u]\n",
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c4(\"%Lu\") [%Lu]\n",
     ul, static_cast<unsigned long> (c4)));
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c5(\"%u\") [%u]\n",
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c5(\"%d\") [%Lu]\n",
     i, static_cast<unsigned long> (c5)));
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c6(\"%u\") [%u]\n",
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c6(\"%d\") [%Lu]\n",
     ni, static_cast<unsigned long> (c6)));
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c7(\"%u\") [%u]\n",
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) c7(\"%u\") [%Lu]\n",
     ui, static_cast<unsigned long> (c7)));
 
   // assignent

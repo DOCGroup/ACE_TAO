@@ -79,8 +79,7 @@ TLS_Client::run_tests ()
 
   DsLogAdmin::BasicLog_var const basic_log = this->basic_log_factory_->create (logfullaction, max_size, logid);
 
-  ACE_DEBUG ((LM_DEBUG,
-              "Create returned logid = %d\n",logid));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Create returned logid = %u\n"), logid));
 
   // Create some fake log events.
   DsLogAdmin::Anys any_seq (LOG_EVENT_COUNT);
@@ -96,13 +95,13 @@ TLS_Client::run_tests ()
   basic_log->write_records (any_seq);
 
   ACE_DEBUG ((LM_DEBUG,
-              "Calling BasicLog::get_n_records...\n"));
+              ACE_TEXT ("Calling BasicLog::get_n_records...\n")));
   CORBA::ULongLong retval = basic_log->get_n_records ();
 
   ACE_DEBUG ((LM_DEBUG, "Number of records in Log = %d\n", retval));
 
   ACE_DEBUG ((LM_DEBUG,
-              "Calling BasicLog::get_current_size...\n"));
+              ACE_TEXT ("Calling BasicLog::get_current_size...\n")));
   retval = basic_log->get_current_size ();
 
   ACE_DEBUG ((LM_DEBUG, "Size of data in Log = %d\n", retval));
@@ -119,12 +118,12 @@ TLS_Client::run_tests ()
               rec_list[j].id, rec_list[j].time));
 
   ACE_DEBUG ((LM_DEBUG,
-              "Deleting records...\n"));
+              ACE_TEXT ("Deleting records...\n")));
 
   retval = basic_log->delete_records (QUERY_LANG, QUERY_2);
 
   ACE_DEBUG ((LM_DEBUG,
-              "Calling BasicLog::get_n_records...\n"));
+              ACE_TEXT ("Calling BasicLog::get_n_records...\n")));
   retval = basic_log->get_n_records ();
 
   ACE_DEBUG ((LM_DEBUG, "Number of records in Log after delete = %d\n",

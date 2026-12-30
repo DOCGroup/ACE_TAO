@@ -76,7 +76,7 @@ Load_Balancing_Service::init (int argc, ACE_TCHAR *argv[])
                       Object_Group_Factory_i (),
                       -1);
       PortableServer::ServantBase_var s = factory_servant;
-      ior = orb_manager_.activate (factory_servant);
+      ior = this->orb_manager_.activate (factory_servant);
 
       if (ior.in () == nullptr)
       {
@@ -84,8 +84,8 @@ Load_Balancing_Service::init (int argc, ACE_TCHAR *argv[])
       }
       else if (TAO_debug_level > 1)
         ACE_DEBUG ((LM_DEBUG,
-                    "Load_Balancer: Object Group Factory ior is %C\n",
-                    ior.in ()));
+                      "Load_Balancer: Object Group Factory ior is %C\n",
+                      ior.in ()));
     }
   catch (CORBA::Exception const &ex)
     {

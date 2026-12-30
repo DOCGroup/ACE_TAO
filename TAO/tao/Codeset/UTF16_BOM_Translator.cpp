@@ -71,7 +71,9 @@ TAO_UTF16_BOM_Translator::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
       if (len != 4 || !this->read_array (cdr,
                                          reinterpret_cast<char *> (buf),
                                          1, 1, 4)) // get BO & payload
-        return 0;
+        {
+          return false;
+        }
       // Check for byte order mark, if found, consume and honor it.
       if (buf[0] == ACE_UNICODE_BOM_CORRECT ||
           buf[0] == ACE_UNICODE_BOM_SWAPPED)
@@ -233,10 +235,10 @@ ACE_CDR::Boolean
 TAO_UTF16_BOM_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
                                               ACE_CDR::WChar *x,
                                               ACE_CDR::ULong &length,
-                                              int adjust_len)
+                                              bool adjust_len)
 {
-  int has_bom {};
-  int must_swap {};
+  bool has_bom {};
+  bool must_swap {};
   char* buf;
   static constexpr size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf) == 0)
@@ -246,12 +248,12 @@ TAO_UTF16_BOM_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
       if (*sb == ACE_UNICODE_BOM_CORRECT || *sb == ACE_UNICODE_BOM_SWAPPED)
         {
           must_swap = (*sb == ACE_UNICODE_BOM_SWAPPED);
-          has_bom = 1;
+          has_bom = true;
         }
       else
         {
 #if defined (ACE_LITTLE_ENDIAN)
-          must_swap = 1;
+          must_swap = true;
 #endif // ACE_LITTLE_ENDIAN
         }
 
@@ -305,10 +307,12 @@ TAO_UTF16_BOM_Translator::read_wchar_array (ACE_InputCDR & cdr,
       && static_cast<ACE_CDR::Short> (this->minor_version (cdr)) > 1)
     {
       for (size_t i {}; i < length; ++i)
-        if (!this->read_wchar (cdr, x[i]))
-          {
-            return 0;
-          }
+        {
+          if (!this->read_wchar (cdr, x[i]))
+            {
+              return false;
+            }
+        }
 
       return true;
     }
@@ -362,8 +366,7 @@ TAO_UTF16_BOM_Translator::write_wchar_i (ACE_OutputCDR &cdr,
           len = 1;
           if (cdr.byte_order ())
             {
-              ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x),
-                               reinterpret_cast<char *> (buffer));
+              ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x), reinterpret_cast<char *> (buffer));
             }
           else
           {

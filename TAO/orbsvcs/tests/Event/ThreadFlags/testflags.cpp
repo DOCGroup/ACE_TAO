@@ -52,7 +52,7 @@ struct ThreadFlagsTest
   // values are zero if the values were not as expected or non-zero if
   // they were as expected.  Return value is zero for success, or
   // the bitmask of the "How" version of the test that failed.
-  int runtest(ExpectedValues& results);
+  int runtest (ExpectedValues &results) const;
 
   char const *sym_;
   How assign_;
@@ -72,7 +72,7 @@ ThreadFlagsTest::ThreadFlagsTest (char const* sym,
 }
 
 int
-ThreadFlagsTest::runtest (ExpectedValues& results)
+ThreadFlagsTest::runtest (ExpectedValues &results) const
 {
   int r = 0;
   if (assign_ & INIT)
@@ -115,10 +115,14 @@ print_results (int how, ExpectedValues expected, ExpectedValues actuals)
     (how == ThreadFlagsTest::BOTH) ? "BOTH" :
     "unk?";
 
-  ACE_DEBUG ((LM_DEBUG, "  %s: expected {%x,%x,%x} got {%x,%x,%x}",
+  ACE_DEBUG ((LM_DEBUG, "  %C: expected {%Lx,%Lx,%Lx} got {%Lx,%Lx,%Lx}",
               op,
-              expected.flags, expected.scope, expected.sched,
-              actuals.flags, actuals.scope, actuals.sched));
+              static_cast<unsigned long> (expected.flags),
+              static_cast<unsigned long> (expected.scope),
+              static_cast<unsigned long> (expected.sched),
+              static_cast<unsigned long> (actuals.flags),
+              static_cast<unsigned long> (actuals.scope),
+              static_cast<unsigned long> (actuals.sched)));
 }
 
 int

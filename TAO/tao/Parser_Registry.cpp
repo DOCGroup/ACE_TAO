@@ -43,8 +43,8 @@ TAO_Parser_Registry::open (TAO_ORB_Core *orb_core)
   for (size_t i {}, index {}; i != this->size_; ++i)
     {
       this->parsers_[index] =
-        ACE_Dynamic_Service<TAO_IOR_Parser>::instance (orb_core->configuration (),
-                                                       names [i]);
+        ACE_Dynamic_Service<TAO_IOR_Parser>::instance (
+          orb_core->configuration (), names[i]);
 
       if (this->parsers_[index] == nullptr)
         {

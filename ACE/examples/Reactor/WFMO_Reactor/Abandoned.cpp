@@ -19,12 +19,9 @@ class Event_Handler : public ACE_Event_Handler
 public:
   Event_Handler &operator= (Event_Handler const &) = delete;
   Event_Handler &operator= (Event_Handler &&) = delete;
-  int handle_signal (int signum,
-                     siginfo_t * = nullptr,
-                     ucontext_t * = nullptr);
+  int handle_signal (int signum, siginfo_t * = {}, ucontext_t * = {});
 
-  int handle_timeout (ACE_Time_Value const &tv,
-                      void const *arg = nullptr);
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg = {});
 
   ACE_Auto_Event handle_;
   ACE_Process_Mutex *mutex_;

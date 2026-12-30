@@ -85,8 +85,8 @@ run_main (int, ACE_TCHAR *[])
     ret = -1;
 
     ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_Semaphore(%s) failed - lock %d lastError %d\n"),
-                semaphoreName, semaphoreLock, lastError));
+                ACE_TEXT ("ACE_Semaphore(%s) failed - lock %@ lastError %d\n"),
+                semaphoreName, reinterpret_cast<void *> (semaphoreLock), lastError));
   }
   else
   {

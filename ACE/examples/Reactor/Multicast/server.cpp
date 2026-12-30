@@ -90,12 +90,11 @@ Server_Events::Server_Events (u_short port,
 
   if (ACE_OS::hostname (this->hostname_,
                         MAXHOSTNAMELEN) == -1)
-    {
-      ACE_ERROR ((LM_ERROR,
-                  "%p\n",
-                  "hostname"));
-    }
-
+  {
+    ACE_ERROR ((LM_ERROR,
+                "%p\n",
+                "hostname"));
+  }
   else if (this->mcast_dgram_.join (this->mcast_addr_) == -1)
   {
     ACE_ERROR ((LM_ERROR,
@@ -178,7 +177,8 @@ Server_Events::handle_input (ACE_HANDLE)
         ACE_NTOHL (log_record_->sequence_number);
 
       for (char *message_end = this->message_ + std::strlen (this->message_) - 1;
-           std::strchr ("\r\n \t", *message_end) != nullptr;)
+           std::strchr ("\r\n \t", *message_end) != nullptr;
+           )
         {
           *message_end-- = '\0';
           if (message_end == this->message_)

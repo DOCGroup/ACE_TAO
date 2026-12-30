@@ -10,7 +10,7 @@ int runStatic(CORBA::ORB_ptr orb)
     {
       CORBA::Object_var const obj = orb->resolve_initial_references ("DynAnyFactory");
 
-        DynamicAny::DynAnyFactory_var const dfact = DynamicAny::DynAnyFactory::_narrow (obj.in ());
+      DynamicAny::DynAnyFactory_var const dfact = DynamicAny::DynAnyFactory::_narrow (obj.in ());
 
       if (CORBA::is_nil (dfact.in ()))
         {
@@ -21,11 +21,11 @@ int runStatic(CORBA::ORB_ptr orb)
 
       DynamicAny::DynAny_var const dany = dfact->create_dyn_any_from_type_code (DynAnyTest::_tc_EventData);
 
-        DynamicAny::DynUnion_var const dunion = DynamicAny::DynUnion::_narrow (dany.in ());
+      DynamicAny::DynUnion_var const dunion = DynamicAny::DynUnion::_narrow (dany.in ());
 
-        DynamicAny::DynAny_var const disc = dunion->get_discriminator ();
+      DynamicAny::DynAny_var const disc = dunion->get_discriminator ();
 
-        DynamicAny::DynEnum_var const denum = DynamicAny::DynEnum::_narrow (disc.in ());
+      DynamicAny::DynEnum_var const denum = DynamicAny::DynEnum::_narrow (disc.in ());
 
       if (CORBA::is_nil (denum.in ()))
         {
@@ -62,9 +62,7 @@ int runDynamic(CORBA::ORB_ptr orb)
 
         CORBA::TypeCode_var eventKindTc;
 
-        eventKindTc = orb->create_enum_tc("IDL:DynAnyTest/EventKind:1.0",
-                                          "EventKind",
-                                          eseq);
+        eventKindTc = orb->create_enum_tc("IDL:DynAnyTest/EventKind:1.0", "EventKind", eseq);
 
         // Create typecode for EventData. EventKind tc is used.
 
@@ -88,33 +86,30 @@ int runDynamic(CORBA::ORB_ptr orb)
         CORBA::TypeCode_var eventDataTc;
 
         eventDataTc = orb->create_union_tc("IDL:DynAnyTest/EventData:1.0",
-                                           "EventData",
-                                           eventKindTc.in (),
-                                           useq);
+                              "EventData",
+                              eventKindTc.in (),
+                              useq);
 
-        // Now create DynUnion
+      // Now create DynUnion
 
-        CORBA::Object_var const obj = orb->resolve_initial_references ("DynAnyFactory");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("DynAnyFactory");
 
-        DynamicAny::DynAnyFactory_var dfact =
-                    DynamicAny::DynAnyFactory::_narrow (obj.in ());
+      DynamicAny::DynAnyFactory_var const dfact = DynamicAny::DynAnyFactory::_narrow (obj.in ());
 
-        if (CORBA::is_nil (dfact.in ()))
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Nil dynamic any factory after narrow\n"),
-                              -1);
-          }
+      if (CORBA::is_nil (dfact.in ()))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Nil dynamic any factory after narrow\n"),
+                            -1);
+        }
 
-        DynamicAny::DynAny_var dany =
-                    dfact->create_dyn_any_from_type_code (eventDataTc.in ());
+      DynamicAny::DynAny_var const dany = dfact->create_dyn_any_from_type_code (eventDataTc.in ());
 
-        DynamicAny::DynUnion_var dunion =
-          DynamicAny::DynUnion::_narrow (dany.in ());
+      DynamicAny::DynUnion_var const dunion = DynamicAny::DynUnion::_narrow (dany.in ());
 
         DynamicAny::DynAny_var const disc = dunion->get_discriminator ();
 
-        DynamicAny::DynEnum_var const denum = DynamicAny::DynEnum::_narrow (disc.in ());
+      DynamicAny::DynEnum_var const denum = DynamicAny::DynEnum::_narrow (disc.in ());
 
       // This fails. The type of discriminator is ulong
       if (CORBA::is_nil (denum.in ()))

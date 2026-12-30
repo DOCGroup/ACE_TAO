@@ -32,7 +32,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (argc < 2)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Usage: %s <ior>\n",
+                      ACE_TEXT ("Usage: %s <ior>\n"),
                       argv[0]));
 
           return -1;
@@ -48,19 +48,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           // Object reference was not of an existing object
           ACE_DEBUG ((LM_ERROR,
-                      "The Object is non existent\n"));
+                      ACE_TEXT ("The Object is non existent\n")));
         }
       else
         {
           // The Object exists
           ACE_DEBUG ((LM_DEBUG,
-                      "The object exists!!!\n"));
+                      ACE_TEXT ("The object exists!!!\n")));
         }
     }
   catch (CORBA::SystemException const &)
     {
       ACE_DEBUG ((LM_ERROR,
-                  "CORBA System Exception Raised!\n"));
+                  ACE_TEXT ("CORBA System Exception Raised!\n")));
     }
 
   return 0;

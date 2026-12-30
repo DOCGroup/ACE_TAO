@@ -25,7 +25,7 @@ class Bottom_Impl : public virtual POA_Multiple::Bottom
 {
 public:
   // Ctor-Dtor
-  Bottom_Impl (CORBA::ORB_ptr orb);
+  Bottom_Impl (CORBA::ORB_ptr const orb);
   virtual ~Bottom_Impl ();
   Bottom_Impl (Bottom_Impl const &) = delete;
   Bottom_Impl (Bottom_Impl &&) = delete;
@@ -73,6 +73,6 @@ public:
 private:
   Multiple::Bottom_var delegate_;
 
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 #endif /* TAO_MULTIPLE_IMPL_H_ */

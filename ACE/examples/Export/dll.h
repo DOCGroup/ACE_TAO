@@ -28,7 +28,7 @@ class Test_Export test_class
 public:
   test_class &operator= (test_class const &) = delete;
   test_class &operator= (test_class &&) = delete;
-  int method ();
+  int method () const;
 };
 
 // ACE_Singleton and its relatives are special cases.  The problem is

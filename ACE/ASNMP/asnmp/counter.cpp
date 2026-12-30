@@ -84,7 +84,7 @@ Counter32 &Counter32::operator= (Counter32 const &uli)
 }
 
 /// Otherwise, behave like an unsigned long integer.
-Counter32::operator unsigned long()
+Counter32::operator unsigned long() const
 {
   return this->smival.value.uNumber;
 }

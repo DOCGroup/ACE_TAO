@@ -123,7 +123,7 @@ class CTestEventHandler : public ICustomEventHandler
             long const iParameter = ACE_Utils::truncate_cast<long> ((intptr_t)p_vParameter);
 
             ACE_DEBUG((LM_DEBUG,
-                       ACE_TEXT("%I(%t) Incrementing test event handler call count by %d.\n"),
+                       ACE_TEXT("%I(%t) Incrementing test event handler call count by %Ld.\n"),
                        iParameter));
 
             m_Mutex.acquire();

@@ -42,12 +42,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    CORBA::Object_var const object_temp = orb->string_to_object (ior);
+      CORBA::Object_var const object_temp = orb->string_to_object (ior);
 
-    SimpleMessenger::Messenger_var const messenger = SimpleMessenger::Messenger::_unchecked_narrow (object_temp.in ());
+      SimpleMessenger::Messenger_var const messenger =
+        SimpleMessenger::Messenger::_unchecked_narrow (object_temp.in ());
 
-    CORBA::PolicyList_var unused {};
-    messenger->_validate_connection (unused);
+      CORBA::PolicyList_var unused {};
+      messenger->_validate_connection (unused);
 
       messenger->send ();
 

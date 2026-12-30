@@ -43,7 +43,7 @@ Logging_Process::prepare (ACE_Process_Options &options)
 {
   if (options.pass_handle (logging_peer_.get_handle ()) == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "pass_handle"), -1);
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("pass_handle")), -1);
   }
   options.command_line ("%s", prog_name_);
   options.avoid_zombies (1);
@@ -90,7 +90,7 @@ Process_Per_Connection_Logging_Server::handle_connections ()
   logging_peer.close ();
   if (pid == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn()"), -1);
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn()")), -1);
   }
 
   // See if there are any child processes that have
@@ -148,10 +148,12 @@ Process_Per_Connection_Logging_Server::run_master (int argc, char *argv[])
   }
 
   for (;;)
+  {
     if (handle_connections () == -1)
     {
       return -1;
     }
+  }
 
   ACE_NOTREACHED (return 0;)
 }
@@ -164,7 +166,7 @@ Process_Per_Connection_Logging_Server::run_worker (int, char *argv[])
 #if defined (ACE_WIN32)
   intptr_t client_handle_i {};
 #  if defined (ACE_WIN64)
-  char const *fmt = "%I64x";
+  char const *const fmt = "%I64x";
 #  else
   char const *const fmt = "%x";
 #  endif /* ACE_WIN64 */
@@ -200,7 +202,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (server.run (argc, argv) == -1 && errno != EINTR)
   {
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "server.run()"), 1);
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("server.run()")), 1);
   }
 
   // Barrier synchronization.

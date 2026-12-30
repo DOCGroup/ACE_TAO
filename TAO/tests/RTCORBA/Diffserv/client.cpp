@@ -23,8 +23,8 @@ enum Priority_Level
 };
 
 void
-change_network_priority (int enable_network_priority,
-                         Priority_Level level,
+change_network_priority (bool const enable_network_priority,
+                         Priority_Level const level,
                          Test_var &server,
                          CORBA::ORB_ptr orb)
 {
@@ -89,8 +89,9 @@ change_network_priority (int enable_network_priority,
           // Change policy at OBJECT level
         case OBJECT:
           {
-            CORBA::Object_var object = server->_set_policy_overrides (policy_list,
-                                                                      CORBA::SET_OVERRIDE);
+            CORBA::Object_var object = server->_set_policy_overrides (
+              policy_list,
+              CORBA::SET_OVERRIDE);
 
             server = Test::_narrow (object.in ());
 
@@ -152,7 +153,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 }
 
 void
-toggle (int &i)
+toggle (bool &i)
 {
   if (i == 0)
     i = 1;
@@ -198,7 +199,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // own priority mapping.
       mapping_manager->mapping (cnpm);
 
-      int enable_network_priority = 1;
+      bool enable_network_priority = true;
 
       // Make several invocation,
       for (int i = 0; i < options.iterations; ++i)

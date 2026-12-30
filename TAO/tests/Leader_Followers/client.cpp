@@ -69,7 +69,7 @@ parse_args (int argc, ACE_TCHAR **argv)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
+                           ACE_TEXT ("usage:  %s ")
                            "-k IOR "
                            "-c number of client threads "
                            "-e number of event loop threads "
@@ -125,19 +125,19 @@ public:
 
           // Invoke the method.
           ACE_DEBUG ((LM_DEBUG,
-                      "Client: Invoking server from thread %t for time %d @ %T\n",
-                      work_from_this_thread));
+                      ACE_TEXT ("Client: Invoking server from thread %t for time %u @ %T\n"),
+                      static_cast<unsigned int> (work_from_this_thread)));
 
           CORBA::ULong const result = this->test_->method (work_from_this_thread);
 
           if (work_from_this_thread != result)
             {
               ACE_DEBUG ((LM_DEBUG,
-                          "Client: result is %d\n", result));
+                          ACE_TEXT ("Client: result is %u\n"), result));
               ACE_ASSERT (work_from_this_thread == result);
             }
 
-          ACE_DEBUG ((LM_DEBUG, "Client: client loop finished for thread %t @ %T\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client: client loop finished for thread %t @ %T\n")));
         }
       catch (CORBA::Exception const &ex)
         {
@@ -197,7 +197,7 @@ public:
 
           this->orb_->run (timeout);
 
-          ACE_DEBUG ((LM_DEBUG, "Client: Event loop finished for thread %t @ %T\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client: Event loop finished for thread %t @ %T\n")));
         }
       catch (CORBA::Exception const &ex)
         {
@@ -245,7 +245,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (client_task.activate (THR_NEW_LWP | THR_JOINABLE,
                                 number_of_client_threads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot activate client threads\n"),
+                           ACE_TEXT ("Cannot activate client threads\n")),
                           -1);
 
       // Make sure to give the client threads enough time to become
@@ -257,13 +257,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (event_loop_task.activate (THR_NEW_LWP | THR_JOINABLE,
                                     number_of_event_loop_threads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot activate event_loop threads\n"),
+                           ACE_TEXT ("Cannot activate event_loop threads\n")),
                           -1);
 
       event_loop_task.thr_mgr ()->wait ();
       client_task.thr_mgr ()->wait ();
 
-      ACE_DEBUG ((LM_DEBUG, "Client: All threads finished @ %T\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client: All threads finished @ %T\n")));
 
       // Shutdown server.
       if (shutdown_server)

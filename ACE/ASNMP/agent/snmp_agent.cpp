@@ -22,8 +22,7 @@ snmp_agent::~snmp_agent ()
   delete agent_;
 }
 
-
-int snmp_agent::valid() const
+bool snmp_agent::valid () const
 {
   ACE_TRACE ("snmp_agent::valid");
   return (agent_ != 0);

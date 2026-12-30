@@ -12,6 +12,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'o':
@@ -27,6 +28,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv[0]),
                           -1);
       }
+  }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -42,7 +44,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     CORBA::Object_var obj =
-      orb->resolve_initial_references( "RootPOA" );
+      orb->resolve_initial_references("RootPOA");
 
     PortableServer::POA_var poa =
       PortableServer::POA::_narrow( obj.in() );
@@ -58,20 +60,20 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       SSLIOP::Current::_narrow (obj.in ());
 
     PortableServer::Servant_var<Messenger_i> messenger_servant
-      = new Messenger_i(orb.in(), ssliop_current.in());
+      = new Messenger_i(orb.in (), ssliop_current.in ());
 
-    PortableServer::ObjectId_var oid =
-      poa->activate_object( messenger_servant.in() );
+    PortableServer::ObjectId_var const oid =
+      poa->activate_object(messenger_servant.in ());
 
-    CORBA::Object_var messenger_obj = poa->id_to_reference( oid.in() );
+    CORBA::Object_var const messenger_object = poa->id_to_reference(oid.in ());
 
-    CORBA::String_var str = orb->object_to_string( messenger_obj.in() );
+    CORBA::String_var str = orb->object_to_string(messenger_object.in ());
 
-    std::ofstream iorFile( ACE_TEXT_ALWAYS_CHAR(ior_output_file) );
+    std::ofstream ior_file(ACE_TEXT_ALWAYS_CHAR (ior_output_file));
 
-    iorFile << str.in() << std::endl;
+    ior_file << str.in() << std::endl;
 
-    iorFile.close();
+    ior_file.close();
 
     std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR (ior_output_file) << std::endl;
 

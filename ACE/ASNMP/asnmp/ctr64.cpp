@@ -153,7 +153,7 @@ Counter64 &Counter64::operator= (Counter64 const &rhs)
 }
 
 /// Otherwise, behave like an unsigned long integer.
-Counter64::operator ACE_UINT64()
+Counter64::operator ACE_UINT64() const
 {
   ACE_UINT64 val = smival.value.hNumber.hipart;
   val = val << 32; // shift right 4 bytes

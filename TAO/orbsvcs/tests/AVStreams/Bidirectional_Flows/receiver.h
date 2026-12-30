@@ -82,7 +82,7 @@ class Receiver
 {
 public:
   Receiver ();
-  ~Receiver ();
+  ~Receiver () = default;
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;
   Receiver (Receiver &&) = delete;
@@ -96,9 +96,9 @@ public:
   void protocol_object (TAO_AV_Protocol_Object *protocol_object);
 
   /// Get the protocol object corresponding to the selected transport protocol.
-  TAO_AV_Protocol_Object *protocol_object ();
+  TAO_AV_Protocol_Object *protocol_object () const;
 
-  FILE *input_file ();
+  FILE *input_file () const;
 
 protected:
   /// The Naming Service Client.

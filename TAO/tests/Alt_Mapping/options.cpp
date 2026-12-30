@@ -36,7 +36,7 @@ Options::parse_args (int argc, ACE_TCHAR **argv)
       {
       case 'd':  // debug flag
         ++TAO_debug_level;
-        this->debug_ = 1;
+        this->debug_ = true;
         break;
 
       case 'x':
@@ -102,7 +102,7 @@ Options::parse_args (int argc, ACE_TCHAR **argv)
 
 // Get the factory IOR from the file created by the server.
 int
-Options::read_ior (ACE_TCHAR *filename)
+Options::read_ior (ACE_TCHAR const* filename)
 {
   // Open the file for reading.
   ACE_HANDLE f_handle = ACE_OS::open (filename, 0);
@@ -119,8 +119,8 @@ Options::read_ior (ACE_TCHAR *filename)
 
   if (this->ior_.in () == 0)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to allocate memory to read ior: %p\n"),
-                      -1);
+                         "Unable to allocate memory to read ior: %m\n"),
+                        -1);
   return 0;
 }
 
@@ -131,19 +131,19 @@ Options::param_test_ior () const
 }
 
 Options::TEST_TYPE
-Options::test_type ()
+Options::test_type () const
 {
   return this->test_type_;
 }
 
 Options::INVOKE_TYPE
-Options::invoke_type ()
+Options::invoke_type () const
 {
   return this->invoke_type_;
 }
 
 CORBA::ULong
-Options::loop_count ()
+Options::loop_count () const
 {
   return this->loop_count_;
 }

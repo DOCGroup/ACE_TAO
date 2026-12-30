@@ -18,7 +18,7 @@ TAO_HTTP_Handler::TAO_HTTP_Handler () :
 }
 
 TAO_HTTP_Handler::TAO_HTTP_Handler (ACE_Message_Block * mb,
-                            ACE_TCHAR *filename) :
+                            ACE_TCHAR const *filename) :
   mb_ (mb),
   filename_ (ACE_OS::strdup (filename)),
   bytecount_ (0)
@@ -76,12 +76,10 @@ TAO_HTTP_Handler::byte_count () const
 // Reader **************************************************
 
 TAO_HTTP_Reader::TAO_HTTP_Reader (ACE_Message_Block * mb,
-                                  ACE_TCHAR *filename,
+                                  ACE_TCHAR const *filename,
                                   char const *request_prefix,
                                   char const *request_suffix) :
-  TAO_HTTP_Handler (mb, filename),
-  request_prefix_ (request_prefix),
-  request_suffix_ (request_suffix)
+  TAO_HTTP_Handler (mb, filename), request_prefix_ (request_prefix), request_suffix_ (request_suffix)
 {
 }
 

@@ -133,18 +133,18 @@ public:
 
   int svc () override
   {
-  if (!CORBA::is_nil (orb_.in ()))
-    {
-      if (time_ == 0)
-        {
-          this->orb_->run ();
-        }
-      else
-        {
-          ACE_Time_Value tv (time_);
-          this->orb_->run (tv);
-        }
-    }
+    if (!CORBA::is_nil (orb_.in ()))
+      {
+        if (this->time_ == 0)
+          {
+            this->orb_->run ();
+          }
+        else
+          {
+            ACE_Time_Value tv (this->time_);
+            this->orb_->run (tv);
+          }
+      }
 
     return 0;
   }
@@ -157,7 +157,7 @@ private:
 int
 TAO_FT_Naming_Service::run ()
 {
-  ORB_Runner runner (this->orb_.in(), time_);
+  ORB_Runner runner (this->orb_.in (), this->time_);
   if (this->num_threads_ == 1)
     {
       return runner.svc ();
@@ -181,7 +181,7 @@ TAO_FT_Naming_Service::run ()
 void
 TAO_FT_Naming_Service::shutdown ()
 {
-  if (!CORBA::is_nil (orb_.in ()))
+  if (!CORBA::is_nil (this->orb_.in ()))
     {
       this->orb_->shutdown (false);
     }
@@ -195,7 +195,7 @@ TAO_FT_Naming_Service::fini ()
   try
   {
     // destroy implies shutdown
-    if (!CORBA::is_nil (orb_.in ()))
+    if (!CORBA::is_nil (this->orb_.in ()))
       {
         this->orb_->destroy ();
       }
@@ -207,5 +207,3 @@ TAO_FT_Naming_Service::fini ()
   }
   return 0;
 }
-
-TAO_FT_Naming_Service::~TAO_FT_Naming_Service () = default;

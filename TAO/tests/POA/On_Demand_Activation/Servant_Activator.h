@@ -15,7 +15,7 @@ class ServantActivator :
   public virtual ::CORBA::LocalObject
 {
 public:
-  ServantActivator (CORBA::ORB_ptr orb);
+  explicit ServantActivator (CORBA::ORB_ptr orb);
   ServantActivator (ServantActivator const &) = delete;
   ServantActivator &operator= (ServantActivator const &) = delete;
   ServantActivator (ServantActivator &&) = delete;

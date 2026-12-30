@@ -68,9 +68,11 @@ ACE_Pagefile_Memory_Pool::ACE_Pagefile_Memory_Pool (ACE_TCHAR const *backing_sto
   int const update_backing_store_name = backing_store_name == 0 ? 0 : 1;
 
   if (backing_store_name == 0)
-    // Only create a new unique filename for the backing store file if
-    // the user didn't supply one...
-    backing_store_name = ACE_DEFAULT_PAGEFILE_POOL_NAME;
+    {
+      // Only create a new unique filename for the backing store file if
+      // the user didn't supply one...
+      backing_store_name = ACE_DEFAULT_PAGEFILE_POOL_NAME;
+    }
 
   ACE_OS::strsncpy (this->backing_store_name_, backing_store_name, (std::size (this->backing_store_name_)));
 
@@ -137,9 +139,11 @@ ACE_Pagefile_Memory_Pool::init_acquire (size_t nbytes,
     }
 
   if (first_time != 0)
-    // We created the shared memory. So we have to allocate the
-    // requested memory.
-    return this->acquire (nbytes, rounded_bytes);
+    {
+      // We created the shared memory. So we have to allocate the
+      // requested memory.
+      return this->acquire (nbytes, rounded_bytes);
+    }
   else
     // We just mapped the memory and return the base address
     return (void *)(static_cast<char *> (this->local_cb_.mapped_base_)
@@ -174,7 +178,7 @@ ACE_Pagefile_Memory_Pool::remap (void *addr)
   if (this->shared_cb_ == 0
       || addr < this->local_cb_.mapped_base_
       || addr >= static_cast<void *> (static_cast<char *> (this->local_cb_.mapped_base_)
-                          + this->shared_cb_->sh_.mapped_size_))
+                                      + this->shared_cb_->sh_.mapped_size_))
     {
       return -1;
     }
@@ -355,10 +359,7 @@ ACE_Pagefile_Memory_Pool::map (int &first_time,
       map_addr = (void *)(reinterpret_cast<char *> (this->shared_cb_) +
                           this->local_cb_.sh_.mapped_size_);
 
-      if (::VirtualAlloc (map_addr,
-                          map_size,
-                          MEM_COMMIT,
-                          PAGE_READWRITE) == 0)
+      if (::VirtualAlloc (map_addr, map_size, MEM_COMMIT, PAGE_READWRITE) == 0)
         {
           return -1;
         }

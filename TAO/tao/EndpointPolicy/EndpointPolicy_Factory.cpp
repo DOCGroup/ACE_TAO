@@ -33,8 +33,7 @@ TAO_EndpointPolicy_Factory::create_policy (
         throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
       }
 
-      TAO_Acceptor_Registry & registry =
-        this->orb_core_->lane_resources ().acceptor_registry ();
+      TAO_Acceptor_Registry & registry = this->orb_core_->lane_resources ().acceptor_registry ();
 
       TAO_Acceptor ** const acceptors_begin = registry.begin ();
       TAO_Acceptor ** const acceptors_end = registry.end ();

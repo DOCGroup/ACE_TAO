@@ -234,8 +234,8 @@ TAO::SSLIOP::CredentialsAcquirer::make_X509 (::SSLIOP::File const &certificate)
         {
           if (TAO_debug_level > 0)
             ORBSVCS_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) SSLIOP::CredentialsAcquirer::make_X509 - %p\n"),
-                        ACE_TEXT ("fopen")));
+                      ACE_TEXT ("(%P|%t) SSLIOP::CredentialsAcquirer::make_X509 - %p\n"),
+                      ACE_TEXT ("fopen")));
 
           return nullptr;
         }
@@ -254,8 +254,8 @@ TAO::SSLIOP::CredentialsAcquirer::make_X509 (::SSLIOP::File const &certificate)
         {
           if (TAO_debug_level > 0)
             ORBSVCS_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) SSLIOP::CredentialsAcquirer::make_X509 - %p\n"),
-                        ACE_TEXT ("fopen")));
+                      ACE_TEXT ("(%P|%t) SSLIOP::CredentialsAcquirer::make_X509 - %p\n"),
+                      ACE_TEXT ("fopen")));
 
           return nullptr;
         }
@@ -309,9 +309,9 @@ TAO::SSLIOP::CredentialsAcquirer::make_EVP_PKEY (::SSLIOP::File const &key)
         {
           if (TAO_debug_level > 0)
             ORBSVCS_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) SSLIOP::CredentialsAcquirer::make_EVP_PKEY ")
-                        ACE_TEXT ("- %p\n"),
-                        ACE_TEXT ("fopen")));
+                      ACE_TEXT ("(%P|%t) SSLIOP::CredentialsAcquirer::make_EVP_PKEY ")
+                      ACE_TEXT ("- %p\n"),
+                      ACE_TEXT ("fopen")));
 
           return nullptr;
         }
@@ -330,9 +330,9 @@ TAO::SSLIOP::CredentialsAcquirer::make_EVP_PKEY (::SSLIOP::File const &key)
         {
           if (TAO_debug_level > 0)
             ORBSVCS_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) SSLIOP::CredentialsAcquirer::make_EVP_PKEY ")
-                        ACE_TEXT ("- %p\n"),
-                        ACE_TEXT ("fopen")));
+                      ACE_TEXT ("(%P|%t) SSLIOP::CredentialsAcquirer::make_EVP_PKEY ")
+                      ACE_TEXT ("- %p\n"),
+                      ACE_TEXT ("fopen")));
 
           return nullptr;
         }

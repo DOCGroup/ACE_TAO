@@ -127,7 +127,7 @@ dump_ior (char const *base,
           char const *iogr)
 {
   char filename[1000];
-  ACE_OS::sprintf(filename, "%s_%lu.%s", base, version, ext );
+  ACE_OS::sprintf(filename, "%s_%lu.%s", base, version, ext);
 
   FILE * iorfile = ACE_OS::fopen(filename, "w");
   ACE_OS::fwrite (iogr, 1, std::strlen (iogr), iorfile);
@@ -192,7 +192,7 @@ TAO::PG_Object_Group::add_member_to_iogr (CORBA::Object_ptr member)
       cleaned =
         this->manipulator_.remove_profiles (cleaned.in (),
                                             this->reference_.in ());
-      this->empty_ = 0;
+      this->empty_ = false;
     }
 
   // create a list of references to be merged
@@ -420,7 +420,7 @@ TAO::PG_Object_Group::remove_member (
         }
       else
         {
-          empty_ = 1;
+          empty_ = true;
         }
 
       delete info;
@@ -747,7 +747,7 @@ TAO::PG_Object_Group::create_member (
                 {
                   this->distribute_iogr ();
                 }
-              created = 1;
+              created = true;
             }
         }
       if (! created)
@@ -886,7 +886,7 @@ TAO::PG_Object_Group::minimum_populate ()
     }
 }
 
-int
+bool
 TAO::PG_Object_Group::has_member_at (PortableGroup::Location const & location)
 {
   return (0 == this->members_.find (location));
@@ -907,10 +907,15 @@ TAO::PG_Object_Group::set_name (char const * group_name)
   group_name_ = CORBA::string_dup (group_name);
 }
 
-char const *
+std::optional<std::string>
 TAO::PG_Object_Group::get_name ()
 {
-  return group_name_;
+  if (this->group_name_ == nullptr)
+    {
+      return std::nullopt;
+    }
+
+  return std::string (this->group_name_);
 }
 
 void

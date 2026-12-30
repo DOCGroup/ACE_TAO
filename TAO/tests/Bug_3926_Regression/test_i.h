@@ -22,8 +22,7 @@
 class test_i : public virtual POA_hello::GoodDay
 {
 public:
-  test_i (CORBA::Short num,
-          CORBA::ORB_ptr orb);
+  test_i (CORBA::Short const num, CORBA::ORB_ptr const orb);
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;

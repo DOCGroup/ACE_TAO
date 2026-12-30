@@ -24,7 +24,7 @@ namespace FTRTEC {
   int
   Fault_Detector_Loader::init (int argc, ACE_TCHAR* argv[])
   {
-    static int initialized {};
+    static bool initialized {};
 
     // Only allow initialization once.
     if (initialized)
@@ -32,7 +32,7 @@ namespace FTRTEC {
       return 0;
     }
 
-    initialized = 1;
+    initialized = true;
 
     Fault_Detector* detector {};
 

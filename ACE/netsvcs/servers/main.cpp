@@ -26,7 +26,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // up to before this call - if the user specified -b (be a daemon),
   // all handles will be closed, including the Reactor's pipe.
 
-  if (ACE_Service_Config::open (argc, argv, ACE_DEFAULT_LOGGER_KEY, 1, 0, 1) == -1)
+  if (ACE_Service_Config::open (argc, argv, ACE_DEFAULT_LOGGER_KEY, true, false, true) == -1)
     {
       if (errno != ENOENT)
         {

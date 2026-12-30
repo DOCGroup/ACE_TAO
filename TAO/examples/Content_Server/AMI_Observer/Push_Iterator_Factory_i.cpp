@@ -134,8 +134,7 @@ Push_Iterator_Factory_i::content_type (char const *filename,
   else if (ACE_OS::strcasecmp (extension,
                                "ps") == 0)
     {
-      metadata.content_type =
-        CORBA::string_dup ("application/postscript");
+      metadata.content_type = CORBA::string_dup ("application/postscript");
     }
   else if (ACE_OS::strcasecmp (extension,
                                "pdf") == 0)

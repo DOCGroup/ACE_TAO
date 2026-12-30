@@ -46,6 +46,7 @@ class ClientService : public ACE_Event_Handler
 public:
   ClientService &operator= (ClientService const &) = delete;
   ClientService &operator= (ClientService &&) = delete;
+
   ACE_SOCK_Stream &peer () { return this->sock_; }
 
   //FUZZ: disable check_for_lack_ACE_OS

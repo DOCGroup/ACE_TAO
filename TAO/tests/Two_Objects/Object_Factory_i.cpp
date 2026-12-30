@@ -4,7 +4,7 @@
 #include "Object_Factory_i.h"
 #include "ace/Synch.h"
 
-Object_Factory_i::Object_Factory_i (CORBA::ORB_ptr orb, CORBA::ULong len)
+Object_Factory_i::Object_Factory_i (CORBA::ORB_ptr const orb, CORBA::ULong const len)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     length_ (len)
 {

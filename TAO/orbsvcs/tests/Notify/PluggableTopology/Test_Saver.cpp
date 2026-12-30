@@ -12,8 +12,7 @@ Test_Saver::begin_object (CORBA::Long id, ACE_CString const& type, TAO_Notify::N
                    "  id=%d changed=\"%d\"", type.c_str(), id, changed);
   for (size_t idx {}; idx < attrs.size(); idx++)
   {
-    ACE_OS::fprintf (stdout, " %s=\"%s\"", attrs[idx].name.c_str(),
-                     attrs[idx].value.c_str());
+    ACE_OS::fprintf (stdout, " %s=\"%s\"", attrs[idx].name.c_str (), attrs[idx].value.c_str ());
   }
   ACE_OS::fprintf (stdout, "\n");
   return true;

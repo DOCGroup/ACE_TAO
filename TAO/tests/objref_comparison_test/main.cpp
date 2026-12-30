@@ -25,6 +25,7 @@ class Foo_Impl : public virtual POA_foo
 public:
   Foo_Impl &operator= (Foo_Impl const &) = delete;
   Foo_Impl &operator= (Foo_Impl &&) = delete;
+
   CORBA::Boolean match_references () override;
 
   CORBA::String_var ior_from_main_ {};
@@ -37,7 +38,7 @@ Foo_Impl::match_references ()
 {
   CORBA::Object_var const o = _this ();
   CORBA::ORB_var const orb = o->_get_orb ();
-  CORBA::String_var const ior_from_upcall = orb->object_to_string (o.in());
+  CORBA::String_var const ior_from_upcall = orb->object_to_string (o.in ());
 
   CORBA::Boolean r1 = equal_func (this->ior_from_main_.in(), ior_from_upcall.in());
 
@@ -47,7 +48,7 @@ Foo_Impl::match_references ()
 class Server_Task : public ACE_Task_Base
 {
 public:
-  Server_Task (CORBA::ORB_ptr orb)
+  explicit Server_Task (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }

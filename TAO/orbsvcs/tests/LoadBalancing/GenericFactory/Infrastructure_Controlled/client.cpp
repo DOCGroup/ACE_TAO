@@ -51,7 +51,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (simple.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Simple reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Simple reference <%s>\n"),
                              ior),
                             1);
         }

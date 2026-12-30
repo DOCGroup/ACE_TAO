@@ -138,8 +138,8 @@ TAO_CosEC_ProxyPushSupplier_i::connect_push_consumer (CosEventComm::PushConsumer
   this->wrapper_ = auto_wrapper.release ();
 }
 
-int
-TAO_CosEC_ProxyPushSupplier_i::connected ()
+bool
+TAO_CosEC_ProxyPushSupplier_i::connected () const
 {
   return this->wrapper_ == 0 ? 0 : 1;
 }

@@ -72,7 +72,9 @@ TAO_CORBALOC_Parser::parse_string_rir_helper (char const *ior, CORBA::ORB_ptr or
   char const *objkey = ior + rir_token_len;
   if (*objkey == '/') // there is an explicit object key, which may
                       // validly be null.
-    ++objkey;
+    {
+      ++objkey;
+    }
 
   CORBA::Object_var rir_obj =
     orb->resolve_initial_references (*objkey == '\0' ? "NameService" : objkey);
@@ -159,9 +161,9 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
         if (TAO_debug_level)
           {
             TAOLIB_ERROR ((LM_ERROR,
-                        ACE_TEXT("TAO (%P|%t) - TAO_CORBALOC_Parser::parse_string ")
-                        ACE_TEXT("could not parse from %C\n"),
-                        ior));
+                             ACE_TEXT("TAO (%P|%t) - TAO_CORBALOC_Parser::parse_string ")
+                             ACE_TEXT("could not parse from %C\n"),
+                             ior));
           }
         throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 10, CORBA::COMPLETED_NO);
       }
@@ -191,9 +193,9 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
     if (TAO_debug_level)
       {
         TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT("TAO (%P|%t) - TAO_CORBALOC_Parser::parse_string ")
-                    ACE_TEXT("could not parse from <%C>\n"),
-                    ior));
+                         ACE_TEXT("TAO (%P|%t) - TAO_CORBALOC_Parser::parse_string ")
+                         ACE_TEXT("could not parse from <%C>\n"),
+                         ior));
       }
     throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 10, CORBA::COMPLETED_NO);
   } // end of while
@@ -225,9 +227,9 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
           if (TAO_debug_level)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT("TAO (%P|%t) - TAO_CORBALOC_Parser::parse_string ")
-                          ACE_TEXT("mprofile.give_profile failed for i = %d\n"),
-                          i));
+                             ACE_TEXT("TAO (%P|%t) - TAO_CORBALOC_Parser::parse_string ")
+                             ACE_TEXT("mprofile.give_profile failed for i = %B\n"),
+                             i));
             }
           throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 10, CORBA::COMPLETED_NO);
         }
@@ -248,7 +250,7 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
   if (ior[0] != ':' && std::strncmp (ior, iiop_token, iiop_token_len) != 0)
     {
       canonical_endpoint.set (separator+1,
-                              prot_addr_len - (separator - ior) - 1,1);
+                              prot_addr_len - (separator - ior) - 1,true);
       return;
     }
 
@@ -258,7 +260,7 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
   separator = std::strchr (addr_base,'@');
   if (separator != nullptr && separator < addr_tail)
     {
-      canonical_endpoint.set (addr_base,(separator - addr_base)+1,1);
+      canonical_endpoint.set (addr_base,(separator - addr_base)+1,true);
       addr_base = separator + 1;
     }
   else
@@ -314,7 +316,7 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
       // we must default port #
       if (addr_base < addr_tail)
         {
-          raw_host.set (addr_base, (addr_tail - addr_base),1);
+          raw_host.set (addr_base, (addr_tail - addr_base), true);
         }
       raw_port.set (":2809");
     }

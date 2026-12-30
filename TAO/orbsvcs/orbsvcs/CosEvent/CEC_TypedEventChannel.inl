@@ -133,19 +133,19 @@ TAO_CEC_TypedEventChannel::destroy_supplier_lock (ACE_Lock* x)
   this->factory_->destroy_supplier_lock (x);
 }
 
-ACE_INLINE int
+ACE_INLINE bool
 TAO_CEC_TypedEventChannel::consumer_reconnect () const
 {
   return this->consumer_reconnect_;
 }
 
-ACE_INLINE int
+ACE_INLINE bool
 TAO_CEC_TypedEventChannel::supplier_reconnect () const
 {
   return this->supplier_reconnect_;
 }
 
-ACE_INLINE int
+ACE_INLINE bool
 TAO_CEC_TypedEventChannel::disconnect_callbacks () const
 {
   return this->disconnect_callbacks_;

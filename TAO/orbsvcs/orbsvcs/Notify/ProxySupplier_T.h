@@ -56,8 +56,7 @@ protected:
   CORBA::Boolean is_suspended_ {};
 
   // = Interface methods
-  virtual CosNotifyChannelAdmin::ConsumerAdmin_ptr MyAdmin (
-  );
+  virtual CosNotifyChannelAdmin::ConsumerAdmin_ptr MyAdmin ();
 
   virtual void suspend_connection ();
 
@@ -73,10 +72,8 @@ protected:
 
   virtual CosNotification::EventTypeSeq *obtain_offered_types (CosNotifyChannelAdmin::ObtainInfoMode mode);
 
-  virtual void subscription_change (
-    CosNotification::EventTypeSeq const & added,
-    CosNotification::EventTypeSeq const & removed
-  );
+  virtual void subscription_change (CosNotification::EventTypeSeq const &added,
+                                    CosNotification::EventTypeSeq const &removed);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

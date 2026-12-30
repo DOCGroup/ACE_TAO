@@ -79,7 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      ACE_DEBUG(( LM_DEBUG, "ior file = %s\t#threads = %d\t"
+      ACE_DEBUG(( LM_DEBUG, ACE_TEXT ("ior file = %s\t#threads = %d\t")
                   "msglen = %d\n",
                   options.ior_output_file, options.thread_count, options.message_length));
 

@@ -315,7 +315,7 @@ TAO_Connector::parallel_connect (TAO::Profile_Transport_Resolver *r,
        ep != nullptr;
        ep = ep->next_filtered(this->orb_core(),root_ep))
     {
-      TAO_Base_Transport_Property desc2(ep,0);
+      TAO_Base_Transport_Property desc2 (ep, false);
       size_t busy_count {};
       if (tcm.find_transport (std::addressof (desc2), base_transport, busy_count) ==
           TAO::Transport_Cache_Manager::CACHE_FOUND_AVAILABLE)
@@ -342,10 +342,12 @@ TAO_Connector::parallel_connect (TAO::Profile_Transport_Resolver *r,
   for (TAO_Endpoint *ep = root_ep->next_filtered (this->orb_core(),nullptr);
        ep != nullptr;
        ep = ep->next_filtered(this->orb_core(),root_ep))
-    if (this->set_validate_endpoint (ep) == 0)
-      {
-        ++endpoint_count;
-      }
+    {
+      if (this->set_validate_endpoint (ep) == 0)
+        {
+          ++endpoint_count;
+        }
+    }
   if (endpoint_count == 0)
     {
       return nullptr;

@@ -28,9 +28,7 @@ PMS_All::encode (char *packet, int &packet_length)
   Protocol_Record *prp;
   char *buf_ptr = packet;
 
-  ACE_OS::sprintf (buf_ptr,
-                   "Users   %d",
-                   this->get_total_users ());
+  ACE_OS::sprintf (buf_ptr, "Users   %d", this->get_total_users ());
   buf_ptr += std::strlen (buf_ptr) + 1;
 
   // We only send back info on friends that we actually see logged in.
@@ -40,10 +38,10 @@ PMS_All::encode (char *packet, int &packet_length)
        *buf_ptr++ = '\t')
     buf_ptr =
       this->handle_protocol_entries (ACE_OS::strecpy
-                                       (ACE_OS::strecpy (buf_ptr,
-                                                         prp->get_login ()),
-                                        prp->get_real ()),
-                                     prp->get_drwho_list ());
+                                         (ACE_OS::strecpy (buf_ptr,
+                                                           prp->get_login ()),
+                                          prp->get_real ()),
+                                        prp->get_drwho_list ());
 
   *buf_ptr++ = '\n';
   packet_length = buf_ptr - packet;
@@ -89,10 +87,10 @@ PMS_All::insert_protocol_info (Protocol_Record &protocol_record)
 {
   Protocol_Record *prp = PM_Server::insert_protocol_info (protocol_record);
   passwd *pwent = ACE_OS::getpwnam (prp->get_login ());
-  char *cp = const_cast<char *> (std::strchr (prp->set_real (pwent == nullptr
-                                                             ? prp->get_login () :
-                                                             ACE::strnew (pwent->pw_gecos)),
-                                              ','));
+  char *cp = const_cast<char *> (std::strchr (prp->set_real
+                                               (pwent == nullptr
+                                                ? prp->get_login () :
+                                                ACE::strnew (pwent->pw_gecos)), ','));
   if (cp != nullptr)
   {
     *cp = '\0';

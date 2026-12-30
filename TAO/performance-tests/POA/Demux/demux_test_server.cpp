@@ -329,8 +329,8 @@ Demux_Test_Server::parse_args ()
         if (this->ior_fp_ == 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to open %s for writing: %p\n",
-                               get_opts.opt_arg ()), -1);
+                                 "Unable to open %s for writing: %p\n",
+                                 get_opts.opt_arg ()), -1);
           }
         break;
       case 'o':
@@ -338,11 +338,11 @@ Demux_Test_Server::parse_args ()
         if (this->num_objs_ > TAO_DEMUX_TEST_MAX_OBJS)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "%d exceeds the maximum of "
-                               "%d objects per POA\n",
-                               this->num_objs_,
-                               TAO_DEMUX_TEST_MAX_OBJS),
-                              -1);
+                                 "%d exceeds the maximum of "
+                                 "%d objects per POA\n",
+                                 this->num_objs_,
+                                 TAO_DEMUX_TEST_MAX_OBJS),
+                                -1);
           }
         break;
       case 'p':
@@ -350,11 +350,11 @@ Demux_Test_Server::parse_args ()
         if (this->num_POAs_ > TAO_DEMUX_TEST_MAX_POAS)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "%d exceeds the maximum of "
-                               "%d POAs\n",
-                               this->num_objs_,
-                               TAO_DEMUX_TEST_MAX_POAS),
-                              -1);
+                                 "%d exceeds the maximum of "
+                                 "%d POAs\n",
+                                 this->num_objs_,
+                                 TAO_DEMUX_TEST_MAX_POAS),
+                                -1);
           }
         break;
       case 'u':
@@ -366,13 +366,13 @@ Demux_Test_Server::parse_args ()
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " [-d]"
-                           " [-o <num objects>]"
-                           " [-p <num POAs>]"
-                           " [-f <IOR file>]"
-                           "\n", this->argv_ [0]),
-                          -1);
+                             "usage:  %s"
+                             " [-d]"
+                             " [-o <num objects>]"
+                             " [-p <num POAs>]"
+                             " [-f <IOR file>]"
+                             "\n", this->argv_ [0]),
+                            -1);
       }
 
   if (!this->ior_fp_)

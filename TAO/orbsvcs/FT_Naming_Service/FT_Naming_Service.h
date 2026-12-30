@@ -43,7 +43,7 @@ public:
   /// Shut down the TAO_Naming_Service; you must still call fini().
   virtual void shutdown ();
 
-  virtual ~TAO_FT_Naming_Service ();
+  virtual ~TAO_FT_Naming_Service () = default;
 
 protected:
   /// Parse the command line arguments to find

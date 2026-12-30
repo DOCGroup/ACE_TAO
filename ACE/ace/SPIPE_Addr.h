@@ -102,7 +102,7 @@ private:
 
     /// Pathname in the file system.
     ACE_TCHAR rendezvous_[MAXPATHLEN + 1];
-  } SPIPE_addr_;
+  } SPIPE_addr_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

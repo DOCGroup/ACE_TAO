@@ -124,7 +124,7 @@ TAO_ORB_Parameters::mcast_discovery_endpoint () const
 ACE_INLINE void
 TAO_ORB_Parameters::default_init_ref (char const *default_init_ref)
 {
-  this->default_init_ref_ = default_init_ref;
+  this->default_init_ref_ = default_init_ref != nullptr ? default_init_ref : "";
 }
 
 ACE_INLINE char *
@@ -361,7 +361,7 @@ TAO_ORB_Parameters::ami_collication (bool x)
 ACE_INLINE void
 TAO_ORB_Parameters::collocation_resolver_name (char const *s)
 {
-  this->collocation_resolver_name_ = s;
+  this->collocation_resolver_name_ = s != nullptr ? s : "";
 }
 
 ACE_INLINE char const *

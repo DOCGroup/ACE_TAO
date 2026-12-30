@@ -1,6 +1,3 @@
-ACE_INLINE
-Receiver_Stats::Receiver_Stats () = default;
-
 ACE_INLINE ACE_UINT32
 Receiver_Stats::samples_count () const
 {

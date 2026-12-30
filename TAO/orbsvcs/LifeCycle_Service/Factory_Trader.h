@@ -41,7 +41,7 @@ private:
   TAO_Support_Attributes_i * support_Attributes_ptr_ {};
 
   /// debug level (0 = quiet, 1 = default, informative, 2+ = noisy);
-  int debug_level_;
+  int const debug_level_;
 };
 
 #endif // FACTORY_TRADER_H

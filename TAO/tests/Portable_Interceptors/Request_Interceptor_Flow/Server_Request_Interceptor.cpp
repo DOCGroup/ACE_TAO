@@ -19,9 +19,9 @@ Server_Request_Interceptor::receive_request_service_contexts (
     this->server_side_test (ri);
 
   if (!server_side)
-    {
-      return;  // Don't continue if the client side is being tested.
-    }
+  {
+    return;  // Don't continue if the client side is being tested.
+  }
 
   ACE_DEBUG ((LM_INFO,
               "%C.receive_request_service_contexts",
@@ -63,9 +63,9 @@ Server_Request_Interceptor::receive_request (
     this->server_side_test (ri);
 
   if (!server_side)
-    {
-      return;  // Don't continue if the client side is being tested.
-    }
+  {
+    return;  // Don't continue if the client side is being tested.
+  }
 
   ACE_DEBUG ((LM_INFO,
               "%C.receive_request\n",
@@ -80,9 +80,9 @@ Server_Request_Interceptor::send_reply (
     this->server_side_test (ri);
 
   if (!server_side)
-    {
-      return;  // Don't continue if the client side is being tested.
-    }
+  {
+    return;  // Don't continue if the client side is being tested.
+  }
 
   ++this->ending_interception_point_count_;
 
@@ -138,15 +138,13 @@ Server_Request_Interceptor::send_exception (
     this->server_side_test (ri);
 
   if (!server_side)
-    {
-      return;  // Don't continue if the client side is being tested.
-    }
+  {
+    return;  // Don't continue if the client side is being tested.
+  }
 
   ++this->ending_interception_point_count_;
 
-  ACE_DEBUG ((LM_INFO,
-              "%C.send_exception",
-              this->name_.in ()));
+  ACE_DEBUG ((LM_INFO, "%C.send_exception", this->name_.in ()));
 
   if (std::strcmp ("SERVER B", this->name_.in ()) == 0)
     {
@@ -218,15 +216,13 @@ Server_Request_Interceptor::send_other (
     this->server_side_test (ri);
 
   if (!server_side)
-    {
-      return;  // Don't continue if the client side is being tested.
-    }
+  {
+    return;  // Don't continue if the client side is being tested.
+  }
 
   ++this->ending_interception_point_count_;
 
-  ACE_DEBUG ((LM_INFO,
-              "%C.send_other",
-              this->name_.in ()));
+  ACE_DEBUG ((LM_INFO, "%C.send_other", this->name_.in ()));
 }
 
 CORBA::Boolean
@@ -235,5 +231,5 @@ Server_Request_Interceptor::server_side_test (
 {
   CORBA::String_var op = info->operation ();
 
-  return std::strcmp (op.in (), "server_test") == 0 ? 1 : 0;
+  return std::strcmp (op.in (), "server_test") == 0;
 }

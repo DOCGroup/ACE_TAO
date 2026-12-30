@@ -9,7 +9,7 @@ class LongDoubleTest
   : public virtual POA_Test::LongDoubleTest
 {
 public:
-  LongDoubleTest (CORBA::ORB_ptr orb);
+  explicit LongDoubleTest (CORBA::ORB_ptr orb);
   LongDoubleTest (LongDoubleTest const &) = delete;
   LongDoubleTest (LongDoubleTest &&) = delete;
   LongDoubleTest &operator= (LongDoubleTest const &) = delete;

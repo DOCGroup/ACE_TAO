@@ -26,7 +26,6 @@ class Foo_i
 
     virtual void done ();
 
-
   private:
     CORBA::Long value_;
     unsigned num_clients_;

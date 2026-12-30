@@ -36,12 +36,12 @@ public:
 
   void go () override
   {
-    started_ = true;
+    this->started_ = true;
   }
 
   void done () override
   {
-    started_ = false;
+    this->started_ = false;
   }
 
   void wait_for_startup ()
@@ -161,9 +161,7 @@ static void create_supplier (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                              CosNotifyChannelAdmin::EventChannel_ptr ec,
                              PortableServer::POA_ptr poa)
 {
-  ACE_NEW_THROW_EX (supplier,
-    Notify_Push_Supplier (),
-    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier, Notify_Push_Supplier (), CORBA::NO_MEMORY ());
 
   supplier->init (poa);
 
@@ -219,7 +217,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       add_admin_filter (admin.in (), ec.in ());
     }
 
-    ACE_ASSERT(! CORBA::is_nil (admin.in ()));
+    ACE_ASSERT(!CORBA::is_nil (admin.in ()));
 
     create_supplier (admin.in(), ec.in(), client.root_poa());
 
@@ -255,9 +253,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     return 0;
   }
   catch (CORBA::Exception const& e)
-  {
-    e._tao_print_exception ("Error: Supplier: ");
-  }
+    {
+      e._tao_print_exception ("Error: Supplier: ");
+    }
 
   return 1;
 }

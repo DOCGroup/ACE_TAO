@@ -74,8 +74,10 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::calculate_timeout (ACE_
   ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, max_wait_time));
 
   if (this->is_empty ())
-    // Nothing on the Timer_Queue, so use whatever the caller gave us.
-    return max_wait_time;
+    {
+      // Nothing on the Timer_Queue, so use whatever the caller gave us.
+      return max_wait_time;
+    }
   else
     {
       ACE_Time_Value const cur_time = this->gettimeofday_static ();
@@ -135,7 +137,7 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::calculate_timeout (ACE_
     }
   else
     {
-      ACE_Time_Value cur_time = this->gettimeofday_static ();
+      ACE_Time_Value const cur_time = this->gettimeofday_static ();
 
       if (this->earliest_time () > cur_time)
         {
