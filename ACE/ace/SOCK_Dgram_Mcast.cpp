@@ -64,7 +64,7 @@ public:
         }
     }
     // op== for ip_mreq structs.
-    static int is_equal (ip_mreq const &m1, ip_mreq const &m2)
+    static bool is_equal (ip_mreq const &m1, ip_mreq const &m2)
       {
         return m1.IMR_MULTIADDR.s_addr == m2.IMR_MULTIADDR.s_addr
           && m1.imr_interface.s_addr == m2.imr_interface.s_addr;
@@ -122,9 +122,11 @@ ACE_SOCK_Dgram_Mcast::dump () const
       ACE_SDM_helpers::addr_to_string (if_addr, iface_string,
                                        sizeof iface_string, 1);
       if (ACE_OS::strcmp (iface_string, ACE_TEXT ("0.0.0.0")) == 0)
-        // Receives on system default iface. (Note that null_iface_opt_
-        // option processing has already occurred.)
-        ACE_OS::strcpy (iface_string, ACE_TEXT ("<default>"));
+        {
+          // Receives on system default iface. (Note that null_iface_opt_
+          // option processing has already occurred.)
+          ACE_OS::strcpy (iface_string, ACE_TEXT ("<default>"));
+        }
 
       // Dump info.
       ACELIB_DEBUG ((LM_DEBUG,
@@ -179,9 +181,9 @@ ACE_SOCK_Dgram_Mcast::open (ACE_INET_Addr const &mcast_addr,
                       mcast_addr.get_type (),
                       0, // always use 0
                       reuse_addr) == -1)
-    {
-      return -1;
-    }
+  {
+    return -1;
+  }
 
   return this->open_i (mcast_addr, net_if, reuse_addr);
 }
@@ -443,10 +445,7 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
 
       if (if_cnt < 2)
         {
-          if (this->join (mcast_addr,
-                          reuse_addr,
-                          ACE_TEXT ("0.0.0.0")) == 0)
-            ++nr_subscribed;
+          if (this->join (mcast_addr, reuse_addr, ACE_TEXT ("0.0.0.0")) == 0) ++nr_subscribed;
         }
       else
         {
@@ -980,8 +979,7 @@ ACE_SOCK_Dgram_Mcast::clear_subs_list ()
   int const result {};
 
 #if defined (ACE_SOCK_DGRAM_MCAST_DUMPABLE)
-  ACE_MT (ACE_GUARD_RETURN (ACE_SDM_LOCK, guard,
-                            this->subscription_list_lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN (ACE_SDM_LOCK, guard, this->subscription_list_lock_, -1));
   subscription_list_iter_t iter (this->subscription_list_);
   for (; !iter.done (); /*Hack: Do _not_ ::advance after remove*/)
     {

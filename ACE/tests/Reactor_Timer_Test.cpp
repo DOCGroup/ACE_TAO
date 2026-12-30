@@ -96,7 +96,7 @@ Time_Handler::handle_timeout (ACE_Time_Value const &tv,
   else if (current_count == -1)
     {
       int const result = ACE_Reactor::instance ()->reset_timer_interval (this->timer_id (),
-                                                                         std::chrono::seconds {the_count + 1});
+                                                                   std::chrono::seconds {the_count + 1});
       if (result == -1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -197,12 +197,12 @@ test_canceling_odd_timers ()
     // Cancel handlers with odd numbered timer ids.
     if (ACE_ODD (rt[j].timer_id ()))
       {
-        int result =
+        int const result =
           ACE_Reactor::instance ()->cancel_timer (rt[j].timer_id ());
         if (result == -1)
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("Error cancelling timer\n")));
+                            ACE_TEXT ("Error cancelling timer\n")));
           }
       }
 

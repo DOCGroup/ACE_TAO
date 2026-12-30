@@ -222,13 +222,15 @@ test_4 ()
   ACE_OS::sleep (2);
   int i;
   for (i = 0; i < recurse_count; ++i)
-    if (mutex_.acquire () == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("pass %d, %p\n"),
-                           i + 1,
-                           ACE_TEXT ("recursive acquire")),
-                          1);
-      }
+    {
+      if (mutex_.acquire () == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("pass %d, %p\n"),
+                             i + 1,
+                             ACE_TEXT ("recursive acquire")),
+                            1);
+        }
+    }
 
   // Don't report a failure if the mutex doesn't offer a view of the
   // recursion count.

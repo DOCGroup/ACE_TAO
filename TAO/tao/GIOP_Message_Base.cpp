@@ -1,4 +1,5 @@
 #include "tao/GIOP_Message_Base.h"
+#include <string>
 #include <iterator>
 #include "tao/operation_details.h"
 #include "tao/debug.h"
@@ -36,11 +37,9 @@ TAO_GIOP_Message_Base::TAO_GIOP_Message_Base (TAO_ORB_Core *orb_core,
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
   int const nibbles = 2 * sizeof (size_t);
   char hex_string[nibbles + 1];
-  ACE_OS::sprintf (hex_string,
-                   "%8.8X",
-                   transport->id ());
+  ACE_OS::sprintf (hex_string, "%8.8X", transport->id ());
   hex_string[nibbles] = '\0';
-  ACE_CString monitor_name ("OutputCDR_");
+  std::string monitor_name ("OutputCDR_");
   monitor_name += hex_string;
   this->out_stream_.register_monitor (monitor_name.c_str ());
 #endif /* TAO_HAS_MONITOR_POINTS==1 */
@@ -697,8 +696,7 @@ TAO_GIOP_Message_Base::process_request_message (TAO_Transport *transport,
   if (TAO_debug_level > 9)
     {
       char buf[48];
-      ACE_OS::sprintf (buf, "Transport[" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "] recv",
-                       transport->id ());
+      ACE_OS::sprintf (buf, "Transport[" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "] recv", transport->id ());
       //due to alignment data block has an offset which needs to be corrected
       this->dump_msg (buf,
                       reinterpret_cast <u_char *> (db->base () + rd_pos - TAO_GIOP_MESSAGE_HEADER_LEN),
@@ -824,8 +822,7 @@ TAO_GIOP_Message_Base::process_reply_message (
   if (TAO_debug_level > 9)
     {
       char buf[48];
-      ACE_OS::sprintf (buf, "Transport[" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "] recv",
-                       params.transport_->id ());
+      ACE_OS::sprintf (buf, "Transport[" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "] recv", params.transport_->id ());
       this->dump_msg (buf,
                       reinterpret_cast <u_char *> (db->base () + rd_pos - TAO_GIOP_MESSAGE_HEADER_LEN),
                       db->size ()  + rd_pos - TAO_GIOP_MESSAGE_HEADER_LEN);
@@ -1636,10 +1633,7 @@ TAO_GIOP_Message_Base::dump_msg (char const *label,
                 (byte_order == TAO_ENCAP_BYTE_ORDER) ? ACE_TEXT("my") : ACE_TEXT("other"),
                 message_name,
                 *id));
-    TAOLIB_HEX_DUMP ((LM_DEBUG,
-                   reinterpret_cast<char const *> (ptr),
-                   len,
-                   ACE_TEXT ("GIOP message")));
+    TAOLIB_HEX_DUMP ((LM_DEBUG, reinterpret_cast<char const *> (ptr), len, ACE_TEXT ("GIOP message")));
 }
 
 int
@@ -2051,8 +2045,7 @@ TAO_GIOP_Message_Base::fragmentation_strategy ()
 void
 TAO_GIOP_Message_Base::set_giop_flags (TAO_OutputCDR & msg) const
 {
-  CORBA::Octet * const buf =
-    reinterpret_cast<CORBA::Octet *> (const_cast<char *> (msg.buffer ()));
+  CORBA::Octet * const buf = reinterpret_cast<CORBA::Octet *> (const_cast<char *> (msg.buffer ()));
 
   CORBA::Octet const & major = buf[TAO_GIOP_VERSION_MAJOR_OFFSET];
   CORBA::Octet const & minor = buf[TAO_GIOP_VERSION_MINOR_OFFSET];

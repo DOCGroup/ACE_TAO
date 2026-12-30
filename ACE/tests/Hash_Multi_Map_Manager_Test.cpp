@@ -202,6 +202,7 @@ run_test ()
 
   // Check the <find> operation.
   for (i = 0; color_sorts[i] != nullptr; ++i)
+  {
     if (colors.find (color_sorts[i]) == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -215,9 +216,11 @@ run_test ()
                          color_sorts[i]),
                         -1);
     }
+  }
 
   entry = nullptr;
   for (i = 0; color_sorts[i] != nullptr; ++i)
+  {
     if (colors.find (color_sorts[i],
                      entry) == 0)
     {
@@ -232,9 +235,11 @@ run_test ()
                          color_sorts[i]),
                         -1);
     }
+  }
 
   value_set.reset ();
   for (i = 0; color_sorts[i] != nullptr; ++i)
+  {
     if (colors.find (color_sorts[i],
                      value_set) == 0)
     {
@@ -249,8 +254,10 @@ run_test ()
                          color_sorts[i]),
                         -1);
     }
+  }
 
   for (i = 0; warm_colors[i] != nullptr; ++i)
+  {
     if (colors.find (color_sorts[0],
                      warm_colors[i]) == 0)
     {
@@ -267,6 +274,7 @@ run_test ()
                          warm_colors[i]),
                         -1);
     }
+  }
 
   // Check the iterator.
   i = 0;
@@ -276,7 +284,7 @@ run_test ()
        hash_iter.advance ())
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("iterating (%d): %s:\n"),
+                  ACE_TEXT ("iterating (%B): %s:\n"),
                   i,
                   entry->key ()));
       ++i;
@@ -354,7 +362,7 @@ run_test ()
        hash_iter.advance ())
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("reverse iterating (%d): %s\n"),
+                  ACE_TEXT ("reverse iterating (%B): %s\n"),
                   i,
                   entry->key ()));
       ++i;
@@ -387,7 +395,7 @@ run_test ()
        hash_iter.advance ())
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("const iterating (%d): %s\n"),
+                  ACE_TEXT ("const iterating (%B): %s\n"),
                   i,
                   entry->key ()));
       ++i;

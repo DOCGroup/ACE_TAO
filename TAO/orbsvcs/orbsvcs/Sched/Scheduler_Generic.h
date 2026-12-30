@@ -32,8 +32,8 @@ public:
   ~Scheduler_Generic () override;
 
   // = Initialize the scheduler.
-  void init (int const minimum_priority,
-             int const maximum_priority,
+  void init (int minimum_priority,
+             int maximum_priority,
              char const *runtime_filename = nullptr,
              char const *rt_info_filename = nullptr,
              char const *timeline_filename = nullptr) override;

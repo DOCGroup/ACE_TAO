@@ -30,7 +30,7 @@
 class ShutdownCallback
 {
 public:
-  virtual ~ShutdownCallback ();
+  virtual ~ShutdownCallback () = default;
 
   /// This method is to be called to shutdown the application.
   virtual void close () = 0;
@@ -45,7 +45,7 @@ class Consumer_i : public POA_Event_Comm::Consumer
 {
 public:
   Consumer_i ();
-  ~Consumer_i () override;
+  ~Consumer_i () override = default;
   Consumer_i (Consumer_i const &) = delete;
   Consumer_i &operator= (Consumer_i const &) = delete;
   Consumer_i (Consumer_i &&) = delete;
@@ -79,11 +79,8 @@ class Consumer_Entry;
 class Notifier_i : public POA_Event_Comm::Notifier
 {
 public:
-  enum
-  {
-    DEFAULT_SIZE = 1024
-    // Default max number of Event_Comm::Consumers.
-  };
+  // Default max number of Event_Comm::Consumers.
+  static constexpr size_t DEFAULT_SIZE = 1024;
 
   /// Initialize a Notifier_i object with the specified size hint.
   Notifier_i (size_t size_hint = Notifier_i::DEFAULT_SIZE);

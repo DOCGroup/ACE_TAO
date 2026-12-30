@@ -46,15 +46,15 @@ Baseline_Test_Base::parse_args (int argc, ACE_TCHAR *argv[])
           if (tmp <= 0)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "%d is not a valid value for iteration\n",
-                                 tmp), -1);
+                                   "%d is not a valid value for iteration\n",
+                                   tmp), -1);
             }
           else
             {
               this->iteration_ = static_cast<size_t> (tmp);
             }
-        }
-        break;
+          }
+          break;
 
       case 'y':                 // Use thr_yield.
         this->yield_method_ = Baseline_Test_Options::USE_THR_YIELD;
@@ -80,7 +80,7 @@ Baseline_Test_Base::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-Baseline_Test_Base::yield ()
+Baseline_Test_Base::yield () const
 {
   if (this->yield_method_ == Baseline_Test_Options::USE_SLEEP_ZERO)
     {
@@ -109,21 +109,23 @@ Baseline_Test_Options::parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = getopt ()) != -1)
-  //FUZZ: enable check_for_lack_ACE_OS
-    switch (c)
-      {
-      case 't':
-        this->test_try_lock_ = 1;
-        break;
+    {
+    //FUZZ: enable check_for_lack_ACE_OS
+      switch (c)
+        {
+        case 't':
+          this->test_try_lock_ = true;
+          break;
 
-      case 'v':
-        this->verbose_ = 1;
-        break;
+        case 'v':
+          this->verbose_ = true;
+          break;
 
-      default:
-        ACE_ERROR ((LM_ERROR, "Invalid arguemnt %c used.\n", c));
-        break;
-      }
+        default:
+          ACE_ERROR ((LM_ERROR, "Invalid arguemnt %c used.\n", c));
+          break;
+        }
+    }
   return 0;
 }
 

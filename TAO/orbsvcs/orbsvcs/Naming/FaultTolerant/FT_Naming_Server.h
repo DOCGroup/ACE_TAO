@@ -123,8 +123,8 @@ public:
   void update_ior (FT_Naming::EntityKind, CORBA::Object_ptr const);
   void combine_iors (FT_Naming::EntityKind, CORBA::Object_ptr const);
 
-  ACE_CString const & ft_endpoint ();
-  ACE_Time_Value const & ft_update_delay ();
+  ACE_CString const & ft_endpoint () const;
+  ACE_Time_Value const & ft_update_delay () const;
 
   /// Destroy the child POAs created in @c init_with_orb,
   /// @c init_naming_manager_with_orb, and
@@ -163,7 +163,7 @@ protected:
   /// The Object Group Manager POA.
   PortableServer::POA_var naming_manager_poa_;
 
-  int use_object_group_persistence_;
+  bool use_object_group_persistence_ {};
   ACE_TString object_group_dir_;
 
   /// The role this server is supporting in the dual redundant

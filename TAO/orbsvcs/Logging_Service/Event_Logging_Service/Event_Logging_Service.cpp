@@ -19,8 +19,6 @@ Event_Logging_Service::Event_Logging_Service ()
   // No-Op.
 }
 
-Event_Logging_Service::~Event_Logging_Service () = default;
-
 void
 Event_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv[])
 {
@@ -101,19 +99,17 @@ Event_Logging_Service::init (int argc, ACE_TCHAR * argv[])
                     CORBA::NO_MEMORY ());
 
   DsEventLogAdmin::EventLogFactory_var const obj =
-    this->event_log_factory_->activate (this->orb_.in (),
-                                        this->poa_.in ());
+    this->event_log_factory_->activate (this->orb_.in (), this->poa_.in ());
   ACE_ASSERT (!CORBA::is_nil (obj.in ()));
 
   CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
   if (true)
     {
-      CORBA::Object_var table_object =
+      CORBA::Object_var const table_object =
         this->orb_->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var adapter =
-        IORTable::Table::_narrow (table_object.in ());
+  IORTable::Table_var const adapter = IORTable::Table::_narrow (table_object.in ());
 
       adapter->bind ("EventLogService", ior.in ());
     }

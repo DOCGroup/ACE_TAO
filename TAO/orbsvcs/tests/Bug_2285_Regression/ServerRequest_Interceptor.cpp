@@ -15,9 +15,6 @@ TAO249_ServerRequest_Interceptor::TAO249_ServerRequest_Interceptor ()
 {
 }
 
-TAO249_ServerRequest_Interceptor::~TAO249_ServerRequest_Interceptor () = default;
-
-
 char *
 TAO249_ServerRequest_Interceptor::name ()
 {
@@ -41,12 +38,12 @@ TAO249_ServerRequest_Interceptor::receive_request (
 {
   CORBA::String_var const op = ri->operation ();
   try
-  {
-    IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
+    {
+      IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
 
       TAO_InputCDR cdr (reinterpret_cast<char const *> (sc->context_data.get_buffer ()), sc->context_data.length ());
 
-    CORBA::Boolean byte_order {};
+      CORBA::Boolean byte_order {};
 
       if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
       {
@@ -76,14 +73,16 @@ TAO249_ServerRequest_Interceptor::receive_request (
           }
         else
           {
-            ACE_DEBUG ((LM_ERROR, "Test Failed - REGRESSION !!! Same client retention id has been used for TWO consecutive independent invocations!!\n"));
+            ACE_DEBUG ((LM_ERROR,
+                        ACE_TEXT ("Test Failed - REGRESSION !!! Same client retention id has been used for TWO "
+                                  "consecutive independent invocations!!\n")));
             Hello::ids_differ_ = 0;
           }
       }
   }
 catch (CORBA::Exception const& ex)
   {
-    ACE_DEBUG ((LM_ERROR, "Unexpected (non regression) error - test failed\n"));
+    ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Unexpected (non regression) error - test failed\n")));
     ex._tao_print_exception (
       "Exception in TAO249_ServerRequest_Interceptor::receive_request\n");
     throw;

@@ -19,7 +19,7 @@ public:
   TP_Task &operator= (TP_Task const &) = delete;
   TP_Task (TP_Task &&) = delete;
   TP_Task &operator= (TP_Task &&) = delete;
-  explicit TP_Task (CORBA::ORB_var &orb)
+  explicit TP_Task (CORBA::ORB_var const &orb)
     : orb_ (orb)
   {
   }
@@ -32,7 +32,7 @@ public:
   }
 
 private:
-  CORBA::ORB_var &orb_;
+  CORBA::ORB_var const &orb_;
 };
 
 #endif

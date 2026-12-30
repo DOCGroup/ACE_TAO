@@ -20,6 +20,7 @@ class Consumer_Client : public Notify_Test_Client
 public:
   Consumer_Client& operator= (Consumer_Client const&) = delete;
   Consumer_Client& operator= (Consumer_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
@@ -106,13 +107,12 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           if (CORBA::is_nil (sig.in ()))
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Object reference <%s> is nil\n",
+                                 ACE_TEXT ("Object reference <%s> is nil\n"),
                                  ior),
                                 1);
             }
 
-          CosNotifyChannelAdmin::ConsumerAdmin_var admin =
-            create_consumeradmin (ec.in ());
+          CosNotifyChannelAdmin::ConsumerAdmin_var admin = create_consumeradmin (ec.in ());
 
           if (!CORBA::is_nil (admin.in ()))
             {

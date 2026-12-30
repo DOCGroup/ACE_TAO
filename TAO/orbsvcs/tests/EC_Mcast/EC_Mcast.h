@@ -137,7 +137,7 @@ class ECM_Local_Federation;
 class ECM_Supplier : public POA_RtecEventComm::PushSupplier
 {
 public:
-  ECM_Supplier (ECM_Local_Federation* federation);
+  explicit ECM_Supplier (ECM_Local_Federation* federation);
   ECM_Supplier (ECM_Supplier const&) = delete;
   ECM_Supplier (ECM_Supplier&&) = delete;
   ECM_Supplier& operator= (ECM_Supplier const&) = delete;
@@ -185,7 +185,7 @@ private:
 class ECM_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  ECM_Consumer (ECM_Local_Federation* federation);
+  explicit ECM_Consumer (ECM_Local_Federation* federation);
   ECM_Consumer (ECM_Consumer const&) = delete;
   ECM_Consumer (ECM_Consumer&&) = delete;
   ECM_Consumer& operator= (ECM_Consumer const&) = delete;
@@ -413,8 +413,7 @@ private:
   int parse_name_list (FILE* file, int n, char** names, char const *error_msg);
 
   /// Skips blank characters in the file.
-  int skip_blanks (FILE* file,
-                   char const* error_msg);
+  int skip_blanks (FILE* file, char const* error_msg);
   // skip the blanks in the file.
 
   /// Dumps results to standard output.

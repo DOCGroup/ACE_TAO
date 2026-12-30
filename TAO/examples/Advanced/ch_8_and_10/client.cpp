@@ -105,7 +105,9 @@ static void
 set_temp (CCS::Thermostat_ptr tmstat, CCS::TempType new_temp)
 {
     if (CORBA::is_nil (tmstat))  // Don't call via nil reference
-        return;
+        {
+            return;
+        }
 
     CCS::AssetType const anum = tmstat->asset_num ();
     try
@@ -172,7 +174,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CCS::Controller::ThermometerSeq_var list = ctrl->list();
 
         // Show number of devices.
-        CORBA::ULong len = list->length();
+        CORBA::ULong len = list->length ();
         std::cout << "Controller has " << len << " device";
         if (len != 1)
         {
@@ -204,9 +206,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
         // Find first thermostat in list.
         CCS::Thermostat_var tmstat;
-        for (   CORBA::ULong j {};
-                j < list->length () && CORBA::is_nil (tmstat.in ());
-                ++j)
+        for (CORBA::ULong j {};
+             j < list->length () && CORBA::is_nil (tmstat.in ());
+             ++j)
         {
             tmstat = CCS::Thermostat::_narrow (list[j]);
         }

@@ -100,17 +100,17 @@ public:
   InterfaceObj *operator-> () { return server_.in ();};
 
   /// Returns the shutdown flag.
-  int shutdown ();
+  bool shutdown () const;
 
   /// Fills in the shutdwon flag.
-  void shutdown (int);
+  void shutdown (bool);
 
   /// Initialize naming service
   int obtain_initial_references ();
 
 protected:
   /// Function to read the server IOR from a file.
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Parses the arguments passed on the command line.
   int parse_args ();
@@ -140,7 +140,7 @@ protected:
   int naming_;
 
   /// Flag for shutting down the server
-  int shutdown_;
+  bool shutdown_ {};
 };
 
 #include "Simple_util.cpp"

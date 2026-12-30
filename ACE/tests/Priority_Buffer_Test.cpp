@@ -72,8 +72,10 @@ consumer (void *args)
       mb->release ();
 
       if (length == 0)
-        // This was a "shutdown" message, so break out of the loop.
-        break;
+        {
+          // This was a "shutdown" message, so break out of the loop.
+          break;
+        }
     }
 
   ACE_TEST_ASSERT (local_count == message_count);

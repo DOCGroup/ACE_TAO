@@ -80,7 +80,7 @@ csdb_generator::csdb_generator ()
 void
 csdb_generator::fail (char const *msg)
 {
-  ACE_ERROR ((LM_ERROR,"Error, line %d: %s\n",linecounter_,msg));
+  ACE_ERROR ((LM_ERROR, "Error, line %d: %C\n", this->linecounter_, msg));
   ACE_OS::fclose (outf_);
   ACE_OS::unlink (tempfilename_);
   ACE_OS::exit (-1);
@@ -118,7 +118,7 @@ csdb_generator::read_line ()
         {
           fail ("\"start\" encountered twice before \"end\"");
         }
-      if (i > 0 && !in_entry_)
+      if (i > 0 && !this->in_entry_)
         {
           char *emsg = new char[100];
           ACE_OS::sprintf (emsg,"\"%s\" encountered before \"start\"",tags_[i]);
@@ -207,7 +207,7 @@ csdb_generator::read_from (char const *srcfile)
       do {
         if (*ptr == ':')
           ++ptr;
-        ACE_CDR::UShort tmp =
+        ACE_CDR::UShort const tmp =
           static_cast<ACE_CDR::UShort> (std::strtoul (ptr, &ptr, 16));
         if (*ptr != 0 && *ptr != ':')
           {
@@ -247,7 +247,7 @@ csdb_generator::init_output (char const *srcfile)
   ACE_stat buf;
   if (ACE_OS::stat (srcfile, &buf) != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,"Unable to open %s\n",srcfile),-1);
+      ACE_ERROR_RETURN ((LM_ERROR,"Unable to open %C\n",srcfile),-1);
     }
 
   if (ace_src_ == 0)
@@ -256,6 +256,16 @@ csdb_generator::init_output (char const *srcfile)
     }
 
   time_t const now = ACE_OS::time ();
+  struct tm local_time {};
+  if (ACE_OS::localtime_r (&now, &local_time) == nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Unable to convert generation time\n"), -1);
+    }
+  char generation_time[26] {};
+  if (ACE_OS::asctime_r (&local_time, generation_time, static_cast<int> (sizeof (generation_time))) == nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Unable to format generation time\n"), -1);
+    }
   if (ACE_OS::strlen(ace_src_) > 0)
     {
       ACE_OS::sprintf (tempfilename_,
@@ -279,7 +289,7 @@ csdb_generator::init_output (char const *srcfile)
   outf_ = ACE_OS::fdopen (fd, "w");
 
   ACE_OS::fprintf (outf_,"/*\n * Codeset registry DB, generated %s * source: %s\n",
-                   ACE_OS::asctime (ACE_OS::localtime(&now)),
+                   generation_time,
                    srcfile);
   ACE_OS::fprintf (outf_," *\n * To populate the registry_db, construct a codeset registry text file based\n");
   ACE_OS::fprintf (outf_," * on the OSF's Character and Code Set Registry. See DCE RFC 40.1 for details\n");
@@ -355,7 +365,7 @@ csdb_generator::fini_output (char const *tgt)
         ACE_ERROR_RETURN ((LM_ERROR,"Could not create %s\n, output stored in %s",
                            fname,tempfilename_),-1);
     }
-  ACE_DEBUG ((LM_DEBUG,"writing $ACE_ROOT/ace/%s\n",tgt));
+  ACE_DEBUG ((LM_DEBUG,"writing $ACE_ROOT/ace/%C\n",tgt));
   if (ACE_OS::rename (tempfilename_,target) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,"Could not create %s\n, output stored in %s",
                        target,tempfilename_),-1);
@@ -369,7 +379,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   if (argc > 1)
     srcname.set(argv[1]);
   else
-    ACE_ERROR_RETURN ((LM_ERROR,"Usage: %s <source_file>\nwhere source file is the full path to a code set registry text file.\n",argv[0]),-1);
+    ACE_ERROR_RETURN ((LM_ERROR,
+                         "Usage: %s <source_file>\n"
+                         "where source file is the full path to a code set registry text file.\n",
+                         argv[0]),
+                        -1);
   csdb_generator csdb;
   if (csdb.init_output(srcname.c_str()) == -1)
     return 0;

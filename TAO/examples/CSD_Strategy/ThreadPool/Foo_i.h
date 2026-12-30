@@ -28,7 +28,6 @@ class Foo_i : public virtual POA_Foo
 
     void done () override;
 
-
   private:
     CORBA::Long value_;
     unsigned num_clients_;

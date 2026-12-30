@@ -16,8 +16,6 @@
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
-MFC_Log::MFC_Log () = default;
-
 void
 MFC_Log::log (ACE_Log_Record& log_record)
 {

@@ -123,10 +123,10 @@ Thread_Pool::svc ()
       if (length > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%t) in iteration %d, length = %d, text = \"%*s\"\n",
+                      "(%t) in iteration %d, length = %B, text = \"%*s\"\n",
                       count,
                       length,
-                      length - 1,
+                      static_cast<int> (length - 1),
                       mb->rd_ptr ()));
         }
 
@@ -219,7 +219,7 @@ producer (Thread_Pool &thread_pool)
             {
               //FUZZ: disable check_for_NULL
               ACE_DEBUG ((LM_DEBUG,
-                          "(%t) EOF, enqueueing NULL block for thread = %d\n",
+                          "(%t) EOF, enqueueing NULL block for thread = %B\n",
                           i));
               //FUZZ: enable check_for_NULL
 
@@ -265,10 +265,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               "(%t) waiting for threads to exit in Thread_Pool destructor...\n"));
   // Wait for all the threads to reach their exit point.
   if (thread_pool.wait () == -1)
-    //FUZZ: disable check_for_lack_ACE_OS
-    ACE_ERROR_RETURN ((LM_ERROR, "(%t) wait() failed\n"),
-                      1);
-    //FUZZ: enable check_for_lack_ACE_OS
+    {
+      //FUZZ: disable check_for_lack_ACE_OS
+      ACE_ERROR_RETURN ((LM_ERROR, "(%t) wait() failed\n"),
+                        1);
+      //FUZZ: enable check_for_lack_ACE_OS
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) destroying worker tasks and exiting...\n"));

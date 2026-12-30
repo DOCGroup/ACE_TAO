@@ -71,9 +71,7 @@ TAO_EnumDef_i::members_i ()
                                              count);
 
   CORBA::EnumMemberSeq *retval {};
-  ACE_NEW_THROW_EX (retval,
-                    CORBA::EnumMemberSeq (count),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (retval, CORBA::EnumMemberSeq (count), CORBA::NO_MEMORY ());
 
   retval->length (count);
 
@@ -123,10 +121,7 @@ TAO_EnumDef_i::members_i (CORBA::EnumMemberSeq const &members)
     {
       ACE_Configuration_Section_Key member_key;
       char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      this->repo_->config ()->open_section (this->section_key_,
-                                            stringified,
-                                            true,
-                                            member_key);
+      this->repo_->config ()->open_section (this->section_key_, stringified, true, member_key);
 
       ACE_TString member_name (members[i]);
       this->repo_->config ()->set_string_value (member_key,

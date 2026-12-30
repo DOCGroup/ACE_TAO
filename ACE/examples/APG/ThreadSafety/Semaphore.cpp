@@ -62,7 +62,7 @@ public:
     csema_.release (N_THREADS);
   }
 
-  int is_closed ()
+  bool is_closed () const
   {
     return exit_condition_;
   }

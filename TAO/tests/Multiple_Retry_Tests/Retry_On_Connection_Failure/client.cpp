@@ -7,7 +7,7 @@ struct Client_Options
   bool oneway_call {};
 };
 
-int
+bool
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o:"));
@@ -32,10 +32,10 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
                            "-o <oneway flag> "
                            "\n",
                            argv [0]),
-                          -1);
+                          false);
       }
   // Indicates successful parsing of the command line
-  return 0;
+  return true;
 }
 
 int
@@ -46,7 +46,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv, options) != 0)
+      if (!parse_args (argc, argv, options))
       {
         return 1;
       }
@@ -65,7 +65,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (options.oneway_call)
         {
-          CORBA::String_var the_string = CORBA::string_dup( "Test");
+          CORBA::String_var const the_string = CORBA::string_dup ("Test");
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Client sending string <%C> oneway\n",
                       the_string.in ()));
           hello->set_string (the_string);

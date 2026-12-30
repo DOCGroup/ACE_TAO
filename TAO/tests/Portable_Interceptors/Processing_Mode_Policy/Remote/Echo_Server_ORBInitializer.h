@@ -26,8 +26,7 @@ class Echo_Server_ORBInitializer :
   public virtual ::CORBA::LocalObject
 {
 public:
-  Echo_Server_ORBInitializer
-    (PortableInterceptor::ProcessingMode proc_mode);
+  explicit Echo_Server_ORBInitializer (PortableInterceptor::ProcessingMode proc_mode);
   Echo_Server_ORBInitializer (Echo_Server_ORBInitializer const &) = delete;
   Echo_Server_ORBInitializer (Echo_Server_ORBInitializer &&) = delete;
   Echo_Server_ORBInitializer &operator= (Echo_Server_ORBInitializer const &) = delete;
@@ -38,7 +37,7 @@ public:
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
 private:
-  PortableInterceptor::ProcessingMode processing_mode_;
+  PortableInterceptor::ProcessingMode const processing_mode_;
 };
 
 #if defined (_MSC_VER)

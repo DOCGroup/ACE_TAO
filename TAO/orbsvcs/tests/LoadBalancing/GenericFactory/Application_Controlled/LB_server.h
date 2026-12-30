@@ -50,13 +50,13 @@ public:
   int register_servant (Basic *servant, char const *loc);
 
   /// for servants to register to the initialised ORB.
-  CORBA::ORB_ptr orb ();
+  CORBA::ORB_ptr orb () const;
 
   /// for servants to get the reference for object_group.
-  CORBA::Object_ptr object_group ();
+  CORBA::Object_ptr object_group () const;
 
   /// for servants to get the reference for object_group.
-  CosLoadBalancing::LoadManager_ptr load_manager ();
+  CosLoadBalancing::LoadManager_ptr load_manager () const;
 
 private:
     int parse_args (int, ACE_TCHAR **);
@@ -75,7 +75,7 @@ private:
   static int called_once_;
 
   /// write the IOR to a file so that it can be read later.
-  int write_ior_to_file (char const *);
+  int write_ior_to_file (char const *) const;
 
   CORBA::ORB_var orb_;
   int argc_;

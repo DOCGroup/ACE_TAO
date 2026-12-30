@@ -34,13 +34,13 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   // setup mb's
   char buf[1024];
   m1=new ACE_Message_Block(1024);
-  ACE_OS::memset(buf,'1',512);
+  ACE_OS::memset(buf, '1', 512);
   m1->copy (buf, 512);
   m2=new ACE_Message_Block(1024);
-  ACE_OS::memset(buf,'2',512);
+  ACE_OS::memset(buf, '2', 512);
   m2->copy(buf,512);
   m3=new ACE_Message_Block(1024);
-  ACE_OS::memset(buf,'3',512);
+  ACE_OS::memset(buf, '3', 512);
   m3->copy(buf,512);
 
   m1->cont(m2);
@@ -54,8 +54,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     TAO_OutputCDR cdr;
     cdr.write_octet_array_mb(m1);
     dump("expect 3,3,3"); // that's what I expected, anyway
-    ACE_DEBUG ((LM_INFO, "total cdr length is %u\n",
-                static_cast<u_int> (cdr.total_length())));
+    ACE_DEBUG ((LM_INFO, "total cdr length is %B\n",
+                  cdr.total_length ()));
   }
   dump("expect 2,2,2"); // that's what I expected, anyway
 

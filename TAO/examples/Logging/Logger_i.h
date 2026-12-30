@@ -21,7 +21,7 @@
 class Logger_i : public virtual POA_Logger
 {
 public:
-  Logger_i (char const* name);
+  Logger_i (char const *name);
   ~Logger_i () override;
   Logger_i (Logger_i const&) = delete;
   Logger_i (Logger_i&&) = delete;

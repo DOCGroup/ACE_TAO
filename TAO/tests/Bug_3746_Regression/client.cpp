@@ -30,7 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int error {};
+  bool error {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -71,13 +71,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       catch (::CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Client - **FAILED** Incorrectly threw");
-          error= 1;
+          error = true;
         }
       catch (...)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Client - **FAILED** Incorrectly threw something else\n"));
-          error= 1;
+          error = true;
         }
 
       ////////////////////////////////////////////
@@ -94,13 +94,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       catch (::CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Client - **FAILED** Incorrectly threw");
-          error= 1;
+          error = true;
         }
       catch (...)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Client - **FAILED** Incorrectly threw something else\n"));
-          error= 1;
+          error = true;
         }
 
       //////////////////////////////////////////
@@ -114,13 +114,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       catch (::CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Client - **FAILED** Incorrectly threw");
-          error= 1;
+          error = true;
         }
       catch (...)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Client - **FAILED** Incorrectly threw something else\n"));
-          error= 1;
+          error = true;
         }
 
       ////////////////////////////////////////////
@@ -132,7 +132,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #if defined (TAO_CHECKED_SEQUENCE_INDEXING) && (TAO_CHECKED_SEQUENCE_INDEXING == 1)
           ACE_DEBUG ((LM_DEBUG,
                       "Client - **** Incorrectly allowed access to [10]\n"));
-          error= 1;
+          error = true;
         }
       catch (::CORBA::BAD_PARAM const &)
         {
@@ -144,13 +144,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       catch (::CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Client - **FAILED** Incorrectly threw");
-          error= 1;
+          error = true;
         }
       catch (...)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Client - **FAILED** Incorrectly threw something else\n"));
-          error= 1;
+          error = true;
         }
 
       ////////////////////////////////////////////
@@ -177,13 +177,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       catch (::CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Client - **FAILED** Incorrectly threw");
-          error= 1;
+          error = true;
         }
       catch (...)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Client - **FAILED** Incorrectly threw something else\n"));
-          error= 1;
+          error = true;
         }
 
       ////////////////////////////////////////////
@@ -196,7 +196,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client - Exception caught:");
-      error= 1;
+      error = true;
     }
 
   return error;

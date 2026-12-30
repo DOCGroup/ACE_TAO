@@ -68,9 +68,8 @@ public:
 
   void disconnect_sequence_push_consumer () override;
 
-   void offer_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed) override;
+   void offer_change (CosNotification::EventTypeSeq const &added,
+                      CosNotification::EventTypeSeq const &removed) override;
 
 private:
   StubBatchConsumer (StubBatchConsumer const & rhs);

@@ -389,6 +389,7 @@ MCT_Config::open (int argc, ACE_TCHAR *argv[])
         default:
           if (ACE_OS::strcmp (argv[getopt.opt_ind () - 1], ACE_TEXT ("-?")) != 0
               && getopt.opt_opt () != 'h')
+          {
             // Don't allow unknown options.
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT (" Found an unknown option (%c) ")
@@ -396,6 +397,7 @@ MCT_Config::open (int argc, ACE_TCHAR *argv[])
                         getopt.opt_opt ()));
                         // getopt.last_option ())); //readd with "%s" when
                         // last_option() is available.
+          }
           help = 1;
           retval = -1;
           break;
@@ -405,6 +407,7 @@ MCT_Config::open (int argc, ACE_TCHAR *argv[])
   if (retval == -1)
     {
       if (help)
+      {
         // print usage here
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("usage: %s [options]\n")
@@ -436,6 +439,7 @@ MCT_Config::open (int argc, ACE_TCHAR *argv[])
                     ACE_TEXT ("  -h/?         --help                 ")
                     ACE_TEXT ("show this message\n"),
                     argv[0]));
+      }
 
       return -1;
     }
@@ -477,7 +481,7 @@ MCT_Config::dump () const
   // Note that this call to get_host_addr is the non-reentrant
   // version, but it's okay for us.
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("\tgroups_start_ = %s:%d\n"),
+              ACE_TEXT ("\tgroups_start_ = %C:%d\n"),
               this->group_start_.get_host_addr (),
               this->group_start_.get_port_number ()));
 
@@ -1097,7 +1101,7 @@ run_main (int argc, ACE_TCHAR *argv[])
           if (errno == ETIME)
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
+                        ACE_TEXT ("maximum wait time of %Lu msec exceeded\n"),
                         max_wait.msec ()));
           }
           else

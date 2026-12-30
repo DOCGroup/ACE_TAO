@@ -304,9 +304,9 @@ TAO_Literal_Constraint (TAO_Literal_Constraint const& lit)
 }
 
 TAO_Literal_Constraint::
-TAO_Literal_Constraint (CORBA::Any* any)
+TAO_Literal_Constraint (CORBA::Any const* any)
 {
-  CORBA::Any& any_ref = *any;
+  CORBA::Any const& any_ref = *any;
   CORBA::TypeCode_var type = any_ref.type ();
   // @@ No where to throw exception back.
   CORBA::TCKind corba_type = CORBA::tk_null;
@@ -726,7 +726,7 @@ operator+ (TAO_Literal_Constraint const& left,
     case TAO_SIGNED:
       {
         CORBA::LongLong const result = static_cast<CORBA::LongLong> (left) +
-                                 static_cast<CORBA::LongLong> (right);
+                                       static_cast<CORBA::LongLong> (right);
         return TAO_Literal_Constraint (result);
       }
     case TAO_UNSIGNED:
@@ -755,7 +755,7 @@ operator- (TAO_Literal_Constraint const& left,
     case TAO_SIGNED:
       {
         CORBA::LongLong const result = static_cast<CORBA::LongLong> (left) -
-                                 static_cast<CORBA::LongLong> (right);
+                                       static_cast<CORBA::LongLong> (right);
         return TAO_Literal_Constraint (result);
       }
     case TAO_UNSIGNED:
@@ -784,7 +784,7 @@ operator* (TAO_Literal_Constraint const& left,
     case TAO_SIGNED:
       {
         CORBA::LongLong const result = static_cast<CORBA::LongLong> (left) *
-                                 static_cast<CORBA::LongLong> (right);
+                                       static_cast<CORBA::LongLong> (right);
         return TAO_Literal_Constraint (result);
       }
     case TAO_UNSIGNED:
@@ -821,7 +821,7 @@ operator/ (TAO_Literal_Constraint const& left,
         }
 
         CORBA::LongLong const result = static_cast<CORBA::LongLong> (left) /
-                                 static_cast<CORBA::LongLong> (right);
+                                       static_cast<CORBA::LongLong> (right);
         return TAO_Literal_Constraint (result);
       }
     case TAO_UNSIGNED:

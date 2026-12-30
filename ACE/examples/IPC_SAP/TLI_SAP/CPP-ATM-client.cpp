@@ -34,9 +34,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       case '?':
       case 'h':
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Usage: %s hostname [-s selector] [QoS in KB/s]\n",
-                           argv[0]),
-                          1);
+                             "Usage: %s hostname [-s selector] [QoS in KB/s]\n",
+                             argv[0]),
+                            1);
       } // switch
     } // while getopt
 
@@ -146,15 +146,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (int r_bytes;
        (r_bytes = ACE_OS::read (ACE_STDIN, buf, sizeof buf)) > 0;
        )
-    if (cli_stream.send_n (buf,
-                           r_bytes,
-                           0) == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "send_n"),
-                          1);
-      }
+    {
+      if (cli_stream.send_n (buf, r_bytes, 0) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "send_n"),
+                            1);
+        }
+    }
 
   // Explicitly close the connection.
   if (cli_stream.close () == -1)

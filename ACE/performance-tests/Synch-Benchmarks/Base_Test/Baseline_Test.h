@@ -43,13 +43,13 @@ public:
   /// Runs the try-lock performance test.
   virtual int test_try_lock () = 0;
 
-  virtual int yield_method ();
+  virtual int yield_method () const;
   // Query the yield method used.
 
-  virtual void yield ();
+  virtual void yield () const;
   // Yield to other thread.
 
-  size_t iteration ();
+  size_t iteration () const;
   // Access methods.
 
 protected:
@@ -89,14 +89,14 @@ public:
   int reset_params (size_t iteration, int yield);
   // Reset test parameters for next round.
 
-  int test_try_lock ();
+  bool test_try_lock () const;
   // Return test configuration.
 
   /// Starts and stops timing each increment operation.
   void start_inc_timer ();
   void stop_inc_timer ();
 
-  int inc_loop_counter ();
+  bool inc_loop_counter ();
   // Returns
 
   size_t current_iteration ();

@@ -210,7 +210,7 @@ public:
 
   // = Constructors for each of the various types of literals.
 
-  TAO_Literal_Constraint (CORBA::Any* any);
+  TAO_Literal_Constraint (CORBA::Any const* any);
   TAO_Literal_Constraint (CORBA::ULongLong uinteger);
   TAO_Literal_Constraint (CORBA::LongLong integer);
   TAO_Literal_Constraint (CORBA::Boolean boolean);
@@ -306,7 +306,7 @@ public:
   union
   {
     char* str_;
-    CORBA::Any_ptr any_;
+    CORBA::Any const *any_;
     CORBA::ULongLong uinteger_;
     CORBA::LongLong integer_;
     CORBA::Boolean bool_;

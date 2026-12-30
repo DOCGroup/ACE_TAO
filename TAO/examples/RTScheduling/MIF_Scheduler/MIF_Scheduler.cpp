@@ -269,7 +269,7 @@ MIF_Scheduler::end_scheduling_segment (RTScheduling::Current::IdType const &guid
                   guid.length ());
 
   ACE_DEBUG ((LM_DEBUG,
-              "MIF_Scheduler::end_scheduling_segment %d\n",
+              "MIF_Scheduler::end_scheduling_segment %B\n",
                   count));
 
   if (ready_que_.message_count () > 0)
@@ -333,8 +333,7 @@ MIF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr request_
       srv_con.context_data [i] = int_buf [j++];
     }
 
-  request_info->add_request_service_context (srv_con,
-                                             false);
+  request_info->add_request_service_context (srv_con, false);
 
   lock_.acquire ();
   if (ready_que_.message_count () > 0)
@@ -417,7 +416,7 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
       std::memcpy (&gu_id, guid->get_buffer (), sizeof (gu_id));
 
       ACE_DEBUG ((LM_DEBUG,
-                  "MIF_Scheduler::receive_request %d\n",
+                  "MIF_Scheduler::receive_request %B\n",
                   gu_id));
 
 
@@ -429,15 +428,13 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "%t The Guid is %d Importance is %d\n",
+                      "%t The Guid is %B Importance is %d\n",
                       gu_id,
                       importance));
         }
 
       DT* new_dt;
-      ACE_NEW (new_dt,
-               DT (this->lock_,
-                   gu_id));
+      ACE_NEW (new_dt, DT (this->lock_, gu_id));
 
       new_dt->msg_priority (importance);
       lock_.acquire ();
@@ -458,7 +455,7 @@ MIF_Scheduler::send_reply (PortableInterceptor::ServerRequestInfo_ptr)
                   guid->length ());
 
   ACE_DEBUG ((LM_DEBUG,
-              "MIF_Scheduler::send_reply %d\n",
+              "MIF_Scheduler::send_reply %B\n",
               count));
 
   if (ready_que_.message_count () > 0)
@@ -504,7 +501,7 @@ MIF_Scheduler::send_other (PortableInterceptor::ServerRequestInfo_ptr)
 
 
       ACE_DEBUG ((LM_DEBUG,
-                  "MIF_Scheduler::send_other %d\n",
+                  "MIF_Scheduler::send_other %B\n",
                   count));
     }
 
@@ -546,15 +543,13 @@ MIF_Scheduler::receive_reply (PortableInterceptor::ClientRequestInfo_ptr)
   if (TAO_debug_level > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "MIF_Scheduler::receive_reply Guid = %d Imp = %d\n",
+                  "MIF_Scheduler::receive_reply Guid = %B Imp = %d\n",
                   gu_id,
                   importance));
     }
 
   DT* new_dt;
-  ACE_NEW (new_dt,
-           DT (this->lock_,
-               gu_id));
+  ACE_NEW (new_dt, DT (this->lock_, gu_id));
 
   new_dt->msg_priority (importance);
 

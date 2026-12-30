@@ -108,8 +108,7 @@ class Task : public ACE_Task_Base
 public:
   Task &operator= (Task const &) = delete;
   Task &operator= (Task &&) = delete;
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb, Server_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Server_Options const &options);
 
   int svc () override;
 
@@ -119,7 +118,8 @@ private:
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb, Server_Options const &options)
+            CORBA::ORB_ptr orb,
+            Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
@@ -173,17 +173,19 @@ Task::svc ()
       CORBA::String_var ior =
         this->orb_->object_to_string (server.in ());
 
-      ACE_DEBUG ((LM_DEBUG, "Activated as <%s>\n\n", ior.in ()));
+      ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n\n", ior.in ()));
 
-      if (this->options_.ior_output_file != 0)
+      if (this->options_.ior_output_file != nullptr)
         {
           std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
             ACE_OS::fopen (this->options_.ior_output_file, "w"), &ACE_OS::fclose);
           if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               this->options_.ior_output_file),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Cannot open output file for writing IOR: %s",
+                                 this->options_.ior_output_file),
+                                -1);
+            }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
@@ -269,15 +271,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           if (errno == EPERM)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot create thread with scheduling policy %s\n"
+                                 "Cannot create thread with scheduling policy %C\n"
                                  "because the user does not have the appropriate privileges, terminating program....\n"
                                  "Check svc.conf options and/or run as root\n",
                                  sched_policy_name (orb->orb_core ()->orb_params ()->ace_sched_policy ())),
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (0);
+            }
         }
 
       // Wait for task to exit.

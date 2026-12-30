@@ -193,7 +193,7 @@ public:
   IpAddress( IpAddress const  &ipaddr);
 
   /// construct an IP address with a GenAddress
-  IpAddress( GenAddress const &genaddr);
+  IpAddress(GenAddress const &genaddr);
   /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
   ~IpAddress() override;
 
@@ -294,7 +294,7 @@ public:
   int valid() const;
 
   /// how many addresses associated with this hostname
-  int how_many_addresses();
+  int how_many_addresses() const;
 
   /// return next address
   int next (IpAddress &addr);
@@ -326,11 +326,11 @@ public:
   UdpAddress( UdpAddress const &udpaddr);
 
   /// construct a Udp address with a GenAddress
-  UdpAddress( GenAddress const &genaddr);
+  UdpAddress(GenAddress const &genaddr);
 
   /// construct a Udp address with an IpAddress
   /// default port # to zero
-  UdpAddress( IpAddress const &ipaddr);
+  UdpAddress(IpAddress const &ipaddr);
   ~UdpAddress() override;
 
   /// syntax type
@@ -389,7 +389,7 @@ public:
   MacAddress( MacAddress const  &macaddr);
 
   /// construct a MacAddress with a GenAddress
-  MacAddress( GenAddress const &genaddr);
+  MacAddress(GenAddress const &genaddr);
   ~MacAddress() override;
 
   /// syntax type
@@ -447,7 +447,7 @@ public:
    NetbiosAddress( NetbiosAddress const& nbaddr);
 
    /// construct with a GenAddress
-   NetbiosAddress( GenAddress const& genaddr);
+   NetbiosAddress(GenAddress const &genaddr);
    ~NetbiosAddress() override;
 
    char const *to_string() override;
@@ -499,7 +499,7 @@ public:
   DecNetAddress( DecNetAddress const& decaddr);
 
   /// construct with a GenAddress
-  DecNetAddress( GenAddress const& genaddr);
+  DecNetAddress(GenAddress const &genaddr);
   ~DecNetAddress() override;
 
   char const *to_string() override;
@@ -542,7 +542,7 @@ public:
   AppleTalkAddress( AppleTalkAddress const& atkaddr);
 
   /// construct with a GenAddress
-  AppleTalkAddress( GenAddress const& genaddr);
+  AppleTalkAddress(GenAddress const &genaddr);
   ~AppleTalkAddress() override;
 
   char const *to_string() override;
@@ -598,7 +598,7 @@ public:
   IpxAddress( IpxAddress const  &ipxaddr);
 
   /// construct with a GenAddress
-  IpxAddress( GenAddress const &genaddr);
+  IpxAddress(GenAddress const &genaddr);
   ~IpxAddress() override;
 
   /// syntax type
@@ -658,10 +658,10 @@ public:
   IpxSockAddress( IpxSockAddress const &ipxaddr);
 
   ///constructor with a GenAddress
-  IpxSockAddress( GenAddress const &genaddr);
+  IpxSockAddress(GenAddress const &genaddr);
 
   /// default socket # is 0
-  IpxSockAddress( IpxAddress const &ipxaddr);
+  IpxSockAddress(IpxAddress const &ipxaddr);
   ~IpxSockAddress() override;
 
   /// syntax type
@@ -715,10 +715,10 @@ public:
   GenAddress (char const *addr = "");
 
   /// constructor with an Address
-  GenAddress( Address const &addr);
+  GenAddress(Address const &addr);
 
   /// constructor with another GenAddress
-  GenAddress( GenAddress const &addr);
+  GenAddress(GenAddress const &addr);
   ~GenAddress() override;
 
   /// get the snmp syntax of the contained address

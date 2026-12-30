@@ -32,11 +32,11 @@ void EchoEventConsumer_i::push (RtecEventComm::EventSet const &events)
       out << "  text: "   << eventData;
     }
 
-    ACE_OS::printf("%s\n", out.str().c_str()); // printf is synchronized
+    ACE_OS::printf("%s\n", out.str ().c_str ()); // printf is synchronized
   }
   if (--event_limit_ <= 0) {
     supplier_->disconnect_push_supplier();
-    orb_->shutdown(0);
+    orb_->shutdown(false);
   }
 }
 
@@ -44,9 +44,9 @@ void EchoEventConsumer_i::push (RtecEventComm::EventSet const &events)
 void EchoEventConsumer_i::disconnect_push_consumer ()
 {
   // Deactivate this object.
-  CORBA::Object_var const obj = orb_->resolve_initial_references("POACurrent");
+  CORBA::Object_var const obj = this->orb_->resolve_initial_references ("POACurrent");
   PortableServer::Current_var const current = PortableServer::Current::_narrow (obj.in ());
   PortableServer::POA_var const poa = current->get_POA ();
-  PortableServer::ObjectId_var objectId = current->get_object_id();
-  poa->deactivate_object(objectId.in());
+  PortableServer::ObjectId_var const object_id = current->get_object_id ();
+  poa->deactivate_object (object_id.in ());
 }

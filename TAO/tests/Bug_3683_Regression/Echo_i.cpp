@@ -3,7 +3,7 @@
 // Set the ORB pointer.
 
 void
-Echo_i::orb (CORBA::ORB_ptr o)
+Echo_i::orb (CORBA::ORB_ptr const o)
 {
   this->orb_ = CORBA::ORB::_duplicate (o);
 }

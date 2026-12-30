@@ -187,11 +187,7 @@ TAO_AV_Endpoint_Process_Strategy::get_vdev ()
   try
     {
       char vdev_name [BUFSIZ];
-      ACE_OS::sprintf (vdev_name,
-                       "%s:%s:%ld",
-                       "VDev",
-                       this->host_,
-                       (long) this->pid_);
+      ACE_OS::sprintf (vdev_name, "%s:%s:%ld", "VDev", this->host_, (long) this->pid_);
 
       if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)%s\n",vdev_name));
 
@@ -258,11 +254,7 @@ TAO_AV_Endpoint_Process_Strategy_A::get_stream_endpoint ()
   try
     {
       char stream_endpoint_name[BUFSIZ];
-      ACE_OS::sprintf (stream_endpoint_name,
-                       "%s:%s:%ld",
-                       "Stream_Endpoint_A",
-                       this->host_,
-                       (long) this->pid_);
+      ACE_OS::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_A", this->host_, (long) this->pid_);
 
       if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)%s\n",stream_endpoint_name));
 
@@ -290,8 +282,7 @@ TAO_AV_Endpoint_Process_Strategy_A::get_stream_endpoint ()
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception (
-        "TAO_AV_Endpoint_Process_Strategy_A::get_stream_endpoint");
+      ex._tao_print_exception ("TAO_AV_Endpoint_Process_Strategy_A::get_stream_endpoint");
       return -1;
     }
   return 0;
@@ -343,11 +334,7 @@ TAO_AV_Endpoint_Process_Strategy_B::get_stream_endpoint ()
   try
     {
       char stream_endpoint_name[BUFSIZ];
-      ACE_OS::sprintf (stream_endpoint_name,
-                       "%s:%s:%ld",
-                       "Stream_Endpoint_B",
-                       this->host_,
-                       (long) this->pid_);
+      ACE_OS::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_B", this->host_, (long) this->pid_);
 
       if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)%s\n",stream_endpoint_name));
 
@@ -358,8 +345,7 @@ TAO_AV_Endpoint_Process_Strategy_B::get_stream_endpoint ()
       Stream_Endpoint_B_Name [0].id = CORBA::string_dup (stream_endpoint_name);
 
       // Get the CORBA::Object reference
-      CORBA::Object_var stream_endpoint_b =
-        this->naming_context_->resolve (Stream_Endpoint_B_Name);
+      CORBA::Object_var stream_endpoint_b = this->naming_context_->resolve (Stream_Endpoint_B_Name);
 
       // Narrow the reference
       this->stream_endpoint_b_ =

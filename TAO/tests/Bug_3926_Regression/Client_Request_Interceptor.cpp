@@ -4,8 +4,8 @@
 #include "ace/Log_Msg.h"
 
 Client_Request_Interceptor::Client_Request_Interceptor (
-  char const *orb_id,
-  char const *forward_str)
+  char const *const orb_id,
+  char const *const forward_str)
   : orb_id_ (CORBA::string_dup (orb_id)),
     orb_ (),
     request_count_ (0),

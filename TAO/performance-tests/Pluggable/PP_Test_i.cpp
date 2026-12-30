@@ -53,8 +53,6 @@ Pluggable_Test_Factory_i::Pluggable_Test_Factory_i (CORBA::ORB_ptr orb)
 
 // Factory Destructor
 
-Pluggable_Test_Factory_i::~Pluggable_Test_Factory_i () = default;
-
 Pluggable_Test_ptr
 Pluggable_Test_Factory_i::make_pluggable_test ()
 {

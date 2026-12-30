@@ -197,7 +197,7 @@ client (void *arg)
 #if (defined ACE_RECVPKTINFO6 || defined ACE_RECVPKTINFO) && !defined ACE_FACE_SAFETY_EXTENDED
           if (local_addr != to_addr)
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) local addr is not equal to sent-to addr\n")));
+                          ACE_TEXT ("(%P|%t) local addr is not equal to sent-to addr\n")));
 #endif
         }
     }

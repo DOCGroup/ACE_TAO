@@ -60,10 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
           output_file = ACE_OS::fopen (proxy_ior, "w");
           if (output_file == nullptr)
             {
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot open output file for writing IOR: %s",
-                                 proxy_ior),
-                                1);
+              ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", proxy_ior), 1);
             }
           ACE_OS::fprintf (output_file, "%s", ior.in ());
           ACE_OS::fclose (output_file);
@@ -88,10 +85,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
           output_file = ACE_OS::fopen (control_ior, "w");
           if (output_file == nullptr)
             {
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot open output file for writing IOR: %s",
-                                 control_ior),
-                                1);
+              ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", control_ior), 1);
             }
           ACE_OS::fprintf (output_file, "%s", ior.in ());
           ACE_OS::fclose (output_file);
@@ -121,13 +115,13 @@ Manager::~Manager ()
 }
 
 CORBA::ORB_ptr
-Manager::orb ()
+Manager::orb () const
 {
   return CORBA::ORB::_duplicate (this->orb_.in ());
 }
 
 CORBA::Object_ptr
-Manager::server ()
+Manager::server () const
 {
   return CORBA::Object::_duplicate (this->server_.in ());
 }
@@ -158,8 +152,7 @@ Manager::init (int argc, ACE_TCHAR * argv[])
     root_poa_var->create_id_assignment_policy (PortableServer::USER_ID);
 
   // Lifespan policy
-  policies[1] =
-    root_poa_var->create_lifespan_policy (PortableServer::PERSISTENT);
+  policies[1] = root_poa_var->create_lifespan_policy (PortableServer::PERSISTENT);
 
   // Tell the POA to use a servant manager
   policies[2] =
@@ -172,9 +165,7 @@ Manager::init (int argc, ACE_TCHAR * argv[])
   ACE_CString name = "newPOA";
 
   this->new_poa_var_ =
-    root_poa_var->create_POA (name.c_str (),
-                              poa_manager_var.in (),
-                              policies);
+    root_poa_var->create_POA (name.c_str (), poa_manager_var.in (), policies);
 
   // Creation of childPOAs is over. Destroy the Policy objects.
   for (CORBA::ULong i = 0;
@@ -207,9 +198,7 @@ Manager::activate_servant ()
   // which uses ServantLocator.
   PortableServer::ObjectId_var const oid_var = PortableServer::string_to_ObjectId ("Simple_Server");
 
-  this->server_ =
-    new_poa_var_->create_reference_with_id (oid_var.in (),
-                                            "IDL:Simple_Server:1.0");
+  this->server_ = new_poa_var_->create_reference_with_id (oid_var.in (), "IDL:Simple_Server:1.0");
 
   return 0;
 }

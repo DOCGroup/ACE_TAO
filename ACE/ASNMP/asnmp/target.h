@@ -132,9 +132,10 @@ public:
 protected:
   ///     SnmpTarget(const SnmpTarget &);
   SnmpTarget();
+  SnmpTarget (SnmpTarget const &) = default;
 
   /// used by derived class instances
-  int validity_;
+  bool validity_ {};
 
   /// instance value xmit timeout in milli secs
   unsigned long timeout_;
@@ -172,16 +173,17 @@ class ASNMP_Export UdpTarget : public SnmpTarget
 {
 public:
   UdpTarget();
+  UdpTarget (UdpTarget const &) = default;
 
   /**
     * constructor with only address
     * assumes default as public, public
     * can be constructed with IP address object
     */
-  UdpTarget( UdpAddress const& udp);
+  UdpTarget(UdpAddress const &udp);
 
   /// can be constructed with Udp address object TODO: merge addresses
-  UdpTarget( ACE_INET_Addr& ace_inet_addr);
+  UdpTarget(ACE_INET_Addr &ace_inet_addr);
   ~UdpTarget () override;
 
   /// @name Set methods.

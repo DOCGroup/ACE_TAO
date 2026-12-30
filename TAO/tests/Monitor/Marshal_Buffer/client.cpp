@@ -27,7 +27,7 @@ private:
   CORBA::ORB_ptr orb_;
 
 public:
-  ORB_Runner (CORBA::ORB_ptr orb)
+  explicit ORB_Runner (CORBA::ORB_ptr orb)
     : orb_ (orb)
   {}
   ORB_Runner (ORB_Runner const &) = delete;
@@ -79,10 +79,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (monitor_output_file, "w"), &ACE_OS::fclose);
 
-        if (!output_file)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR, "Can't open output file for writing IOR: %s", monitor_output_file), 1);
-          }
+      if (!output_file)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "Can't open output file for writing IOR: %s", monitor_output_file), 1);
+        }
 
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

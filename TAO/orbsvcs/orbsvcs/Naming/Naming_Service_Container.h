@@ -145,10 +145,10 @@ public:
   /// @{
 
   /// Returns 1 if the container is empty, otherwise returns 0.
-  int is_empty () const;
+  bool is_empty () const;
 
   /// Returns 1 if the container is full, otherwise returns 0.
-  int is_full () const;
+  bool is_full () const;
 
   /// @}
   /// @name Classic unordered set operations

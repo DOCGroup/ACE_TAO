@@ -41,10 +41,9 @@ TAO_UTF16_BOM_Factory::init (int argc, ACE_TCHAR *argv[])
     else
     {
       TAOLIB_ERROR ((LM_ERROR,
-        ACE_TEXT ("(%P|%t)TAO_UTF16_BOM_Factory parameter error: %s\n")
-        ACE_TEXT ("Usage: TAO_UTF16_BOM_Factory \"-forceBE\"\n")
-        , argv[narg]
-        ));
+                         ACE_TEXT ("(%P|%t)TAO_UTF16_BOM_Factory parameter error: %s\n")
+                         ACE_TEXT ("Usage: TAO_UTF16_BOM_Factory \"-forceBE\"\n"),
+                         argv[narg]));
       return -1;
     }
   }
@@ -113,9 +112,8 @@ TAO_UTF16_BOM_Factory::create_translator () const
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - UTF16_BOM_Factory: ")
-                      ACE_TEXT ("Cannot create translator\n")
-          ));
+                           ACE_TEXT ("TAO (%P|%t) - UTF16_BOM_Factory: ")
+                           ACE_TEXT ("Cannot create translator\n")));
         }
     }
   }

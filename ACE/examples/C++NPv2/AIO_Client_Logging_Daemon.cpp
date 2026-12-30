@@ -97,7 +97,7 @@ void AIO_Output_Handler::open
   reader_.read (*mb, 1);
   ACE_Sig_Action no_sigpipe ((ACE_SignalHandler) SIG_IGN);
   no_sigpipe.register_action (SIGPIPE, nullptr);
-  can_write_ = 1;
+  can_write_ = true;
   start_write (nullptr);
 }
 
@@ -107,7 +107,7 @@ void AIO_Output_Handler::start_write (ACE_Message_Block *mblk) {
     getq (mblk, &nonblock);
   }
   if (mblk != nullptr) {
-    can_write_ = 0;
+    can_write_ = false;
     if (writer_.write (*mblk, mblk->length ()) == -1)
     {
       ungetq (mblk);
@@ -121,7 +121,7 @@ void AIO_Output_Handler::handle_read_stream
   writer_.cancel ();
   ACE_OS::closesocket (result.handle ());
   handle (ACE_INVALID_HANDLE);
-  can_write_ = 0;
+  can_write_ = false;
   CLD_CONNECTOR::instance ()->reconnect ();
 }
 
@@ -288,9 +288,9 @@ int AIO_CLD_Connector::validate_connection
 
   if (SSL_connect (ssl_) == -1
       || SSL_shutdown (ssl_) == -1)
-    {
-      return -1;
-    }
+  {
+    return -1;
+  }
   return 0;
 }
 
@@ -315,6 +315,7 @@ int AIO_Client_Logging_Daemon::init
                        ACE_Get_Opt::ARG_REQUIRED);
 
   for (int c; (c = get_opt ()) != -1;)
+  {
     switch (c) {
     case 'p': // Client logging daemon acceptor port number.
       cld_port = static_cast<u_short> (ACE_OS::atoi (get_opt.opt_arg ()));
@@ -327,6 +328,7 @@ int AIO_Client_Logging_Daemon::init
         (sld_host, get_opt.opt_arg (), MAXHOSTNAMELEN);
       break;
     }
+  }
 
   if (cld_addr_.set (cld_port) == -1 ||
       sld_addr_.set (sld_port, sld_host) == -1)

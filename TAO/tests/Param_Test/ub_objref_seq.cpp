@@ -244,8 +244,8 @@ void
 Test_ObjRef_Sequence::print_sequence (Param_Test::Coffee_Mix const &s)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %u\n"
+              "length = %u\n",
               s.maximum (),
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));

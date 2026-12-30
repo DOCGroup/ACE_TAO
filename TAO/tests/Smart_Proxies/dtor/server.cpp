@@ -6,7 +6,8 @@
 class Test_i : public virtual POA_Test
 {
 public:
-  Test_i (CORBA::ORB_ptr orb);
+  explicit Test_i (CORBA::ORB_ptr orb);
+
   Test_i (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i const &) = delete;
@@ -81,27 +82,25 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    // Obtain RootPOA.
-    CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
+      // Obtain RootPOA.
+      CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
 
-    PortableServer::POA_var root_poa = PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var root_poa = PortableServer::POA::_narrow (obj.in ());
 
     // Get the POAManager of the RootPOA
     PortableServer::POAManager_var poa_mgr =
       root_poa->the_POAManager ();
 
-    poa_mgr->activate ();
+      poa_mgr->activate ();
 
     // Create a servant
     Test_i servant (orb.in ());
 
-    PortableServer::ObjectId_var oid =
-      root_poa->activate_object (std::addressof (servant));
+      PortableServer::ObjectId_var oid = root_poa->activate_object (std::addressof (servant));
 
-    obj = root_poa->id_to_reference (oid.in ());
+      obj = root_poa->id_to_reference (oid.in ());
 
-    CORBA::String_var ior =
-      orb->object_to_string (obj.in());
+      CORBA::String_var ior = orb->object_to_string (obj.in ());
 
     // If the ior_output_file exists, output the ior to it
     if (options.ior_output_file != 0)
@@ -109,28 +108,30 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
 
-        if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file %s for writing IOR: %C",
-                             options.ior_output_file,
-                             ior.in ()),
-                            1);
+          if (!output_file)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Cannot open output file %s for writing IOR: %C",
+                                 options.ior_output_file,
+                                 ior.in ()),
+                                1);
+            }
 
-        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-      }
-    else
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+        }
+      else
       {
         ACE_ERROR_RETURN ((LM_ERROR, "ior file name is null\n"), 1);
       }
 
-    orb->run ();
+      orb->run ();
 
-    ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
+      ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
 
-    root_poa->destroy (true, true);
+      root_poa->destroy (true, true);
 
-    orb->destroy ();
-  }
+      orb->destroy ();
+    }
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception in setting up server");

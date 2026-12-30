@@ -33,13 +33,13 @@ public:
 
   ACE_Mem_Map *map () const;
 
-  void can_map (int);
+  void can_map (bool);
 
 private:
   ACE_SYNCH_MUTEX lock_;
   ACE_Mem_Map *map_;
 
-  int can_map_;
+  bool can_map_;
 };
 
 #endif /* JAWS_FILE_H */

@@ -205,7 +205,7 @@ TAO::HTIOP::Connector::make_connection (TAO::Profile_Transport_Resolver *,
       ACE_NEW_RETURN (proxy,
                       ACE_INET_Addr(static_cast<u_short> (proxy_port),proxy_host.c_str()),
                       0);
-      ACE_NEW_RETURN (session, ACE::HTBP::Session (session_id,proxy, 1), 0);
+      ACE_NEW_RETURN (session, ACE::HTBP::Session (session_id, proxy, true), 0);
       if (ACE::HTBP::Session::add_session (session) == -1)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -314,9 +314,11 @@ TAO::HTIOP::Connector::cancel_svc_handler (
     dynamic_cast<TAO::HTIOP::Connection_Handler*> (svc_handler);
 
   if (handler)
+    {
       // Cancel from the connector
       //      this->base_connector_.cancel (handler);
-    return 0;
+      return 0;
+    }
 
   return -1;
 }
@@ -371,9 +373,9 @@ TAO::HTIOP::Connector::check_prefix (char const *endpoint)
 {
   // Check for a valid string
   if (!endpoint || !*endpoint)
-    {
-      return -1;  // Failure
-    }
+  {
+    return -1;  // Failure
+  }
 
   char const *protocol[] = { "htiop" };
 

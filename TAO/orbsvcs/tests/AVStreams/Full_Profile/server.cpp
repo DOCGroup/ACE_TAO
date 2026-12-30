@@ -47,9 +47,9 @@ FTP_Server_Callback::receive_frame (ACE_Message_Block *frame,
   while (frame != nullptr)
     {
       int result = ACE_OS::fwrite (frame->rd_ptr (),
-                                   frame->length (),
-                                   1,
-                                   FTP_SERVER::instance ()->file ());
+                     frame->length (),
+                     1,
+                     FTP_SERVER::instance ()->file ());
       if (result == 0)
       {
         ACE_ERROR_RETURN ((LM_ERROR, "FTP_Server_Flow_Handler::fwrite failed\n"), -1);
@@ -76,7 +76,7 @@ Server::Server ()
 }
 
 AVStreams::protocolSpec
-Server::protocols ()
+Server::protocols () const
 {
   AVStreams::protocolSpec protocols (2);
   protocols.length (2);
@@ -86,7 +86,7 @@ Server::protocols ()
 }
 
 char const *
-Server::format ()
+Server::format () const
 {
   return "UNS:ftp";
 }
@@ -136,8 +136,7 @@ Server::init (int argc,
       server_sep_b_name [0].id = CORBA::string_dup ("Server_StreamEndPoint_b");
 
       // Register the video control object with the naming server.
-      this->my_naming_client_->rebind (server_sep_b_name,
-                                       sep_b_.in ());
+      this->my_naming_client_->rebind (server_sep_b_name, this->sep_b_.in ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -196,7 +195,7 @@ Server::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 FILE *
-Server::file ()
+Server::file () const
 {
   return this->fp_;
 }

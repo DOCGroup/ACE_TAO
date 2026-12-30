@@ -58,7 +58,7 @@ public:
   Counter32& operator=( unsigned long const i);
 
   /// otherwise, behave like an unsigned long int
-  operator unsigned long();
+  operator unsigned long() const;
 };
 
 #endif // COUNTER_

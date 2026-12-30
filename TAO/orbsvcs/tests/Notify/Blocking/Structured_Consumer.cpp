@@ -25,6 +25,7 @@ class Consumer_Client : public Notify_Test_Client
 public:
   Consumer_Client& operator= (Consumer_Client const&) = delete;
   Consumer_Client& operator= (Consumer_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
@@ -133,7 +134,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     create_consumers (admin.in (), &client);
 
-    sig->go ();
+      sig->go ();
 
     ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 
@@ -142,8 +143,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
     consumer_1->disconnect();
 
-    sig->done ();
-  }
+      sig->done ();
+    }
   catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Error: ");

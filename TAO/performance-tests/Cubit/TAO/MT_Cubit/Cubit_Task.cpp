@@ -99,9 +99,9 @@ Cubit_Task::svc ()
   // created!
 
   for (u_int i = 0; i < num_of_objs_; ++i)
-    {
+        {
       delete this->servants_[i];
-    }
+        }
 
   return 0;
 }
@@ -143,8 +143,7 @@ Cubit_Task::initialize_orb ()
           ACE_NEW_RETURN (GLOBALS::instance ()->barrier_,
                           ACE_Barrier (GLOBALS::instance ()->num_of_objs + 1),
                           -1);
-          ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ready_mon,
-                                    GLOBALS::instance ()->ready_mtx_, 1));
+          ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ready_mon, GLOBALS::instance ()->ready_mtx_, 1));
           GLOBALS::instance ()->ready_ = 1;
           GLOBALS::instance ()->ready_cnd_.broadcast ();
         }

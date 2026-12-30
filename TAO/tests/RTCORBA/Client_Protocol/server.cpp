@@ -14,8 +14,7 @@ public:
   Test_i &operator= (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i &&) = delete;
-  Test_i (CORBA::ORB_ptr orb);
-
+  explicit Test_i (CORBA::ORB_ptr orb);
   void test_method () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -73,9 +72,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
         break;
 
       case 'p':
-        result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
-                           "%u",
-                           &options.protocol_type);
+        result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()), "%u", &options.protocol_type);
         if (result == 0 || result == EOF)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -116,14 +113,10 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
 }
 
 int
-create_object (PortableServer::POA_ptr poa,
-               CORBA::ORB_ptr orb,
-               Test_i *server_impl,
-               ACE_TCHAR const *filename)
+create_object (PortableServer::POA_ptr poa, CORBA::ORB_ptr orb, Test_i * const server_impl, ACE_TCHAR const *filename)
 {
   // Register with poa.
-  PortableServer::ObjectId_var id =
-    poa->activate_object (server_impl);
+  PortableServer::ObjectId_var id = poa->activate_object (server_impl);
 
   CORBA::Object_var server =
     poa->id_to_reference (id.in ());
@@ -141,10 +134,7 @@ create_object (PortableServer::POA_ptr poa,
         ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
       if (!output_file)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s",
-                             filename),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", filename), -1);
         }
       ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
     }

@@ -49,8 +49,8 @@ IBM1047_ISO8859::read_string (ACE_InputCDR& in,
       delete [] x;
     }
 
-  x = 0;
-  return 0;
+  x = nullptr;
+  return false;
 }
 
 ACE_CDR::Boolean

@@ -59,7 +59,7 @@ TAO_UIPMC_Acceptor::create_profile (
   return 0;
 }
 
-int
+bool
 TAO_UIPMC_Acceptor::is_collocated (TAO_Endpoint const *)
 {
   // @@ Not clear how
@@ -67,7 +67,7 @@ TAO_UIPMC_Acceptor::is_collocated (TAO_Endpoint const *)
   // be collocated, but we still need to send the request out on
   // the network to see if there are any other servants in the
   // group.
-  return 0;  // Not collocated
+  return false;  // Not collocated
 }
 
 int
@@ -143,7 +143,9 @@ TAO_UIPMC_Acceptor::open (
       else
         {
           if (cp_pos[1] == ':')    // Look for a port
-            port_separator_loc = cp_pos + 1;
+            {
+              port_separator_loc = cp_pos + 1;
+            }
           else
             {
               port_separator_loc = nullptr;
@@ -205,10 +207,7 @@ TAO_UIPMC_Acceptor::open (
 
   this->hosts_[0] = nullptr;
 
-  if (this->hostname (orb_core,
-                      addr,
-                      this->hosts_[0],
-                      specified_hostname) != 0)
+  if (this->hostname (orb_core, addr, this->hosts_[0], specified_hostname) != 0)
   {
     return -1;
   }
@@ -398,9 +397,9 @@ int
 TAO_UIPMC_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
-    {
-      return 0;  // No options to parse.  Not a problem.
-    }
+  {
+    return 0;  // No options to parse.  Not a problem.
+  }
 
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.
@@ -497,9 +496,9 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
             }
         }
       else
-        {
-          break;  // No other options.
-        }
+      {
+        break;  // No other options.
+      }
     }
   return 0;
 }

@@ -614,7 +614,7 @@ ACE_Hash_Multi_Map_Const_Iterator_Base<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, A
 {
   ACE_TRACE ("ACE_Hash_Multi_Map_Const_Iterator_Base<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::done");
 
-  return this->map_man_->table_ == 0
+  return this->map_man_->table_ == nullptr
     || this->index_ >= (ssize_t) this->map_man_->total_size_
     || this->index_ < 0;
 }

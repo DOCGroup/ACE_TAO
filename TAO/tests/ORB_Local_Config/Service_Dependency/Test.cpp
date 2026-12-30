@@ -142,10 +142,10 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
     {
       one->process_directive (
         ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("ORBInitializer_Registry",
-                                      "TAO_PI",
-                                      TAO_VERSION,
-                                      "_make_ORBInitializer_Registry",
-                                      ""));
+                                                 "TAO_PI",
+                                                 TAO_VERSION,
+                                                 "_make_ORBInitializer_Registry",
+                                                 ""));
       oir =
         ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance
         (one.get (), "ORBInitializer_Registry");
@@ -160,9 +160,9 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
   if (glob_size != glob->services_count ())
     {
       ACE_ERROR ((LM_ERROR,
-              "Expected %d local static service registrations, found %d\n",
-              glob_size,
-              glob->services_count ()));
+                  "Expected %B local static service registrations, found %B\n",
+                  glob_size,
+                  glob->services_count ()));
       return -1;
     }
 
@@ -244,18 +244,19 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
               " (although ORBInitializer_Registry already did it) ...\n"));
 
   one->process_directive
-    (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE("PolicyFactory_Loader",
-                                   "TAO_PI",
-                                   TAO_VERSION,
-                                   "_make_TAO_PolicyFactory_Loader",
-                                   ""));
+    (
+    ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("PolicyFactory_Loader",
+                                             "TAO_PI",
+                                             TAO_VERSION,
+                                             "_make_TAO_PolicyFactory_Loader",
+                                             ""));
 
 
   if (0 == ACE_Dynamic_Service <ACE_Service_Object>::instance
       (one.get (), "PolicyFactory_Loader"))
     ACE_ERROR_RETURN ((LM_ERROR,
-                      ACE_TEXT ("Error: Expected to find PolicyFactory_Loader locally\n")),
-                     -1);
+                       ACE_TEXT ("Error: Expected to find PolicyFactory_Loader locally\n")),
+                      -1);
 
 
   ACE_DEBUG ((LM_DEBUG,
@@ -270,8 +271,8 @@ testServiceDependency (int, ACE_TCHAR *[])
 {
   ACE_TRACE ("testServiceDependency");
 
-  ACE_DEBUG ((LM_DEBUG, "sizeof (ACE_DLL) == %d\n", sizeof (ACE_DLL)));
-  ACE_DEBUG ((LM_DEBUG, "sizeof (ACE_Dynamic_Service_Dependency) == %d\n",
+  ACE_DEBUG ((LM_DEBUG, "sizeof (ACE_DLL) == %B\n", sizeof (ACE_DLL)));
+  ACE_DEBUG ((LM_DEBUG, "sizeof (ACE_Dynamic_Service_Dependency) == %B\n",
               sizeof (ACE_Dynamic_Service_Dependency)));
 
   TAO_Codeset_Manager *codeset_manager {};
@@ -282,11 +283,12 @@ testServiceDependency (int, ACE_TCHAR *[])
     ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> const one (new ACE_Service_Gestalt_Test (10));
 
     int const result = one->process_directive
-      (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE("TAO_Codeset",
-                                     "TAO_Codeset",
-                                     TAO_VERSION,
-                                     "_make_TAO_Codeset_Manager_Factory",
-                                     ""));
+      (
+      ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("TAO_Codeset",
+                                               "TAO_Codeset",
+                                               TAO_VERSION,
+                                               "_make_TAO_Codeset_Manager_Factory",
+                                               ""));
     if (result != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

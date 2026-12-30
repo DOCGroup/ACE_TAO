@@ -15,7 +15,7 @@ class FooServantList
     FooServantList(ACE_TCHAR const *prefix,
                    unsigned num_servants,
                    unsigned num_clients,
-                   int      collocated_test,
+                   bool     collocated_test,
                    int      servant_to_deactivate,
                    CORBA::ORB_ptr orb);
     ~FooServantList();

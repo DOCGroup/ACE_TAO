@@ -61,7 +61,7 @@ FooServantList::create_and_activate (PortableServer::POA_ptr poa)
           throw TestException ();
         }
 
-      ACE_OS::fprintf(ior_file.get (), "%s", ior.in());
+      ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
     }
 }
 

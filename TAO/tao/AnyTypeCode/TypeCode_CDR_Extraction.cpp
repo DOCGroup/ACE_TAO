@@ -96,9 +96,9 @@ namespace
 
     if (!(cdr.skip_ulong () // Skip encapsulation length.
           && cdr >> TAO_InputCDR::to_boolean (byte_order)))
-      {
-        return false;
-      }
+    {
+      return false;
+    }
 
     cdr.reset_byte_order (byte_order);
 
@@ -167,7 +167,9 @@ namespace
             // list and then compare the others.
             size_t const old_size = tcs.size ();
             if (tcs.size (old_size + 1) == -1)  // Incremental growth -- *sigh*
-              return false;
+              {
+                return false;
+              }
 
             TAO::TypeCodeFactory::TC_Info & new_info = tcs[old_size];
             new_info.type = info.type;
@@ -405,7 +407,9 @@ TAO::TypeCodeFactory::tc_objref_factory (CORBA::TCKind kind,
                       tc_constant_id) == 0)
     {
       if (!cdr.skip_string ())  // No need to demarshal the name.
-        return false;
+        {
+          return false;
+        }
 
       CORBA::TypeCode_ptr tc_constant = CORBA::TypeCode::_nil ();
       switch (kind)
@@ -529,7 +533,7 @@ TAO::TypeCodeFactory::tc_struct_factory (CORBA::TCKind kind,
 
       for (size_t i {}; i < len; ++i)
         {
-          TAO::TypeCodeFactory::TC_Info & info = recursive_tc[i];
+        TAO::TypeCodeFactory::TC_Info const & info = recursive_tc[i];
 
           TAO::TypeCode::Indirected_Type * const rtc =
             dynamic_cast<TAO::TypeCode::Indirected_Type *> (info.type);
@@ -590,7 +594,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
   if (!(cdr >> TAO_InputCDR::to_string (id.out (), 0)
         && cdr >> TAO_InputCDR::to_string (name.out (), 0)
         && cdr >> discriminant_type.out ())) // No need to use tc_demarshal()
-    return false;
+    {
+      return false;
+    }
 
   CORBA::TCKind const discriminant_kind =
     discriminant_type->kind ();
@@ -626,7 +632,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
       elem_type & member = cases[i];
 
       TAO::TypeCode::Case<CORBA::String_var, CORBA::TypeCode_var> *
-        the_case = nullptr;
+        the_case {};
 
       // Ugly.  *sigh*
       switch (discriminant_kind)
@@ -1607,10 +1613,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
                                                                                 CORBA::TypeCode_var>>;
 
           using typecode_type = TAO::TypeCode::Struct<
-            CORBA::String_var,
-            CORBA::TypeCode_var,
-            member_array_type,
-            TAO::True_RefCount_Policy>;
+            CORBA::String_var, CORBA::TypeCode_var, member_array_type, TAO::True_RefCount_Policy>;
 
           typecode_type * const tc_struct = dynamic_cast<typecode_type *>(tc_direct);
           for (size_t j {}; j < len; ++j)

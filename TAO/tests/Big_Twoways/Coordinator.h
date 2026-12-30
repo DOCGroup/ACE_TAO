@@ -9,14 +9,14 @@ class Coordinator
   : public virtual POA_Test::Coordinator
 {
 public:
-  Coordinator (CORBA::ULong peer_count);
+  explicit Coordinator (CORBA::ULong peer_count);
   Coordinator (Coordinator const &) = delete;
   Coordinator (Coordinator &&) = delete;
   Coordinator &operator= (Coordinator const &) = delete;
   Coordinator &operator= (Coordinator &&) = delete;
 
   /// Check if all the peers have registered already
-  int has_all_peers () const;
+  bool has_all_peers () const;
 
   /// Check a session on each peer
   void create_session_list (Test::Session_Control_ptr session_control,
@@ -45,7 +45,7 @@ private:
   size_t peer_count_;
 
   /// Array's capacity
-  size_t peer_max_;
+  size_t const peer_max_;
 };
 
 #include /**/ "ace/post.h"

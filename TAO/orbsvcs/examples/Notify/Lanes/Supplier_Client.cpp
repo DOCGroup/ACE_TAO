@@ -79,7 +79,7 @@ TAO_Notify_Lanes_Supplier_Client::initialize ()
 }
 
 CosNotifyChannelAdmin::EventChannel_ptr
-TAO_Notify_Lanes_Supplier_Client::create_ec ()
+TAO_Notify_Lanes_Supplier_Client::create_ec () const
 {
   CosNotifyChannelAdmin::EventChannel_var ec {};
 
@@ -149,7 +149,7 @@ TAO_Notify_Lanes_Supplier_Client::run ()
 }
 
 void
-TAO_Notify_Lanes_Supplier_Client::write_ior ()
+TAO_Notify_Lanes_Supplier_Client::write_ior () const
 {
   CosNotifyComm::StructuredPushSupplier_var objref = this->supplier_->_this ();
 
@@ -190,7 +190,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize an ORB
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Create a holder for the common ORB Objects.
       TAO_Notify_ORB_Objects orb_objects;
@@ -205,7 +205,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (client.parse_args (argc, argv) != 0)
         {
-          ACE_DEBUG ((LM_DEBUG, "Supplier_Client::Error parsing options\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Supplier_Client::Error parsing options\n")));
           return -1;
         }
 

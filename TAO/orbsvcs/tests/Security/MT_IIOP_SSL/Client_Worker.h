@@ -43,7 +43,7 @@ private:
   Simple_Server_var server_;
 
   /// The number of iterations on each client thread.
-  int niterations_;
+  int const niterations_;
 };
 
 #if defined(_MSC_VER)

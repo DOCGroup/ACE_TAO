@@ -33,10 +33,10 @@ public:
 
 private:
   /// The number assigned to this object.
-  CORBA::Short number_;
+  CORBA::Short const number_;
 
   /// Pseudo-reference to the ORB.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 #endif  /* TEST_I_H */

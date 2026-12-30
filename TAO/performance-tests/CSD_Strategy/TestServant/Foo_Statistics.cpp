@@ -36,7 +36,7 @@ Foo_Statistics::actual (unsigned op_num, unsigned count)
 }
 
 bool
-Foo_Statistics::actual_vs_expected()
+Foo_Statistics::actual_vs_expected () const
 {
   for (unsigned i = 0; i < 5; i++)
     {

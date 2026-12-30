@@ -71,14 +71,14 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::svc ()
 #ifdef KOKYU_DSRT_LOGGING
   int prio {};
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("max prio=%d\n")
-              ACE_TEXT ("min prio=%d\n")
-              ACE_TEXT ("active prio=%d\n")
-              ACE_TEXT ("inactive prio=%d\n"),
-              max_prio_,
-              min_prio_,
-              active_prio_,
-              inactive_prio_));
+              ACE_TEXT ("max prio=%Ld\n")
+              ACE_TEXT ("min prio=%Ld\n")
+              ACE_TEXT ("active prio=%Ld\n")
+              ACE_TEXT ("inactive prio=%Ld\n"),
+              this->max_prio_,
+              this->min_prio_,
+              this->active_prio_,
+              this->inactive_prio_));
 
   if (ACE_OS::thr_getprio (scheduler_thr_handle, prio) == -1)
     {
@@ -99,7 +99,7 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::svc ()
   ACE_DEBUG ((LM_DEBUG, "(%t): Scheduler thread prio is %d\n", prio));
 #endif /*DSRT_LOGGING*/
 
-  while(1)
+  while (true)
     {
       ACE_GUARD_RETURN (cond_lock_t,
                         mon,
@@ -124,7 +124,7 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::svc ()
       ACE_DEBUG ((LM_DEBUG, "(%t|%T): sched thread done waiting on cv\n"));
 #endif
 
-      sched_queue_modified_ = 0;
+      sched_queue_modified_ = false;
 
       ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX,
                         synch_lock_mon,
@@ -349,7 +349,7 @@ cancel_schedule_i (Guid_t guid)
 
   ACE_GUARD_RETURN (cond_lock_t,
                     mon, this->sched_queue_modified_cond_lock_, 0);
-  this->sched_queue_modified_ = 1;
+  this->sched_queue_modified_ = true;
   this->sched_queue_modified_cond_.signal ();
   return 0;
 }
@@ -361,7 +361,7 @@ shutdown_i ()
   this->shutdown_flagged_ = 1;
 
   ACE_GUARD_RETURN (cond_lock_t, mon, this->sched_queue_modified_cond_lock_, 0);
-  this->sched_queue_modified_ = 1;
+  this->sched_queue_modified_ = true;
   this->sched_queue_modified_cond_.signal ();
   // We have to wait until the scheduler executive thread shuts
   // down. But we have acquired the lock and if we wait without

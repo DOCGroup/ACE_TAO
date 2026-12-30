@@ -187,8 +187,8 @@ protected:
 
   // = NotifyPublish method
     void offer_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed) override;
+      CosNotification::EventTypeSeq const & added,
+      CosNotification::EventTypeSeq const & removed) override;
 
   // = StructuredPushSupplier methods
   void push_structured_event (

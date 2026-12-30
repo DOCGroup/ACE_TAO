@@ -85,8 +85,8 @@ Notifier_Server::init (int argc,
                                         "child_poa") == -1)
 
    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                      "init_child_poa"),
+                       ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("init_child_poa")),
                       -1);
 
  this->orb_manager_.activate_poa_manager ();
@@ -112,7 +112,7 @@ Notifier_Server::run ()
 }
 
 ACE_Reactor *
-Notifier_Server::reactor ()
+Notifier_Server::reactor () const
 {
   return TAO_ORB_Core_instance ()->reactor ();
 }

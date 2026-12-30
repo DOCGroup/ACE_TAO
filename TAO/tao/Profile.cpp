@@ -121,7 +121,7 @@ TAO_Profile::encode (TAO_OutputCDR &stream) const
 
 #if defined (TAO_ZERO_TAO_OUTPUTCDR_ALLOCATED_BUFFERS)
   // Support limited oref ACE_OS::strcmp
-  (void) std::memset (encap.current()->wr_ptr (), 0, encap.current()->space ());
+  (void) std::memset (encap.current ()->wr_ptr (), 0, encap.current ()->space ());
 #endif /* TAO_ZERO_TAO_OUTPUTCDR_ALLOCATED_BUFFERS */
 
   // Create the profile body
@@ -211,7 +211,7 @@ TAO_Profile::decode (TAO_InputCDR &cdr)
       // If there is extra data in the profile we are supposed to
       // ignore it, but print a warning just in case...
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("%d bytes out of %d left after profile data\n"),
+                  ACE_TEXT ("%B bytes out of %B left after profile data\n"),
                   cdr.length (),
                   encap_len));
     }
@@ -626,11 +626,7 @@ TAO_Profile::parse_string (char const *ior)
 {
   if (!ior || !*ior)
     {
-      throw ::CORBA::INV_OBJREF (
-                   CORBA::SystemException::_tao_minor_code (
-                     0,
-                     EINVAL),
-                   CORBA::COMPLETED_NO);
+      throw ::CORBA::INV_OBJREF (CORBA::SystemException::_tao_minor_code (0, EINVAL), CORBA::COMPLETED_NO);
     }
 
   // Remove the "N.n@" version prefix, if it exists, and verify the

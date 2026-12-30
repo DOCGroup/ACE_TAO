@@ -1,4 +1,5 @@
 #include "tao/default_resource.h"
+#include <string>
 
 #include "tao/debug.h"
 #include "tao/IIOP_Factory.h"
@@ -736,7 +737,7 @@ TAO_Default_Resource_Factory::init_protocol_factories ()
 
   for (; factory != end; ++factory)
     {
-      ACE_CString const &name = (*factory)->protocol_name ();
+      std::string const &name = (*factory)->protocol_name ();
       (*factory)->factory (
         ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (name.c_str ()));
       if ((*factory)->factory () == nullptr)
@@ -849,7 +850,7 @@ TAO_Default_Resource_Factory::allocate_reactor_impl () const
   TAO_RSF_Timer_Queue_Ptr tmq (*this, this->create_timer_queue ());
   ACE_NEW_RETURN (impl,
                   ACE_TP_Reactor (ACE::max_handles (),
-                                  1,
+                                  true,
                                   nullptr,
                                   tmq.get (),
                                   this->reactor_mask_signals_,

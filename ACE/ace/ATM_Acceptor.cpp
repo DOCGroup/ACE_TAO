@@ -42,9 +42,9 @@ ACE_ATM_Acceptor::get_local_addr (ACE_ATM_Addr &local_addr)
 
   if (::WSAIoctl ((int) ((ACE_SOCK_Acceptor *)this) -> get_handle (),
                 SIO_GET_ATM_ADDRESS,
- static_cast<LPVOID> (&deviceID),
+                static_cast<LPVOID> (&deviceID),
                 sizeof (DWORD),
- static_cast<LPVOID> (&addr),
+                static_cast<LPVOID> (&addr),
                 sizeof (ATM_ADDRESS),
                 &ret,
                 0,

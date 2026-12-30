@@ -76,9 +76,9 @@ namespace
            ++level, pMyNode= pMyNode->pNext)
         {
           if (pMyNode->pnc->_is_equivalent (nc))
-            {
-              return level; // Loops backwards this number of levels
-            }
+          {
+            return level; // Loops backwards this number of levels
+          }
         }
 
       return 0; // Not seen before
@@ -102,7 +102,7 @@ namespace
     // Outlaw copying
     NestedNamingContexts (NestedNamingContexts const &);
   };
-  NestedNamingContexts const *NestedNamingContexts::pBottom= 0;
+  NestedNamingContexts const *NestedNamingContexts::pBottom {};
 
   void
   get_tag_name (CORBA::ULong tag, ACE_CString& tag_string)
@@ -134,7 +134,7 @@ namespace
     else
       {
         char buffer[32]= {'\0'};
-        ACE_OS::sprintf( buffer, "%08x (%u)", tag, tag );
+        ACE_OS::sprintf(buffer, "%08x (%u)", tag, tag);
         (tag_string = "Unknown tag: ") += buffer;
       }
   }
@@ -280,8 +280,7 @@ namespace
               {
                 if (showCtxIOR)
                   {
-                    CORBA::String_var str =
-                      orb->object_to_string (obj.in ());
+                    CORBA::String_var str = orb->object_to_string (obj.in ());
                     ACE_DEBUG ((LM_DEBUG, ": %C", str.in ()));
                   }
 
@@ -310,8 +309,7 @@ namespace
 
             if (showIOR)
               {
-                CORBA::String_var str =
-                  orb->object_to_string (obj.in ());
+                CORBA::String_var str = orb->object_to_string (obj.in ());
                 ACE_DEBUG ((LM_DEBUG, ": %C\n", str.in ()));
               }
             else if (CORBA::is_nil (obj.in ()))
@@ -369,8 +367,7 @@ namespace
       CORBA::PolicyList polList (1);
       polList.length (1);
 
-      polList[0] = orb->create_policy(Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
-              anyObjectVal);
+      polList[0] = orb->create_policy(Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE, anyObjectVal);
 
       CORBA::Object_var obj2 = obj->_set_policy_overrides(polList, CORBA::SET_OVERRIDE);
       polList[0]->destroy();
@@ -749,8 +746,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       obj = set_rtt(obj.in ());
 
-      CosNaming::NamingContext_var root_nc =
-        CosNaming::NamingContext::_narrow (obj.in ());
+      CosNaming::NamingContext_var root_nc = CosNaming::NamingContext::_narrow (obj.in ());
       if (CORBA::is_nil (root_nc.in ()))
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -779,8 +775,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           // Now find this sub-context and replace the root with it.
           obj = root_nc->resolve( the_name );
-          root_nc =
-            CosNaming::NamingContext::_narrow (obj.in ());
+          root_nc = CosNaming::NamingContext::_narrow (obj.in ());
           if (CORBA::is_nil (root_nc.in ()))
             {
               ACE_DEBUG ((LM_DEBUG,

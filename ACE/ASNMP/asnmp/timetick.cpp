@@ -91,7 +91,7 @@ SnmpSyntax& TimeTicks::operator=( SnmpSyntax &in_val)
 }
 
 /// Otherwise, behave like an unsigned long.
-TimeTicks::operator unsigned long()
+TimeTicks::operator unsigned long() const
 {
   return smival.value.uNumber;
 }

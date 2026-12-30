@@ -9,7 +9,7 @@
 #include "ace/OS_NS_signal.h"
 
 Echo::Echo (CORBA::ORB_ptr orb,
-           int abort_counter)
+            int abort_counter)
   : orb_ (CORBA::ORB::_duplicate (orb))
   , abort_counter_ (abort_counter)
 {

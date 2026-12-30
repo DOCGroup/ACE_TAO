@@ -11,10 +11,6 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/os_include/os_netdb.h"
 
-Clerk_i::Clerk_i () = default;
-
-Clerk_i::~Clerk_i () = default;
-
 // Reads the Time Service Server iors from a file instead of using a
 // naming service.
 int
@@ -128,8 +124,8 @@ Clerk_i::parse_args (int argc,
          ORBSVCS_ERROR_RETURN ((LM_ERROR,
                             ACE_TEXT("[SERVER] Process/Thread Id : (%P/%t)Unable to open %s for writing: %\n"),
                             get_opts.opt_arg ()), -1);
-       }
-       break;
+        }
+        break;
 
       case '?':  // display help for use of the server.
         ACE_FALLTHROUGH;
@@ -161,8 +157,7 @@ Clerk_i::get_first_IOR ()
     {
       char host_name[MAXHOSTNAMELEN];
 
-      ACE_OS::hostname (host_name,
-                        MAXHOSTNAMELEN);
+      ACE_OS::hostname (host_name, MAXHOSTNAMELEN);
       CosNaming::BindingList_var bindings_list {};
       CosNaming::BindingIterator_var iter {};
 
@@ -366,8 +361,7 @@ Clerk_i::register_clerk ()
       clerk_name[0].id = CORBA::string_dup ("ClerkContext");
       clerk_name[1].id = CORBA::string_dup (clerk_mc_name);
 
-      this->naming_client_->rebind (clerk_name,
-                                     this->time_service_clerk_.in ());
+      this->naming_client_->rebind (clerk_name, this->time_service_clerk_.in ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -398,9 +392,7 @@ Clerk_i::init (int argc,
       this->orb_manager_.init (command.get_argc(),
                                command.get_TCHAR_argv());
 
-      if (this->orb_manager_.init_child_poa (command.get_argc(),
-                                             command.get_TCHAR_argv(),
-                                             "child_poa") == -1)
+      if (this->orb_manager_.init_child_poa (command.get_argc(), command.get_TCHAR_argv(), "child_poa") == -1)
       {
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT("%p\n"),
@@ -474,9 +466,7 @@ Clerk_i::run ()
 
       if (r == -1)
       {
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT("[SERVER] Process/Thread Id : (%P/%t) Clerk_i::run")),
-                          -1);
+        ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT("[SERVER] Process/Thread Id : (%P/%t) Clerk_i::run")), -1);
       }
     }
   catch (CORBA::Exception const &ex)

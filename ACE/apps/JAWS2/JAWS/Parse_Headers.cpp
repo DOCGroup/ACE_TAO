@@ -312,8 +312,8 @@ JAWS_Header_Info::dump ()
       if (data != nullptr)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "%s -- %s\n",
-                      data->header_name (), data->header_value ()));
+                    "%s -- %s\n",
+                    data->header_name (), data->header_value ()));
         }
       else
       {

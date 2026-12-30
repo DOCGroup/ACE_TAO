@@ -207,7 +207,7 @@ private:
 
   // = Remote peer info.
   /// Name of remote host.
-  ACE_TCHAR *host_ {};
+  ACE_TCHAR const *host_ {};
 
   /// Port number for remote host.
   u_short port_ {};
@@ -359,8 +359,8 @@ void
 Peer_Handler::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
 {
   if (result.bytes_transferred () <= 0)
-    ACE_DEBUG ((LM_DEBUG, "(%t) %p bytes = %d\n", "Message failed",
-                result.bytes_transferred ()));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) %p bytes = %B\n"), ACE_TEXT ("Message failed"),
+                  result.bytes_transferred ()));
 
   // This was allocated by the STDIN_Handler, queued, dequeued, passed
   // to the proactor, and now passed back to us.
@@ -379,7 +379,7 @@ Peer_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
     {
       this->mb_.rd_ptr ()[result.bytes_transferred ()] = '\0';
       // Print out the message received from the server.
-      ACE_DEBUG ((LM_DEBUG, "%s", this->mb_.rd_ptr ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%C"), this->mb_.rd_ptr ()));
     }
   else
     {

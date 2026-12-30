@@ -35,7 +35,7 @@ Test_i::request (
   ++counter;
 
   ACE_DEBUG ((LM_DEBUG,
-              "%N:%l:(%P:%t):Test_i::request: (%C)  %C - %d\n",
+              "%N:%l:(%P:%t):Test_i::request: (%C)  %C - %u\n",
               (reqmode == A::RQM_SYNCH ? "SYNCH" : "ASYNCH"),
               (this->mode_ == A::RM_MASTER ? "master" : "slave"),
               counter));

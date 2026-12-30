@@ -44,13 +44,13 @@ public:
   void stop_timer ();
 
   /// return call count
-  CORBA::ULong call_count ();
+  CORBA::ULong call_count () const;
 
   /// set the call count
   void call_count (CORBA::ULong);
 
   /// return the error count
-  CORBA::ULong error_count ();
+  CORBA::ULong error_count () const;
 
   /// set error count
   void error_count (CORBA::ULong);

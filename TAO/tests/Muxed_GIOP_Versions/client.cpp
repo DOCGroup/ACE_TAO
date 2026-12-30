@@ -62,7 +62,7 @@ public:
   // The thread entry point.
 
 private:
-  void validate_connection ();
+  void validate_connection () const;
   // Validate the connection
 
 private:
@@ -92,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
                              ior),
                             1);
         }
@@ -101,7 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (client.activate (THR_NEW_LWP | THR_JOINABLE,
                            nthreads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot activate client threads\n"),
+                           ACE_TEXT ("Cannot activate client threads\n")),
                           1);
 
       // While those threads are busy sending 1.2 messages
@@ -110,7 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (!server_shutdown)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "starting string_to_object %s\n",
+                      ACE_TEXT ("starting string_to_object %s\n"),
                       corbaloc_arg));
 
           for (int c {}; c < (niterations * 2); c++)
@@ -122,7 +122,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
                   if (CORBA::is_nil (probably_not_exist.in ()))
                     {
-                      ACE_DEBUG ((LM_DEBUG, "not found\n", corbaloc_arg));
+                      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("not found\n"), corbaloc_arg));
                     }
                   else
                     {
@@ -132,11 +132,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       // should throw an exception
                       if (CORBA::is_nil(newserver.in()))
                         {
-                          ACE_DEBUG ((LM_DEBUG, "not found it\n", corbaloc_arg));
+                          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("not found it\n"), corbaloc_arg));
                         }
                       else
                         {
-                          ACE_DEBUG ((LM_DEBUG, "found it\n", corbaloc_arg));
+                          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("found it\n"), corbaloc_arg));
                         }
                     }
                 }
@@ -147,12 +147,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) waiting for threads\n"));
+                  ACE_TEXT ("(%P|%t) waiting for threads\n")));
 
       client.thr_mgr ()->wait ();
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) threads finished\n"));
+                  ACE_TEXT ("(%P|%t) threads finished\n")));
 
       if (server_shutdown)
         {
@@ -178,7 +178,7 @@ Client::Client (Simple_Server_ptr server,
 }
 
 void
-Client::validate_connection ()
+Client::validate_connection () const
 {
   // Ping the object 100 times, ignoring all exceptions.
   // It would be better to use validate_connection() but the test must
@@ -208,7 +208,7 @@ Client::svc ()
 
           if (TAO_debug_level > 0 && i % 100 == 0)
             {
-              ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n",
+              ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) iteration = %d\n"),
                           i));
             }
         }

@@ -48,9 +48,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (CORBA::is_nil (obj.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) ERROR: Unable to initialize the "
-                           "POA.\n"),
-                          1);
+                             ACE_TEXT ("(%P|%t) ERROR: Unable to initialize the POA.\n")),
+                            1);
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (obj.in ());
@@ -71,8 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (security_current.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "(%P|%t) ERROR: SecurityCurrent reference "
-                             "is nil.\n"),
+                             ACE_TEXT ("(%P|%t) ERROR: SecurityCurrent reference is nil.\n")),
                             1);
         }
 
@@ -94,8 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (equivalent)
         {
           ACE_ERROR ((LM_ERROR,
-                      "(%P|%t) ERROR: SSLIOP profile equivalence "
-                      "check failed.\n"));
+                      ACE_TEXT ("(%P|%t) ERROR: SSLIOP profile equivalence check failed.\n")));
         }
 
       CORBA::String_var ior = orb->object_to_string (server.in ());
@@ -108,7 +105,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
           if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                                ior_output_file),
                               1);
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
@@ -120,9 +117,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb->run ();
       ACE_LOG_MSG->set_flags (ACE_Log_Msg::STDERR);
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "\n"
-                  "Event loop finished.\n"));
+      ACE_DEBUG ((LM_DEBUG, "\nEvent loop finished.\n"));
 
       root_poa->destroy (true, true);
       orb->destroy ();

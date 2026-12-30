@@ -25,37 +25,37 @@ public:
    * Set/get name of a parsed entity.
    */
   int name (ACEXML_Char const *n);
-  ACEXML_Char const *name ();
+  ACEXML_Char const *name () const;
 
   /**
    * Set/get type of a dynamic node.
    */
   int service_type (int type);
-  int service_type ();
+  int service_type () const;
 
   /**
    * Set/Get active status.
    */
   int active (bool a);
-  bool active ();
+  bool active () const;
 
   /**
    * Set/get initializer path.
    */
   int path (ACEXML_Char const *n);
-  ACEXML_Char const *path ();
+  ACEXML_Char const *path () const;
 
   /**
    * Set/get initializer init function.
    */
   int init_func (ACEXML_Char const *n);
-  ACEXML_Char const *init_func ();
+  ACEXML_Char const *init_func () const;
 
   /**
    * Set/get initializer init parameter.
    */
   int init_params (ACEXML_Char const *n);
-  ACEXML_Char const *init_params ();
+  ACEXML_Char const *init_params () const;
 
   /**
    * Reset Parsed_Info.
@@ -110,9 +110,7 @@ public:
   /*
    * Receive notification of the end of an element.
    */
-  void endElement (ACEXML_Char const *namespaceURI,
-                   ACEXML_Char const *localName,
-                   ACEXML_Char const *qName) override;
+  void endElement (ACEXML_Char const *namespaceURI, ACEXML_Char const *localName, ACEXML_Char const *qName) override;
 
   /// End the scope of a prefix-URI mapping.
   void endPrefixMapping (ACEXML_Char const *prefix) override;
@@ -120,13 +118,10 @@ public:
   /*
    * Receive notification of ignorable whitespace in element content.
    */
-  void ignorableWhitespace (ACEXML_Char const *ch,
-                            int start,
-                            int length) override;
+  void ignorableWhitespace (ACEXML_Char const *ch, int start, int length) override;
 
   /// Receive notification of a processing instruction.
-  void processingInstruction (ACEXML_Char const *target,
-                              ACEXML_Char const *data) override;
+  void processingInstruction (ACEXML_Char const *target, ACEXML_Char const *data) override;
 
   /// Receive an object for locating the origin of SAX document events.
   void setDocumentLocator (ACEXML_Locator *locator) override;
@@ -149,13 +144,10 @@ public:
                      ACEXML_Attributes *atts) override;
 
   /// Begin the scope of a prefix-URI Namespace mapping.
-  void startPrefixMapping (ACEXML_Char const *prefix,
-                           ACEXML_Char const *uri) override;
+  void startPrefixMapping (ACEXML_Char const *prefix, ACEXML_Char const *uri) override;
 
   /// Receive notification of a notation declaration event.
-  void notationDecl (ACEXML_Char const *name,
-                     ACEXML_Char const *publicId,
-                     ACEXML_Char const *systemId) override;
+  void notationDecl (ACEXML_Char const *name, ACEXML_Char const *publicId, ACEXML_Char const *systemId) override;
 
   /// Receive notification of an unparsed entity declaration event.
   void unparsedEntityDecl (ACEXML_Char const *name,
@@ -204,10 +196,10 @@ protected:
 
 private:
   /// We are parsing a stream definition
-  int in_stream_def_;
+  bool in_stream_def_ {};
 
   /// We are defining a steam module
-  int in_module_;
+  bool in_module_ {};
 
   /// @a stream_ holds the actually Stream_Type object managed by @a stream_svc_type_.
   ACE_Service_Type *stream_svc_type_ {};

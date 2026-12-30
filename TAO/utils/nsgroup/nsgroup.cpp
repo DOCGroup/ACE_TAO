@@ -34,8 +34,8 @@ show_help (int argc, ACE_TCHAR *argv[])
   if (get_opts.long_option (ACE_TEXT ("help"), 'h') != 0)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("  Unable to add long option 'H'\n")),
-                      true);
+                         ACE_TEXT ("  Unable to add long option 'H'\n")),
+                        true);
   }
 
   int c;
@@ -105,7 +105,7 @@ private:
   NS_group_svc svc_;
 
   int argc_;
-  ACE_TCHAR **argv_;
+  ACE_TCHAR ** const argv_;
 
   /// parsed command result
   NSGROUP_COMMAND nsgroup_cmd_;
@@ -150,14 +150,14 @@ NSGROUP::start_orb ()
 
     // Initialise the ORB.
 
-    CORBA::ORB_var orb_ = CORBA::ORB_init (this->argc_, this->argv_);
+      CORBA::ORB_var orb_ = CORBA::ORB_init (this->argc_, this->argv_);
 
-    if (RC_SUCCESS != svc_.set_orb (orb_.in ()))
-    {
-      ACE_ERROR_RETURN (( LM_ERROR,
-                          ACE_TEXT (" (%P|%t) Unable to initialize the ORB.\n")),
-                          RC_ERROR);
-    }
+      if (RC_SUCCESS != svc_.set_orb (orb_.in ()))
+        {
+          ACE_ERROR_RETURN (( LM_ERROR,
+                              ACE_TEXT (" (%P|%t) Unable to initialize the ORB.\n")),
+                            RC_ERROR);
+        }
 
     //////////////////////////////////////////////////////////////////////////
     //
@@ -171,9 +171,9 @@ NSGROUP::start_orb ()
     if (RC_SUCCESS != svc_.set_naming_manager (naming_manager_.in ()))
     {
       ACE_ERROR_RETURN (( LM_ERROR,
-                          ACE_TEXT (" (%P|%t) Unable to get Naming ")
-                          ACE_TEXT ("Manager Reference\n")),
-                        RC_ERROR);
+                                ACE_TEXT (" (%P|%t) Unable to get Naming ")
+                                ACE_TEXT ("Manager Reference\n")),
+                              RC_ERROR);
     }
     //////////////////////////////////////////////////////////////////////////
     //
@@ -187,9 +187,9 @@ NSGROUP::start_orb ()
     if (RC_SUCCESS != svc_.set_name_context (name_service_.in ()))
     {
       ACE_ERROR_RETURN (( LM_ERROR,
-                          ACE_TEXT (" (%P|%t) Unable to get Name Service ")
-                          ACE_TEXT ("Reference\n")),
-                        RC_ERROR);
+                                ACE_TEXT (" (%P|%t) Unable to get Name Service ")
+                                ACE_TEXT ("Reference\n")),
+                              RC_ERROR);
     }
     //////////////////////////////////////////////////////////////////////////
     //
@@ -293,15 +293,7 @@ NSGROUP::parse_command_line ()
   static constexpr int ordering = ACE_Get_Opt::PERMUTE_ARGS;
   static int const long_only     = 1;
 
-  ACE_Get_Opt get_opts (
-    this->argc_,
-    this->argv_,
-    options,
-    skip_args,
-    report_errors,
-    ordering,
-    long_only
-  );
+  ACE_Get_Opt get_opts (this->argc_, this->argv_, options, skip_args, report_errors, ordering, long_only );
 
   this->group_arg_ = nullptr;
   if (get_opts.long_option (ACE_TEXT ("group"),

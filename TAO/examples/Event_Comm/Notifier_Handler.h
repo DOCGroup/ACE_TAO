@@ -37,7 +37,7 @@ public:
   int init (int argc, ACE_TCHAR *argv[], ShutdownCallback* _shutdowncallback);
 
   // = Accessors.
-  Event_Comm::Notifier *notifier ();
+  Event_Comm::Notifier *notifier () const;
   void notifier (Event_Comm::Notifier *);
 
   /// runs the ORB.
@@ -50,7 +50,7 @@ public:
   void shutdown ();
 
   /// returns the ORB's reactor.
-  ACE_Reactor *reactor ();
+  ACE_Reactor *reactor () const;
 
 private:
   /// Remember our orb.

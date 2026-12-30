@@ -45,22 +45,22 @@ FT_EventService::run (int argc, ACE_TCHAR *argv [])
     if (this->parse_args (argc, argv) == -1)
       return 1;
 
-    CORBA::Object_var root_poa_object =
+    CORBA::Object_var const root_poa_object =
       orb_->resolve_initial_references("RootPOA");
     if (CORBA::is_nil (root_poa_object.in ()))
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
       " (%P|%t) Unable to initialize the root POA.\n"),
       1);
 
-    PortableServer::POA_var root_poa =
+    PortableServer::POA_var const root_poa =
       PortableServer::POA::_narrow (root_poa_object.in ());
 
-    PortableServer::POAManager_var poa_manager =
+    PortableServer::POAManager_var const poa_manager =
       root_poa->the_POAManager ();
 
     poa_manager->activate ();
 
-    CORBA::Object_var naming_obj =
+    CORBA::Object_var const naming_obj =
       orb_->resolve_initial_references ("NameService");
     if (CORBA::is_nil (naming_obj.in ()))
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -78,7 +78,7 @@ FT_EventService::run (int argc, ACE_TCHAR *argv [])
 
     TAO_FTEC_Event_Channel ec (orb_, root_poa);
 
-    FtRtecEventChannelAdmin::EventChannel_var ec_ior =
+    FtRtecEventChannelAdmin::EventChannel_var const ec_ior =
       ec.activate (membership_);
 
     if (this->report_factory (orb_.in (), ec_ior.in ()) == -1)
@@ -155,9 +155,9 @@ FT_EventService::parse_args (int argc, ACE_TCHAR *argv [])
       else
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
-          ACE_TEXT ("Unknown scheduling type <%s> ")
-          ACE_TEXT ("defaulting to local\n"),
-          get_opt.opt_arg ()));
+                              ACE_TEXT ("Unknown scheduling type <%s> ")
+                              ACE_TEXT ("defaulting to local\n"),
+                              get_opt.opt_arg ()));
         this->global_scheduler_ = 0;
       }
       break;
@@ -194,10 +194,10 @@ FT_EventService::setup_scheduler (CosNaming::NamingContext_ptr naming_context)
 
         scheduler = this->sched_impl_->_this ();
 
-        if (ACE_Scheduler_Factory::server (scheduler.in ()) == -1)
-        {
-            ORBSVCS_ERROR ((LM_ERROR, "Unable to install scheduler\n"));
-        }
+      if (ACE_Scheduler_Factory::server (scheduler.in ()) == -1)
+      {
+        ORBSVCS_ERROR ((LM_ERROR, "Unable to install scheduler\n"));
+      }
     }
     else {
         // This is the name we (potentially) register the Scheduling
@@ -270,8 +270,9 @@ FT_EventService::report_factory (CORBA::ORB_ptr orb, FtRtecEventChannelAdmin::Ev
 
 void FT_EventService::become_primary ()
 {
-  if (this->num_threads_ > 1) {
-    task_.activate(THR_NEW_LWP | THR_JOINABLE, num_threads_-1);
+  if (this->num_threads_ > 1)
+  {
+    this->task_.activate (THR_NEW_LWP | THR_JOINABLE, this->num_threads_ - 1);
   }
 }
 

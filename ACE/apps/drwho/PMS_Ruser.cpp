@@ -29,9 +29,7 @@ PMS_Ruser::encode (char *packet, int &packet_length)
   Protocol_Record *prp;
   char *buf_ptr = packet;
 
-  ACE_OS::sprintf (buf_ptr,
-                   "Users   %d",
-                   this->get_total_users ());
+  ACE_OS::sprintf (buf_ptr, "Users   %d", this->get_total_users ());
   buf_ptr += std::strlen (buf_ptr) + 1;
 
   // We only send back info on hosts that we actually see.
@@ -39,9 +37,7 @@ PMS_Ruser::encode (char *packet, int &packet_length)
   for (;
        (prp = this->get_next_friend ()) != 0;
        *buf_ptr++ = '\t')
-    buf_ptr = this->handle_protocol_entries (ACE_OS::strecpy (buf_ptr,
-                                                              prp->get_host ()),
-                                             prp->get_drwho_list ());
+    buf_ptr = this->handle_protocol_entries (ACE_OS::strecpy (buf_ptr, prp->get_host ()), prp->get_drwho_list ());
 
   *buf_ptr++ = '\n';
   packet_length = buf_ptr - packet;
@@ -101,9 +97,9 @@ PMS_Ruser::insert_protocol_info (Protocol_Record &protocol_record)
     {
       passwd *pwent = ACE_OS::getpwnam (np->get_login_name ());
       char *cp = const_cast<char *> (std::strchr (np->set_real_name (pwent == nullptr
-                                                            ? np->get_login_name ()
-                                                            : ACE::strnew (pwent->pw_gecos)),
-                                         ','));
+                                         ? np->get_login_name ()
+                                         : ACE::strnew (pwent->pw_gecos)),
+                     ','));
       if (cp != nullptr)
       {
         *cp = '\0';
@@ -128,15 +124,10 @@ PMS_Ruser::handle_protocol_entries (char *buf_ptr,
 {
   for (; np != nullptr; np = np->next_)
     {
-      ACE_OS::sprintf (buf_ptr,
-                       "%d %d ",
-                       np->get_inactive_count (),
-                       np->get_active_count ());
+      ACE_OS::sprintf (buf_ptr, "%d %d ", np->get_inactive_count (), np->get_active_count ());
       buf_ptr += std::strlen (buf_ptr);
 
-      buf_ptr = ACE_OS::strecpy (ACE_OS::strecpy (buf_ptr,
-                                                  np->get_login_name ()),
-                                 np->get_real_name ());
+      buf_ptr = ACE_OS::strecpy (ACE_OS::strecpy (buf_ptr, np->get_login_name ()), np->get_real_name ());
     }
 
   return buf_ptr;

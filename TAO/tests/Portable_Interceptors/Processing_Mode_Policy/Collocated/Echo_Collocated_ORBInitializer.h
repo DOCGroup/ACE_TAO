@@ -39,8 +39,8 @@ public:
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
 private:
-  PortableInterceptor::ProcessingMode server_processing_mode_;
-  PortableInterceptor::ProcessingMode client_processing_mode_;
+  PortableInterceptor::ProcessingMode const server_processing_mode_;
+  PortableInterceptor::ProcessingMode const client_processing_mode_;
 };
 
 #if defined (_MSC_VER)

@@ -68,7 +68,7 @@ private:
   int num_done;
 
   /// Disjoint union.
-  std::unique_ptr<char[]> union_set;
+  std::unique_ptr<char[]> union_set {};
 
   /// List of the keys we're trying to map into a perfect hash
   /// function.

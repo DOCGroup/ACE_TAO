@@ -17,7 +17,8 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
+    {
+      switch (c)
       {
       case 'o':
         options.ior_output_file = get_opts.opt_arg ();
@@ -32,6 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
                            argv [0]),
                           -1);
       }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -43,8 +45,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       {
-        PortableInterceptor::ORBInitializer_var initializer (
-            new Server_ORBInitializer);
+        PortableInterceptor::ORBInitializer_var initializer (new Server_ORBInitializer);
         PortableInterceptor::register_orb_initializer (initializer.in ());
       }
 

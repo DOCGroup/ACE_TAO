@@ -204,9 +204,9 @@ TAO_UIPMC_Transport::send (
     bytes_to_send += iov[i].iov_len;
   }
   if (!bytes_to_send)
-    {
-      return 0; // Nothing to send, we are done.
-    }
+  {
+    return 0; // Nothing to send, we are done.
+  }
 
   // Determine the number of MIOP packets that we have to send (add one
   // if "bytes_to_send" is not a multiple of "max_fragment_payload").
@@ -272,14 +272,11 @@ TAO_UIPMC_Transport::send (
   //  0   Endian
   //  1   Stop message flag (Assigned later)
   // 2-7  Set to 0
-  CORBA::Octet *flags_field =
-    reinterpret_cast<CORBA::Octet *> (miop_hdr.current ()->wr_ptr ());
+  CORBA::Octet * const flags_field = reinterpret_cast<CORBA::Octet *> (miop_hdr.current ()->wr_ptr ());
   miop_hdr.write_octet (TAO_ENCAP_BYTE_ORDER);
-  CORBA::UShort *packet_length =
-    reinterpret_cast<CORBA::UShort *> (miop_hdr.current ()->wr_ptr ());
+  CORBA::UShort * packet_length = reinterpret_cast<CORBA::UShort *> (miop_hdr.current ()->wr_ptr ());
   miop_hdr.write_short (0);
-  CORBA::ULong *packet_number =
-    reinterpret_cast<CORBA::ULong *> (miop_hdr.current ()->wr_ptr ());
+  CORBA::ULong * packet_number = reinterpret_cast<CORBA::ULong *> (miop_hdr.current ()->wr_ptr ());
   miop_hdr.write_ulong (0u);
   miop_hdr.write_ulong (number_of_packets_required);
   if (!this->write_unique_id (miop_hdr))
@@ -333,9 +330,9 @@ TAO_UIPMC_Transport::send (
       // Now we have the payload length for this fragment, update the MIOP header
       *packet_length = static_cast<CORBA::UShort> (this_fragment_size);
       if (*packet_number == number_of_packets_required-1uL)
-        {
-          *flags_field |= 0x02;
-        }
+      {
+        *flags_field |= 0x02;
+      }
 
       ssize_t already_sent {}; // No data sent yet!
       iovec *current_iov = this_fragment_iov;
@@ -355,6 +352,7 @@ TAO_UIPMC_Transport::send (
           // Haven't sent some of the data yet, we need to adjust the fragments iov's
           // to skip the data we have actually manage to send so far.
           while (already_sent)
+          {
             if (static_cast<u_long> (current_iov->iov_len) <= static_cast<u_long> (already_sent))
               {
                 // This whole iov has been sent, simply skip over it
@@ -371,13 +369,10 @@ TAO_UIPMC_Transport::send (
                   &static_cast<char *> (current_iov->iov_base)[already_sent];
                 break; // already_sent= 0;
               }
+          }
 
           // Ok now we attempt to actually send the fragment.
-          already_sent =
-            this->connection_handler_->peer ().send (
-              current_iov,
-              this_fragment_iovcnt,
-              addr);
+          already_sent = this->connection_handler_->peer ().send (current_iov, this_fragment_iovcnt, addr);
           if (already_sent < 0)
             {
               ORBSVCS_DEBUG ((LM_ERROR,

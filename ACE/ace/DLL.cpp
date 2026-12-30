@@ -41,8 +41,8 @@ ACE_DLL::ACE_DLL (ACE_DLL const &rhs)
       && ACE::debug ())
     {
       ACELIB_ERROR ((LM_ERROR,
-        ACE_TEXT ("ACE_DLL::copy_ctor: error: %s\n"),
-        this->error ()));
+                     ACE_TEXT ("ACE_DLL::copy_ctor: error: %s\n"),
+                     this->error ()));
     }
 }
 

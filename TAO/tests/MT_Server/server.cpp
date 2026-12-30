@@ -9,7 +9,6 @@ struct Server_Options
   int nthreads {4};
 };
 
-
 int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
@@ -58,7 +57,7 @@ public:
   // The thread entry point.
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
   // The orb
 };
 
@@ -75,7 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to initialize the POA.\n"),
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
                             1);
         }
 
@@ -107,7 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
           if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                                options.ior_output_file),
                               1);
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());

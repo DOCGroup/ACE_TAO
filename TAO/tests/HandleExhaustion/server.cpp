@@ -16,8 +16,8 @@ struct Server_Options
 class Test_i : public virtual POA_Test
 {
 public:
-  Test_i (CORBA::ORB_ptr orb)
-   : orb_ (CORBA::ORB::_duplicate (orb))
+  explicit Test_i (CORBA::ORB_ptr orb)
+    : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
   Test_i (Test_i const &) = delete;
@@ -109,7 +109,7 @@ private:
 int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -175,7 +175,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          << ACE_DEFAULT_SELECT_REACTOR_SIZE << endl;
 #endif /* !ACE_LACKS_RLIMIT && RLIMIT_NOFILE */
 
-    CORBA::ORB_var orb =
+    CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
@@ -185,7 +185,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (root_poa.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Panic: nil RootPOA\n"),
+                             ACE_TEXT (" (%P|%t) Panic: nil RootPOA\n")),
                             1);
         }
 
@@ -195,9 +195,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       Test_i *test_i {};
-      ACE_NEW_RETURN (test_i,
-                      Test_i (orb.in ()),
-                      1);
+      ACE_NEW_RETURN (test_i, Test_i (orb.in ()), 1);
       PortableServer::ServantBase_var const owner_transfer (test_i);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (test_i);
@@ -214,7 +212,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file %s for writing IOR: %C\n",
+                             ACE_TEXT ("Cannot open output file %s for writing IOR: %C\n"),
                              options.ior_output_file,
                              ior.in ()),
                              1);

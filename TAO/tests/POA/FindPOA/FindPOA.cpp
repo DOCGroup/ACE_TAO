@@ -13,7 +13,7 @@
 void
 find_non_existant_POA (PortableServer::POA_ptr parent,
                        char const *child_poa_name,
-                       int activate)
+                       bool activate)
 {
   bool expected_exception_raised {};
 

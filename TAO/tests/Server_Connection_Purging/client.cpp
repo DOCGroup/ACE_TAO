@@ -106,14 +106,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (connector[i].connect (stream[i],
                                 addr) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Error while connecting: %p\n",
-                           "client"),
+                           ACE_TEXT ("Error while connecting: %p\n"),
+                           ACE_TEXT ("client")),
                           -1);
 
       if (stream[i].get_handle () == ACE_INVALID_HANDLE)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Got invalid handles after connecting the [%d] time\n",i),
+                             "Got invalid handles after connecting the [%d] time\n",
+                             i),
                             -1);
         }
       if (singleton->register_handler (stream[i].get_handle (),

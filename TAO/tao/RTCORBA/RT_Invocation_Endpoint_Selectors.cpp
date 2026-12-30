@@ -180,7 +180,7 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
       // Bands without priority model do not make sense.
       if (!CORBA::is_nil (bands_policy.in ()))
         {
-          CORBA::PolicyList *p = r.inconsistent_policies ();
+          CORBA::PolicyList * const p = r.inconsistent_policies ();
           if (p)
             {
               p->length (1);

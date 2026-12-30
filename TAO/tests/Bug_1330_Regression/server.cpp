@@ -92,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (options.ior_file, "w"), &ACE_OS::fclose);
         if (!output_file)
            ACE_ERROR_RETURN ((LM_ERROR,
-                                 "SERVER (%P): Cannot open output file "
+                                 ACE_TEXT ("SERVER (%P): Cannot open output file ")
                                  "for writing IOR: %s",
                                  options.ior_file),
                                 1);
@@ -100,7 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       ACE_DEBUG ((LM_DEBUG,
-                      "SERVER (%P): Activated as file://%s\n",
+                      ACE_TEXT ("SERVER (%P): Activated as file://%s\n"),
                       options.ior_file));
 
       poa_manager->activate ();

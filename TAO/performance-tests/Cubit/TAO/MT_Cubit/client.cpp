@@ -329,8 +329,7 @@ Client_i::activate_high_client ()
                   "@High");
 #endif /* ACE_HAS_VXTHREADS */
 
-  this->high_priority_ =
-    this->priority_.get_high_priority ();
+  this->high_priority_ = this->priority_.get_high_priority ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Creating 1 client with high priority of %d\n",
@@ -439,9 +438,11 @@ Client_i::activate_low_client ()
               // Just so when we distribute the priorities among the
               // threads, we make sure we don't go overboard.
               && this->num_priorities_ * this->grain_ > this->num_low_priority_ - (i - 1))
-            // Get the next higher priority.
-            this->low_priority_ = ACE_Sched_Params::next_priority
-              (ACE_SCHED_FIFO, this->low_priority_, ACE_SCOPE_THREAD);
+            {
+              // Get the next higher priority.
+              this->low_priority_ = ACE_Sched_Params::next_priority
+                (ACE_SCHED_FIFO, this->low_priority_, ACE_SCOPE_THREAD);
+            }
         }
     } /* end of for () */
 
@@ -473,11 +474,7 @@ Client_i::activate_util_thread ()
 
       // Activate the Utilization thread.  It will wait until all
       // threads have finished binding.
-      this->util_thread_->activate (
-        GLOBALS::instance ()->thr_create_flags,
-        1,
-        0,
-        this->low_priority_);
+      this->util_thread_->activate (GLOBALS::instance ()->thr_create_flags, 1, 0, this->low_priority_);
     }
   else
   {
@@ -652,11 +649,13 @@ Client_i::do_priority_inversion_test ()
   GLOBALS::instance ()->num_of_objs = 1;
 
   for (int j = 0; j < this->argc_; ++j)
-    if (ACE_OS::strcmp (this->argv_[j], ACE_TEXT("-u")) == 0)
-      {
-        this->start_servant ();
-        break;
-      }
+  {
+      if (ACE_OS::strcmp (this->argv_[j], ACE_TEXT("-u")) == 0)
+        {
+          this->start_servant ();
+          break;
+        }
+  }
   // Create and activate the high priority client.
   int result = this->activate_high_client ();
   if (result < 0)
@@ -763,7 +762,7 @@ Client_i::do_thread_per_rate_test ()
        priority) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  "(%P|%t) errno = %p: activate failed\n"));
+                  "(%P|%t) errno = %m: activate failed\n"));
     }
   // The high priority thread is parsing the arguments, so wait on the
   // condition variable until it wakes us up.
@@ -783,9 +782,7 @@ Client_i::do_thread_per_rate_test ()
   ACE_DEBUG ((LM_DEBUG,
               "(%t) Argument parsing waiting done\n"));
 
-  priority = ACE_Sched_Params::previous_priority (ACE_SCHED_FIFO,
-                                                  priority,
-                                                  ACE_SCOPE_THREAD);
+  priority = ACE_Sched_Params::previous_priority (ACE_SCHED_FIFO, priority, ACE_SCOPE_THREAD);
   ACE_DEBUG ((LM_DEBUG,
               "Creating 10 Hz client with priority %d\n",
               priority));
@@ -797,7 +794,7 @@ Client_i::do_thread_per_rate_test ()
        priority) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  "(%P|%t) errno = %p: activate failed\n"));
+                  "(%P|%t) errno = %m: activate failed\n"));
     }
 
   priority = ACE_Sched_Params::previous_priority (ACE_SCHED_FIFO,
@@ -814,7 +811,7 @@ Client_i::do_thread_per_rate_test ()
        priority) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  "(%P|%t) errno = %p: activate failed\n"));
+                  "(%P|%t) errno = %m: activate failed\n"));
     }
 
   priority = ACE_Sched_Params::previous_priority (ACE_SCHED_FIFO,
@@ -831,7 +828,7 @@ Client_i::do_thread_per_rate_test ()
        priority) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  "(%P|%t) errno = %p: activate failed\n"));
+                  "(%P|%t) errno = %m: activate failed\n"));
     }
 
   // Wait for all the threads to exit.

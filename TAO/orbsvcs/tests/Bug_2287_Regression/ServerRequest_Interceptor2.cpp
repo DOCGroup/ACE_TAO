@@ -20,8 +20,6 @@ TAO249_ServerRequest_Interceptor2::TAO249_ServerRequest_Interceptor2 ()
 {
 }
 
-TAO249_ServerRequest_Interceptor2::~TAO249_ServerRequest_Interceptor2 () = default;
-
 char *
 TAO249_ServerRequest_Interceptor2::name ()
 {
@@ -77,10 +75,12 @@ TAO249_ServerRequest_Interceptor2::receive_request (
   if (now > ftrsc.expiration_time)
     {
       // We have passed the exp time... there should be no more retries received after this point...
-      if (expired_)
+      if (this->expired_)
         {
           // The client has retried after the expiration time. This is a regression
-          ACE_DEBUG ((LM_ERROR, "Test Failed - REGRESSION !!! Client ORB is still retrying LOCATION_FORWARDs after the expiration time!!\n"));
+          ACE_DEBUG ((LM_ERROR,
+                      "Test Failed - REGRESSION !!! Client ORB is still retrying LOCATION_FORWARDs "
+                      "after the expiration time!!\n"));
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Expiration time  : %Q\n"), ftrsc.expiration_time));
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Time now         : %Q\n"), now));
 
@@ -93,7 +93,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
           // This could legitimately happen - it is only definitely a problem if
           // the client keeps on retrying after now. We set a flag so we can check for this.
           expired_ = 1;
-          ACE_DEBUG ((LM_DEBUG, "The expiration time has now passed !!\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The expiration time has now passed !!\n")));
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Expiration time  : %Q\n"), ftrsc.expiration_time));
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Time now         : %Q\n"), now));
         }
@@ -102,7 +102,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
   // Let's forward the client back to us again. I would like to be able to make this a PERM
   // but there's no such animal in the PortableInterceptor module. Plus as we (currently) transform
   // and marshal *all* forward requests as vanilla LOCATION_FORWARD it doesn't really matter.
-  throw PortableInterceptor::ForwardRequest (server_iogr_.in ());
+  throw PortableInterceptor::ForwardRequest (this->server_iogr_.in ());
 }
 
 TimeBase::TimeT

@@ -26,7 +26,7 @@ static ACE_TCHAR const *domain = ACE_TEXT ("domain1");
 class sig_i : public POA_sig
 {
 public:
-  sig_i(CORBA::ORB_ptr orb)
+  explicit sig_i (CORBA::ORB_ptr orb)
     : orb_ (orb)
     , started_(false)
   {
@@ -48,18 +48,20 @@ public:
 
   void wait_for_startup ()
   {
-    while (! started_) {
-      ACE_Time_Value tv (0, 100 * 1000); // 100ms
-      orb_->run(tv);
-    }
+    while (!this->started_)
+      {
+        ACE_Time_Value tv (0, 100 * 1000); // 100ms
+        this->orb_->run (tv);
+      }
   }
 
   void wait_for_completion ()
   {
-    while (started_) {
-      ACE_Time_Value tv (0, 100 * 1000); // 100ms
-      orb_->run(tv);
-    }
+    while (this->started_)
+      {
+        ACE_Time_Value tv (0, 100 * 1000); // 100ms
+        this->orb_->run (tv);
+      }
   }
 
 private:
@@ -72,6 +74,7 @@ class Supplier_Client : public Notify_Test_Client
 public:
   Supplier_Client& operator= (Supplier_Client const&) = delete;
   Supplier_Client& operator= (Supplier_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
@@ -162,9 +165,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                   PortableServer::POA_ptr poa)
 {
   // start up the supplier
-  ACE_NEW_THROW_EX (supplier,
-    TAO_Notify_Tests_StructuredPushSupplier (),
-    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_StructuredPushSupplier (), CORBA::NO_MEMORY ());
 
   supplier->init (poa);
   supplier->connect (admin);
@@ -191,8 +192,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       sig_impl.reset( new sig_i(orb));
       sig_var sig = sig_impl->_this ();
 
-      CORBA::String_var ior =
-        orb->object_to_string (sig.in ());
+      CORBA::String_var ior = orb->object_to_string (sig.in ());
 
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != 0)
@@ -208,8 +208,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      CosNotifyChannelAdmin::SupplierAdmin_var admin =
-        create_supplieradmin (ec.in ());
+      CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
       if (!CORBA::is_nil (admin.in ()))
       {
         create_suppliers (admin.in (), client.root_poa ());

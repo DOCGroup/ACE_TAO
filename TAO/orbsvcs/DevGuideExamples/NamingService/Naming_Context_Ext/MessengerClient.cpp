@@ -62,7 +62,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosNaming::NamingContextExt::_narrow(obj.in());
     obj = root->resolve_str("Simple/Messenger");
     messenger = Messenger::_narrow(obj.in());
-    messenger->send_message( "ACE User", "TAO Test", message.inout());
+    messenger->send_message("ACE User", "TAO Test", message.inout ());
 
     std::cout << "Message was sent" << std::endl;
   }

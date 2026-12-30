@@ -46,12 +46,14 @@ supplier (void *)
     }
 
   for (int j = 0; j < iterations; ++j)
-    if (s_stream.send (mybuf.get (), size) == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%t) %p\n", "send failed"),
-                           0);
-      }
+    {
+      if (s_stream.send (mybuf.get (), size) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t) %p\n", "send failed"),
+                             0);
+        }
+    }
 
   // Insert a 0-sized message block to signal the other side to shut
   // down.

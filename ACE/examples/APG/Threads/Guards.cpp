@@ -15,7 +15,7 @@ class HA_Device_Repository {
 public:
   HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
-  int update_device (int device_id);
+  int update_device (int const device_id);
 
 private:
   ACE_Thread_Mutex mutex_;
@@ -30,7 +30,7 @@ static Object *object;
 
 // Listing 1 code/ch12
 int
-HA_Device_Repository::update_device (int device_id)
+HA_Device_Repository::update_device (int const device_id)
 {
   this->mutex_.acquire ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Updating device %d\n"),
@@ -46,7 +46,7 @@ HA_Device_Repository::update_device (int device_id)
 // Listing 1
 // Listing 2 code/ch12
 int
-HA_Device_Repository::update_device (int device_id)
+HA_Device_Repository::update_device (int const device_id)
 {
   // Construct a guard specifying the type of the mutex as
   // a template parameter and passing in the mutex to hold
@@ -67,7 +67,7 @@ HA_Device_Repository::update_device (int device_id)
 
 // Listing 3 code/ch12
 int
-HA_Device_Repository::update_device (int /* device_id */)
+HA_Device_Repository::update_device (int const /* device_id */)
 {
   ACE_GUARD_RETURN (ACE_Thread_Mutex, mon, mutex_, -1);
 

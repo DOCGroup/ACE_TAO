@@ -124,12 +124,12 @@ parse_args (int argc, ACE_TCHAR **argv)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-s server priority "
-                           "-c client priority "
-                           "\n",
-                           argv [0]),
-                          -1);
+                             "usage:  %s "
+                             "-s server priority "
+                             "-c client priority "
+                             "\n",
+                             argv [0]),
+                            -1);
       }
 
   return 0;
@@ -446,13 +446,9 @@ server::test_no_bands_client_propagated_poa (CORBA::PolicyList &policies,
     this->rt_orb_->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED,
                                                  default_thread_priority);
 
-  PortableServer::POA_var poa =
-    this->root_poa_->create_POA (test_name,
-                                 this->poa_manager_.in (),
-                                 policies);
+  PortableServer::POA_var poa = this->root_poa_->create_POA (test_name, this->poa_manager_.in (), policies);
 
-  RTPortableServer::POA_var rt_poa =
-    RTPortableServer::POA::_narrow (poa.in ());
+  RTPortableServer::POA_var rt_poa = RTPortableServer::POA::_narrow (poa.in ());
 
   test_i *servant {};
   ACE_NEW_THROW_EX (servant,
@@ -467,8 +463,7 @@ server::test_no_bands_client_propagated_poa (CORBA::PolicyList &policies,
   PortableServer::ObjectId_var id =
     rt_poa->activate_object (servant);
 
-  CORBA::Object_var object =
-    poa->id_to_reference (id.in ());
+  CORBA::Object_var object = poa->id_to_reference (id.in ());
 
   write_iors_to_file (object.in (),
                       this->orb_.in (),
@@ -553,10 +548,7 @@ server::test_no_bands_server_declared_poa (CORBA::PolicyList &policies,
     this->rt_orb_->create_priority_model_policy (RTCORBA::SERVER_DECLARED,
                                                  default_thread_priority);
 
-  PortableServer::POA_var poa =
-    this->root_poa_->create_POA (test_name,
-                                 this->poa_manager_.in (),
-                                 policies);
+  PortableServer::POA_var poa = this->root_poa_->create_POA (test_name, this->poa_manager_.in (), policies);
 
   RTPortableServer::POA_var rt_poa =
     RTPortableServer::POA::_narrow (poa.in ());
@@ -578,9 +570,7 @@ server::test_no_bands_server_declared_poa (CORBA::PolicyList &policies,
   CORBA::Object_var object =
     poa->id_to_reference (id.in ());
 
-  write_iors_to_file (object.in (),
-                      this->orb_.in (),
-                      test_name);
+  write_iors_to_file (object.in (), this->orb_.in (), test_name);
 }
 
 void
@@ -677,11 +667,9 @@ Task::svc ()
 {
   try
     {
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("RTORB");
+      CORBA::Object_var object = this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       // The following sets the current thread to the lowest priority
       // for this scheduling policy.  This will give us the biggest
@@ -701,11 +689,9 @@ Task::svc ()
         return result;
       }
 
-      object =
-        this->orb_->resolve_initial_references ("RTCurrent");
+      object = this->orb_->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var current = RTCORBA::Current::_narrow (object.in ());
 
       default_thread_priority =
         get_implicit_thread_CORBA_priority (this->orb_.in ());
@@ -716,14 +702,11 @@ Task::svc ()
       server_priority =
         default_thread_priority + 5;
 
-      object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      object = this->orb_->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var root_poa = PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
       server server (this->orb_.in (),
                      rt_orb.in (),
@@ -803,10 +786,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  orb.in ());
 
       // Task activation flags.
-      long flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       result =
@@ -823,13 +803,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (0);
+            }
         }
 
       // Wait for task to exit.
-      result =
-        thread_manager.wait ();
+      result = thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
   catch (CORBA::Exception const &ex)

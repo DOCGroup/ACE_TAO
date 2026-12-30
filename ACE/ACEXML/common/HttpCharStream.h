@@ -83,7 +83,6 @@ public:
    */
   ACEXML_Char const *getSystemId () override;
 
-
 private:
 #if defined (ACE_USES_WCHAR)
   /**

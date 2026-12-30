@@ -28,7 +28,7 @@ ACE_Blob::read (ACE_Message_Block *mb, size_t length, size_t offset)
   ACE_Blob_Handler *brp = std::addressof (blob_reader);
 
   // Connect to the server
-  if (connector_.connect (brp, inet_addr_) == -1)
+  if (this->connector_.connect (brp, this->inet_addr_) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Blob::read():Connector error"), -1);
     }
@@ -46,7 +46,7 @@ ACE_Blob::write (ACE_Message_Block *mb, size_t length, size_t offset)
   ACE_Blob_Handler *bwp = std::addressof (blob_writer);
 
   // Connect to the server
-  if (connector_.connect (bwp, inet_addr_) == -1)
+  if (this->connector_.connect (bwp, this->inet_addr_) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Blob::write():Connector error"), -1);
     }

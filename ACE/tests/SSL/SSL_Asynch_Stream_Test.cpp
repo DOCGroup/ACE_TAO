@@ -212,8 +212,8 @@ Client_Handler::~Client_Handler ()
       if (this->msgs_sent_ != cli_req_no)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%t) Client handle %H sent %d messages; ")
-                      ACE_TEXT ("expected %d\n"),
+                      ACE_TEXT ("(%t) Client handle %H sent %B messages; ")
+                      ACE_TEXT ("expected %B\n"),
                       this->stream_.handle (),
                       this->msgs_sent_,
                       cli_req_no));
@@ -221,7 +221,7 @@ Client_Handler::~Client_Handler ()
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) Client handle %H sent %d messages; ")
+                      ACE_TEXT ("(%t) Client handle %H sent %B messages; ")
                       ACE_TEXT ("closing connection\n"),
                       this->stream_.handle (),
                       cli_req_no));
@@ -316,8 +316,8 @@ Server_Handler::~Server_Handler ()
       if (this->msgs_rcvd_ != cli_req_no)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%t) Server handle %H received %d messages; ")
-                      ACE_TEXT ("expected %d\n"),
+                      ACE_TEXT ("(%t) Server handle %H received %B messages; ")
+                      ACE_TEXT ("expected %B\n"),
                       this->stream_.handle (),
                       this->msgs_rcvd_,
                       cli_req_no));
@@ -325,7 +325,7 @@ Server_Handler::~Server_Handler ()
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) Server handle %H received %d messages; ")
+                      ACE_TEXT ("(%t) Server handle %H received %B messages; ")
                       ACE_TEXT ("closing connection\n"),
                       this->stream_.handle (),
                       cli_req_no));
@@ -566,7 +566,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Listening at %s\n"), rendezvous));
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Spawning %d proactor threads\n"),
+              ACE_TEXT ("(%t) Spawning %B proactor threads\n"),
               num_threads));
   ACE_Thread_Manager::instance ()->spawn_n (num_threads, proactor_loop);
   ACE_Thread_Manager::instance ()->spawn (start_clients);
