@@ -3,8 +3,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_INLINE
 TAO_DTP_POA_Strategy::TAO_DTP_POA_Strategy (std::string tp_config_name,
                                             bool ss)
-  : dynamic_tp_config_name_ (tp_config_name),
-    serialize_servants_ (ss),
+  : serialize_servants_ (ss),
+    dynamic_tp_config_name_ (tp_config_name),
     config_initialized_ (false)
 {
 }
