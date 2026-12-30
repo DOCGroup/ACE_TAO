@@ -17,7 +17,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_AMH_Response_Handler::~TAO_AMH_Response_Handler ()
 {
-  this->transport_->remove_reference ();
+  TAO_Transport_Auto_Ptr const transport (
+    this->transport_);
 
   // Since we are destroying the object we put a huge lock around the
   // whole destruction process (just paranoid).

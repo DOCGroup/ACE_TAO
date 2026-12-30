@@ -299,19 +299,16 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_InputCDR*& from)
 }
 
 bool
-TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
-                                            TAO_Operation_Details const *& to,
+TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details *& from,
+                                            TAO_Operation_Details *& to,
                                             TAO_InputCDR*& cdr)
 {
-  TAO_Operation_Details *& from_non_const
-    = const_cast <TAO_Operation_Details *&>(from);
-
   char *cloned_op_name = nullptr;
   ACE_NEW_RETURN (cloned_op_name,
-                  char[from_non_const->opname_len_ + 1],
+                  char[from->opname_len_ + 1],
                   false);
-  ACE_OS::strncpy(cloned_op_name, from_non_const->opname_, from_non_const->opname_len_);
-  cloned_op_name[from_non_const->opname_len_] = '\0';
+  ACE_OS::strncpy(cloned_op_name, from->opname_, from->opname_len_);
+  cloned_op_name[from->opname_len_] = '\0';
 
   // See if we can clone arguments.  If we can, the user compiled the
   // idl with the clonable arguments option, great.  If not, then
@@ -340,14 +337,14 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
 
       // To avoid duplicating and copying the data block, allow the
       // TAO_OutputCDR to share the data block of TAO_InputCDR's message block.
-      ACE_Message_Block * const mb = const_cast<ACE_Message_Block *> (cdr->start ());
-      TAO_OutputCDR outcdr (mb);
+          ACE_Message_Block * const mb = const_cast<ACE_Message_Block *> (cdr->start ());
+          TAO_OutputCDR outcdr (mb);
 
-          if (! from_non_const->marshal_args (outcdr))
+          if (! from->marshal_args (outcdr))
             {
               TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT("(%P|%T) TAO::CSD::FW_Server_Request_Wrapper::")
-                      ACE_TEXT("clone TAO_Operation_Details failed\n")));
+                          ACE_TEXT("(%P|%T) TAO::CSD::FW_Server_Request_Wrapper::")
+                          ACE_TEXT("clone TAO_Operation_Details failed\n")));
               return false;
             }
 
@@ -355,9 +352,9 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
       // held by the message block owned by the TAO_InputCDR.  We need to
       // make sure that the results of marshaling are propagated back to the
       // message block in the TAO_InputCDR.
-      ACE_Message_Block const * const begin = outcdr.begin ();
-      if (begin == outcdr.current ())
-        {
+          ACE_Message_Block const * const begin = outcdr.begin ();
+          if (begin == outcdr.current ())
+            {
           // A chain was not made, so we can just adjust the read and write
           // pointers
           mb->rd_ptr (begin->rd_ptr ());
@@ -380,7 +377,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
   TAO_Operation_Details *to_non_const {};
   ACE_NEW_RETURN (to_non_const,
                   TAO_Operation_Details(cloned_op_name,
-                                        from_non_const->opname_len_,
+                                        from->opname_len_,
                                         cloned_args,
                                         num_cloned_args,
                                         false,
@@ -416,8 +413,8 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
   //
   //    ACTION: Use the TAO_Service_Context clone() method.
   //
-  this->clone (from_non_const->request_service_info_, to_non_const->request_service_info_);
-  this->clone (from_non_const->reply_service_info_, to_non_const->reply_service_info_);
+  this->clone (from->request_service_info_, to_non_const->request_service_info_);
+  this->clone (from->reply_service_info_, to_non_const->reply_service_info_);
 
   to = to_non_const;
 
