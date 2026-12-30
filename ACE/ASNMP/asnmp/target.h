@@ -132,6 +132,7 @@ public:
 protected:
   ///     SnmpTarget(const SnmpTarget &);
   SnmpTarget();
+  SnmpTarget (SnmpTarget const &) = default;
 
   /// used by derived class instances
   bool validity_ {};
@@ -172,6 +173,7 @@ class ASNMP_Export UdpTarget : public SnmpTarget
 {
 public:
   UdpTarget();
+  UdpTarget (UdpTarget const &) = default;
 
   /**
     * constructor with only address

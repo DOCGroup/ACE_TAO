@@ -8,6 +8,7 @@
 
 #include "ace/OS_NS_string.h"
 #include <cstring>
+#include <memory>
 #include "ace/Based_Pointer_T.h"
 
 // Listing 11 code/ch17
@@ -22,6 +23,17 @@ public:
   {
     std::strcpy (recName_, rec.name_);
     this->name_ = recName_;
+  }
+  Record &operator= (Record const &rec)
+  {
+    if (this != std::addressof (rec))
+      {
+        this->id1_ = rec.id1_;
+        this->id2_ = rec.id2_;
+        std::strcpy (this->recName_, rec.name_);
+        this->name_ = this->recName_;
+      }
+    return *this;
   }
   Record (int id1, int id2, char *name)
     : id1_(id1), id2_(id2)

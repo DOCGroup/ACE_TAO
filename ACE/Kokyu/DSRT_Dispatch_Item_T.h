@@ -77,6 +77,7 @@ namespace Kokyu
 
     DSRT_Dispatch_Item_var (
          DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> const &r);
+    DSRT_Dispatch_Item_var &operator= (DSRT_Dispatch_Item_var const &) = default;
   };
 }
 
