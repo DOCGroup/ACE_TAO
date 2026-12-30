@@ -14,6 +14,7 @@
  *  @author and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 
+#include <iterator>
 #include "test_config.h"
 #include "ace/Dirent.h"
 #include "ace/Dirent_Selector.h"
@@ -242,11 +243,9 @@ dirent_count (ACE_TCHAR const *dir_path,
       ++entry_count;
 
 #if defined (ACE_HAS_TCHAR_DIRENT)
-      ACE_OS::strncpy (tname, directory->d_name, maxnamlen);
+      ACE_OS::strsncpy (tname, directory->d_name, std::size (tname));
 #else
-      ACE_OS::strncpy (tname,
-                       ACE_TEXT_CHAR_TO_TCHAR (directory->d_name),
-                       maxnamlen);
+      ACE_OS::strsncpy (tname, ACE_TEXT_CHAR_TO_TCHAR (directory->d_name), std::size (tname));
 #endif /* ACE_LACKS_STRUCT_DIR */
 
       int local_file_count {};

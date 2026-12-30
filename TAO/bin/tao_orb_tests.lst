@@ -523,3 +523,4 @@ TAO/tests/IDLv4/annotations/run_test.pl
 TAO/tests/IDLv4/explicit_ints/run_test.pl
 TAO/tests/IDLv4/maps/run_test.pl
 TAO/tests/AST_Unit_Tests/run_test.pl
+TAO/tests/Bounded_String_Clone/run_test.pl: !MINIMUM !CORBA_E_COMPACT !CORBA_E_MICRO

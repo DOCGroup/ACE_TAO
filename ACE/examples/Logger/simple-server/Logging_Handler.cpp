@@ -1,3 +1,4 @@
+#include <iterator>
 #include "ace/Log_Msg.h"
 #include "ace/Message_Block.h"
 #include "ace/Log_Record.h"
@@ -148,9 +149,7 @@ Logging_Handler::open ()
   }
   else
     {
-      ACE_OS::strncpy (this->host_name_,
-                       addr.get_host_name (),
-                       MAXHOSTNAMELEN + 1);
+      ACE_OS::strsncpy (this->host_name_, addr.get_host_name (), std::size (this->host_name_));
 
       if (REACTOR::instance ()->register_handler (this, READ_MASK) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,

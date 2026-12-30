@@ -7,6 +7,7 @@
  *  @author and Jerry D. Odenwelder Jr. <jerry.o@mindspring.com>
  */
 
+#include <iterator>
 #include "test_config.h"
 #include "Config_Test.h"
 #include "ace/Configuration_Import_Export.h"
@@ -1724,9 +1725,7 @@ Config_Test::get_section_integer (ACE_Configuration&             config,
                                pszName,
                                StringValue) == 0)
     {
-      ACE_OS::strncpy (pszString,
-                       StringValue.c_str (),
-                       30);
+      ACE_OS::strsncpy (pszString, StringValue.c_str (), std::size (pszString));
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%s = %s\n"),
                   pszName,
@@ -1756,9 +1755,7 @@ Config_Test::get_section_boolean (ACE_Configuration&             config,
                                pszName,
                                StringValue) == 0)
     {
-      ACE_OS::strncpy (pszString,
-                       StringValue.c_str (),
-                       10);
+      ACE_OS::strsncpy (pszString, StringValue.c_str (), std::size (pszString));
       for (ACE_TCHAR* pSrc = pszString;
            *pSrc != ACE_TEXT ('\0');
            ++pSrc)

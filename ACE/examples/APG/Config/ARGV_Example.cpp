@@ -3,6 +3,7 @@
  * Programmer's Guide, Copyright 2003 Addison-Wesley. All Rights Reserved.
  */
 
+#include <iterator>
 #include "ace/os_include/os_netdb.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
@@ -32,15 +33,11 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   while ((option = cmd_opts ()) != EOF)
     switch (option) {
     case 'f':
-      ACE_OS::strncpy (config_file,
-                              cmd_opts.opt_arg (),
-                              MAXPATHLEN);
+      ACE_OS::strsncpy (config_file, cmd_opts.opt_arg (), std::size (config_file));
       break;
 
     case 'h':
-      ACE_OS::strncpy (hostname,
-                              cmd_opts.opt_arg (),
-                              MAXHOSTNAMELEN);
+      ACE_OS::strsncpy (hostname, cmd_opts.opt_arg (), std::size (hostname));
       break;
 
     case ':':

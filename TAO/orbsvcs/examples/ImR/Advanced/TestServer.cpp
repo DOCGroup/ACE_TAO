@@ -51,7 +51,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
 
   string::size_type i {};
 
-  for (; ACE_OS::ace_isspace (dir[i]); ++i)
+  for (; i < dir.size () && ACE_OS::ace_isspace (dir[i]); ++i)
     {
       // No action.
     }
@@ -62,6 +62,10 @@ string normalizePath (string const &dir, char delim, bool toLower)
 
   for (; i < dir.size (); ++i)
     {
+      if (j >= static_cast<int> (std::size (buffer)) - 1)
+        {
+          return string ();
+        }
       if (dir[i] == '\\' || dir[i] == '/')
         {
           // skip redundant
@@ -82,7 +86,11 @@ string normalizePath (string const &dir, char delim, bool toLower)
               if (i == begin) // relative start
                 {
                   string const curDir = getWorkingPath ();
-                  ACE_OS::strncpy( buffer, curDir.c_str (), std::size (buffer));
+                  if (curDir.length () >= std::size (buffer))
+                    {
+                      return string ();
+                    }
+                  ACE_OS::strsncpy (buffer, curDir.c_str (), std::size (buffer));
                   j = curDir.length();
                 }
               else
@@ -96,20 +104,27 @@ string normalizePath (string const &dir, char delim, bool toLower)
               if (i == begin) // relative start
                 {
                   string const curDir = getWorkingPath ();
-                  ACE_OS::strncpy (buffer, curDir.c_str (), std::size (buffer));
+                  if (curDir.length () >= std::size (buffer))
+                    {
+                      return string ();
+                    }
+                  ACE_OS::strsncpy (buffer, curDir.c_str (), std::size (buffer));
                   j = curDir.length();
                 }
 
               int k = j;
 
-              for (; buffer[k] != delim; k--)
+              for (; k > 0 && buffer[k] != delim; k--)
                 {
                   // No action.
                 }
 
-              --k;
+              if (k > 0)
+                {
+                  --k;
+                }
 
-              for (; buffer[k] != delim; k--)
+              for (; k > 0 && buffer[k] != delim; k--)
                 {
                   // No action.
                 }
@@ -147,7 +162,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
         }
     }
 
-  if (buffer[j - 1] == delim)
+  if (j > 0 && buffer[j - 1] == delim)
     {
       --j;
     }
