@@ -44,11 +44,13 @@ public:
                 name_));
     // Simulate compute bound task.
     for (int i = 0; i < 100; ++i)
-      ;
+      {
+        ;
+      }
   }
 
 private:
-  char const *name_;
+  char const *const name_;
 };
 // Listing 2
 

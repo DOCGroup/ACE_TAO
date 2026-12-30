@@ -338,7 +338,7 @@ iterator_test ()
       if (queue.is_full ())
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("QUEUE:: the message queue is full on iteration %u!\n"),
+                             ACE_TEXT ("QUEUE:: the message queue is full on iteration %d!\n"),
                              i + 1),
                             -1);
         }
@@ -612,7 +612,7 @@ single_thread_performance_test (int queue_type = 0)
   ACE_Time_Value tv;
   timer->elapsed_time (tv);
   ACE_DEBUG ((LM_INFO,
-              ACE_TEXT ("%s: %u messages took %u msec (%f msec/message)\n"),
+              ACE_TEXT ("%s: %d messages took %Lu msec (%f msec/message)\n"),
               message,
               max_messages,
               tv.msec (),
@@ -666,13 +666,15 @@ receiver (void *arg)
 #endif /* ACE_VXWORKS */
 
   for (i = 0; i < max_messages; ++i)
-    if (queue_wrapper->q_->dequeue_head (receive_block_p[i]) == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("dequeue_head")),
-                          0);
-      }
+    {
+      if (queue_wrapper->q_->dequeue_head (receive_block_p[i]) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("dequeue_head")),
+                            0);
+        }
+    }
   timer->stop ();
 
   delete [] receive_block_p;
@@ -694,14 +696,16 @@ sender (void *arg)
 
   // Send the messages.
   for (i = 0; i < max_messages; ++i)
-    if (queue_wrapper->q_->
-        enqueue_tail (queue_wrapper->send_block_[i]) == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("enqueue")),
-                          0);
-      }
+    {
+      if (queue_wrapper->q_->
+          enqueue_tail (queue_wrapper->send_block_[i]) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("enqueue")),
+                            0);
+        }
+    }
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
@@ -781,7 +785,7 @@ performance_test (int queue_type = 0)
   ACE_Thread_Manager::instance ()->wait ();
   ACE_Time_Value tv;
   timer->elapsed_time (tv);
-  ACE_DEBUG ((LM_INFO, ACE_TEXT ("%s: %u messages took %u msec (%f msec/message)\n"),
+  ACE_DEBUG ((LM_INFO, ACE_TEXT ("%s: %d messages took %Lu msec (%f msec/message)\n"),
               message,
               max_messages,
               tv.msec (),

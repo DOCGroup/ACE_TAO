@@ -61,7 +61,7 @@ Server_Request_Interceptor::receive_request (
   if (this->request_count_ == this->request_pass_count_)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "SERVER: Request %d will be forwarded "
+                  "SERVER: Request %u will be forwarded "
                   "to object 'to'\nSERVER: via "
                   "receive_request_service_contexts().\n",
                   this->request_count_));

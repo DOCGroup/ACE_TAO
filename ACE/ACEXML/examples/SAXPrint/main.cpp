@@ -28,13 +28,13 @@ usage (ACE_TCHAR const *program)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACEXML_Char* filename {};
-  int sax {};                  // Use SAXPrint handler or not.
-  int str {};
+  ACEXML_Char const *filename {};
+  bool sax {};                  // Use SAXPrint handler or not.
+  bool str {};
 #ifdef USE_ZZIP
   bool zip {};
 #endif
-  ACEXML_Char* url {};
+  ACEXML_Char const *url {};
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("sf:lu:z"));
   int c {};
@@ -44,10 +44,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
           case 's':
-            sax = 1;
+            sax = true;
             break;
           case 'l':
-            str = 1;
+            str = true;
             break;
           case 'f':
             filename = get_opt.opt_arg ();
@@ -141,7 +141,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       stm = sstm;
     }
 
-  ACEXML_Char * const name = (filename == nullptr) ? url : filename;
+  ACEXML_Char const *const name = (filename == nullptr) ? url : filename;
   if (sax == 0)
     ACE_NEW_RETURN (handler,
                     ACEXML_Print_Handler (name),

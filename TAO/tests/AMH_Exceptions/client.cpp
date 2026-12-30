@@ -53,7 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (roundtrip.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Nil Test::Roundtrip reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Roundtrip reference <%s>\n"),
                              options.ior),
                             1);
         }
@@ -82,7 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       catch (Test::ServerOverload const &)
         {
-          ACE_DEBUG ((LM_DEBUG, "Received expected exception\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Received expected exception\n")));
           received_expected_exception = true;
         }
 
@@ -98,7 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (!received_expected_exception)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "ERROR, expecting a ServerOverload exception!!\n"),
+                         ACE_TEXT ("ERROR, expecting a ServerOverload exception!!\n")),
                         1);
     }
 

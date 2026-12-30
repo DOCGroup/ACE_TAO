@@ -30,7 +30,7 @@ struct Worker_Config
   ACE_Future<int> result;
 };
 
-ACE_THR_FUNC_RETURN worker (void* args)
+ACE_THR_FUNC_RETURN worker (void *args)
 {
   Worker_Config * const config = static_cast<Worker_Config *> (args);
   int const r = config->a + config->b * config->c;
@@ -54,7 +54,7 @@ ACE_THR_FUNC_RETURN runner (void* args)
   {
     if( ++runNum % 5000 == 0 )
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) runner iteration %u\n"), runNum));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) runner iteration %Q\n"), runNum));
     }
     ACE_Future<int> result;
     Worker_Config config;

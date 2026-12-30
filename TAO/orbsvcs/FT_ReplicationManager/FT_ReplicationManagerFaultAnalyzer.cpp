@@ -20,9 +20,9 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::FT_ReplicationManagerFaultAnalyzer::FT_ReplicationManagerFaultAnalyzer (
-  TAO::FT_ReplicationManager const * replication_manager)
+  TAO::FT_ReplicationManager *replication_manager)
   : replication_manager_ (
-      const_cast<TAO::FT_ReplicationManager *> (replication_manager))
+      replication_manager)
 {
 }
 
@@ -36,10 +36,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::validate_event_type (
   CosNotification::StructuredEvent const & event)
 {
   // Delegate to base class.
-  //@@ Visual C++ 6.0 won't compile this if I include the namespace name
-  // on the base class.
-  // return TAO::FT_DefaultFaultAnalyzer::validate_event_type (event);
-  return FT_DefaultFaultAnalyzer::validate_event_type (event);
+  return TAO::FT_DefaultFaultAnalyzer::validate_event_type (event);
 }
 
 /// Analyze a fault event.

@@ -178,7 +178,7 @@ Worker::run_test ()
   if (CORBA::is_nil (server.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  "Object reference <%s> is nil.\n",
+                  ACE_TEXT ("Object reference <%s> is nil.\n"),
                   this->options_.ior));
       return;
     }

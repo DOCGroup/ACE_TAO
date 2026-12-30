@@ -13,7 +13,7 @@ void
 test_i::method (CORBA::ULong request_number, test::data const&)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("server: Iteration %d @ %T\n"),
+              ACE_TEXT ("server: Iteration %u @ %T\n"),
               request_number));
 
   if (!client_done_)

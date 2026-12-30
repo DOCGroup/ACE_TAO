@@ -66,13 +66,13 @@ Quoter_Client::parse_args ()
         ACE_FALLTHROUGH;
       case '?':
         ACE_DEBUG ((LM_DEBUG,
-                    "usage:  %s"
-                    " [-m]"
-                    " [-d] <debug level> - Set the debug level\n"
-                    " [-l]               - use the lifecycle service instead of the generic factory"
-                    " [-x]"
-                    "\n",
-                    this->argv_ [0]));
+                      "usage:  %s"
+                      " [-m]"
+                      " [-d] <debug level> - Set the debug level\n"
+                      " [-l]               - use the lifecycle service instead of the generic factory"
+                      " [-x]"
+                      "\n",
+                      this->argv_ [0]));
         ACE_OS::exit (exit_code);
   }
 
@@ -322,7 +322,7 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
   for (i = 0; i < argc; i++)
     {
       this->argv_[i] = argv[i];
-    }
+        }
 
   try
     {
@@ -409,8 +409,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
 
   for (i = 0; i < threads; i++)
-    clients[i]->activate (THR_BOUND | THR_SCHED_FIFO, 1, 0,
-                          ACE_DEFAULT_THREAD_PRIORITY);
+    clients[i]->activate (THR_BOUND | THR_SCHED_FIFO, 1, 0, ACE_DEFAULT_THREAD_PRIORITY);
 
   int const result = ACE_Thread_Manager::instance ()->wait ();
 

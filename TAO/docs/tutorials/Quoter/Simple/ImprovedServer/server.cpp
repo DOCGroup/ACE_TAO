@@ -51,8 +51,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       PortableServer::ObjectId_var oid =
         PortableServer::string_to_ObjectId (symbol);
 
-      stock_factory_poa->activate_object_with_id (oid.in (),
-                                                  servant.in ());
+      stock_factory_poa->activate_object_with_id (oid.in (), servant.in ());
     }
 
     // Create the servant

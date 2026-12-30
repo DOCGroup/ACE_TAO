@@ -35,7 +35,7 @@ public:
   void shutdown () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 
   unsigned long tickCount_;
   unsigned long tockCount_;

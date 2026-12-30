@@ -536,8 +536,7 @@ TAO_Unique_Id_Strategy::unbind_using_user_id (
             this->active_object_map_->id_hint_strategy_->unbind (*entry);
 
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
-          this->active_object_map_->monitor_->receive (
-            this->active_object_map_->servant_map_->current_size ());
+          this->active_object_map_->monitor_->receive (this->active_object_map_->servant_map_->current_size ());
 #endif /* TAO_HAS_MONITOR_POINTS==1 */
         }
 
@@ -666,8 +665,7 @@ TAO_Multiple_Id_Strategy::bind_using_user_id (
           else
             {
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
-              this->active_object_map_->monitor_->receive (
-                this->active_object_map_->user_id_map_->current_size ());
+              this->active_object_map_->monitor_->receive (this->active_object_map_->user_id_map_->current_size ());
 #endif /* TAO_HAS_MONITOR_POINTS==1 */
             }
         }
@@ -702,8 +700,7 @@ TAO_Multiple_Id_Strategy::unbind_using_user_id (
   PortableServer::ObjectId const &user_id)
 {
   TAO_Active_Object_Map_Entry *entry {};
-  int result = this->active_object_map_->user_id_map_->unbind (user_id,
-                                                               entry);
+  int result = this->active_object_map_->user_id_map_->unbind (user_id, entry);
   if (result == 0)
     {
       if (TAO_debug_level > 7)
@@ -920,9 +917,7 @@ TAO_System_Id_With_Unique_Id_Strategy::bind_using_system_id (
                   TAO_Active_Object_Map_Entry,
                   -1);
 
-  int result =
-    this->active_object_map_->user_id_map_->bind_create_key (entry,
-                                                             entry->user_id_);
+  int result = this->active_object_map_->user_id_map_->bind_create_key (entry, entry->user_id_);
   if (result == 0)
     {
       entry->servant_ = servant;

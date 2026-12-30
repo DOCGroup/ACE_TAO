@@ -76,7 +76,7 @@ class Filter_StructuredPushSupplier
   /// Disconnects from the supplier.
   void disconnect ();
 
-  virtual void send_event (CosNotification::StructuredEvent const& event);
+  virtual void send_event (CosNotification::StructuredEvent const &event);
   // Send one event.
 
 protected:

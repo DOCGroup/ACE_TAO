@@ -19,7 +19,7 @@
 class FTP_Client_Callback : public TAO_AV_Callback
 {
 public:
-  FTP_Client_Callback ();
+  FTP_Client_Callback () = default;
   FTP_Client_Callback (FTP_Client_Callback const &) = delete;
   FTP_Client_Callback &operator= (FTP_Client_Callback const &) = delete;
   FTP_Client_Callback (FTP_Client_Callback &&) = delete;
@@ -63,8 +63,7 @@ public:
   Client &operator= (Client &&) = delete;
 
   /// Method to initialize the various data components.
-  int init (int argc,
-            ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]);
 
   /// Set the protocol object corresponding to the transport protocol chosen.
   void set_protocol_object (TAO_AV_Protocol_Object *protocol_object);

@@ -19,7 +19,7 @@
 // #include <fstream.h>
 // #include <iostream.h>
 
-char const *Controller_oid = "Controller";
+constexpr char Controller_oid[] = "Controller";
 unsigned int const           DeviceLocator_impl::MAX_EQ_SIZE = 100;
 // Generic ostream inserter for exceptions. Inserts the exception
 // name, if available, and the repository ID otherwise.
@@ -74,13 +74,13 @@ make_dref (PortableServer::POA_ptr poa, CCS::AssetType anum)
   return CCS::Thermometer::_narrow (obj.in ());
 }
 
-Controller_impl * Thermometer_impl::m_ctrl;     // static member
+Controller_impl *Thermometer_impl::m_ctrl {};  // static member
 
 // Helper function to read the model string from a device.
 
 CCS::ModelType
 Thermometer_impl::
-get_model ()
+get_model () const
 {
   char buf[32] {};
   assert (ICP_get (m_anum, "model", buf, sizeof (buf)) == 0);
@@ -91,7 +91,7 @@ get_model ()
 
 CCS::TempType
 Thermometer_impl::
-get_temp ()
+get_temp () const
 {
   short temp {};
   assert (ICP_get (m_anum, "temperature", &temp, sizeof (temp)) == 0);
@@ -102,7 +102,7 @@ get_temp ()
 
 CCS::LocType
 Thermometer_impl::
-get_loc ()
+get_loc () const
 {
   char buf[32] {};
   assert (ICP_get (m_anum, "location", buf, sizeof (buf)) == 0);
@@ -187,7 +187,7 @@ Thermometer_impl::location (char const *loc)
 
 CCS::TempType
 Thermostat_impl::
-get_nominal_temp ()
+get_nominal_temp () const
 {
   short temp {};
   assert (ICP_get (m_anum, "nominal_temp", &temp, sizeof (temp)) == 0);
@@ -275,7 +275,7 @@ remove_impl (CCS::AssetType anum)
 
 bool
 Controller_impl::
-exists (CCS::AssetType anum)
+exists (CCS::AssetType anum) const
 {
   return m_assets.find (anum) != m_assets.end ();
 }
@@ -314,7 +314,7 @@ Controller_impl::
       std::cerr << "Cannot open " << m_asset_file.in () << std::endl;
       assert (false);
     }
-  AssetMap::iterator i;
+  AssetMap::const_iterator i;
 
   for  (i = m_assets.begin (); i != m_assets.end (); i++)
     {
@@ -405,7 +405,7 @@ Controller_impl::list ()
   // Loop over the m_assets set and create a
   // reference for each device.
   CORBA::ULong count {};
-  AssetMap::iterator i;
+  AssetMap::const_iterator i;
 
   for  (i = m_assets.begin (); i != m_assets.end (); i++)
     listv[count++] = make_dref (m_poa.in (), i->first);
@@ -469,7 +469,7 @@ find (CCS::Controller::SearchSeq & slist)
   CORBA::ULong const listlen = slist.length ();
   for  (CORBA::ULong i {}; i < listlen; i++)
     {
-      AssetMap::iterator where;   // Iterator for asset set
+      AssetMap::const_iterator where;   // Iterator for asset set
       int num_found = 0;          // Num matched per iteration
 
       // Assume we will not find a matching device.
@@ -674,8 +674,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       cout << str.in () << std::endl << std::endl;
 
       // Instantiate the servant locator for devices.
-      PortableServer::ServantManager_var locator =
-        new DeviceLocator_impl (std::addressof (ctrl_servant));
+      PortableServer::ServantManager_var locator = new DeviceLocator_impl (std::addressof (ctrl_servant));
 
       // Set servant locator.
       ccs_poa->set_servant_manager (locator.in ());

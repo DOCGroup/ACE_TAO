@@ -58,7 +58,7 @@ namespace Test {
           {
             ACE_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("%C (%P|%t) ")
-                        ACE_TEXT ("push_request_info: %d ...\n"),
+                        ACE_TEXT ("push_request_info: %B ...\n"),
                         name.in (),
                         requestID));
           }
@@ -67,7 +67,7 @@ namespace Test {
       {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("%C (%P|%t) ")
-                    ACE_TEXT ("push_request_info: Can't track that many requests %d\n"),
+                    ACE_TEXT ("push_request_info: Can't track that many requests %B\n"),
                     name.in (),
                     requestID));
       }
@@ -83,7 +83,7 @@ namespace Test {
       {
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%C (%P|%t) ")
-                    ACE_TEXT ("pop_request_info: %d ...\n"),
+                    ACE_TEXT ("pop_request_info: %B ...\n"),
                     name.in (),
                     requestID));
       }
@@ -92,7 +92,7 @@ namespace Test {
       {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("%C (%P|%t) ")
-                    ACE_TEXT ("pop_request_info: Can't track that many requests %d\n"),
+                    ACE_TEXT ("pop_request_info: Can't track that many requests %B\n"),
                     name.in (),
                     requestID));
         return;
@@ -110,7 +110,7 @@ namespace Test {
           {
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT ("%C (%P|%t) ")
-                        ACE_TEXT ("pop_request_info: The expected host and port don't match for request %d\n"),
+                        ACE_TEXT ("pop_request_info: The expected host and port don't match for request %B\n"),
                         name.in (),
                         requestID));
             return;
@@ -143,7 +143,7 @@ namespace Test {
             has_remaining_endpoints = true;
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT ("%C (%P|%t) Endpoint at ")
-                        ACE_TEXT ("index=%d has not been removed yet\n"),
+                        ACE_TEXT ("index=%B has not been removed yet\n"),
                         name.in (),
                         count));
           }

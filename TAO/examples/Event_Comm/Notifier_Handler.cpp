@@ -36,7 +36,7 @@ Notifier_Handler::run ()
 }
 
 ACE_Reactor *
-Notifier_Handler::reactor()
+Notifier_Handler::reactor () const
 {
   // @@ Please see if there's a way to get to the Reactor without
   // using the TAO_ORB_Core_instance().
@@ -44,7 +44,7 @@ Notifier_Handler::reactor()
 }
 
 Event_Comm::Notifier *
-Notifier_Handler::notifier ()
+Notifier_Handler::notifier () const
 {
   return this->notifier_;
 }

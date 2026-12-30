@@ -265,8 +265,8 @@ namespace ACE_Utils
         if (nScanned != 12)
           {
             ACELIB_DEBUG ((LM_DEBUG,
-                        "ACE_UUID::from_string_i - "
-                        "IllegalArgument (invalid string representation)\n"));
+                       "ACE_UUID::from_string_i - "
+                       "IllegalArgument (invalid string representation)\n"));
             return;
           }
       }
@@ -318,8 +318,8 @@ namespace ACE_Utils
         ssize_t const pos = static_cast<ssize_t> (thr_pid_str.find ('-'));
         if (pos == -1)
           ACELIB_DEBUG ((LM_DEBUG,
-                      "ACE_UUID::from_string_i - "
-                      "IllegalArgument (Thread and Process Id format incorrect)\n"));
+                        "ACE_UUID::from_string_i - "
+                        "IllegalArgument (Thread and Process Id format incorrect)\n"));
 
         this->thr_id_ = thr_pid_str.substr (0, pos);
         this->pid_ = thr_pid_str.substr (pos+1, thr_pid_str.length ()-pos-1);
@@ -388,8 +388,7 @@ namespace ACE_Utils
     UUID_Time timestamp {};
     ACE_UINT16 clock_sequence {};
 
-    this->get_timestamp_and_clocksequence (timestamp,
-                                           clock_sequence);
+    this->get_timestamp_and_clocksequence (timestamp, clock_sequence);
 
     // Construct a Version 1 UUID with the information in the arguements.
     uuid.time_low (static_cast<ACE_UINT32> (timestamp & 0xFFFFFFFF));

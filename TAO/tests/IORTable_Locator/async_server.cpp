@@ -1,4 +1,5 @@
 #include "simple_test_i.h"
+#include <string>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_strings.h"
 
@@ -12,7 +13,7 @@ CORBA::String_var testIOR;
 
 struct Server_Options
 {
-  ACE_CString ior_table_name {"IORTable"};
+  std::string ior_table_name {"IORTable"};
   bool use_async_locator {};
 };
 
@@ -128,7 +129,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Server_Options options {};
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) == -1)
@@ -187,7 +188,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   options.ior_table_name.c_str()));
       // Resolve the IORTable and set the locator
       CORBA::Object_var iorTableObj =
-        orb->resolve_initial_references(options.ior_table_name.c_str());
+        orb->resolve_initial_references(options.ior_table_name.c_str ());
 
       IORTable::Table_var local_ior_table =
         IORTable::Table::_narrow (iorTableObj.in ());

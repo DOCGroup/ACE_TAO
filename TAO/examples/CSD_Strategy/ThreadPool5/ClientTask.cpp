@@ -90,7 +90,7 @@ ClientTask::svc()
       if (result)
         {
           ACE_DEBUG((LM_DEBUG,
-                     "(%P|%t) ===> Message from op6() == %s\n",
+                     "(%P|%t) ===> Message from op6() == %C\n",
                      message.in ()));
         }
       else
@@ -176,7 +176,7 @@ ClientTask::svc()
   if (! collocated_)
     {
       ACE_OS::sleep (2);
-      this->orb_->shutdown(0);
+      this->orb_->shutdown (false);
     }
 
   ACE_DEBUG((LM_DEBUG,
@@ -194,7 +194,7 @@ ClientTask::close(u_long)
 }
 
 bool
-ClientTask::validate_connection ()
+ClientTask::validate_connection () const
 {
   for (CORBA::ULong j = 0; j != 1000; ++j)
     {

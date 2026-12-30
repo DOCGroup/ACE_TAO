@@ -39,7 +39,7 @@ static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 class sig_i : public POA_sig
 {
 public:
-  sig_i(CORBA::ORB_ptr orb)
+  explicit sig_i (CORBA::ORB_ptr orb)
     : orb_ (orb)
     , started_(false)
   {
@@ -87,6 +87,7 @@ class Supplier_Client : public Notify_Test_Client
 public:
   Supplier_Client& operator= (Supplier_Client const&) = delete;
   Supplier_Client& operator= (Supplier_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
@@ -149,10 +150,10 @@ SendBatch (int batch_id)
   CosNotification::EventBatch events {};
   events.length (BATCH_SIZE);
   for (CORBA::Long i = 0; i < BATCH_SIZE; ++i)
-  {
-    int const id = batch_id * BATCH_SIZE + i + 1;
+    {
+      int const id = batch_id * BATCH_SIZE + i + 1;
 
-    CosNotification::StructuredEvent event {};
+      CosNotification::StructuredEvent event {};
 
       event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("a");
       event.header.fixed_header.event_type.type_name = CORBA::string_dup ("b");
@@ -162,13 +163,11 @@ SendBatch (int batch_id)
       event.header.variable_header[0].name = CORBA::string_dup ("Id");
       event.header.variable_header[0].value <<= static_cast<CORBA::Long> (id);
 
-    event.header.variable_header[1].name =
-      CORBA::string_dup (CosNotification::Priority);
-    event.header.variable_header[1].value <<= static_cast<CORBA::Short> (id);
+      event.header.variable_header[1].name = CORBA::string_dup (CosNotification::Priority);
+      event.header.variable_header[1].value <<= static_cast<CORBA::Short> (id);
 
-    event.header.variable_header[2].name =
-      CORBA::string_dup (CosNotification::Timeout);
-    event.header.variable_header[2].value <<= static_cast<TimeBase::TimeT> (id * 10000);
+      event.header.variable_header[2].name = CORBA::string_dup (CosNotification::Timeout);
+      event.header.variable_header[2].value <<= static_cast<TimeBase::TimeT> (id * 10000);
 
     events[i] = event;
   }
@@ -238,7 +237,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_ASSERT (!CORBA::is_nil (admin.in ()));
       create_suppliers (admin.in (), client.root_poa ());
 
-      sig_impl->wait_for_startup ();
+          sig_impl->wait_for_startup ();
 
       ACE_DEBUG((LM_DEBUG, "1 supplier sending %d events...\n", num_events));
       for (int i {}; i < num_events / BATCH_SIZE; ++i)
@@ -248,7 +247,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
       ACE_DEBUG((LM_DEBUG, "\nSupplier sent %d events.\n", num_events));
 
-      sig_impl->wait_for_completion ();
+          sig_impl->wait_for_completion ();
 
       ACE_OS::unlink (ior_output_file);
 
@@ -258,10 +257,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   }
   catch (CORBA::Exception const& e)
-  {
-    e._tao_print_exception ("Error: ");
-    status = 1;
-  }
+    {
+      e._tao_print_exception ("Error: ");
+      status = 1;
+    }
 
   return status;
 }

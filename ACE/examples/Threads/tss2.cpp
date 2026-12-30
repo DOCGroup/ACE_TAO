@@ -71,7 +71,7 @@ Test_Task::svc (void *arg)
   Test_Task::wait_count_++;
   Test_Task::max_count_++;
 
-  ACE_DEBUG ((LM_DEBUG, "(%t) svc: waiting (data = %u)\n",
+  ACE_DEBUG ((LM_DEBUG, "(%t) svc: waiting (data = %@)\n",
               arg));
 
   // Do a bunch of set operations on the TSS data just to make sure
@@ -83,7 +83,7 @@ Test_Task::svc (void *arg)
       ACE_Thread::yield ();
     }
 
-  ACE_DEBUG ((LM_DEBUG, "(%t) svc: waiting finished (data = %u)\n",
+  ACE_DEBUG ((LM_DEBUG, "(%t) svc: waiting finished (data = %@)\n",
               arg));
 
 #if 0

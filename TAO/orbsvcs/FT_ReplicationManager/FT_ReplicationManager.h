@@ -8,6 +8,7 @@
 #define FT_REPLICATION_MANAGER_H_
 
 #include /**/ "ace/pre.h"
+#include <string>
 #include <ace/ACE.h>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -338,9 +339,7 @@ namespace TAO
     int write_ior ();
 
     /// Registers the Fault Notifier with the Replication Manager.
-    void register_fault_notifier_i (
-        FT::FaultNotifier_ptr fault_notifier
-      );
+    void register_fault_notifier_i (FT::FaultNotifier_ptr fault_notifier);
 
   private:
     /// The orb
@@ -353,7 +352,7 @@ namespace TAO
     ACE_TCHAR const * ior_output_file_;
 
     /// A name to be used to register the factory with the name service.
-    ACE_CString ns_name_;
+    std::string ns_name_;
     CosNaming::NamingContext_var naming_context_;
     CosNaming::Name this_name_;
 
@@ -361,7 +360,7 @@ namespace TAO
     FT::ReplicationManager_var replication_manager_ref_;
 
     /// A human-readable string to identify this Replication Manager.
-    ACE_CString identity_;
+    std::string identity_;
 
     /// an object that manages a collection of object groups
     TAO::PG_Group_Factory group_factory_;

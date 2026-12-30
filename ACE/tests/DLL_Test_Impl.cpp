@@ -45,29 +45,33 @@ void *
 Hello_Impl::operator new (size_t bytes)
 {
   ACE_DEBUG ((LM_INFO, "Hello_Impl::new\n"));
-  return ::new char[bytes];
+  return ::operator new (bytes);
 }
 
 /// Overloaded new operator, nothrow_t variant.
+// Keep GCC from treating the forwarding allocator as a mismatched allocation.
+#if defined (__GNUC__)
+__attribute__ ((noinline))
+#endif
 void *
-Hello_Impl::operator new (size_t bytes, std::nothrow_t const &nt)
+Hello_Impl::operator new (size_t bytes, std::nothrow_t const &nt) noexcept
 {
   ACE_DEBUG ((LM_INFO, "Hello_Impl::new\n"));
-  return ::new (nt) char[bytes];
+  return ::operator new (bytes, nt);
 }
 
 void
 Hello_Impl::operator delete (void *ptr, std::nothrow_t const &) noexcept
 {
   ACE_DEBUG ((LM_INFO, "Hello_Impl::delete\n"));
-  ::delete [] static_cast<char *> (ptr);
+  ::operator delete (ptr);
 }
 
 void
 Hello_Impl::operator delete (void *ptr)
 {
   ACE_DEBUG ((LM_INFO, "Hello_Impl::delete\n"));
-  ::delete [] static_cast<char *> (ptr);
+  ::operator delete (ptr);
 }
 
 extern "C" ACE_Svc_Export Hello *

@@ -13,7 +13,7 @@
 // Static pointer member initialization for Singleton.
 
 ACE_Scheduler_Factory::POD_RT_Info *
-DOVE_Supplier::pod_rt_info_instance_ = 0;
+DOVE_Supplier::pod_rt_info_instance_ {};
 
 DOVE_Supplier::DOVE_Supplier ()
   : initialized_ (0),
@@ -93,7 +93,7 @@ DOVE_Supplier::init ()
     return -1;
   }
 
-  initialized_ = 1;
+  initialized_ = true;
   return 0;
 }
 
@@ -149,10 +149,8 @@ DOVE_Supplier::connect (char const *MIB_name,
       // Avoid a memory leak if we failed to allocate.
       delete cp_temp;
 
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         " (%P|%t) DOVE_Supplier::connect could not "
-                         "reallocate connection params list"),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, " (%P|%t) DOVE_Supplier::connect could not " "reallocate connection params list"),
+                         -1);
     }
 
   // Copy the connection struct pointers from
@@ -212,7 +210,7 @@ DOVE_Supplier::connected ()
       // Code to do post-connection-establishment
       // one-time logic goes here.
 
-      connected_ = 1;
+      connected_ = true;
     }
 }
 
@@ -222,7 +220,7 @@ DOVE_Supplier::disconnect ()
 }
 
 void
-DOVE_Supplier::notify (CORBA::Any &message)
+DOVE_Supplier::notify (CORBA::Any const &message)
 {
   // Finalize connection establishment no later than the first event notification
   if (! connected_)

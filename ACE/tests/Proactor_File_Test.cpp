@@ -201,14 +201,16 @@ FileIOHandler::handle_read_file(ACE_Asynch_Read_File::Result const &result)
   else
   {
     // We have a message block with some read data in it. Send it onward
-    ACE_DEBUG((LM_INFO, ACE_TEXT("FileIOHandler received %d bytes of data at offset %d\n"),
-                        result.bytes_transferred (), result.offset ()));
+    ACE_DEBUG ((LM_INFO,
+                ACE_TEXT ("FileIOHandler received %B bytes of data at offset %Lu\n"),
+                result.bytes_transferred (), result.offset ()));
 
     // TODO: Process this data in some meaningful way
     if (result.offset () != (unsigned long)*reinterpret_cast<unsigned char*> (mb.rd_ptr ()))
     {
-      ACE_DEBUG((LM_ERROR, ACE_TEXT("FileIOHandler received incorrect data: got [%u] expected [%u]\n"),
-                           *reinterpret_cast<unsigned char *> (mb.rd_ptr ()), result.offset ()));
+      ACE_DEBUG ((LM_ERROR,
+                  ACE_TEXT ("FileIOHandler received incorrect data: got [%d] expected [%Lu]\n"),
+                  *reinterpret_cast<unsigned char *> (mb.rd_ptr ()), result.offset ()));
     }
 
     // Release the message block when we're done with it
@@ -262,7 +264,7 @@ FileIOHandler::handle_write_file(ACE_Asynch_Write_File::Result const &result)
     if (reader_.read(*mb, mb->space(),
                      (this->block_count_ - 1) * FILE_FRAME_SIZE) != 0)
     {
-      int errnr = ACE_OS::last_error ();
+      int const errnr = ACE_OS::last_error ();
       ACE_DEBUG(
           (LM_INFO, ACE_TEXT("%p [%d]\n"), ACE_TEXT("FileIOHandler read after write failed"), errnr));
       mb->release();
@@ -298,7 +300,7 @@ FileIOHandler::handle_time_out(ACE_Time_Value const & /*tv*/, void const * /*act
     if (this->writer_.write(*new_mb, new_mb->length(),
                             this->block_count_ * FILE_FRAME_SIZE) == 0)
     {
-      ACE_DEBUG((LM_INFO, ACE_TEXT("Successfully queued write of %d bytes\n"), new_mb->length ())); // success
+      ACE_DEBUG((LM_INFO, ACE_TEXT("Successfully queued write of %B bytes\n"), new_mb->length ())); // success
       this->block_count_ ++; // next block
     }
     else

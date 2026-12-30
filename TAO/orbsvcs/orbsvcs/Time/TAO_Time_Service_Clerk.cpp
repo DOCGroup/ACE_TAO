@@ -113,7 +113,7 @@ TAO_Time_Service_Clerk::new_interval (TimeBase::TimeT lower,
 }
 
 CORBA::ULongLong
-TAO_Time_Service_Clerk::get_time ()
+TAO_Time_Service_Clerk::get_time () const
 {
   // Globally sync. time is the latest global time plus the time
   // elapsed since last updation was done.
@@ -129,7 +129,7 @@ TAO_Time_Service_Clerk::get_time ()
 
 /// Returns the time displacement factor in minutes from GMT.
 CORBA::Short
-TAO_Time_Service_Clerk::time_displacement_factor ()
+TAO_Time_Service_Clerk::time_displacement_factor () const
 {
   return time_displacement_factor_;
 }
@@ -143,7 +143,7 @@ TAO_Time_Service_Clerk::time_displacement_factor (CORBA::Short tdf)
 
 /// Returns the time inaccuracy.
 TimeBase::InaccuracyT
-TAO_Time_Service_Clerk::inaccuracy ()
+TAO_Time_Service_Clerk::inaccuracy () const
 {
   return this->inaccuracy_;
 }

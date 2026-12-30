@@ -63,7 +63,7 @@ Reference_Counted_Event_Handler::Reference_Counted_Event_Handler (int expected_n
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Reference count in Reference_Counted_Event_Handler() is %d\n",
+                  "Reference count in Reference_Counted_Event_Handler() is %Ld\n",
                   this->reference_count_.load ()));
     }
 }
@@ -73,7 +73,7 @@ Reference_Counted_Event_Handler::~Reference_Counted_Event_Handler ()
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Reference count in ~Reference_Counted_Event_Handler() is %d\n",
+                  "Reference count in ~Reference_Counted_Event_Handler() is %Ld\n",
                   this->reference_count_.load ()));
     }
 
@@ -91,7 +91,7 @@ Reference_Counted_Event_Handler::handle_timeout (ACE_Time_Value const &,
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Reference count in Reference_Counted_Event_Handler::handle_timeout() for arg = %C is %d\n",
+                  "Reference count in Reference_Counted_Event_Handler::handle_timeout() for arg = %C is %Ld\n",
                   static_cast<char const *> (arg),
                   this->reference_count_.load ()));
     }
@@ -106,8 +106,8 @@ Reference_Counted_Event_Handler::handle_close (ACE_HANDLE handle,
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Reference_Counted_Event_Handler::handle_close() called with handle = %H and masks = %d. "
-                  "Reference count is %d\n",
+                  "Reference_Counted_Event_Handler::handle_close() called with handle = %H and masks = %Lu. "
+                  "Reference count is %Ld\n",
                   handle,
                   masks,
                   this->reference_count_.load ()));
@@ -411,7 +411,7 @@ Simple_Event_Handler::handle_close (ACE_HANDLE handle,
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Simple_Event_Handler::handle_close() called with handle = %H and masks = %d.\n",
+                  "Simple_Event_Handler::handle_close() called with handle = %H and masks = %Lu.\n",
                   handle,
                   masks));
     }

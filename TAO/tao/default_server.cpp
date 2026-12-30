@@ -262,15 +262,13 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
             {
               this->report_option_value_error (ACE_TEXT("-ORBSystemidPolicyDemuxStrategy"), name);
             }
-          }
-      }
-    else if (ACE_OS::strcasecmp (argv[curarg],
-                                 ACE_TEXT("-ORBPersistentidPolicyDemuxStrategy")) == 0)
-      {
-        ++curarg;
-        if (curarg < argc)
-          {
-            ACE_TCHAR* name = argv[curarg];
+        }
+      else if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBPersistentidPolicyDemuxStrategy")) == 0)
+        {
+          ++curarg;
+          if (curarg < argc)
+            {
+              ACE_TCHAR* name = argv[curarg];
 
               // Active demux not supported with user id policy.
             if (ACE_OS::strcasecmp (name,
@@ -360,8 +358,8 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
         }
       }
 
-    else if (ACE_OS::strncmp (argv[curarg], ACE_TEXT("-ORB"), 4) == 0)
-      {
+      else if (ACE_OS::strncmp (argv[curarg], ACE_TEXT("-ORB"), 4) == 0)
+        {
           // Can we assume there is an argument after the option?
           // ++curarg;
           TAOLIB_ERROR ((LM_ERROR,
@@ -376,7 +374,7 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
                       ACE_TEXT("ignoring option <%s>\n"),
                       argv[curarg]));
         }
-
+    }
   return 0;
 }
 

@@ -333,9 +333,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details *& from,
       else
         {
           static constexpr size_t mb_size = 2048;
-          ACE_NEW_RETURN (cdr,
-                          TAO_InputCDR (mb_size),
-                          false);
+          ACE_NEW_RETURN (cdr, TAO_InputCDR (mb_size), false);
 
       // To avoid duplicating and copying the data block, allow the
       // TAO_OutputCDR to share the data block of TAO_InputCDR's message block.
@@ -382,8 +380,8 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details *& from,
                                         from->opname_len_,
                                         cloned_args,
                                         num_cloned_args,
-                                        0,
-                                        0),
+                                        false,
+                                        nullptr),
                   false);
 
 

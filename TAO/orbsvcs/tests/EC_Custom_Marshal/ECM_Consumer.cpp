@@ -64,7 +64,7 @@ Driver::run (int argc, ACE_TCHAR* argv[])
       }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Execution parameters:\n"
+                  ACE_TEXT ("Execution parameters:\n")
                   "  consumers = <%d>\n"
                   "  event count = <%d>\n"
                   "  supplier Event A = <%d>\n"
@@ -254,7 +254,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
 
       for (CORBA::ULong j = 0; j < n; ++j)
         {
-          ECM_IDLData::Point& p = info.trajectory[j];
+          ECM_IDLData::Point const& p = info.trajectory[j];
           if (static_cast<CORBA::ULong>(p.x) != j ||
               static_cast<CORBA::ULong>(p.y) != j*j)
             {

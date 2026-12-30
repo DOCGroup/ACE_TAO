@@ -73,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           try
             {
-              ACE_DEBUG ((LM_DEBUG, "Sending request %u\n", (unsigned) (j+1u)));
+              ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Sending request %u\n"), (unsigned) (j+1u)));
               test->process ();
             }
           catch (CORBA::Exception const &ex)
@@ -88,7 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           orb->perform_work ();
         }
 
-      ACE_DEBUG ((LM_DEBUG, "Client shutting down\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client shutting down\n")));
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)

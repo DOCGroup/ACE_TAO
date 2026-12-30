@@ -5,7 +5,7 @@
 #include <fstream>
 #include <fstream>
 
-const char* server_ior_file = "server.ior";
+constexpr char server_ior_file[] = "server.ior";
 
 
 void write_ior(char const* ior) {
@@ -33,7 +33,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[])
       PortableServer::Servant_var<Messenger_i> const svt = new Messenger_i;
 
       PortableServer::ObjectId_var const id = poa->activate_object (svt.in ());
-      obj = poa->id_to_reference(id.in());
+      obj = poa->id_to_reference(id.in ());
       CORBA::String_var const ior = orb->object_to_string (obj.in ());
       write_ior(ior.in());
 

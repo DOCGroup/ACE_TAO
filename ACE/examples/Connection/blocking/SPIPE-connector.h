@@ -21,7 +21,7 @@ public:
   Peer_Handler (int iterations = 0);
   // <iterations> is the number of buffers to send.  If <iterations>
   // == 0, then read from stdin.
-  ~Peer_Handler () override;
+  ~Peer_Handler () override = default;
   Peer_Handler (Peer_Handler const &) = delete;
   Peer_Handler (Peer_Handler &&) = delete;
   Peer_Handler &operator= (Peer_Handler const &) = delete;
@@ -49,7 +49,7 @@ class IPC_Client : public ACE_Connector<Peer_Handler, ACE_SPIPE_CONNECTOR>
 public:
   // Initialization
   IPC_Client ();
-  ~IPC_Client () override;
+  ~IPC_Client () override = default;
   IPC_Client (IPC_Client const &) = delete;
   IPC_Client (IPC_Client &&) = delete;
   IPC_Client &operator= (IPC_Client const &) = delete;

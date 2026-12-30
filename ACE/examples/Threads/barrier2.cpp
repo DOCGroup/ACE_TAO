@@ -92,12 +92,14 @@ Worker_Task<BARRIER>::Worker_Task (ACE_Thread_Manager *thr_mgr,
   // service in the context of the caller thread.
 
   if (nt_ > 0 && inp_serialize == 1)
-    if (this->activate (THR_NEW_LWP, n_threads) == -1)
-      {
-        ACE_ERROR ((LM_ERROR,
-                    "%p\n",
-                    "activate failed"));
-      }
+    {
+      if (this->activate (THR_NEW_LWP, n_threads) == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "%p\n",
+                      "activate failed"));
+        }
+    }
 }
 
 // Simply enqueue the Message_Block into the end of the queue.
@@ -137,7 +139,7 @@ Worker_Task<BARRIER>::service (ACE_Message_Block *mb,
   if (length > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) in iteration %d len=%d text got:\n",
+                  "(%t) in iteration %d len=%B text got:\n",
                   iter,
                   length));
       ACE_OS::write (ACE_STDOUT,
@@ -161,7 +163,7 @@ Worker_Task<BARRIER>::svc ()
   // Keep looping, reading a message out of the queue, until we get a
   // message with a length == 0, which signals us to quit.
 
-  for (int iter = 1; ;++iter)
+  for (int iter = 1; ; ++iter)
     {
       ACE_Message_Block *mb {};
 

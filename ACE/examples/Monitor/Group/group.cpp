@@ -19,6 +19,7 @@ class Monitor_Checker : public ACE_Task_Base
 public:
   Monitor_Checker &operator= (Monitor_Checker const &) = delete;
   Monitor_Checker &operator= (Monitor_Checker &&) = delete;
+
   int svc () override
   {
     /// Get an instance of the MC service singleton.
@@ -84,7 +85,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   group->add_member (memory_usage_monitor);
 
   /// Register the group as an auto-updated monitor point.
-  MC_ADMINMANAGER* mgr =
+  MC_ADMINMANAGER* const mgr =
     ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
   bool const good_add = mgr->admin ().monitor_point (group, ACE_Time_Value (2));
 

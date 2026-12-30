@@ -144,21 +144,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        ior_file_name = get_opts.opt_arg ();
-        break;
+            {
+      switch (c)
+        {
+        case 'o':
+          ior_file_name = get_opts.opt_arg ();
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <ior_file_name>"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-o <ior_file_name>"
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+            }
   // Indicates successful parsing of the command line
   return 0;
 }

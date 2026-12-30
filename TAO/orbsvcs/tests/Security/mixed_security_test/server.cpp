@@ -37,7 +37,7 @@
 // Init/setup exception
 struct RirFailedException
 {
-  RirFailedException (char const* token = nullptr) : token_(token) { }
+  explicit RirFailedException (char const *token = {}) : token_ (token) { }
   char const *token_;
 };
 
@@ -115,13 +115,13 @@ publish_ior (CORBA::ORB_ptr orb, CORBA::Object_ptr o, ACE_TCHAR const *filename)
   if (!output_file)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Cannot open output file %s for writing IOR\n",
+                  ACE_TEXT ("Cannot open output file %s for writing IOR\n"),
                   filename));
       throw IORPublicationException (IORPublicationException::IO_FAILURE,
                                      errno);
     }
 
-  ACE_OS::fprintf (output_file.get (), "%s", ior.in());
+  ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
 }
 
 int

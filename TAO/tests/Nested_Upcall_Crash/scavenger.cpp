@@ -20,14 +20,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
-
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("PolicyCurrent");
-
-      CORBA::PolicyCurrent_var policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       if (CORBA::is_nil (policy_current.in ()))
         {
@@ -53,7 +48,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var tmp =
         orb->string_to_object(options.ior);
 
-      Test::Peer_var peer =
+      Test::Peer_var const peer =
         Test::Peer::_narrow(tmp.in ());
 
       if (CORBA::is_nil (peer.in ()))
@@ -87,7 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)

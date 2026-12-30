@@ -31,9 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "CLIENT (%P): usage:  %s "
-                           "-k <ior> [-s] -w <wait-time>"
-                           "\n",
+                           ACE_TEXT ("CLIENT (%P): usage:  %s -k <ior> [-s] -w <wait-time>\n"),
                            argv [0]),
                           -1);
       }
@@ -66,7 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "CLIENT (%P): Object reference <%s> is nil\n",
+                             ACE_TEXT ("CLIENT (%P): Object reference <%s> is nil\n"),
                              ior),
                             1);
         }
@@ -76,7 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           try
             {
               ACE_DEBUG ((LM_DEBUG,
-                          "CLIENT (%P): Connecting to the server...\n"));
+                          ACE_TEXT ("CLIENT (%P): Connecting to the server...\n")));
 
               // If we are retrying then make just one request.
               do
@@ -95,7 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
               // Waiting for server to come back
               ACE_DEBUG ((LM_DEBUG,
-                          "CLIENT (%P): Caught CORBA::COMM_FAILURE. "
+                          ACE_TEXT ("CLIENT (%P): Caught CORBA::COMM_FAILURE. ")
                           "Assuming server crashed and will come up soon.\n"
                           "CLIENT (%P): Waiting for %d seconds...\n",
                           wait_time));
@@ -111,7 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
               // Waiting for server to come back
               ACE_DEBUG ((LM_DEBUG,
-                          "CLIENT (%P): Caught CORBA::TRANSIENT. "
+                          ACE_TEXT ("CLIENT (%P): Caught CORBA::TRANSIENT. ")
                           "Assuming server crashed and will come up soon.\n"
                           "CLIENT (%P): Waiting for %d seconds...\n",
                           wait_time));
@@ -125,7 +123,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::sleep (wait_time);
 
           ACE_DEBUG ((LM_DEBUG,
-                      "CLIENT (%P): Calling shutdown...\n"));
+                      ACE_TEXT ("CLIENT (%P): Calling shutdown...\n")));
 
           try
             {
@@ -144,7 +142,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb->destroy ();
 
       ACE_DEBUG ((LM_DEBUG,
-                  "CLIENT (%P): Done.\n"));
+                  ACE_TEXT ("CLIENT (%P): Done.\n")));
     }
   catch (CORBA::Exception const &ex)
     {

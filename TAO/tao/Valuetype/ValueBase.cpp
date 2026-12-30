@@ -429,7 +429,7 @@ CORBA::ValueBase::_tao_unmarshal_find_factory (
         {
           TAOLIB_ERROR ((LM_ERROR,
             ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_unmarshal_find_factory, ")
-            ACE_TEXT ("Failed to bound value %x=%@, id=%C\n"),
+            ACE_TEXT ("Failed to bound value %@=%@, id=%C\n"),
             start_of_valuetype, valuetype, id ));
         }
     }
@@ -437,7 +437,7 @@ CORBA::ValueBase::_tao_unmarshal_find_factory (
     {
       TAOLIB_DEBUG ((LM_DEBUG,
         ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_unmarshal_find_factory, ")
-        ACE_TEXT ("bound value %x=%@, id=%C\n"),
+        ACE_TEXT ("bound value %@=%@, id=%C\n"),
         start_of_valuetype, valuetype, id ));
     }
 }
@@ -580,16 +580,16 @@ CORBA::ValueBase::_tao_unmarshal_value_indirection (TAO_InputCDR &strm,
 
   CORBA::Long offset {};
   if (!strm.read_long (offset) ||  offset >= 0)
-  {
-    return 0;
-  }
+    {
+      return false;
+    }
 
   char* pos = strm.rd_ptr () + offset - sizeof (CORBA::Long);
 
   if (9 < TAO_debug_level)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("TAO (%P|%t) ValueBase::_tao_unmarshal_value_indirection, pos %x\n"), pos));
+        ACE_TEXT ("TAO (%P|%t) ValueBase::_tao_unmarshal_value_indirection, pos %@\n"), pos));
       TAO_InputCDR::Value_Map* map = strm.get_value_map()->get ();
       for (TAO_InputCDR::Value_Map::ITERATOR it = map->begin (); it != map->end (); ++ it)
         {
@@ -616,7 +616,7 @@ CORBA::ValueBase::_tao_unmarshal_value_indirection (TAO_InputCDR &strm,
   else if (TAO_debug_level)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_unmarshal_value_indirection, found %x=%x\n"),
+        ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_unmarshal_value_indirection, found %@=%@\n"),
         pos, v));
     }
 
@@ -1268,8 +1268,8 @@ CORBA::ValueBase::_tao_read_repository_id (TAO_InputCDR& strm,
     if (TAO_debug_level)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_repository_id, found %@=%C\n"),
-        pos, mapped_id.c_str ()));
+            ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_repository_id, found %@=%C\n"),
+            pos, mapped_id.c_str ()));
     }
 
     if (std::strcmp (mapped_id.c_str (), id.c_str ()) != 0)
@@ -1277,8 +1277,8 @@ CORBA::ValueBase::_tao_read_repository_id (TAO_InputCDR& strm,
         if (TAO_debug_level > 0)
           {
             TAOLIB_ERROR ((LM_ERROR,
-              ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_repository_id, found %C in map for %C\n"),
-              mapped_id.c_str (), id.c_str ()));
+                ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_repository_id, found %C in map for %C\n"),
+                mapped_id.c_str (), id.c_str ()));
           }
         throw CORBA::INTERNAL ();
       }
@@ -1360,16 +1360,16 @@ CORBA::ValueBase::_tao_read_codebase_url (TAO_InputCDR& strm,
     if (TAO_debug_level)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_codebase_url, found %@=%C\n"),
-        pos, mapped_url.c_str ()));
+            ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_codebase_url, found %@=%C\n"),
+            pos, mapped_url.c_str ()));
     }
     if (std::strcmp (mapped_url.c_str (), codebase_url.c_str ()) != 0)
       {
         if (TAO_debug_level > 0)
           {
             TAOLIB_ERROR ((LM_ERROR,
-              ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_codebase_url, found %C in map for %C\n"),
-              mapped_url.c_str (), codebase_url.c_str ()));
+                ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_codebase_url, found %C in map for %C\n"),
+                mapped_url.c_str (), codebase_url.c_str ()));
           }
         throw CORBA::INTERNAL ();
       }

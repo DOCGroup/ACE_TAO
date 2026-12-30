@@ -7,9 +7,9 @@ struct Client_Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://gateway.ior")};
   int iterations {5};
-  int do_shutdown {};
-  int test_user_exception {};
-  int test_system_exception {};
+  bool do_shutdown {};
+  bool test_user_exception {};
+  bool test_system_exception {};
 };
 
 int
@@ -22,15 +22,15 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
     switch (c)
       {
       case 'x':
-        options.do_shutdown = 1;
+        options.do_shutdown = true;
         break;
 
       case 'u':
-        options.test_user_exception = 1;
+        options.test_user_exception = true;
         break;
 
       case 's':
-        options.test_system_exception = 1;
+        options.test_system_exception = true;
         break;
 
       case 'k':
@@ -79,7 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
                              options.ior),
                             1);
         }
@@ -134,7 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               "DSI_Simpler_Server ====\n"
                               "    x = %d\n"
                               "    i = %d\n"
-                              "    length = %d\n"
+                              "    length = %u\n"
                               "    name = <%C>\n",
                               r,
                               the_out_structure->i,

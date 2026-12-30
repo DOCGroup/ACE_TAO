@@ -218,11 +218,7 @@ TAO_UnionDef_i::members_i ()
           ACE_Configuration_Section_Key entry_key;
 
           // This entry may have been removed.
-          if (this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                                   path,
-                                                   entry_key,
-                                                   false)
-               == 0)
+          if (this->repo_->config ()->expand_path (this->repo_->root_key (), path, entry_key, false) == 0)
             {
               key_queue.push_back (member_key);
             }
@@ -332,8 +328,7 @@ TAO_UnionDef_i::members_i (CORBA::UnionMemberSeq const &members)
                                                 "name",
                                                 members[i].name.in ());
 
-      char * const member_path =
-        TAO_IFR_Service_Utils::reference_to_path (members[i].type_def.in ());
+      char * const member_path = TAO_IFR_Service_Utils::reference_to_path (members[i].type_def.in ());
 
       this->repo_->config ()->set_string_value (member_key,
                                                 "path",
@@ -365,8 +360,7 @@ TAO_UnionDef_i::fetch_label (ACE_Configuration_Section_Key const member_key,
                                              "label",
                                              value);
 
-  CORBA::TypeCode_var tc =
-    this->discriminator_type_i ();
+  CORBA::TypeCode_var tc = this->discriminator_type_i ();
 
   CORBA::TCKind kind = tc->kind ();
 

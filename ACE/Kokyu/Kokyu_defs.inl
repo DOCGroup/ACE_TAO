@@ -35,7 +35,7 @@ Reordering_Queue_Attributes::Reordering_Queue_Attributes ()
 }
 
 ACE_INLINE
-Dispatch_Command::Dispatch_Command (int dont_delete,
+Dispatch_Command::Dispatch_Command (bool dont_delete,
         ACE_Allocator *allocator)
         :dont_delete_ (dont_delete),
         allocator_ (allocator)
@@ -43,7 +43,7 @@ Dispatch_Command::Dispatch_Command (int dont_delete,
 }
 
 ACE_INLINE
-int Dispatch_Command::can_be_deleted () const
+bool Dispatch_Command::can_be_deleted () const
 {
   return !dont_delete_;
 }

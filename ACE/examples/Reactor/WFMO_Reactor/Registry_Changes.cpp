@@ -75,8 +75,10 @@ Event_Handler::handle_signal (int, siginfo_t *, ucontext_t *)
                                       this->event_.handle (), // handle of signaled event
                                       TRUE // flag for asynchronous reporting
                                       ) != ERROR_SUCCESS)
-    ACE_ERROR ((LM_ERROR,
-                "RegNotifyChangeKeyValue could not be setup\n"));
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "RegNotifyChangeKeyValue could not be setup\n"));
+    }
   return 0;
 }
 

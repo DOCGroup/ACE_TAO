@@ -51,17 +51,17 @@ namespace TAO
         //@{
         CORBA::Long id () override;
 
-        CounterT bytes_sent () override;
+      CounterT bytes_sent () override;
 
-        CounterT bytes_received () override;
+      CounterT bytes_received () override;
 
-        CounterT messages_sent () override;
+      CounterT messages_sent () override;
 
-        CounterT messages_received () override;
+      CounterT messages_received () override;
 
-        ::TimeBase::TimeT open_since () override;
+      ::TimeBase::TimeT open_since () override;
 
-      protected:
+    protected:
       /// A (strategy) method used to obtain the transport pointer.
       TAO_Transport const *transport () const;
 
@@ -82,8 +82,8 @@ namespace TAO
         TAO_ORB_Core* core_;
 
       /// The ORB's TSS slot id for the Transport pointer.
-        size_t tss_slot_id_;
-      };
+      size_t const tss_slot_id_;
+    };
   }
 }
 

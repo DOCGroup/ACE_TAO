@@ -55,7 +55,7 @@ public:
    */
   TAO_Asynch_Queued_Message (ACE_Message_Block const *contents,
                              TAO_ORB_Core *oc,
-                             ACE_Time_Value *timeout,
+                             ACE_Time_Value const *timeout,
                              ACE_Allocator *alloc,
                              bool is_heap_allocated);
   ~TAO_Asynch_Queued_Message () override;

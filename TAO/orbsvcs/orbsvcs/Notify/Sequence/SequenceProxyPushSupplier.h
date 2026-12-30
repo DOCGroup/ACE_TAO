@@ -61,8 +61,7 @@ public:
 
   void connect_sequence_push_consumer (CosNotifyComm::SequencePushConsumer_ptr push_consumer) override;
 
-  void disconnect_sequence_push_supplier (
-  ) override;
+  void disconnect_sequence_push_supplier () override;
 
   /// TAO_Notify_Destroy_Callback methods
   void release () override;

@@ -36,7 +36,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("f:h:p:"));
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
+    {
+      switch (c)
       {
         case 'f':
           file_name = get_opt.opt_arg ();
@@ -51,6 +52,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
           print_usage_and_die ();
           break;
       }
+    }
 }
 
 int

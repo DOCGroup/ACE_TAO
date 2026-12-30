@@ -70,13 +70,13 @@ Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::accept_svc_handler (SVC_HANDL
   // created handle. This is because the newly created handle will
   // inherit the properties of the listen handle, including its event
   // associations.
-  int reset_new_handle = this->reactor_->uses_event_associations ();
+  bool const reset_new_handle = this->reactor_->uses_event_associations ();
 
   int const result = this->acceptor ().accept (svc_handler->peer (), // stream
-                                               nullptr, // remote address
-                                               nullptr, // timeout
-                                               true, // restart
-                                               reset_new_handle  // reset new handler
+                                         nullptr, // remote address
+                                         nullptr, // timeout
+                                         true, // restart
+                                         reset_new_handle  // reset new handler
                                          );
   if (result == 0)
     {
@@ -429,15 +429,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'h':
       default:
         ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("usage: %s ")
-                    ACE_TEXT ("[-t (timeout)] ")
-                    ACE_TEXT ("[-c (caching strategy: lru / lfu / fifo / null [default = all])] ")
-                    ACE_TEXT ("[-i (iterations)] ")
-                    ACE_TEXT ("[-l (listen once)] ")
-                    ACE_TEXT ("[-d (addition debugging output)] ")
-                    ACE_TEXT ("[-p (purge percent)] ")
-                    ACE_TEXT ("[-a (keep handles available)] "),
-                    ACE_TEXT ("Cached_Accept_Conn_Test")));
+                      ACE_TEXT ("usage: %s ")
+                      ACE_TEXT ("[-t (timeout)] ")
+                      ACE_TEXT ("[-c (caching strategy: lru / lfu / fifo / null [default = all])] ")
+                      ACE_TEXT ("[-i (iterations)] ")
+                      ACE_TEXT ("[-l (listen once)] ")
+                      ACE_TEXT ("[-d (addition debugging output)] ")
+                      ACE_TEXT ("[-p (purge percent)] ")
+                      ACE_TEXT ("[-a (keep handles available)] "), ACE_TEXT ("Cached_Accept_Conn_Test")));
         return -1;
       }
 

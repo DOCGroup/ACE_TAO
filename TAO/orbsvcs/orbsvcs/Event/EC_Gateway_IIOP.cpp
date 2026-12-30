@@ -108,7 +108,7 @@ TAO_EC_Gateway_IIOP::cleanup_consumer_proxies ()
   // In case we are still pushing, don't cleanup the proxies
   if (this->busy_count_ != 0)
     {
-      this->cleanup_posted_ = 1;
+      this->cleanup_posted_ = true;
       return;
     }
 
@@ -180,7 +180,7 @@ TAO_EC_Gateway_IIOP::reconnect_consumer_ec()
 
   if (this->busy_count_ != 0)
     {
-      this->update_posted_ = 1;
+      this->update_posted_ = true;
       return;
     }
 
@@ -201,7 +201,7 @@ TAO_EC_Gateway_IIOP::update_consumer (RtecEventChannelAdmin::ConsumerQOS const &
 
   if (this->busy_count_ != 0)
     {
-      this->update_posted_ = 1;
+      this->update_posted_ = true;
       return;
     }
 
@@ -518,13 +518,13 @@ TAO_EC_Gateway_IIOP::push (RtecEventComm::EventSet const &events)
 
     if (this->busy_count_ == 0 && this->cleanup_posted_ != 0)
       {
-        this->cleanup_posted_ = 0;
+        this->cleanup_posted_ = false;
         this->cleanup_consumer_proxies_i ();
       }
 
     if (this->busy_count_ == 0 && this->update_posted_ != 0)
       {
-        this->update_posted_ = 0;
+        this->update_posted_ = false;
         this->update_consumer_i (this->c_qos_);
       }
   }
@@ -662,7 +662,7 @@ TAO_EC_Gateway_IIOP::suspend_supplier_ec ()
     {
       this->supplier_proxy_->suspend_connection ();
 
-      supplier_ec_suspended_ = 1;
+      this->supplier_ec_suspended_ = true;
     }
 }
 
@@ -673,7 +673,7 @@ TAO_EC_Gateway_IIOP::resume_supplier_ec ()
     {
       this->supplier_proxy_->resume_connection ();
 
-      supplier_ec_suspended_ = 0;
+      this->supplier_ec_suspended_ = false;
     }
 }
 

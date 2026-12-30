@@ -83,13 +83,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Register the servant with the RootPOA, obtain its object
     // reference, stringify it, and write it to a file.
     PortableServer::ObjectId_var oid = poa->activate_object(servant.in());
-    obj = poa->id_to_reference( oid.in() );
+    obj = poa->id_to_reference(oid.in ());
     CORBA::String_var str = orb->object_to_string( obj.in() );
 
     ACE_CString iorname(ACE_TEXT_ALWAYS_CHAR(ior_output_file));
-    std::ofstream iorFile (iorname.c_str());
-    iorFile << str.in() << std::endl;
-    iorFile.close();
+    std::ofstream ior_file (iorname.c_str());
+    ior_file << str.in() << std::endl;
+    ior_file.close();
     std::cout << "IOR written to " << iorname << std::endl;
 
     // Accept requests from clients.

@@ -167,7 +167,7 @@ Task::svc ()
       // Print Object IOR.
       CORBA::String_var const ior = this->orb_->object_to_string (server.in ());
 
-      ACE_DEBUG ((LM_DEBUG, "Activated as <%s>\n\n", ior.in ()));
+      ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n\n", ior.in ()));
 
       if (ior_output_file != 0)
         {
@@ -175,7 +175,7 @@ Task::svc ()
             ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
           if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                                ior_output_file),
                               -1);
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
@@ -262,18 +262,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (errno == EPERM)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot create thread with scheduling policy %s\n"
+                                 "Cannot create thread with scheduling policy %C\n"
                                  "because the user does not have the appropriate privileges, terminating program....\n"
                                  "Check svc.conf options and/or run as root\n",
                                  sched_policy_name (orb->orb_core ()->orb_params ()->ace_sched_policy ())),
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ERROR_RETURN ((LM_ERROR,
-                                 "ERROR: Cannot create thread. errno = %d\n",
-                                 ACE_ERRNO_GET),
-                                -1);
+            {
+              // Unexpected error.
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                   "ERROR: Cannot create thread. errno = %d\n",
+                                   ACE_ERRNO_GET),
+                                  -1);
+            }
         }
 
       // Wait for task to exit.

@@ -25,7 +25,8 @@ Event_Transceiver::parse_args (int argc, ACE_TCHAR *argv[])
   this->role_ = ACE_TEXT ("Supplier");
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
+    {
+      switch (c)
       {
       case 'C':
         this->role_ = ACE_TEXT ("Consumer");
@@ -46,6 +47,7 @@ Event_Transceiver::parse_args (int argc, ACE_TCHAR *argv[])
         /* NOTREACHED */
         break;
       }
+    }
 
   // Increment by 1 if we're the supplier to mirror the default
   // behavior of the Event_Server (which sets the Consumer port to
@@ -73,8 +75,6 @@ Event_Transceiver::handle_signal (int, siginfo_t *, ucontext_t *)
   ACE_Reactor::instance ()->end_reactor_event_loop ();
   return 0;
 }
-
-Event_Transceiver::Event_Transceiver () = default;
 
 Event_Transceiver::Event_Transceiver (int argc, ACE_TCHAR *argv[])
 {

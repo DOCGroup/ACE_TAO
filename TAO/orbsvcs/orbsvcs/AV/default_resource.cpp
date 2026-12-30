@@ -41,8 +41,7 @@ TAO_AV_Default_Resource_Factory::~TAO_AV_Default_Resource_Factory ()
 
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_Default_Resource_Factory::~TAO_AV_Default_Resource_Factory\n"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_Default_Resource_Factory::~TAO_AV_Default_Resource_Factory\n"));
     }
 }
 
@@ -51,8 +50,7 @@ TAO_AV_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
 {
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_Default_Resource_Factory::init\n"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_Default_Resource_Factory::init\n"));
     }
 
   int curarg = 0;

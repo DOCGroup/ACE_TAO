@@ -205,10 +205,12 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   //Test timed waits.
   for (size_t i = 0; i < test_timeout_count; ++i)
-    if (test_timeout () != 0)
-      {
-        test_result = 1;
-      }
+    {
+      if (test_timeout () != 0)
+        {
+          test_result = 1;
+        }
+    }
 
   // Release the semaphore a certain number of times.
   s.release (n_release_count);

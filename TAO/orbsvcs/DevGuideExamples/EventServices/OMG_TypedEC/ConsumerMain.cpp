@@ -71,7 +71,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << "Ready to receive events..." << std::endl;
 
     CORBA::String_var const str = orb->object_to_string (consumer.in ());
-    char const * ior_file_name = "Consumer.ior";
+    constexpr char ior_file_name[] = "Consumer.ior";
     {
       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
         ACE_OS::fopen (ACE_TEXT_CHAR_TO_TCHAR(ior_file_name), ACE_TEXT("w")), &ACE_OS::fclose);

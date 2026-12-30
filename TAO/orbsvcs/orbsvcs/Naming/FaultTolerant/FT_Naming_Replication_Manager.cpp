@@ -5,6 +5,7 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
+#include <string>
 #include <cstring>
 #include "orbsvcs/Naming/FaultTolerant/FT_Naming_Replication_Manager.h"
 #include "orbsvcs/Naming/FaultTolerant/FT_Naming_Server.h"
@@ -242,7 +243,7 @@ TAO_FT_Naming_Replication_Manager::send_objgrp_update (PortableGroup::ObjectGrou
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
   CORBA::Long len = this->to_send_.length ();
   bool found = false;
-  for (CORBA::Long i = len -1; !found && i >= 0; --i)
+  for (CORBA::Long i = len - 1; !found && i >= 0; --i)
     {
       if (this->to_send_[i]._d() == FT_Naming::obj_grp &&
           this->to_send_[i].grp().id == id)
@@ -281,8 +282,7 @@ TAO_FT_Naming_Replication_Manager::send_objgrp_update (PortableGroup::ObjectGrou
 }
 
 void
-TAO_FT_Naming_Replication_Manager::send_context_update (ACE_CString const & name,
-                                    FT_Naming::ChangeType change)
+TAO_FT_Naming_Replication_Manager::send_context_update (std::string const &name, FT_Naming::ChangeType change)
 {
   if (this->reactor_ == nullptr)
     {
@@ -293,7 +293,7 @@ TAO_FT_Naming_Replication_Manager::send_context_update (ACE_CString const & name
   CORBA::Long len = this->to_send_.length ();
   bool found = false;
 
-  for (CORBA::Long i = len -1; !found && i >= 0; --i)
+  for (CORBA::Long i = len - 1; !found && i >= 0; --i)
     {
       if (this->to_send_[i]._d() == FT_Naming::ctx_name &&
           std::strcmp (this->to_send_[i].ctx().context_name, name.c_str()) == 0)

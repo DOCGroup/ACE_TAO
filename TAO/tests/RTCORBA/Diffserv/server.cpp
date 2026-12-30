@@ -12,7 +12,7 @@
 class Test_i : public POA_Test
 {
 public:
-  Test_i (CORBA::ORB_ptr orb);
+  explicit Test_i (CORBA::ORB_ptr orb);
   Test_i (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i const &) = delete;
@@ -25,7 +25,7 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var orb_ {};
 };
 
 Test_i::Test_i (CORBA::ORB_ptr orb)
@@ -98,6 +98,7 @@ create_object (PortableServer::POA_ptr poa,
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")));
       throw CORBA::INTERNAL ();
     }
+
   ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
 }
 
@@ -136,8 +137,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                      &servant,
                      simple_servant_ior_file);
 
-      object =
-        orb->resolve_initial_references ("NetworkPriorityMappingManager");
+      object = orb->resolve_initial_references ("NetworkPriorityMappingManager");
 
       RTCORBA::NetworkPriorityMappingManager_var const mapping_manager =
         RTCORBA::NetworkPriorityMappingManager::_narrow (object.in ());

@@ -1,10 +1,11 @@
 #include "tao/Dynamic_TP/DTP_Config.h"
+#include <string>
 #include "ace/OS_NS_stdio.h"
 #include "ace/Service_Config.h"
 #include "ace/Dynamic_Service.h"
 
 void
-show_tp_config (ACE_CString const &name, TAO_DTP_Definition const &entry)
+show_tp_config (std::string const &name, TAO_DTP_Definition const &entry)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Config set for %C:\n"), name.c_str()));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  Initial threads: %d:\n"), entry.init_threads_));
@@ -14,13 +15,22 @@ show_tp_config (ACE_CString const &name, TAO_DTP_Definition const &entry)
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  Idle Timeout: %d (sec)\n"), entry.timeout_.sec()));
   }
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  Stack Size: %d:\n"), entry.stack_size_));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  Stack Size: %B:\n"), entry.stack_size_));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  Request queue max depth: %d\n"), entry.queue_depth_));
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  TAO_DTP_Config config;
+  ACE_TCHAR name_option[] = ACE_TEXT ("-DTPName");
+  ACE_TCHAR empty_name[] = ACE_TEXT ("");
+  ACE_TCHAR *empty_name_args[] = {name_option, empty_name, nullptr};
+  if (config.init (0, nullptr) != -1 || config.init (2, empty_name_args) != -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Missing or empty DTP configuration name was accepted\n")), 1);
+    }
+
   ACE_Service_Config::open (argc, argv);
 
   ACE_Service_Gestalt * const current = ACE_Service_Config::current ();

@@ -167,10 +167,12 @@ ACE_Sig_Action::ACE_Sig_Action (ACE_Sig_Set const &signals,
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)
-    if ((signals.is_member (s)) == 1)
-      {
-        ACE_OS::sigaction (s, &this->sa_, nullptr);
-      }
+    {
+      if ((signals.is_member (s)) == 1)
+        {
+          ACE_OS::sigaction (s, &this->sa_, nullptr);
+        }
+    }
 #else  /* ACE_NSIG <= 0  */
   ACE_UNUSED_ARG (signals);
 #endif /* ACE_NSIG <= 0  */
@@ -197,10 +199,12 @@ ACE_Sig_Action::ACE_Sig_Action (ACE_Sig_Set const &signals,
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)
-    if ((signals.is_member (s)) == 1)
-      {
-        ACE_OS::sigaction (s, &this->sa_, nullptr);
-      }
+    {
+      if ((signals.is_member (s)) == 1)
+        {
+          ACE_OS::sigaction (s, &this->sa_, nullptr);
+        }
+    }
 #else  /* ACE_NSIG <= 0  */
   ACE_UNUSED_ARG (signals);
 #endif /* ACE_NSIG <= 0  */

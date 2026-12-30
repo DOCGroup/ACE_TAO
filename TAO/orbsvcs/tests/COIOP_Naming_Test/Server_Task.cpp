@@ -17,30 +17,27 @@ Server_Task::Server_Task (CosNaming::NamingContext_ptr root_context,
 int
 Server_Task::svc ()
 {
- try
-   {
-     CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
+  try
+    {
+      CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
 
-     PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
      if (CORBA::is_nil (root_poa.in ()))
        {
          ACE_ERROR_RETURN ((LM_ERROR,
-                            " (%P|%t) Panic: nil RootPOA\n"),
+                            ACE_TEXT (" (%P|%t) Panic: nil RootPOA\n")),
                            1);
        }
 
-     PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-     Hello *hello_impl {};
-     ACE_NEW_RETURN (hello_impl,
-                     Hello (this->sorb_.in (),
-                            ACE_Thread::self ()),
-                     1);
+      Hello *hello_impl {};
+      ACE_NEW_RETURN (hello_impl, Hello (this->sorb_.in (), ACE_Thread::self ()), 1);
 
      PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
-     Test::Hello_var const hello = hello_impl->_this ();
+      Test::Hello_var const hello = hello_impl->_this ();
 
      CosNaming::NamingContext_var example_nc;
      CosNaming::Name name {};
@@ -56,7 +53,7 @@ Server_Task::svc ()
       ACE_Time_Value runtime (10);
       this->sorb_->run (runtime);
 
-     ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
+     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) server - event loop finished\n")));
    }
  catch (CORBA::Exception const &ex)
    {

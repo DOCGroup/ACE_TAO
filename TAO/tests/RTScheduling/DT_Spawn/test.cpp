@@ -76,7 +76,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       std::memcpy (&count, id->get_buffer (), id->length ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  "The Current DT Guid is %d\n",
+                  "The Current DT Guid is %B\n",
                   count));
 
       //Initialize data to be passed to the Thread_Action::do method
@@ -88,6 +88,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "Spawning a new DT...\n"));
       RTScheduling::DistributableThread_var dt =
         current->spawn (&thread_action,
+                        // Borrowed by the worker until wait() returns below.
                         &spawn_data,
                         "Chamber of Secrets",
                         sched_param,
@@ -97,7 +98,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       current->end_scheduling_segment (name);
       ACE_DEBUG ((LM_DEBUG,
-                  "End - Scheduling Segment %d\n",
+                  "End - Scheduling Segment %B\n",
                   count));
 
       ACE_Thread_Manager::instance ()->wait ();

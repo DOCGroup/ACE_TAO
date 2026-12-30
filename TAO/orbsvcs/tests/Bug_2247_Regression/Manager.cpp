@@ -157,8 +157,7 @@ Manager::make_merged_iors ()
 
       // Get an object reference for the ORBs IORManipultion object!
       CORBA::Object_var IORM =
-        this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                                nullptr);
+        this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
       iorm =
         TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
@@ -192,7 +191,7 @@ Manager::set_properties ()
   ft_tag_component.component_version.minor = (CORBA::Octet) 0;
 
   // Domain id
-  char const *id = "iogr_testing";
+  constexpr char const id[] = "iogr_testing";
   ft_tag_component.group_domain_id = id;
 
   // Object group id
@@ -215,8 +214,7 @@ Manager::set_properties ()
   // See we are setting the second ior as the primary
   if (retval != 0)
     {
-      retval = iorm->set_property (&iogr_prop,
-                           this->merged_set_.in ());
+      retval = iorm->set_property (&iogr_prop, this->merged_set_.in ());
     }
 
   return 0;
@@ -261,7 +259,7 @@ Manager::write_to_file ()
 }
 
 CORBA::ORB_ptr
-Manager::orb ()
+Manager::orb () const
 {
   return this->orb_.in ();
 }
@@ -537,7 +535,7 @@ Client_i::init ()
   if (CORBA::is_nil (server.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  "Object reference <%C> is nil\n",
+                  ACE_TEXT ("Object reference <%C> is nil\n"),
                   data));
     }
 

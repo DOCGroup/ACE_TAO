@@ -93,7 +93,7 @@ public:
   int niterations_;
 
   /// Var for AMI_AMI_Test_ReplyHandler object.
-  A::AMI_AMI_TestHandler_var the_handler_var_;
+  A::AMI_AMI_TestHandler_var the_handler_var_ {};
 };
 
 class Handler : public POA_A::AMI_AMI_TestHandler
@@ -108,14 +108,14 @@ public:
     {
       if (result == 0)
         {
-          ACE_ERROR((LM_ERROR, "ERROR: Callback method detected parameter corruption.\n"));
+          ACE_ERROR((LM_ERROR, ACE_TEXT ("ERROR: Callback method detected parameter corruption.\n")));
           parameter_corruption = 1;
         }
 
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%P | %t) : Callback method called: result <%d>, out_arg <%d>\n",
+                      ACE_TEXT ("(%P | %t) : Callback method called: result <%d>, out_arg <%d>\n"),
                       result,
                       out_l));
         }
@@ -126,7 +126,7 @@ public:
   void foo_excep (::Messaging::ExceptionHolder *excep_holder) override
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Callback method <foo_excep> called:\n"));
+                  ACE_TEXT ("Callback method <foo_excep> called:\n")));
       try
         {
           excep_holder->raise_exception ();
@@ -140,26 +140,26 @@ public:
   void get_yadda (CORBA::Long result) override
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Callback method <get_yadda> called: result <%d>\n",
+                  ACE_TEXT ("Callback method <get_yadda> called: result <%d>\n"),
                   result));
     };
 
   void get_yadda_excep (::Messaging::ExceptionHolder *) override
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Callback method <get_yadda_excep> called:\n"));
+                  ACE_TEXT ("Callback method <get_yadda_excep> called:\n")));
     };
 
   void set_yadda () override
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Callback method <set_yadda> called:\n"));
+                  ACE_TEXT ("Callback method <set_yadda> called:\n")));
     };
 
   void set_yadda_excep (::Messaging::ExceptionHolder *) override
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Callback method <set_yadda_excep> called:\n"));
+                  ACE_TEXT ("Callback method <set_yadda_excep> called:\n")));
     };
   ~Handler () override = default;
   Handler (Handler const &) = delete;
@@ -170,7 +170,7 @@ public:
   void inout_arg_test (char const *) override
   {
     ACE_DEBUG ((LM_DEBUG,
-                "Callback method <set_yadda_excep> called:\n"));
+                ACE_TEXT ("Callback method <set_yadda_excep> called:\n")));
   }
 
   void inout_arg_test_excep (::Messaging::ExceptionHolder *) override
@@ -201,7 +201,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
                              ior),
                             1);
         }
@@ -213,7 +213,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to initialize the POA.\n"),
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
                             1);
         }
 
@@ -229,7 +229,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (client.activate (THR_NEW_LWP | THR_JOINABLE,
                            nthreads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot activate client threads\n"),
+                           ACE_TEXT ("Cannot activate client threads\n")),
                           1);
 
       // Main thread collects replies. It needs to collect
@@ -241,7 +241,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (debug)
             {
               ACE_DEBUG ((LM_DEBUG,
-                          "(%P|%t) : Entering perform_work loop to receive <%d> replies\n",
+                          ACE_TEXT ("(%P|%t) : Entering perform_work loop to receive <%d> replies\n"),
                           number_of_replies));
             }
 
@@ -260,18 +260,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (debug)
             {
               ACE_DEBUG ((LM_DEBUG,
-                          "(%P|%t) : Exited perform_work loop\n"));
+                          ACE_TEXT ("(%P|%t) : Exited perform_work loop\n")));
             }
         }
 
       client.thr_mgr ()->wait ();
 
-      ACE_DEBUG ((LM_DEBUG, "threads finished\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("threads finished\n")));
 
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%P|%t) : Received <%d> replies\n",
+                      ACE_TEXT ("(%P|%t) : Received <%d> replies\n"),
                       (nthreads*niterations) - number_of_replies));
         }
 
@@ -309,12 +309,12 @@ Client::svc ()
     {
       for (int i {}; i < this->niterations_; ++i)
         {
-          ami_test_var_->sendc_foo (the_handler_var_.in (), in_number, in_str);
+          this->ami_test_var_->sendc_foo (this->the_handler_var_.in (), in_number, in_str);
         }
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%P | %t):<%d> Asynchronous methods issued\n",
+                      ACE_TEXT ("(%P | %t):<%d> Asynchronous methods issued\n"),
                       niterations));
         }
     }

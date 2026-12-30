@@ -71,7 +71,7 @@ ACE_SOCK_Dgram::send (iovec const buffers[],
 {
   ACE_TRACE ("ACE_SOCK_Dgram::send");
   sockaddr *saddr = (sockaddr *) addr.get_addr ();
-  int len = addr.get_size ();
+  int const len = addr.get_size ();
   return ACE_OS::sendto (this->get_handle (),
                          buffers,
                          buffer_count,

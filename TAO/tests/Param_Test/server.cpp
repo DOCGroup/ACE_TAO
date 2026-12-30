@@ -112,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%P|%t) The IOR is <%s>\n",
+                      "(%P|%t) The IOR is <%C>\n",
                       str.in ()));
         }
 
@@ -127,7 +127,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         ACE_OS::fprintf (ior_output_file.get (), "%s", str.in ());
       }
-
 
       // Make the POAs controlled by this manager active
       poa_manager->activate ();

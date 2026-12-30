@@ -65,12 +65,14 @@ lookup_name (void *arg)
   found = 0;
 
   for (index = 0; found == 0 && employee_db[index].emp_id; ++index)
-    if (employee_id == employee_db[index].emp_id)
+    {
+      if (employee_id == employee_db[index].emp_id)
       {
         found = 1;
         n = ACE_OS::sprintf (sendline,
                              "%s", employee_db[index].emp_name);
       }
+    }
 
   if (found == 0)
     {

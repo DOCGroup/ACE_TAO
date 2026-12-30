@@ -79,8 +79,8 @@ Demux_Test_Client::init (int argc, ACE_TCHAR *argv [])
         if (fscanf (this->ior_fp_, "%s", str) == EOF)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "IOR database has less entries than required\n"),
-                              -1);
+                                 "IOR database has less entries than required\n"),
+                                -1);
           }
 
           // Get the IOR and output it to the file
@@ -95,9 +95,9 @@ Demux_Test_Client::init (int argc, ACE_TCHAR *argv [])
             if (CORBA::is_nil (this->demux_test_[i * j].in ()))
               {
                 ACE_ERROR_RETURN ((LM_ERROR,
-                                   "ObjRef for IOR %s (POA %d, OBJ %d) is NULL\n",
-                                   str, i, j),
-                                  -1);
+                                     "ObjRef for IOR %s (POA %d, OBJ %d) is NULL\n",
+                                     str, i, j),
+                                    -1);
               }
             }
         catch (CORBA::Exception const& ex)
@@ -130,19 +130,19 @@ Demux_Test_Client::parse_args ()
         this->ior_fp_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
         if (this->ior_fp_ == 0)
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             get_opts.opt_arg ()), -1);
+                                 "Unable to open %s for writing: %p\n",
+                                 get_opts.opt_arg ()), -1);
         break;
       case 'm':
         this->num_ops_ = ACE_OS::atoi (get_opts.opt_arg ());
         if (this->num_ops_ > TAO_DEMUX_TEST_MAX_OPS)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "%d exceeds the maximum of "
-                               "%d objects per POA\n",
-                               this->num_objs_,
-                               TAO_DEMUX_TEST_MAX_OPS),
-                              -1);
+                                 "%d exceeds the maximum of "
+                                 "%d objects per POA\n",
+                                 this->num_objs_,
+                                 TAO_DEMUX_TEST_MAX_OPS),
+                                -1);
           }
         break;
       case 'n':
@@ -153,11 +153,11 @@ Demux_Test_Client::parse_args ()
         if (this->num_objs_ > TAO_DEMUX_TEST_MAX_OBJS)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "%d exceeds the maximum of "
-                               "%d objects per POA\n",
-                               this->num_objs_,
-                               TAO_DEMUX_TEST_MAX_OBJS),
-                              -1);
+                                 "%d exceeds the maximum of "
+                                 "%d objects per POA\n",
+                                 this->num_objs_,
+                                 TAO_DEMUX_TEST_MAX_OBJS),
+                                -1);
           }
         break;
       case 'p':
@@ -165,11 +165,11 @@ Demux_Test_Client::parse_args ()
         if (this->num_POAs_ > TAO_DEMUX_TEST_MAX_POAS)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "%d exceeds the maximum of "
-                               "%d POAs\n",
-                               this->num_objs_,
-                               TAO_DEMUX_TEST_MAX_POAS),
-                              -1);
+                                 "%d exceeds the maximum of "
+                                 "%d POAs\n",
+                                 this->num_objs_,
+                                 TAO_DEMUX_TEST_MAX_POAS),
+                                -1);
           }
         break;
       case 'i':
@@ -193,27 +193,25 @@ Demux_Test_Client::parse_args ()
         this->step_ = ACE_OS::atoi (get_opts.opt_arg ());
         if (this->step_ > this->num_objs_)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%d exceeds the no. of Objs specified"),
-                              this->step_);
+            ACE_ERROR_RETURN ((LM_ERROR, "%d exceeds the no. of Objs specified"), this->step_);
           }
         break;
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " [-d]"
-                           " [-m <num ops>]"
-                           " [-o <num objs>]"
-                           " [-p <num POAs]"
-                           " [-i <invoke strategy>"
-                           " [-f <IOR file>]"
-                           " [-n <loop count>]"
-                           "\n"
-                           "Invocation Strategy: L(linear), R(random)"
-                           "B(best), W(worst)\n",
-                           this->argv_ [0]),
-                          -1);
+                             "usage:  %s"
+                             " [-d]"
+                             " [-m <num ops>]"
+                             " [-o <num objs>]"
+                             " [-p <num POAs]"
+                             " [-i <invoke strategy>"
+                             " [-f <IOR file>]"
+                             " [-n <loop count>]"
+                             "\n"
+                             "Invocation Strategy: L(linear), R(random)"
+                             "B(best), W(worst)\n",
+                             this->argv_ [0]),
+                            -1);
       }
 
   if (!this->ior_fp_)

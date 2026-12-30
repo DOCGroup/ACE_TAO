@@ -621,6 +621,7 @@ ACE_OutputCDR::write_wchar_array_i (ACE_CDR::WChar const *x,
         {
           ACE_CDR::UShort *sb = reinterpret_cast<ACE_CDR::UShort *> (buf);
           for (size_t i {}; i < length; ++i)
+            {
 #if !defined (ACE_ENABLE_SWAP_ON_WRITE)
               sb[i] = static_cast<ACE_CDR::UShort> (x[i]);
 #else
@@ -634,6 +635,7 @@ ACE_OutputCDR::write_wchar_array_i (ACE_CDR::WChar const *x,
                 ACE_CDR::swap_2 (reinterpret_cast<char *> (&sx), &buf[i * 2]);
               }
 #endif /* ACE_ENABLE_SWAP_ON_WRITE */
+            }
         }
       else
         {
@@ -753,7 +755,9 @@ ACE_OutputCDR::write_boolean_placeholder ()
 {
   char *buf {};
   if (this->adjust (ACE_CDR::OCTET_SIZE, buf) == 0)
-    *reinterpret_cast<ACE_CDR::Boolean*> (buf) = 0;
+    {
+      *reinterpret_cast<ACE_CDR::Boolean*> (buf) = false;
+    }
   else
     {
       buf = nullptr;
@@ -1981,9 +1985,10 @@ ACE_InputCDR::read_wchar_array_i (ACE_CDR::WChar* x,
       if (ACE_OutputCDR::wchar_maxbytes_ == 2)
         {
           ACE_CDR::UShort *sb = reinterpret_cast<ACE_CDR::UShort *> (buf);
-          for (size_t i {}; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
+            {
 #if defined (ACE_DISABLE_SWAP_ON_READ)
-            x[i] = static_cast<ACE_CDR::WChar> (sb[i]);
+              x[i] = static_cast<ACE_CDR::WChar> (sb[i]);
 #else
             if (!this->do_byte_swap_)
               {
@@ -1996,6 +2001,7 @@ ACE_InputCDR::read_wchar_array_i (ACE_CDR::WChar* x,
                 x[i] = static_cast<ACE_CDR::WChar> (sx);
               }
 #endif /* ACE_DISABLE_SWAP_ON_READ */
+            }
         }
       else
         {
@@ -2193,10 +2199,12 @@ ACE_InputCDR::skip_wstring ()
           continue_skipping = this->skip_bytes ((size_t)len);
         }
       else
-        while (continue_skipping && len--)
-          {
-            continue_skipping = this->skip_wchar ();
-          }
+        {
+          while (continue_skipping && len--)
+            {
+              continue_skipping = this->skip_wchar ();
+            }
+        }
     }
   return continue_skipping;
 }

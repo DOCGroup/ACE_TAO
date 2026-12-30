@@ -90,8 +90,7 @@ insert_offer (char const *type, CosTrading::Offer* offer)
   // Add the offer to the service offer table for this service type.
   offer_map_entry->offer_map_->bind (offer_map_entry->counter_,
                                      offer);
-  return_value = this->generate_offer_id (type,
-                                          offer_map_entry->counter_);
+  return_value = this->generate_offer_id (type, offer_map_entry->counter_);
   ++offer_map_entry->counter_;
 
   return return_value;
@@ -163,16 +162,12 @@ template <class LOCK_TYPE> int
 TAO_Offer_Database<LOCK_TYPE>::
 remove_offer (CosTrading::OfferId const offer_id)
 {
-  char* stype {};
+  char const* stype {};
   CORBA::ULong index;
 
-  this->parse_offer_id (offer_id,
-                        stype,
-                        index);
+  this->parse_offer_id (offer_id, stype, index);
 
-  if (this->remove_offer (stype,
-                          index) == -1)
-    throw CosTrading::UnknownOfferId (offer_id);
+  if (this->remove_offer (stype, index) == -1) throw CosTrading::UnknownOfferId (offer_id);
 
   return 0;
 }
@@ -180,7 +175,7 @@ remove_offer (CosTrading::OfferId const offer_id)
 template <class LOCK_TYPE> CosTrading::Offer*
 TAO_Offer_Database<LOCK_TYPE>::
 lookup_offer (CosTrading::OfferId const offer_id,
-              char*& type_name)
+              char const *& type_name)
 {
   CORBA::ULong index;
   CosTrading::Offer* offer = nullptr;
@@ -198,7 +193,7 @@ template <class LOCK_TYPE> CosTrading::Offer*
 TAO_Offer_Database<LOCK_TYPE>::
 lookup_offer (CosTrading::OfferId const offer_id)
 {
-  char* type_name;
+  char const* type_name;
   CORBA::ULong index;
   CosTrading::Offer* offer = nullptr;
 
@@ -278,7 +273,7 @@ TAO_Offer_Database<LOCK_TYPE>::retrieve_all_offer_ids ()
 template <class LOCK_TYPE> void
 TAO_Offer_Database<LOCK_TYPE>::
 parse_offer_id (CosTrading::OfferId const offer_id,
-                char*&service_type,
+                char const *&service_type,
                 CORBA::ULong& id)
 {
   // Get service type: it is everything from 17th character to the end.
@@ -371,7 +366,7 @@ TAO_Service_Offer_Iterator<LOCK_TYPE>::get_id ()
     : nullptr;
 }
 
-template <class LOCK_TYPE> int
+template <class LOCK_TYPE> bool
 TAO_Service_Offer_Iterator<LOCK_TYPE>::has_more_offers ()
 {
   return (this->offer_iter_ != nullptr) ? ! this->offer_iter_->done () : false;

@@ -54,7 +54,8 @@ ACE_OS::inet_aton (char const *host_name, struct in_addr *addr)
           return 0;
         }
       if (!*dot)
-        switch (part)
+        {
+          switch (part)
           {
           case 0:
 #    if ACE_SIZEOF_LONG > 4
@@ -82,6 +83,7 @@ ACE_OS::inet_aton (char const *host_name, struct in_addr *addr)
             ip |= n;
             continue;
           }
+        }
       if (n > 0xff)
         {
           return 0;

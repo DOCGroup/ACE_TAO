@@ -70,9 +70,9 @@ Notifier_i::register_callback (char const *stock_name,
                    "register_callback: Bind failed!/n"));
       else
         ACE_DEBUG ((LM_DEBUG,
-                    "new map entry: stockname %s threshold %d\n",
-                    stock_name,
-                    threshold_value));
+                      "new map entry: stockname %s threshold %d\n",
+                      stock_name,
+                      threshold_value));
     }
 }
 

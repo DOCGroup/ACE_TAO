@@ -49,7 +49,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to initialize the POA.\n"),
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
                             1);
         }
 
@@ -89,11 +89,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Simple_Server_i server_impl (orb.in (),
                                    no_iterations);
 
-      PortableServer::ObjectId_var id =
+      PortableServer::ObjectId_var const id =
         PortableServer::string_to_ObjectId ("simple_server");
 
-      child_poa->activate_object_with_id (id.in (),
-                                          std::addressof (server_impl));
+      child_poa->activate_object_with_id (id.in (), std::addressof (server_impl));
 
       CORBA::Object_var obj =
         child_poa->id_to_reference (id.in ());
@@ -122,7 +121,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           // Just process one upcall. We know that we would get the
           // clients IOR in that call.
           CORBA::Boolean const pending = orb->work_pending ();
-
           if (pending)
           {
             orb->perform_work ();

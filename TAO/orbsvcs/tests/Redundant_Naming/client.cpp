@@ -293,9 +293,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosNaming::NamingContext::_narrow (result_obj_ref.in ());
     if (CORBA::is_nil (result_object.in ()))
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Problems with resolving deep context ")
-                         ACE_TEXT ("- nil object ref.\n")),
-                         -1);
+                           ACE_TEXT ("Problems with resolving deep context ")
+                           ACE_TEXT ("- nil object ref.\n")),
+                           -1);
     result_object->destroy();
     root_context_1->unbind (deep);
   }
@@ -397,7 +397,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   try
-  {
+    {
     // Access the deleted last context from the deep Naming Context
     CosNaming::Name deep {};
     deep.length (c_depth);
@@ -419,7 +419,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   try
-  {
+    {
     // Access the second to last object from the Naming Context
     CosNaming::Name deep {};
     deep.length (c_depth-1);
@@ -438,7 +438,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         ACE_TEXT ("redundant server - nil object ref.\n")),
                         -1);
       }
-  }
+    }
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Unable to resolve deep context from redundant server"));
@@ -483,7 +483,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     double secs = usecs / 1000000.0;
 
     ACE_DEBUG ((LM_DEBUG,
-                "Bound %i objects in %.2f secs\n",
+                ACE_TEXT ("Bound %i objects in %.2f secs\n"),
                 test_runs, secs));
 
     // Test how long it takes to resolve
@@ -495,7 +495,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::sprintf(wide_name, "obj_%d", i);
       level1[0].id = CORBA::string_dup (wide_name);
       CORBA::Object_var const result_obj_ref = perf_context->resolve (level1);
-    }
+      }
 
     elapsed_time = ACE_OS::gethrtime () - start;
     // convert to microseconds
@@ -503,7 +503,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     secs = ((ACE_INT32) usecs) / 1000000.0;
 
     ACE_DEBUG ((LM_DEBUG,
-                "Resolved %i objects in %.2f secs\n",
+                ACE_TEXT ("Resolved %i objects in %.2f secs\n"),
                 test_runs, secs));
 
     // Test how long it takes to unbind
@@ -523,7 +523,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     secs = ((ACE_INT32) usecs) / 1000000.0;
 
     ACE_DEBUG ((LM_DEBUG,
-                "Unbound %i objects in %.2f secs\n",
+                ACE_TEXT ("Unbound %i objects in %.2f secs\n"),
                 test_runs, secs));
   }
   catch (CORBA::Exception const &ex)

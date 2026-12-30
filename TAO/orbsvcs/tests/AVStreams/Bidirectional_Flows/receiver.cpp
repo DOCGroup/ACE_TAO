@@ -70,10 +70,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
     }
 
   // Read from the file into a message block.
-  int n = ACE_OS::fread (this->mb_.wr_ptr (),
-                         1,
-                         this->mb_.size (),
-                         RECEIVER::instance ()->input_file ());
+  int n = ACE_OS::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), RECEIVER::instance ()->input_file ());
 
   if (n < 0)
             ACE_DEBUG ((LM_DEBUG,
@@ -140,8 +137,6 @@ Receiver::Receiver ()
     mb_ (BUFSIZ)
 {
 }
-
-Receiver::~Receiver () = default;
 
 void
 Receiver::protocol_object (TAO_AV_Protocol_Object *object)
@@ -252,13 +247,13 @@ Receiver::init (int argc,
 }
 
 TAO_AV_Protocol_Object *
-Receiver::protocol_object ()
+Receiver::protocol_object () const
 {
   return this->protocol_object_;
 }
 
 FILE *
-Receiver::input_file ()
+Receiver::input_file () const
 {
   return this->input_file_;
 }
@@ -269,8 +264,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB first.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var obj
         = orb->resolve_initial_references ("RootPOA");

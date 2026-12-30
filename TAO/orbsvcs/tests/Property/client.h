@@ -30,7 +30,7 @@
 class Client
 {
 public:
-  Client ();
+  Client () = default;
   Client (Client const&) = delete;
   Client& operator= (Client const&) = delete;
   Client (Client&&) = delete;

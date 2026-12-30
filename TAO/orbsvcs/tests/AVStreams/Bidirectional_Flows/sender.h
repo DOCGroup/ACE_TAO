@@ -108,7 +108,7 @@ public:
   /// Set the protocol object corresponding to the transport protocol chosen.
   void protocol_object (TAO_AV_Protocol_Object *protocol_object);
 
-  int eof ();
+  bool eof () const;
 
   /// Destroy the AVStreams flow and shut down the ORB.
   void shutdown ();
@@ -156,5 +156,5 @@ private:
   /// Protocol object corresponding to the transport protocol selected.
   TAO_AV_Protocol_Object *protocol_object_ {};
 
-  int eof_;
+  bool eof_ {};
 };

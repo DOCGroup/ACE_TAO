@@ -19,19 +19,18 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
   try
-  {
-    CORBA::Object_var const poa_obj = orb->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());
+    {
+      CORBA::Object_var const poa_obj = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());
 
-    CORBA::Object_var const naming_obj = orb_->resolve_initial_references ("NameService");
+      CORBA::Object_var const naming_obj = orb_->resolve_initial_references ("NameService");
 
     if (CORBA::is_nil(naming_obj.in())) {
       std::cerr << "Unable to find naming service" << std::endl;
     }
 
-    CosNaming::NamingContext_var naming_context =
+    CosNaming::NamingContext_var const naming_context =
       CosNaming::NamingContext::_narrow (naming_obj.in ());
-
 
     //
     //  Create an instance of TAO's notification event channel
@@ -50,15 +49,12 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     CosNotification::AdminProperties initial_admin {};
 
     CosNotifyChannelAdmin::EventChannel_var const ec =
-      notify_factory->create_channel (initial_qos,
-      initial_admin,
-      id);
+      notify_factory->create_channel (initial_qos, initial_admin, id);
 
     if (CORBA::is_nil (ec.in())) {
       std::cerr << "Unable to create event channel" << std::endl;
       return;
     }
-
 
     CosNaming::Name name(1);
     name.length (1);
@@ -67,10 +63,10 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     naming_context->rebind (name, ec.in ());
 
     CosNotifyChannelAdmin::AdminID adminid {};
-    CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
+    CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
       CosNotifyChannelAdmin::AND_OP;
 
-    CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin =
+    CosNotifyChannelAdmin::SupplierAdmin_var const supplier_admin =
       ec->new_for_suppliers (ifgop, adminid);
 
     if (CORBA::is_nil (supplier_admin.in())) {
@@ -81,8 +77,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
     CosNotifyChannelAdmin::ProxyConsumer_var const proxy_consumer =
       supplier_admin->obtain_notification_push_consumer (
-      CosNotifyChannelAdmin::STRUCTURED_EVENT,
-      supplieradmin_proxy_id);
+          CosNotifyChannelAdmin::STRUCTURED_EVENT,
+          supplieradmin_proxy_id);
 
     StructuredEventSupplier_i *servant =
       new StructuredEventSupplier_i (orb_.in ());
@@ -94,7 +90,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
     consumer_proxy_ =
       CosNotifyChannelAdmin::StructuredProxyPushConsumer::
-      _narrow(proxy_consumer.in());
+      _narrow(proxy_consumer.in ());
 
     if (CORBA::is_nil (consumer_proxy_.in())) {
       std::cerr << "Unable to find structured proxy push consumer" << std::endl;
@@ -107,9 +103,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   }
 }
 
-
 // Implementation skeleton destructor
-Messenger_i::~Messenger_i () = default;
 
 CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {

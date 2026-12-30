@@ -22,7 +22,7 @@ class Echo_Client_Request_Interceptor
 {
   // = Client-side echo interceptor.  For checking interceptor visually only.
 public:
-  Echo_Client_Request_Interceptor (char const *orb_id);
+  explicit Echo_Client_Request_Interceptor (char const *orb_id);
   ~Echo_Client_Request_Interceptor () override;
 
   char * name () override;

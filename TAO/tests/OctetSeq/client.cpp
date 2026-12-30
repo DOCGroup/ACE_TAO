@@ -11,7 +11,7 @@ struct Client_Options
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
   int niterations {5};
   unsigned int seed {};
-  int verbose {};
+  bool verbose {};
 };
 
 int
@@ -36,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
         break;
 
       case 'v':
-        options.verbose = 1;
+        options.verbose = true;
         break;
 
      case '?':
@@ -78,7 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
                              options.ior),
                             1);
         }
@@ -108,7 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (int i {}; i != options.niterations; ++i)
         {
-          CORBA::ULong const r = ACE_OS::rand_r (&options.seed);
+          CORBA::ULong r = ACE_OS::rand_r (&options.seed);
           Test::Index const idx = (r % nelements);
 
           if (i % 100 == 0)

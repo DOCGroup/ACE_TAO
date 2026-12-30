@@ -4,7 +4,7 @@
 #include "ace/Task.h"
 #include <memory>
 
-static int quiet {};
+static bool quiet {};
 // The test is quiet...
 
 static ACE_TCHAR const *ior_file = ACE_TEXT ("test.ior");
@@ -16,7 +16,7 @@ static int number_of_threads = 1;
 class Server_Task : public ACE_Task_Base
 {
 public:
-  Server_Task (CORBA::ORB_ptr orb);
+  explicit Server_Task (CORBA::ORB_ptr orb);
   Server_Task (Server_Task const &) = delete;
   Server_Task (Server_Task &&) = delete;
   Server_Task &operator= (Server_Task const &) = delete;
@@ -54,13 +54,13 @@ write_ior_to_file (char const *ior)
       ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
 
     if (!output_file)
-      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n", ior_file), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",
+                         ior_file),
+                        -1);
 
     int result = 0;
 
-    result = ACE_OS::fprintf (output_file.get (),
-                              "%s",
-                              ior);
+    result = ACE_OS::fprintf (output_file.get (), "%s", ior);
     if (result < 0 ||
         static_cast<size_t> (result) != std::strlen (ior))
       ACE_ERROR_RETURN ((LM_ERROR, "ACE_OS::fprintf failed while writing %C to %s\n", ior, ior_file), -1);
@@ -80,7 +80,7 @@ parse_args (int argc,
     switch (c)
       {
       case 'q':
-        quiet = 1;
+        quiet = true;
         break;
 
       case 't':

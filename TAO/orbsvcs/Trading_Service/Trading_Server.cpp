@@ -18,8 +18,8 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
         }
       else
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           "Failed to initialize the trader.\n"),
-                          1);
+                             "Failed to initialize the trader.\n"),
+                            1);
     }
   catch (CORBA::Exception const &ex)
     {

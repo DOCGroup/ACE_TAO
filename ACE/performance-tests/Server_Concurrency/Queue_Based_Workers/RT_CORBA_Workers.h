@@ -22,7 +22,7 @@
 
 enum DEBUGGING_RANGE
 {
-  DEBUG_NONE = 0,
+  DEBUG_NONE,
   DEBUG
 };
 
@@ -143,7 +143,7 @@ public:
   int svc () override;
 
   /// Processed messages
-  int processed ();
+  int processed () const;
 private:
   /// Our referance to Synchronisers
   Synchronisers &synch_;

@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <string>
 #include <memory>
 #include "Event_Service.h"
 
@@ -44,8 +45,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Event_Service event_service;
   return event_service.run (argc, argv);
 }
-
-Event_Service::Event_Service () = default;
 
 Event_Service::~Event_Service ()
 {
@@ -208,16 +207,14 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
                                            pol);
             }
 
-          ACE_CString child_poa_name = "childPOA";
+          std::string const child_poa_name = "childPOA";
           PortableServer::POA_var const child_poa =
             root_poa->create_POA (child_poa_name.c_str (),
                                   poa_manager.in (),
                                   policies);
 
           // Creation of persistentPOA is over. Destroy the Policy objects.
-          for (CORBA::ULong i {};
-               i < policies.length ();
-               ++i)
+          for (CORBA::ULong i {}; i < policies.length (); ++i)
             {
               policies[i]->destroy ();
             }
@@ -248,9 +245,9 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
             ACE_OS::fopen (this->ior_file_name_.c_str (), ACE_TEXT("w")), &ACE_OS::fclose);
           if (!output_file)
             ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               this->ior_file_name_.c_str()),
-                              1);
+                                 "Cannot open output file for writing IOR: %s",
+                                 this->ior_file_name_.c_str()),
+                                1);
           ACE_OS::fprintf (output_file.get (), "%s", str.in ());
         }
 

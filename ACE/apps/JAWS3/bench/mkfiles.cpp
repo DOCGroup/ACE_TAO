@@ -42,7 +42,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 01010101010101010101010101010101010101010101010101010101010101010101010101\n\
 ";
 
-  int seen_max {};
+  bool seen_max {};
 
   long i;
   for (i = 0; i < number; i++)
@@ -76,6 +76,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), 1);
         }
+
       while (size > 75)
         {
           ACE_OS::fprintf (output_file.get (), "%s", seventyfive_bytes);

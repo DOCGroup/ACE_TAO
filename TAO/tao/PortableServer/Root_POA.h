@@ -8,6 +8,7 @@
 #define TAO_ROOT_POA_H
 
 #include /**/ "ace/pre.h"
+#include <string>
 
 #include "tao/PortableServer/portableserver_export.h"
 
@@ -432,7 +433,7 @@ public:
 
   TAO_SYNCH_CONDITION &servant_deactivation_condition ();
 
-  int is_poa_generated_id (PortableServer::ObjectId const &id);
+  bool is_poa_generated_id (PortableServer::ObjectId const &id);
 
   /// Check the state of this POA
   void check_state ();
@@ -799,7 +800,7 @@ public:
    * objectreferencefactory_adapter_factory_name() will be called to set
    * the value to "Concrete_ObjectReferenceTemplate_Adapter_Factory".
    */
-  ACE_CString ort_adapter_factory_name_;
+  std::string ort_adapter_factory_name_;
 
   /**
    * Name of the service object for functions that make calls on
@@ -807,7 +808,7 @@ public:
    * If TAO_IMR_CLient is linked, imr_client_adapter_name() will be
    * called to set the value to "Concrete_ImR_Client_Adapter".
    */
-  ACE_CString imr_client_adapter_name_;
+  std::string imr_client_adapter_name_;
 private:
   TAO_POA_Static_Resources ();
 

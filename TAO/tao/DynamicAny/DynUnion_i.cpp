@@ -379,7 +379,7 @@ TAO_DynUnion_i::set_discriminator (DynamicAny::DynAny_ptr value)
   else
     {
       // default_index() does not work with aliased type codes.
-      CORBA::TypeCode_var unaliased_tc =
+      CORBA::TypeCode_var const unaliased_tc =
         TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
       // If no match, either the default member or no member is active.

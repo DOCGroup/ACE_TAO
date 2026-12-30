@@ -60,13 +60,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (process_factory.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil process reference <%s>\n",
+                             ACE_TEXT ("Nil process reference <%s>\n"),
                              ior),
                             1);
         }
 
-      Client_Task client_task (process_factory.in (),
-                               iterations);
+      Client_Task client_task (process_factory.in (), iterations);
 
       if (client_task.activate (THR_NEW_LWP | THR_JOINABLE,
                                 threads, 1) == -1)

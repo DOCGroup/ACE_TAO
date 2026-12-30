@@ -10,9 +10,9 @@
 #include <memory>
 
 // Initialize all the static member vars.
-int Multicast_Manager::received_host_count = 0;
-Host_Elem *Multicast_Manager::drwho_list = 0;
-Host_Elem *Multicast_Manager::current_ptr = 0;
+int Multicast_Manager::received_host_count {};
+Host_Elem *Multicast_Manager::drwho_list {};
+Host_Elem *Multicast_Manager::current_ptr {};
 
 // Names of hosts to query for friend info.
 char const *Multicast_Manager::host_names[] =
@@ -52,7 +52,7 @@ Multicast_Manager::insert_hosts_from_file (char const *filename)
     }
   else
     {
-      for (char *end_ptr = host_ptr + mmap.size ();
+      for (char const *end_ptr = host_ptr + mmap.size ();
            host_ptr < end_ptr;
            )
         {
@@ -125,9 +125,7 @@ Multicast_Manager::get_host_entry (char const *host)
         }
       else
         {
-          hp = ACE_OS::gethostbyaddr (reinterpret_cast<char const *> (std::addressof (ia)),
-                                      sizeof ia,
-                                      AF_INET);
+          hp = ACE_OS::gethostbyaddr (reinterpret_cast<char const *> (std::addressof (ia)), sizeof ia, AF_INET);
         }
     }
   else
@@ -136,8 +134,7 @@ Multicast_Manager::get_host_entry (char const *host)
       hp = ACE_OS::gethostbyname (host);
     }
 
-
-  return hp == 0 ? 0 : static_cast<hostent *> (std::memcpy (std::addressof (host_entry), hp, sizeof *hp));
+  return hp == nullptr ? nullptr : static_cast<hostent *> (std::memcpy (std::addressof (host_entry), hp, sizeof *hp));
 }
 
 // Adds an additional new host to the list of host machines.

@@ -7,7 +7,7 @@
 #include "ace/Task.h"
 
 ACE_TCHAR const *ior_output_file {};
-char const *cert_file = "cacert.pem";
+static constexpr char cert_file[] = "cacert.pem";
 
 class OrbTask : public ACE_Task_Base
 {
@@ -52,7 +52,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ior_output_file = get_opts.opt_arg ();
         break;
       case 't':
-        n_threads = ACE_OS::atoi(get_opts.opt_arg());
+        n_threads = ACE_OS::atoi(get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -110,7 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
           if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s\n",
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s\n"),
                                ior_output_file),
                               1);
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
@@ -130,7 +130,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "\n"
                   "Event loop finished.\n"));
 
-      rootPoa->destroy (1, 1);
+      rootPoa->destroy (true, true);
 
       orb->destroy ();
     }

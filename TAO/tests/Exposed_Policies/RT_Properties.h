@@ -23,13 +23,13 @@ public:
 
   // -- Accessor Methods --
   void priority (RTCORBA::Priority priority);
-  RTCORBA::Priority priority ();
+  RTCORBA::Priority priority () const;
 
   void priority_bands (RTCORBA::PriorityBands const &priority_bands);
-  RTCORBA::PriorityBands const& priority_bands ();
+  RTCORBA::PriorityBands const &priority_bands () const;
 
   void ior_source (ACE_TCHAR const *s);
-  ACE_TCHAR const* ior_source ();
+  ACE_TCHAR const* ior_source () const;
 
 private:
   RTCORBA::Priority priority_;

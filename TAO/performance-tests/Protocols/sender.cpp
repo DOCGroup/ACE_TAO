@@ -234,7 +234,7 @@ Worker::Worker (CORBA::ORB_ptr orb,
 {
   // Each sender will have a random session id.  This helps in
   // identifying late packets arriving at the server.
-  ACE_OS::srand (static_cast<unsigned> (ACE_OS::time (0)));
+  ACE_OS::srand (static_cast<unsigned> (ACE_OS::time (nullptr)));
   this->session_id_ = ACE_OS::rand ();
 
   // Interval is inverse of rate.
@@ -462,8 +462,7 @@ Worker::missed_end_deadline (CORBA::ULong invocation)
 {
   if (count_missed_end_deadlines)
     {
-      this->missed_end_invocations_[this->missed_end_deadlines_++] =
-        invocation;
+      this->missed_end_invocations_[this->missed_end_deadlines_++] = invocation;
     }
 }
 
@@ -509,8 +508,7 @@ Worker::setup ()
 
   // Use IIOP for setting up the test since the test protocol maybe
   // unreliable.
-  this->policy_manager_->set_policy_overrides (this->base_protocol_policy_,
-                                               CORBA::SET_OVERRIDE);
+  this->policy_manager_->set_policy_overrides (this->base_protocol_policy_, CORBA::SET_OVERRIDE);
 
   // Since the network maybe unavailable temporarily, make sure to try
   // for a few times before giving up.
@@ -562,8 +560,7 @@ Worker::run ()
   ::test::octets_var payload (new ::test::octets);
   payload->length (message_size);
 
-  CORBA::Octet *buffer =
-    payload->get_buffer ();
+  CORBA::Octet * const buffer = payload->get_buffer ();
 
   // Not necessary but good for debugging.
   ACE_OS::memset (buffer,
@@ -571,8 +568,7 @@ Worker::run ()
                   message_size * sizeof (CORBA::Octet));
 
   // Record the start time of the test.
-  this->test_start_ =
-    ACE_OS::gethrtime ();
+  this->test_start_ = ACE_OS::gethrtime ();
 
   // Test with several iterations.
   for (CORBA::ULong i = 0;
@@ -587,8 +583,7 @@ Worker::run ()
       if (test_type == PACED ||
           test_type == LATENCY)
         {
-          time_before_call =
-            ACE_OS::gethrtime ();
+          time_before_call = ACE_OS::gethrtime ();
 
           // Pacing code.
           if (test_type == PACED)
@@ -608,16 +603,12 @@ Worker::run ()
       if (test_type == PACED ||
           test_type == THROUGHPUT)
         {
-          this->test_->oneway_method (this->session_id_,
-                                      i,
-                                      payload.in ());
+          this->test_->oneway_method (this->session_id_, i, payload.in ());
         }
       else
         {
           // Use twoway calls for LATENCY.
-          this->test_->twoway_method (this->session_id_,
-                                      i,
-                                      payload.inout ());
+          this->test_->twoway_method (this->session_id_, i, payload.inout ());
         }
 
       // For PACED and LATENCY, each sender call is individually
@@ -680,8 +671,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RTORB");
@@ -689,8 +679,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       RTCORBA::RTORB_var rtorb =
         RTCORBA::RTORB::_narrow (object.in ());
 
-      object =
-        orb->resolve_initial_references ("ORBPolicyManager");
+      object = orb->resolve_initial_references ("ORBPolicyManager");
 
       CORBA::PolicyManager_var policy_manager =
         CORBA::PolicyManager::_narrow (object.in ());
@@ -725,13 +714,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       object =
         orb->string_to_object (ior);
 
-      test_var test =
-        test::_narrow (object.in ());
+      test_var test = test::_narrow (object.in ());
 
-      Worker worker (orb.in (),
-                     rtorb.in (),
-                     policy_manager.in (),
-                     test.in ());
+      Worker worker (orb.in (), rtorb.in (), policy_manager.in (), test.in ());
 
       worker.setup ();
 

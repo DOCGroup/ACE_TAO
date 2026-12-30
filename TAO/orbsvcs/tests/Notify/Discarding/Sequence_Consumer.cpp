@@ -24,6 +24,7 @@ class Consumer_Client : public Notify_Test_Client
 public:
   Consumer_Client& operator= (Consumer_Client const&) = delete;
   Consumer_Client& operator= (Consumer_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
@@ -61,7 +62,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
           discard_policy = CosNotification::DeadlineOrder;
 #if !defined (ACE_HAS_TIMED_MESSAGE_BLOCKS)
           ACE_ERROR_RETURN ((LM_ERROR,
-            "This order policy requires timed message "
+            ACE_TEXT ("This order policy requires timed message ")
             "blocks.\nPlease #define "
             "ACE_HAS_TIMED_MESSAGE_BLOCKS in your "
             "config.h\n"), -1);
@@ -70,7 +71,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
         else
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-            "Unknown discard policy: %s\n",
+            ACE_TEXT ("Unknown discard policy: %s\n"),
             discard_policy),
             -1);
         }

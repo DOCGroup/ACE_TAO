@@ -66,30 +66,33 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Hello reference <%s>\n",
+                             ACE_TEXT ("Nil Test::Hello reference <%s>\n"),
                              ior),
                             1);
         }
 
-      ACE_DEBUG ((LM_DEBUG, "Client about to make method call that is doomed to failure...\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client about to make method call that is doomed to failure...\n")));
 
       CORBA::String_var const the_string = hello->get_string ();
 
       ACE_ERROR_RETURN ((LM_DEBUG,
-                            "Error - the remote call succeeded which is bloody miraculous given that no server is running !!\n"),
+                            ACE_TEXT ("Error - the remote call succeeded which is bloody miraculous given that no "
+                                      "server is running !!\n")),
                             1);
     }
   catch (CORBA::Exception const &)
     {
       if (ClientRequest_Interceptor::success_flag_)
         {
-          ACE_DEBUG ((LM_DEBUG, "Success - the server was unreachable and PI receive_exception was invoked.\n"));
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("Success - the server was unreachable and PI receive_exception was invoked.\n")));
           return 0;
         }
       else
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Error: regression failed - interceptor receive_exception interception point was not invoked !!\n"),
+                             ACE_TEXT ("Error: regression failed - interceptor receive_exception interception point "
+                                       "was not invoked !!\n")),
                             1);
         }
     }

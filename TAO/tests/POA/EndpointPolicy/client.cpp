@@ -2,7 +2,7 @@
 #include "ace/Get_Opt.h"
 
 ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
-int bad_ior = 0;
+bool bad_ior = false;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -18,7 +18,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'b':
-        bad_ior = 1;
+        bad_ior = true;
         break;
 
       case '?':
@@ -59,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      ACE_DEBUG ((LM_DEBUG, "client: Invocation expecting to %s\n",
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("client: Invocation expecting to %s\n"),
                   (bad_ior ? ACE_TEXT ("fail") : ACE_TEXT ("work"))));
       Test::Hello_var hello =
         Test::Hello::_narrow (tmp.in ());

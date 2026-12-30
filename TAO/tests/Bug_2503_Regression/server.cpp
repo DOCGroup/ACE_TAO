@@ -25,13 +25,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     parse_args (argc, argv);
 
-    test_i servant (orb.in ());
-    CORBA::String_var const ior = servant.create_and_activate_server ();
+      test_i servant (orb.in ());
+      CORBA::String_var const ior = servant.create_and_activate_server ();
 
     write_ior_to_file (ior.in ());
 
-    orb->run ();
-  }
+      orb->run ();
+    }
   catch (...)
     {
       report_exception ();

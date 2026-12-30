@@ -116,7 +116,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (list_size != 0)
             {
               ACE_ERROR ((LM_ERROR,
-                          "(%P|%t) _get_policy_overrides returned list with size not equal 0\n"));
+                      "(%P|%t) _get_policy_overrides returned list with size not equal 0\n"));
               throw CORBA::INTERNAL ();
             }
         }

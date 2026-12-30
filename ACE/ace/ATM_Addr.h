@@ -28,7 +28,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 using ATM_Addr = struct sockaddr_atm;
 ACE_END_VERSIONED_NAMESPACE_DECL
 #elif defined (ACE_HAS_LINUX_ATM)
-
 #include /**/ "atm.h"
 
 // Open versioned namespace, if enabled by the user.
