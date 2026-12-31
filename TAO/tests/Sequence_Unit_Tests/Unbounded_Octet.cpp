@@ -18,10 +18,31 @@
 
 using s_sequence = TAO::unbounded_value_sequence <CORBA::Octet>;
 
+static bool rejects_invalid_opaque (TAO_OutputCDR const &encoded)
+{
+  TAO_InputCDR input (encoded);
+  TAO_opaque value;
+  value.length (1);
+  value[0] = 42;
+  return !(input >> value) && value.length () == 1 && value[0] == 42;
+}
+
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   try
     {
+      TAO_OutputCDR short_header;
+      if (!short_header.write_octet (0) || !rejects_invalid_opaque (short_header))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "Truncated opaque length field mishandled\n"), 1);
+        }
+
+      TAO_OutputCDR short_payload;
+      if (!short_payload.write_ulong (2) || !short_payload.write_octet (1) || !rejects_invalid_opaque (short_payload))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "Truncated opaque payload mishandled\n"), 1);
+        }
+
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
       TAO_opaque decoded;
       {
