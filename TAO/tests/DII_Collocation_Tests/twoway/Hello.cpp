@@ -19,10 +19,6 @@ extern CORBA::Short TEST_SECOND;
               message, error_count_));                              \
 }
 
-// Implementation skeleton constructor
-
-// Implementation skeleton destructor
-
 void Test_Simple_Test_i::test_method (::CORBA::ULong & error_count)
 {
   error_count --;

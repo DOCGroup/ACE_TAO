@@ -90,20 +90,18 @@ FTRT_ClientORB_Interceptor::receive_reply (
 {
   ACE_TRACE ("FTRT_ClientORB_Interceptor::receive_reply");
   IOP::ServiceContext_var service_context;
-  try{
-    service_context =
-      ri->get_reply_service_context(FTRT::FT_FORWARD);
-  }
-  catch (CORBA::Exception const&){
-    return;
-  }
+  try
+    {
+      service_context = ri->get_reply_service_context (FTRT::FT_FORWARD);
+    }
+  catch (CORBA::Exception const &)
+    {
+      return;
+    }
 
-
-  char const * const buf =
-    reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
+  char const * const buf = reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
 
   TAO_InputCDR cdr (buf, service_context->context_data.length ());
-
 
   CORBA::Object_var obj;
 

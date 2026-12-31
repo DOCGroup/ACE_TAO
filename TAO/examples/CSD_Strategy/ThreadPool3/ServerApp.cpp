@@ -88,8 +88,6 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
   // Create the servant object.
   Foo_i* const servant = new Foo_i(this->num_clients_);
 
-  // local smart pointer variable to deal with releasing the reference
-  // to the servant object when the smart pointer object falls out of scope.
   PortableServer::ServantBase_var const owner_transfer (servant);
 
   // Activate the servant using the Child POA.

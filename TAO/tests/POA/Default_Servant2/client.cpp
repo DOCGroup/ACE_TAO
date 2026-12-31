@@ -53,7 +53,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
                           -1);
       }
 
-  if (options.ior_file == 0)
+  if (options.ior_file == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Please specify the IOR for the servant"), -1);

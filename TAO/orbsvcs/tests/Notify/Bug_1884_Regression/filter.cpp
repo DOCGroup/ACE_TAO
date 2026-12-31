@@ -3,7 +3,6 @@
 
 #include <iostream>
 
-
 constexpr char ior[] = "file://ecf.ior";
 
 CosNotifyChannelAdmin::EventChannel_var

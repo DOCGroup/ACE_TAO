@@ -121,9 +121,6 @@ namespace Kokyu
     Dispatch_Command (Dispatch_Command &&) = delete;
     Dispatch_Command &operator= (Dispatch_Command const &) = delete;
     Dispatch_Command &operator= (Dispatch_Command &&) = delete;
-    //dont_delete indicates whether this object needs to be deleted once processed.
-    //allocator indicates the ACE_Allocator, if any, from which this object was created.
-    //This same allocator has to be used for the deletion also
 
     /// Command callback
     virtual int execute () = 0;
@@ -138,8 +135,6 @@ namespace Kokyu
   private:
     int dont_delete_;
     ACE_Allocator *allocator_;
-    //if this object has to be deleted, then delete it using the allocator
-    //if one is present.
   };
 
   enum DSRT_Sched_Type_t

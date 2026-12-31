@@ -82,8 +82,6 @@ Handle_Timeout::handle_timeout (ACE_Time_Value const &tv,
   if (this->count++ >= 10)
     return -1; // Automatically cancel periodic timer...
 
-  // Cast arg to a long, first, because a pointer is the same
-  // size as a long on all current ACE platforms.
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("time for this(%u) expired at (%d, %d) with arg = %d\n"),
               this,

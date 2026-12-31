@@ -1,4 +1,5 @@
 #include "tao/Strategies/COIOP_Profile.h"
+#include <cstdio>
 
 #if defined (TAO_HAS_COIOP) && (TAO_HAS_COIOP != 0)
 
@@ -230,7 +231,7 @@ TAO_COIOP_Profile::to_string () const
 
   static char const digits [] = "0123456789";
 
-  ACE_OS::sprintf (buf,
+  std::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s%c%s",
                    ::the_prefix,
                    digits [this->version_.major],

@@ -130,13 +130,6 @@ Oid::~Oid()
     delete [] iv_str;
 }
 
-
-//=============[Oid::operator = const char * dotted_string ]==============
-// assignment to a string operator overloaded
-//
-// free the existing oid
-// create the new oid from the string
-// return this object
 void Oid::set_data( char const *dotted_oid_string)
 {
   // delete the old value
@@ -409,15 +402,7 @@ Oid& Oid::operator+=( unsigned long const i)
   return *this;
 }
 
-//===============[Oid::operator += const Oid) ]========================
-// append operator, appends an Oid
-//
-// allocate some space for a max oid string
-// extract current string into space
-// concat new string
-// free up existing oid
-// make a new oid from string
-// delete allocated space
+/// Append another OID's sub-identifiers.
 Oid& Oid::operator+= (Oid const &o)
 {
   SmiLPUINT32 new_oid;
@@ -558,8 +543,6 @@ int Oid::StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many)
 
   // get some space for the real oid
   ACE_NEW_RETURN(dstOid->ptr, SmiUINT32[ index], -1);
-  // TODO: make tmp autoptr type delete [] temp to prevent leak
-
   // copy in the temp data
   std::memcpy(dstOid->ptr, temp, (size_t) (index*sizeof(SmiUINT32)));
 

@@ -159,7 +159,7 @@ public:
   ACE_Server_Logging_Handler (ACE_Thread_Manager *,
                               LOG_MESSAGE_RECEIVER const &receiver);
 
-  virtual int open (void* = nullptr);
+  int open (void* = nullptr) override;
 };
 
 #if defined (ACE_HAS_THREADS)

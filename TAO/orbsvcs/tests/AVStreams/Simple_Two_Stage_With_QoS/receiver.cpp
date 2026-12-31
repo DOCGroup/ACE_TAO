@@ -12,8 +12,6 @@ int
 Receiver_StreamEndPoint::get_callback (char const *,
                                        TAO_AV_Callback *&callback)
 {
-  // Return the receiver application callback to the AVStreams for
-  // future upcalls.
   callback = std::addressof (this->callback_);
   return 0;
 }
@@ -23,10 +21,6 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                   TAO_AV_frame_info *,
                                   ACE_Addr const &)
 {
-  //
-  // Upcall from the AVStreams when there is data to be received from
-  // the sender.
-  //
   ACE_DEBUG ((LM_DEBUG,
               "Receiver_Callback::receive_frame for frame %d\n",
               ++this->frame_count_));

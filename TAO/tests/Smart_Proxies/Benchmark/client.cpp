@@ -134,6 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           Smart_Test_Factory,
                           -1);
 
+          // The factory registers itself and is owned by the proxy adapter.
           ACE_UNUSED_ARG (test_factory);
         }
 
@@ -181,59 +182,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
              {
                ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration <%d> - price <%d> - cost <%d>\n",
                           i, price, cost));
-             }
-         }
-
-       marker.dump_stats (ACE_TEXT("buying tickets "), gsf);
-
-       server->shutdown ();
-      /*
-
-      Test_var server1 =
-        Test::_narrow (object.in ());
-
-      if (CORBA::is_nil (server1.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Object reference <%C> is nil.\n",
-                           ior),
-                          1);
-       Marker marker1;
-       ACE_Throughput_Stats throughput1;
-
-       ACE_DEBUG ((LM_DEBUG, "High res. timer calibration...."));
-       ACE_High_Res_Timer::global_scale_factor_type gsf1 =
-        ACE_High_Res_Timer::global_scale_factor ();
-       ACE_DEBUG ((LM_DEBUG, "done\n"));
-
-       marker1.accumulate_into (throughput1);
-       CORBA::Short price1 =0;
-       CORBA::Long cost1 =0;
-       ACE_hrtime_t throughput_base1 = ACE_OS::gethrtime ();
-       for (i = 0; i < niterations ; ++i)
-         {
-           // Record current time.
-           ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();
-
-           price1 = server1->box_prices ();
-
-           if (price1 < 300)
-             cost = server1->tickets (5);
-
-           // Grab timestamp again.
-           ACE_hrtime_t const now = ACE_OS::gethrtime ();
-
-           // Record statistics.
-           marker.sample (now - throughput_base1,
-                          now - latency_base);
-
-           if (TAO_debug_level > 0 && i % 100 == 0)
-             ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n", i));
-         }
-
-       marker1.dump_stats (ACE_TEXT("buying tickets using a default proxy "), gsf1);
-
-       server1->shutdown ();
-      */
+            }
+        }
+      marker.dump_stats (ACE_TEXT("buying tickets "), gsf);
+      server->shutdown ();
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)

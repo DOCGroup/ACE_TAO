@@ -20,7 +20,7 @@ protected:
   ACE_SOCK_Acceptor acceptor_;
 
 protected:
-  ~Logging_Acceptor () override = default; // No-op destructor.
+  ~Logging_Acceptor () override = default;
 
 public:
   using PEER_ADDR = ACE_INET_Addr;
@@ -33,7 +33,7 @@ public:
   Logging_Acceptor &operator= (Logging_Acceptor const &) = delete;
   Logging_Acceptor &operator= (Logging_Acceptor &&) = delete;
 
-  // Initialization method.
+  /// Initialization method.
   virtual int open (ACE_INET_Addr const &local_addr);
 
   /// Called by a reactor when there's a new connection to accept.

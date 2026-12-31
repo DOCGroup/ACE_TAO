@@ -27,9 +27,7 @@ ACEXML_Svcconf_Handler::ACEXML_Svcconf_Handler ()
 }
 
 void
-ACEXML_Svcconf_Handler::characters (ACEXML_Char const *,
-                                    int,
-                                    int)
+ACEXML_Svcconf_Handler::characters (ACEXML_Char const *, size_t, size_t)
 {
 }
 
@@ -157,11 +155,6 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
 
                   throw ACEXML_SAXException (msg.c_str ());
                 }
-
-
-//               ACE_DEBUG ((LM_INFO, ACE_TEXT ("Push dynamic %s into stream %s\n"),
-//                           this->parsed_info_.name (),
-//                           this->stream_info_.name ()));
             }
           else
             {

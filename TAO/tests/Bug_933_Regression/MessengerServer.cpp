@@ -42,9 +42,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    //Get reference to Root POA
-    CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
+      // Get reference to Root POA
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
       // Activate POA Manager
       PortableServer::POAManager_var const mgr = poa->the_POAManager ();

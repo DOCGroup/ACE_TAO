@@ -18,7 +18,7 @@ Host_Elem *Multicast_Manager::current_ptr {};
 char const *Multicast_Manager::host_names[] =
 {
   "tango.cs.wustl.edu",
-  nullptr // The NULL entry...
+  nullptr // The null entry...
 };
 
 void

@@ -476,7 +476,7 @@ int
 ACEXML_Parser::parse_ignoresect ()
 {
   ACEXML_Char nextch = this->skip_whitespace();
-  int count {};
+  size_t count {};
   bool done {};
   do {
     switch (nextch)
@@ -998,7 +998,7 @@ ACEXML_Parser::parse_content (ACEXML_Char const *startname,
 //                   }
 //                 ++cdata_length;
 //                 this->obstack_.grow (ch);
-//                 while (true)
+//                 while (1)
 //                   {
 //                     ch = this->peek();
 //                     if (ch == '\x20' || ch == '\x0D' || ch == '\x0A' ||
@@ -1271,7 +1271,7 @@ ACEXML_Parser::parse_attlist_decl ()
   return 0;
 }
 
-int
+size_t
 ACEXML_Parser::check_for_PE_reference ()
 {
   ACEXML_Char fwd = '\xFF';
@@ -1596,7 +1596,7 @@ ACEXML_Parser::parse_notation_decl ()
     {
       this->fatal_error(ACE_TEXT ("Expecting Keyword 'NOTATION'"));
     }
-  int count = this->check_for_PE_reference ();
+  size_t count = this->check_for_PE_reference ();
   if (!count)
     {
       this->fatal_error (ACE_TEXT ("Expecting a space between keyword NOTATION")
@@ -1660,7 +1660,7 @@ ACEXML_Parser::parse_element_decl ()
     {
       this->fatal_error (ACE_TEXT ("Expecting keyword ELEMENT"));
     }
-  int count = this->check_for_PE_reference ();
+  size_t count = this->check_for_PE_reference ();
   if (!count)
     {
       this->fatal_error (ACE_TEXT ("Expecting a space between keyword ELEMENT")

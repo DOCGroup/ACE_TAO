@@ -1,4 +1,5 @@
 #include "tao/Strategies/UIOP_Profile.h"
+#include <cstdio>
 
 #if TAO_HAS_UIOP == 1
 
@@ -260,7 +261,7 @@ TAO_UIOP_Profile::to_string () const
 
   static char const digits [] = "0123456789";
 
-  ACE_OS::sprintf (buf,
+  std::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s%c%s",
                    ::prefix_,
                    digits [this->version_.major],

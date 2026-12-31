@@ -49,12 +49,11 @@ int PushSupplier_impl::init (RtecEventChannelAdmin::EventChannel_ptr channel)
   ACE_DEBUG ((LM_DEBUG, "got push_consumer with %d profiles\n",
               consumer_->_stubobj ()->base_profiles ().profile_count ()));
 
-    RtecEventChannelAdmin::SupplierQOS qos;
-    qos.publications.length (1);
-    RtecEventComm::EventHeader& h0 =
-        qos.publications[0].event.header;
-    h0.type   = ACE_ES_EVENT_UNDEFINED; // first free event type
-    h0.source = 1;                      // first free event source
+  RtecEventChannelAdmin::SupplierQOS qos;
+  qos.publications.length (1);
+  RtecEventComm::EventHeader &h0 = qos.publications[0].event.header;
+  h0.type = ACE_ES_EVENT_UNDEFINED; // First free event type.
+  h0.source = 1; // First free event source.
 
   RtecEventComm::PushSupplier_var const supplier = _this ();
 

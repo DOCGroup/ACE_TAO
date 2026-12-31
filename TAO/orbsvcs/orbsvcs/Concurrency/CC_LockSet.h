@@ -125,17 +125,12 @@ private:
   /// not. Returns true if the semaphore should be locked.
   bool lock_i (CC_LockModeEnum lm);
 
-  // int unlock_i (CosConcurrencyControl::lock_mode lm);
-  // This function is not necessary because we lock access to the data
-  // and unlocks the semaphore until an invalid lock mode is first on
-  // the queue. Thereafter we release the lock.
-
   /// Locks the access to the data and determines whether to return
   /// true or false.
   bool try_lock_i (CC_LockModeEnum lm);
 
   /// Locks access to the data and determines if the semaphore should
-  /// be locked. Returns true if the semaphore should be locked.
+  /// be locked.
   bool change_mode_i (CC_LockModeEnum lm_held,
                       CC_LockModeEnum lm_new);
 

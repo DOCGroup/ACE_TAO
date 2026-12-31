@@ -18,8 +18,8 @@ public:
 
   bool exception () const;
 private:
+  /// Be quiet.
   bool quiet_ {};
-  // Be quiet.
 
   /// Pointer to the client.
   client_var client_ {};

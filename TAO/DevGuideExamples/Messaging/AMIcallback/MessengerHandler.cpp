@@ -8,8 +8,6 @@ MessengerHandler::MessengerHandler (CORBA::ORB_ptr orb)
 {
 }
 
-// Implementation skeleton destructor
-
 void MessengerHandler::send_message (CORBA::Boolean ami_return_val, char const *message, CORBA::Long time)
 {
   if (ami_return_val)

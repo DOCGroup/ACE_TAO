@@ -61,7 +61,7 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CLog_Msg_MFCDlg dialog
 
-CLog_Msg_MFCDlg::CLog_Msg_MFCDlg(CWnd* pParent /*=0*/)
+CLog_Msg_MFCDlg::CLog_Msg_MFCDlg (CWnd *pParent)
     : CDialog(CLog_Msg_MFCDlg::IDD, pParent)
 {
     //{{AFX_DATA_INIT(CLog_Msg_MFCDlg)

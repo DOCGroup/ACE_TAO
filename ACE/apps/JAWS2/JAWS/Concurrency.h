@@ -46,7 +46,6 @@ public:
 
   /// Handle the callback made when an accept completes.
   virtual int activate_hook ();
-  // callback for IO_Handler when accept completes
 
   virtual ACE_Message_Block *singleton_mb ();
 
@@ -97,10 +96,8 @@ public:
   int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
 
   int svc_loop (JAWS_Data_Block *db) override;
-  // a single iteration
 
   int activate_hook () override;
-  // callback for IO_Handler when accept completes
 
 private:
   long flags_;

@@ -1,4 +1,5 @@
 #include "Stopwatch_display.h"
+#include <cstdio>
 #include "ace/OS_NS_stdio.h"
 
 Stopwatch_display::Stopwatch_display (Widget &parent)
@@ -35,7 +36,7 @@ Stopwatch_display::set_time (CORBA::Float time)
   char buf[50];
 
   // Format value as a string
-  ACE_OS::sprintf (buf, "%6.3f", time);
+  std::snprintf (buf, sizeof (buf), "%6.3f", time);
 
   // Convert to compound string
   XmString const xmstr = XmStringCreateSimple (buf);

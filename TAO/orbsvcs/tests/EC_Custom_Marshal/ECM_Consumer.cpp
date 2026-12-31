@@ -175,12 +175,6 @@ Driver::push_consumer (void* /* consumer_cookie */,
                        ACE_hrtime_t /* arrival */,
                        RtecEventComm::EventSet const& events)
 {
-  // int ID =
-  //   (reinterpret_cast<Test_Consumer**> (consumer_cookie)
-  //    - this->consumers_);
-  //
-  // ACE_DEBUG ((LM_DEBUG, "(%t) events received by consumer %d\n", ID));
-
   if (events.length () == 0)
     {
       // ACE_DEBUG ((LM_DEBUG, "no events\n"));

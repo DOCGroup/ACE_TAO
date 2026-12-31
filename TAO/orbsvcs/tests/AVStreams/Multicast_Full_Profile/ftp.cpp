@@ -349,8 +349,6 @@ Client::run ()
       start_spec.length (1);
       start_spec [0] = CORBA::string_dup (this->flowname_);
       this->streamctrl_.start (start_spec);
-      // Schedule a timer for the for the flow handler.
-      //TAO_AV_CORE::instance ()->run ();
 
       ACE_Time_Value tv (10000, 0);
       TAO_AV_CORE::instance ()->orb ()->run (tv);

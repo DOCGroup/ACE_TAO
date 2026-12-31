@@ -42,7 +42,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 

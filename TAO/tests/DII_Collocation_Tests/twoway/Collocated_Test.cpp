@@ -15,7 +15,6 @@ struct Test_Options
   ACE_CString client_orb {};
   bool debug {};
 };
-// static int named_orbs = 0;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Test_Options &options)

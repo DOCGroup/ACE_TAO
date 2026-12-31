@@ -161,7 +161,7 @@ public:
   TAO_RTScheduler_Current_var &operator= (TAO_Base_var const &rhs) = delete;
   TAO_RTScheduler_Current_var ();
   TAO_RTScheduler_Current_var (TAO_RTScheduler_Current_ptr p) : ptr_ (p) {}
-  TAO_RTScheduler_Current_var (TAO_RTScheduler_Current_var const &); // copy constructor
+  TAO_RTScheduler_Current_var (TAO_RTScheduler_Current_var const &);
   ~TAO_RTScheduler_Current_var ();
 
   TAO_RTScheduler_Current_var &operator= (TAO_RTScheduler_Current_ptr);

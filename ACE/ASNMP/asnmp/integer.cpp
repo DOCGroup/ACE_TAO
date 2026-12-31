@@ -25,7 +25,6 @@
 #include <memory>
 #include "ace/OS_NS_stdio.h"
 
-// constructor with value
 SnmpUInt32::SnmpUInt32 (unsigned long const i)
 {
   smival.value.uNumber = i;
@@ -72,7 +71,7 @@ SnmpSyntax& SnmpUInt32::operator=( SnmpSyntax &in_val)
       return *this;
     }
 
-  valid_flag = false;               // will get set true if really valid
+  valid_flag = false;
   if (in_val.valid())
   {
     switch (in_val.get_syntax())
@@ -113,7 +112,7 @@ SnmpSyntax* SnmpUInt32::clone() const
 // ASCII format return
 char const *SnmpUInt32::to_string ()
 {
-  ACE_OS::sprintf(output_buffer, "%d", (int) (this->smival.value.uNumber));
+  ACE_OS::snprintf (output_buffer, sizeof output_buffer, "%lu", smival.value.uNumber);
   return output_buffer;
 }
 
@@ -126,7 +125,6 @@ SnmpInt32::SnmpInt32 (long const i)
   valid_flag = true;
 }
 
-// constructor with value
 SnmpInt32::SnmpInt32 (SnmpInt32 const &c)
   : SnmpSyntax (c)
 {
@@ -173,7 +171,7 @@ SnmpSyntax& SnmpInt32::operator=( SnmpSyntax &in_val)
       return *this;
     }
 
-  valid_flag = false;               // will get set true if really valid
+  valid_flag = false;
   if (in_val.valid())
   {
     switch (in_val.get_syntax())
@@ -208,6 +206,6 @@ SnmpSyntax* SnmpInt32::clone() const
 
 char const *SnmpInt32::to_string ()
 {
-  ACE_OS::sprintf(output_buffer, "%d", (int) (long) this->smival.value.sNumber);
+  ACE_OS::snprintf (output_buffer, sizeof output_buffer, "%ld", smival.value.sNumber);
   return output_buffer;
 }

@@ -1208,8 +1208,8 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
           int       wp {};      // Width/precision extracted from args
           bool      done = false;
           bool      skip_nul_locate = false;
-          unsigned int long_modifiers {};
-          int       this_len {};    // How many chars s[n]printf wrote
+  unsigned int long_modifiers {};
+  int       this_len {};     // How many chars s[n]printf wrote
 
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
           char strerror_buf[128]; // always narrow chars

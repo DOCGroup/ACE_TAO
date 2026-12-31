@@ -136,8 +136,8 @@ listener ()
       cdr >> state;
 
       if (!cdr.good_bit ())
-      {
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("CDR failed\n")));
+        {
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("CDR failed\n")));
           //@@ what to do?
         }
 

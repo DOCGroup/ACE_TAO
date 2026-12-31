@@ -254,6 +254,7 @@ public:
       TAO_Root_POA *,
       TAO_Preserve_Original_Key_Adapter>;
 
+    /// Non-owning POA lookup index; the POA hierarchy retains the references.
     persistent_poa_system_map persistent_poa_system_map_;
   };
 
@@ -289,6 +290,8 @@ public:
 protected:
   Hint_Strategy *hint_strategy_ {};
 
+  /// These maps index POAs without owning them; the POA hierarchy retains
+  /// their references.
   /// Base class of the id map.
   using transient_poa_map = ACE_Map<
     poa_name,
@@ -387,6 +390,7 @@ public:
   protected:
     CORBA::ULong size_;
     CORBA::ULong position_;
+    /// Non-owning view into the folded POA name being iterated.
     CORBA::Octet const *folded_buffer_;
     CORBA::ULong last_separator_;
   };
@@ -430,8 +434,7 @@ private:
   /// Condition variable for waiting on non-servant upcalls to end.
   TAO_SYNCH_CONDITION non_servant_upcall_condition_;
 
-  /// Pointer to the non-servant upcall in progress.  If no non-servant
-  /// upcall is in progress, this pointer is zero.
+  /// Non-owning pointer to the stack-scoped upcall in progress, if any.
   TAO::Portable_Server::Non_Servant_Upcall *non_servant_upcall_in_progress_ {};
 
   /// Current nesting level of non_servant_upcalls.

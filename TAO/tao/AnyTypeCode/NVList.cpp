@@ -72,7 +72,6 @@ CORBA::NVList::_decr_refcount ()
 
 CORBA::NVList::~NVList ()
 {
-  // initialize an iterator and delete each NamedValue
   ACE_Unbounded_Queue_Iterator<CORBA::NamedValue_ptr> iter (this->values_);
 
   for (iter.first (); !iter.done (); iter.advance ())

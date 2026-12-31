@@ -136,7 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Wait for all the tasks to exit.
       ACE_Thread_Manager::instance ()->wait ();
 
-      // Delete the existing tasks.
+      // Release the completed tasks before creating the next iteration's tasks.
       for (int k {}; k < n_threads; ++k)
         delete task_array[k];
     }

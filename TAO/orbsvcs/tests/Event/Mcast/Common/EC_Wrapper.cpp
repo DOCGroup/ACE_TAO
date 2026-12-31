@@ -48,6 +48,7 @@ EC_Wrapper::init (CORBA::ORB_ptr orb,
   // Allow reconnections - used by some tests.
   attr.consumer_reconnect = true;
 
+  // ACE_NEW_RETURN provides the -1 result when allocation fails.
   TAO_EC_Event_Channel* impl {};
   ACE_NEW_RETURN (impl,
                   TAO_EC_Event_Channel (attr),

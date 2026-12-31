@@ -37,6 +37,7 @@ private:
   CORBA::ORB_var orb_ {};
 
   /// Hold the timer object...
+  /// Non-owning; the servant uses the server's timer.
   Timer_imp *timer_ {};
 };
 

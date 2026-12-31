@@ -31,7 +31,7 @@ public:
   ACEXML_Element_Tree_Node &operator= (ACEXML_Element_Tree_Node const &) = delete;
   ACEXML_Element_Tree_Node &operator= (ACEXML_Element_Tree_Node &&) = delete;
 
-  /// Accessor for next element in chain
+  /// Get the next element in the chain.
   ACEXML_Element_Tree_Node *next () const;
   void next (ACEXML_Element_Tree_Node *n);
 
@@ -116,8 +116,10 @@ protected:
 
   ACEXML_Element_Tree_Node *head_;
 
+  /// Non-owning alias into the child node chain.
   ACEXML_Element_Tree_Node *tail_ {};
 
+  /// Non-owning stack link.
   ACEXML_Element_Tree_List_Node *pop_next_ {};
 };
 

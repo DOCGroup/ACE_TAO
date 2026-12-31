@@ -113,8 +113,6 @@ protected:
   /// Timer queue for transmission timeouts.
   TQ timer_queue_;
 
-  // = Set of commands to be executed.
-
   /// Set packet count command.
   ACE_Command_Base *packet_count_cmd_;
 

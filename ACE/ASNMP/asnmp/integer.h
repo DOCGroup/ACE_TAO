@@ -74,8 +74,6 @@ protected:
   char output_buffer[INTOUTBUF] {};
 };
 
-
-// 32 bit signed integer class
   /**
    * @class SnmpInt32
    *
@@ -84,10 +82,8 @@ protected:
 class ASNMP_Export SnmpInt32 : public SnmpSyntax
 {
 public:
-  /// constructor with value
   SnmpInt32 (long const i = 0);
 
-  /// constructor with value
   SnmpInt32 (SnmpInt32 const &c);
 
   /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)

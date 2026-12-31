@@ -137,9 +137,7 @@ class Filter_StructuredPushConsumer
   virtual void disconnect ();
 
 protected:
-  // = Data members
-
-  /// The callback for <done>
+  /// The callback for @c done().
   FilterClient *filter_ {};
 
   /// The name of this consumer.
@@ -151,14 +149,10 @@ protected:
   /// The proxy_supplier id.
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
-  // = Methods
   ~Filter_StructuredPushConsumer () override = default;
 
-  // = NotifyPublish method
-    void offer_change (CosNotification::EventTypeSeq const &added,
-                       CosNotification::EventTypeSeq const &removed) override;
+  void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
 
-  // = StructuredPushSupplier methods
   void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
   void disconnect_structured_push_consumer () override;
@@ -197,14 +191,11 @@ protected:
   /// This supplier's id.
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
 
-  // = Protected Methods
   ~Filter_StructuredPushSupplier () override = default;
 
-  // = NotifySubscribe
   void subscription_change (CosNotification::EventTypeSeq const &added,
                             CosNotification::EventTypeSeq const &removed) override;
 
-  // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;
 };
 

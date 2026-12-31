@@ -71,13 +71,13 @@ test_i::method ()
                       "test_i::method request in thread %t (pool id = %d; lane id = %d)\n",
                       lane->pool ().id (),
                       lane->id ()));
-          }
-        else
-          {
-            ACE_DEBUG ((LM_DEBUG,
+        }
+      else
+        {
+          ACE_DEBUG ((LM_DEBUG,
                       "test_i::method request in thread %t (default thread pool)\n"));
-          }
-      }
+        }
+    }
 }
 
 void

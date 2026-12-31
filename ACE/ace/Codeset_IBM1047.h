@@ -35,10 +35,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_IBM1047_ISO8859 : public ACE_Char_Codeset_Translator
 {
 public:
-  /// A do nothing constructor.
   ACE_IBM1047_ISO8859 () = default;
 
-  /// Virtual destruction
   ~ACE_IBM1047_ISO8859 () override = default;
 
   // Documented in $ACE_ROOT/ace/CDR_Stream.h.
@@ -82,7 +80,6 @@ class ACE_Export ACE_ISO8859_IBM1047 : public ACE_Char_Codeset_Translator
 public:
   ACE_ISO8859_IBM1047 () = default;
 
-  /// Virtual destruction
   ~ACE_ISO8859_IBM1047 () override = default;
 
   // Documented in $ACE_ROOT/ace/CDR_Stream.h.

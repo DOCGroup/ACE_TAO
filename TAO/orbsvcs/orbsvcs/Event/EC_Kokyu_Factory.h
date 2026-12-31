@@ -41,8 +41,8 @@ public:
   virtual ~TAO_EC_Kokyu_Factory () override;
 
   // = The Service_Object entry points
-  virtual int init (int argc, ACE_TCHAR* argv[]) override;
-  virtual int fini () override;
+  int init (int argc, ACE_TCHAR* argv[]) override;
+  int fini () override;
 
   // = The EC_Factory methods
   virtual TAO_EC_Dispatching*

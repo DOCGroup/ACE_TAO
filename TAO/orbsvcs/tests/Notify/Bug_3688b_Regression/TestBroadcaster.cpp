@@ -82,8 +82,7 @@ bool TestBroadcaster::disconnect ()
     }
 
   return true;
-} /* end of TestBroadcaster::disconnect */
-
+}
 
 bool TestBroadcaster::sendData()
 {

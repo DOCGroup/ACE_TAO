@@ -196,9 +196,9 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
                          ACE_TEXT("TAO (%P|%t) - TAO_CORBALOC_Parser::parse_string ")
                          ACE_TEXT("could not parse from <%C>\n"),
                          ior));
-      }
-    throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 10, CORBA::COMPLETED_NO);
-  } // end of while
+        }
+      throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 10, CORBA::COMPLETED_NO);
+    } // end of while
 
   // At this point, ior points at the start of the object key
   ACE_CString const obj_key (*ior ? ior : "NameService");

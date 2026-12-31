@@ -1,4 +1,5 @@
 #include "Log.h"
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include "Invocation.h"
@@ -174,7 +175,7 @@ Log::get_preamble ()
         default:
           {
             char ext[10];
-            ACE_OS::sprintf(ext, "_" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII, numprocs + 1);
+            std::sprintf (ext, "_" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII, numprocs + 1);
             ACE_CString a2 = procname + ext;
             this->hostproc_->proc_name(a2);
           }
@@ -474,7 +475,7 @@ void
 Log::parse_wait_for_event_i ()
 {
 //   char *pos = ACE_OS::strchr (this->info_,'[');
-//   long rid = ACE_OS::strtol(pos+1, 0, 10);
+//   long rid = std::strtol(pos+1, 0, 10);
 
   bool done = (std::strstr (this->info_, "done (follower)") != nullptr) ||
     (std::strstr (this->info_, "(leader) exit") != nullptr);
@@ -768,7 +769,7 @@ void
 Log::parse_connection_handler_ctor_i ()
 {
   // char *c = ACE_OS::strchr (this->info_, '[') + 1;
-  // size_t handle = ACE_OS::strtol (c, 0, 10);
+  // size_t handle = std::strtol (c, 0, 10);
   // ACE_DEBUG ((LM_DEBUG,"%d: constructed new handler for %B\n", offset_, handle));
 }
 
@@ -931,7 +932,7 @@ Log::parse_notify_poa_helper_i ()
   long poaid = std::strtol (idpos + 10, nullptr, 10);
 
   char buffer[100];
-  ACE_OS::sprintf (buffer, "Notify object %s, object id %ld, POA %ld on line %zu",
+  std::sprintf (buffer, "Notify object %s, object id %ld, POA %ld on line %zu",
                    (activate ? "activation" : "deactivation"), objid, poaid,
                    this->offset_);
   ACE_CString text (buffer);

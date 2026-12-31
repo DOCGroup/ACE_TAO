@@ -44,8 +44,10 @@ public:
   Thermometer_impl (Thermometer_impl&&) = delete;
   Thermometer_impl& operator= (Thermometer_impl&&) = delete;
 
-  static Controller_impl *    m_ctrl; // My controller
-  CCS::AssetType const        m_anum; // My asset number
+  /// Controller for this example.
+  static Controller_impl *m_ctrl;
+  /// Asset number.
+  CCS::AssetType const m_anum;
 
 private:
   // Helper functions

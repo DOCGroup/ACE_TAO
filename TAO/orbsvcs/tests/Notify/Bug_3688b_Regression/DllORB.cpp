@@ -46,17 +46,10 @@ DllORB::init (int argc, ACE_TCHAR* argv[])
       if (failPrePostInit_ < 3)
         {
           ACE_DEBUG ((LM_INFO, ACE_TEXT ("Pre-ORB initialization ...\n")));
-          // -----------------------------------------------------------------
-          // Pre-ORB initialization steps necessary for proper DLL ORB
-          // support.
-          // -----------------------------------------------------------------
           // Make sure TAO's singleton manager is initialized, and set to not
-          // register itself with the ACE_Object_Manager since it is under the
-          // control of the Service Configurator.  If we register with the
-          // ACE_Object_Manager, then the ACE_Object_Manager will still hold
-          // (dangling) references to instances of objects created by this
-          // module and destroyed by this object when it is dynamically
-          // unloaded.
+          // register itself with the ACE_Object_Manager. The Service Configurator
+          // controls its lifetime, so ACE_Object_Manager must not retain dangling
+          // references after this module is unloaded.
           int const register_with_object_manager {};
           TAO_Singleton_Manager * p_tsm = TAO_Singleton_Manager::instance ();
           int const result = p_tsm->init (register_with_object_manager);
@@ -155,7 +148,6 @@ DllORB::fini ()
       return -1;
     }
 
-  // wait for our threads to finish
   this->wait ();
 
   delete mp_barrier_;

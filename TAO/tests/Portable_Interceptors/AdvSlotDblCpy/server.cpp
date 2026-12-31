@@ -309,6 +309,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   POAManager_var const poa_manager (root_poa->the_POAManager ());
 
   InvokeMeImpl * const impl = new InvokeMeImpl (orb.in ());
+  // Transfer the initial servant reference to the owning var.
   ServantBase_var const impl_var (impl);
 
   PortableServer::ObjectId_var const id_act = root_poa->activate_object (impl);
@@ -333,7 +334,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              ior_output_file,
                              ior.in ()),
                             1);
-    }
+        }
 
       ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
     }

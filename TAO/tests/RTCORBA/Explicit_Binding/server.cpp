@@ -34,7 +34,7 @@ Test_i::Test_i (CORBA::ORB_ptr orb)
 }
 
 void
-Test_i::test_method (/* */)
+Test_i::test_method ()
 {
   ACE_DEBUG ((LM_DEBUG,
               "Server: test_method invoked.\n"));
@@ -151,11 +151,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Test_i server_impl (orb.in ());
 
       // Create Object.
-      int result;
-      result = create_object (root_poa.in (),
-                              orb.in (),
-                              &server_impl,
-                              options.ior_output_file);
+      int const result = create_object (root_poa.in (), orb.in (), &server_impl, options.ior_output_file);
       if (result == -1)
       {
         return -1;

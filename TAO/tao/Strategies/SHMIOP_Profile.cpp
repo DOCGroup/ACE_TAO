@@ -1,4 +1,5 @@
 #include "tao/Strategies/SHMIOP_Profile.h"
+#include <cstdio>
 #include <cstdlib>
 
 #if defined (TAO_HAS_SHMIOP) && (TAO_HAS_SHMIOP != 0)
@@ -352,7 +353,7 @@ TAO_SHMIOP_Profile::to_string () const
 
   static char const digits [] = "0123456789";
 
-  ACE_OS::sprintf (buf,
+  std::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s:%d%c%s",
                    ::prefix_,
                    digits [this->version_.major],

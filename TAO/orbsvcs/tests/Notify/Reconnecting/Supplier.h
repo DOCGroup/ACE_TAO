@@ -177,5 +177,4 @@ class Supplier_Main
   bool reconnecting_ {};
 };
 
-
-#endif /* RECONNECTNG_SUPPLIER_H */
+#endif /* RECONNECTING_SUPPLIER_H */

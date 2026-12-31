@@ -179,9 +179,6 @@ IPC_Server::svc ()
                              ACE_TEXT ("accept")),
                             1);
         }
-
-      // SH's destructor closes the stream implicitly but the
-      // listening endpoint stays open.
       else
         {
           // Run single-threaded.

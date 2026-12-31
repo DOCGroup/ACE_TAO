@@ -209,6 +209,8 @@ public:
     TAO_Ignore_Original_Key_Adapter>;
 
   /// Base class of the servant map.
+  /// This is a secondary index of entries owned by user_id_map; it never
+  /// deletes the entries.
   using servant_map = ACE_Map<
     PortableServer::Servant,
     TAO_Active_Object_Map_Entry *>;

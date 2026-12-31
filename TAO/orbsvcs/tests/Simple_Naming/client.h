@@ -95,9 +95,6 @@ private:
    */
   CORBA::String_var name_service_ior_ {};
 
-  // This can be replaced with CORBA::String_var when <string_to_object>
-  // is fixed - this will clean up the memory properly.
-
   /// Holds name used for registering the object with Naming Service.
   CosNaming::Name test_name_ {};
 

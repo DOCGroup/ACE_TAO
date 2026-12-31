@@ -4,22 +4,23 @@
  *  @author Irfan Pyarali
  */
 #include "ace/streams.h"
-#include <memory>
-#include <cstring>
-#include "ace/SString.h"
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
+#include <array>
+#include <cstring>
+#include <memory>
 
-ACE_TCHAR const *ior_1 = ACE_TEXT ("ior_1");
-ACE_TCHAR const *ior_2 = ACE_TEXT ("ior_2");
-ACE_TCHAR const *ior_3 = ACE_TEXT ("ior_3");
-ACE_TCHAR const *ior_4 = ACE_TEXT ("ior_4");
-ACE_TCHAR const *ior_5 = ACE_TEXT ("ior_5");
-ACE_TCHAR const *ior_6 = ACE_TEXT ("ior_6");
+struct Options
+{
+  std::array<ACE_TCHAR const *, 6> ior_files {{
+    ACE_TEXT ("ior_1"), ACE_TEXT ("ior_2"), ACE_TEXT ("ior_3"),
+    ACE_TEXT ("ior_4"), ACE_TEXT ("ior_5"), ACE_TEXT ("ior_6")
+  }};
+};
 
-int
-parse_args (int argc, ACE_TCHAR *argv[])
+static int
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:b:c:d:e:f:"));
   int c {};
@@ -28,23 +29,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'a':
-          ior_1 = get_opts.opt_arg ();
-          break;
+        options.ior_files[0] = get_opts.opt_arg ();
+        break;
       case 'b':
-          ior_2 = get_opts.opt_arg ();
-          break;
+        options.ior_files[1] = get_opts.opt_arg ();
+        break;
       case 'c':
-          ior_3 = get_opts.opt_arg ();
-          break;
+        options.ior_files[2] = get_opts.opt_arg ();
+        break;
       case 'd':
-          ior_4 = get_opts.opt_arg ();
-          break;
+        options.ior_files[3] = get_opts.opt_arg ();
+        break;
       case 'e':
-          ior_5 = get_opts.opt_arg ();
-          break;
+        options.ior_files[4] = get_opts.opt_arg ();
+        break;
       case 'f':
-          ior_6 = get_opts.opt_arg ();
-          break;
+        options.ior_files[5] = get_opts.opt_arg ();
+        break;
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -87,26 +88,30 @@ write_ior (ACE_TCHAR const *filename, char const *ior)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  char str[256];
+  char const *operation {};
 
   try
     {
-      ACE_OS::strcpy (str, "CORBA::ORB_init");
+      Options options;
+      operation = "CORBA::ORB_init";
 
       // Initialize the ORB first.
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
-          return 1;
+      if (parse_args (argc, argv, options) != 0)
+      {
+        return 1;
+      }
+
       // Obtain the RootPOA.
       CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
-      ACE_OS::strcpy (str, "PortableServer::POA::_narrow");
+      operation = "PortableServer::POA::_narrow";
 
       // Get the POA_var object from Object_var.
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
-      ACE_OS::strcpy (str, "PortableServer::POA::the_POAManager");
+      operation = "PortableServer::POA::the_POAManager";
       // Get the POAManager of the RootPOA.
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
@@ -114,22 +119,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::PolicyList policies (2);
       policies.length (2);
 
-      ACE_OS::strcpy (str,"PortableServer::POA::create_lifespan_policy");
+      operation = "PortableServer::POA::create_lifespan_policy";
       // Lifespan policy
       policies[0] =
         root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
-      ACE_OS::strcpy (str, "PortableServer::POA::create_implicit_activation_policy");
+      operation = "PortableServer::POA::create_implicit_activation_policy";
       // Implicit activation policy
       policies[1] =
         root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
-      ACE_OS::strcpy (str, "PortableServer::POA::create_POA");
+      operation = "PortableServer::POA::create_POA";
       // Create the firstPOA under the RootPOA.
-      ACE_CString name = "firstPOA";
-      PortableServer::POA_var const first_poa = root_poa->create_POA (name.c_str (), poa_manager.in (), policies);
-
-      ACE_OS::strcpy (str,"PortableServer::POA::create_POA");
+      PortableServer::POA_var const first_poa = root_poa->create_POA ("firstPOA", poa_manager.in (), policies);
 
       // Creation of POAs is over. Destroy the Policy objects.
       for (CORBA::ULong i = 0;
@@ -161,54 +163,50 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Tie_i c_tie_i (32);
       POA_Outer::Inner::C_tie <Tie_i> c_tie_impl (c_tie_i, first_poa.in ());
 
-      ACE_OS::strcpy (str, "POA_A::_this");
+      operation = "POA_A::_this";
       // Get Object Reference for the a_impl object.
       A_var const a = a_impl._this ();
 
-      ACE_OS::strcpy (str, "POA_Outer::B::_this");
+      operation = "POA_Outer::B::_this";
       // Get Object Reference for the b_impl object.
       Outer::B_var const b = b_impl._this ();
 
-      ACE_OS::strcpy (str, "POA_Outer::Inner::C::_this");
+      operation = "POA_Outer::Inner::C::_this";
       // Get Object Reference for the c_impl object.
       Outer::Inner::C_var const c = c_impl._this ();
 
-      ACE_OS::strcpy (str, "POA_A::_this");
+      operation = "POA_A::_this";
       // Get Object Reference for the a_tie_impl object.
       A_var const a_tie = a_tie_impl._this ();
 
-      ACE_OS::strcpy (str, "POA_Outer::B::_this");
+      operation = "POA_Outer::B::_this";
       // Get Object Reference for the a_tie_impl object.
       Outer::B_var const b_tie = b_tie_impl._this ();
 
-      ACE_OS::strcpy (str, "POA_Outer::C::_this");
+      operation = "POA_Outer::C::_this";
       // Get Object Reference for the c_tie_impl object.
       Outer::Inner::C_var const c_tie = c_tie_impl._this ();
 
-      ACE_OS::strcpy (str, "CORBA::ORB::object_to_string");
+      operation = "CORBA::ORB::object_to_string";
       // Stringyfy all the object references and print them out.
       CORBA::String_var const first_ior = orb->object_to_string (a.in ());
 
-      // Stringyfy all the object references and print them out.
       CORBA::String_var const second_ior = orb->object_to_string (b.in ());
 
       CORBA::String_var const third_ior = orb->object_to_string (c.in ());
 
-      // Stringyfy all the object references and print them out.
       CORBA::String_var const forth_ior = orb->object_to_string (a_tie.in ());
 
-      // Stringyfy all the object references and print them out.
       CORBA::String_var const fifth_ior = orb->object_to_string (b_tie.in ());
 
-      // Stringyfy all the object references and print them out.
       CORBA::String_var const sixth_ior = orb->object_to_string (c_tie.in ());
 
-      if (write_ior (ior_1, first_ior.in ()) != 0 ||
-          write_ior (ior_2, second_ior.in ()) != 0 ||
-          write_ior (ior_3, third_ior.in ()) != 0 ||
-          write_ior (ior_4, forth_ior.in ()) != 0 ||
-          write_ior (ior_5, fifth_ior.in ()) != 0 ||
-          write_ior (ior_6, sixth_ior.in ()) != 0)
+      std::array<char const *, 6> const iors {{
+        first_ior.in (), second_ior.in (), third_ior.in (),
+        forth_ior.in (), fifth_ior.in (), sixth_ior.in ()
+      }};
+      for (CORBA::ULong i {}; i < iors.size (); ++i)
+        if (write_ior (options.ior_files[i], iors[i]) != 0)
         {
           root_poa->destroy (true, true);
           orb->destroy ();
@@ -227,7 +225,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception (str);
+      ex._tao_print_exception (operation);
       return -1;
     }
 

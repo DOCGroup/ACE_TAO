@@ -203,7 +203,7 @@ ACE_OS::wcsncat_emulation (ACE_WCHAR_T *destination,
 
   return destination;
 }
-#endif /* !ACE_HAS_WCHAR || ACE_LACKS_WCSCAT */
+#endif /* !ACE_HAS_WCHAR || ACE_LACKS_WCSNCAT */
 
 #if !defined (ACE_HAS_WCHAR) || defined (ACE_LACKS_WCSNCMP)
 int

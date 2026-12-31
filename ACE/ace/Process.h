@@ -377,7 +377,6 @@ protected:
   /// environment.
   bool inherit_environment_;
 
-  /// Default 0.
   u_long creation_flags_ {};
 
   /// Avoid zombies for spawned processes.

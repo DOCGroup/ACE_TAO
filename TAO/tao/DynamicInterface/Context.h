@@ -70,7 +70,6 @@ namespace CORBA
     Context (Context &&) = delete;
     Context &operator= (Context &&) = delete;
 
-    // = Pseudo-object methods
     static Context *_duplicate (Context*);
     static Context *_nil ();
 

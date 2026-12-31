@@ -106,10 +106,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Create UIPMC reference.
       CORBA::Object_var const obj = orb->string_to_object (uipmc_url);
 
-      // Create id.
       PortableServer::ObjectId_var const id = root_goa->create_id_for_reference (obj.in ());
 
-      // Activate UIPMC Object.
       UIPMC_Object_Impl *uipmc_impl {};
       ACE_NEW_RETURN (uipmc_impl,
                       UIPMC_Object_Impl (orb.in (), threads),

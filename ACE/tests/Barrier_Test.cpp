@@ -25,7 +25,6 @@ struct Tester_Args
 
   /// Number of iterations to run.
   int n_iterations_;
-  // Number of iterations to run.
 };
 
 // Iterate <n_iterations> time printing off a message and "waiting"

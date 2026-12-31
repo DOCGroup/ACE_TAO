@@ -17,10 +17,6 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-//#ifdef _DEBUG
-//#define SCHEDULER_LOGGING 1
-//#endif
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 //////////////////////////////////////////////
@@ -1543,8 +1539,8 @@ create_i (char const *entry_point,
   maintain_scheduling_array (entry_ptr_array_, entry_ptr_array_size_, handle);
 
 
-  // Store the new entry in the scheduling entry pointer array.
-  entry_ptr_array_[handle - 1] = new_sched_entry;
+      // Store the new entry in the scheduling pointer array.
+      entry_ptr_array_[handle - 1] = new_sched_entry;
 
   // Release the unique pointers, so their destruction does not
   // remove the new rt_info that is now in the map and tree,

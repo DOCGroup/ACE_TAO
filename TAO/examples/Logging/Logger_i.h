@@ -28,7 +28,7 @@ public:
   Logger_i& operator= (Logger_i const&) = delete;
   Logger_i& operator= (Logger_i&&) = delete;
 
-  /// Writes the <log_rec> to the standard output.
+  /// Writes the @a log_rec to the standard output.
   void log (Logger::Log_Record const &log_rec) override;
 
   /// Writes the @a log_rec to the standard output with the given

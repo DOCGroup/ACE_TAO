@@ -80,8 +80,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                  "CORBA::is_nil(Hello_ptr) returned false!"
                                  "CORBA::is_nil(Object_var) returned true!"),
                                 1);
-         }
-      }
+            }
+        }
       else
       {
          CORBA::Object_ptr obj = helloRef.in();

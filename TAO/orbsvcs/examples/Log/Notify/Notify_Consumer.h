@@ -33,27 +33,21 @@ public:
   Consumer &operator= (Consumer const &) = delete;
   Consumer &operator= (Consumer &&) = delete;
 
+  /// Run the test.
   int run (int argc, ACE_TCHAR *argv[]);
-  // Run the test
 
 protected:
   /// The proxy supplier ID.
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
-  // The proxy_supplier id.
 
-  // = Methods
-
-  // = NotifyPublish method
   void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
 
-  // = StructuredPushSupplier methods
   void push (CORBA::Any const &event) override;
   void disconnect_push_consumer () override;
 
 private:
   /// Number of events received.
   CORBA::ULong event_count_ {};
-  // Keep track of the number of events received.
 
   /// The ORB used by this consumer.
   CORBA::ORB_var orb_;

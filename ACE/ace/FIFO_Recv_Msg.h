@@ -44,14 +44,14 @@ public:
                      int flags = O_CREAT | O_RDONLY,
                      mode_t perms = ACE_DEFAULT_FILE_PERMS,
                      int persistent = 1,
-                     LPSECURITY_ATTRIBUTES sa = 0);
+                     LPSECURITY_ATTRIBUTES sa = {});
 
   /// Open up a record-oriented named pipe for reading.
   int open (ACE_TCHAR const *rendezvous,
             int flags = O_CREAT | O_RDONLY,
             mode_t perms = ACE_DEFAULT_FILE_PERMS,
             int persistent = 1,
-            LPSECURITY_ATTRIBUTES sa = 0);
+            LPSECURITY_ATTRIBUTES sa = {});
 
   /// Receive a message based on attributes in an ACE_Str_Buf.
   /**

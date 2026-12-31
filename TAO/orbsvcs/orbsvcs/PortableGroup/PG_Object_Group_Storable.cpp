@@ -1,4 +1,5 @@
 #include "orbsvcs/PortableGroup/PG_Object_Group_Storable.h"
+#include <cstdio>
 #include <string>
 #include "orbsvcs/Log_Macros.h"
 
@@ -447,7 +448,7 @@ TAO::PG_Object_Group_Storable::create_stream (char const *mode)
 {
   char file_name[BUFSIZ];
   int const id = static_cast<int> (this->get_object_group_id ());
-  ACE_OS::sprintf (file_name, "ObjectGroup_%d", id);
+  std::sprintf (file_name, "ObjectGroup_%d", id);
   return this->storable_factory_.create_stream (file_name, mode);
 }
 

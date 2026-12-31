@@ -843,7 +843,6 @@ _cxx_export (CORBA::Object_ptr reference,
   // to their types and strength.
   this->validate_properties (type, type_struct.ptr (), properties);
 
-  // CORBA::ULong plength = properties.length ();
   ACE_NEW_THROW_EX (offer, CosTrading::Offer, CORBA::NO_MEMORY ());
 
   // No copying, no memory leaks. Violates the "in" parameter semantics

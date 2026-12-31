@@ -189,10 +189,10 @@ void
 ClientApp::usage_statement () const
 {
   ACE_ERROR((LM_ERROR,
-             ACE_TEXT ("Usage:  %s [options]\n\n")
-             ACE_TEXT ("OPTIONS:\n\n")
-             ACE_TEXT ("\t[-i <ior>]\n")
-             ACE_TEXT ("\t[-?]\n\n"),
+             ACE_TEXT("Usage:  %s [options]\n\n")
+             ACE_TEXT("OPTIONS:\n\n")
+             ACE_TEXT("\t[-i <ior>]\n")
+             ACE_TEXT("\t[-?]\n\n"),
              this->exe_name_.c_str()));
 }
 

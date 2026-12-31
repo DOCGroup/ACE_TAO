@@ -65,8 +65,8 @@ public:
   static int init_svcs ();
 
   // = The Service_Object entry points
-  virtual int init (int argc, ACE_TCHAR* argv[]) override;
-  virtual int fini () override;
+  int init (int argc, ACE_TCHAR* argv[]) override;
+  int fini () override;
 
   virtual int queue_full_action (TAO_EC_Dispatching_Task *task,
                                  TAO_EC_ProxyPushSupplier *proxy,
@@ -89,9 +89,9 @@ public:
   TAO_EC_Queue& operator= (TAO_EC_Queue&&) = delete;
 
 protected:
-  // = Override the default definition in the Message_Queue, to count
-  // the number of messages (and not their size).
-  virtual bool is_full_i () override;
+  /// Override the default definition in the Message_Queue, to count
+  /// the number of messages (and not their size).
+  bool is_full_i () override;
 };
 
 /**
@@ -116,7 +116,7 @@ public:
 #endif
 
   /// Process the events in the queue.
-  virtual int svc () override;
+  int svc () override;
 
   virtual void push (TAO_EC_ProxyPushSupplier *proxy,
                      RtecEventComm::PushConsumer_ptr consumer,
@@ -163,7 +163,7 @@ public:
   TAO_EC_Shutdown_Task_Command& operator= (TAO_EC_Shutdown_Task_Command&&) = delete;
 
   /// Command callback
-  virtual int execute () override;
+  int execute () override;
 };
 
 class TAO_RTEvent_Serv_Export TAO_EC_Push_Command : public TAO_EC_Dispatch_Command
@@ -174,14 +174,14 @@ public:
                        RtecEventComm::EventSet& event,
                        ACE_Data_Block* data_block,
                        ACE_Allocator *mb_allocator);
-  virtual ~TAO_EC_Push_Command () override;
+  ~TAO_EC_Push_Command () override;
   TAO_EC_Push_Command (TAO_EC_Push_Command const&) = delete;
   TAO_EC_Push_Command (TAO_EC_Push_Command&&) = delete;
   TAO_EC_Push_Command& operator= (TAO_EC_Push_Command const&) = delete;
   TAO_EC_Push_Command& operator= (TAO_EC_Push_Command&&) = delete;
 
   /// Command callback
-  virtual int execute () override;
+  int execute () override;
 
 private:
   /// The proxy

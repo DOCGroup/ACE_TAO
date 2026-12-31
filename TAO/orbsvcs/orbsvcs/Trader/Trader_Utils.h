@@ -229,29 +229,27 @@ public:
 
   static char const *POLICY_NAMES[];
 
+  /// The "policies" parameter allows the importer to specify how the
+  /// search should be performed as opposed to what sort of services
+  /// should be found in the course of the search. This can be viewed
+  /// as parameterizing the algorithms within the trader
+  /// implementation. The "policies" are a sequence of name-value
+  /// pairs. The names available to an importer depend on the
+  /// implementation of the trader. However, some names are
+  /// standardized where they effect the interpretation of other
+  /// parameters or where they may impact linking and federation of
+  /// traders. If a policy name in this parameter does not obey the
+  /// syntactic rules for legal PolicyName's, then an IllegalPolicyName
+  /// exception is raised. If the type of the value associated with a
+  /// policy differs from that specified in this specification, then a
+  /// PolicyTypeMismatch exception is raised. If subsequent
+  /// processing of a PolicyValue yields any errors (e.g., the
+  /// starting_trader policy value is malformed), then an
+  /// InvalidPolicyValue exception is raised. If the same policy name
+  /// is included two or more times in this parameter, then the
+  /// DuplicatePolicyName exception is raised.
   TAO_Policies (TAO_Trader_Base& trader,
                 CosTrading::PolicySeq const& policies);
-  // BEGIN SPEC
-  // The "policies" parameter allows the importer to specify how the
-  // search should be performed as opposed to what sort of services
-  // should be found in the course of the search. This can be viewed
-  // as parameterizing the algorithms within the trader
-  // implementation. The "policies" are a sequence of name-value
-  // pairs. The names available to an importer depend on the
-  // implementation of the trader. However, some names are
-  // standardized where they effect the interpretation of other
-  // parameters or where they may impact linking and federation of
-  // traders. If a policy name in this parameter does not obey the
-  // syntactic rules for legal PolicyName's, then an IllegalPolicyName
-  // exception is raised. If the type of the value associated with a
-  // policy differs from that specified in this specification, then a
-  // PolicyTypeMismatch exception is raised. If subsequent
-  // processing of a PolicyValue yields any errors (e.g., the
-  // starting_trader policy value is malformed), then an
-  // InvalidPolicyValue exception is raised. If the same policy name
-  // is included two or more times in this parameter, then the
-  // DuplicatePolicyName exception is raised.
-  // END SPEC
   ~TAO_Policies ();
 
   /// The "search_card" policy indicates to the trader the maximum
@@ -317,15 +315,6 @@ public:
 
   CORBA::Boolean exact_type_match () const;
 
-  // BEGIN SPEC
-  // The "exact_type_match" policy indicates to the trader whether the
-  // importer's service type must exactly match an offer's service
-  // type; if not (and by default), then any offer of a type
-  // conformant to the importer's service type is considered.
-  // END SPEC
-
-  // = Federated trader policies (not implemented yet)
-
   /**
    * BEGIN SPEC
    * The "starting_trader" policy facilitates the distribution of the
@@ -345,15 +334,12 @@ public:
    */
   CosTrading::TraderName const* starting_trader () const;
 
+  /// The "link_follow_rule" policy indicates how the client wishes
+  /// links to be followed in the resolution of its query. See the
+  /// discussion in "Link Follow Behavior" on page 16-16 for details.
+
   /// Determine the link follow policy for this query overall.
   CosTrading::FollowOption link_follow_rule () const;
-
-  // BEGIN SPEC
-  //The "link_follow_rule" policy indicates how the client wishes
-  //links to be followed in the resolution of its query. See the
-  //discussion in "Link Follow Behavior" on page 16-16 for details.
-  // END SPEC
-
 
   /**
    * Determine the link follow policy for a given @c link_name.
@@ -658,7 +644,6 @@ class TAO_Property_Filter
 public:
   using SPECIFIED_PROPS = CosTrading::Lookup::SpecifiedProps;
 
-  /// An accomplice to g++'s insane lust for copy constructors.
   TAO_Property_Filter () : policy_ (CosTrading::Lookup::all) {}
 
   /// Verify that the specified properties are correct.

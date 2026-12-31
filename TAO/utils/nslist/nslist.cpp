@@ -9,6 +9,7 @@
  */
 
 #include "ace/SString.h"
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include "orbsvcs/CosNamingC.h"
@@ -134,7 +135,7 @@ namespace
     else
       {
         char buffer[32]= {'\0'};
-        ACE_OS::sprintf(buffer, "%08x (%u)", tag, tag);
+        std::sprintf (buffer, "%08x (%u)", tag, tag);
         (tag_string = "Unknown tag: ") += buffer;
       }
   }

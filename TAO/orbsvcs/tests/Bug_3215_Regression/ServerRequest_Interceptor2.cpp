@@ -45,12 +45,11 @@ TAO249_ServerRequest_Interceptor2::receive_request (PortableInterceptor::ServerR
 
   if (std::strcmp (op.in (), "throw_location_forward"))
   {
-    // bail if not the op we are interested in -
-    // avoid excess spurious error clutter when client calls ::shutdown
     return;
   }
 
   IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
+
 
   TAO_InputCDR cdr (reinterpret_cast <char const*>
                                      (sc->context_data.get_buffer ()
@@ -81,8 +80,6 @@ TAO249_ServerRequest_Interceptor2::receive_request (PortableInterceptor::ServerR
           ACE_DEBUG ((LM_ERROR, "Test Failed - REGRESSION !!! Client ORB is still retrying LOCATION_FORWARDs / TRANSIENTS after the expiration time on invocation # %d !!\n", invocation_count + 1));
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Expiration time  : %Q\n"), ftrsc.expiration_time));
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Time now         : %Q\n"), now));
-
-          // Let the request 'succeed' rather than throwing a forward exception.
           return;
         }
       else

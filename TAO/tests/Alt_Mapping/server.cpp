@@ -110,9 +110,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_output_file (
           ACE_OS::fopen (ior_output_filename, "w"), &ACE_OS::fclose);
 
-        if (!ior_output_file)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
+          if (!ior_output_file)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
                                  "Unable to open %s for writing: %p\n",
                                  ior_output_filename),
                                 -1);

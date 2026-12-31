@@ -16,7 +16,7 @@ public:
   /// Perform the actual initialization.
   Event_Transceiver (int argc, ACE_TCHAR *argv[]);
 
-  // No-op constructor (required by the <ACE_Connector>).
+  /// No-op constructor required by ACE_Connector.
   Event_Transceiver () = default;
   Event_Transceiver (Event_Transceiver const &) = delete;
   Event_Transceiver (Event_Transceiver &&) = delete;

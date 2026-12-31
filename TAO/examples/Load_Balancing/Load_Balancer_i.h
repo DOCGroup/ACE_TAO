@@ -111,7 +111,7 @@ private:
   Load_Balancer::Group_List * list_groups (bool random);
 
   /// Typedef for ease of use: hash map associating group ids to
-  /// <Object_Group> references.
+  /// @c Object_Group references.
   using HASH_MAP = ACE_Hash_Map_Manager<std::string, Load_Balancer::Object_Group_var, ACE_Null_Mutex>;
 
   /// Map containing all random @c Object_Group instances created by this factory.

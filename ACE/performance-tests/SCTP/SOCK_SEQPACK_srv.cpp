@@ -48,7 +48,7 @@ struct Stream_Deleter
 
 using Stream_Ptr = std::unique_ptr<ACE_SOCK_SEQPACK_Association, Stream_Deleter>;
 
-// Own the connection until setup fails or the worker finishes.
+// structure to bundle arguments for thread functions
 struct ArgStruct
 {
   ArgStruct &operator= (ArgStruct const &) = delete;

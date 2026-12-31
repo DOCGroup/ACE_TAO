@@ -31,7 +31,7 @@ public:
   Scheduler_Generic ();
   ~Scheduler_Generic () override;
 
-  // = Initialize the scheduler.
+  /// Initialize the scheduler.
   void init (int minimum_priority,
              int maximum_priority,
              char const *runtime_filename = nullptr,

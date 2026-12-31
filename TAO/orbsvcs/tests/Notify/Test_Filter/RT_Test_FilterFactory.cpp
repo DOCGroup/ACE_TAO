@@ -12,7 +12,7 @@ TAO_Notify_Tests_RT_Test_FilterFactory::~TAO_Notify_Tests_RT_Test_FilterFactory 
 CosNotifyFilter::FilterFactory_ptr
 TAO_Notify_Tests_RT_Test_FilterFactory::create (PortableServer::POA_ptr filter_poa)
 {
-  this->filter_poa_ = PortableServer::POA::_duplicate(filter_poa); // save the filter poa.
+  this->filter_poa_ = PortableServer::POA::_duplicate (filter_poa);
 
   PortableServer::ObjectId_var id = filter_poa->activate_object (this);
 

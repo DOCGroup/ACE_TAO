@@ -26,4 +26,4 @@ private:
 };
 
 #include /**/ "ace/post.h"
-#endif /* HELLO_H */
+#endif /* TAO_ORBSVCS_TESTS_BUG_3673_REGRESSION_NS_SHUTDOWN_H */

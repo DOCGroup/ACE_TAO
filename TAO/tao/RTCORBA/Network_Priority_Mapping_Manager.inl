@@ -144,7 +144,8 @@ TAO_Network_Priority_Mapping_Manager_out::TAO_Network_Priority_Mapping_Manager_o
 }
 
 ACE_INLINE
-TAO_Network_Priority_Mapping_Manager_out::TAO_Network_Priority_Mapping_Manager_out (TAO_Network_Priority_Mapping_Manager_var &p) // constructor from _var
+TAO_Network_Priority_Mapping_Manager_out::TAO_Network_Priority_Mapping_Manager_out (
+  TAO_Network_Priority_Mapping_Manager_var &p)
   : ptr_ (p.out ())
 {
   CORBA::release (this->ptr_);

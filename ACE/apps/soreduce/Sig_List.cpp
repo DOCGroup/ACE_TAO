@@ -155,8 +155,8 @@ Sig_List::hasmore () const
   return index_ < size_;
 }
 
-int
-Sig_List::size() const
+size_t
+Sig_List::size () const
 {
   return size_;
 }

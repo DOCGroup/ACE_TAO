@@ -54,7 +54,6 @@ TestTask::parse_args (int argc, ACE_TCHAR **argv)
         ior_output_file = get_opts.opt_arg ();
         break;
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -129,7 +128,7 @@ int TestTask::svc ()
       ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
     }
 
-    ACE_DEBUG ((LM_INFO, ACE_TEXT ("Wrote IOR file\n")));
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("Wrote IOR file\n")));
 
     // Normally we run the orb and the orb is shutdown by
     // calling TestTask::end().

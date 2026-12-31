@@ -140,7 +140,7 @@ protected:
   /// The proxy_supplier id.
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
-  /// callback <done>
+  /// Callback for @c done().
   Subscribe *subscribe_ {};
 
   // = Methods
@@ -150,7 +150,6 @@ protected:
     void offer_change (CosNotification::EventTypeSeq const &added,
                        CosNotification::EventTypeSeq const &removed) override;
 
-  // = StructuredPushSupplier methods
   void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
   void disconnect_structured_push_consumer () override;
@@ -193,7 +192,6 @@ protected:
   void subscription_change (CosNotification::EventTypeSeq const &added,
                             CosNotification::EventTypeSeq const &removed) override;
 
-  // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;
 };
 

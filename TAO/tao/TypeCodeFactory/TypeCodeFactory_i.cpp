@@ -150,13 +150,6 @@ TAO_TypeCodeFactory_i::create_union_tc (
   CORBA::Octet value = ACE_OCTET_MAX;
   ACE_Hash_Map_Manager<ACE_CString, int, ACE_Null_Mutex> map;
 
-  // No getting around iterating over the members twice. We have
-  // to do it once *before* the overall length is written to the
-  // CDR stream, to know by how much, if any, the number of members
-  // differs from the number of labels.
-  //
-  // @@ Now that the TypeCode implementation has been rewritten, do we
-  // still need to iterate over the members twice?
   for (CORBA::ULong i {}; i < len; ++i)
     {
       CORBA::UnionMember const & member = members[i];

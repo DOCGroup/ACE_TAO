@@ -47,8 +47,6 @@ ServerRequest_Interceptor2::receive_request (
 
   if (std::strcmp (op.in (), "has_ft_request_service_context"))
   {
-    // bail if not the op we are interested in -
-    // avoid excess spurious error clutter when client calls ::shutdown; ::ping etc..
     return;
   }
 

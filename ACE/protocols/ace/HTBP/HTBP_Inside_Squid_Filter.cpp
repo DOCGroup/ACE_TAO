@@ -1,5 +1,6 @@
 // ACE_HTBP_Filter.cpp
 #include "ace/Log_Msg.h"
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include "ace/OS_NS_stdio.h"
@@ -82,7 +83,7 @@ ACE::HTBP::Inside_Squid_Filter::make_request_header (ACE::HTBP::Channel *ch,
                         -1);
     }
 
-  ACE_OS::sprintf (buffer, format,
+  std::sprintf (buffer, format,
                    cmd,remote_host,remote_port,
                    local_htid, session->session_id().id_,
                    ch->request_count());

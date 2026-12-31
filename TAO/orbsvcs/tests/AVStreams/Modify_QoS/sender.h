@@ -14,6 +14,8 @@ class Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
   public:
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint const &) = delete;
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
+  /// Create the application callback and return its handle to
+  /// AVStreams for further application callbacks.
   int get_callback (char const *flowname, TAO_AV_Callback *&callback) override;
 
   /// Set protocol object corresponding to the transport protocol
@@ -60,7 +62,6 @@ public:
 
   /// Set the protocol object corresponding to the transport protocol chosen.
   void protocol_object (TAO_AV_Protocol_Object *protocol_object);
-  /// Set the protocol object corresponding to the transport protocol chosen.
 
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);

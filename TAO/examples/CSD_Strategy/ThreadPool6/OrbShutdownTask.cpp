@@ -40,11 +40,11 @@ OrbShutdownTask::svc ()
       this->orb_->shutdown (false);
     }
   catch (...)
-  {
-    ACE_ERROR ((LM_ERROR,
-      ACE_TEXT ("(%P|%t) Exception raised by ORB::shutdown() call ")
-      ACE_TEXT ("in OrbShutdownTask::svc().\n")));
-  }
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) Exception raised by ORB::shutdown() call ")
+                  ACE_TEXT ("in OrbShutdownTask::svc().\n")));
+    }
 
   return 0;
 }

@@ -69,7 +69,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
                           -1);
       }
 
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -197,16 +196,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return result;
       }
 
-      // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;
-
-      // Create task.
       Task task (thread_manager, orb.in (), options);
 
-      // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
-      // Activate task.
       result = task.activate (flags);
 
       if (result == -1)
@@ -225,9 +219,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_ASSERT (0);
         }
 
-      // Wait for task to exit.
-      result =
-        thread_manager.wait ();
+      result = thread_manager.wait ();
       ACE_ASSERT (result != -1);
 
       if (decreased == false)

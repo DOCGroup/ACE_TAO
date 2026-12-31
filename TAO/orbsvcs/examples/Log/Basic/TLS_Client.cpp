@@ -117,8 +117,7 @@ TLS_Client::run_tests ()
               "id = %Q, time= %Q\n",
               rec_list[j].id, rec_list[j].time));
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Deleting records...\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Deleting records...\n")));
 
   retval = basic_log->delete_records (QUERY_LANG, QUERY_2);
 

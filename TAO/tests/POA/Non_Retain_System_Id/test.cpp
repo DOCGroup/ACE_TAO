@@ -22,7 +22,7 @@ public:
   ID_Check_i (ID_Check_i &&) = delete;
   ID_Check_i &operator= (ID_Check_i &&) = delete;
 
-  void set_id (int index, PortableServer::ObjectId_var oid);
+  void set_id (size_t index, PortableServer::ObjectId_var oid);
 
   CORBA::Boolean check_servant_id (CORBA::Short index) override;
 
@@ -52,7 +52,7 @@ ID_Check_i::~ID_Check_i ()
 }
 
 void
-ID_Check_i::set_id (int index, PortableServer::ObjectId_var oid)
+ID_Check_i::set_id (size_t index, PortableServer::ObjectId_var oid)
 {
   this->oids_[index] = oid;
 }

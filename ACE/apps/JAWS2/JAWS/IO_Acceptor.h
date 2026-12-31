@@ -68,25 +68,24 @@ class JAWS_Export JAWS_IO_Synch_Acceptor : public JAWS_IO_Acceptor
 public:
   JAWS_IO_Synch_Acceptor &operator= (JAWS_IO_Synch_Acceptor const &) = delete;
   JAWS_IO_Synch_Acceptor &operator= (JAWS_IO_Synch_Acceptor &&) = delete;
+
+  /// Open a passive mode socket.
   int open (ACE_INET_Addr const &local_sap, int backlog = 20) override;
-  // Initiate a passive mode socket.
 
+  /// Adopt a listener socket.
   int open (ACE_HANDLE const &socket) override;
-  // Initiate a passive mode socket.
 
-  virtual int accept (ACE_SOCK_Stream &new_stream,
-                      ACE_Addr *remote_addr = nullptr,
-                      ACE_Time_Value *timeout = nullptr,
-                      int restart = 1,
-                      int reset_new_handle = 0) const;
-  // Accept the connection
+  int accept (ACE_SOCK_Stream &new_stream,
+              ACE_Addr *remote_addr = nullptr,
+              ACE_Time_Value *timeout = nullptr,
+              int restart = 1,
+              int reset_new_handle = 0) const override;
 
   /// Return the listener's handle.
   ACE_HANDLE get_handle () override;
-  // Get the listener's handle
 
 private:
-  virtual int accept (size_t bytes_to_read = 0, void const *act = nullptr);
+  int accept (size_t bytes_to_read = 0, void const *act = nullptr) override;
 
 private:
   JAWS_IO_SOCK_Acceptor acceptor_;
@@ -108,22 +107,21 @@ public:
   /// Adopt a listener socket.
   int open (ACE_HANDLE const &socket) override;
 
-  virtual int accept (size_t bytes_to_read = 0, void const *act = nullptr);
-  // This initiates a new asynchronous accept through the AcceptEx call.
+  /// Initiate an asynchronous accept through AcceptEx.
+  int accept (size_t bytes_to_read = 0, void const *act = nullptr) override;
 
   /// Return the listener's handle.
   ACE_HANDLE get_handle () override;
-  // Get the listener's handle
 
   /// Close the acceptor.
   void close () override;
 
 private:
-  virtual int accept (ACE_SOCK_Stream &new_stream,
-                      ACE_Addr *remote_addr = nullptr,
-                      ACE_Time_Value *timeout = nullptr,
-                      int restart = 1,
-                      int reset_new_handle = 0) const;
+  int accept (ACE_SOCK_Stream &new_stream,
+              ACE_Addr *remote_addr = nullptr,
+              ACE_Time_Value *timeout = nullptr,
+              int restart = 1,
+              int reset_new_handle = 0) const override;
 
 private:
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)

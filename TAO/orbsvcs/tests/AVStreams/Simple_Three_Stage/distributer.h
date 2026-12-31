@@ -54,7 +54,7 @@ class Distributer_Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 public:
   Distributer_Receiver_StreamEndPoint &operator= (Distributer_Receiver_StreamEndPoint const &) = delete;
   Distributer_Receiver_StreamEndPoint &operator= (Distributer_Receiver_StreamEndPoint &&) = delete;
-  // Create a receiver application callback.
+  /// Return the receiver's application callback.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -131,7 +131,7 @@ public:
   int sender_protocol_object  (TAO_AV_Protocol_Object *object);
   TAO_AV_Protocol_Object *sender_protocol_object ();
 
-  // Flag to know when we are done.
+  /// Get or set whether the stream has finished.
   bool done () const;
   void done (bool);
 

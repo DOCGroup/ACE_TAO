@@ -278,37 +278,36 @@ Cubit_Client::parse_args ()
                                  "Invalid number of iterations entered: <%s>\n",
                                  get_opts.opt_arg ()),
                                 -1);
-          }
+            }
         else
           {
             this->loop_count_ = (u_int) result;
           }
-        break;
-      case 'f': // read the IOR from the file.
-        result = this->read_ior (get_opts.opt_arg ());
-        if (result < 0)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
+          break;
+        case 'f': // read the IOR from the file.
+          result = this->read_ior (get_opts.opt_arg ());
+          if (result < 0)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
                                  "Unable to read ior from <%s> : %p\n",
                                  get_opts.opt_arg (),
                                  ""),
                                 -1);
-          }
-        break;
-      case 'k': // read the cubit IOR from the command-line.
-        this->cubit_factory_key_ =
-          ACE_OS::strdup (get_opts.opt_arg ());
-        break;
-      case 'x':
-        ACE_DEBUG ((LM_DEBUG, "We will shutdown the server\n"));
-        this->shutdown_ = 1;
-        break;
-      case 'q':
-        this->quiet_ = 1;
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
+            }
+          break;
+        case 'k': // read the cubit IOR from the command-line.
+          this->cubit_factory_key_ = ACE_OS::strdup (get_opts.opt_arg ());
+          break;
+        case 'x':
+          ACE_DEBUG ((LM_DEBUG, "We will shutdown the server\n"));
+          this->shutdown_ = 1;
+          break;
+        case 'q':
+          this->quiet_ = 1;
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
                              "usage:  %s"
                              " [-b bytes-in-sequence]"
                              " [-d]"

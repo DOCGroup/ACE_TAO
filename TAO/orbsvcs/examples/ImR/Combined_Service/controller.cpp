@@ -49,20 +49,24 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("Controller: Connecting to combined service...\n")));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Controller: Connecting to combined service...\n")));
 
     Object_var obj = orb->resolve_initial_references ("ServiceConfig");
     ServiceConfigurator_var sc = ServiceConfigurator::_narrow (obj.in ());
     ACE_ASSERT (!is_nil (sc.in ()));
 
-    if (directive.length() > 0) {
-      ACE_DEBUG((LM_DEBUG, ACE_TEXT ("Controller: sending directive <%s>...\n"), directive.c_str()));
-      sc->process_directive (ACE_TEXT_ALWAYS_CHAR (directive.c_str ()));
-    } else {
-      ACE_DEBUG((LM_DEBUG, ACE_TEXT ("Controller: reloading config file...\n")));
-      sc->reconfigure ();
-    }
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("Controller: done.\n")));
+    if (directive.length () > 0)
+      {
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Controller: sending directive <%s>...\n"),
+                    directive.c_str ()));
+        sc->process_directive (ACE_TEXT_ALWAYS_CHAR (directive.c_str ()));
+      }
+    else
+      {
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Controller: reloading config file...\n")));
+        sc->reconfigure ();
+      }
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Controller: done.\n")));
 
     return 0;
   } catch (CORBA::Exception const &e) {

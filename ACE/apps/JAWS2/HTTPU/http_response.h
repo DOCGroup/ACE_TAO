@@ -26,7 +26,6 @@ public:
 
   /// Return the parsed response line.
   Parse_HTTP_Response *response_line ();
-  // Returns the parsed response line.
 
   void dump ();
 

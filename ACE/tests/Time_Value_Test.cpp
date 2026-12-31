@@ -218,23 +218,15 @@ run_main (int, ACE_TCHAR *[])
   ACE_TEST_ASSERT (ACE_Time_Value::max_time.usec () != -1);
 
   // Test performance of normalize()
-  ACE_Time_Value v1((std::numeric_limits<time_t>::max) (),
-                    (std::numeric_limits<suseconds_t>::max) ());
-  ACE_Time_Value v2((std::numeric_limits<time_t>::min) (),
-                   (std::numeric_limits<suseconds_t>::min) ());
-  ACE_Time_Value v3((std::numeric_limits<time_t>::max) (),
-                    (std::numeric_limits<suseconds_t>::min) ());
-  ACE_Time_Value v4((std::numeric_limits<time_t>::min) (),
-                    (std::numeric_limits<suseconds_t>::max) ());
+  ACE_Time_Value v1((std::numeric_limits<time_t>::max) (), (std::numeric_limits<suseconds_t>::max) ());
+  ACE_Time_Value v2((std::numeric_limits<time_t>::min) (), (std::numeric_limits<suseconds_t>::min) ());
+  ACE_Time_Value v3((std::numeric_limits<time_t>::max) (), (std::numeric_limits<suseconds_t>::min) ());
+  ACE_Time_Value v4((std::numeric_limits<time_t>::min) (), (std::numeric_limits<suseconds_t>::max) ());
 
-  v1.set((std::numeric_limits<time_t>::max) (),
-         (std::numeric_limits<suseconds_t>::max) ());
-  v2.set((std::numeric_limits<time_t>::min) (),
-         (std::numeric_limits<suseconds_t>::min) ());
-  v3.set((std::numeric_limits<time_t>::max) (),
-         (std::numeric_limits<suseconds_t>::min) ());
-  v4.set((std::numeric_limits<time_t>::min) (),
-         (std::numeric_limits<suseconds_t>::max) ());
+  v1.set((std::numeric_limits<time_t>::max) (), (std::numeric_limits<suseconds_t>::max) ());
+  v2.set((std::numeric_limits<time_t>::min) (), (std::numeric_limits<suseconds_t>::min) ());
+  v3.set((std::numeric_limits<time_t>::max) (), (std::numeric_limits<suseconds_t>::min) ());
+  v4.set((std::numeric_limits<time_t>::min) (), (std::numeric_limits<suseconds_t>::max) ());
 
   v1.set(DBL_MAX);
 

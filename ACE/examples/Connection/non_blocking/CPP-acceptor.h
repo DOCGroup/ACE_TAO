@@ -41,8 +41,6 @@ private:
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
 class IPC_Server : public ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>
 {
-  // = TITLE
-  //     This class illustrates how the <ACE_Oneshot_Acceptor> works.
 public:
   IPC_Server ();
   ~IPC_Server () override;
@@ -59,7 +57,6 @@ public:
 
   // = Dynamic linking hooks.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Initialize the network server.
 
   /// Closes down the server.
   int fini () override;

@@ -45,7 +45,7 @@ namespace ACE_OS
               ACE_HANDLE handle,
               ACE_OFF_T off = 0,
               ACE_HANDLE *file_mapping = nullptr,
-              LPSECURITY_ATTRIBUTES sa = 0,
+              LPSECURITY_ATTRIBUTES sa = {},
               ACE_TCHAR const *file_mapping_name = nullptr);
 
   ACE_NAMESPACE_INLINE_FUNCTION
@@ -67,7 +67,7 @@ namespace ACE_OS
   ACE_HANDLE shm_open (ACE_TCHAR const *filename,
                        int mode,
                        mode_t perms = 0,
-                       LPSECURITY_ATTRIBUTES sa = 0);
+                       LPSECURITY_ATTRIBUTES sa = {});
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int shm_unlink (ACE_TCHAR const *path);

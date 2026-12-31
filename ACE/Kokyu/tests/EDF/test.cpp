@@ -48,7 +48,7 @@ int MyCommand::execute ()
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("getprio failed")),
                         -1);
-  }
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t|prio=%d) | command %d executed\n"),

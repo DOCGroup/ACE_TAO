@@ -1,7 +1,6 @@
 #include "ace/Get_Opt.h"
 #include "TestC.h"
 
-// Name of file contains ior.
 struct Client_Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://ior")};

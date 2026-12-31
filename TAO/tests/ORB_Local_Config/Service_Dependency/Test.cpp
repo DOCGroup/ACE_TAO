@@ -17,6 +17,8 @@
 /// The various config files have the same effect of loading 5
 /// new service objects.
 
+/// Returns the service configuration filename for the current character
+/// encoding. The files all load the same five service objects.
 ACE_TCHAR const *
 file_Service_Config_Test ()
 {
@@ -280,8 +282,7 @@ testServiceDependency (int, ACE_TCHAR *[])
     // Start a block to limit the lifespan of a gestalt
     ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> const one (new ACE_Service_Gestalt_Test (10));
 
-    int const result = one->process_directive
-      (
+    int const result = one->process_directive (
       ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("TAO_Codeset",
                                                "TAO_Codeset",
                                                TAO_VERSION,

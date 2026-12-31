@@ -52,25 +52,21 @@ TAO::Utils::Server_Main<SERVANT>::run (int argc, ACE_TCHAR *argv[]) const
           TAOLIB_ERROR ((LM_INFO,
                                  "%T %C (%P|%t) Ready %C\n", this->name_.c_str (), servant.identity ()));
 
-          //////////////////////////////////
-          // Run the event loop for the ORB.
-          // Initial run to initialize the orb
-          ACE_Time_Value tv (1, 0);
-          orb->run (tv);
+                  ACE_Time_Value tv (1, 0);
+                  orb->run (tv);
 
-          // now run event loop
-          bool quit {};
-          while (result == 0 && !quit)
-          {
-            ACE_Time_Value work_tv (1, 0);
-            orb->perform_work (work_tv);
-            quit = servant.idle (result) != 0;
-          }
-          servant.fini ();
+                  bool quit {};
+                  while (result == 0 && !quit)
+                    {
+                      ACE_Time_Value work_tv (1, 0);
+                      orb->perform_work (work_tv);
+                      quit = servant.idle (result) != 0;
+                    }
+                  servant.fini ();
 
           orb->shutdown (true);
 
-          TAOLIB_ERROR ((LM_INFO,
+                  TAOLIB_ERROR ((LM_INFO,
                                  "%T %C (%P|%t) Terminated normally. %C\n",
                                  this->name_.c_str (),
                                  servant.identity ()));

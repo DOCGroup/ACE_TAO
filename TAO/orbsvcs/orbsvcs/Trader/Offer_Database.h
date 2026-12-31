@@ -85,6 +85,8 @@ public:
     LOCK_TYPE lock_;
   };
 
+  /// The database explicitly manages the lifetime of each map entry.
+  /// Entries are stored by pointer because they contain noncopyable locks.
   using Offer_Database = ACE_Hash_Map_Manager_Ex<CORBA::String_var,
                                                   Offer_Map_Entry*,
                                                   ACE_Hash<CORBA::String_var>,
@@ -142,7 +144,7 @@ public:
   /// Release all the locks acquired.
   ~TAO_Service_Offer_Iterator ();
 
-  /// Returns 1 if there are more offers, 0 otherwise.
+  /// Returns true if there are more offers, otherwise returns false.
   bool has_more_offers ();
 
   /// Get the id for the current offer.

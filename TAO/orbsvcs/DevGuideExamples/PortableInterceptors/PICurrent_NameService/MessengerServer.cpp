@@ -29,7 +29,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var mgr = poa->the_POAManager();
       mgr->activate();
 
-      // Create an object
       PortableServer::Servant_var<Messenger_i> const messenger_servant = new Messenger_i;
 
       // Find the Naming Service
@@ -41,7 +40,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      // Bind Messenger
       CosNaming::Name name {};
       name.length (1);
       name[0].id = CORBA::string_dup ("Messenger");

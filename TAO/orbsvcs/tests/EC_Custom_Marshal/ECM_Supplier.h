@@ -45,8 +45,6 @@ public:
 
   /// Return the proxy used to send events to the event channel.
   RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer_proxy ();
-  // We talk to the EC (as a supplier) using this proxy, no duplicates
-  // are done here...
 
 private:
   ECMS_Driver *driver_;
@@ -56,14 +54,8 @@ private:
   // The test provide us a cookie so we can give back our identity.
 
   RtecEventComm::EventSourceID supplier_id_ {};
-  // We generate an id based on the name....
-
   RtecEventChannelAdmin::ProxyPushConsumer_var consumer_proxy_;
-  // We talk to the EC (as a supplier) using this proxy.
-
   ACE_PushSupplier_Adapter<Test_Supplier> supplier_;
-  // We also connect to the EC as a consumer so we can receive the
-  // timeout events.
 };
 
 /// Coordinates supplier tasks and custom event payload construction.
@@ -76,7 +68,6 @@ public:
   ECMS_Driver& operator= (ECMS_Driver const&) = delete;
   ECMS_Driver& operator= (ECMS_Driver&&) = delete;
 
-  // Maximum number of suppliers.
   static constexpr int MAX_SUPPLIERS = 16;
 
   /// Parse options and run the supplier test.
@@ -110,23 +101,12 @@ private:
   // The suppliers array.
 
   int n_suppliers_ {};
-  // The number of suppliers.
-
   int event_count_ {};
-  // How many messages we will send in each suppliers.
-
   int event_period_ {};
-  // The time between each event generation, in microseconds.
-
   int event_size_ {};
-  // The event size (number of elements in the payload).
-
   int event_a_ {};
   int event_b_ {};
-  // We send two types of events, with different contents.
-
   ACE_TCHAR const* pid_file_name_ {};
-  // The name of a file where the process stores its pid
 };
 
 #endif /* ECM_SUPPLIER_H */

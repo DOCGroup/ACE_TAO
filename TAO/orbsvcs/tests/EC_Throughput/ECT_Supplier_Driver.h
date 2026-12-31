@@ -31,7 +31,6 @@ public:
   void shutdown_consumer (void* consumer_cookie) override;
   // Not used....
 
-  // Maximum number of suppliers.
   static constexpr int MAX_SUPPLIERS {16};
 
   /// Connect suppliers, generate events, and report throughput.
@@ -51,7 +50,6 @@ private:
 
   /// Print per-supplier and aggregate throughput results.
   void dump_results ();
-  // Dump the results for each supplier.
 
 private:
   Test_Supplier* suppliers_[ECT_Supplier_Driver::MAX_SUPPLIERS];

@@ -47,8 +47,8 @@ public:
 
   /// The Service_Object entry points.
   //@{
-  virtual int init (int argc, ACE_TCHAR* argv[]) override;
-  virtual int fini () override;
+  int init (int argc, ACE_TCHAR* argv[]) override;
+  int fini () override;
   //@}
 
   /// Helper function to register the Gateway into the service

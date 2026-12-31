@@ -12,10 +12,11 @@ public:
     EventSequenceSupplier_i &operator= (EventSequenceSupplier_i const &) = delete;
     EventSequenceSupplier_i &operator= (EventSequenceSupplier_i &&) = delete;
 
-    void disconnect_sequence_push_supplier () override;
+  void disconnect_sequence_push_supplier () override;
 
-    void subscription_change (CosNotification::EventTypeSeq const &added,
+  void subscription_change (CosNotification::EventTypeSeq const &added,
                             CosNotification::EventTypeSeq const &removed) override;
+
 private:
   CORBA::ORB_var orb_ {};
 };

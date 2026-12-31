@@ -13,6 +13,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 {
   if (argc != 5)
     {
+      // foo -k IOR_1 -k IOR_2
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Wrong number of arguments.\n"),
                         -1);

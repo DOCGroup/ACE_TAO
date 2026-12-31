@@ -276,7 +276,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
             ACE_ERROR ((LM_ERROR, " %d - %s\n",i, test_name[i]));
           return -1;
         }
-      }
+    }
 
   if (tests_to_run == 0)
     {

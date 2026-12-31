@@ -74,12 +74,12 @@ DynServer_Loader::init (int argc, ACE_TCHAR* argv[])
     IORTable::Table_var ior_table = IORTable::Table::_narrow (obj.in ());
     ACE_ASSERT (!is_nil (ior_table.in ()));
 
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("dynserver: creating poas. (Registers with ImR)\n")));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("dynserver: creating poas. (Registers with ImR)\n")));
 
     POA_var poa1 = createPersistPOA("DynObject1", root_poa_.in(), poaman.in());
     POA_var poa2 = createPersistPOA("DynObject2", root_poa_.in(), poaman.in());
 
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("dynserver: activating objects.\n")));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("dynserver: activating objects.\n")));
 
     DynServer *svt1 = new DynServer;
     ServantBase_var scoped_svt1 (svt1);
@@ -118,7 +118,7 @@ DynServer_Loader::fini ()
 {
   ACE_ASSERT(runner_.get() != nullptr);
   try {
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("dynserver: shutting down.\n")));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("dynserver: shutting down.\n")));
 
     runner_->end ();
     runner_.reset(0);
@@ -126,7 +126,7 @@ DynServer_Loader::fini ()
     root_poa_->destroy (true, true);
     orb_->destroy ();
 
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("dynserver: shut down successfully.\n")));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("dynserver: shut down successfully.\n")));
 
     return 0;
   } catch (Exception const &e) {

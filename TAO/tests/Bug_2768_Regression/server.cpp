@@ -64,7 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa->activate_object_with_id (oid.in (), std::addressof (messenger));
       CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
 
-      //bind the ior string to the name
+      // Bind the IOR string to the name.
       CORBA::String_var const messenger_ior_string = orb->object_to_string (messenger_obj.in ());
       table->bind ("Messenger", messenger_ior_string.in ());
 

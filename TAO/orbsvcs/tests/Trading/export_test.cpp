@@ -28,8 +28,8 @@ parse_args_spec (int argc, ACE_TCHAR *argv[], bool help)
                   "This test needs an external TradingServer running, example:\n"
                   "   Trading_Service -ORBEndpoint iiop://:8901 -TSdumpior trading.ior\n"
                   "See also TAO/docs/releasenotes/trader.html.\n\n"));
-    return -1;
-  }
+      return -1;
+    }
   else
   {
     ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("d:"));
@@ -155,8 +155,8 @@ int failure = 0;
             ACE_DEBUG ((LM_WARNING,
                           ACE_TEXT("Unable to open %s for output.\n"),
                           done_file));
-          }
-      }
+            }
+        }
 
       orb_manager.run ();
     }

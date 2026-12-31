@@ -168,14 +168,6 @@ bool operator== (SnmpTarget const &lhs, SnmpTarget const &rhs)
   return true;
 }
 
-
-//----------------------------------------------------------------------
-//--------[ IpTarget Member Functions ]----------------------------------
-//----------------------------------------------------------------------
-
-
-//---------[ UdpTarget::UdpTarget() ]----------------------------------
-
 UdpTarget::UdpTarget ()
 {
   validity_ = 0;
@@ -195,7 +187,6 @@ UdpTarget::UdpTarget(UdpAddress const& udp) : udp_address_(udp)
 
 UdpTarget::~UdpTarget() = default;
 
-//-----------[ UdpTarget::clone() ]--------------------------------
 SnmpTarget *UdpTarget::clone () const
 {
   return (SnmpTarget *) new UdpTarget(*this);

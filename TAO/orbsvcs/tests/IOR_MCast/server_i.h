@@ -28,9 +28,10 @@ private:
   /// Number of command-line arguments.
   int argc_ {};
 
+  /// The command-line arguments.
   ACE_TCHAR **argv_ {};
-  // arguments from command line.
 
+  /// The ORB.
   CORBA::ORB_var orb_ {};
   // ORB
 
@@ -40,9 +41,8 @@ private:
   CORBA::String_var service_ior_;
   // The IOR string of the service.
 
+  /// Multicast address to listen for requests for this server.
   CORBA::String_var mcast_address_ {};
-  // Address of the multicast address where to listen for requests for */
-  // the server. */
 };
 
 #endif /* SERVER_I_H */

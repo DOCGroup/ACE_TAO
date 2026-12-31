@@ -152,8 +152,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   // If the loopback interface is the only interface then include it
   // in the list of interfaces to query for a hostname, otherwise
   // exclude it from the list.
-  bool ignore_lo;
-  ignore_lo = if_cnt != lo_cnt;
+  bool const ignore_lo = if_cnt != lo_cnt;
 #endif /* !ACE_HAS_IPV6 */
 
   // The number of hosts/interfaces we want to cache may not be the

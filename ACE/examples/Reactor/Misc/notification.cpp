@@ -39,14 +39,12 @@ public:
 
   /// Prints data from the main thread.
   int handle_exception (ACE_HANDLE) override;
-  // Print data from main thread.
 
   /// Prints data from the main thread.
   int handle_output (ACE_HANDLE) override;
-  // Print data from main thread.
 
+  /// Handles timeout events in the main thread.
   int handle_timeout (ACE_Time_Value const &, void const *) override;
-  // Handle timeout events in the main thread.
 
   /// Handles general notification messages to the Reactor.
   int handle_input (ACE_HANDLE) override;
@@ -56,16 +54,13 @@ public:
 
   /// Handles I/O events in a separate thread.
   virtual int svc ();
-  // Handle I/O events in a separate threads.
 
 private:
   /// Bridges the C thread API to the C++ thread entry point.
   static void *svc_run (void *);
-  // Glues C++ to C thread library functions.
 
   /// ID passed to the Thread_Handler constructor.
   size_t id_ {};
-  // ID passed in by Thread_Handler constructor.
 
   size_t iterations_ {};
 

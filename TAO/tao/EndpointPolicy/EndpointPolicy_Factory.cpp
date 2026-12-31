@@ -27,6 +27,7 @@ TAO_EndpointPolicy_Factory::create_policy (
 {
   if (type == EndpointPolicy::ENDPOINT_POLICY_TYPE)
     {
+      // This pointer aliases the sequence stored in the supplied Any.
       EndpointPolicy::EndpointList const *endpoint_list {};
       if (!(value >>= endpoint_list))
       {

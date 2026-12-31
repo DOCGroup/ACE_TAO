@@ -33,7 +33,6 @@ public:
     //          int sleep_time);
 
   int svc () override;
-  // The thread entry point.
 
 private:
   CORBA::ORB_var orb_;
@@ -76,9 +75,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
         enable_yield = 0;
         break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
                              "usage:  %s "
                              "-k <ior> "
                              "-i <niterations> "

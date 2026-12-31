@@ -45,21 +45,21 @@ class AdderCallback
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-    ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("h:p:"));
-    int c {};
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("h:p:"));
+  int c {};
 
-    while ((c = get_opts ()) != -1)
-      switch (c)
-        {
-        case 'h':
-            hostname = get_opts.opt_arg ();
-            break;
-        case 'p':
-            port = get_opts.opt_arg ();
-            break;
-        case '?':
-        default:
-          ACE_ERROR_RETURN ((LM_ERROR,
+  while ((c = get_opts ()) != -1)
+    switch (c)
+      {
+      case 'h':
+        hostname = get_opts.opt_arg ();
+        break;
+      case 'p':
+        port = get_opts.opt_arg ();
+        break;
+      case '?':
+      default:
+        ACE_ERROR_RETURN ((LM_ERROR,
                            "usage:  %s "
                            "-h <hostname> "
                            "-p <port> "

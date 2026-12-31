@@ -129,7 +129,7 @@ TAO_Notify_Lanes_Supplier::deactivate ()
 
 void
 TAO_Notify_Lanes_Supplier::subscription_change (CosNotification::EventTypeSeq const& added,
-                                      CosNotification::EventTypeSeq const & /*removed */)
+                                                CosNotification::EventTypeSeq const& /*removed*/)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 

@@ -6,13 +6,16 @@
 #include "../check_supported_priorities.cpp"
 #include <memory>
 
-static ACE_TCHAR const *ior {};
-static int iterations = 5;
-static int shutdown_server {};
-static RTCORBA::Priority default_thread_priority;
+struct Client_Options
+{
+  ACE_TCHAR const *ior {};
+  int iterations {5};
+  bool shutdown_server {};
+  RTCORBA::Priority default_thread_priority {};
+};
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:i:x"));
   int c {};
@@ -21,15 +24,15 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'x':
-        shutdown_server = 1;
+        options.shutdown_server = true;
         break;
 
       case '?':
@@ -44,7 +47,7 @@ parse_args (int argc, ACE_TCHAR **argv)
                           -1);
       }
 
-  if (ior == 0)
+  if (options.ior == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "An IOR must be specified\n"),
@@ -57,8 +60,8 @@ parse_args (int argc, ACE_TCHAR **argv)
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
+
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -66,12 +69,15 @@ public:
 
   int svc () override;
 
+  Client_Options options_;
   CORBA::ORB_var orb_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb)
+            CORBA::ORB_ptr orb,
+            Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
+    options_ (options),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -87,17 +93,15 @@ Task::svc ()
       RTCORBA::Current_var current =
         RTCORBA::Current::_narrow (object.in ());
 
-      default_thread_priority =
-        get_implicit_thread_CORBA_priority (this->orb_.in ());
+      this->options_.default_thread_priority = get_implicit_thread_CORBA_priority (this->orb_.in ());
 
-      object =
-        this->orb_->string_to_object (ior);
+      object = this->orb_->string_to_object (this->options_.ior);
 
       test_var test = test::_narrow (object.in ());
 
-      for (int i {}; i < iterations; i++)
+      for (int i {}; i < this->options_.iterations; ++i)
         {
-          current->the_priority (default_thread_priority);
+          current->the_priority (this->options_.default_thread_priority);
 
           CORBA::Short priority = test->method ();
 
@@ -109,7 +113,7 @@ Task::svc ()
             }
         }
 
-      if (shutdown_server)
+      if (this->options_.shutdown_server)
         {
           test->shutdown ();
         }
@@ -131,8 +135,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      int result =
-        parse_args (argc, argv);
+      Client_Options options;
+      int result = parse_args (argc, argv, options);
       if (result != 0)
       {
         return result;
@@ -157,7 +161,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Create task.
       Task task (thread_manager,
-                 orb.in ());
+                 orb.in (),
+                 options);
 
       // Task activation flags.
       long flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();

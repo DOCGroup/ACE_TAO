@@ -929,7 +929,7 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
           ACELIB_DEBUG ((LM_ERROR,
                     ACE_TEXT ("ACE (%P|%t): %p\n"),
                     file));
-        }
+      }
 
         // Use stat to find out if the file exists.  I didn't use access()
         // because stat is better supported on most non-unix platforms.

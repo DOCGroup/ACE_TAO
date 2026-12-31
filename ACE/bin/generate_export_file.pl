@@ -56,8 +56,7 @@ $ucname = uc $name;
 ##############################################################################
 # Prologue
 
-$prologue = '
-// Definition for Win32 Export directives.
+$prologue = '// Definition for Win32 Export directives.
 // This file is generated automatically by generate_export_file.pl '."$flags".'
 // ------------------------------'."
 #ifndef -UC-_EXPORT_H

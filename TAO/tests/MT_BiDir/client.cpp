@@ -97,8 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              options.ior),
                             1);
         }
-
-
+      // The servant reference is owned by owner_transfer below.
       Receiver_i *receiver {};
       ACE_NEW_RETURN (receiver,
                       Receiver_i (),

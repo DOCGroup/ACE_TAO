@@ -59,7 +59,7 @@ Service::run_test (Test::Crashed_Callback_ptr callback)
   ++this->test_count_;
 }
 
-int
+size_t
 Service::call_are_you_there (Test::Crashed_Callback_ptr callback)
 {
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Service, calling are_you_there\n"));
@@ -80,7 +80,7 @@ Service::call_are_you_there (Test::Crashed_Callback_ptr callback)
   return exception_count;
 }
 
-int
+size_t
 Service::call_test_oneway (Test::Crashed_Callback_ptr callback)
 {
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Service, calling test_oneway\n"));

@@ -20,7 +20,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_ALLOC_HOOK_DEFINE(ACE_MEM_Addr)
 
-/// Transform the current address into string format.
 ACE_MEM_Addr::ACE_MEM_Addr ()
   : ACE_Addr (AF_INET, sizeof (ACE_MEM_Addr))
 {

@@ -14,8 +14,6 @@
 
 #include "Obj_Module.h"
 
-//----------------------------------------------------------------------------
-
 Obj_Module::Obj_Module (ACE_CString const &name, int cap)
   : name_ (name),
     imports_(cap),
@@ -42,8 +40,8 @@ Obj_Module::imports()
   return imports_;
 }
 
-int
-Obj_Module::extref() const
+size_t
+Obj_Module::extref () const
 {
   return extrefs_;
 }

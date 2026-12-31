@@ -100,24 +100,18 @@ public:
   /*
    * Receive notification of character data.
    */
-  virtual void characters (ACEXML_Char const *ch,
-                           int start,
-                           int length);
+  void characters (ACEXML_Char const *ch, size_t start, size_t length) override;
 
   /// Receive notification of the end of a document.
   void endDocument () override;
 
-  /*
-   * Receive notification of the end of an element.
-   */
+  /// Receive notification of the end of an element.
   void endElement (ACEXML_Char const *namespaceURI, ACEXML_Char const *localName, ACEXML_Char const *qName) override;
 
   /// End the scope of a prefix-URI mapping.
   void endPrefixMapping (ACEXML_Char const *prefix) override;
 
-  /*
-   * Receive notification of ignorable whitespace in element content.
-   */
+  /// Receive notification of ignorable whitespace in element content.
   void ignorableWhitespace (ACEXML_Char const *ch, int start, int length) override;
 
   /// Receive notification of a processing instruction.
@@ -129,15 +123,10 @@ public:
   /// Receive notification of a skipped entity.
   void skippedEntity (ACEXML_Char const *name) override;
 
-  /*
-   * Receive notification of the beginning of a document.
-   */
-  void startDocument () override
-    ;
+  /// Receive notification of the beginning of a document.
+  void startDocument () override;
 
-  /*
-   * Receive notification of the beginning of an element.
-   */
+  /// Receive notification of the beginning of an element.
   void startElement (ACEXML_Char const *namespaceURI,
                      ACEXML_Char const *localName,
                      ACEXML_Char const *qName,
@@ -202,10 +191,8 @@ private:
   bool in_module_ {};
 
   /// @a stream_ holds the actually Stream_Type object managed by @a stream_svc_type_.
-  ACE_Service_Type *stream_svc_type_ {};
+  ACE_Service_Type const *stream_svc_type_ {};
   ACE_Stream_Type *stream_ {};
-
-  //ACE_SHLIB_HANDLE dll_handle_;
 
   ACE_Parsed_Info parsed_info_;
 

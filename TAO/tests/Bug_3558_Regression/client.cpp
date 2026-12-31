@@ -48,7 +48,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -221,10 +220,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_Thread_Manager::instance ()->wait ();
-
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%D Transport data when done: current size: %B\n"),
                   orb->orb_core ()->lane_resources ().transport_cache ().current_size ()));
-
       orb->destroy ();
       for (int i = 0; i < extra_argc; ++i)
         ACE::strdelete (extra[i]);

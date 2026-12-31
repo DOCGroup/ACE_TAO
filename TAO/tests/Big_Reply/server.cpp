@@ -11,7 +11,6 @@ struct Server_Options
   int thread_count {1};
 };
 
-// We can change this value if wanted..
 CORBA::ULong constexpr data_size = 4000000;
 
 class OrbTask : public ACE_Task_Base
@@ -122,7 +121,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var ior =
         orb->object_to_string (big_reply.in ());
 
-      // If the ior_output_file exists, output the ior to it
+      // Write the IOR before activating the event loop.
       {
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);

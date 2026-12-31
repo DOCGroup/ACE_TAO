@@ -36,17 +36,12 @@ public:
   FTP_Client_StreamEndPoint (FTP_Client_StreamEndPoint &&) = delete;
   FTP_Client_StreamEndPoint &operator= (FTP_Client_StreamEndPoint &&) = delete;
 
-  /// Create the application client callback and return its handle to the
-  /// AVStreams for further application callbacks
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
-
-  /// Set protocol object corresponding to the transport protocol chosen.
   int set_protocol_object (char const *flowname,
                            TAO_AV_Protocol_Object *object) override;
 
 protected:
-  /// reference to the cllient application callback.
   FTP_Client_Callback callback_;
 };
 
@@ -62,13 +57,8 @@ public:
   Client (Client &&) = delete;
   Client &operator= (Client &&) = delete;
 
-  /// Method to initialize the various data components.
   int init (int argc, ACE_TCHAR *argv[]);
-
-  /// Set the protocol object corresponding to the transport protocol chosen.
   void set_protocol_object (TAO_AV_Protocol_Object *protocol_object);
-
-  /// Method to pace and send data from a file.
   int pace_data ();
 
   /// File handle from which data is read to be sent.
@@ -90,10 +80,7 @@ private:
   /// Method that binds the ftp client to the server
   int bind_to_server ();
 
-  /// The reacfive strategy of the client.
   ENDPOINT_STRATEGY endpoint_strategy_;
-
-  /// The server MMDevice that the ftpo client connects to
   AVStreams::MMDevice_var server_mmdevice_;
   TAO_MMDevice client_mmdevice_;
   TAO_StreamCtrl streamctrl_;

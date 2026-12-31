@@ -30,8 +30,7 @@ JAWS_TPOOL_Concurrency::JAWS_TPOOL_Concurrency ()
     this->number_of_threads_ = 5;
   }
 
-  int r;
-  r = this->activate ( THR_BOUND | THR_JOINABLE, this->number_of_threads_);
+  int const r = this->activate ( THR_BOUND | THR_JOINABLE, this->number_of_threads_);
 
   if (r < 0)
     {

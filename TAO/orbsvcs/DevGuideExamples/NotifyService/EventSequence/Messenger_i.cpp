@@ -60,7 +60,6 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
   std::cout << "Subject:      " << subject << std::endl;
   std::cout << "Message:      " << message << std::endl;
 
-  // Event Definition
   CosNotification::StructuredEvent event {};
 
   event.header.fixed_header.event_type.domain_name =

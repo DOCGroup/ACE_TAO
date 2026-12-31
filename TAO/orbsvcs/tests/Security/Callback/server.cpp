@@ -27,7 +27,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
+
   return 0;
 }
 
@@ -40,11 +40,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       env += cert_file;
       ACE_OS::putenv ( ACE_TEXT_ALWAYS_CHAR(env.c_str ()));
 
-      //
-      // Initialize the ORB
-      //
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -97,7 +93,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       mgr->activate ();
 
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P) calling orb->run () ...\n")));
-
       orb->run ();
 
       poa->destroy (true, true);

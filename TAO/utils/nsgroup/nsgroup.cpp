@@ -32,8 +32,8 @@ show_help (int argc, ACE_TCHAR *argv[])
   );
 
   if (get_opts.long_option (ACE_TEXT ("help"), 'h') != 0)
-  {
-    ACE_ERROR_RETURN ((LM_ERROR,
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("  Unable to add long option 'H'\n")),
                         true);
   }

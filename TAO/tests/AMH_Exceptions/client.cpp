@@ -62,7 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           Test::Timestamp const time = 10;
           roundtrip->test_method (time);
         }
-      catch (Test::ServerOverload const& )
+      catch (Test::ServerOverload const &)
         {
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Received expected exception\n")));
           received_expected_exception = true;

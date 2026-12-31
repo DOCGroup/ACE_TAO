@@ -33,13 +33,12 @@ My_DII_Reply_Handler::handle_response (TAO_InputCDR &incoming)
           // Send the response using the byte order of the original request.
           this->response_handler_->_tao_byte_order (incoming.byte_order ());
 
-      this->response_handler_->invoke_reply (opList.in (), nullptr); // result
-    }
-    catch (CORBA::SystemException const &ex)
-    {
-      // in this case the response originates locally so we
-      // need to reset the byte order again
-      this->response_handler_->_tao_byte_order (org_byte_order);
+          this->response_handler_->invoke_reply (opList.in (), nullptr);
+        }
+      catch (CORBA::SystemException const &ex)
+        {
+          // The response originates locally, so restore the original byte order.
+          this->response_handler_->_tao_byte_order (org_byte_order);
 
           TAO_AMH_DSI_Exception_Holder h (ex._tao_duplicate ());
           this->response_handler_->invoke_excep (&h);

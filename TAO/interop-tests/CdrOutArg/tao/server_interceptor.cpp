@@ -7,7 +7,6 @@
 IOP::ServiceId const service_id = 0xdeadbeef;
 constexpr char request_msg[] = "12345678";
 
-
 Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor ()
   : myname_ ("Echo_Server_Interceptor")
 {

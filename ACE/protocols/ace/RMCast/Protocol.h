@@ -798,7 +798,7 @@ namespace ACE_RMCast
     }
 
     iterator
-    begin () /* const */
+    begin ()
     {
       return iterator (sns_);
     }

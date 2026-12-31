@@ -60,7 +60,7 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
       if (CORBA::is_nil(obj.in()))
         {
           ACE_ERROR((LM_ERROR,
-                     ACE_TEXT ("(%P|%t) Failed to activate servant (%s).\n"),
+                     ACE_TEXT("(%P|%t) Failed to activate servant (%s).\n"),
                      servant_name.c_str()));
           throw TestException();
         }
@@ -87,7 +87,7 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
           if (CORBA::is_nil(obj.in()))
             {
               ACE_ERROR((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) Failed to activate servant (%s).\n"),
+                        ACE_TEXT("(%P|%t) Failed to activate servant (%s).\n"),
                         servant_name.c_str()));
               throw TestException();
             }
@@ -114,9 +114,7 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
 
       if (!ior_file)
         {
-          ACE_ERROR((LM_ERROR,
-                     ACE_TEXT ("(%P|%t) Cannot open output file (%s) for writing IOR."),
-                     filename.c_str()));
+          ACE_ERROR((LM_ERROR, ACE_TEXT("(%P|%t) Cannot open output file (%s) for writing IOR."), filename.c_str()));
           throw TestException();
         }
       else

@@ -293,12 +293,6 @@ ECT_Throughput::run (int argc, ACE_TCHAR* argv[])
 void
 ECT_Throughput::shutdown_consumer (void*)
 {
-  // int ID =
-  //   (reinterpret_cast<Test_Consumer**> (consumer_cookie)
-  //    - this->consumers_);
-  //
-  // ACE_DEBUG ((LM_DEBUG, "(%t) events received by consumer %d\n", ID));
-
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
   --this->active_count_;
   if (this->active_count_ <= 0)

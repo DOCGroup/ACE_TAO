@@ -938,7 +938,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
           // The this->server_id_ is to uniquely identify a server to
           // an IMR.
           // Fill in later.
-          this->server_id_ = ACE_TEXT_ALWAYS_CHAR (current_arg);
+          this->server_id_ = ACE_TEXT_ALWAYS_CHAR(current_arg);
 
           arg_shifter.consume_arg ();
         }

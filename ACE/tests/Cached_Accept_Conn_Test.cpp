@@ -405,30 +405,30 @@ parse_args (int argc, ACE_TCHAR *argv[])
           // Note that if null caching strategy is used then this test
           // will fail if the number of servers exceed number of open
           // files allowed for the process.
-        if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("null")) == 0)
-          {
-            caching_strategy_type = ACE_NULL;
-          }
-        if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lru")) == 0)
-          {
-            caching_strategy_type = ACE_LRU;
-          }
-        if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lfu")) == 0)
-          {
-            caching_strategy_type = ACE_LFU;
-          }
-        if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("fifo")) == 0)
-          {
-            caching_strategy_type = ACE_FIFO;
-          }
-        break;
-      case 'a':
-        keep_handles_available = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case '?':
-      case 'h':
-      default:
-        ACE_ERROR ((LM_ERROR,
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("null")) == 0)
+            {
+              caching_strategy_type = ACE_NULL;
+            }
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lru")) == 0)
+            {
+              caching_strategy_type = ACE_LRU;
+            }
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lfu")) == 0)
+            {
+              caching_strategy_type = ACE_LFU;
+            }
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("fifo")) == 0)
+            {
+              caching_strategy_type = ACE_FIFO;
+            }
+          break;
+        case 'a':
+          keep_handles_available = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case '?':
+        case 'h':
+        default:
+          ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("usage: %s ")
                       ACE_TEXT ("[-t (timeout)] ")
                       ACE_TEXT ("[-c (caching strategy: lru / lfu / fifo / null [default = all])] ")

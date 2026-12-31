@@ -31,9 +31,7 @@ public:
   /// Outputs the accumulated statistics.
   void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
-  // Accumulate the throughput statistics into <throughput>
 
-  // = The ACE_Task_Base methods....
   int svc () override;
 
 private:

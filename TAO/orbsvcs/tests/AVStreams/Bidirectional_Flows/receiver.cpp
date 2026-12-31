@@ -5,13 +5,11 @@
 #include "ace/High_Res_Timer.h"
 
 static FILE *output_file {};
-// File handle of the file into which received data is written.
 
 static ACE_TCHAR const *output_file_name = ACE_TEXT ("output");
 // File name of the file into which received data is written.
 
 using RECEIVER = ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex>;
-//Create a singleton instance of the receiver.
 
 int
 Receiver_StreamEndPoint::get_callback (char const *,
@@ -299,9 +297,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       int const result = RECEIVER::instance ()->init (argc, argv);
-
-      //        // Start sending data.
-      //        result = SENDER::instance ()->pace_data ();
 
       if (result != 0)
       {

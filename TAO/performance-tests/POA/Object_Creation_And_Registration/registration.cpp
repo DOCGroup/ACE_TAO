@@ -88,9 +88,9 @@ parse_args (int argc, ACE_TCHAR **argv)
         measure_reverse_map_effectiveness = 1;
         break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
                              "usage:  %s "
                              "[-r [measure reverse map effectiveness]] "
                              "[-i iterations] "

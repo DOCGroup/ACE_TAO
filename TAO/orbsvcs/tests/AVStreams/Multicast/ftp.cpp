@@ -68,7 +68,6 @@ FTP_Client_Callback::handle_timeout (void *)
       else
         ACE_ERROR_RETURN ((LM_ERROR,"FTP_Client_Flow_Handler::fread error\n"),-1);
     }
-  //cerr << "read bytes = " << n << endl;
   mb.wr_ptr (n);
   int const result = this->protocol_object_->send_frame (std::addressof (mb));
   if (result < 0)
@@ -311,8 +310,6 @@ Client::run ()
       start_spec.length (1);
       start_spec [0] = CORBA::string_dup (this->flowname_);
       this->streamctrl_.start (start_spec);
-      // Schedule a timer for the for the flow handler.
-      //TAO_AV_CORE::instance ()->run ();
       ACE_Time_Value tv (10000,0);
 
       TAO_AV_CORE::instance ()->orb ()->run (tv);

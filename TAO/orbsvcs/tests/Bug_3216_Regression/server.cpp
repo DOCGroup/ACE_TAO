@@ -33,7 +33,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -42,7 +41,6 @@ make_iogr (char const *domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
            CORBA::Object_ptr ref)
 {
   FT::TagFTGroupTaggedComponent ft_tag_component {};
-  // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (1);
   iors.length (1);
   iors [0] = CORBA::Object::_duplicate (ref);
@@ -50,19 +48,11 @@ make_iogr (char const *domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
   CORBA::Object_var new_ref =
     iorm->merge_iors (iors);
 
-  // Property values
-
-  // Major and Minor revision numbers
   ft_tag_component.component_version.major = 1;
   ft_tag_component.component_version.minor = 0;
-
-  // Domain id
-  //const char *id = "iogr_testing";
   ft_tag_component.group_domain_id = domain_id;
   ft_tag_component.object_group_id = group_id;
   ft_tag_component.object_group_ref_version = group_version;
-
-  // Construct the IOGR Property class
   TAO_FT_IOGR_Property iogr_prop (ft_tag_component);
   CORBA::Boolean retval = iorm->set_property (&iogr_prop, new_ref.in ());
 
@@ -129,6 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
+      // ACE_NEW_RETURN needs a writable raw pointer; owner adopts the servant reference.
       Hello *hello_impl {};
       ACE_NEW_RETURN (hello_impl, Hello (orb.in ()), 1);
       PortableServer::ServantBase_var owner (hello_impl);
@@ -155,7 +146,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var const iorgr_string = orb->object_to_string (iogr.in ());
 
-      // Output the IOR to the <ior_output_file>
       {
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);

@@ -194,7 +194,6 @@ TAO_Notify_Tests_Activation_Manager::dump_stats (bool dump_samples)
   char hostname[MAXHOSTNAMELEN] {};
   ACE_OS::hostname (hostname, MAXHOSTNAMELEN);
 
-  /// dump suppliers:
   ACE_TCHAR msg[BUFSIZ] {};
   ACE_OS::sprintf (msg, ACE_TEXT("# Stats generated on %s\n"), hostname);
 

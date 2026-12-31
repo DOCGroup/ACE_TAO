@@ -2,7 +2,6 @@
 #include "ace/Read_Buffer.h"
 #include "testC.h"
 
-// Name of file contains ior.
 struct Client_Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://ior")};
@@ -10,13 +9,6 @@ struct Client_Options
   CORBA::ULong data_bytes {1000};
   bool shutdown_server {};
 };
-
-// Default iterations.
-
-// Default number of bytes to send as data.
-
-// Flag indicates whether to shutdown remote server or not upon client
-// shutdown.
 
 static int
 parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
@@ -61,7 +53,6 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
                        "Please specify a value of more than 10 bytes\n"),
                       -1);
 
-  // Indicates successful parsing of command line.
   return 0;
 }
 
@@ -82,7 +73,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Get an object reference from the argument string.
       CORBA::Object_var const object = orb->string_to_object (options.ior);
 
-      // Try to narrow the object reference to a <test> reference.
       test_var const test_object = test::_narrow (object.in ());
 
       test::data the_data0 (options.data_bytes);

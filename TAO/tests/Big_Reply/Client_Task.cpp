@@ -19,7 +19,6 @@ Client_Task::svc ()
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Starting big reply\n")));
 
-
   // Now get the big replies..
   try
     {
@@ -43,7 +42,6 @@ void
 Client_Task::validate_connection ()
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Validating connection ..\n")));
-
 
   // Try to setup a connection to the remote server, ignoring all the
   // exceptions that are expected (see bug 189 on why it is so). We

@@ -32,12 +32,6 @@ public:
   /// Uses the same default options as ACE_SOCK_Dgram_Mcast.
   ACE_SOCK_Dgram_Mcast_QoS (options opts = DEFOPTS);
 
-  // Note that there is no public <open> method.  Therefore, this
-  // class cannot be used unless you <subscribe> to a multicast group.
-  // If you just want to send (and not listen) to a multicast group,
-  // use <ACE_SOCK_Dgram> or <ACE_SOCK_CODgram> instead.
-
-  /// Default dtor.
   ~ACE_SOCK_Dgram_Mcast_QoS ();
 
   // = Multicast group management routines.
@@ -109,8 +103,6 @@ public:
             int reuse_addr = 0);
 
 private:
-  // = Disable public <open> method to ensure class used properly.
-
   /// Subscribe to the multicast interface using QoS-enabled semantics.
   int subscribe_ifs (ACE_INET_Addr const &mcast_addr,
                      ACE_QoS_Params const &qos_params,

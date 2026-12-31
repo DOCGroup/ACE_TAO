@@ -92,9 +92,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
               ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("Cannot open output file ")
                                ACE_TEXT ("for writing IOR: %s"), ior_output_file), 1);
-            }
-          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-        }
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       orb->run ();
 

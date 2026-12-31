@@ -37,7 +37,6 @@ private:
     ReactorTask &operator= (ReactorTask const &) = delete;
     ReactorTask &operator= (ReactorTask &&) = delete;
     int svc () override;
-    // The thread entry point.
 
     ACE_Reactor *reactor_ {};
     ACE_Event_Handler *handler_ {};

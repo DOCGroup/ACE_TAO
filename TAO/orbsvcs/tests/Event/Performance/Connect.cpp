@@ -20,9 +20,7 @@ EC_Connect::EC_Connect ()
 
 void
 EC_Connect::execute_test ()
-{
-  // this->EC_Driver::execute_test ();
-}
+{}
 
 int
 EC_Connect::parse_args (int& argc, ACE_TCHAR* argv[])

@@ -17,7 +17,7 @@ SequencePushConsumer::push_structured_events (
 
   if (batch.length () > this->test_client_->consumer_batch_size_)
     {
-      ACE_DEBUG ((LM_ERROR,
+        ACE_DEBUG ((LM_ERROR,
                     "Error: Received more than max event batch %u\n",
                     batch.length ()));
     }
@@ -273,7 +273,7 @@ Sequence::run_test ()
 
           // reset
           batch.length (this->supplier_batch_size_);
-          batch_index = 0;
+          batch_index = {};
         }
     } // for
 

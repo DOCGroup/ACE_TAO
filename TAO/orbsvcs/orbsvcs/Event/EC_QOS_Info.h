@@ -38,8 +38,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_QOS_Info
 public:
   TAO_EC_QOS_Info ();
 
-  /// Copy constructor, it does the obvious thing, but if it is not
-  /// here the HP/aCC compiler breaks.
   TAO_EC_QOS_Info (TAO_EC_QOS_Info const &rhs);
 
   RtecBase::handle_t rt_info;

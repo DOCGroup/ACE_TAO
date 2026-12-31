@@ -171,7 +171,7 @@ public:
   ACE_MUF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
   ~ACE_MUF_Scheduler_Strategy () override;
 
-    /// = Returns an instance of the strategy.
+  /// Returns an instance of the strategy.
   static ACE_MUF_Scheduler_Strategy *instance ();
 
   /**

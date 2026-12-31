@@ -1160,12 +1160,6 @@ ACE_EDF_Scheduler_Strategy::dispatch_type (Dispatch_Entry const & /* entry */)
   return RtecScheduler::DEADLINE_DISPATCHING;
 }
 
-
-//////////////////////////////////////////////
-// class ACE_Criticality_Scheduler_Strategy //
-//   static data member initializations     //
-//////////////////////////////////////////////
-
 ACE_Criticality_Scheduler_Strategy *
 ACE_Criticality_Scheduler_Strategy::instance_ = nullptr;
 

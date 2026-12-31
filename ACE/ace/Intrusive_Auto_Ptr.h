@@ -41,7 +41,7 @@ template <class X>
 class ACE_Intrusive_Auto_Ptr
 {
 public:
-  /// Enables "if (sp) ..."
+  /// Enables contextual conversion to bool, such as in "if (sp) ...".
   explicit operator bool () const { return this->rep_ != nullptr; }
 
   /// Constructor that initializes an ACE_Intrusive_Auto_Ptr to
@@ -53,7 +53,7 @@ public:
   /// An ACE_Intrusive_Auto_Ptr_Rep is created if necessary.
   ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<X> const &r);
 
-  // Derived class copy ctor
+  /// Derived class copy ctor
   template<class U> ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<U> const &rhs);
 
   /// Destructor. Releases the reference to the underlying representation.

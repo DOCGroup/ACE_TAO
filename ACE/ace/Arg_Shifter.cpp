@@ -81,7 +81,7 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::~ACE_Arg_Shifter_T ()
   if (this->temp_)
     ACE_Allocator::instance ()->free (this->temp_);
 #else
-  delete [] this->temp_;
+      delete [] this->temp_;
 #endif /* ACE_HAS_ALLOC_HOOKS */
 }
 

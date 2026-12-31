@@ -330,7 +330,7 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
         // Scope #4: this loop handles spurious wake-ups.
         while (event->keep_waiting_i () &&
                this->leader_available ())
-        { // Scope #4: this loop handles spurious wake-ups
+          {
             // Add ourselves to the list, do it everytime we wake up
             // from the CV loop. Because:
             //
@@ -357,17 +357,17 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
             // lost.
             TAO_LF_Follower_Auto_Adder auto_adder (*this, follower);
 
-          if (max_wait_time == nullptr)
-          {
-            if (follower->wait (max_wait_time) == -1)
-              {
-                if (TAO_debug_level >= 5)
-                  {
-                    TAOLIB_DEBUG ((LM_DEBUG,
+            if (max_wait_time == nullptr)
+            {
+              if (follower->wait (max_wait_time) == -1)
+                {
+                  if (TAO_debug_level >= 5)
+                    {
+                      TAOLIB_DEBUG ((LM_DEBUG,
                                      ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event, ")
                                      ACE_TEXT (" (follower) [no timer, cond failed]\n"),
                                      t_id));
-                  }
+                    }
 
                 // @@ Michael: What is our error handling in this case?
                 //             We could be elected as leader and
@@ -414,10 +414,10 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
                     // new leader.
                     //
 
-                  if (this->elect_new_leader () == -1
-                      && TAO_debug_level > 0)
-                  {
-                    TAOLIB_ERROR ((LM_ERROR,
+                    if (this->elect_new_leader () == -1
+                        && TAO_debug_level > 0)
+                    {
+                      TAOLIB_ERROR ((LM_ERROR,
                                   ACE_TEXT("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event, ")
                                   ACE_TEXT("elect_new_leader failed\n"),
                                   t_id ));

@@ -240,7 +240,7 @@ public:
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// Activate object.
-  virtual int open (void * = nullptr);
+  int open (void * = nullptr) override;
 
   /// Shut down.
   ///FUZZ: enable check_for_lack_ACE_OS
@@ -577,8 +577,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   // Open active object for reading from stdin.
-  STDIN_Handler *stdin_handler =
-    new STDIN_Handler (peer_handler);
+  // The detached worker registers the handler with the reactor and its
+  // handle_close callback deletes it when the worker exits.
+  STDIN_Handler *stdin_handler = new STDIN_Handler (peer_handler);
 
   // Spawn thread.
   if (stdin_handler->open () == -1)

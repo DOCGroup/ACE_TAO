@@ -1,4 +1,5 @@
 #include "tao/IIOP_Profile.h"
+#include <cstdio>
 #include <cstdlib>
 
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
@@ -561,7 +562,7 @@ TAO_IIOP_Profile::to_string () const
               tmp = tmp.substr (0, pos + 1);
               tmp[pos] = '\0';
             }
-          ACE_OS::sprintf (buf + std::strlen (buf),
+          std::sprintf (buf + std::strlen (buf),
                         "%s:%c.%c@[%s]:%d",
                         ::the_prefix,
                         digits [this->version_.major],

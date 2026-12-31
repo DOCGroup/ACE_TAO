@@ -16,12 +16,12 @@ namespace TAO
   {
     // synchronized by external locks
     if (!this->context_)
-    {
-      TAOLIB_ERROR ((LM_ERROR,
+      {
+        TAOLIB_ERROR ((LM_ERROR,
                        ACE_TEXT ("TAO (%P|%t) - XtAppContext is undefined.")
                        ACE_TEXT (" Cannot create ACE_XtReactor\n")));
-      return nullptr; // Private and undefined;
-    }
+        return nullptr;
+      }
 
     if (!this->reactor_impl_)
     {

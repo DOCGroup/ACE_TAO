@@ -142,7 +142,7 @@ Nestea_i::save_data ()
 
   char str[MAX_UINT32_STR_LEN];
 
-  ACE_OS::sprintf (str, "%d", this->cans_);
+  ACE_OS::snprintf (str, sizeof str, "%u", static_cast<unsigned int> (this->cans_));
 
   return file.send_n (str, std::strlen (str) + 1);
 }

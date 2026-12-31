@@ -102,7 +102,7 @@ public:
   /// Returns the shutdown flag.
   bool shutdown () const;
 
-  /// Fills in the shutdwon flag.
+  /// Sets the shutdown flag.
   void shutdown (bool);
 
   /// Initialize naming service

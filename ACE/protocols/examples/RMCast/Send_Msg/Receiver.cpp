@@ -64,8 +64,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
         }
 
       if (s == -1 && errno == ENOENT)
-      {
-        ACE_ERROR ((LM_ERROR, ACE_TEXT ("unavailable message detected\n")));
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("unavailable message detected\n")));
 
           // Receive it.
         socket.recv (&msg, sizeof (msg));
@@ -74,19 +74,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
         }
 
       if (s != static_cast<ssize_t> (sizeof (msg)))
-      {
-        ACE_ERROR ((LM_ERROR,
+        {
+          ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("unexpected message size %b, expected %B\n"),
                       s, sizeof (msg)));
-        continue;
-      }
+          continue;
+        }
 
       if (socket.recv (&msg, sizeof (msg)) != s)
-      {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("recv() reported different size than size()\n")));
-        continue;
-      }
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("recv() reported different size than size()\n")));
+          continue;
+        }
 
       if (received[msg.sn] == 1)
         {

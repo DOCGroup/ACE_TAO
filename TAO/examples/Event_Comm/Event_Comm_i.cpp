@@ -20,7 +20,6 @@ public:
   void criteria (char const *criteria);
   char const *criteria () const;
 
-  // = Set/get Event_Comm::Consumer object reference.
   Event_Comm::Consumer *consumer () const;
   void consumer (Event_Comm::Consumer *);
 
@@ -38,7 +37,6 @@ private:
 
   /// Object reference for the consumer.
   Event_Comm::Consumer_ptr consumer_ {};
-  // Object reference for the <Event_Comm::Consumer>.
 };
 
 // = Set/get filtering criteria.

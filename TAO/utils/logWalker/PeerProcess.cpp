@@ -1,4 +1,5 @@
 #include "PeerProcess.h"
+#include <cstdio>
 #include "PeerObject.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
@@ -287,7 +288,7 @@ PeerProcess::object_for (char const *oid, size_t len)
     {
       long index = static_cast<long>(objects_.current_size());
       char alias[20];
-      ACE_OS::sprintf (alias, "obj_%ld", index);
+      std::sprintf (alias, "obj_%ld", index);
       po = new PeerObject(index, alias, this);
       objects_.bind(key, po);
       object_by_index_.bind (index, po);

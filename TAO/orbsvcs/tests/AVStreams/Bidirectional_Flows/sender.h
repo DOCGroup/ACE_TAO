@@ -14,15 +14,6 @@
 #include "orbsvcs/AV/Protocol_Factory.h"
 
 /**
- *  @file sender.h
- *
- *  @brief This application reads data from a file and sends it to a
- *  receiver.
- *
- *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
- */
-
-/**
  * @class Sender_Callback
  *
  * @brief Application defined callback object.
@@ -43,10 +34,6 @@ public:
                      TAO_AV_frame_info *frame_info,
                      ACE_Addr const &peer_address) override;
 
-  // Called when the sender is done sending data and wants to close
-  // down the connection.
-  //  int handle_destroy ();
-
 private:
   /// Keeping a count of the incoming frames.
   int frame_count_;
@@ -62,8 +49,7 @@ class Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 public:
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint const &) = delete;
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
-  /// Create the application callback and return its handle to
-  /// AVStreams for further application callbacks.
+  /// Return the sender callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -108,6 +94,7 @@ public:
   /// Set the protocol object corresponding to the transport protocol chosen.
   void protocol_object (TAO_AV_Protocol_Object *protocol_object);
 
+  /// Return whether the input file has reached its end.
   bool eof () const;
 
   /// Destroy the AVStreams flow and shut down the ORB.

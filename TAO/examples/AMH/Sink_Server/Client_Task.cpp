@@ -46,10 +46,10 @@ Client_Task::parse_args ()
                              "\n",
                              this->argv_ [0]),
                             -1);
-          default:
-            break;
-          }
-      }
+        default:
+          break;
+        }
+    }
   // Indicates successful parsing of the command line
   return 1;
 }

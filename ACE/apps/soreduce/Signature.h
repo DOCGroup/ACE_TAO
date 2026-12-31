@@ -5,17 +5,6 @@
 #ifndef _SIGNATURE_H_
 #define _SIGNATURE_H_
 
-// Signature class encapsulates a single line of nm output. This line may be
-// either an "undefined" name to be resolved, or text or data which resolves
-// the unknowns. Some of the features of the Signature class are currently
-// unused, such as owner_, which is anticipation of analysis that may lead to
-// further code reduction. The premise being that unresolved symbols that are
-// defined within otherwise unused code should not be resolved. However this
-// information is not available in the output of nm. Further research is
-// required.
-//
-// Signatures are reference counted to avoid duplication.
-
 #include <ace/SString.h>
 
 /**
@@ -36,7 +25,7 @@ public:
   Signature &operator= (Signature const &) = delete;
   Signature &operator= (Signature &&) = delete;
   void used ();
-  int used_count() const;
+  size_t used_count () const;
 
   ACE_CString const &name() const;
 

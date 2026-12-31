@@ -31,7 +31,7 @@ Supplier_Input_Handler::close ()
      ACE_ERROR ((LM_ERROR,
                  ACE_TEXT ("%p\n"),
                  ACE_TEXT ("remove_stdin_handler")));
-   }
+  }
    return 0;
 }
 

@@ -29,9 +29,7 @@ Slow_Read_Write_Test::Slow_Read_Write_Test (char const *name,
 }
 
 int
-Slow_Read_Write_Test::run_test (int iterations,
-                                FILE *input_fp,
-                                FILE *output_fp)
+Slow_Read_Write_Test::run_test (size_t iterations, FILE *input_fp, FILE *output_fp)
 {
   ACE_HANDLE const ifd = ACE_OS::fileno (input_fp);
   ACE_HANDLE const ofd = ACE_OS::fileno (output_fp);
@@ -62,9 +60,7 @@ Stdio_Test::Stdio_Test (char const *name,
 }
 
 int
-Stdio_Test::run_test (int iterations,
-                      FILE *input_fp,
-                      FILE *output_fp)
+Stdio_Test::run_test (size_t iterations, FILE *input_fp, FILE *output_fp)
 {
   this->tm_.start ();
 
@@ -91,9 +87,7 @@ Block_Read_Write_Test::Block_Read_Write_Test (char const *name,
 }
 
 int
-Block_Read_Write_Test::run_test (int iterations,
-                                 FILE *input_fp,
-                                 FILE *output_fp)
+Block_Read_Write_Test::run_test (size_t iterations, FILE *input_fp, FILE *output_fp)
 {
   ACE_HANDLE const ifd = ACE_OS::fileno (input_fp);
   ACE_HANDLE const ofd = ACE_OS::fileno (output_fp);
@@ -125,9 +119,7 @@ Block_Fread_Fwrite_Test::Block_Fread_Fwrite_Test (char const *name,
 }
 
 int
-Block_Fread_Fwrite_Test::run_test (int iterations,
-                                   FILE *input_fp,
-                                   FILE *output_fp)
+Block_Fread_Fwrite_Test::run_test (size_t iterations, FILE *input_fp, FILE *output_fp)
 {
   this->tm_.start ();
 
@@ -155,9 +147,7 @@ Mmap1_Test::Mmap1_Test (char const *name, ACE_Profile_Timer &tm) : IO_Test (name
 }
 
 int
-Mmap1_Test::run_test (int iterations,
-                      FILE *input_fp,
-                      FILE *output_fp)
+Mmap1_Test::run_test (size_t iterations, FILE *input_fp, FILE *output_fp)
 {
   ACE_Mem_Map map_input (ACE_OS::fileno (input_fp));
   void * const src = map_input.addr ();
@@ -200,9 +190,7 @@ Mmap2_Test::Mmap2_Test (char const *name, ACE_Profile_Timer &tm) : IO_Test (name
 }
 
 int
-Mmap2_Test::run_test (int iterations,
-                      FILE *input_fp,
-                      FILE *output_fp)
+Mmap2_Test::run_test (size_t iterations, FILE *input_fp, FILE *output_fp)
 {
   ACE_Mem_Map map_input (ACE_OS::fileno (input_fp));
   int size = map_input.size ();

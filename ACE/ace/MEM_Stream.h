@@ -66,6 +66,8 @@ public:
 
   /// Send n bytes, keep trying until n are sent.
   ssize_t send_n (void const *buf, size_t n);
+
+  /// Recv n bytes, keep trying until n are received.
   ssize_t recv_n (void *buf, size_t n);
   /// @}
 

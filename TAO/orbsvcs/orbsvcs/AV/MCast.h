@@ -92,6 +92,7 @@ public:
   ACE_Event_Handler *event_handler () override { return this; }
   void set_peer_addr (ACE_INET_Addr *peer_addr);
 protected:
+  /// Non-owning peer address set by the multicast flow setup.
   ACE_INET_Addr *peer_addr_ {};
   ACE_SOCK_Dgram_Mcast *dgram_mcast_;
 };

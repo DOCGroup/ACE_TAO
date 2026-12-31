@@ -82,7 +82,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      // Initilaize the ORB, POA etc.
       manager.init (argc, argv);
 
       // the command line arguments
@@ -102,8 +101,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_OS::sleep (sleep_delay);
 
-      // Client, who is going to use the merged IOR
-      // Construct that with the managers ORB
       Client_i client_imp (manager.orb ());
       return client_imp.init ();
     }
@@ -460,7 +457,6 @@ Client_i::init ()
     this->orb_->string_to_object (iogrstr);
 
 
-  // Combined IOR stuff
   Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
   if (CORBA::is_nil (server.in ()))

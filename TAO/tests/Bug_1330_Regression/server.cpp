@@ -100,8 +100,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("SERVER (%P): Activated as file://%s\n"),
-                      options.ior_file));
+                  ACE_TEXT ("SERVER (%P): Activated as file://%s\n"),
+                  options.ior_file));
 
       poa_manager->activate ();
 

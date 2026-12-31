@@ -51,8 +51,6 @@ public:
   TAO_Trader& operator= (TAO_Trader const&) = delete;
   TAO_Trader (TAO_Trader&&) = delete;
   TAO_Trader& operator= (TAO_Trader&&) = delete;
-  // The desired combination of interfaces to be passed to the
-  // TAO_Trader constructor.
 
   /// Offer Database Trait.
   using Offer_Database = TAO_Offer_Database<MAP_LOCK_TYPE>;

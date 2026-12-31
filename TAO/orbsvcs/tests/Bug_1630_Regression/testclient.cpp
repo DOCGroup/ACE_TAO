@@ -73,16 +73,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       parameters[0].type = charPrimitive->type() ;
       parameters[0].mode = CORBA::PARAM_IN;
 
-      // ...out long p2...
-      //
       parameters[1].name = CORBA::string_dup ("p2");
       parameters[1].type_def =
          CORBA::PrimitiveDef::_duplicate( longPrimitive.in() ) ;
       parameters[1].type = longPrimitive->type() ;
       parameters[1].mode = CORBA::PARAM_OUT;
 
-      // ...and inout short p3
-      //
       parameters[2].name = CORBA::string_dup ("p3");
       parameters[2].type_def =
          CORBA::PrimitiveDef::_duplicate( shortPrimitive.in() ) ;

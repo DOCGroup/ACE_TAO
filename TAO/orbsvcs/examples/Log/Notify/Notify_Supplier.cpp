@@ -117,28 +117,14 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
 
       supplier_1->connect (this->supplier_admin_.in ());
 
-      // operations:
+      // Event to send through the notification service.
       CosNotification::StructuredEvent event {};
-
-      // EventHeader
-
-      // FixedEventHeader
-      // EventType
-      // string
       event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("*");
-      // string
       event.header.fixed_header.event_type.type_name = CORBA::string_dup ("*");
-      // string
       event.header.fixed_header.event_name = CORBA::string_dup ("myevent");
 
-      // OptionalHeaderFields
-      // PropertySeq
-      // sequence<Property>: string name, any value
       event.header.variable_header.length (1);
 
-      // FilterableEventBody
-      // PropertySeq
-      // sequence<Property>: string name, any value
       event.filterable_data.length (3);
       event.filterable_data[0].name = CORBA::string_dup ("threshold");
 
@@ -150,21 +136,18 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
 
       event.filterable_data[0].value <<= static_cast<CORBA::Long> (4);
 
-      // any
       event.remainder_of_body <<= static_cast<CORBA::Long> (4);
 
       for (int k {}; k < EVENTS_TO_SEND; k++)
       {
         event.filterable_data[0].value <<= static_cast<CORBA::Long> (k);
 
-        // any
-        event.remainder_of_body <<= static_cast<CORBA::Long> (k);
+          event.remainder_of_body <<= static_cast<CORBA::Long> (k);
 
           supplier_1->send_event (event);
         }
 
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Calling NotifyLog get_n_records...\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Calling NotifyLog get_n_records...\n")));
 
       CORBA::ULongLong retval = notify_log_->get_n_records ();
 
@@ -186,8 +169,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
                    ACE_TEXT ("id = %Q, time= %Q\n"),
                    rec_list[j].id, rec_list[j].time));
 
-     ACE_DEBUG ((LM_DEBUG,
-                 ACE_TEXT ("Deleting records...\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Deleting records...\n")));
 
      retval = notify_log_->delete_records (QUERY_LANG, QUERY_2);
 
@@ -242,9 +224,9 @@ Filter_StructuredPushSupplier::disconnect ()
 }
 
 void
-Filter_StructuredPushSupplier::subscription_change
-   (CosNotification::EventTypeSeq const & /*added*/,
-    CosNotification::EventTypeSeq const & /*removed */)
+Filter_StructuredPushSupplier::subscription_change (
+  CosNotification::EventTypeSeq const & /*added*/,
+  CosNotification::EventTypeSeq const & /*removed*/)
 {
   // No-op.
 }

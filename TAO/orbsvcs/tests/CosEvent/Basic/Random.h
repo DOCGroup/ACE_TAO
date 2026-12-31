@@ -118,12 +118,14 @@ private:
   int nsuppliers_;
 
   /// The suppliers
+  /// ACE-allocated pointer array; servants are deactivated and released in run().
   RND_Supplier** suppliers_ {};
 
   /// Number of consumers
   int nconsumers_;
 
   /// The consumers
+  /// ACE-allocated pointer array; servants are deactivated and released in run().
   RND_Consumer** consumers_ {};
 
   /// Maximum recursion

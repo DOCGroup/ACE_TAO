@@ -29,7 +29,7 @@ public:
       {
         /// Query each monitor for its data every 2 seconds, and call the
         /// appropriate display function.
-        for (int i {}; i < 10; ++i)
+        for (size_t i {}; i < 10; ++i)
           {
             ACE_OS::sleep (2);
 
@@ -72,7 +72,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   /// Make sure the monitor checker is spawned before doing anything.
   ACE_OS::sleep (1);
 
-  for (int i {}; i < 10; ++i)
+  for (size_t i {}; i < 10; ++i)
     {
       /// Alternate between letting the CPU sleep and keeping it
       /// busy.

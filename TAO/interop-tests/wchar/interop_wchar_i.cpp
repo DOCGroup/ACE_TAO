@@ -7,8 +7,6 @@ interop_WChar_Passer_i::interop_WChar_Passer_i (CORBA::ORB_ptr o,
 {
 }
 
-// Implementation skeleton destructor
-
 char *
 interop_WChar_Passer_i::orb_name ()
 {

@@ -33,8 +33,6 @@ public:
   TAO_Table_Adapter (TAO_ORB_Core &orb_core);
   ~TAO_Table_Adapter () override;
 
-  // = The TAO_Adapter methods, please check tao/Adapter.h for the
-  // documentation
   void open () override;
   void close (int wait_for_completion) override;
   void check_close (int wait_for_completion) override;

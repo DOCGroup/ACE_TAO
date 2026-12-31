@@ -46,7 +46,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    CORBA::Object_var obj = orb->string_to_object (options.ior);
+      CORBA::Object_var obj = orb->string_to_object (options.ior);
 
       // Force a scope to observe destruction of the smart proxy.
       {
@@ -69,11 +69,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 #if (TAO_HAS_MINIMUM_CORBA == 0)
         // Test the _non_existent function.
-      ACE_DEBUG ((LM_DEBUG, "Testing _non_existent()\n"));
-      CORBA::Boolean const ne = server->_non_existent ();
-      if (ne)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
+        ACE_DEBUG ((LM_DEBUG, "Testing _non_existent()\n"));
+        CORBA::Boolean const ne = server->_non_existent ();
+        if (ne)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
                                "Not a Messenger object reference\n"),
                               1);
         }
@@ -85,25 +85,24 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         server->shutdown ();
 
-      // The following sleep is a hack to make sure the above oneway
-      // request gets sent before we exit. Otherwise, at least on
-      // Windows XP, the server may not even get the request.
-      ACE_Time_Value const tv (0, 100000);
-      ACE_OS::sleep (tv);
-    }
-    // here we should get the smart proxy destructor printout
-    if (!dtor_called) {
-      ACE_ERROR_RETURN ((LM_ERROR,
+        // Allow the preceding oneway shutdown request to reach the server.
+        ACE_Time_Value const tv (0, 100000);
+        ACE_OS::sleep (tv);
+      }
+      // Leaving the scope above should destroy the smart proxy.
+      if (!dtor_called)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
                              "The Smart proxy is not deleted\n"), 1);
-    }
+        }
 
-    orb->destroy ();
-  }
-  catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception ("Client-side exception:");
-    return 1;
-  }
+      orb->destroy ();
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Client-side exception:");
+      return 1;
+    }
 
   return 0;
 }

@@ -5,12 +5,6 @@
 
 // Author: Phil Mesnier
 
-// A Library is a collection of Obj_Modules that define a single shared
-// library. It is used to manipulate the list of unresolved references by
-// removing those that are resolved and adding those brought in by new modules
-// that are required to resolve references.  The Library is responsible
-// for outputting a specialized mpc file to build the reduce footprint library.
-
 #include "Obj_Module.h"
 
 // FUZZ: disable check_for_streams_include
@@ -119,9 +113,10 @@ public:
    */
   void resolve (Sig_List &undefs);
 
-  // Outputs a list of files suitable for inclusion in an mpc file to produce
-  // a subsetted library. If the argument is non-zero, reference countes for
-  // each module are also listed.
+  /**
+   * Writes the object modules needed for a subset library to an MPC file.
+   * Optionally writes reference counts for each module.
+   */
   void write_export_list (bool);
 
   // set the path to find the .so files
@@ -133,7 +128,7 @@ public:
   /// Returns the library name.
   ACE_CString const &name () const;
 
-  // returns non-zero if the module count is > 0.
+  /// Returns true if the library contains object modules.
   bool has_modules () const;
 
 private:

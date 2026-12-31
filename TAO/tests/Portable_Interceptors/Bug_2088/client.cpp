@@ -17,6 +17,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   Client_ORBInitializer,
                   -1);  // No exceptions yet!
 
+  // Keep these typed pointers to inspect the initializer state; the vars own them.
   PortableInterceptor::ORBInitializer_var const initializer_var1 = initializer1;
   PortableInterceptor::ORBInitializer_var const initializer_var2 = initializer2;
 

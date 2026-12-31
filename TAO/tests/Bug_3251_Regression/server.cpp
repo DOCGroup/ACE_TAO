@@ -23,7 +23,7 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
   ACE_UNUSED_ARG (sigUSR2);
 
   pid_t const pid = ACE_OS::fork ();
-  ACE_Log_Msg::instance ()->sync (argv [0]);  // Make %P|%t work right
+  ACE_Log_Msg::instance ()->sync (argv [0]);
 
   if (pid == 0)
     {

@@ -18,7 +18,6 @@
 class ForwardTest_Request_Interceptor
   : public virtual PortableInterceptor::ServerRequestInterceptor
 {
-  // = Server-side echo interceptor.  For checking interceptor visually only.
 public:
   ForwardTest_Request_Interceptor ();
   // cotr.
@@ -33,8 +32,8 @@ public:
 
   void forward_reference (CORBA::Object_ptr forward_location);
 
+  /// Canonical name of the interceptor.
   char * name () override;
-  // Canonical name of the interceptor.
 
   void destroy () override;
 

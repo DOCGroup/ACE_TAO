@@ -102,13 +102,12 @@ namespace TAO
 
   private:
 #if TAO_HAS_TRANSPORT_CURRENT == 1
-    /// This is pointing to the guard that was active prior to
-    /// instantiating us.
+    /// Non-owning pointer to the previous guard in the current thread's stack.
     Transport_Selection_Guard *prev_;
 
 #endif  /* TAO_HAS_TRANSPORT_CURRENT == 1 */
 
-    /// The "real" Transport, i.e. the one selected at present
+    /// Non-owning pointer to the currently selected transport.
     TAO_Transport *curr_;
 
     friend TAO_Export bool

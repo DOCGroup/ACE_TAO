@@ -4,7 +4,6 @@
 
 #include "tao/Strategies/advanced_resource.h"
 
-// Name of file contains ior.
 struct Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://ior")};
@@ -12,13 +11,6 @@ struct Options
   CORBA::ULong event_loop_iterations {6};
   bool shutdown_server {};
 };
-
-// Default event_loop_depth.
-
-// Default event_loop_iterations.
-
-// Flag indicates whether to shutdown remote server or not upon client
-// shutdown.
 
 static int
 parse_args (int argc, ACE_TCHAR **argv, Options &options)

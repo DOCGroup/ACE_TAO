@@ -33,8 +33,6 @@ public:
   int open (void *) override;
 
   void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
-  // This is called when asynchronous read from the socket complete
-  // Handle data from the client.
 
 private:
   ACE_Asynch_Read_Stream ar_;
@@ -53,8 +51,8 @@ public:
 
   // = Dynamic linking hooks.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Initialize the network server.
 
+  /// Close down the server.
   int fini () override;
   // Close down the server.
 
@@ -71,12 +69,12 @@ private:
   ACE_TCHAR rendezvous_[MAXPATHLEN + 1];
   // Meeting place for pipe.
 
+  /// Keeps track of when we shut down due to receipt of the SIGINT
+  /// signal.
   int shutdown_ {};
-  // Keeps track of when we shut down due to receipt of the SIGINT
-  // signal.
 
+  /// Signal handler method.
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override;
-  // Signal handler method.
 };
 
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO || ACE_HAS_AIO_CALLS */

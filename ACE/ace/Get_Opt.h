@@ -387,6 +387,7 @@ private:
     bool operator < (ACE_Get_Opt_Long_Option const &rhs);
 
     /// Long option name.
+    /// Owned string allocated with ACE::strnew and released with matching allocator semantics.
     ACE_TCHAR const *name_;
 
     /// Contains value for @c OPTION_ARG_MODE.

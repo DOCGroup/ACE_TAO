@@ -312,8 +312,8 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       else
         {
           tmp = CosLoadBalancing::LoadManager::_nil ();  // PUSH
+                                                         // monitoring
         }
-                                                       // monitoring
       TAO_LB_Monitor_Signal_Handler signal_handler (orb.in (), root_poa.in (), tmp, location.in ());
 
       if (signal_handler.activate () != 0)

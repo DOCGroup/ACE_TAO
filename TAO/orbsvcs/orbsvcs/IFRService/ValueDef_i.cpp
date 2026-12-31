@@ -959,9 +959,7 @@ TAO_ValueDef_i::describe_value_i ()
                   this->repo_->config ()->get_string_value (excepts_key, stringified, holder);
 
                   // Get the TAO_IDLType_i before 'holder' is clobbered.
-                  idl_type =
-                    TAO_IFR_Service_Utils::path_to_idltype (holder,
-                                                            this->repo_);
+                  idl_type = TAO_IFR_Service_Utils::path_to_idltype (holder, this->repo_);
                   this->repo_->config ()->expand_path (this->repo_->root_key (), holder, except_def_key, false );
                   this->repo_->config ()->get_string_value (except_def_key,
                                                             "name",
@@ -1036,11 +1034,8 @@ TAO_ValueDef_i::describe_value_i ()
 
           // Use the type path for 'defined_in' and 'type'.
 
-          idl_type =
-            TAO_IFR_Service_Utils::path_to_idltype (holder,
-                                                    this->repo_);
-          fv_desc->attributes[i].type =
-            idl_type->type_i ();
+          idl_type = TAO_IFR_Service_Utils::path_to_idltype (holder, this->repo_);
+          fv_desc->attributes[i].type = idl_type->type_i ();
 
           this->repo_->config ()->expand_path (this->repo_->root_key (), holder, attr_def_key, false);
           this->repo_->config ()->get_string_value (attr_def_key,

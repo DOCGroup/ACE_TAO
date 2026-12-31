@@ -149,11 +149,11 @@ public:
 
   int set_local_sec_addr (char** local_sec_addr, int size);
   char** get_local_sec_addr ();
-  int num_local_sec_addrs () const;
+  size_t num_local_sec_addrs () const;
 
   int set_peer_sec_addr (char** peer_sec_addr, int size);
   char** get_peer_sec_addr ();
-  int num_peer_sec_addrs () const;
+  size_t num_peer_sec_addrs () const;
 
   int set_local_addr (ACE_Addr *local_addr);
   ACE_Addr *get_local_addr ();

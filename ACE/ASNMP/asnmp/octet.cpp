@@ -88,7 +88,6 @@ OctetStr::OctetStr( char const  * string, long size):
 }
 
 
-//============[ set the data on an already constructed Octet ]============
 // TODO: should return status since it can fail in so many places
 void OctetStr::set_data (SmiBYTE const *string, long size)
 {
@@ -207,7 +206,6 @@ bool operator== (OctetStr const &lhs, OctetStr const &rhs)
        return false;
 }
 
-//==============[ not equivlence operator overloaded ]================
 bool operator!= (OctetStr const &lhs, OctetStr const &rhs)
 {
    if( lhs.left_comparison( rhs.smival.value.string.len, rhs)!=0)
@@ -216,7 +214,6 @@ bool operator!= (OctetStr const &lhs, OctetStr const &rhs)
        return false;
 }
 
-//==============[ less than < overloaded ]============================
 bool operator< (OctetStr const &lhs, OctetStr const &rhs)
 {
    if( lhs.left_comparison( rhs.smival.value.string.len, rhs)<0)
@@ -225,7 +222,6 @@ bool operator< (OctetStr const &lhs, OctetStr const &rhs)
       return false;
 }
 
-//==============[ less than <= overloaded ]===========================
 bool operator<= (OctetStr const &lhs, OctetStr const &rhs)
 {
    if(( lhs.left_comparison( rhs.smival.value.string.len, rhs)<0) ||
@@ -235,7 +231,6 @@ bool operator<= (OctetStr const &lhs, OctetStr const &rhs)
       return false;
 }
 
-//===============[ greater than > overloaded ]========================
 bool operator> (OctetStr const &lhs, OctetStr const &rhs)
 {
   if( lhs.left_comparison( rhs.smival.value.string.len, rhs)>0)
@@ -244,7 +239,6 @@ bool operator> (OctetStr const &lhs, OctetStr const &rhs)
       return false;
 }
 
-//===============[ greater than >= overloaded ]=======================
 bool operator>= (OctetStr const &lhs, OctetStr const &rhs)
 {
   if(( lhs.left_comparison( rhs.smival.value.string.len, rhs)>0) ||
@@ -254,7 +248,6 @@ bool operator>= (OctetStr const &lhs, OctetStr const &rhs)
      return false;
 }
 
-//===============[ equivlence operator overloaded ]===================
 bool operator== (OctetStr const &lhs, char const *rhs)
 {
    OctetStr to( rhs);
@@ -264,7 +257,6 @@ bool operator== (OctetStr const &lhs, char const *rhs)
        return false;
 }
 
-//===============[ not equivlence operator overloaded ]===============
 bool operator!= (OctetStr const &lhs, char const *rhs)
 {
    OctetStr to( rhs);
@@ -274,7 +266,6 @@ bool operator!= (OctetStr const &lhs, char const *rhs)
        return false;
 }
 
-//===============[ less than < operator overloaded ]==================
 bool operator< (OctetStr const &lhs, char const *rhs)
 {
    OctetStr to( rhs);
@@ -284,7 +275,6 @@ bool operator< (OctetStr const &lhs, char const *rhs)
        return false;
 }
 
-//===============[ less than <= operator overloaded ]=================
 bool operator<= (OctetStr const &lhs, char *rhs)
 {
    OctetStr to( rhs);
@@ -295,7 +285,6 @@ bool operator<= (OctetStr const &lhs, char *rhs)
       return false;
 }
 
-//===============[ greater than > operator overloaded ]===============
 bool operator> (OctetStr const &lhs, char const *rhs)
 {
    OctetStr to( rhs);
@@ -305,7 +294,6 @@ bool operator> (OctetStr const &lhs, char const *rhs)
        return false;
 }
 
-//===============[ greater than >= operator overloaded ]==============
 bool operator>= (OctetStr const &lhs, char const *rhs)
 {
    OctetStr to( rhs);
@@ -316,7 +304,6 @@ bool operator>= (OctetStr const &lhs, char const *rhs)
       return false;
 }
 
-//===============[ append operator, appends a string ]================
 OctetStr &OctetStr::operator+= (char const *a)
 {
   SmiBYTE  *tmp;         // temp pointer
@@ -339,7 +326,6 @@ OctetStr &OctetStr::operator+= (char const *a)
   return *this;
 }
 
-//================[ append one OctetStr to another ]==================
 OctetStr &OctetStr::operator+= (OctetStr const &octetstr)
 {
   SmiBYTE  *tmp;         // temp pointer
@@ -455,7 +441,6 @@ int OctetStr::left_comparison( long const n, OctetStr const &o) const
    return 0;
 }
 
-//================[ return the length of the oid ]=======================
 size_t OctetStr::length () const
 {
    return (size_t) smival.value.string.len;
@@ -476,14 +461,12 @@ int OctetStr::valid() const
    return validity;
 }
 
-//================[ clone() ]=========================================
 SnmpSyntax *OctetStr::clone () const
 {
   OctetStr *tmp = new OctetStr(*this);
   return ( SnmpSyntax *) tmp;
 }
 
-//================[ ASCII format return ]=============================
 char const *OctetStr::to_string ()
 {
   for ( unsigned long i=0; i < smival.value.string.len; ++i) {
@@ -507,8 +490,6 @@ char const *OctetStr::to_string ()
   return output_buffer;
 }
 
-
-//================[ general Value = operator ]========================
 SnmpSyntax &OctetStr::operator= (SnmpSyntax &val)
 {
    // protect against assignment from self
@@ -535,7 +516,6 @@ SnmpSyntax &OctetStr::operator= (SnmpSyntax &val)
   return *this;
 }
 
-//================[ format the output into hex ]========================
 char const *OctetStr::to_string_hex ()
 {
   int cnt;

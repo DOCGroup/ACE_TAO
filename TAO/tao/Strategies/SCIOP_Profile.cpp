@@ -1,4 +1,5 @@
 #include "tao/Strategies/SCIOP_Profile.h"
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <memory>
@@ -339,7 +340,7 @@ TAO_SCIOP_Profile::to_string () const
 
   static char const digits [] = "0123456789";
 
-  ACE_OS::sprintf (buf,
+  std::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s:%d%c%s",
                    ::prefix_,
                    digits [this->version_.major],

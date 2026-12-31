@@ -187,6 +187,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       POAManager_var const poa_manager (root_poa->the_POAManager ());
 
       StateTransferImpl * const impl = new StateTransferImpl (orb.in ());
+      // Transfer the initial servant reference to the owning var.
       ServantBase_var const impl_var (impl);
 
       PortableServer::ObjectId_var const id_act = root_poa->activate_object (impl);
@@ -211,10 +212,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                  ior_output_file,
                                  ior.in ()),
                                 1);
-        }
+            }
 
-        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-      }
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+        }
 
       ACE_DEBUG ((LM_DEBUG, "Server is ready, IOR is in '%s'\n", ior_output_file));
 

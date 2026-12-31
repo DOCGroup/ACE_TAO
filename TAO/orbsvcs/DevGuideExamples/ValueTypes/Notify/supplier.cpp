@@ -119,9 +119,8 @@ public:
     reactor_->schedule_timer(this, nullptr, tv, ACE_Time_Value::zero);
   }
 
-  void disconnect_push_supplier () override {
-    // this should never be called. The notify service uses this to allow its
-    // clients to disconnect gracefully.
+  void disconnect_push_supplier () override
+  {
     std::cout << "disconnect_push_supplier()." << std::endl;
   }
 

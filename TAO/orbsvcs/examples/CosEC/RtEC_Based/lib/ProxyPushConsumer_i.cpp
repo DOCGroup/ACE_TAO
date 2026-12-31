@@ -27,7 +27,6 @@ public:
   TAO_CosEC_PushSupplierWrapper &operator= (TAO_CosEC_PushSupplierWrapper &&) = delete;
 
   void disconnect_push_supplier () override;
-  // Disconnects the push supplier.
 
 private:
   // @@ Pradeep: are you sure you want to go through the CORBA
@@ -38,7 +37,6 @@ private:
   // suspect the answers are "not" for both]
   /// The Cos PushSupplier being proxied.
   CosEventComm::PushSupplier_var supplier_;
-  // The Cos PushSupplier that we're proxying for.
 };
 
 #if defined(_MSC_VER)

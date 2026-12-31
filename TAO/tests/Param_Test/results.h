@@ -26,7 +26,6 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 class Results
 {
 public:
-  /// ctor
   Results () = default;
   ~Results ();
 

@@ -63,12 +63,9 @@ private:
 
   /// Number of suppliers whose shutdown events are expected.
   int n_suppliers_;
-  // The number of suppliers that are feeding this consumer, we
-  // terminate once we receive a shutdown event from each supplier.
 
   /// Proxy used to receive events from the event channel.
   RtecEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;
-  // We talk to the EC using this proxy.
 
   TAO_SYNCH_MUTEX lock_;
   /// Number of events received.
@@ -81,12 +78,9 @@ private:
 
   /// Number of shutdown events received so far.
   int shutdown_count_ {};
-  // How many shutdown events we have received.
 
   /// Seconds to wait after receiving the first event.
   int stall_length_;
-  // How long (in seconds) we wait to continue processing
-  // after receiving the first push.
 };
 
 #endif /* ECT_CONSUMER_H */

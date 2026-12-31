@@ -85,7 +85,7 @@ void
 ACE_XtReactor::TimerCallbackProc (XtPointer closure, XtIntervalId * /* id */)
 {
   ACE_XtReactor *const self = static_cast<ACE_XtReactor *> (closure);
-  self->timeout_ = 0;
+  self->timeout_ = {};
 
   // Deal with any timer events
   ACE_Select_Reactor_Handle_Set handle_set;

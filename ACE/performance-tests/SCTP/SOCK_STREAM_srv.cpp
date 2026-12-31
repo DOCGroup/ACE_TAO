@@ -46,7 +46,7 @@ struct Stream_Deleter
 
 using Stream_Ptr = std::unique_ptr<ACE_SOCK_Stream, Stream_Deleter>;
 
-// Own the connection until setup fails or the worker finishes.
+// structure to bundle arguments for thread functions
 struct ArgStruct
 {
   ArgStruct &operator= (ArgStruct const &) = delete;
@@ -356,8 +356,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n"),
                     ACE_TEXT ("select")));
+      // check to see if select timed out.
       }
-    // check to see if select timed out.
     else if (result == 0){
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) select timed out\n")));

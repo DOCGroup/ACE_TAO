@@ -41,7 +41,6 @@ public:
   void dump_throughput ();
 
 protected:
-  // = Methods
   ~TAO_Notify_ThreadPool_Consumer () override = default;
 
   /// Connect the Consumer to the EventChannel.

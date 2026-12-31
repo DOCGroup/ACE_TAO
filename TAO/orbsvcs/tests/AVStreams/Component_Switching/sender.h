@@ -68,8 +68,7 @@ class Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 public:
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint const &) = delete;
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
-  //// Create the application callback and return its handle to
-  //// AVStreams for further application callbacks.
+  /// Return the sender callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -129,7 +128,7 @@ private:
   /// Endpoint strategy used by the sender.
   SENDER_ENDPOINT_STRATEGY endpoint_strategy_;
 
-  //// The sender MMDevice.
+  /// Non-owning pointer to the POA-managed sender MMDevice servant.
   TAO_MMDevice *sender_mmdevice_ {};
 
   //// Number of frames sent.

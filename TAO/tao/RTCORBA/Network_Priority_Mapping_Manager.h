@@ -88,7 +88,7 @@ public:
   TAO_Network_Priority_Mapping_Manager_var &operator= (TAO_Base_var const &rhs) = delete;
   TAO_Network_Priority_Mapping_Manager_var ();
   TAO_Network_Priority_Mapping_Manager_var (TAO_Network_Priority_Mapping_Manager_ptr);
-  TAO_Network_Priority_Mapping_Manager_var (TAO_Network_Priority_Mapping_Manager_var const &); // copy constructor
+  TAO_Network_Priority_Mapping_Manager_var (TAO_Network_Priority_Mapping_Manager_var const &);
   ~TAO_Network_Priority_Mapping_Manager_var ();
 
   TAO_Network_Priority_Mapping_Manager_var &operator= (TAO_Network_Priority_Mapping_Manager_ptr);

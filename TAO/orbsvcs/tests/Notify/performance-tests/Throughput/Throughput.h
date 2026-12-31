@@ -64,7 +64,7 @@ public:
   // = StructuredPushSupplier methods
   void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Accumulate the throughput statistics into @a throughput
   void accumulate_into (ACE_Throughput_Stats& throughput) const;
 
   /// Report the collected throughput statistics using @a msg and @a gsf.

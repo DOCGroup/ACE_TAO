@@ -51,7 +51,6 @@ Server_Task::svc ()
       CORBA::String_var ior =
         sorb_->object_to_string (test_obj.in ());
 
-      // Output the IOR to the <ior_output_file>
       {
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (output_, "w"), &ACE_OS::fclose);

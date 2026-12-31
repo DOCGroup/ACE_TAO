@@ -71,8 +71,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      /* Create, register factories */
-
       Supports_Test::Node_init *node_factory {};
 
       ACE_NEW_RETURN (node_factory, node_init_impl, 1);
@@ -110,9 +108,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_ASSERT (returned_factory == node_factory);
 
       node_factory2->_remove_ref ();
-
-
-      /* Get test object reference */
 
       CORBA::Object_var tmp = orb->string_to_object (options.ior);
 

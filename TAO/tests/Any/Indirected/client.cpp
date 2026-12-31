@@ -16,8 +16,6 @@ recursive_union_test ()
 
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("Executing recursive union test\n")));
-
-
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("* Simple marshaling -> demarshaling\n")));
   {
@@ -75,6 +73,7 @@ recursive_union_test ()
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("* Marshaling -> demarshaling with external reference\n")));
   {
+    // Keep an external reference to the nested indirected typecode alive.
     CORBA::TypeCode_var tc {};
 
     {
@@ -224,6 +223,7 @@ recursive_union_test ()
 //      rc = false;
 //    }
 
+    // Allocator initialization makes a byte-for-byte check unreliable.
     TAO_InputCDR in2 (out2);
 
     if (TAO_debug_level >= 1)
@@ -241,11 +241,11 @@ recursive_union_test ()
       }
 
     if (!the_out_any._tao_get_typecode ()->equal (the_out_any2._tao_get_typecode ()))
-    {
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("extracted recursive typecodes differ\n")));
-      rc = false;
-    }
+      {
+        ACE_ERROR ((LM_ERROR,
+                    ACE_TEXT ("extracted recursive typecodes differ\n")));
+        rc = false;
+      }
   }
   // Any's typecodes out of scope
   if (TAO_debug_level >= 1)

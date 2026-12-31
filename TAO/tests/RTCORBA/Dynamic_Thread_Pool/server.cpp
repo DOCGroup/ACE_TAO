@@ -286,17 +286,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return result;
       }
 
-      // Make sure we can support multiple priorities that are required
-      // for this test.
       if (!check_supported_priorities (orb.in ()))
       {
         return 2;
       }
 
-      // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;
-
-      // Create task.
       Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
@@ -324,7 +319,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_ASSERT (0);
         }
 
-      // Wait for task to exit.
       result = thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }

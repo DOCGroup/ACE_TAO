@@ -58,8 +58,8 @@ public:
   int init (char const *arg);
 
   // = The RtecUDPAdmin::AddrServer methods
-  virtual void get_addr (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Addr_out addr) override;
-  virtual void get_address (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Address_out addr6) override;
+  void get_addr (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Addr_out addr) override;
+  void get_address (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Address_out addr6) override;
 
   /// Prints out complete content of the address server. Useful for
   /// debugging.

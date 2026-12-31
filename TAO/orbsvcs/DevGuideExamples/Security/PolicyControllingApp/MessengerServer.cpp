@@ -22,7 +22,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       default:
       ;
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 int

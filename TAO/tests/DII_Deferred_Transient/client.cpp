@@ -71,7 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       req->send_oneway ();
 
-      ACE_OS::sleep(1); // give it some time
+      ACE_OS::sleep (1); // Give the server time to terminate.
 
       ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Multiple deferred twoway DII (with discarded replies)\n"));
 

@@ -258,8 +258,6 @@ ACE_Pipe::open (ACE_HANDLE handles[2])
     }
 }
 
-// Do nothing...
-
 ACE_Pipe::ACE_Pipe ()
 {
   ACE_TRACE ("ACE_Pipe::ACE_Pipe");
@@ -308,10 +306,6 @@ int ACE_Pipe::close_write ()
   return this->close_handle (1);
 }
 
-// Send N char *ptrs and int lengths.  Note that the char *'s precede
-// the ints (basically, an varargs version of writev).  The count N is
-// the *total* number of trailing arguments, *not* a couple of the
-// number of tuple pairs!
 #if !defined (ACE_LACKS_VA_FUNCTIONS)
 ssize_t
 ACE_Pipe::send (size_t n, ...) const

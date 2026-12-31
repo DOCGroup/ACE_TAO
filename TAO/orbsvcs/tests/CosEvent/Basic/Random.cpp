@@ -208,7 +208,6 @@ RND_Driver::timer (CORBA::Any const & e)
       {
         CORBA::Long recursion {};
         e >>= recursion;
-        // ACE_DEBUG ((LM_DEBUG, "Pushing an event\n"));
         if (recursion < this->max_recursion_)
           {
             CORBA::Any new_event {};
@@ -224,7 +223,6 @@ RND_Driver::timer (CORBA::Any const & e)
     case 3:
     case 4:
     case 5:
-      // ACE_DEBUG ((LM_DEBUG, "Received event\n"));
       break;
 
     case 6:

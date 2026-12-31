@@ -8,7 +8,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_PG
 {
-
   ACE_INLINE
   Properties_Encoder::NamedValue::NamedValue (ACE_CString const & name, PortableGroup::Value const & value)
     : name_ (name)

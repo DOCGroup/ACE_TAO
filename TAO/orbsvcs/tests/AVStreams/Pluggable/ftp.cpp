@@ -16,8 +16,6 @@ int
 FTP_Client_StreamEndPoint::get_callback (char const *,
                                          TAO_AV_Callback *&callback)
 {
-  // Create and return the clienmt application callback and return to the AVStreams
-  // for further upcalls.
   callback = std::addressof (this->callback_);
   return 0;
 }
@@ -54,7 +52,6 @@ int
 Client::parse_args (int argc,
                     ACE_TCHAR *argv[])
 {
-  // Parse command line arguments
   ACE_Get_Opt opts (argc, argv, ACE_TEXT ("f:l:a:p:r:sd"));
 
   this->use_sfp_ = 0;
@@ -254,10 +251,7 @@ Client::init (int argc,
   flow_spec.length (1);
   flow_spec[0] = CORBA::string_dup (entry.entry_to_string ());
 
-  AVStreams::MMDevice_var client_mmdevice =
-    this->client_mmdevice_._this ();
-
-  // Bind/Connect  the client and server MMDevices.
+  AVStreams::MMDevice_var client_mmdevice = this->client_mmdevice_._this ();
   CORBA::Boolean bind_result =
     this->streamctrl_.bind_devs (client_mmdevice.in (),
                                  this->server_mmdevice_.in (),
@@ -272,7 +266,6 @@ Client::init (int argc,
   return 0;
 }
 
-// Method to send data at the specified rate
 int
 Client::pace_data ()
 {
@@ -327,9 +320,6 @@ Client::pace_data ()
 
           if ( this->count_ > 1)
             {
-              // Greater than the first frame.
-
-              // Stop the timer that was started just before the previous frame was sent.
               last_frame_sent_time.stop ();
 
               // Get the time elapsed after sending the previous frame.
@@ -359,7 +349,6 @@ Client::pace_data ()
                 }
             }
 
-          // Start timer before sending the frame.
           last_frame_sent_time.start ();
 
           // Send frame.
@@ -375,7 +364,6 @@ Client::pace_data ()
           this->mb.reset ();
         } // end while
 
-      // Since the file is read stop the stream.
       AVStreams::flowSpec stop_spec (1);
       CLIENT::instance ()->streamctrl ()->destroy (stop_spec);
 
@@ -397,20 +385,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
-
-      CORBA::Object_var obj
-        = orb->resolve_initial_references ("RootPOA");
-
-      //Get the POA_var object from Object_var
-      PortableServer::POA_var root_poa
-        = PortableServer::POA::_narrow (obj.in ());
-
-      PortableServer::POAManager_var mgr
-        = root_poa->the_POAManager ();
-
+      CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var root_poa = PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POAManager_var mgr = root_poa->the_POAManager ();
       mgr->activate ();
 
-      // Initialize the AV STream components.
       TAO_AV_CORE::instance ()->init (orb.in (), root_poa.in ());
 
       // INitialize the Client.

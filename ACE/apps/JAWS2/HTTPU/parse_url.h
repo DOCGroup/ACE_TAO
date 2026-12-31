@@ -11,14 +11,6 @@
  */
 class HTTPU_Export HTTP_Parse_URL
 {
-  // CAVEAT:
-
-  // The user of the class is responsible for testing the difference
-  // between a missing username versus an empty one.  Same goes for
-  // password The RFC (1738) makes the differentiation for username
-  // and password.  If the hostname is missing (or empty), this class
-  // always returns a null value for the host.
-
 public:
   HTTP_Parse_URL (char const *url = nullptr);
   ~HTTP_Parse_URL ();

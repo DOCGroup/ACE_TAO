@@ -86,8 +86,6 @@ Task::svc ()
 
       object = this->orb_->resolve_initial_references ("RTCurrent");
       RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
-
-      // We need to set the client thread CORBA priority
       current->the_priority (get_implicit_thread_CORBA_priority (this->orb_.in ()));
 
       CORBA::Long tc = 0;
@@ -100,7 +98,6 @@ Task::svc ()
                           i,
                           mtc);
 
-          // Each 2 iterations sleep 5 seconds
           if (i % 2 == 0)
           {
             ACE_OS::sleep (5);
@@ -173,24 +170,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           test->shutdown ();
         }
       else
-      {
-        // Thread Manager for managing task.
-        ACE_Thread_Manager thread_manager;
+        {
+          ACE_Thread_Manager thread_manager;
+          Task task (thread_manager, orb.in (), options);
+          long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
-        // Create task.
-        Task task (thread_manager, orb.in (), options);
-
-        // Task activation flags.
-        long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
-
-        // Activate task.
-        result =
-          task.activate (flags);
-        if (result == -1)
-          {
-            if (errno == EPERM)
-              {
-                ACE_ERROR_RETURN ((LM_ERROR,
+          result = task.activate (flags);
+          if (result == -1)
+            {
+              if (errno == EPERM)
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR,
                                      "Cannot create thread with scheduling policy %C\n"
                                      "because the user does not have the appropriate privileges, "
                                      "terminating program....\n"
@@ -203,10 +193,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_ASSERT (0);
           }
 
-        // Wait for task to exit.
-        result =
-          thread_manager.wait ();
-        ACE_ASSERT (result != -1);
+          result = thread_manager.wait ();
+          ACE_ASSERT (result != -1);
 
         if (decreased == false)
           {

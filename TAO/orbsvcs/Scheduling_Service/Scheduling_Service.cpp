@@ -15,7 +15,6 @@ TAO_Scheduling_Service::TAO_Scheduling_Service (int argc, ACE_TCHAR * argv[])
   this->init (argc, argv);
 }
 
-// Initialize the Scheduling Service with the arguments.
 int
 TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
 {

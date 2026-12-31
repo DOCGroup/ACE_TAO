@@ -66,12 +66,10 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       DsLogAdmin::LogId logid {};
 
       DsEventLogAdmin::EventLog_var const event_log =
-      // DsLogAdmin::Log_var event_log =
         this->event_log_factory_->create (logfullaction,
                                           max_size,
                                           threshold,
                                           logid);
-
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Create returned logid = %u\n"), logid));
 
@@ -119,8 +117,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
                   "id = %Q, time= %Q\n",
                   rec_list[j].id, rec_list[j].time));
 
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Deleting records...\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Deleting records...\n")));
 
       retval = event_log->delete_records (QUERY_LANG, QUERY_2);
 

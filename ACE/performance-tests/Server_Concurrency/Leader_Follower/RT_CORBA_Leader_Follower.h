@@ -84,14 +84,14 @@ public:
   explicit Leader_Follower_Task (Synchronisers &synch);
 
   /// Messages consumed
-  int processed () const;
+  size_t processed () const;
 
   /// Method that is run by a daemon thread
   int svc () override;
 
 private:
   /// Number of messages processed by this thread
-  int messages_consumed_;
+  size_t messages_consumed_;
 
   /// Our reference to the synchroniser
   Synchronisers &synch_;

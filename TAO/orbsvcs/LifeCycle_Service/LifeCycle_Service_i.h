@@ -44,8 +44,6 @@ public:
                          char const * description,
                          CORBA::Object_ptr object) override;
 
-  // Registers a factory with specified properties
-
 private:
   Factory_Trader * factory_trader_ptr_;
 

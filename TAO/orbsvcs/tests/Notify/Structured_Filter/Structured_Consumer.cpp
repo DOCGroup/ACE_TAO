@@ -98,12 +98,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosNotifyFilter::Filter_var filter =
         ffact->create_filter (GRAMMAR);
 
-      if (CORBA::is_nil (filter.in ()))
-      {
-        ACE_ERROR ((LM_ERROR,
-          ACE_TEXT (" (%P|%t) Consumer unable to initialize filter.\n")));
-        return 1;
-      }
+        if (CORBA::is_nil (filter.in ()))
+          {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT (" (%P|%t) Consumer unable to initialize filter.\n")));
+            return 1;
+          }
 
         CosNotifyFilter::ConstraintExpSeq constraint_list (1);
         constraint_list.length (1);

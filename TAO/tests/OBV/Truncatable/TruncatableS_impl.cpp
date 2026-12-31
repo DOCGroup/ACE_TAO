@@ -1,4 +1,5 @@
 #include "TruncatableS_impl.h"
+#include <cstdio>
 #include <cstring>
 #include "ace/OS_NS_stdio.h"
 
@@ -152,7 +153,7 @@ Test_impl::op5 (CORBA::Any const &val, char const *id, ::OBV_TruncatableTest::TV
         }
       char *tmp = CORBA::string_alloc (
         static_cast<CORBA::ULong> (std::strlen (id) + std::strlen (desc) + 2));
-      ACE_OS::sprintf (tmp, "%s: %s", id, desc);
+      std::sprintf (tmp, "%s: %s", id, desc);
       CORBA::string_free (desc);
       desc = tmp;
 

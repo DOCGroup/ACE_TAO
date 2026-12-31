@@ -32,7 +32,6 @@ public:
 
   /// Gets the object ID.
   CORBA::Short id () override;
-  // Gets id.
 
 private:
   short id_;
@@ -91,39 +90,39 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR ((LM_ERROR,
                        ACE_TEXT ("Invalid depth, must be 2 or more\n")));
-          ACE_OS::exit (1);
-        }
-        c_depth = i;
-        break;
-      case 'o':
-        i = ACE_OS::atoi(get_opts.opt_arg ());
-        if (i<2)
-        {
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("Invalid breadth, must be 2 or more\n")));
-          ACE_OS::exit (1);
-        }
-        o_breadth = i;
-        break;
-      case 'p':
-        ns1ref = get_opts.opt_arg ();
-        break;
-      case 't':
-        i = ACE_OS::atoi (get_opts.opt_arg ());
-        if (i<1)
-        {
-          ACE_ERROR ((LM_ERROR,
+            ACE_OS::exit (1);
+          }
+          c_depth = i;
+          break;
+        case 'o':
+          i = ACE_OS::atoi(get_opts.opt_arg ());
+          if (i<2)
+          {
+            ACE_ERROR ((LM_ERROR,
+                        ACE_TEXT ("Invalid breadth, must be 2 or more\n")));
+            ACE_OS::exit (1);
+          }
+          o_breadth = i;
+          break;
+        case 'p':
+          ns1ref = get_opts.opt_arg ();
+          break;
+        case 't':
+          i = ACE_OS::atoi (get_opts.opt_arg ());
+          if (i<1)
+          {
+            ACE_ERROR ((LM_ERROR,
                         ACE_TEXT ("Invalid number of test runs. ")
                         ACE_TEXT ("Must be 1 or more\n")));
-          ACE_OS::exit (1);
-        }
-        test_runs = i;
-        break;
-      case 'q':
-        ns2ref = get_opts.opt_arg ();
-        break;
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
+            ACE_OS::exit (1);
+          }
+          test_runs = i;
+          break;
+        case 'q':
+          ns2ref = get_opts.opt_arg ();
+          break;
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("Argument %c \n usage:  %s")
                              ACE_TEXT (" [-b <breadth of context tree>]")
                              ACE_TEXT (" [-d <depth of context tree>]")
@@ -344,6 +343,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // Not on replica --- as it should be.
         if (retried)
           {
+            // Was found on the retry
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT ("Was removed after short wait.\n")));
           }
@@ -412,6 +412,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // Not on replica --- as it should be.
         if (retried)
           {
+            // Was found on the retry
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT("Was removed after short wait.\n")));
           }

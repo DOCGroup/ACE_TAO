@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstdio>
 #include "orbsvcs/Event/EC_Priority_Dispatching.h"
 #include "orbsvcs/Event/EC_Dispatching_Task.h"
 #include "orbsvcs/Event/EC_Event_Channel_Base.h"
@@ -46,7 +47,7 @@ TAO_EC_Priority_Dispatching::activate ()
           RtecScheduler::Period_t period =
             ACE_CU64_TO_CU32 (ACE_Scheduler_Rates[i]);
           char buf[128];
-          ACE_OS::sprintf (buf, "Dispatching_Task-%d.us", period);
+          std::sprintf (buf, "Dispatching_Task-%d.us", period);
 
           RtecScheduler::handle_t rt_info =
             this->scheduler_->create (buf);

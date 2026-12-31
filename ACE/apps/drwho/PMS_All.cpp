@@ -1,4 +1,5 @@
 #include "Options.h"
+#include <cstdio>
 #include "HT_Server.h"
 #include "PMS_All.h"
 #include "ace/ACE.h"
@@ -28,7 +29,7 @@ PMS_All::encode (char *packet, int &packet_length)
   Protocol_Record *prp;
   char *buf_ptr = packet;
 
-  ACE_OS::sprintf (buf_ptr, "Users   %d", this->get_total_users ());
+  std::sprintf (buf_ptr, "Users   %d", this->get_total_users ());
   buf_ptr += std::strlen (buf_ptr) + 1;
 
   // We only send back info on friends that we actually see logged in.

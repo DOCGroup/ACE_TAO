@@ -229,7 +229,7 @@ TAO::PICurrent_Impl::pop ()
     }
   else
     {
-      throw ::CORBA::INTERNAL (); // Should only call push if we have a stack
+      throw ::CORBA::INTERNAL (); // Should only call pop if we have a stack
     }
 }
 

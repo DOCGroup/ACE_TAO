@@ -29,7 +29,6 @@ public:
   ECT_Consumer_Driver& operator= (ECT_Consumer_Driver const&) = delete;
   ECT_Consumer_Driver& operator= (ECT_Consumer_Driver&&) = delete;
 
-  // Maximum number of consumers.
   static constexpr int MAX_CONSUMERS {16};
 
   /// Connect to the named services, receive events, and print results.
@@ -79,11 +78,9 @@ private:
   // The name of a file where the process stores its pid
 
   CORBA::ORB_var orb_ {};
-  // A reference to the ORB, to shut it down properly.
 
   TAO_SYNCH_MUTEX lock_;
   int active_count_ {};
-  // How many consumers are still receiving events.
 };
 
 #endif /* ECT_CONSUMER_DRIVER_H */

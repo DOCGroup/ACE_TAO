@@ -1,4 +1,5 @@
 #include "tao/PortableServer/PortableServer.h"
+#include <cstdio>
 #include "tao/ORB_Constants.h"
 #include "tao/ORB.h"
 #include "ace/Get_Opt.h"
@@ -89,7 +90,7 @@ object_creation_test (PortableServer::POA_ptr poa,
   for (int i = 0; i != niterations; ++i)
     {
       char buf[16] {};
-      ACE_OS::sprintf (buf, "Object_%8.8x", i);
+      std::snprintf (buf, sizeof (buf), "Object_%8.8x", i);
       PortableServer::ObjectId_var oid
         (PortableServer::string_to_ObjectId (buf));
 

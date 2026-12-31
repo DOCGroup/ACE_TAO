@@ -204,6 +204,7 @@ Peer_Handler<PEER_STREAM>::handle_close (ACE_HANDLE h,
         }
       else
         {
+          // No reactor is responsible for closing this handler.
           delete this;
         }
     }

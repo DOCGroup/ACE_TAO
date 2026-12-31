@@ -140,7 +140,6 @@ public:
   /// Modify and get the source for the CDR allocators
   int cdr_allocator_source ();
 
-  // = Resource Retrieval
   int use_locked_data_blocks () const override;
   ACE_Reactor *get_reactor () override;
   void reclaim_reactor (ACE_Reactor *) override;
@@ -203,7 +202,7 @@ protected:
   /// The type of data blocks that the ORB should use
   int use_locked_data_blocks_;
 
-  /// The number of the different types of Parsers.
+  /// Number of parser names in the owned array below.
   int parser_names_count_;
 
   /// Array consisting of the names of the parsers

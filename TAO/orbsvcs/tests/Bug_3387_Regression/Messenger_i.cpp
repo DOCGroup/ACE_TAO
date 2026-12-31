@@ -73,11 +73,6 @@ CORBA::Boolean Messenger_i::send_message (
 {
   ACE_OS::printf("Message from: %s\nSubject:      %s\nMessage:      %s\n",
                user_name, subject, message);
-  //cout << "Message from: " << user_name << endl;
-  //cout << "Subject:      " << subject << endl;
-  //cout << "Message:      " << message << endl;
-
-  // Event Definition
   CosNotification::StructuredEvent event;
 
   event.header.fixed_header.event_type.domain_name =

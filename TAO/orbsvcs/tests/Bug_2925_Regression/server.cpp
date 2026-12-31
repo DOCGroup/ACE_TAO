@@ -69,13 +69,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT (" (%P|%t) Panic: nil RootPOA\n")),
-                             1);
+                            1);
         }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      // servant
       Hello_Impl *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
                       Hello_Impl (orb.in (), &logger),

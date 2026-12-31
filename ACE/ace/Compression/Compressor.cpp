@@ -30,9 +30,9 @@ ACE_Compressor::uncompressed_bytes () const
 void
 ACE_Compressor::reset_stats ()
 {
-    ACE_GUARD (ACE_SYNCH_MUTEX, ace_mon, this->mutex_);
-    this->compressed_bytes_   = 0;
-    this->uncompressed_bytes_ = 0;
+  ACE_GUARD (ACE_SYNCH_MUTEX, ace_mon, this->mutex_);
+  this->compressed_bytes_ = {};
+  this->uncompressed_bytes_ = {};
 }
 
 void

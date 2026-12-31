@@ -31,8 +31,8 @@ class Today : public Magazine
 public:
   Today &operator= (Today const &) = delete;
   Today &operator= (Today &&) = delete;
-  // The virtual abstract class method which returns the title of the
-  // magazine.
+  /// The virtual abstract class method which returns the title of the
+  /// magazine.
   void title () override;
 
   /// Overload new and delete so the object uses the memory allocator

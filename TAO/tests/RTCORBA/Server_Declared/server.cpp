@@ -9,9 +9,6 @@
 
 class Test_i : public POA_Test
 {
-  // = TITLE
-  //   An implementation for the Test interface in test.idl
-  //
 public:
   Test_i (CORBA::ORB_ptr orb);
   Test_i (Test_i const &) = delete;
@@ -52,8 +49,6 @@ Test_i::test_method (CORBA::Short priority)
   }
 
   CORBA::Short const servant_thread_priority = current->the_priority ();
-
-  // Print out the info.
   if (servant_thread_priority != priority)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -171,12 +166,9 @@ create_object (RTPortableServer::POA_ptr poa,
   }
 
   CORBA::Object_var const server = poa->id_to_reference (id.in ());
-
-  // Print out the IOR.
   CORBA::String_var const ior = orb->object_to_string (server.in ());
   ACE_DEBUG ((LM_DEBUG, "<%C>\n\n", ior.in ()));
 
-  // Print ior to the file.
   if (filename != nullptr)
     {
       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
@@ -221,30 +213,22 @@ Task::svc ()
 {
   try
     {
-      // RTORB.
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("RTORB");
+      CORBA::Object_var object = this->orb_->resolve_initial_references ("RTORB");
       RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
       if (check_for_nil (rt_orb.in (), "RTORB") == -1)
       {
         return -1;
       }
 
-      // RootPOA.
-      object =
-        this->orb_->resolve_initial_references("RootPOA");
+      object = this->orb_->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
       if (check_for_nil (root_poa.in (), "RootPOA") == -1)
       {
         return -1;
       }
 
-      // POAManager.
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      // Create child POA with SERVER_DECLARED PriorityModelPolicy,
-      // and MULTIPLE_ID id uniqueness policy (so we can use one
-      // servant to create several objects).
       CORBA::PolicyList poa_policy_list;
       poa_policy_list.length (2);
       poa_policy_list[0] = rt_orb->create_priority_model_policy (RTCORBA::SERVER_DECLARED, this->options_.poa_priority);
@@ -269,7 +253,6 @@ Task::svc ()
         return -1;
       }
 
-      // Create object 2 (override POA's priority).
       ACE_DEBUG ((LM_DEBUG, "\nActivated object two as "));
       result = create_object (rt_poa.in (),
                               this->orb_.in (),
@@ -300,7 +283,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Server_Options options {};
   try
     {
-      // ORB.
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
@@ -309,17 +291,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      // Make sure we can support multiple priorities that are required
-      // for this test.
       if (!check_supported_priorities (orb.in ()))
       {
         return 2;
       }
 
-      // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;
-
-      // Create task.
       Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
@@ -348,9 +325,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_ASSERT (0);
         }
 
-      // Wait for task to exit.
-      result =
-        thread_manager.wait ();
+      result = thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
   catch (CORBA::Exception const &ex)

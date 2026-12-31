@@ -93,6 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Create an object
       Time_impl * const time_servant = new Time_impl;
+      // Keep an owning servant reference until the POA has been destroyed.
       PortableServer::ServantBase_var self_manage (time_servant);
 
       poa->activate_object_with_id (ServerId.in (),
@@ -123,10 +124,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       inc->rebind (service_name,
                    tm.in ());
 
-      // Run the event loop for fun
       ACE_Time_Value tv (3, 0);
-
-      // Accept requests
       orb->run (std::addressof (tv));
 
       rootpoa->destroy (false, false);

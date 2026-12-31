@@ -60,7 +60,7 @@ public:
   virtual int close ();
 
   /// Close down the message queue and release all resources.
-  virtual ~ACE_Message_Queue_NT ();
+  ~ACE_Message_Queue_NT () override;
 
   /// @name Enqueue and dequeue methods
   /// @{

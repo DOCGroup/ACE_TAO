@@ -23,12 +23,12 @@ public:
   /// Initialization hook.
   int init (int argc, ACE_TCHAR *argv[]) override;
 
+  /// Timeout hook.
   int handle_timeout (ACE_Time_Value const &,
                       void const *) override;
-  // Timeout hook.
 
+  /// Close hook.
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
-  // Close hook.
 
 protected:
   ACE_TCHAR name_[BUFSIZ];
@@ -44,8 +44,8 @@ private:
   int max_timeouts_;
   // Maximum number of timeouts before shutting down the test.
 
+  /// Current number of timeouts.
   int cur_timeouts_ {};
-  // Current number of timeouts.
 };
 
 class ACE_Svc_Export Timer_Service_2 : public Timer_Service_1

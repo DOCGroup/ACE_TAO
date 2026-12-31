@@ -57,6 +57,7 @@ public:
   PortableServer::POA_ptr poa ();
   void poa (PortableServer::POA_ptr poa_in);
   char const *format () const;
+
 protected:
   int parse_args (int argc, ACE_TCHAR *argv[]);
   TAO_Naming_Client my_naming_client_;

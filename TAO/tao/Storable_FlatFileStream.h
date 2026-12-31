@@ -129,7 +129,7 @@ namespace TAO
   // Factory Methods
 
     /// Create the stream that can operate on a disk file
-    virtual Storable_Base *create_stream (std::string const &file, char const *mode, bool = false);
+    Storable_Base *create_stream (std::string const &file, char const *mode, bool = false) override;
   private:
     static bool is_nfs (std::string const &dir);
     std::string directory_;

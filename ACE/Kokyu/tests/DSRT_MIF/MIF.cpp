@@ -23,14 +23,6 @@ struct mif_scheduler_traits
     long importance_ {};
   };
 
-  /*
-  static Time_t now()
-  {
-    ACE_Time_Value now = ACE_OS::gettimeofday ();
-    return now.sec () * 10000000 + now.usec () * 10;
-  }
-  */
-
   using QoSComparator_t = Kokyu::MIF_Comparator<QoSDescriptor_t>;
 
   struct Guid_Hash
@@ -104,13 +96,13 @@ int MyTask::svc ()
       timer.elapsed_time (elapsed_time);
       seconds_tracker += elapsed_time;
       if (seconds_tracker >= one_second)
-      {
-        seconds_tracker.set (0, 0);
-        ACE_DEBUG ((LM_DEBUG,
+        {
+          seconds_tracker.set (0, 0);
+          ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%t) Currently running guid=%d")
                       ACE_TEXT (", qos_.importance=%Ld\n"),
                       guid_, qos_.importance_));
-      }
+        }
       timer.reset ();
       timer.start ();
     }

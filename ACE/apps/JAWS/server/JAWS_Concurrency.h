@@ -92,7 +92,7 @@ class JAWS_Thread_Per_Task : public JAWS_Concurrency_Base
 public:
   JAWS_Thread_Per_Task (long flags = THR_NEW_LWP, int maxthreads = 20);
 
-  virtual int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr);
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
 
 private:
   long flags_;

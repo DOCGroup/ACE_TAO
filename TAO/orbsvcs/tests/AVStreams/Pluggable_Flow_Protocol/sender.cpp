@@ -16,8 +16,6 @@ int
 Sender_StreamEndPoint::get_callback (char const *,
                                      TAO_AV_Callback *&callback)
 {
-  // Create and return the sender application callback to AVStreams
-  // for further upcalls.
   callback = std::addressof (this->callback_);
   return 0;
 }
@@ -26,8 +24,6 @@ int
 Sender_StreamEndPoint::set_protocol_object (char const *,
                                             TAO_AV_Protocol_Object *object)
 {
-  // Set the sender protocol object corresponding to the transport
-  // protocol selected.
   SENDER::instance ()->protocol_object (object);
   return 0;
 }
@@ -56,7 +52,6 @@ int
 Sender::parse_args (int argc,
                     ACE_TCHAR *argv[])
 {
-  // Parse command line arguments
   ACE_Get_Opt opts (argc, argv, ACE_TEXT ("f:p:r:d"));
 
   int c;
@@ -84,7 +79,6 @@ Sender::parse_args (int argc,
   return 0;
 }
 
-// Method to get the object reference of the receiver
 int
 Sender::bind_to_receiver ()
 {
@@ -92,10 +86,7 @@ Sender::bind_to_receiver ()
   name.length (1);
   name[0].id = CORBA::string_dup ("Receiver");
 
-  // Resolve the receiver object reference from the Naming Service
-  CORBA::Object_var receiver_mmdevice_obj =
-    this->naming_client_->resolve (name);
-
+  CORBA::Object_var receiver_mmdevice_obj = this->naming_client_->resolve (name);
   this->receiver_mmdevice_ =
     AVStreams::MMDevice::_narrow (receiver_mmdevice_obj.in ());
   if (CORBA::is_nil (this->receiver_mmdevice_.in ()))
@@ -156,8 +147,6 @@ Sender::init (int argc,
     }
 
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
-
-  // Create the forward flow specification to describe the flow.
   TAO_Forward_FlowSpec_Entry entry ("Data_Receiver",
                                     "IN",
                                     "USER_DEFINED",
@@ -187,7 +176,6 @@ Sender::init (int argc,
   PortableServer::ServantBase_var safe_streamctrl =
     this->streamctrl_;
 
-  // Bind/Connect the sender and receiver MMDevices.
   CORBA::Boolean const bind_result =
     this->streamctrl_->bind_devs (mmdevice.in (),
                                   this->receiver_mmdevice_.in (),
@@ -201,7 +189,6 @@ Sender::init (int argc,
   return 0;
 }
 
-// Method to send data at the specified rate
 int
 Sender::pace_data ()
 {
@@ -222,7 +209,6 @@ Sender::pace_data ()
 
   try
     {
-      // The time taken for sending a frame and preparing for the next frame
       ACE_High_Res_Timer elapsed_timer;
 
       // Continue to send data till the file is read to the end.
@@ -249,14 +235,7 @@ Sender::pace_data ()
 
           if (this->frame_count_ > 1)
             {
-              //
-              // Second frame and beyond
-              //
-
-              // Stop the timer that was started just before the previous frame was sent.
               elapsed_timer.stop ();
-
-              // Get the time elapsed after sending the previous frame.
               ACE_Time_Value elapsed_time;
               elapsed_timer.elapsed_time (elapsed_time);
 
@@ -268,9 +247,6 @@ Sender::pace_data ()
               // Check to see if the inter frame time has elapsed.
               if (elapsed_time < inter_frame_time)
                 {
-                  // Inter frame time has not elapsed.
-
-                  // Calculate the time to wait before the next frame needs to be sent.
                   ACE_Time_Value wait_time (inter_frame_time - elapsed_time);
 
                   if (TAO_debug_level > 0)
@@ -284,7 +260,6 @@ Sender::pace_data ()
                 }
             }
 
-          // Start timer before sending the frame.
           elapsed_timer.start ();
 
           // Send frame.
@@ -305,11 +280,8 @@ Sender::pace_data ()
           this->mb_.reset ();
         } // end while
 
-      // File reading is complete, destroy the stream.
       AVStreams::flowSpec stop_spec;
       this->streamctrl_->destroy (stop_spec);
-
-      // Shut the orb down.
       TAO_AV_CORE::instance ()->orb ()->shutdown (false);
     }
   catch (CORBA::Exception const &ex)

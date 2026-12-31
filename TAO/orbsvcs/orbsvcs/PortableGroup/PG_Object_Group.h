@@ -303,7 +303,6 @@ namespace TAO
 
     std::string role_;
 
-
     PortableGroup::TypeId_var type_id_;
 
     /**

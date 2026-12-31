@@ -75,8 +75,6 @@ private:
   ACE_UINT32 niterations_ {};
 };
 
-
-//int testClient (char* orbName, char* ior)
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
@@ -159,10 +157,6 @@ Client::svc ()
           client_count++;
 
           server_->sendCharSeq (charSeq);
-
-          //server_->sendOctetSeq (octetSeq);
-
-          //ACE_DEBUG ((LM_DEBUG, "."));
         }
       timer.stop ();
 

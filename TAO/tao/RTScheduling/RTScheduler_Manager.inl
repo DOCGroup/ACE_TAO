@@ -25,7 +25,7 @@ TAO_RTScheduler_Manager_var::ptr () const
 
 ACE_INLINE
 TAO_RTScheduler_Manager_var::TAO_RTScheduler_Manager_var (
-  ::TAO_RTScheduler_Manager_var const &p) // copy constructor
+  ::TAO_RTScheduler_Manager_var const &p)
   : TAO_Base_var (),
     ptr_ (TAO_RTScheduler_Manager::_duplicate (p.ptr ()))
 {}
@@ -57,7 +57,7 @@ TAO_RTScheduler_Manager_var::operator= (::TAO_RTScheduler_Manager_var const &p)
 }
 
 ACE_INLINE
-TAO_RTScheduler_Manager_var::operator ::TAO_RTScheduler_Manager_ptr const &() const // cast
+TAO_RTScheduler_Manager_var::operator ::TAO_RTScheduler_Manager_ptr const &() const
 {
   return this->ptr_;
 }

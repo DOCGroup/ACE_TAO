@@ -91,7 +91,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
-      // RUn the event loop if needed
       if (options.run_orb)
       {
         orb->run ();

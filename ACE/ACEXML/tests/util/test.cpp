@@ -101,9 +101,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   }
 
   ACE_DEBUG ((LM_DEBUG, "Rerun tests with larger strings\n"));
-  for (int i {}; i < NUM_TEST_STRS; ++i)
+  for (size_t i {}; i < NUM_TEST_STRS; ++i)
   {
-    for (int j {}; j < 5; ++j)
+    for (size_t j {}; j < 5; ++j)
     {
       test_strings[i] += test_strings[i];
     }

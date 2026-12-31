@@ -759,8 +759,6 @@ run_main (int, ACE_TCHAR *[])
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Invariant failure at line %l\n")));
   }
 
-// ======== End Stress Test ===================
-
   ACE_END_TEST;
   return 0;
 }

@@ -3,9 +3,8 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-/// Implement the Server Interface
-class ServerServant :
-  public POA_Server
+/// Implement the Server interface.
+class ServerServant : public POA_Server
 {
 public:
   ServerServant (PortableServer::POA_ptr poa,
@@ -140,7 +139,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Options options {};
   try
     {
-      // Initialize the broker
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) == -1)

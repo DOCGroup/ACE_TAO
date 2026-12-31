@@ -42,13 +42,11 @@ private:
 
   /// Export offers through the supplied Register interface.
   void export_to (CosTrading::Register_ptr reg);
-  // Export the offers to the give Register interface.
 
   using DP_Queue = ACE_Unbounded_Queue<TAO_Dynamic_Property*>;
 
   /// Whether the user requested verbose output.
   CORBA::Boolean verbose_;
-  // True if the user wants verbose output.
 
   CosTrading::Register_var register_;
   CosTrading::Admin_var admin_;

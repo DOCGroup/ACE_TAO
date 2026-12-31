@@ -187,7 +187,7 @@ write_ior_to_file (char const *ior)
                          ior,
                          ior_file),
                         -1);
-  }
+    }
 
   return 0;
 }

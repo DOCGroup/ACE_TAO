@@ -78,9 +78,7 @@ public:
    */
   ACEXML_Char const *getEncoding () override;
 
-  /*
-   * Get the systemId for the underlying CharStream
-   */
+  /// Get the systemId for the underlying CharStream
   ACEXML_Char const *getSystemId () override;
 
 private:

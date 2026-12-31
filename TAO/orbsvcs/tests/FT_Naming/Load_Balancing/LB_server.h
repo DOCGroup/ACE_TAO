@@ -11,8 +11,6 @@
 #include "ace/Get_Opt.h"
 #include "orbsvcs/Naming/Naming_Client.h"
 
-// Forward Declaration of the kind of servant we would like to handle
-// by the server.
 class Basic;
 
 /**

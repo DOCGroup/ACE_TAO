@@ -332,7 +332,7 @@ int CLD_Connector::reconnect () {
 
 class Client_Logging_Daemon : public ACE_Service_Object {
 public:
-  ~Client_Logging_Daemon () override = default;    // Turn off g++ warnings.
+  ~Client_Logging_Daemon () override = default;
 
   // Service Configurator hook methods.
   int init (int argc, ACE_TCHAR *argv[]) override;

@@ -52,10 +52,10 @@ public:
   void execute ();
 
 protected:
-  /// The starting command. each command executes the next one when done.
+  /// Non-owning pointer to the first command in the builder-owned chain.
   TAO_Notify_Tests_Command* start_command_ {};
 
-  /// Last command initialized.
+  /// Non-owning pointer to the last command in the builder-owned chain.
   TAO_Notify_Tests_Command* last_command_ {};
 
   /// The factory map.

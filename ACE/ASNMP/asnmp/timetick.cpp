@@ -24,7 +24,6 @@
 #include <memory>
 #include "ace/OS_NS_stdio.h"
 
-// constructor with a value
 TimeTicks::TimeTicks (unsigned long const i): SnmpUInt32 (i)
 {
   smival.syntax = sNMP_SYNTAX_TIMETICKS;
@@ -73,7 +72,7 @@ SnmpSyntax& TimeTicks::operator=( SnmpSyntax &in_val)
       return *this;
     }
 
-  valid_flag = false;               // will get set true if really valid
+  valid_flag = false;
   if (in_val.valid()) {
     switch (in_val.get_syntax()) {
       case sNMP_SYNTAX_UINT32:
@@ -122,18 +121,18 @@ char const *TimeTicks::to_string ()
 
   if (days == 0)
     {
-      ACE_OS::sprintf( output_buffer,"%ld:%02ld:%02ld.%02ld", hours,
-                       minutes,seconds,hseconds);
+      ACE_OS::snprintf (output_buffer, sizeof output_buffer, "%lu:%02lu:%02lu.%02lu",
+                        hours, minutes, seconds, hseconds);
     }
   else if (days == 1)
     {
-      ACE_OS::sprintf( output_buffer,"1 day %ld:%02ld:%02ld.%02ld", hours,
-                       minutes,seconds,hseconds);
+      ACE_OS::snprintf (output_buffer, sizeof output_buffer, "1 day %lu:%02lu:%02lu.%02lu",
+                     hours, minutes, seconds, hseconds);
     }
   else
     {
-      ACE_OS::sprintf( output_buffer,"%ld days, %ld:%02ld:%02ld.%02ld",
-                       days, hours, minutes, seconds, hseconds);
+      ACE_OS::snprintf (output_buffer, sizeof output_buffer, "%lu days, %lu:%02lu:%02lu.%02lu",
+                     days, hours, minutes, seconds, hseconds);
     }
 
   return output_buffer;

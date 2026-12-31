@@ -2104,9 +2104,7 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
         CORBA::COMPLETED_NO);
     }
 
-  // Make sure we have at least one profile.  <mp> may end up being
-  // empty if none of the acceptor endpoints have the right priority
-  // for this object, for example.
+  // The filter may have found no endpoints matching the object's priority.
   if (mprofile.profile_count () == 0)
     {
       throw ::CORBA::BAD_PARAM (

@@ -64,7 +64,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      // Set round-trip timeout
       constexpr int timeout_secs = 5;
       CORBA::Object_var const obj = orb->resolve_initial_references ("ORBPolicyManager");
       CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (obj.in ());

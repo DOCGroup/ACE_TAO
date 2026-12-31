@@ -87,14 +87,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POA_var root_poa = PortableServer::POA::_narrow (obj.in ());
 
-    // Get the POAManager of the RootPOA
-    PortableServer::POAManager_var poa_mgr =
-      root_poa->the_POAManager ();
+      // Get the POAManager of the RootPOA.
+      PortableServer::POAManager_var poa_mgr = root_poa->the_POAManager ();
 
       poa_mgr->activate ();
 
-    // Create a servant
-    Test_i servant (orb.in ());
+      // Create a servant.
+      Test_i servant (orb.in ());
 
       PortableServer::ObjectId_var oid = root_poa->activate_object (std::addressof (servant));
 

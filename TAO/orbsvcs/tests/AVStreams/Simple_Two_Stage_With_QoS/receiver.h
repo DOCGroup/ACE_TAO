@@ -30,18 +30,12 @@ public:
   Receiver_Callback (Receiver_Callback &&) = delete;
   Receiver_Callback &operator= (Receiver_Callback &&) = delete;
 
-  // Method that is called when there is data to be received from a
-  // sender.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
                      ACE_Addr const &peer_address) override;
-
-  // Called when the sender is done sending data and wants to close
-  // down the connection.
   int handle_destroy () override;
 
 private:
-  /// Keeping a count of the incoming frames.
   int frame_count_ {};
 };
 
@@ -51,7 +45,6 @@ class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 public:
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
-  // Create a receiver application callback.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -77,7 +70,6 @@ public:
   Receiver (Receiver &&) = delete;
   Receiver &operator= (Receiver &&) = delete;
 
-  /// Initialize data components.
   int init (int argc, ACE_TCHAR *argv[]);
 
 protected:

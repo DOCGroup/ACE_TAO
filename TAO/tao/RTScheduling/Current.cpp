@@ -532,9 +532,9 @@ DTTask::activate_task (RTCORBA::Priority base_priority,
                       0,//force_active
                       native_priority, // priority
                       -1, // grp_id
-                      nullptr,//ACE_Task_Base
-                      nullptr,//thread_handles
-                      nullptr,//stack
+                      nullptr, // ACE_Task_Base
+                      nullptr, // thread_handles
+                      nullptr, // stack
                       stack // stack_size
                       ) == -1)
     {

@@ -49,7 +49,6 @@ private:
   // callbacks.
 
   RtecEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;
-  // We talk to the EC using this proxy.
 };
 
 /// Coordinates consumers and validates received custom-marshaled data.
@@ -62,7 +61,6 @@ public:
   Driver& operator= (Driver const&) = delete;
   Driver& operator= (Driver&&) = delete;
 
-  // Maximum number of consumers.
   static constexpr int MAX_CONSUMERS = 16;
 
   /// Parse options and run the consumer test.
@@ -87,21 +85,12 @@ private:
   // The consumer array.
 
   int n_consumers_ {};
-  // The number of consumers.
-
   int event_count_ {};
-  // How many messages we will send in the suppliers
-
   int event_a_ {};
   int event_b_ {};
-  // We send two types of events, with different contents.
-
   ACE_TCHAR const* pid_file_name_ {};
-  // The name of a file where the process stores its pid
-
   TAO_SYNCH_MUTEX recv_count_mutex_;
   int recv_count_ {};
-  // How many events we have received.
 };
 
 #endif /* ECM_CONSUMER_H */

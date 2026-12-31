@@ -89,10 +89,10 @@ TAO_Exclusive_TMS::dispatch_reply (TAO_Pluggable_Reply_Params &params)
                            ACE_TEXT ("TAO (%P|%t) - Exclusive_TMS::dispatch_reply - [%d] != [%d]\n"),
                            this->request_id_, params.request_id_));
 
-      // The return value 0 informs the transport that the mux strategy
-      // did not find the right reply handler.
-      return 0;
-    }
+        // The return value 0 informs the transport that the mux strategy
+        // did not find the right reply handler.
+        return 0;
+      }
 
   ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd (this->rd_.get ());
   this->request_id_ = 0; // @@ What is a good value???
@@ -114,10 +114,10 @@ TAO_Exclusive_TMS::reply_timed_out (CORBA::ULong request_id)
                            ACE_TEXT ("TAO (%P|%t) - Exclusive_TMS::reply_timed_out - [%d] != [%d]\n"),
                            this->request_id_, request_id));
 
-      // The return value 0 informs the transport that the mux strategy
-      // did not find the right reply handler.
-      return 0;
-    }
+        // The return value 0 informs the transport that the mux strategy
+        // did not find the right reply handler.
+        return 0;
+      }
 
   ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd (this->rd_.get ());
   this->request_id_ = 0; // @@ What is a good value???

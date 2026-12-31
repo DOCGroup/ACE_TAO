@@ -29,7 +29,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
+
   return 0;
 }
 
@@ -75,8 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Activated as <%C>\n"), ior.in ()));
 
-      // If the ior_output_file exists, output the ior to it
-      if (options.ior_output_file != 0)
+      if (options.ior_output_file != nullptr)
         {
           std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
             ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);

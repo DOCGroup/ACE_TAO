@@ -751,7 +751,7 @@ TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(std::string const &direc
 {
 }
 
-TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(std::string const &directory,
+TAO::Storable_FlatFileFactory::Storable_FlatFileFactory (std::string const &directory,
                                                         bool use_backup)
   : Storable_Factory ()
   , directory_(directory)

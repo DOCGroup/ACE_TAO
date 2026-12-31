@@ -19,16 +19,13 @@ public:
 
   /// Gets hold of a running naming service.
   void resolve_naming_service ();
-  // Try to get hold of a running naming service.
 
   /// Resolves the factory from the Naming service.
   void resolve_factory ();
-  // Try to resolve the factory from the Naming service.
 
   /// Creates a local factory and sets @c factory_.
   CosEventChannelFactory::ChannelFactory_ptr
   create_factory ();
-  // Create a local Factory and also set the <factory_>.
 
   virtual void run_test ();
   // Runs a couple of tests to check if the factory behaves correctly.
@@ -54,14 +51,12 @@ protected:
 
   /// The ORB used by this client.
   CORBA::ORB_var orb_ {};
-  // The ORB that we use.
 
+  /// Handle to the name service.
   CosNaming::NamingContext_var naming_context_ {};
-  // Handle to the name service.
 
   /// Object resolved from the naming service.
   CosEventChannelFactory::ChannelFactory_var factory_ {};
-  // object from naming service.
 
   int use_naming_service;
   // flag to indicate if the naming service should be used.

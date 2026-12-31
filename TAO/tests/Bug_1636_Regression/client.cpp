@@ -24,7 +24,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Any MyAny1;
     MyAny1 <<= num1;
 
-    ACE_DEBUG ((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                   "calling from_any () and to_any () with non-empty union...\n"));
     DynamicAny::DynAny_var const dynany1 = daf->create_dyn_any_from_type_code (UnionIecs::_tc_S_num);
 
@@ -38,7 +38,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Any MyAny2;
     MyAny2 <<= num2;
 
-    ACE_DEBUG ((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                   "calling from_any () and to_any () with empty union...\n"));
     DynamicAny::DynAny_var const dynany2 = daf-> create_dyn_any_from_type_code (UnionIecs::_tc_S_num);
 

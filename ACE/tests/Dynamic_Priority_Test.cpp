@@ -193,7 +193,7 @@ order_producer (void *args)
   // Iterate through the send order string and the message block
   // array, setting the current message block's read pointer to the
   // current position in the send order string.
-  int local_count = 0;
+  size_t local_count = 0;
   char const *c;
 
   for (local_count = 0, c = send_order; *c != '\0'; ++local_count, ++c)

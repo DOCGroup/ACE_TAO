@@ -67,7 +67,7 @@ class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 public:
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
-  // Create a receiver application callback.
+  /// Create a receiver application callback.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -120,6 +120,7 @@ protected:
   int frame_rate_;
 
   /// Protocol object corresponding to the transport protocol selected.
+  /// Non-owning pointer managed by the AVStreams framework.
   TAO_AV_Protocol_Object *protocol_object_ {};
 
   /// Number of frames sent.

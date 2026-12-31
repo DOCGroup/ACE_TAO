@@ -27,7 +27,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
+
   return 0;
 }
 
@@ -61,12 +61,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Foo_i *server_impl {};
       ACE_NEW_RETURN (server_impl, Foo_i (orb.in ()), -1);
       PortableServer::ServantBase_var owner_transfer (server_impl);
-
-      Foo_var server =
-        server_impl->_this ();
-
-      CORBA::String_var ior =
-        orb->object_to_string (server.in ());
+      Foo_var server = server_impl->_this ();
+      CORBA::String_var ior = orb->object_to_string (server.in ());
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Activated as <%C>\n"), ior.in ()));
 
@@ -85,9 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
       orb->run ();
-
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\nEvent loop finished.\n")));
-
       root_poa->destroy (true, true);
       orb->destroy ();
     }

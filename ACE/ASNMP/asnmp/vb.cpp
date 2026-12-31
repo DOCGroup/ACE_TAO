@@ -84,7 +84,7 @@ int Vb::valid () const
      return 0;
 }
 
-/// Assign another variable binding, freeing the target value before cloning the source value.
+/// Assign another variable binding, cloning its value.
 Vb &Vb::operator= (Vb const &vb)
 {
    free_vb();    // free up target to begin with
@@ -304,8 +304,6 @@ int Vb::get_value (Oid &s)
    }
 }
 
-
-//---------------[ Vb::get_value( Value &val) ]--------
 int Vb::get_value (SnmpSyntax &val)
 {
   if (iv_vb_value_) {

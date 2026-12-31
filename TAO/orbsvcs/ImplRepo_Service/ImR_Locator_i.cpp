@@ -235,11 +235,6 @@ ImR_Locator_i::run ()
 {
   if (debug_ > 0)
     {
-      // This debug message was split into two calls to
-      // work around yet another bug in Visual Studio 2005.
-      // When this was a single debug message, the value for
-      // debug () came out garbled and the read-only string
-      // caused an ACCESS VIOLATION -- Chad Elliott 10/4/2006
       ORBSVCS_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Implementation Repository: Running\n")
                       ACE_TEXT ("\tPing Interval : %dms\n")

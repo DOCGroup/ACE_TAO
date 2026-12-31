@@ -45,8 +45,6 @@ TAO_SCIOP_Acceptor::~TAO_SCIOP_Acceptor ()
   delete [] this->hosts_;
 }
 
-// TODO =
-//    2) For V1.[1,2] there are tagged components
 int
 TAO_SCIOP_Acceptor::create_profile (TAO::ObjectKey const &object_key,
                                    TAO_MProfile &mprofile,
@@ -877,9 +875,9 @@ TAO_SCIOP_Acceptor::parse_multiple_hostnames (char const *hostnames,
     hostname = ACE_OS::strtok_r (0, "+", &last);
   }
 
-  // Set the size of the array to the number of hostnames
-  if (hostnames_out.size(num_hostnames) == -1) {
-    TAOLIB_ERROR_RETURN ((LM_ERROR,
+  if (hostnames_out.size (num_hostnames) == -1)
+    {
+      TAOLIB_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("TAO (%P|%t) Could not allocate storage ")
                          ACE_TEXT ("for %B hostnames in SCIOP endpoint\n"),
                          num_hostnames),
@@ -893,7 +891,6 @@ TAO_SCIOP_Acceptor::parse_multiple_hostnames (char const *hostnames,
   hostnames_copy_auto.reset(hostnames_copy);
   ACE_OS::strncpy(hostnames_copy, hostnames, hostnames_string_length);
 
-  // Iterate over the hostnames and stuff them into the array
   size_t index {};
   last = nullptr;
   hostname = ACE_OS::strtok_r (hostnames_copy, "+", &last);

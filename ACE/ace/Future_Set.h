@@ -86,7 +86,7 @@ public:
 
   /// Called by the ACE_Future subject in which we are subscribed to
   /// when its value is written to.
-  virtual void update (ACE_Future<T> const &future);
+  void update (ACE_Future<T> const &future) override;
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;

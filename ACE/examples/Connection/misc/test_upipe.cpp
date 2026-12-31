@@ -53,9 +53,10 @@ public:
     }
 
 private:
+  /// Refers to the reactor owned by main.
   ACE_Reactor *reactor_;
-  // Our instance of the reactor.
 
+  /// Refers to the thread manager owned by main.
   ACE_Thread_Manager *thr_mgr_;
 
   ACE_Thread_Strategy<Server_Service> thr_strategy_;
@@ -64,9 +65,6 @@ private:
 /// Connects a Client_Service with a Server.
 class Client : public ACE_Connector <Client_Service, ACE_UPIPE_CONNECTOR>
 {
-  // = TITLE
-  //     Defines the interface for a factory that connects
-  //     a Client_Service with a Server.
 public:
   Client (ACE_Thread_Manager *thr_mgr)
     : thr_mgr_ (thr_mgr)
@@ -94,6 +92,7 @@ public:
   }
 
 private:
+  /// Refers to the thread manager owned by main.
   ACE_Thread_Manager *thr_mgr_;
 };
 

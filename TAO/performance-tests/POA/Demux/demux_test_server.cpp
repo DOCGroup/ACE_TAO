@@ -331,25 +331,25 @@ Demux_Test_Server::parse_args ()
             ACE_ERROR_RETURN ((LM_ERROR,
                                  "Unable to open %s for writing: %p\n",
                                  get_opts.opt_arg ()), -1);
-          }
-        break;
-      case 'o':
-        this->num_objs_ = ACE_OS::atoi (get_opts.opt_arg ());
-        if (this->num_objs_ > TAO_DEMUX_TEST_MAX_OBJS)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
+            }
+          break;
+        case 'o':
+          this->num_objs_ = ACE_OS::atoi (get_opts.opt_arg ());
+          if (this->num_objs_ > TAO_DEMUX_TEST_MAX_OBJS)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
                                  "%d exceeds the maximum of "
                                  "%d objects per POA\n",
                                  this->num_objs_,
                                  TAO_DEMUX_TEST_MAX_OBJS),
                                 -1);
-          }
-        break;
-      case 'p':
-        this->num_POAs_ = ACE_OS::atoi (get_opts.opt_arg ());
-        if (this->num_POAs_ > TAO_DEMUX_TEST_MAX_POAS)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
+            }
+          break;
+        case 'p':
+          this->num_POAs_ = ACE_OS::atoi (get_opts.opt_arg ());
+          if (this->num_POAs_ > TAO_DEMUX_TEST_MAX_POAS)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
                                  "%d exceeds the maximum of "
                                  "%d POAs\n",
                                  this->num_objs_,

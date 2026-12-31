@@ -68,7 +68,6 @@ add_ft_prop (CORBA::ORB_ptr o,
   ft_tag_component.object_group_ref_version =
     (CORBA::ULong) 1;
 
-  // Construct the IOGR Property class
   TAO_FT_IOGR_Property iogr_prop (ft_tag_component);
 
   // Set the property for object 1
@@ -162,7 +161,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::PolicyList const policies;  // Empty policy list.
 
-      // Servant 1
       test_i servant1 (1, orb.in ());
       test_i servant2 (317, orb.in ());
 
@@ -228,7 +226,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      // Run the ORB event loop.
       orb->run ();
 
       root_poa->destroy (true, true);

@@ -24,13 +24,13 @@ public:
                         int share = ACE_MAP_PRIVATE,
                         void *addr = nullptr,
                         ACE_OFF_T offset = 0,
-                        LPSECURITY_ATTRIBUTES sa = 0);
+                        LPSECURITY_ATTRIBUTES sa = {});
   ACE_Mem_Map *mem_map (int length = -1,
                         int prot = PROT_RDWR,
                         int share = ACE_MAP_PRIVATE,
                         void *addr = nullptr,
                         ACE_OFF_T offset = 0,
-                        LPSECURITY_ATTRIBUTES sa = 0) const;
+                        LPSECURITY_ATTRIBUTES sa = {}) const;
 
   ACE_Mem_Map *map () const;
 

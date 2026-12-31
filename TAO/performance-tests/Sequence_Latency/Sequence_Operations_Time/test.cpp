@@ -5,7 +5,6 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/Log_Msg.h"
 
-
 constexpr char short_str[] = "abcdefghijklmnopqrstuvwxyz";
 char const * long_str =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKL"
@@ -25,7 +24,6 @@ void stringseq_time_test (CORBA::ULong num_loops, bool use_long_str)
   seqs.first_str.length (0);
   seqs.second_str.length (0);
 
-  // start timing
   timer.start ();
   for (CORBA::ULong idx = 0; idx < num_loops; ++idx)
   {
@@ -70,7 +68,6 @@ void seqstrseq_time_test (CORBA::ULong num_seq_loops,
 
   seqs.seq_str_seq.length (0);
 
-  // start timing
   timer.start ();
   for (CORBA::ULong seq_idx = 0; seq_idx < num_seq_loops; ++seq_idx)
   {
@@ -124,7 +121,6 @@ void big_time_test (CORBA::ULong num_list_loops,
   CORBA::ULong sss_len;
   CORBA::ULong str_len;
 
-  // start timing
   timer.start ();
   for (CORBA::ULong list_idx = 0; list_idx < num_list_loops; ++list_idx)
   {

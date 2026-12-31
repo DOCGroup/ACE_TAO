@@ -476,10 +476,7 @@ public:
     return CORBA::Object::_duplicate (c);
   }
 
-  //-----------------------------------------------------------
-
-  void ShutdownServer(
- ) override
+  void ShutdownServer () override
   {
     ACE_DEBUG( (LM_INFO, ". in ShutdownServer\n") );
     orb->shutdown(false);

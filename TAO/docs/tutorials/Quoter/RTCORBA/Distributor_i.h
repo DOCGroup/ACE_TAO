@@ -182,7 +182,7 @@ public:
    */
   ::Stock::StockDistributor_ptr create () override;
 
-  virtual int handle_signal (int signum, siginfo_t * = {}, ucontext_t * = {});
+  int handle_signal (int signum, siginfo_t * = {}, ucontext_t * = {}) override;
 private:
   void create_distributor ();
 

@@ -16,7 +16,7 @@ ECM_Federation::mcast_port () const
   return this->mcast_port_;
 }
 
-ACE_INLINE int
+ACE_INLINE size_t
 ECM_Federation::supplier_types () const
 {
   return this->supplier_types_;
@@ -40,7 +40,7 @@ ECM_Federation::supplier_ipaddr (CORBA::ULong i) const
   return 0;
 }
 
-ACE_INLINE int
+ACE_INLINE size_t
 ECM_Federation::consumer_types () const
 {
   return this->consumer_types_;
@@ -82,7 +82,7 @@ ECM_Local_Federation::mcast_port () const
   return this->federation_->mcast_port ();
 }
 
-ACE_INLINE int
+ACE_INLINE size_t
 ECM_Local_Federation::supplier_types () const
 {
   return this->federation_->supplier_types ();
@@ -100,7 +100,7 @@ ECM_Local_Federation::supplier_ipaddr (CORBA::ULong i) const
   return this->federation_->supplier_ipaddr (i);
 }
 
-ACE_INLINE int
+ACE_INLINE size_t
 ECM_Local_Federation::consumer_types () const
 {
   return this->federation_->consumer_types ();

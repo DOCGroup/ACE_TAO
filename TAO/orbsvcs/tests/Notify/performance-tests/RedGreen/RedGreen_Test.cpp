@@ -546,7 +546,7 @@ RedGreen_Test_StructuredPushSupplier::disconnect ()
 void
 RedGreen_Test_StructuredPushSupplier::subscription_change (
     CosNotification::EventTypeSeq const& /*added*/,
-    CosNotification::EventTypeSeq const &) /*removed */
+    CosNotification::EventTypeSeq const& /*removed*/)
 {
   //No-Op.
 }

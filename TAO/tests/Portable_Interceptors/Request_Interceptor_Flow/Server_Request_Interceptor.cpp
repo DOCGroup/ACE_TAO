@@ -97,8 +97,7 @@ Server_Request_Interceptor::send_reply (
         ri->arguments ();
 
       Test::TestScenario scenario {};
-      CORBA::ULong const i {};  // index -- explicitly used to avoid
-                           // overloaded operator ambiguity.
+      CORBA::ULong const i {};  // Index avoids overloaded operator ambiguity.
       if (paramlist[i].argument >>= scenario)
         {
           switch (scenario)
@@ -153,8 +152,7 @@ Server_Request_Interceptor::send_exception (
         ri->arguments ();
 
       Test::TestScenario scenario {};
-      CORBA::ULong const i {};  // index -- explicitly used to avoid
-                           // overloaded operator ambiguity.
+      CORBA::ULong const i {};  // Index avoids overloaded operator ambiguity.
       if (paramlist[i].argument >>= scenario)
         {
           CORBA::Any_var exception;

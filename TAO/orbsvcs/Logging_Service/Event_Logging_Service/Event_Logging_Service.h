@@ -59,11 +59,9 @@ protected:
 
   /// The ORB used by this service.
   CORBA::ORB_var orb_;
-  // The ORB that we use.
 
   /// The root POA.
   PortableServer::POA_var poa_;
-  // Reference to the root poa.
 
   CosNaming::NamingContext_var naming_;
 
@@ -79,6 +77,7 @@ protected:
   bool bind_to_naming_service_;
   // If true, bind to naming service
 
+  /// Number of worker threads.
   int nthreads_ {};
   // Number of worker threads.
 };

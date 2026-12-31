@@ -33,11 +33,6 @@ LB_server::run ()
   try
     {
       this->orb_->run ();
-      //ACE_Time_Value period (0, 10);
-      //while (1)
-      //  {
-      //    this->orb_->perform_work (&period);
-      //  }
     }
   catch (CORBA::Exception const & ex)
     {

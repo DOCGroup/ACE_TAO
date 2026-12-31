@@ -158,7 +158,7 @@ template <class T> ACE_INLINE bool
 ACE_Unbounded_Stack<T>::is_full () const
 {
   ACE_TRACE ("ACE_Unbounded_Stack<T>::is_full");
-  return false;
+  return false; // ???
 }
 
 template <class T> ACE_INLINE size_t

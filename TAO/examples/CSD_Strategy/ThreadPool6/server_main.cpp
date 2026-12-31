@@ -30,11 +30,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ex._tao_print_exception ("Caught exception:");
     }
   catch (...)
-  {
-    ACE_ERROR ((LM_ERROR,
-               ACE_TEXT ("(%P|%t) Unknown (...) exception caught in main() ")
-               ACE_TEXT ("for ServerApp\n")));
-  }
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) Unknown (...) exception caught in main() ")
+                  ACE_TEXT ("for ServerApp\n")));
+    }
 
   return 1;
 }

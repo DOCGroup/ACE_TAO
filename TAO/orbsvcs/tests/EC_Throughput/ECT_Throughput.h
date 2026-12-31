@@ -25,8 +25,6 @@ public:
   ECT_Throughput& operator= (ECT_Throughput const&) = delete;
   ECT_Throughput& operator= (ECT_Throughput&&) = delete;
 
-  // Maximum number of consumers.
-  // Maximum number of suppliers.
   static constexpr int MAX_CONSUMERS {16};
   static constexpr int MAX_SUPPLIERS {16};
 
@@ -57,7 +55,6 @@ private:
 
   /// Print per-supplier and aggregate throughput results.
   void dump_results ();
-  // Dump the results for each supplier.
 
 private:
   Test_Consumer* consumers_[ECT_Throughput::MAX_CONSUMERS];
@@ -106,7 +103,6 @@ private:
   // The name of a file where the process stores its pid
 
   CORBA::ORB_var orb_ {};
-  // A reference to the ORB, to shut it down properly.
 
   TAO_SYNCH_MUTEX lock_;
   int active_count_ {};

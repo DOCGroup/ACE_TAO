@@ -33,11 +33,9 @@ public:
   // = Interface implementation accessor methods.
 
   void id (CORBA::Short id) override;
-  // Sets id.
 
   /// Gets the object ID.
   CORBA::Short id () override;
-  // Gets id.
 
 private:
   short id_;
@@ -182,8 +180,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNaming::Name level1 {};
     level1.length (1);
     level1[0].id = CORBA::string_dup ("level1_context");
-    CosNaming::NamingContext_var level1_context;
-    level1_context = root_context_1->bind_new_context (level1);
+    CosNaming::NamingContext_var const level1_context = root_context_1->bind_new_context (level1);
 
     for (i=0; i<o_breath; i++)
     {
@@ -298,12 +295,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            -1);
     result_object->destroy();
     root_context_1->unbind (deep);
-  }
-  catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception (ACE_TEXT ("Unable to delete objects"));
-    return -1;
-  }
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception (ACE_TEXT ("Unable to delete objects"));
+      return -1;
+    }
 
   // Now use the other name server to access 3 objects next to the
   // deleted objects and the 3 deleted objects
@@ -454,8 +451,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNaming::Name level1 {};
     level1.length (1);
     level1[0].id = CORBA::string_dup ("perf_context");
-    CosNaming::NamingContext_var perf_context;
-    perf_context = root_context_1->bind_new_context (level1);
+    CosNaming::NamingContext_var const perf_context = root_context_1->bind_new_context (level1);
 
     // Instantiate a dummy object and bind it under the new context.
     My_Test_Object * const impl1 = new My_Test_Object (i+1);

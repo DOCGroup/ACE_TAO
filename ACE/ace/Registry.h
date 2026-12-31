@@ -64,7 +64,7 @@ public:
 
   struct ACE_Export Binding
   {
-    /// Empty (default) constructor
+    /// Create an invalid binding.
     Binding ();
 
     /// (Name version)
@@ -175,7 +175,7 @@ public:
     /// Max size of context name
     static constexpr int MAX_CONTEXT_NAME_SIZE = MAXPATHLEN + 1;
 
-    /// Empty constructor: keys will be NULL
+    /// Start with null registry keys.
     Naming_Context ();
 
     /// Constructor: key_ will be set to @a key
@@ -260,7 +260,7 @@ public:
                           Naming_Context &naming_context,
                           u_long persistence = REG_OPTION_NON_VOLATILE,
                           u_long security_access = KEY_ALL_ACCESS,
-                          LPSECURITY_ATTRIBUTES security_attributes = 0);
+                          LPSECURITY_ATTRIBUTES security_attributes = {});
 
     /// Insert @c naming_context with @a name relative to @c this context
     /// This will fail if @a name already exists
@@ -268,7 +268,7 @@ public:
                           Naming_Context &naming_context,
                           u_long persistence = REG_OPTION_NON_VOLATILE,
                           u_long security_access = KEY_ALL_ACCESS,
-                          LPSECURITY_ATTRIBUTES security_attributes = 0);
+                          LPSECURITY_ATTRIBUTES security_attributes = {});
 
     /**
      * Insert or update @c naming_context with @a name relative to @c this context
@@ -279,7 +279,7 @@ public:
                       /* const */ Naming_Context &naming_context,
                       u_long persistence = REG_OPTION_NON_VOLATILE,
                       u_long security_access = KEY_ALL_ACCESS,
-                      LPSECURITY_ATTRIBUTES security_attributes = 0);
+                      LPSECURITY_ATTRIBUTES security_attributes = {});
 
     /// Insert or update @c naming_context with @a name relative to @c this context
     /// This will not fail if @a name already exists
@@ -287,7 +287,7 @@ public:
                       /* const */ Naming_Context &naming_context,
                       u_long persistence = REG_OPTION_NON_VOLATILE,
                       u_long security_access = KEY_ALL_ACCESS,
-                      LPSECURITY_ATTRIBUTES security_attributes = 0);
+                      LPSECURITY_ATTRIBUTES security_attributes = {});
 
     /// Rename @c naming_context to @a name
     /// (Name version)
@@ -474,24 +474,21 @@ public:
     class ACE_Export Object_Iteration : public Iteration_State
       {
         /// Next @c how_many entries
-        int next_n (u_long how_many,
-                    Binding_List &list);
+        int next_n (u_long how_many, Binding_List &list) override;
       };
 
     class ACE_Export Context_Iteration : public Iteration_State
     {
     public:
       /// Next @a how_many entries
-      int next_n (u_long how_many,
-                  Binding_List &list);
+      int next_n (u_long how_many, Binding_List &list) override;
     };
 
     class ACE_Export Iteration_Complete : public Iteration_State
     {
     public:
       /// Next @a how_many entries
-      int next_n (u_long how_many,
-                  Binding_List &list);
+      int next_n (u_long how_many, Binding_List &list) override;
     };
 
     /// Friend states

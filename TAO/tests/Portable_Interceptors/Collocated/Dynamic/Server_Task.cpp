@@ -36,6 +36,7 @@ Server_Task::svc ()
 
       poa_manager->activate ();
 
+      // The servant's initial reference is released by Visual_i::shutdown ().
       Visual_i *server_impl {};
       ACE_NEW_RETURN (server_impl, Visual_i (sorb_.in ()), 1);
 

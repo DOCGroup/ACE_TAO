@@ -34,7 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
+
   return 0;
 }
 
@@ -56,7 +56,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      // Policies for the childPOA to be created.
       CORBA::PolicyList policies (1);
       policies.length (1);
 
@@ -66,9 +65,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE,
                             pol);
 
-      // Create POA as child of RootPOA with the above policies.  This POA
-      // will receive request in the same connection in which it sent
-      // the request
       PortableServer::POA_var const child_poa = root_poa->create_POA ("childPOA", poa_manager.in (), policies);
 
       // Creation of childPOA is over. Destroy the Policy objects.
@@ -118,8 +114,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int retval = 0;
       while (retval == 0)
         {
-          // Just process one upcall. We know that we would get the
-          // clients IOR in that call.
           CORBA::Boolean const pending = orb->work_pending ();
           if (pending)
           {

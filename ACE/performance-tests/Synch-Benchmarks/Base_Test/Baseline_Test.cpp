@@ -48,7 +48,7 @@ Baseline_Test_Base::parse_args (int argc, ACE_TCHAR *argv[])
               ACE_ERROR_RETURN ((LM_ERROR,
                                    "%d is not a valid value for iteration\n",
                                    tmp), -1);
-            }
+              }
           else
             {
               this->iteration_ = static_cast<size_t> (tmp);

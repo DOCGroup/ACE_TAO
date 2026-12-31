@@ -20,9 +20,8 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::FT_ReplicationManagerFaultAnalyzer::FT_ReplicationManagerFaultAnalyzer (
-  TAO::FT_ReplicationManager *replication_manager)
-  : replication_manager_ (
-      replication_manager)
+  TAO::FT_ReplicationManager * replication_manager)
+  : replication_manager_ (replication_manager)
 {
 }
 

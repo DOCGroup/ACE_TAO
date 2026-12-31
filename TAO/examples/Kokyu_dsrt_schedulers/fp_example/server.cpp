@@ -69,7 +69,6 @@ public:
   Worker &operator= (Worker &&) = delete;
 
   int svc () override;
-  // The thread entry point.
 
 private:
   CORBA::ORB_var orb_;

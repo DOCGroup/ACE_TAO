@@ -74,8 +74,6 @@ TAO_IOR_Manipulation_impl::merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList co
       }
     }
 
-  // MS C++ knows nothing about reset!
-  // tmp_pfiles.reset (0); // get rid of last MProfile
   TAO_ORB_Core * const orb_core = TAO_ORB_Core_instance ();
 
   TAO_Stub *stub = orb_core->create_stub (id.in (), // give the id string
@@ -196,9 +194,6 @@ TAO_IOR_Manipulation_impl::remove_profiles (
     {
       throw TAO_IOP::NotFound ();
     }
-
-  // MS C++ knows nothing about reset!
-  // tmp_pfiles.reset (0); // get rid of last MProfile
 
   return new_obj._retn ();
 }

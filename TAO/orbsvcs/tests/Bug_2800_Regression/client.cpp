@@ -2,12 +2,14 @@
 #include "orbsvcs/CosNamingC.h"
 #include "ace/Get_Opt.h"
 
-
-ACE_TCHAR const *ior = ACE_TEXT("file://shutdown.ior");
-bool shutdown_nsmain {};
+struct Client_Options
+{
+  ACE_TCHAR const *ior { ACE_TEXT ("file://shutdown.ior") };
+  bool shutdown_nsmain {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
   int c {};
@@ -16,17 +18,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
-        shutdown_nsmain = true;
+        options.ior = get_opts.opt_arg ();
+        options.shutdown_nsmain = true;
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "\n",
+                           ACE_TEXT ("usage:  %s\n"),
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -37,7 +37,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      Client_Options options;
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
@@ -87,9 +88,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Caught correct exception\n")));
         }
 
-      if (shutdown_nsmain)
+      if (options.shutdown_nsmain)
         {
-          CORBA::Object_var const shutdowntmp = orb->string_to_object(ior);
+          CORBA::Object_var const shutdowntmp = orb->string_to_object (options.ior);
 
           Test::NsShutdown_var const shutdown = Test::NsShutdown::_narrow (shutdowntmp.in ());
 

@@ -30,7 +30,7 @@ Client_Task::svc ()
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              ACE_TEXT ("Nil Test::Hello reference\n")),
-                             1);
+                            1);
         }
 
       CORBA::String_var const the_string = hello->get_string ();

@@ -180,7 +180,7 @@ private:
 
 static
 long
-actual_temp(StateMap::const_iterator pos)
+actual_temp (StateMap::const_iterator pos)
 {
     long sum {};
     long count {};
@@ -224,7 +224,7 @@ int
 ICP_get (unsigned long   id, char const *attr, void *          value, size_t len)
 {
     // Look for id in state map
-    StateMap::const_iterator pos = dstate.find(id);
+    StateMap::const_iterator pos = dstate.find (id);
     if (pos == dstate.end ())
         {
             return -1;                      // No such device

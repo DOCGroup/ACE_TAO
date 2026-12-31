@@ -71,10 +71,10 @@ public:
   /// Receive the timeout from the adapter
   void handle_timeout (ACE_Time_Value const &tv, void const *arg);
 
-  // = Documented in TAO_EC_ConsumerControl
-  virtual int activate () override;
-  virtual int shutdown () override;
-  virtual void event_channel_not_exist (TAO_EC_Gateway_IIOP *gateway) override;
+  /// Documented in TAO_EC_ConsumerControl
+  int activate () override;
+  int shutdown () override;
+  void event_channel_not_exist (TAO_EC_Gateway_IIOP *gateway) override;
   void system_exception (TAO_EC_Gateway_IIOP *gateway,
                          CORBA::SystemException &) override;
 

@@ -9,8 +9,6 @@ Stock_StockNameConsumer_i::Stock_StockNameConsumer_i (Stock_StockBroker_i &conte
 {
 }
 
-// Implementation skeleton destructor
-
 void Stock_StockNameConsumer_i::push_StockName (::Stock::StockNames *the_stockname)
 {
   for (CORBA::ULong i = 0;

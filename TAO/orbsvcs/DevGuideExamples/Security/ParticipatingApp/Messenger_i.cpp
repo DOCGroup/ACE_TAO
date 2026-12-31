@@ -129,9 +129,7 @@ void Messenger_i::shutdown (char const *user_name)
     orb_->shutdown (false);
   }
   else
-  {
-    // requestor is not secure,
-    // ignore shutdown command
+    {
       std::cout << "Shutdown command from: " << user_name << std::endl;
       std::cout << "Status:                User *NOT* authenticated." << std::endl;
       std::cout << "Action:                Ignored." << std::endl;

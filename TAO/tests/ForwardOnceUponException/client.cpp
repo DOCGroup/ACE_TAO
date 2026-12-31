@@ -67,7 +67,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
     return 1;
   }
 
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -99,10 +98,9 @@ private:
   CORBA::ORB_var orb_ {};
   /// The exceptions caught.
   int received_ex_kind_ {TAO::FOE_NON};
-  // The number of received exceptions.
+  /// The number of received exceptions.
   int num_received_ex_ {};
-  // Flag for test completion. The result is
-  // collected before done.
+  /// Flag for test completion; collected before done.
   bool done_ {};
   mutable TAO_SYNCH_MUTEX lock_;
   Client_Options const options_;
@@ -217,22 +215,18 @@ Worker::svc ()
         }
         catch (CORBA::OBJECT_NOT_EXIST const &)
           {
-            //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received OBJECT_NOT_EXIST \n"));
             this->record_exception (TAO::FOE_OBJECT_NOT_EXIST);
           }
           catch (CORBA::COMM_FAILURE const &)
           {
-            //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received COMM_FAILURE \n"));
             this->record_exception (TAO::FOE_COMM_FAILURE);
           }
           catch (CORBA::TRANSIENT const &)
           {
-            //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received TRANSIENT \n"));
             this->record_exception (TAO::FOE_TRANSIENT);
           }
           catch (CORBA::INV_OBJREF const &)
           {
-            //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received INV_OBJREF \n"));
             this->record_exception (TAO::FOE_INV_OBJREF);
           }
         }

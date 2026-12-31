@@ -662,10 +662,7 @@ ACE_Function_Node::make_func_name (ACE_TCHAR const * func_name)
       // it is static constant.
       static size_t const versioned_namespace_name_len = std::size (versioned_namespace_name); // - 1;
 
-      size_t const len =
-        ACE_OS::strlen (func_name)
-        + versioned_namespace_name_len;
-      // + 1;  // Null terminator.
+      size_t const len = ACE_OS::strlen (func_name) + versioned_namespace_name_len;
 
       ACE_TCHAR * mangled_func_name;
       ACE_NEW_RETURN (mangled_func_name,

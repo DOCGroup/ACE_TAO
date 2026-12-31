@@ -33,7 +33,6 @@ public:
     //          int sleep_time);
 
   int svc () override;
-  // The thread entry point.
 
 private:
   CORBA::ORB_var orb_;

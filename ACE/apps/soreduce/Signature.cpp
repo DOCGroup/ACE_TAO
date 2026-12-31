@@ -13,7 +13,7 @@ Signature::used ()
   ++used_;
 }
 
-int
+size_t
 Signature::used_count () const
 {
   return used_;

@@ -61,17 +61,14 @@ class Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
   /// Grants the factory access to svc().
   friend class Handler_Factory;
-  // The factory has special permission. (to access svc ()).
 
 public:
   //FUZZ: disable check_for_lack_ACE_OS
   /// Performs generic handler initialization.
   int open (void * = nullptr) override;
-  // Generic initialization method.
 
   /// Closes and deletes the handler.
   int close (u_long) override;
-  // Close down and delete this.
   //FUZZ: enable check_for_lack_ACE_OS
 
 protected:
@@ -86,12 +83,9 @@ protected:
 
   /// Implements the protocol for the handler.
   virtual int run () = 0;
-  // Hook method called by the <svc> template method to do the actual
-  // protocol.  Must be overridden by the subclass.
 
   /// Entry point for the handler task.
   int svc () override;
-  // Template method entry point into the handler task.
 
   /// Prints the handler statistics.
   virtual void print_results ();
@@ -115,7 +109,6 @@ public:
 private:
   /// Implements the two-way protocol for svc().
   int run () override;
-  // Template Method hook called by <svc>.
 };
 
 /// Handles the one-way protocol on an accepted connection.
@@ -127,11 +120,9 @@ public:
 private:
   /// Implements the one-way protocol for svc().
   int run () override;
-  // Template Method hook called by <svc>.
 
   /// Prints one-way handler statistics.
   void print_results () override;
-  // Print the results.
 };
 
 u_short

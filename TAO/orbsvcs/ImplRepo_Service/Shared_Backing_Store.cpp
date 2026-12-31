@@ -843,8 +843,8 @@ Shared_Backing_Store::persist_listings (Lockable_File& listing_lf)
         ORBSVCS_ERROR ((LM_ERROR,
                       ACE_TEXT ("Couldn't write to file %s\n"),
                       bfname.c_str()));
-        return -1;
-      }
+      return -1;
+    }
 
     this->write_listing (backup_file.get ());
     ACE_OS::fflush (backup_file.get ());
@@ -875,7 +875,7 @@ Shared_Backing_Store::report_ior(PortableServer::POA_ptr imr_poa)
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
         ACE_TEXT ("(%P|%t) ImR: Could not open file: %C\n"),
         replica_filename.c_str ()), -1);
-      }
+    }
 
     CORBA::String_var replica_ior = this->replicator_.ior ();
     ior_table->bind(replica_name, replica_ior.in());

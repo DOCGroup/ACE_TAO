@@ -35,10 +35,9 @@ Iterator_Factory_i::get_iterator (char const *pathname,
         throw Web_Server::Error_Result (403);
       }
       else
-        {
-          throw Web_Server::Error_Result (500);
-          // HTTP 1.1 "Internal Server Error"
-        }
+      {
+        throw Web_Server::Error_Result (500);
+      }
     }
 
 

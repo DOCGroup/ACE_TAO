@@ -41,8 +41,10 @@ class AC_Input_Handler
 public:
   AC_Input_Handler (AC_Output_Handler *handler = nullptr)
     : output_handler_ (handler) {}
-  int open (void *) override; // Initialization hook method.
-  int close (u_long = 0) override; // Shutdown hook method.
+  /// Initialization hook method.
+  int open (void *) override;
+  /// Shutdown hook method.
+  int close (u_long = 0) override;
 
 protected:
   /// Reactor hook methods.

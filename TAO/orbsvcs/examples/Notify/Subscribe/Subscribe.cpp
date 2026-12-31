@@ -367,9 +367,9 @@ Subscribe_StructuredPushSupplier::disconnect ()
 }
 
 void
-Subscribe_StructuredPushSupplier::subscription_change
-   (CosNotification::EventTypeSeq const & /*added*/,
-    CosNotification::EventTypeSeq const & /*removed */)
+Subscribe_StructuredPushSupplier::subscription_change (
+  CosNotification::EventTypeSeq const & /*added*/,
+  CosNotification::EventTypeSeq const & /*removed*/)
 {
 }
 

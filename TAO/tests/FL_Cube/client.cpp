@@ -8,12 +8,6 @@
 
 class Client
 {
-  // = TITLE
-  //   Run the client thread
-  //
-  // = DESCRIPTION
-  //   Use the ACE_Task_Base class to run the client threads.
-  //
 public:
   Client (CORBA::ORB_ptr orb, Fl_Window *parent);
   ~Client ();

@@ -54,7 +54,6 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       std::cerr << "Unable to crete event channel" << std::endl;
     }
 
-  // name.length(1);
   name[0].id = CORBA::string_dup ("MyEventChannel");
 
   naming_context->rebind (name, ec.in ());
@@ -120,10 +119,6 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
   event.header.fixed_header.event_name =
     CORBA::string_dup ("myevent");
 
-  // OptionalHeaderFields
-  // PropertySeq
-
-  // sequence<Property>: string name, any value
   event.filterable_data.length (1);
   event.filterable_data[0].name = CORBA::string_dup ("Message from:");
   event.filterable_data[0].value <<= user_name;

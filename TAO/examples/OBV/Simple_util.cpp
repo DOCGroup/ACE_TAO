@@ -125,9 +125,7 @@ Server<Servant>::run ()
   // Run the main event loop for the ORB.
   if (this->orb_manager_.run () == -1)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Server_i::run")),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Server_i::run")), -1);
     }
 
   return 0;

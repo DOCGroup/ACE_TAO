@@ -102,6 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_Manual_Event manual_event;
 
+      // The servant reference is owned by owner_transfer below.
       Sender_i *sender {};
       ACE_NEW_RETURN (sender,
                       Sender_i (options.no_clients,

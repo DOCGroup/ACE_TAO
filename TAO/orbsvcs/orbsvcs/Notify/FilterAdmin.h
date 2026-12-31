@@ -41,7 +41,6 @@ class TAO_Notify_Serv_Export TAO_Notify_FilterAdmin
   /// See if any of the filters match.
   CORBA::Boolean match (TAO_Notify_Event::Ptr const &event);
 
-  // = match operation on all the filters
   /// See if any of the filters match.
   CORBA::Boolean match (TAO_Notify_Event const* event);
 

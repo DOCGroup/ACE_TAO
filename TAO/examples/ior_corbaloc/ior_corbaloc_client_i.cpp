@@ -34,7 +34,6 @@ IOR_corbaloc_Client_i::run ()
                             1);
         }
 
-      // Invoke a request on the server
       CORBA::Boolean const ret_value = factory->print_status ();
 
       if (ret_value != 0)
@@ -65,7 +64,6 @@ IOR_corbaloc_Client_i::init (int &argc, ACE_TCHAR *argv[])
 {
   try
     {
-      // First initialize the ORB, that will remove some arguments...
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if(argc < 2){
@@ -85,7 +83,6 @@ IOR_corbaloc_Client_i::init (int &argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      // Narrow to get the correct reference
       this->naming_context_ =
         CosNaming::NamingContextExt::_narrow (naming_context_object.in ());
 

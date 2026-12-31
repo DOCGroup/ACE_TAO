@@ -28,7 +28,6 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
     ACE_ASSERT (false);
   }
 
-  // Resolve the Messenger object
   CosNaming::Name name {};
   name.length (1);
   name[0].id = CORBA::string_dup ("Messenger");
@@ -48,7 +47,6 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
     ACE_ASSERT (false);
   }
 
-  // allocate slot
   slot_ = info->allocate_slot_id ();
 
   // get PICurrent
@@ -57,7 +55,6 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
   current_ =
     PortableInterceptor::Current::_narrow(current_obj.in());
 
-  // Create and register the request interceptors.
   PortableInterceptor::ClientRequestInterceptor_var const ci = new ClientInterceptor (messenger, current_.in (), slot_);
   info->add_client_request_interceptor (ci.in ());
 }
@@ -65,13 +62,10 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
 void
 ClientInitializer::set_slot_data ()
 {
-  // Set the recursion flag
   CORBA::Any flag {};
   CORBA::Boolean x = false;
   flag <<= CORBA::Any::from_boolean(x);
   current_->set_slot (slot_, flag);
 
-  // Now that we're done with the PICurrent, we will release
-  // our reference to it.
   current_ = PortableInterceptor::Current::_nil();
 }

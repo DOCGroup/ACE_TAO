@@ -77,8 +77,7 @@ TAO_UsesDef_i::interface_type_i ()
                                             "base_type",
                                             holder);
   this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (), holder.fast_rep (), holder);
-  CORBA::Object_var obj =
-    TAO_IFR_Service_Utils::path_to_ir_object (holder, this->repo_);
+  CORBA::Object_var obj = TAO_IFR_Service_Utils::path_to_ir_object (holder, this->repo_);
 
   return CORBA::InterfaceDef::_narrow (obj.in ());
 }

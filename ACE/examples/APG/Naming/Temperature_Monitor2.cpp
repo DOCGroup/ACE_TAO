@@ -1,4 +1,5 @@
 #include "ace/OS_NS_time.h"
+#include <cstdio>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Log_Msg.h"
 
@@ -36,10 +37,10 @@ void Temperature_Monitor2::record_history (float temp)
   int counterValue = counter.get () ? counter->int_value () : 0;
 
   char name[BUFSIZ] {};
-  ACE_OS::sprintf (name, "history[%d]", counterValue);
+  std::snprintf (name, sizeof (name), "history[%d]", counterValue);
 
   char value[BUFSIZ] {};
-  ACE_OS::sprintf (value, "%d|%.2f", now, temp);
+  std::snprintf (value, sizeof (value), "%d|%.2f", now, temp);
 
   this->shared_context_.rebind (name, value);
 

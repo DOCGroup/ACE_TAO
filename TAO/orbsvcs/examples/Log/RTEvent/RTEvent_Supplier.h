@@ -29,10 +29,8 @@ public:
   Supplier &operator= (Supplier const &) = delete;
   Supplier &operator= (Supplier &&) = delete;
 
+  /// Run the test.
   int run (int argc, ACE_TCHAR *argv[]);
-  // Run the test
-
-  // = The RtecEventComm::PushSupplier methods
 
   /// The skeleton method.
   void disconnect_push_supplier () override;

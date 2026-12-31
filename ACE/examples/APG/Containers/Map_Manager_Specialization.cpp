@@ -69,7 +69,7 @@ int Map_Example::run ()
 {
   ACE_TRACE ("Map_Example::run");
 
-  // Corresponding KeyType objects are created on the fly.
+  // Construct explicit KeyType values for the integer keys.
   for (int i = 0; i < 100; ++i)
     {
       map_.bind (i, DataElement (i));

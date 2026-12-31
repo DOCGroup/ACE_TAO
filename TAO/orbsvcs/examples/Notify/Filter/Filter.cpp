@@ -347,7 +347,6 @@ Filter_StructuredPushConsumer::push_structured_event (CosNotification::Structure
 void
 Filter_StructuredPushConsumer::disconnect_structured_push_consumer ()
 {
-  // No-Op.
 }
 
 
@@ -384,10 +383,9 @@ Filter_StructuredPushSupplier::disconnect ()
 }
 
 void
-Filter_StructuredPushSupplier::subscription_change
-   (CosNotification::EventTypeSeq const & /*added*/,
-    CosNotification::EventTypeSeq const & /*removed */
-    )
+Filter_StructuredPushSupplier::subscription_change (
+  CosNotification::EventTypeSeq const & /*added*/,
+  CosNotification::EventTypeSeq const & /*removed*/)
 {
 }
 

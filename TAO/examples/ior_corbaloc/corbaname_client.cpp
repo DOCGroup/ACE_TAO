@@ -16,8 +16,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (argc < 2)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                            ACE_TEXT ("Usage:\n  %s [corbaname URL]\n"),
-                            argv [0]),
+                             ACE_TEXT ("Usage:\n  %s [corbaname URL]\n"),
+                             argv [0]),
                            1);
         }
 

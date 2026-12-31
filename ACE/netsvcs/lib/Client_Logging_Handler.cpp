@@ -463,7 +463,6 @@ protected:
   /// @{
   /// Called when service is linked.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Called when service is linked.
 
   /// Called when service is unlinked.
   int fini () override;
@@ -474,7 +473,6 @@ protected:
   /// Factory that always returns the handler_.
   int make_svc_handler (ACE_Client_Logging_Handler *&sh) override;
 
-  // = Scheduling hooks.
   int suspend () override;
   int resume () override;
   /// @}

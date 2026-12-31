@@ -84,7 +84,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Put the object reference as an IOR string
     CORBA::String_var const ior = orb->object_to_string (stock_factory.in ());
 
-    // Output the IOR to the <ior_output_file>
     {
       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
         ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);

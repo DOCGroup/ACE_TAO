@@ -25,9 +25,6 @@ public:
 
   /// Disconnects from the Event Channel.
   void disconnect ();
-  // Disconnect from the event channel
-
-  // = The RtecEventComm::PushConsumer methods
 
   // Receives events and disconnect notifications from the Event Channel.
   void push (RtecEventComm::EventSet const& events) override;

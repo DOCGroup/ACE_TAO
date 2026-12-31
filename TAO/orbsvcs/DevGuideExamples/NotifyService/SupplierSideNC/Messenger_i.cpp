@@ -62,21 +62,20 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
     naming_context->rebind (name, ec.in ());
 
-    CosNotifyChannelAdmin::AdminID adminid {};
-    CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
-      CosNotifyChannelAdmin::AND_OP;
+      CosNotifyChannelAdmin::AdminID adminid {};
+      CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop = CosNotifyChannelAdmin::AND_OP;
 
-    CosNotifyChannelAdmin::SupplierAdmin_var const supplier_admin =
-      ec->new_for_suppliers (ifgop, adminid);
+      CosNotifyChannelAdmin::SupplierAdmin_var const supplier_admin = ec->new_for_suppliers (ifgop, adminid);
 
-    if (CORBA::is_nil (supplier_admin.in())) {
-      std::cerr << "Unable to find supplier admin" << std::endl;
-    }
+      if (CORBA::is_nil (supplier_admin.in ()))
+      {
+        std::cerr << "Unable to find supplier admin" << std::endl;
+      }
 
-    CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id {};
+      CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id {};
 
-    CosNotifyChannelAdmin::ProxyConsumer_var const proxy_consumer =
-      supplier_admin->obtain_notification_push_consumer (
+      CosNotifyChannelAdmin::ProxyConsumer_var const proxy_consumer =
+        supplier_admin->obtain_notification_push_consumer (
           CosNotifyChannelAdmin::STRUCTURED_EVENT,
           supplieradmin_proxy_id);
 
@@ -88,22 +87,20 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     CosNotifyComm::StructuredPushSupplier_var const supplier =
       CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
 
-    consumer_proxy_ =
-      CosNotifyChannelAdmin::StructuredProxyPushConsumer::
-      _narrow(proxy_consumer.in ());
+      consumer_proxy_ = CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (proxy_consumer.in ());
 
-    if (CORBA::is_nil (consumer_proxy_.in())) {
-      std::cerr << "Unable to find structured proxy push consumer" << std::endl;
+      if (CORBA::is_nil (consumer_proxy_.in ()))
+      {
+        std::cerr << "Unable to find structured proxy push consumer" << std::endl;
+      }
+
+      consumer_proxy_->connect_structured_push_supplier (supplier.in ());
     }
-
-    consumer_proxy_->connect_structured_push_supplier (supplier.in ());
-  }
-  catch (CORBA::Exception const & ex) {
-    std::cerr << ex << std::endl;
-  }
+  catch (CORBA::Exception const &ex)
+    {
+      std::cerr << ex << std::endl;
+    }
 }
-
-// Implementation skeleton destructor
 
 CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {

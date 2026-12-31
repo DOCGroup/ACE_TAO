@@ -17,7 +17,6 @@
 Quoter_Factory_Finder_i::Quoter_Factory_Finder_i (int debug_level)
   : debug_level_ (debug_level)
 {
-  // Nothing
 }
 
 CosLifeCycle::Factories *
