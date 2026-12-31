@@ -214,12 +214,16 @@ be_union::gen_empty_default_label ()
 
     case AST_PredefinedType::PT_char:
     case AST_PredefinedType::PT_octet:
+    case AST_PredefinedType::PT_int8:
+    case AST_PredefinedType::PT_uint8:
       return (n_labels <= ACE_OCTET_MAX);
 
     case AST_PredefinedType::PT_short:
     case AST_PredefinedType::PT_ushort:
-    case AST_PredefinedType::PT_wchar:
       return (n_labels <= ACE_UINT16_MAX);
+
+    case AST_PredefinedType::PT_wchar:
+      return (n_labels <= ACE_WCHAR_MAX);
 
     case AST_PredefinedType::PT_long:
     case AST_PredefinedType::PT_ulong:

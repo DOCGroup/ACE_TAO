@@ -1,6 +1,11 @@
 USER VISIBLE CHANGES BETWEEN TAO-4.0.8 and TAO-4.0.9
 ====================================================
 
+. Fixed implicit default discriminators for unions with char, int8, uint8,
+  and octet discriminators. All 256 possible values are now counted, values
+  above 127 are emitted correctly, and fully covered int8/uint8 unions no
+  longer generate CDR calls to a nonexistent _default() method.
+
 . PG_Object_Group::get_name() and its storable override now return
   std::optional<std::string>: std::nullopt indicates an unnamed group, while
   an assigned name is returned as an owned copy, including an empty name.

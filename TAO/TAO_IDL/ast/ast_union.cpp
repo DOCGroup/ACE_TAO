@@ -415,14 +415,9 @@ AST_Union::compute_default_value ()
       break;
     case AST_Expression::EV_char:
     case AST_Expression::EV_int8:
-      if (total_case_members > ACE_INT8_MAX)
-        {
-          this->default_value_.computed_ = false;
-        }
-
-      break;
     case AST_Expression::EV_uint8:
     case AST_Expression::EV_octet:
+      // Signed and unsigned 8-bit discriminators both have 256 values.
       if (total_case_members > ACE_UINT8_MAX)
         {
           this->default_value_.computed_ = false;

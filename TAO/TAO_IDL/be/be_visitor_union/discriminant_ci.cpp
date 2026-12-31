@@ -306,7 +306,7 @@ be_visitor_union_discriminant_ci::visit_predefined_type (
         case AST_Expression::EV_octet:
         case AST_Expression::EV_int8:
         case AST_Expression::EV_uint8:
-          os->print ("'\\%o'", dv.u.char_val);
+          os->print ("'\\%o'", static_cast<unsigned int> (static_cast<unsigned char> (dv.u.char_val)));
           break;
         case AST_Expression::EV_bool:
           *os << (dv.u.bool_val == 0 ? "false" : "true");
