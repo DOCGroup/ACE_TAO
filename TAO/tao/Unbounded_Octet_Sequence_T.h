@@ -79,7 +79,9 @@ public:
         freebuf(buffer_);
       }
   }
-  /// Creates a sequence whose logical length may span a message-block chain.
+  /// Creates a sequence backed by a message block.
+  /// Only copying and marshaling follow continuation blocks. Element access,
+  /// get_buffer(), and length(n) require contiguous storage in the first block.
   /// Copying the sequence produces an owned, contiguous buffer.
   inline unbounded_value_sequence (CORBA::ULong length, ACE_Message_Block const *mb)
     : maximum_ (length)
