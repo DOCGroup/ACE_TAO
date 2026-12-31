@@ -18,6 +18,7 @@
 #include "tao/Basic_Types.h"
 #include "tao/CDR.h"
 
+#include <cstring>
 #include <type_traits>
 #include <utility>
 
@@ -505,6 +506,35 @@ struct Tester
     return 0;
   }
 
+  int test_borrowed_chain ()
+  {
+#if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
+    tested_sequence full;
+    tested_sequence prefix;
+    {
+      ACE_Message_Block storage (5);
+      CHECK_EQUAL (0, storage.copy ("_ABCD", 5));
+      ACE_Message_Block borrowed (storage.data_block (), ACE_Message_Block::DONT_DELETE);
+      borrowed.wr_ptr (5);
+      borrowed.rd_ptr (1);
+      ACE_Message_Block tail (4);
+      CHECK_EQUAL (0, tail.copy ("EFGH", 4));
+      borrowed.cont (&tail);
+      full.replace (8, &borrowed);
+      prefix.replace (6, &borrowed);
+    }
+
+    CHECK_EQUAL (CORBA::ULong (8), full.length ());
+    CHECK_EQUAL (CORBA::ULong (6), prefix.length ());
+    CHECK (full.mb () == nullptr);
+    CHECK (prefix.mb () == nullptr);
+    tested_sequence copy (full);
+    CHECK (std::memcmp (copy.get_buffer (), "ABCDEFGH", 8) == 0);
+    CHECK (std::memcmp (prefix.get_buffer (), "ABCDEF", 6) == 0);
+#endif
+    return 0;
+  }
+
   int test_copy_message_block_chain ()
   {
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
@@ -619,6 +649,7 @@ struct Tester
     int status {};
     status += this->test_empty_equality ();
     status += this->test_copy_message_block_prefix ();
+    status += this->test_borrowed_chain ();
     status += this->test_copy_message_block_chain ();
     status += this->test_copy_cdr_chain ();
     status += this->test_no_copy_octet();
