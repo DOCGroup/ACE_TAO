@@ -69,6 +69,15 @@ foreach $i ("-n", "-t", "-s", "-r") {
         $status = 1;
     }
 
+    if ($client_status == 0 && $server_status == 0 && ($i eq "-r" || $i eq "-s")) {
+        my $probe = $client->CreateProcess ("client", "-k file://$client_iorfile $i -p");
+        my $probe_status = $probe->SpawnWaitKill ($client->ProcessStartWaitInterval());
+        if ($probe_status != 0) {
+            print STDERR "ERROR: $i post-shutdown probe returned $probe_status\n";
+            $status = 1;
+        }
+    }
+
     $server->DeleteFile($iorbase);
     $client->DeleteFile($iorbase);
 }

@@ -26,6 +26,10 @@ detect, but only those.
   that some requests may go through without any exceptions, even after
   the servant is terminated.
 
+The SYNC_WITH_TARGET and SYNC_WITH_SERVER scripts also wait for the server
+process to exit, then run a fresh client with -p to require TRANSIENT on an
+invocation. Repeated COMM_FAILURE during shutdown cannot satisfy this check.
+
 	To run the test use the run_test.pl script:
 
 $ ./run_sync_none.pl

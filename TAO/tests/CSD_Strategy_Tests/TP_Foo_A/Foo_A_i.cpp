@@ -1,5 +1,7 @@
 #include "Foo_A_i.h"
 #include "AppShutdown.h"
+#include "Foo_A_ClientEngine.h"
+#include <algorithm>
 
 Foo_A_i::Foo_A_i() = default;
 
@@ -29,6 +31,7 @@ Foo_A_i::op4(CORBA::Long value)
 {
   this->in_values_[3].push_back (value);
   ++this->op_count_[3];
+  this->report_completed_clients ();
 }
 
 void
@@ -41,7 +44,22 @@ Foo_A_i::op5()
 void
 Foo_A_i::done()
 {
-  TheAppShutdown->client_done();
+  ++this->clients_done_;
+  this->report_completed_clients ();
+}
+
+void
+Foo_A_i::report_completed_clients ()
+{
+  // CSD serializes this servant, but done() can overtake queued oneways.
+  // Report only clients for which the expected oneways have also completed.
+  unsigned const ready_clients =
+    (std::min) (this->clients_done_, this->op_count_[3] / Foo_A_ClientEngine::oneway_count);
+  while (this->clients_reported_ < ready_clients)
+    {
+      ++this->clients_reported_;
+      TheAppShutdown->client_done ();
+    }
 }
 
 void

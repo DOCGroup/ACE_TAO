@@ -16,3 +16,11 @@ project(*Client): csd_tp_test_exe_a {
   }
 }
 
+
+project(*Completion_Order): csd_tp_test_exe_a {
+  exename=completion_order
+
+  Source_Files {
+    completion_order.cpp
+  }
+}
