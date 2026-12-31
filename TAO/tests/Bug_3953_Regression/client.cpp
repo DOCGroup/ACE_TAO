@@ -2,14 +2,15 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include <memory>
+#include <string>
 
-static ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+static std::basic_string<ACE_TCHAR> ior {ACE_TEXT ("file://test.ior")};
 // Server IOR.
 
 static bool shutdown_server {};
 // Flag to tell server to shutdown.
 
-static CORBA::UShort call_count = 2;
+static CORBA::UShort call_count {2};
 // # of nested calls to be made.
 
 static bool quiet {};
@@ -24,8 +25,6 @@ public:
   Client_Task &operator= (Client_Task const &) = delete;
   Client_Task &operator= (Client_Task &&) = delete;
   int svc ();
-
-  bool exception () const;
 
 private:
   client_var client_ {};
@@ -68,10 +67,10 @@ parse_args (int argc,
             ACE_TCHAR **argv)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("qxn:k:"));
-  int c {};
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'q':
         quiet = true;
@@ -102,12 +101,6 @@ parse_args (int argc,
                           -1);
       }
 
-  if (ior == nullptr)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "%s: no nested up calls server ior specified\n",
-                       argv[0]),
-                      -1);
-
   // Indicates successful parsing of command line.
   return 0;
 }
@@ -115,18 +108,17 @@ parse_args (int argc,
 int
 ACE_TMAIN (int argc, ACE_TCHAR **argv)
 {
-  int result {};
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv)};
 
-      result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv);
       if (result != 0)
       {
         return result;
       }
 
-      CORBA::Object_var object = orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var object {orb->resolve_initial_references ("RootPOA")};
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
@@ -134,7 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
 
       poa_manager->activate ();
 
-      object = orb->string_to_object (ior);
+      object = orb->string_to_object (ior.c_str ());
 
       server_var const server = server::_narrow (object.in ());
 
@@ -166,5 +158,5 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
       ex._tao_print_exception ("client::main");
       return -1;
     }
-  return result;
+  return 0;
 }

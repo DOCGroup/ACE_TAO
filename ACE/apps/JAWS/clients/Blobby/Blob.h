@@ -22,6 +22,7 @@
 #include "ace/Connector.h"
 #include "ace/Message_Block.h"
 #include "Blob_Handler.h"
+#include <string>
 
 /**
  * @class ACE_Blob
@@ -38,7 +39,7 @@ class ACE_Blob
 {
 public:
   ACE_Blob () = default;
-  ~ACE_Blob ();
+  ~ACE_Blob () = default;
   ACE_Blob (ACE_Blob const &) = delete;
   ACE_Blob (ACE_Blob &&) = delete;
   ACE_Blob &operator= (ACE_Blob const &) = delete;
@@ -74,7 +75,7 @@ private:
   ACE_INET_Addr inet_addr_;
 
   /// The filename
-  ACE_TCHAR *filename_;
+  std::basic_string<ACE_TCHAR> filename_;
 
   /// The connector endpoint to initiate the client connection
   ACE_Connector<ACE_Blob_Handler, ACE_SOCK_CONNECTOR> connector_;

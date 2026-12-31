@@ -16,8 +16,8 @@
 #include "ace/Truncate.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/Basic_Types.h"
-#include "ace/OS_NS_string.h"
 #include <cstring>
+#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_main.h"
 
@@ -71,9 +71,7 @@ Options::init ()
 
   std::memcpy (this->message_buf_, &length, sizeof length);
 
-  ACE_OS::memset ((void *) (this->message_buf_ + sizeof (ACE_UINT32)),
-                  'a',
-                  this->message_len_ - sizeof (ACE_UINT32));
+  std::memset (this->message_buf_ + sizeof (ACE_UINT32), 'a', this->message_len_ - sizeof (ACE_UINT32));
 
   // Allocate the barrier with the correct count.
   ACE_MT (ACE_NEW_RETURN (this->barrier_,
@@ -124,42 +122,44 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT("2h:i:m:p:q:st:T:"), 1);
 
   for (int c; (c = getopt ()) != -1; )
-  //FUZZ: enable check_for_lack_ACE_OS
-    switch (c)
-      {
-      case '2': // Disable the oneway client.
-        this->oneway_ = 0;
-        break;
-      case 'h':
-        this->host_ = getopt.opt_arg ();
-        break;
-      case 'i':
-        this->iterations_ = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'm':
-        this->message_len_ = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'p':
-        this->port_ = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'q':
-        this->quit_string_ = getopt.opt_arg ();
-        break;
-      case 's':
-        this->io_source_ = ACE_STDIN;
-        break;
-      case 't':
-        this->threads_ = (size_t) ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'T':
-        this->sleep_time_.set (0, ACE_OS::atoi (getopt.opt_arg ()));
-        break;
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
+    {
+      //FUZZ: enable check_for_lack_ACE_OS
+      switch (c)
+        {
+        case '2': // Disable the oneway client.
+          this->oneway_ = 0;
+          break;
+        case 'h':
+          this->host_ = getopt.opt_arg ();
+          break;
+        case 'i':
+          this->iterations_ = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'm':
+          this->message_len_ = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'p':
+          this->port_ = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'q':
+          this->quit_string_ = getopt.opt_arg ();
+          break;
+        case 's':
+          this->io_source_ = ACE_STDIN;
+          break;
+        case 't':
+          this->threads_ = (size_t) ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'T':
+          this->sleep_time_.set (0, ACE_OS::atoi (getopt.opt_arg ()));
+          break;
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
                              "(%P|%t) usage: %n [-2] [-h <host>] [-i iterations] [-m message-size] [-p <port>] [-q "
                              "<quit string>] [-s] [-t <threads>] [-T <sleep_time>]\n"),
                             -1);
-      }
+        }
+    }
 
   return this->init ();
 }
@@ -271,20 +271,20 @@ Options::oneway_client_test (void *)
        (r_bytes = options->read (request, len, iteration)) > 0;
        // Transmit at the proper rate.
        ACE_OS::sleep (options->sleep_time ()))
-    if (ACE_OS::memcmp (request,
-                        options->quit_string (),
-                        ACE_OS::strlen (options->quit_string ())) == 0)
-      {
-        break;
-      }
-    else if (cli_stream.send_n (request, r_bytes) == -1)
-      {
-        ACE_ERROR ((LM_ERROR,
-                    "(%P|%t) %p\n",
-                    "send_n"));
-        result = -1;
-        break;
-      }
+    {
+      if (std::memcmp (request, options->quit_string (), ACE_OS::strlen (options->quit_string ())) == 0)
+        {
+          break;
+        }
+      else if (cli_stream.send_n (request, r_bytes) == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%P|%t) %p\n",
+                      "send_n"));
+          result = -1;
+          break;
+        }
+    }
 
   // Close the connection.
   cli_stream.close ();
@@ -330,16 +330,15 @@ Options::twoway_client_test (void *)
        (r_bytes = options->read (request, len, iteration)) > 0;
        // Transmit at the proper rate.
        ACE_OS::sleep (options->sleep_time ()))
-    if (ACE_OS::memcmp (request,
-                        options->quit_string (),
-                        ACE_OS::strlen (options->quit_string ())) == 0)
-      {
-        break;
-      }
+    {
+      if (std::memcmp (request, options->quit_string (), ACE_OS::strlen (options->quit_string ())) == 0)
+        {
+          break;
+        }
 
-    // Transmit <request> to the server.
-    else
-      {
+      // Transmit <request> to the server.
+      else
+        {
           // Note that we use the incremental feature of the
           // <ACE_High_Res_Timer> so that we don't get "charged" for the
           // <ACE_OS::sleep> used to control the rate at which requests
@@ -356,17 +355,18 @@ Options::twoway_client_test (void *)
             }
           // Receive the reply from the server.  Normally, it just sends
           // back 24 bytes, which is typical for an IIOP reply.
-        else if (cli_stream.recv (request, r_bytes) <= 0)
-          {
-            ACE_ERROR ((LM_ERROR,
+          else if (cli_stream.recv (request, r_bytes) <= 0)
+            {
+              ACE_ERROR ((LM_ERROR,
                           "(%P|%t) %p\n",
                           "recv"));
-            result = -1;
-            break;
-          }
+              result = -1;
+              break;
+            }
 
-        timer.stop_incr ();
-      }
+          timer.stop_incr ();
+        }
+    }
 
   ACE_Time_Value tv;
 

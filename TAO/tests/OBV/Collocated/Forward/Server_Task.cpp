@@ -1,11 +1,12 @@
 #include "Server_Task.h"
-#include <memory>
 #include "TreeBaseS.h"
 #include "TreeControllerS.h"
 #include "TreeNodeS.h"
 #include "Test_impl.h"
 
 #include "ace/Manual_Event.h"
+#include "ace/OS_NS_stdio.h"
+#include <memory>
 
 Server_Task::Server_Task (ACE_TCHAR const *output,
                           CORBA::ORB_ptr sorb,
@@ -93,8 +94,7 @@ Server_Task::svc ()
 
       // If the this->output_ exists, output the ior to it
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (this->output_, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (this->output_, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->output_), 1);

@@ -7,8 +7,6 @@ interop_WChar_Passer_i::interop_WChar_Passer_i (CORBA::ORB_ptr o,
 {
 }
 
-// Implementation skeleton destructor
-
 char *
 interop_WChar_Passer_i::orb_name ()
 {
@@ -42,8 +40,7 @@ interop_WChar_Passer_i::wstring_from_server (CORBA::Short key)
 }
 
 CORBA::Boolean
-interop_WChar_Passer_i::warray_to_server (interop::warray const test,
-                                          CORBA::Short key)
+interop_WChar_Passer_i::warray_to_server (CORBA::WChar const *test, CORBA::Short key)
 {
   return ref_.match_warray (key, test);
 }
@@ -67,7 +64,7 @@ interop_WChar_Passer_i::wstruct_to_server (interop::wstruct const &test, CORBA::
 interop::wstruct *
 interop_WChar_Passer_i::wstruct_from_server (CORBA::Short key)
 {
-  interop::wstruct_var ws = new interop::wstruct ();
+  interop::wstruct_var ws = new interop::wstruct;
   ws->st_char = this->wchar_from_server (key);
   ws->st_string = this->wstring_from_server (key);
   ref_.assign_warray (key, ws->st_array);
@@ -78,8 +75,8 @@ interop_WChar_Passer_i::wstruct_from_server (CORBA::Short key)
 CORBA::Boolean
 interop_WChar_Passer_i::wstructseq_to_server (interop::wstructseq const &test, CORBA::Short key)
 {
-  CORBA::Boolean result = 1;
-  for (CORBA::ULong i = 0; result && i < test.length(); ++i)
+  bool result = true;
+  for (CORBA::ULong i = 0; result && i < test.length (); ++i)
     {
       result = this->wstruct_to_server (test[i], key);
     }
@@ -89,7 +86,7 @@ interop_WChar_Passer_i::wstructseq_to_server (interop::wstructseq const &test, C
 interop::wstructseq *
 interop_WChar_Passer_i::wstructseq_from_server (CORBA::Short key)
 {
-  interop::wstructseq_var wsListI = new interop::wstructseq();
+  interop::wstructseq_var wsListI = new interop::wstructseq;
   wsListI->length (5);
 
   for (CORBA::ULong i = 0; i < wsListI->length (); ++i)
@@ -101,7 +98,7 @@ interop_WChar_Passer_i::wstructseq_from_server (CORBA::Short key)
       // it won't cast a wide character literal (i.e. L"")
       // to a CORBA::WChar *.  +
       // {I wonder if sizeof(wchar_t) != sizeof (CORBA::WChar)?}
-      CORBA::WChar const empty_wstring[] = {0};
+      CORBA::WChar const empty_wstring[1] {};
       wsListI[i].st_any <<= CORBA::wstring_dup (empty_wstring);
     }
   return wsListI._retn ();
@@ -119,28 +116,28 @@ interop_WChar_Passer_i::wunion_to_server (interop::wunion const & test,
   case interop::is_warray :
     return this->warray_to_server (test.u_array (), key);
   default:
-    /*return 0*/;
+    return false;
   }
-  return 0;
 }
 
 interop::wunion *
 interop_WChar_Passer_i::wunion_from_server (CORBA::Short key,
                                             interop::wchar_types type)
 {
-  interop::wunion *wu = new interop::wunion ();
-  switch (type) {
-  case interop::is_wchar :
-    wu->u_char (ref_.get_wchar (key));
-    break;
-  case interop::is_wstring :
-    wu->u_string (ref_.get_wstring (key));
-    break;
-  case interop::is_warray :
-    wu->u_array (ref_.get_warray (key));
-    break;
-  }
-  return wu;
+  interop::wunion_var wu = new interop::wunion;
+  switch (type)
+    {
+    case interop::is_wchar :
+      wu->u_char (ref_.get_wchar (key));
+      break;
+    case interop::is_wstring :
+      wu->u_string (ref_.get_wstring (key));
+      break;
+    case interop::is_warray :
+      wu->u_array (ref_.get_warray (key));
+      break;
+    }
+  return wu._retn ();
 }
 
 CORBA::Boolean
@@ -149,7 +146,6 @@ interop_WChar_Passer_i::any_to_server (CORBA::Any const &test,
 {
   CORBA::WChar wc {};
   CORBA::WChar const *ws {};
-  CORBA::WString_var wstr;
   interop::warray_forany forany;
 
   if (test >>= CORBA::Any::to_wchar (wc))
@@ -171,28 +167,30 @@ CORBA::Any *
 interop_WChar_Passer_i::any_from_server (CORBA::Short key,
                                          interop::wchar_types type)
 {
-  CORBA::Any *any = new CORBA::Any;
-  switch (type) {
-  case interop::is_wchar :
-    (*any) <<= CORBA::Any::from_wchar (ref_.get_wchar (key));
-    break;
-  case interop::is_wstring :
-    (*any) <<= ref_.get_wstring (key);
-    break;
-  case interop::is_warray :
+  CORBA::Any_var any = new CORBA::Any;
+  switch (type)
     {
-      interop::warray_forany forany (ref_.get_warray (key));
-      (*any) <<= forany.in ();
+    case interop::is_wchar :
+      (*any) <<= CORBA::Any::from_wchar (ref_.get_wchar (key));
       break;
+    case interop::is_wstring :
+      (*any) <<= ref_.get_wstring (key);
+      break;
+    case interop::is_warray :
+      {
+        interop::warray_forany forany (ref_.get_warray (key));
+        (*any) <<= forany.in ();
+        break;
+      }
     }
-  }
-  return any;
+  return any._retn ();
 }
 
 CORBA::Any *
 interop_WChar_Passer_i::any_echo (CORBA::Any const &test)
 {
-  return new CORBA::Any (test);
+  CORBA::Any_var any = new CORBA::Any (test);
+  return any._retn ();
 }
 
 void

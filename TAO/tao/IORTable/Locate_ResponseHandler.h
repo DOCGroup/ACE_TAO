@@ -41,7 +41,7 @@ class TAO_Async_IORTable_Export TAO_AMH_Locate_ResponseHandler_var
 {
 public:
   TAO_AMH_Locate_ResponseHandler_var ();
-  TAO_AMH_Locate_ResponseHandler_var (TAO_AMH_Locate_ResponseHandler_ptr);
+  explicit TAO_AMH_Locate_ResponseHandler_var (TAO_AMH_Locate_ResponseHandler_ptr);
   TAO_AMH_Locate_ResponseHandler_var (
       TAO_AMH_Locate_ResponseHandler_var const &);
   ~TAO_AMH_Locate_ResponseHandler_var ();
@@ -97,8 +97,8 @@ public:
   using _ptr_type = TAO_AMH_Locate_ResponseHandler_ptr;
   using _var_type = TAO_AMH_Locate_ResponseHandler_var;
 
-  TAO_AMH_Locate_ResponseHandler (TAO_ServerRequest &sr);
-  ~TAO_AMH_Locate_ResponseHandler () override;
+  explicit TAO_AMH_Locate_ResponseHandler (TAO_ServerRequest &sr);
+  ~TAO_AMH_Locate_ResponseHandler () override = default;
 
   virtual void raise_excep (CORBA::Exception const &ex);
 

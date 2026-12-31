@@ -56,17 +56,20 @@ namespace ACE_TMCast
 
     inline constexpr unsigned long MAX_MESSAGE_SIZE = 768;
 
-    unsigned long const
+    constexpr unsigned long
     MAX_PAYLOAD_SIZE = MAX_MESSAGE_SIZE - sizeof (MessageHeader);
 
     // Protocol timing
     //
     //
 
-    inline constexpr unsigned long SYNC_PERIOD = 30000;    // in mks
+    /// Synchronization period in microseconds.
+    inline constexpr unsigned long SYNC_PERIOD = 30000;
 
-    inline constexpr unsigned short VOTING_FRAME = 4;      // in SYNC_PERIOD's
-    inline constexpr unsigned short SEPARATION_FRAME = 5;  // in SYNC_PERIOD's
+    /// Voting frame in synchronization periods.
+    inline constexpr unsigned short VOTING_FRAME = 4;
+    /// Separation frame in synchronization periods.
+    inline constexpr unsigned short SEPARATION_FRAME = 5;
 
     // FATAL_SILENCE_FRAME in SYNC_PERIOD's
     // Generally it's a good idea to set it to < VOTING_FRAME + SEPARATION_FRAME

@@ -24,6 +24,7 @@
 #include "orbsvcs/Event/EC_Defaults.h"
 
 #include "orbsvcs/RtecEventChannelAdminS.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -229,7 +230,7 @@ public:
   void
       remove_observer (RtecEventChannelAdmin::Observer_Handle) override;
 
-  /// Return 1 if the event channel is already destroyed.
+  /// Return true if the event channel is already destroyed.
   bool destroyed () const;
 
   /// @}
@@ -278,10 +279,8 @@ protected:
    * compose an event channel, the event channel simply acts as a
    * Mediator among them.
    */
+  std::unique_ptr<TAO_EC_Factory> owned_factory_;
   TAO_EC_Factory *factory_;
-
-  /// Flag that indicates if we own the factory.
-  int own_factory_;
 
   /// The dispatching "module"
   TAO_EC_Dispatching *dispatching_;
@@ -316,8 +315,8 @@ protected:
   /// Supplier reconnection flags
   bool const supplier_reconnect_;
 
-  /// If not zero we send callbacks when a proxy is disconnected
-  int disconnect_callbacks_;
+  /// Whether callbacks are sent when a proxy is disconnected
+  bool const disconnect_callbacks_;
 
   /// Strategies to disconnect misbehaving or destroyed consumers
   TAO_EC_ConsumerControl *consumer_control_;
@@ -328,15 +327,16 @@ protected:
   /// Mutex to protect the internal state
   mutable TAO_SYNCH_MUTEX mutex_;
 
-  /// Flag to track the status of the event channel
-  enum {
-    EC_S_IDLE
-    , EC_S_ACTIVATING
-    , EC_S_ACTIVE
-    , EC_S_DESTROYING
-    , EC_S_DESTROYED
+  /// Track the lifecycle status of the event channel.
+  enum class Status
+  {
+    idle,
+    activating,
+    active,
+    destroying,
+    destroyed
   };
-  int status_;
+  Status status_ {Status::idle};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

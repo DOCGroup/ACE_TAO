@@ -2,10 +2,10 @@
 //
 
 #include "stdafx.h"
-#include <iterator>
 #include "server.h"
 
 #include "MainFrm.h"
+#include <iterator>
 
 #ifdef _DEBUG
 #define new DEBUG_NEW

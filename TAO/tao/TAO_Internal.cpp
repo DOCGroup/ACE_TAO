@@ -33,6 +33,8 @@
 #include "ace/Static_Object_Lock.h"
 #include "ace/OS_NS_sys_stat.h"
 
+#include <memory>
+
 #ifndef TAO_DEFAULT_RESOURCE_FACTORY_ARGS
 #  define TAO_DEFAULT_RESOURCE_FACTORY_ARGS 0
 #endif  /* !TAO_DEFAULT_RESOURCE_FACTORY_ARGS */
@@ -174,7 +176,7 @@ namespace
     TAO_DEFAULT_CLIENT_STRATEGY_FACTORY_ARGS;
 
 #if (TAO_NEGOTIATE_CODESETS == 1)
-  bool negotiate_codesets = true;
+  bool negotiate_codesets {true};
 #else
   bool negotiate_codesets {};
 #endif /* TAO_NEGOTIATE_CODESETS */
@@ -320,7 +322,8 @@ TAO::ORB::open_global_services (int argc, ACE_TCHAR **argv)
 
   // Perform the open magic (unless SC::open() has been called already)
   int global_svc_config_argc = global_svc_config_argv.argc ();
-  int status = open_private_services_i (theone,
+  int status = open_private_services_i (
+                                        ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> {theone},
                                         global_svc_config_argc,
                                         global_svc_config_argv.argv (),
                                         skip_service_config_open,
@@ -592,6 +595,13 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 
 namespace
 {
+  bool
+  extract_parameter (ACE_Arg_Shifter &arg_shifter, ACE_TCHAR const *option, ACE_TCHAR const *&parameter)
+  {
+    parameter = arg_shifter.get_the_parameter (option);
+    return parameter != nullptr;
+  }
+
   /// Open services, belonging to the gestalt instance.
 
   int
@@ -863,8 +873,8 @@ namespace
             arg_shifter.consume_arg ();
 
             // Proceeds only if the configuration file exists.
-            FILE * const conf_file =
-              ACE_OS::fopen (current_arg, ACE_TEXT ("r"));
+            std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const conf_file (
+              ACE_OS::fopen (current_arg, ACE_TEXT ("r")), &ACE_OS::fclose);
             if (nullptr == conf_file)
               {
                 // Assigning EINVAL to errno to make an exception
@@ -878,11 +888,6 @@ namespace
                                    current_arg),
                                   -1);
               }
-            else
-              {
-                ACE_OS::fclose (conf_file);
-              }
-
             svc_config_argv.add (ACE_TEXT ("-f"));
             svc_config_argv.add (current_arg, true);
           }
@@ -940,8 +945,7 @@ namespace
 
             arg_shifter.consume_arg ();
           }
-        else if (nullptr != (current_arg = arg_shifter.get_the_parameter
-                       (ACE_TEXT ("-ORBServiceConfigLoggerKey"))))
+        else if (extract_parameter (arg_shifter, ACE_TEXT ("-ORBServiceConfigLoggerKey"), current_arg))
           {
             svc_config_argv.add (ACE_TEXT ("-k"));
             svc_config_argv.add (current_arg, true); // quote args!
@@ -957,16 +961,15 @@ namespace
             // Don't consume, the ORB_Core::init will use it again.
             arg_shifter.ignore_arg();
 
-            if (nullptr != (current_arg = arg_shifter.get_current()))
+            current_arg = arg_shifter.get_current ();
+            if (current_arg != nullptr)
               {
                 negotiate_codesets = (ACE_OS::atoi (current_arg));
               }
 
             arg_shifter.ignore_arg();
           }
-        else if (nullptr != (current_arg =
-                       arg_shifter.get_the_parameter
-                       (ACE_TEXT ("-ORBDebugLevel"))))
+        else if (extract_parameter (arg_shifter, ACE_TEXT ("-ORBDebugLevel"), current_arg))
           {
             // Allowing different ORBs to change the global debug
             // level may be unexpected, but since this
@@ -1059,7 +1062,7 @@ namespace
                           ACE_TCHAR **argv,
                           bool &skip_service_config_open)
   {
-    bool with_global_gestalt = true;
+    bool with_global_gestalt {true};
 
     ACE_Arg_Shifter arg_shifter (argc, argv);
 

@@ -2,12 +2,6 @@
 #include "tao/Exception.h"
 #include "ace/SString.h"
 
-ClientTask::ClientTask()
-  : failure_count_(0),
-    num_loops_(1)
-{
-}
-
 ClientTask::~ClientTask () = default;
 
 void
@@ -64,7 +58,7 @@ ClientTask::svc ()
 
   try
   {
-    if (engine->execute(num_loops) == false)
+    if (!engine->execute (num_loops))
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, 0);
         ++this->failure_count_;

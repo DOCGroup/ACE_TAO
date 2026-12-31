@@ -21,7 +21,7 @@ public:
   void shutdown () override;
 
 private:
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_;
 };
 
 /// Implement the Test::Sleeper interface
@@ -39,8 +39,8 @@ public:
   void shutdown () override;
 
 private:
-  CORBA::ORB_var orb_ {};
-  Test::Sleeper_var sleeper_ {};
+  CORBA::ORB_var const orb_;
+  Test::Sleeper_var const sleeper_;
 
   TAO_SYNCH_MUTEX lock_;
   ACE_Unbounded_Set<ACE_hthread_t> threads_;

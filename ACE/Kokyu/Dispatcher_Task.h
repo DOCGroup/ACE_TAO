@@ -17,6 +17,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "Kokyu_defs.h"
+#include <memory>
 
 namespace Kokyu
 {
@@ -45,8 +46,9 @@ private:
   void init_i (QoSDescriptor const &);
 
 private:
+  /// The caller owns the command unless can_be_deleted() is true; then the
+  /// worker destroys it after execution.
   Dispatch_Command const *command_;
-  QoSDescriptor qos_info_;
 };
 
 /**
@@ -58,8 +60,8 @@ private:
 class Dispatcher_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
-  Dispatcher_Task (ConfigInfo const &config_info, ACE_Thread_Manager *thr_manager = {});
-  ~Dispatcher_Task () override;
+  explicit Dispatcher_Task (ConfigInfo const &config_info, ACE_Thread_Manager *thr_manager = {});
+  ~Dispatcher_Task () override = default;
   Dispatcher_Task (Dispatcher_Task const &) = delete;
   Dispatcher_Task (Dispatcher_Task &&) = delete;
   Dispatcher_Task &operator= (Dispatcher_Task const &) = delete;
@@ -75,22 +77,24 @@ public:
   Priority_t preemption_priority () const;
 
 private:
-  static int get_native_prio();
+  friend class Default_Dispatcher_Impl;
 
-private:
+  bool initialized () const;
+  int discard_pending_commands ();
+
+  static constexpr int ALLOC_POOL_CHUNKS = 200;
+
   ConfigInfo curr_config_info_;
 
+  std::unique_ptr<ACE_Allocator> owned_allocator_;
+  /// Borrowed unless owned_allocator_ owns it.
   ACE_Allocator *allocator_;
-  int own_allocator_;
+  bool initialized_ {};
 
   /// Helper data structure to minimize memory allocations...
   ACE_Locked_Data_Block<ACE_Lock_Adapter<ACE_SYNCH_MUTEX>> data_block_;
-
-  /// The queue
-  ACE_Message_Queue<ACE_SYNCH>* the_queue_;
-
-  ACE_Deadline_Message_Strategy deadline_msg_strategy_;
-  ACE_Laxity_Message_Strategy laxity_msg_strategy_;
+  /// Declared after the data block and allocator so it is destroyed first.
+  std::unique_ptr<ACE_Message_Queue<ACE_SYNCH>> owned_queue_;
 };
 } //end of namespace
 

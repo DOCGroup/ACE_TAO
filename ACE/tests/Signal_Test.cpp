@@ -409,30 +409,32 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
     {
-    case 'i':
-      n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 'c':
-      child = 1;
-      break;
-    case 'p':
-      parent_pid = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 't':
-      test_number = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 'h':
-    default:
-      ACE_DEBUG ((LM_DEBUG,
+      switch (c)
+        {
+        case 'i':
+          n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'c':
+          child = 1;
+          break;
+        case 'p':
+          parent_pid = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 't':
+          test_number = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'h':
+        default:
+          ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) usage:\n")
                       ACE_TEXT ("-i <iterations>\n")
                       ACE_TEXT ("-c\n")
                       ACE_TEXT ("-p <parent_pid>\n")
                       ACE_TEXT ("-t <test_number>\n")));
-      break;
-  }
+          break;
+        }
+    }
 }
 
 int

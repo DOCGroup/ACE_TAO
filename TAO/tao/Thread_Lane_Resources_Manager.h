@@ -15,6 +15,7 @@
 
 #include /**/ "tao/TAO_Export.h"
 #include /**/ "tao/Versioned_Namespace.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -39,7 +40,7 @@ public:
   TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager &&) = delete;
   TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager const &) = delete;
   TAO_Thread_Lane_Resources_Manager &operator= (TAO_Thread_Lane_Resources_Manager const &) = delete;
-  TAO_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
+  explicit TAO_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
   virtual ~TAO_Thread_Lane_Resources_Manager ();
 
   /// Finalize resources.
@@ -70,7 +71,7 @@ protected:
   TAO_ORB_Core * const orb_core_;
 
   /// The leader follower strategy
-  TAO_LF_Strategy *lf_strategy_;
+  std::unique_ptr<TAO_LF_Strategy> lf_strategy_;
 };
 
 /**
@@ -85,8 +86,11 @@ class TAO_Export TAO_Thread_Lane_Resources_Manager_Factory
   : public ACE_Service_Object
 {
 public:
+  TAO_Thread_Lane_Resources_Manager_Factory (TAO_Thread_Lane_Resources_Manager_Factory const &) = delete;
   TAO_Thread_Lane_Resources_Manager_Factory &operator= (TAO_Thread_Lane_Resources_Manager_Factory const &) = delete;
+  TAO_Thread_Lane_Resources_Manager_Factory (TAO_Thread_Lane_Resources_Manager_Factory &&) = delete;
   TAO_Thread_Lane_Resources_Manager_Factory &operator= (TAO_Thread_Lane_Resources_Manager_Factory &&) = delete;
+  TAO_Thread_Lane_Resources_Manager_Factory () = default;
   ~TAO_Thread_Lane_Resources_Manager_Factory () override;
 
   /// Factory method.

@@ -112,7 +112,7 @@ TAO_Linear_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
       int numerator = (RTCORBA::maxPriority - RTCORBA::minPriority)
                             * (native_priority_index - 1);
 
-      div_t const corba_offset = div (numerator, delta);
+      div_t corba_offset = div (numerator, delta);
 
       int rounding {};
 

@@ -41,11 +41,11 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
+      Client_Options options {};
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;

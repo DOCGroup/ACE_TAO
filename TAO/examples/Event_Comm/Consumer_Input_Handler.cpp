@@ -1,15 +1,9 @@
 #include "Consumer_Input_Handler.h"
-#include <cstring>
 #include "Consumer_Handler.h"
 
 #include "tao/ORB_Core.h"
 
-Consumer_Input_Handler::Consumer_Input_Handler ()
-  : receiver_handler_ (0),
-    consumer_initiated_shutdown_ (0)
-{
-  // No-Op.
-}
+#include <cstring>
 
 bool
 Consumer_Input_Handler::consumer_initiated_shutdown () const
@@ -62,7 +56,7 @@ Consumer_Input_Handler::close ()
        TAO_ORB_Core_instance ()->thr_mgr ()) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
+                  "%p\n",
                   ACE_TEXT ("remove_stdin_handler")));
     }
 
@@ -79,7 +73,7 @@ int Consumer_Input_Handler::initialize (Consumer_Handler *ch)
        TAO_ORB_Core_instance ()->thr_mgr ()) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
+                         "%p\n",
                          ACE_TEXT ("register_stdin_handler")),
                         -1);
     }

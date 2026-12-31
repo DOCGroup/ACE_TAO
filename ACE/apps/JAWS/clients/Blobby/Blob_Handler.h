@@ -20,6 +20,7 @@
 #include "ace/SOCK_Stream.h"
 #include "ace/Svc_Handler.h"
 #include "ace/Message_Block.h"
+#include <string>
 
 /**
  * @class ACE_Blob_Handler
@@ -50,7 +51,7 @@ public:
   /// Close down the Blob
   int close (u_long flags = 0) override;
 
-  ~ACE_Blob_Handler () override;
+  ~ACE_Blob_Handler () override = default;
   ACE_Blob_Handler (ACE_Blob_Handler const &) = delete;
   ACE_Blob_Handler (ACE_Blob_Handler &&) = delete;
   ACE_Blob_Handler &operator= (ACE_Blob_Handler const &) = delete;
@@ -60,10 +61,11 @@ protected:
   virtual int send_request ();
   virtual int receive_reply ();
 
+  /// Borrowed from the caller.
   ACE_Message_Block *mb_ {};
   size_t length_ {};
   size_t offset_ {};
-  ACE_TCHAR *filename_;
+  std::basic_string<ACE_TCHAR> filename_;
   int bytecount_ {};
   enum
   {

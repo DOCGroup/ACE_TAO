@@ -9,14 +9,11 @@ static ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 static bool shutdown_server {};
 // Flag to tell server to shutdown.
 
-static CORBA::UShort call_count = 5;
+static CORBA::UShort call_count {5};
 // # of nested calls to be made.
 
 static bool quiet {};
 // The test is quiet...
-
-static int number_of_threads = 1;
-// Number of client threads.
 
 class Client_Task
 {
@@ -68,7 +65,7 @@ Client_Task::svc ()
 static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("qxn:k:t:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("qxn:k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -84,10 +81,6 @@ parse_args (int argc, ACE_TCHAR **argv)
 
       case 'n':
         call_count = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
-
-      case 't':
-        number_of_threads = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'k':
@@ -118,7 +111,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 int
-ACT_TMAIN (int argc, ACE_TCHAR **argv)
+ACE_TMAIN (int argc, ACE_TCHAR **argv)
 {
   try
     {

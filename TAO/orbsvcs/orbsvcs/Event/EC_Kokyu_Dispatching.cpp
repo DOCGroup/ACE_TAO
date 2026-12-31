@@ -12,6 +12,8 @@
 
 #include "Kokyu/Kokyu.h"
 
+#include <utility>
+
 #if     ! defined (__ACE_INLINE__)
 #include "orbsvcs/Event/EC_Kokyu_Dispatching.inl"
 #endif /* __ACE_INLINE__ */
@@ -21,7 +23,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_EC_Kokyu_Dispatching::TAO_EC_Kokyu_Dispatching (TAO_EC_Event_Channel_Base *ec, int sched_policy, int sched_scope)
   :allocator_ (nullptr),
    dispatcher_ (nullptr),
-   lanes_setup_ (0),
    disp_sched_policy_ (sched_policy),
    disp_sched_scope_ (sched_scope)
 {
@@ -158,7 +159,6 @@ TAO_EC_Kokyu_Dispatching::push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
   this->dispatcher_->dispatch(cmd,qosd);
 }
 
-TAO_EC_Kokyu_Shutdown_Command::~TAO_EC_Kokyu_Shutdown_Command() = default;
 
 int
 TAO_EC_Kokyu_Shutdown_Command::execute()

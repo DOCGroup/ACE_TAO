@@ -7,7 +7,6 @@
 #define TAO_PROTOCOL_FACTORY_H
 
 #include /**/ "ace/pre.h"
-#include <string>
 
 #include /**/ "tao/TAO_Export.h"
 
@@ -16,9 +15,9 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "tao/Basic_Types.h"
+#include <string>
 
 #include "ace/Service_Object.h"
-#include "ace/SStringfwd.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -33,7 +32,7 @@ public:
   TAO_Protocol_Factory &operator= (TAO_Protocol_Factory const &) = delete;
   TAO_Protocol_Factory (TAO_Protocol_Factory &&) = delete;
   TAO_Protocol_Factory &operator= (TAO_Protocol_Factory &&) = delete;
-  TAO_Protocol_Factory (CORBA::ULong tag);
+  explicit TAO_Protocol_Factory (CORBA::ULong tag);
   ~TAO_Protocol_Factory () override;
 
   /// Initialization hook.

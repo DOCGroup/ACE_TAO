@@ -2,7 +2,6 @@
 #include "orbsvcs/CSIC.h"
 #include "tao/CDR.h"
 #include <cstring>
-#include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

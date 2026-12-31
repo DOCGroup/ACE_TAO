@@ -38,13 +38,17 @@ Handle_L_SPIPE::info (ACE_TCHAR **strp, size_t length) const
   ACE_OS::strcpy (buf, sa.get_path_name ());
   ACE_OS::strcat (buf, ACE_TEXT (" # tests local STREAM pipe\n"));
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (buf);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
     {
-      ACE_OS::strncpy (*strp, buf, length);
+      ACE_OS::strsncpy (*strp, buf, length);
     }
   return ACE_OS::strlen (buf);
 }
@@ -122,15 +126,17 @@ Handle_L_SPIPE::handle_input (int)
                   sa.get_path_name (), sa.group_id (), sa.user_id ()));
     }
 
-  while (new_spipe.recv ((ACE_Str_Buf *) 0, &msg, &flags) >= 0)
-    if (msg.len != 0)
-      {
-        ACE_OS::write (ACE_STDOUT, (char const *) msg.buf, (int) msg.len);
-      }
-    else
-      {
-        break;
-      }
+  while (new_spipe.recv (nullptr, &msg, &flags) >= 0)
+    {
+      if (msg.len != 0)
+        {
+          ACE_OS::write (ACE_STDOUT, msg.buf, (int) msg.len);
+        }
+      else
+        {
+          break;
+        }
+    }
 
   if (new_spipe.close () == -1)
     {

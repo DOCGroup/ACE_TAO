@@ -8,31 +8,11 @@
 
 #include "Options.h"
 
-/* static */
-Options *Options::instance_ = nullptr;
-
-Options *
+Options &
 Options::instance ()
 {
-  if (Options::instance_ == nullptr)
-    Options::instance_ = new Options;
-
-  return Options::instance_;
-}
-
-Options::Options ()
-  : thr_count_ (4),
-    t_flags_ (0),
-    high_water_mark_ (8 * 1024),
-    low_water_mark_ (1024),
-    message_size_ (128),
-    initial_queue_length_ (0),
-    iterations_ (100000),
-    debugging_ (0),
-    verbosity_ (0),
-    consumer_port_ (ACE_DEFAULT_SERVER_PORT),
-    supplier_port_ (ACE_DEFAULT_SERVER_PORT + 1)
-{
+  static Options instance;
+  return instance;
 }
 
 void Options::print_results ()

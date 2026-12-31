@@ -8,7 +8,6 @@
 #define STORABLE_FLATFILESTREAM_H
 
 #include /**/ "ace/pre.h"
-#include <string>
 #include "ace/config-lite.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -18,6 +17,7 @@
 #include "tao/Storable_Base.h"
 #include "tao/Storable_Factory.h"
 #include "ace/OS_NS_stdio.h"
+#include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -118,7 +118,8 @@ namespace TAO
   public:
     /// @param directory Directory to contain file passed in
     /// create_stream (). The directory is assumed to already exist.
-    Storable_FlatFileFactory(std::string const &directory,
+    /// @param use_backup Whether to preserve a backup when updating the file.
+    explicit Storable_FlatFileFactory (std::string const &directory,
                              bool use_backup = Storable_Base::use_backup_default);
     Storable_FlatFileFactory (std::string const &directory, bool use_backup, bool retry_on_ebadf);
 
@@ -126,10 +127,12 @@ namespace TAO
 
     ~Storable_FlatFileFactory ();
 
-  // Factory Methods
+    /// @name Factory methods
+    /// @{
 
     /// Create the stream that can operate on a disk file
-    virtual Storable_Base *create_stream (std::string const &file, char const *mode, bool = false);
+    Storable_Base *create_stream (std::string const &file, char const *mode, bool = false) override;
+    /// @}
   private:
     static bool is_nfs (std::string const &dir);
     std::string directory_;

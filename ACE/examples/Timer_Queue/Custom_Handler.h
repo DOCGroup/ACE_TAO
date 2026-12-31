@@ -12,6 +12,8 @@
 
 #include "ace/Timer_Queue.h"
 #include "ace/svc_export.h"
+#include <atomic>
+#include <memory>
 
 /**
  * @class Custom_Handler
@@ -24,17 +26,14 @@
 class Custom_Handler
 {
     public:
-        Custom_Handler (ACE_Time_Value const &expiration_time);
+        Custom_Handler (ACE_Time_Value const &expiration_time, std::shared_ptr<std::atomic<long>> const &id);
         virtual ~Custom_Handler ();
         Custom_Handler (Custom_Handler const &) = delete;
         Custom_Handler (Custom_Handler &&) = delete;
         Custom_Handler &operator= (Custom_Handler const &) = delete;
         Custom_Handler &operator= (Custom_Handler &&) = delete;
 
-        // Set the custom handler's id
-        void set_id (int id);
-
-        // Call back hook.
+        /// Call back hook.
         virtual int on_timeout (ACE_Time_Value const &current_time, void const *arg);
 
     private:
@@ -42,9 +41,9 @@ class Custom_Handler
         /// message saying how much delay was at the actual expiration time.
         ACE_Time_Value expires_ {};
 
-        // Store an "id" for the Handler, which is only use to print better
-        // messages.
-        int id_;
+        /// Store an "id" for the Handler, which is only use to print better
+        /// messages.
+        std::shared_ptr<std::atomic<long>> id_;
 };
 
 /// CWorkItemAndParamTupleUpcall

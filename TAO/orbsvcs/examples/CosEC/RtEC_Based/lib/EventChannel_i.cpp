@@ -1,13 +1,7 @@
 #include "EventChannel_i.h"
 #include <memory>
 
-TAO_CosEC_EventChannel_i::TAO_CosEC_EventChannel_i ()
-  : consumer_admin_ (0),
-    supplier_admin_ (0),
-    consumeradmin_ (CosEventChannelAdmin::ConsumerAdmin::_nil ()),
-    supplieradmin_ (CosEventChannelAdmin::SupplierAdmin::_nil ())
-{
-}
+TAO_CosEC_EventChannel_i::TAO_CosEC_EventChannel_i () = default;
 
 int
 TAO_CosEC_EventChannel_i::init (RtecEventChannelAdmin::ConsumerQOS const &consumerqos,
@@ -29,11 +23,10 @@ TAO_CosEC_EventChannel_i::init (RtecEventChannelAdmin::ConsumerQOS const &consum
 
   std::unique_ptr<TAO_CosEC_SupplierAdmin_i> auto_supplier_ (supplier_);
 
-  RtecEventChannelAdmin::ConsumerAdmin_ptr rtec_consumeradmin =
-    rtec->for_consumers ();
+  RtecEventChannelAdmin::ConsumerAdmin_var const rtec_consumeradmin = rtec->for_consumers ();
 
   if (auto_consumer_.get ()->init (consumerqos,
-                                   rtec_consumeradmin) == -1)
+                                   rtec_consumeradmin.in ()) == -1)
   {
     return -1;
   }
@@ -44,11 +37,10 @@ TAO_CosEC_EventChannel_i::init (RtecEventChannelAdmin::ConsumerQOS const &consum
   // give the ownership to the POA.
   auto_consumer_.get ()->_remove_ref ();
 
-  RtecEventChannelAdmin::SupplierAdmin_ptr rtec_supplieradmin =
-    rtec->for_suppliers ();
+  RtecEventChannelAdmin::SupplierAdmin_var const rtec_supplieradmin = rtec->for_suppliers ();
 
   if (auto_supplier_.get ()->init (supplierqos,
-                                   rtec_supplieradmin) == -1)
+                                   rtec_supplieradmin.in ()) == -1)
   {
     return -1;
   }

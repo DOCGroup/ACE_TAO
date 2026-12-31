@@ -1,6 +1,7 @@
 #include "ace/Sched_Params.h"
-#include <memory>
 #include "ace/Get_Opt.h"
+#include "ace/OS_NS_stdio.h"
+#include <memory>
 
 #include "AMH_Servant.h"
 #include "Base_Server.h"
@@ -168,7 +169,7 @@ Base_Server::run_event_loop ()
   try
     {
       ACE_Time_Value period (0, 11000);
-      while (1)
+      for (;;)
         {
           // @@ Mayur, where's the work_pending() call?
           //
@@ -193,17 +194,15 @@ int
 Base_Server::write_ior_to_file (char const *ior)
 {
   // If the ior_output_file exists, output the ior to it
-  {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-      ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
+  using File_Handle = std::unique_ptr<FILE, int (*) (FILE *)>;
+  File_Handle output_file (ACE_OS::fopen (this->ior_output_file_.c_str (), "w"), &ACE_OS::fclose);
 
-    if (!output_file)
-      {
-        ACE_ERROR ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->ior_output_file_));
-        return -1;
-      }
+  if (!output_file)
+    {
+      ACE_ERROR ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->ior_output_file_.c_str ()));
+      return -1;
+    }
 
-    ACE_OS::fprintf (output_file.get (), "%s", ior);
-  }
+  ACE_OS::fprintf (output_file.get (), "%s", ior);
   return 0;
 }

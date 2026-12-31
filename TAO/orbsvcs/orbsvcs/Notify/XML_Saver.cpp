@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/XML_Saver.h"
 
 #include "ACEXML/common/XML_Util.h"
@@ -8,6 +7,8 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 
+#include <cstdio>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
@@ -15,10 +16,7 @@ namespace TAO_Notify
   extern char const TOPOLOGY_ID_NAME[];
 
   XML_Saver::XML_Saver(bool timestamp)
-    : output_ (nullptr)
-    , close_out_ (false)
-    , backup_count_ (1)
-    , timestamp_ (timestamp)
+    : timestamp_ (timestamp)
   {
   }
 

@@ -6,7 +6,7 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
   int iterations {10};
   bool shutdown {};
   bool suicide {};
@@ -72,7 +72,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
+  Client_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -97,7 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -105,7 +105,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("Object reference <%s> is nil.\n"),
-                             options.ior),
+                             options.ior.c_str ()),
                             1);
         }
 
@@ -174,7 +174,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   catch (CORBA::COMM_FAILURE const &x)
     {
       // For other case this is expected.
-      if (options.self_shutdown == 0)
+      if (!options.self_shutdown)
         {
           x._tao_print_exception ("ERROR: Unexpected exception\n");
         }

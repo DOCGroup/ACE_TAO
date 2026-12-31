@@ -24,10 +24,12 @@
 #include "ace/Thread_Manager.h"
 #include "ace/TkReactor/TkReactor.h"
 #include "ace/OS_NS_unistd.h"
-#include <memory>
 
+#include <memory>
 #include <tcl.h>
 #include <tk.h>
+
+#include <string>
 
 Tcl_Interp* tcl_interp;
 void eval (char const *s)
@@ -37,11 +39,10 @@ void eval (char const *s)
   int st = Tcl_GlobalEval(tcl_interp,buf);
   if (st != TCL_OK)
     {
-      int n =  ACE_OS::strlen(s);
-      char *wrk = new char[n + 80];
-      ACE_OS::snprintf (wrk, n + 80, "tkerror \"%s\"", s);
-      Tcl_GlobalEval(tcl_interp, wrk);
-      delete [] wrk;
+      std::string command = "tkerror \"";
+      command += s;
+      command += '"';
+      Tcl_GlobalEval(tcl_interp, command.c_str());
     }
 }
 
@@ -87,24 +88,25 @@ client (void *)
                                         ACE_DEFAULT_SERVER_HOST)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P) %p\n"),
+                  "(%P) %p\n",
                   ACE_TEXT ("Socket open")));
     }
 
   if (stream.send (4,
-                   (void *) &mes_len,
-                   sizeof (size_t),
+                   reinterpret_cast<char *> (&mes_len),
+                   static_cast<int> (sizeof mes_len),
                    buf,
-                   ACE_OS::strlen (buf) + 1) == -1)
-
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P) %p\n"),
-                ACE_TEXT ("Socket send")));
+                   static_cast<int> (ACE_OS::strlen (buf) + 1)) == -1)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P) %p\n",
+                  ACE_TEXT ("Socket send")));
+    }
 
   if (stream.close () == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P) %p\n"),
+                  "(%P) %p\n",
                   ACE_TEXT ("Socket close")));
     }
 
@@ -201,7 +203,7 @@ public:
     if (ret != sizeof (int))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P) %p\n"),
+                           "(%P) %p\n",
                            ACE_TEXT ("read header")),
                           -1);
       }
@@ -212,7 +214,7 @@ public:
     if (ret != (int) ntohl (head))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P) %p\n"),
+                           "(%P) %p\n",
                            ACE_TEXT ("read message")),
                           -1);
       }
@@ -286,15 +288,12 @@ run_main (int, ACE_TCHAR *[])
                      std::addressof (r)) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
+                         "%p\n",
                          ACE_TEXT ("open")),
                         -1);
     }
 
-  if (reactor.schedule_timer (std::addressof (evh),
-                              label_var_name,
-                              ACE_Time_Value (2),
-                              ACE_Time_Value (2))==-1)
+  if (reactor.schedule_timer (std::addressof (evh), "label_var", ACE_Time_Value (2), ACE_Time_Value (2))==-1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          " (%P|%t) can't register with reactor\n"),

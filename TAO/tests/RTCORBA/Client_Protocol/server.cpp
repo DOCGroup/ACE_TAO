@@ -1,12 +1,14 @@
 #include "testS.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/RTCORBA/RT_Policy_i.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "tao/Strategies/advanced_resource.h"
 
-/// Implements the Test interface defined in test.idl.
+#include <cstdio>
+#include <memory>
+
+/// Implements the Test interface declared in test.idl.
 class Test_i : public POA_Test
 {
 public:
@@ -58,7 +60,8 @@ int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:c:p:"));
-  int c, result;
+  int c {};
+  int result {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -72,7 +75,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
         break;
 
       case 'p':
-        result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()), "%u", &options.protocol_type);
+        result = std::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()), "%u", &options.protocol_type);
         if (result == 0 || result == EOF)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -130,8 +133,7 @@ create_object (PortableServer::POA_ptr poa, CORBA::ORB_ptr orb, Test_i * const s
   // Print ior to the file.
   if (filename != nullptr)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-        ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
       if (!output_file)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", filename), -1);
@@ -145,7 +147,6 @@ create_object (PortableServer::POA_ptr poa, CORBA::ORB_ptr orb, Test_i * const s
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
       // ORB.
@@ -153,6 +154,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
+      Server_Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return -1;

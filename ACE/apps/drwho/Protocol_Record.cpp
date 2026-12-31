@@ -23,31 +23,14 @@ Protocol_Record::~Protocol_Record ()
     }
 }
 
-Protocol_Record::Protocol_Record ()
-  : key_name1_ (0),
-    key_name2_ (0),
-    drwho_list_ (0),
-    next_ (0),
-    is_active_ (0)
-{
-}
+Protocol_Record::Protocol_Record () = default;
 
 Protocol_Record::Protocol_Record (int)
-  : key_name1_ (0),
-    key_name2_ (0),
-    drwho_list_ (&Protocol_Record::drwho_node_),
-    next_ (0),
-    is_active_ (0)
+  : drwho_list_ (&Protocol_Record::drwho_node_)
 {
 }
 
-Protocol_Record::Protocol_Record (char const *kn1,
-                                  Protocol_Record *next)
-  : key_name1_ (kn1),
-    key_name2_ (0),
-    drwho_list_ (0),
-    next_ (next),
-    is_active_ (0)
+Protocol_Record::Protocol_Record (char const *kn1, Protocol_Record *next) : key_name1_ (kn1), next_ (next)
 {
 }
 

@@ -2,6 +2,7 @@
  *  @file HTBP_Channel.cpp
  *  @author Phil Mesnier, Priyanka Gontla
  */
+#include <cstring>
 #include "HTBP_Channel.h"
 
 #if !defined (__ACE_INLINE__)
@@ -12,7 +13,6 @@
 #include "HTBP_Filter_Factory.h"
 
 #include <memory>
-#include <cstring>
 #include "ace/Message_Block.h"
 #include "ace/Reactor.h"
 #include "ace/os_include/netinet/os_tcp.h"
@@ -428,9 +428,8 @@ ACE::HTBP::Channel::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeou
 
   if (this->leftovers_.length())
     {
-      int ndx {};
-      iovec *iov2 = new iovec[iovcnt];
-      std::unique_ptr<iovec[]> guard (iov2);
+  int ndx {};
+      std::unique_ptr<iovec[]> const iov2 = std::make_unique<iovec[]> (iovcnt);
       for (int i = 0; i < iovcnt; ++i)
         {
           size_t const n = (std::min) ((size_t) iov[i].iov_len , (size_t) this->leftovers_.length());
@@ -449,7 +448,7 @@ ACE::HTBP::Channel::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeou
         }
       if (ndx > 0)
       {
-        result += this->ace_stream_.recvv(iov2,ndx,timeout);
+        result += this->ace_stream_.recvv(iov2.get (),ndx,timeout);
       }
     }
   else

@@ -12,8 +12,8 @@ public:
   void ping (CORBA::UShort time_to_live) override;
 
 private:
-  int quiet_;
-  // Be quiet.
+  /// Be quiet.
+  bool quiet_ {};
 
   /// Pointer to the server.
   server_var server_;

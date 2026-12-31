@@ -7,8 +7,9 @@ TAO_Notify_Lanes_Consumer::TAO_Notify_Lanes_Consumer (TAO_Notify_ORB_Objects& or
 }
 
 void
-TAO_Notify_Lanes_Consumer::init (PortableServer::POA_var& poa, CosNotifyChannelAdmin::ConsumerAdmin_var const &admin,
-                                 std::string& event_type)
+TAO_Notify_Lanes_Consumer::init (PortableServer::POA_ptr poa,
+                                 CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
+                                 std::string const& event_type)
 {
   this->default_POA_ = poa;
   this->admin_ = admin;
@@ -21,12 +22,6 @@ PortableServer::POA_ptr
 TAO_Notify_Lanes_Consumer::_default_POA ()
 {
   return PortableServer::POA::_duplicate (this->default_POA_.in ());
-}
-
-void
-TAO_Notify_Lanes_Consumer::run ()
-{
-  // Nothing to do.
 }
 
 void
@@ -94,7 +89,8 @@ TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEve
           }
         }
 
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P, %t) Consumer received event with priority = %d and thread priority = %d\n"),
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P, %t) Consumer received event with priority = %d and thread priority = %d\n"),
                   event_priority, thread_priority));
 
       // The current thread priority and the event priority must match.

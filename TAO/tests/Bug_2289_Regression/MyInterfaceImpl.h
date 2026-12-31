@@ -18,5 +18,5 @@ public:
   /// @}
 
 private:
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_;
 };

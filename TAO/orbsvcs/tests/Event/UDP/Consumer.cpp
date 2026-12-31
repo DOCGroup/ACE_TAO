@@ -1,13 +1,13 @@
 #include "Consumer.h"
-#include <cstring>
 #include "orbsvcs/RtecEventChannelAdminS.h"
 #include "orbsvcs/Event_Service_Constants.h"
 
 #include "TestC.h"
 
+#include <cstring>
+
 Consumer::Consumer (bool valuetype)
-  : event_count_ (0),
-    valuetype_ (valuetype)
+  : valuetype_ (valuetype)
 {
 }
 

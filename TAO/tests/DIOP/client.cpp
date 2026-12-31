@@ -13,6 +13,7 @@
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include "ace/SString.h"
 #include <memory>
 
 // The following include file forces DIOP to be linked into the
@@ -21,12 +22,12 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
   unsigned int msec {500};
   unsigned int iterations {1};
 };
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("dk:t:i:"));
@@ -50,12 +51,8 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-d "
-                           "-k <ior> "
-                           "-t <timeout in ms> "
-                           "-i <iterations> "
-                           "\n",
+                           ACE_TEXT ("usage: %s -d -k <ior> -t <timeout in ms> "
+                                     "-i <iterations>\n"),
                            argv [0]),
                           -1);
       }
@@ -66,7 +63,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
+  Client_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -76,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
       UDP_var const udp_var = UDP::_narrow (object.in ());
 
@@ -84,7 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil.\n",
-                             options.ior),
+                             options.ior.c_str ()),
                             1);
         }
 
@@ -115,14 +112,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       UDP_var const udpHandler_var = UDP::_narrow (object_act.in ());
 
       // Instantiate client
-      UDP_Client_i *client = new UDP_Client_i (orb.in (),
-                                               udp_var.in (),
-                                               udpHandler_var.in (),
-                                               options.msec,
-                                               options.iterations);
+      // The task must remain alive until its worker thread has been joined below.
+      UDP_Client_i client (orb.in (), udp_var.in (), udpHandler_var.in (), options.msec, options.iterations);
 
       // let the client run in a separate thread
-      client->activate ();
+      if (client.activate () == -1)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, "Cannot activate client thread\n"), 1);
+      }
 
       // ORB loop, will be shut down by our client thread
 
@@ -130,16 +127,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
 
+      client.wait ();
+
       root_poa->destroy (true,  // ethernalize objects
                          false);  // wait for completion
 
       orb->destroy ();
-
-      client->wait ();
-      // it is save to delete the client, because the client was actually
-      // the one calling orb->shutdown () triggering the end of the ORB
-      // event loop.
-      delete client;
     }
   catch (CORBA::Exception const &ex)
     {

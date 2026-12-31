@@ -6,34 +6,15 @@
 #include "tao/PortableServer/Root_POA.h"
 
 #include "ace/Get_Opt.h"
-#include "ace/Read_Buffer.h"
 #include "ace/OS_NS_stdio.h"
 
 // The file to save the persistent state to.
-ACE_TCHAR const NESTEA_DATA_FILENAME[] = ACE_TEXT("nestea.dat");
+constexpr ACE_TCHAR NESTEA_DATA_FILENAME[] = ACE_TEXT ("nestea.dat");
 
 // The server name of the Nestea Server
 constexpr char SERVER_NAME[] = "nestea_server";
 
-int const SELF_DESTRUCT_SECS = 8; // Must coordinate with run_test.pl
-
-Nestea_Server_i::Nestea_Server_i (char const * /*filename*/)
-  : argc_ (0),
-    argv_ (0),
-    orb_ (),
-    root_poa_ (),
-    nestea_poa_ (),
-    poa_manager_ (),
-    server_impl_ (0),
-    ior_output_file_ (0)
-{
-  // Nothing
-}
-
-Nestea_Server_i::~Nestea_Server_i ()
-{
-  delete this->server_impl_;
-}
+constexpr int SELF_DESTRUCT_SECS = 8; // Must coordinate with run_test.pl
 
 int
 Nestea_Server_i::parse_args ()
@@ -42,31 +23,33 @@ Nestea_Server_i::parse_args ()
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'd':  // debug flag.
-        ++TAO_debug_level;
-        break;
-      case 'o':  // output the IOR to a file.
-        this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
-        if (this->ior_output_file_ == 0)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
+    {
+      switch (c)
+        {
+        case 'd':  // debug flag.
+          ++TAO_debug_level;
+          break;
+        case 'o':  // output the IOR to a file.
+          this->ior_output_file_.reset (ACE_OS::fopen (get_opts.opt_arg (), "w"));
+          if (!this->ior_output_file_)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
                                  "Unable to open %s for writing: %p\n",
                                  get_opts.opt_arg ()), -1);
-          }
-        break;
-      case '?':  // display help for use of the server.
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " [-d]"
-                           " [-r]"
-                           " [-o] <ior_output_file>"
-                           "\n",
-                           argv_ [0]),
-                          1);
-      }
+            }
+          break;
+        case '?':  // display help for use of the server.
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s"
+                             " [-d]"
+                             " [-r]"
+                             " [-o] <ior_output_file>"
+                             "\n",
+                             this->argv_ [0]),
+                            1);
+        }
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -147,15 +130,12 @@ Nestea_Server_i::init (int argc, ACE_TCHAR **argv)
           policy->destroy ();
         }
 
-      ACE_NEW_RETURN (this->server_impl_,
-                      Nestea_i (orb_.in(), NESTEA_DATA_FILENAME),
-                      -1);
+      this->server_impl_ = new Nestea_i (this->orb_.in (), NESTEA_DATA_FILENAME);
 
       PortableServer::ObjectId_var server_id =
         PortableServer::string_to_ObjectId ("server");
 
-      this->nestea_poa_->activate_object_with_id (server_id.in (),
-                                                  this->server_impl_);
+      this->nestea_poa_->activate_object_with_id (server_id.in (), this->server_impl_.in ());
 
       obj = this->nestea_poa_->id_to_reference (server_id.in ());
       CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
@@ -179,8 +159,8 @@ Nestea_Server_i::init (int argc, ACE_TCHAR **argv)
 
       if (this->ior_output_file_)
         {
-          ACE_OS::fprintf (this->ior_output_file_, "%s", ior.in ());
-          ACE_OS::fclose (this->ior_output_file_);
+          ACE_OS::fprintf (this->ior_output_file_.get (), "%s", ior.in ());
+          this->ior_output_file_.reset ();
         }
     }
   catch (CORBA::Exception const &ex)

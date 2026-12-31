@@ -664,7 +664,7 @@ ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble::NativeImpl const & rhs)
     }
   else
     {
-      std::memcpy(this->ld, std::addressof (rhs), sizeof (rhs));
+      std::memcpy (this->ld, reinterpret_cast<char const *> (std::addressof (rhs)), sizeof (rhs));
     }
   return *this;
 }
@@ -760,11 +760,6 @@ ACE_CDR::LongDouble::operator ACE_CDR::LongDouble::NativeImpl () const
     {
       std::memcpy (lhs_ptr, this->ld, sizeof (ret));
     }
-
-  // This bit of code is unnecessary.  However, this code is
-  // necessary to work around a bug in the gcc 4.1.1 optimizer.
-  ACE_CDR::LongDouble tmp;
-  tmp.assign (ret);
 
   return ret;
 }
@@ -1371,26 +1366,30 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator-= (Fixed const &rhs)
 
   bool borrow = false;
   for (; rhs_iter != rhs.end (); ++lhs_iter, ++rhs_iter)
-    if (*rhs_iter + borrow <= *lhs_iter)
       {
-        *lhs_iter -= *rhs_iter + borrow;
-        borrow = false;
-      }
-    else
-      {
-        *lhs_iter += 10 - *rhs_iter - borrow;
-        borrow = true;
+        if (*rhs_iter + borrow <= *lhs_iter)
+          {
+            *lhs_iter -= *rhs_iter + borrow;
+            borrow = false;
+          }
+        else
+          {
+            *lhs_iter += 10 - *rhs_iter - borrow;
+            borrow = true;
+          }
       }
 
   while (borrow && lhs_iter != this->end ())
-    if (*lhs_iter)
       {
-        --*lhs_iter;
-        borrow = false;
-      }
-    else
-      {
-        *lhs_iter = 9;
+        if (*lhs_iter)
+          {
+            --*lhs_iter;
+            borrow = false;
+          }
+        else
+          {
+            *lhs_iter = 9;
+          }
       }
 
   if (borrow)

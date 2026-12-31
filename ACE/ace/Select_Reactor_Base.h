@@ -45,7 +45,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Add useful typedefs to simplify the following code.
-using ACE_FDS_PTMF = void (ACE_Handle_Set::*) (ACE_HANDLE);
+using ACE_FDS_PTMF = int (ACE_Handle_Set::*) (ACE_HANDLE);
 using ACE_EH_PTMF = int (ACE_Event_Handler::*) (ACE_HANDLE);
 
 // Forward declaration.
@@ -495,7 +495,7 @@ protected:
   virtual void renew () = 0;
 
   /// Check to see if the Event_Handler associated with @a handle is
-  /// suspended. Returns 0 if not, 1 if so.
+  /// suspended.
   virtual bool is_suspended_i (ACE_HANDLE handle) = 0;
 
   /// When register/unregister occur, then we need to re-eval our

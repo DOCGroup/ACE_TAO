@@ -28,13 +28,13 @@ Server_Timer::handle_timeout (ACE_Time_Value const &, void const *)
   ACE_OS::memset (pload.get_buffer (), 0, pload.length ());
 
   try
-  {
-    Test::Echo_var const echo = Test::Echo::_duplicate (this->echo_.in ());
-
-    if (CORBA::is_nil (echo.in ()))
     {
-      return 0;
-    }
+      Test::Echo_var const echo = Test::Echo::_duplicate (this->echo_.in ());
+
+      if (CORBA::is_nil (echo.in ()))
+      {
+        return 0;
+      }
 
       echo->echo_payload (pload);
 
@@ -56,6 +56,7 @@ Server_Timer::handle_timeout (ACE_Time_Value const &, void const *)
 int
 Server_Timer::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
+  // The reactor owns the timer handler and invokes this as its final callback.
   delete this;
   return 0;
 }

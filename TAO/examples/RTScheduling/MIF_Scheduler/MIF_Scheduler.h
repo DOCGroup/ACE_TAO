@@ -16,15 +16,14 @@
 class DT : public ACE_Message_Block
 {
  public:
-  DT (TAO_SYNCH_MUTEX &lock,
-      int guid);
+  DT (TAO_SYNCH_MUTEX &lock, size_t guid);
 
   void suspend ();
   void resume ();
 
  private:
   TAO_SYNCH_CONDITION dt_cond_;
-  int guid_;
+  size_t guid_;
   int eligible_;
 };
 
@@ -54,7 +53,7 @@ public MIF_Scheduling::MIF_Scheduler,
 public ::CORBA::LocalObject
 {
  public:
-  MIF_Scheduler (CORBA::ORB_ptr orb);
+  explicit MIF_Scheduler (CORBA::ORB_ptr orb);
 
   ~MIF_Scheduler ();
 
@@ -132,6 +131,8 @@ public ::CORBA::LocalObject
   RTCORBA::PriorityMappingManager_var mapping_manager_;
   TAO_SYNCH_MUTEX lock_;
   TAO_SYNCH_CONDITION wait_cond_;
+  /// ACE queues use raw intrusive links; this scheduler retains ownership of
+  /// DT blocks while they move through the queues.
   DT_Message_Queue ready_que_;
   DT_Message_Queue free_que_;
   int wait_;

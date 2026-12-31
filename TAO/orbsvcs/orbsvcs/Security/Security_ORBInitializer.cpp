@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Security/Security_ORBInitializer.h"
 
 #include "orbsvcs/Security/Security_Current.h"
@@ -42,28 +41,6 @@ TAO::Security::ORBInitializer::pre_init (
   // thread-specific portion of Security::Current.
   size_t const tss_slot = tao_info->allocate_tss_slot_id (0 /* no cleanup function */);
 
-#if 1
-
-#if 0 // why am I getting a BAD_OPERATION from no SSL context?!
-  CORBA::String_var orb_id = info->orb_id ();
-
-  // Create the SecurityLevel2::Current object.
-  SecurityLevel2::Current_ptr current = SecurityLevel2::Current::_nil ();
-  ACE_NEW_THROW_EX (current,
-                    TAO_Security_Current (tss_slot, orb_id.in ()),
-                    CORBA::NO_MEMORY (
-                                      CORBA::SystemException::_tao_minor_code (
-                         TAO::VMCID,
-                         ENOMEM),
-                       CORBA::COMPLETED_NO));
-
-  SecurityLevel2::Current_var security_current = current;
-
-  // Register the SecurityLevel2::Current object reference with the
-  // ORB.
-  info->register_initial_reference ("SecurityCurrent",
-                                    security_current.in ());
-#endif
   /*
    * Instantiate and register the SecurityLevel2::SecurityManager
    */
@@ -82,8 +59,6 @@ TAO::Security::ORBInitializer::pre_init (
   // with the ORB.
   info->register_initial_reference ("SecurityLevel2:SecurityManager",
                                     security_manager2.in ());
-
-#endif
 
   // Rather than reserve another TSS slot in the ORB core internal TSS
   // resources for the thread-specific portion of
@@ -174,31 +149,22 @@ TAO::Security::ORBInitializer::register_policy_factories (
   // types since a single policy factory is used to create each of
   // the different types of security policies.
 
-  CORBA::PolicyType type;
+  info->register_policy_factory (::Security::SecQOPPolicy, this->policy_factory_.in ());
 
-  type = ::Security::SecQOPPolicy;
-  info->register_policy_factory (type, this->policy_factory_.in ());
+  info->register_policy_factory (::Security::SecMechanismsPolicy, this->policy_factory_.in ());
 
-  type = ::Security::SecMechanismsPolicy;
-  info->register_policy_factory (type, this->policy_factory_.in ());
+  info->register_policy_factory (::Security::SecInvocationCredentialsPolicy, this->policy_factory_.in ());
 
-  type = ::Security::SecInvocationCredentialsPolicy;
-  info->register_policy_factory (type, this->policy_factory_.in ());
+  info->register_policy_factory (::Security::SecFeaturePolicy,
+                                 this->policy_factory_.in ()); // Deprecated
 
-  type = ::Security::SecFeaturePolicy;   // Deprecated
-  info->register_policy_factory (type, this->policy_factory_.in ());
+  info->register_policy_factory (::Security::SecDelegationDirectivePolicy, this->policy_factory_.in ());
 
-  type = ::Security::SecDelegationDirectivePolicy;
-  info->register_policy_factory (type, this->policy_factory_.in ());
+  info->register_policy_factory (::Security::SecEstablishTrustPolicy, this->policy_factory_.in ());
 
-  type = ::Security::SecEstablishTrustPolicy;
-  info->register_policy_factory (type, this->policy_factory_.in ());
+  info->register_policy_factory (SecurityLevel3::ContextEstablishmentPolicyType, this->policy_factory_.in ());
 
-  type = SecurityLevel3::ContextEstablishmentPolicyType;
-  info->register_policy_factory (type, this->policy_factory_.in ());
-
-  type = SecurityLevel3::ObjectCredentialsPolicyType;
-  info->register_policy_factory (type, this->policy_factory_.in ());
+  info->register_policy_factory (SecurityLevel3::ObjectCredentialsPolicyType, this->policy_factory_.in ());
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

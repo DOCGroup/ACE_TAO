@@ -5,13 +5,12 @@
 #include "ace/OS_NS_sys_time.h"
 
 Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
-                                            char const* name,
-                                            unsigned int expected,
-                                            Notify_Test_Client& client)
- : name_ (name),
-   expected_ (expected),
-   count_ (0),
-   client_ (client)
+  char const* name,
+  unsigned int expected,
+  Notify_Test_Client& client)
+  : name_ (name),
+    expected_ (expected),
+    client_ (client)
 {
   this->client_.consumer_start (this);
 }
@@ -32,8 +31,6 @@ Notify_Structured_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_
       proxysupplier.in ());
 
   proxy_->connect_structured_push_consumer (objref.in ());
-
-  this->_remove_ref ();
 }
 
 void

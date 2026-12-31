@@ -164,11 +164,11 @@ public:
 
   /// Accessor for whether or not the recursion is within a previously
   /// detected cycle.
-  bool in_a_cycle () const;
+  bool in_a_cycle ();
 
   /// Mutator for whether or not the recursion is within a previously
   /// detected cycle.
-  void in_a_cycle (bool);
+  void in_a_cycle (bool value);
 
 protected:
   /**

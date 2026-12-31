@@ -15,7 +15,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
-static int debug = 1;
+static int debug {1};
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)

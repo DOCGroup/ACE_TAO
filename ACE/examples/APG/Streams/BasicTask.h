@@ -10,8 +10,7 @@ class BasicTask : public ACE_Task<ACE_MT_SYNCH>
 public:
   using inherited = ACE_Task<ACE_MT_SYNCH>;
 
-  BasicTask () : inherited()
-  { }
+  BasicTask () = default;
 
   int open (void * = nullptr) override
   {

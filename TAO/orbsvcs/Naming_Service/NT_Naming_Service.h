@@ -79,7 +79,7 @@ private:
 class AutoFinalizer
 {
 public:
-    AutoFinalizer (TAO_NT_Naming_Service &service);
+    explicit AutoFinalizer (TAO_NT_Naming_Service &service);
     ~AutoFinalizer ();
 
 private:

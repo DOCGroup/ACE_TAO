@@ -17,7 +17,7 @@ class TAO249_ServerRequest_Interceptor
   public virtual ::CORBA::LocalObject
 {
 public:
-  TAO249_ServerRequest_Interceptor ();
+  TAO249_ServerRequest_Interceptor () = default;
 
   TAO249_ServerRequest_Interceptor (TAO249_ServerRequest_Interceptor const &) = delete;
   TAO249_ServerRequest_Interceptor (TAO249_ServerRequest_Interceptor &&) = delete;
@@ -53,11 +53,7 @@ public:
 
   void send_other (
     PortableInterceptor::ServerRequestInfo_ptr ri) override;
-  //@}
-private:
-  CORBA::ORB_var orb_;
-
-  CORBA::Long client_id_;
+  /// @}
 };
 
 #endif  /* TAO249_SERVER_REQUEST_INTERCEPTOR_H */

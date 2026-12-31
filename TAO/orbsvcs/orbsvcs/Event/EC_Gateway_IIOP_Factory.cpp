@@ -36,8 +36,6 @@ TAO_EC_Gateway_IIOP_Factory::TAO_EC_Gateway_IIOP_Factory ()
 {
 }
 
-TAO_EC_Gateway_IIOP_Factory::~TAO_EC_Gateway_IIOP_Factory () = default;
-
 int
 TAO_EC_Gateway_IIOP_Factory::fini ()
 {

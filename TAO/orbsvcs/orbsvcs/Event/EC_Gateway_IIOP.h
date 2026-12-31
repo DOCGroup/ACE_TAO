@@ -24,6 +24,8 @@
 #include "ace/Map_Manager.h"
 #include "ace/Null_Mutex.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_ECG_ConsumerEC_Control;
@@ -61,7 +63,7 @@ class TAO_RTEvent_Serv_Export TAO_EC_Gateway_IIOP : public TAO_EC_Gateway
 {
 public:
   TAO_EC_Gateway_IIOP ();
-  virtual ~TAO_EC_Gateway_IIOP () override;
+  ~TAO_EC_Gateway_IIOP () override;
 
   /**
    * To do its job this class requires to know the local and remote ECs it will
@@ -84,10 +86,10 @@ public:
   /// Disconnect and shutdown the gateway
   int shutdown ();
 
-  // The following methods are documented in the base class.
-  virtual void close () override;
-  virtual void update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub) override;
-  virtual void update_supplier (RtecEventChannelAdmin::SupplierQOS const &pub) override;
+  /// These methods are documented in the base class.
+  void close () override;
+  void update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub) override;
+  void update_supplier (RtecEventChannelAdmin::SupplierQOS const &pub) override;
 
   /// Reconnect the gateway to the consumer event channel using the existing QoS.
   void reconnect_consumer_ec();
@@ -220,7 +222,7 @@ protected:
 
   /// The consumer ec control which controls the behaviour in case of a
   /// misbehaving consumer ec
-  TAO_ECG_ConsumerEC_Control* ec_control_;
+  std::unique_ptr<TAO_ECG_ConsumerEC_Control> ec_control_;
 
   /// The Gateway IIOP Factory for all the settings
   TAO_EC_Gateway_IIOP_Factory* factory_;

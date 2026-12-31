@@ -6,15 +6,14 @@
 #include "Push_Web_ServerC.h"
 #include "Push_Iterator_Handler.h"
 
+#include <atomic>
+
 // Obtain reference to Iterator_Factory
 Web_Server::Iterator_Factory_ptr
 get_iterator (CORBA::ORB_ptr orb);
 
 // Perform file requests
-void invoke_requests (int argc,
-                      ACE_TCHAR *argv[],
-                      int *request_count,
-                      Web_Server::Iterator_Factory_ptr f);
+void invoke_requests (int argc, ACE_TCHAR *argv[], std::atomic<int>& request_count, Web_Server::Iterator_Factory_ptr f);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -61,12 +60,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Variable used to keep track of when file retrieval has
       // completed.
-      int request_count = 0;
+      std::atomic<int> request_count {0};
 
       // Activate and run the reply handlers.
       ::invoke_requests (argc,
                          argv,
-                         &request_count,
+                         request_count,
                          factory.in ());
 
       // 1 millisecond delay to reduce "busy waiting" in ORB event
@@ -74,11 +73,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Time_Value const tv (0, 1000);
 
       // Run the ORB event loop.
-      while (request_count > 0)
+      while (request_count.load () > 0)
         {
-          CORBA::Boolean more_work;
-
-          more_work = orb->work_pending ();
+          bool const more_work = orb->work_pending ();
 
           if (more_work)
             {
@@ -147,10 +144,7 @@ get_iterator (CORBA::ORB_ptr o)
   return factory;
 }
 
-void invoke_requests (int argc,
-                      ACE_TCHAR *argv[],
-                      int *request_count,
-                      Web_Server::Iterator_Factory_ptr f)
+void invoke_requests (int argc, ACE_TCHAR *argv[], std::atomic<int>& request_count, Web_Server::Iterator_Factory_ptr f)
 {
   Web_Server::Iterator_Factory_var factory =
     Web_Server::Iterator_Factory::_duplicate (f);

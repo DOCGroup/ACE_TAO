@@ -16,7 +16,6 @@
 #include /**/ "ace/pre.h"
 
 #include "ace/Thread_Mutex.h"
-#include "ace/Atomic_Op.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -134,8 +133,6 @@ namespace CORBA
     CORBA::Boolean _is_equivalent (CORBA::Object_ptr other_obj) override;
 
     CORBA::ORB_ptr _get_orb () override;
-
-    // = TAO extensions
 
     /// Throws CORBA::NO_IMPLEMENT.
     TAO::ObjectKey *_key () override;

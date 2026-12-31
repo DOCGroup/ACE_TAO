@@ -27,7 +27,7 @@ class XML_Saver : public Topology_Saver
 public:
   /// Construct an XML_Saver.
   /// Initialization is deferred to "open()"
-  XML_Saver (bool timestamp = true);
+  explicit XML_Saver (bool timestamp = true);
   ~XML_Saver () override;
   XML_Saver (XML_Saver const &) = delete;
   XML_Saver (XML_Saver &&) = delete;
@@ -59,7 +59,7 @@ private:
 
   /// the name of the output file
   ACE_TString base_name_;
-  size_t backup_count_;
+  size_t backup_count_ {1};
 
   /// true to enable timestamping
   bool timestamp_;

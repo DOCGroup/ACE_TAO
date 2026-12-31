@@ -48,8 +48,6 @@ ACE_Dumpable_Ptr::operator= (ACE_Dumpable const *dumper) const
 }
 
 ACE_ODB::ACE_ODB ()
-  // Let the Tuple default constructor initialize object_table_
-  : current_size_ (0)
 {
   ACE_TRACE ("ACE_ODB::ACE_ODB");
 }
@@ -66,7 +64,7 @@ ACE_ODB::instance ()
       ACE_MT (ACE_Thread_Mutex *lock =
         ACE_Managed_Object<ACE_Thread_Mutex>::get_preallocated_object
           (ACE_Object_Manager::ACE_DUMP_LOCK);
-        ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, *lock, nullptr));
+        ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, *lock, nullptr));
 
       if (ACE_ODB::instance_ == nullptr)
         {

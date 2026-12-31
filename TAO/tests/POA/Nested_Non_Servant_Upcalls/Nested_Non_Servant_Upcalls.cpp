@@ -78,13 +78,9 @@ Object_Activator::svc ()
 {
   try
     {
-      test_i *servant =
-        new test_i (this->poa_.in ());
+      PortableServer::ServantBase_var safe_servant (new test_i (this->poa_.in ()));
 
-      PortableServer::ServantBase_var safe_servant (servant);
-
-      PortableServer::ObjectId_var id =
-        this->poa_->activate_object (servant);
+      PortableServer::ObjectId_var id = this->poa_->activate_object (safe_servant.in ());
 
       this->object_activated_.signal ();
 
@@ -135,13 +131,9 @@ PortableServer::Servant
 Servant_Activator::incarnate (PortableServer::ObjectId const &,
                               PortableServer::POA_ptr)
 {
-  test_i *servant =
-    new test_i (this->poa_.in ());
+  PortableServer::ServantBase_var safe_servant (new test_i (this->poa_.in ()));
 
-  PortableServer::ServantBase_var safe_servant (servant);
-
-  this->id_ =
-    this->poa_->activate_object (servant);
+  this->id_ = this->poa_->activate_object (safe_servant.in ());
 
   this->poa_->deactivate_object (this->id_.in ());
 
@@ -209,11 +201,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       CORBA::PolicyList policies;
-      CORBA::ULong current_length = 0;
-
-      policies.length (current_length + 1);
-      policies[current_length++] =
-        root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
+      policies.length (1);
+      policies[0] = root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
 
       PortableServer::POA_var child_poa = root_poa->create_POA ("child", poa_manager.in (), policies);
 

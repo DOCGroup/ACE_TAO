@@ -164,15 +164,7 @@ Routing_Slip::set_rspm (Routing_Slip_Persistence_Manager * rspm)
   }
 }
 
-Routing_Slip::Routing_Slip(
-      TAO_Notify_Event::Ptr const& event)
-  : is_safe_ (false)
-  , until_safe_ (internals_)
-  , this_ptr_ (0)
-  , event_(event)
-  , state_ (rssCREATING)
-  , complete_requests_ (0)
-  , rspm_ (0)
+Routing_Slip::Routing_Slip(TAO_Notify_Event::Ptr const& event) : until_safe_ (internals_) , event_(event)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, sequence_lock_);
   this->sequence_ = ++routing_slip_sequence_;
@@ -271,7 +263,7 @@ Routing_Slip::route (TAO_Notify_ProxyConsumer* pc, bool reliable_channel)
     {
       enter_state_new (guard);
     }
-    else if (this->event_->reliable().value() == true)
+    else if (this->event_->reliable().value())
     {
       enter_state_new (guard);
     }
@@ -304,12 +296,12 @@ Routing_Slip::forward (TAO_Notify_ProxySupplier* ps, bool filter)
   size_t const request_id = delivery_requests_.size ();
 
   if (DEBUG_LEVEL > 8) ORBSVCS_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("(%P|%t) Routing Slip #%d: add Delivery_Request #%d: Forward %s; completed %d of %d\n"),
+      ACE_TEXT ("(%P|%t) Routing Slip #%d: add Delivery_Request #%B: Forward %s; completed %B of %B\n"),
       this->sequence_,
-      static_cast<int> (request_id),
+      request_id,
       filter ? ACE_TEXT ("Filter") : ACE_TEXT ("No Filter"),
-      static_cast<int> (this->complete_requests_),
-      static_cast<int> (this->delivery_requests_.size ())
+      this->complete_requests_,
+      this->delivery_requests_.size ()
       ));
 
   Delivery_Request_Ptr request (new Delivery_Request (this->this_ptr_, request_id));
@@ -317,14 +309,15 @@ Routing_Slip::forward (TAO_Notify_ProxySupplier* ps, bool filter)
     {
       this->delivery_requests_.push_back (request);
 //      Delivery_Method_Dispatch method (request, ps, filter);
-      TAO_Notify_Method_Request_Dispatch_No_Copy method (request, ps, filter);
+      TAO_Notify_Method_Request_Event event_request (request);
+      TAO_Notify_Method_Request_Dispatch_No_Copy method (event_request, ps, filter);
       guard.release ();
       if (DEBUG_LEVEL > 8)
         ORBSVCS_DEBUG ((LM_DEBUG,
-                    "(%P|%t) Routing Slip #%d: dispatching Delivery_Request %d to "
+                    "(%P|%t) Routing Slip #%d: dispatching Delivery_Request %B to "
                     "proxy supplier %d\n",
                     this->sequence_,
-                    static_cast<int> (request_id),
+                    request_id,
                     ps->id()));
       ps->worker_task()->execute (method);
     }
@@ -332,10 +325,10 @@ Routing_Slip::forward (TAO_Notify_ProxySupplier* ps, bool filter)
     {
       if (DEBUG_LEVEL > 5)
         ORBSVCS_DEBUG ((LM_DEBUG,
-                    "(%P|%t) Routing Slip #%d: not dispatching Delivery_Request %d to "
+                    "(%P|%t) Routing Slip #%d: not dispatching Delivery_Request %B to "
                     "proxy supplier %d; already shut down\n",
                     this->sequence_,
-                    static_cast<int> (request_id),
+                    request_id,
                     ps->id()));
     }
 }
@@ -369,7 +362,8 @@ Routing_Slip::dispatch (
   if (! ps->has_shutdown() )
     {
       this->delivery_requests_.push_back (request);
-      TAO_Notify_Method_Request_Dispatch_No_Copy method (request, ps, filter);
+      TAO_Notify_Method_Request_Event event_request (request);
+      TAO_Notify_Method_Request_Dispatch_No_Copy method (event_request, ps, filter);
       guard.release ();
       if (DEBUG_LEVEL > 8)
       {
@@ -973,7 +967,7 @@ Routing_Slip::unmarshal (TAO_Notify_EventChannelFactory &ecf, TAO_InputCDR & cdr
       }
     }
   }
-  return this->delivery_requests_.size () > 0;
+  return !this->delivery_requests_.empty ();
 }
 
 void

@@ -17,6 +17,7 @@
 #include "ACEXML/common/XML_Types.h"
 #include "ace/Hash_Map_Manager.h"
 #include "ace/Null_Mutex.h"
+#include <memory>
 
 using ACEXML_ENTITY_ENTRY = ACE_Hash_Map_Entry<ACEXML_String, ACEXML_String>;
 
@@ -80,8 +81,7 @@ public:
   int reset ();
 
 private:
-  ACEXML_ENTITIES_MANAGER* entities_;
-  // bool init_;
+  std::unique_ptr<ACEXML_ENTITIES_MANAGER> entities_ {};
 };
 
 #if defined (__ACEXML_INLINE__)

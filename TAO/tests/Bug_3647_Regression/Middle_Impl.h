@@ -27,10 +27,10 @@ public:
 
 private:
   /// Keep a reference to the backend so we can call it, shutdown, etc.
-  Backend_var backend_ {};
+  Backend_var const backend_;
 
   /// Keep a reference to the ORB so we can shutdown the application.
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_;
 
   /// Use this flag to decide if the program should produce any output.
   bool const verbose_;

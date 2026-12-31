@@ -1,6 +1,10 @@
 #ifndef JAWS_ASSOC_ARRAY_H
 #define JAWS_ASSOC_ARRAY_H
 
+#include <memory>
+#include <utility>
+#include <vector>
+
 template <class KEY, class DATA> class JAWS_Assoc_Array_Iterator;
 
 template <class KEY, class DATA>
@@ -9,7 +13,7 @@ class JAWS_Assoc_Array
 friend class JAWS_Assoc_Array_Iterator<KEY, DATA>;
 
 public:
-  JAWS_Assoc_Array (int maxsize = 1024);
+  explicit JAWS_Assoc_Array (int maxsize = 1024);
   ~JAWS_Assoc_Array ();
   JAWS_Assoc_Array (JAWS_Assoc_Array const &) = delete;
   JAWS_Assoc_Array (JAWS_Assoc_Array &&) = delete;
@@ -35,20 +39,15 @@ public:
 
   /// Destroy all keys and associated data.
   void clear ();
-  // Destroys all keys and associated data.
 
 protected:
   /// Return the matching index, an available insertion index, or maxsize_ if
   /// the table is full.
   int find_i (KEY const &k);
-  // If k points to an associated data item, then this function
-  // returns the index into the arrays that hold it.  Otherwise, it
-  // returns an index suitable to insert the item.  If the item is not
-  // found and the table is full, maxsize_ is returned.
 
 private:
-  KEY **k_array_;
-  DATA **d_array_;
+  std::vector<std::unique_ptr<KEY>> k_array_;
+  std::vector<std::unique_ptr<DATA>> d_array_;
   int maxsize_;
 };
 
@@ -56,8 +55,10 @@ template <class KEY, class DATA>
 class JAWS_Assoc_Array_Iterator
 {
 public:
-  JAWS_Assoc_Array_Iterator (const JAWS_Assoc_Array<KEY, DATA> &aa);
-  ~JAWS_Assoc_Array_Iterator ();
+  explicit JAWS_Assoc_Array_Iterator (const JAWS_Assoc_Array<KEY, DATA> &aa);
+  ~JAWS_Assoc_Array_Iterator () = default;
+  JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array_Iterator const &) = delete;
+  JAWS_Assoc_Array_Iterator &operator= (JAWS_Assoc_Array_Iterator const &) = delete;
   JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array_Iterator &&) = delete;
   JAWS_Assoc_Array_Iterator &operator= (JAWS_Assoc_Array_Iterator &&) = delete;
 
@@ -69,12 +70,6 @@ public:
   int next ();
   int previous ();
   bool is_done () const;
-
-private:
-  // declare private and do not define: explicitly
-  // prevent assignment and copy construction of iterators
-  JAWS_Assoc_Array_Iterator (JAWS_Assoc_Array_Iterator<KEY, DATA> const &);
-  void operator= (JAWS_Assoc_Array_Iterator<KEY, DATA> const &);
 
 private:
   JAWS_Assoc_Array<KEY, DATA> const &aa_;

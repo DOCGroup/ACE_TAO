@@ -1,6 +1,5 @@
 #include "tao/MCAST_Parser.h"
 #include <iterator>
-#include <cstdlib>
 
 #if (TAO_HAS_MCAST_PARSER == 1)
 
@@ -14,6 +13,7 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Truncate.h"
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 
@@ -203,19 +203,17 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
           }
 
           // Convert the acceptor port into network byte order.
-          ACE_UINT16 response_port =
-            (ACE_UINT16) ACE_HTONS (my_addr.get_port_number ());
+          ACE_UINT16 response_port = static_cast<ACE_UINT16> (ACE_HTONS (my_addr.get_port_number ()));
 
           // Length of service name we will send.
           CORBA::Short data_len =
-            (CORBA::Short) ACE_HTONS (
-                ACE_Utils::truncate_cast<ACE_UINT16> (
-                    std::strlen (service_name) + 1));
+            static_cast<CORBA::Short> (ACE_HTONS (
+              ACE_Utils::truncate_cast<ACE_UINT16> (std::strlen (service_name) + 1)));
 
           // Vector we will send.  It contains: 1) length of service
           // name string, 2)port on which we are listening for
           // replies, and 3) name of service we are looking for.
-          int const iovcnt = 3;
+          constexpr int iovcnt = 3;
           iovec iovp[iovcnt];
 
           // The length of service name string.
@@ -287,7 +285,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
                                           sizeof ior_len,
                                           0,
                                           std::addressof (tv));
-                  if (result != (ssize_t)sizeof (ior_len))
+                  if (result != static_cast<ssize_t> (sizeof (ior_len)))
                     {
                       if (TAO_debug_level > 0)
                         {
@@ -302,7 +300,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
                     {
                       // Allocate more space for the ior if we don't
                       // have enough.
-                      ior_len = (CORBA::Short) ACE_NTOHS (ior_len);
+                      ior_len = static_cast<CORBA::Short> (ACE_NTOHS (ior_len));
                       if (ior_len >= TAO_DEFAULT_IOR_SIZE)
                         {
                           buf = CORBA::string_alloc (ior_len);

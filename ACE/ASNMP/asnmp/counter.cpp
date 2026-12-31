@@ -23,8 +23,7 @@
 #include "asnmp/counter.h"
 #include <memory>
 
-// constructor with a value
-Counter32::Counter32( unsigned long const i):SnmpUInt32(i)
+Counter32::Counter32 (unsigned long i) : SnmpUInt32 (i)
 {
   smival.syntax = sNMP_SYNTAX_CNTR32;
 }
@@ -69,8 +68,8 @@ SnmpSyntax& Counter32::operator=( SnmpSyntax &in_val){
   return *this;
 }
 
-// overloaded assignment
-Counter32& Counter32::operator=( unsigned long int const i)
+/// Overloaded assignment.
+Counter32 &Counter32::operator= (unsigned long i)
 {
   this->smival.value.uNumber=i;
   return *this;
@@ -92,5 +91,5 @@ Counter32::operator unsigned long() const
 /// Create a new instance of this value.
 SnmpSyntax * Counter32::clone() const
 {
-  return ( SnmpSyntax *) new Counter32(*this);
+  return new Counter32(*this);
 }

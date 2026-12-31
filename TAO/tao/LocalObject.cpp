@@ -41,7 +41,7 @@ CORBA::LocalObject::_hash (CORBA::ULong maximum)
 CORBA::Boolean
 CORBA::LocalObject::_is_equivalent (CORBA::Object_ptr other_obj)
 {
-  return (other_obj == this) ? true : false;
+  return other_obj == this;
 }
 
 // TAO's extensions

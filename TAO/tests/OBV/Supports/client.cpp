@@ -45,11 +45,11 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
+      Client_Options options;
       if (parse_args (argc, argv, options) != 0)
         {
           return 1;
@@ -70,8 +70,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
 
       poa_manager->activate ();
-
-      /* Create, register factories */
 
       Supports_Test::Node_init *node_factory {};
 
@@ -111,9 +109,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       node_factory2->_remove_ref ();
 
-
-      /* Get test object reference */
-
       CORBA::Object_var tmp = orb->string_to_object (options.ior);
 
       Supports_Test::test_var my_test =
@@ -124,9 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       my_test->start ();
 
-      /* Perform test */
-
-      for (int i = 0; i < options.num_trials; i++)
+      for (int i {}; i < options.num_trials; ++i)
         {
           // Create a vt_graph_impl instance and store the reference as a
           // vt_graph_var. Then register the instance with the POA to obtain an
@@ -188,7 +181,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
 
-      ACE_DEBUG ((LM_DEBUG, "Client (%P.%t) completed test successfully\n", options.id));
+      ACE_DEBUG ((LM_DEBUG, "Client (%P.%t) completed test %d successfully\n", options.id));
     }
   catch (CORBA::Exception const& ex)
     {

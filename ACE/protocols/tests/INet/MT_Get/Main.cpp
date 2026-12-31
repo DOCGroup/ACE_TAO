@@ -8,6 +8,7 @@
 #include "ace/INet/String_IOStream.h"
 #include "ace/Truncate.h"
 #include <iostream>
+#include <iterator>
 
 int n_threads =  3;
 

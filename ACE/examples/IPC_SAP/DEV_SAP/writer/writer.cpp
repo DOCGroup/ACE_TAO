@@ -49,9 +49,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("enter character to send, q terminates :\n")));
 
-  for (char writeto;
-       ACE_OS::read (ACE_STDIN, &writeto, 1) != -1;
-       )
+  char writeto {};
+  ssize_t bytes_read {};
+  while ((bytes_read = ACE_OS::read (ACE_STDIN, &writeto, 1)) == 1)
     {
       ssize_t const bytes_written = write_dev.send_n (&writeto, 1);
 
@@ -67,6 +67,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         break;
       }
     }
+
+  if (bytes_read == -1)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("%p\n"),
+                       ACE_TEXT ("read")),
+                      1);
+  }
 
   if (write_dev.close () == -1)
   {

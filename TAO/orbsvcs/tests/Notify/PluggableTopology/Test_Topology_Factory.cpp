@@ -1,8 +1,6 @@
 #include "Test_Topology_Factory.h"
 #include "Test_Saver.h"
 
-Test_Topology_Factory::Test_Topology_Factory() = default;
-
 TAO_Notify::Topology_Saver*
 Test_Topology_Factory::create_saver ()
 {

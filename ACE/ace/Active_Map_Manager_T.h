@@ -16,6 +16,8 @@
 
 #include "ace/Null_Mutex.h"
 
+#include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -31,9 +33,9 @@ template <class T>
 class ACE_Active_Map_Manager : public ACE_Map_Manager<ACE_Active_Map_Manager_Key, T, ACE_Null_Mutex>
 {
 public:
+  ACE_Active_Map_Manager &operator= (ACE_Active_Map_Manager const &) = delete;
   ACE_Active_Map_Manager (ACE_Active_Map_Manager const &) = delete;
   ACE_Active_Map_Manager (ACE_Active_Map_Manager &&) = delete;
-  ACE_Active_Map_Manager &operator= (ACE_Active_Map_Manager const &) = delete;
   ACE_Active_Map_Manager &operator= (ACE_Active_Map_Manager &&) = delete;
   /// @name Traits
   /// @{

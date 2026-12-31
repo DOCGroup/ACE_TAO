@@ -82,7 +82,7 @@ private:
 
   /// Should rep_ be deleted when destructed (only used
   /// for WString conversions)
-  bool delete_rep_;
+  bool delete_rep_ {false};
 };
 
 /**

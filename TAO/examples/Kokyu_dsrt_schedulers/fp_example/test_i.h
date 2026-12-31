@@ -19,19 +19,18 @@
 class Simple_Server_i : public POA_Simple_Server
 {
 public:
-  Simple_Server_i (CORBA::ORB_ptr orb,
-                   RTScheduling::Current_ptr current,
-                   Task_Stats&,
-                   bool);
+  Simple_Server_i (CORBA::ORB_ptr orb, RTScheduling::Current_ptr current, Task_Stats &task_stats, bool enable_yield);
   Simple_Server_i (Simple_Server_i const &) = delete;
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
   Simple_Server_i (Simple_Server_i &&) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-  // = The Simple_Server methods.
+  /// @name Simple_Server methods
+  /// @{
   CORBA::Long test_method (CORBA::Long x) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// The ORB

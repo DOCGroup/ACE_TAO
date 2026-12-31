@@ -86,9 +86,7 @@ TAO_IFR_Generic_Utils<T>::set_initializers (
                             stringified,
                             true,
                             initializer_key);
-      config->set_string_value (initializer_key,
-                                ACE_TEXT("name"),
-                                initializers[i].name.in ());
+      config->set_string_value (initializer_key, ACE_TEXT("name"), ACE_TEXT_CHAR_TO_TCHAR (initializers[i].name.in ()));
 
       arg_count = initializers[i].members.length ();
 
@@ -112,14 +110,11 @@ TAO_IFR_Generic_Utils<T>::set_initializers (
                                     arg_key);
               config->set_string_value (
                   arg_key,
-                  "arg_name",
-                  initializers[i].members[j].name.in ()
+                  ACE_TEXT ("arg_name"),
+                  ACE_TEXT_CHAR_TO_TCHAR (initializers[i].members[j].name.in ())
                 );
-              arg_path =
-                TAO_IFR_Service_Utils::reference_to_path (initializers[i].members[j].type_def.in () );
-              config->set_string_value (arg_key,
-                                        ACE_TEXT("arg_path"),
-                                        arg_path);
+              arg_path = TAO_IFR_Service_Utils::reference_to_path (initializers[i].members[j].type_def.in () );
+              config->set_string_value (arg_key, ACE_TEXT("arg_path"), ACE_TEXT_CHAR_TO_TCHAR (arg_path));
             }
         }
     }
@@ -143,7 +138,7 @@ TAO_IFR_Desc_Utils<T_desc,T_impl>::fill_desc_begin (
   repo->config ()->get_string_value (key,
                                      ACE_TEXT("container_id"),
                                      holder);
-  desc.defined_in = holder.fast_rep ();
+  desc.defined_in = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
 
   desc.version = impl.version_i ();
 }
@@ -157,10 +152,7 @@ TAO_IFR_Strseq_Utils<T_strseq> ::fill_string_seq (
     T_strseq &seq)
 {
   ACE_Configuration_Section_Key section_key;
-  int status = config->open_section (key,
-                                     section_name,
-                                     0,
-                                     section_key);
+  int status = config->open_section (key, ACE_TEXT_CHAR_TO_TCHAR (section_name), false, section_key);
 
   if (status != 0)
     {
@@ -169,18 +161,16 @@ TAO_IFR_Strseq_Utils<T_strseq> ::fill_string_seq (
     }
 
   CORBA::ULong count {};
-  config->get_integer_value (section_key,
-                             "count",
-                             count);
+  config->get_integer_value (section_key, ACE_TEXT ("count"), count);
   seq.length (count);
-  char *stringified {};
+  ACE_TCHAR *stringified {};
   ACE_TString holder;
 
   for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       config->get_string_value (section_key, stringified, holder);
-      seq[i] = holder.fast_rep ();
+      seq[i] = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
     }
 }
 
@@ -193,10 +183,7 @@ TAO_Port_Desc_Seq_Utils<T_desc_seq>::port_descriptions (
     char const *sub_section)
 {
   ACE_Configuration_Section_Key sub_key;
-  int status = config->open_section (key,
-                                     sub_section,
-                                     0,
-                                     sub_key);
+  int status = config->open_section (key, ACE_TEXT_CHAR_TO_TCHAR (sub_section), false, sub_key);
 
   if (status != 0)
     {
@@ -205,12 +192,10 @@ TAO_Port_Desc_Seq_Utils<T_desc_seq>::port_descriptions (
     }
 
   CORBA::ULong count {};
-  config->get_integer_value (sub_key,
-                             "count",
-                             count);
+  config->get_integer_value (sub_key, ACE_TEXT ("count"), count);
   desc_seq.length (count);
   ACE_Configuration_Section_Key desc_key;
-  char *stringified {};
+  ACE_TCHAR *stringified {};
   ACE_TString holder;
 
   for (CORBA::ULong i {}; i < count; ++i)
@@ -218,31 +203,21 @@ TAO_Port_Desc_Seq_Utils<T_desc_seq>::port_descriptions (
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       config->open_section (sub_key, stringified, false, desc_key);
 
-      config->get_string_value (desc_key,
-                                "name",
-                                holder);
-      desc_seq[i].name = holder.c_str ();
+      config->get_string_value (desc_key, ACE_TEXT ("name"), holder);
+      desc_seq[i].name = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.c_str ()));
 
-      config->get_string_value (desc_key,
-                                "id",
-                                holder);
-      desc_seq[i].id = holder.c_str ();
+      config->get_string_value (desc_key, ACE_TEXT ("id"), holder);
+      desc_seq[i].id = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.c_str ()));
 
       /// Seems to me that this field should refer to the component
       /// where the port is defined - NOT where the base type is defined.
-      config->get_string_value (key,
-                                "id",
-                                holder);
-      desc_seq[i].defined_in = holder.c_str ();
+      config->get_string_value (key, ACE_TEXT ("id"), holder);
+      desc_seq[i].defined_in = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.c_str ()));
 
-      config->get_string_value (desc_key,
-                                "version",
-                                holder);
-      desc_seq[i].version = holder.c_str ();
+      config->get_string_value (desc_key, ACE_TEXT ("version"), holder);
+      desc_seq[i].version = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.c_str ()));
 
-      config->get_string_value (desc_key,
-                                "base_type",
-                                holder);
+      config->get_string_value (desc_key, ACE_TEXT ("base_type"), holder);
       TAO_Port_Desc_Seq_Utils<T_desc_seq>::port_base_type (desc_seq, holder, i);
 
       TAO_Port_Desc_Seq_Utils<T_desc_seq>::get_is_multiple (desc_seq, config, desc_key, i);
@@ -264,7 +239,7 @@ template<typename T_desc_seq>
 void
 TAO_Port_Desc_Seq_Utils<T_desc_seq>::port_base_type (T_desc_seq &desc_seq, ACE_TString &holder, CORBA::ULong index)
 {
-  desc_seq[index].interface_type = holder.fast_rep ();
+  desc_seq[index].interface_type = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
 }
 
 template<typename T>
@@ -297,20 +272,12 @@ TAO_Port_Utils<T>::create_entry (char const *id,
     TAO_IFR_Service_Utils::reference_to_path (port_base_type);
 
   ACE_Configuration_Section_Key base_type_key;
-  repo->config ()->expand_path (repo->root_key (),
-                                tmp,
-                                base_type_key,
-                                false);
+  repo->config ()->expand_path (repo->root_key (), ACE_TEXT_CHAR_TO_TCHAR (tmp), base_type_key, false);
 
   ACE_TString holder;
-  repo->config ()->get_string_value (base_type_key,
-                                     "id",
-                                     holder);
+  repo->config ()->get_string_value (base_type_key, ACE_TEXT ("id"), holder);
 
-  repo->config ()->set_string_value (
-                       new_key,
-                       "base_type",
-                       holder);
+  repo->config ()->set_string_value (new_key, ACE_TEXT ("base_type"), holder);
 
   TAO_Port_Utils<T>::set_is_multiple (is_multiple,
                                       repo->config (),

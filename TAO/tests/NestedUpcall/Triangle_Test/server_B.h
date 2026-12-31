@@ -10,6 +10,7 @@
 #define _TRIANGLE_TEST_OBJECT_B_SERVER_H
 
 #include "ace/Get_Opt.h"
+#include "IOR_File.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -29,7 +30,7 @@
 class Object_B_Server
 {
 public:
-  Object_B_Server ();
+  Object_B_Server () = default;
   ~Object_B_Server () = default;
   Object_B_Server (Object_B_Server const &) = delete;
   Object_B_Server (Object_B_Server &&) = delete;
@@ -48,7 +49,7 @@ private:
   int parse_args ();
 
   /// File to output the IOR of the object A.
-  FILE* ior_output_file_;
+  IOR_File ior_output_file_ { nullptr, &ACE_OS::fclose };
 
   /// The ORB manager
   TAO_ORB_Manager orb_manager_;

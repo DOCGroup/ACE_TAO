@@ -6,14 +6,37 @@
 #include "ace/Get_Opt.h"
 #include "ace/Reactor.h"
 #include <memory>
+#include <string>
 
 struct Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  std::basic_string<ACE_TCHAR> ior {ACE_TEXT ("file://test.ior")};
 };
 
 int
-parse_args (int argc, ACE_TCHAR *argv[], Options &options);
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
+{
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
+  int option {};
+
+  while ((option = get_opts ()) != -1)
+    switch (option)
+      {
+      case 'k':
+        options.ior = get_opts.opt_arg ();
+        break;
+
+      case '?':
+      default:
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "usage:  %s "
+                           "-k <ior> "
+                           "\n",
+                           argv [0]),
+                          -1);
+      }
+  return 0;
+}
 
 class Timer : public ACE_Event_Handler
 {
@@ -35,7 +58,7 @@ private:
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
+  Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -74,25 +97,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      Client_Peer *impl;
-      ACE_NEW_RETURN (impl,
-                      Client_Peer (orb.in ()),
-                      1);
-      PortableServer::ServantBase_var const owner_transfer(impl);
-
+      std::unique_ptr<Client_Peer> servant = std::make_unique<Client_Peer> (orb.in ());
+      Client_Peer *const impl = servant.get ();
+      PortableServer::ServantBase_var const owner_transfer (servant.release ());
       PortableServer::ObjectId_var const id = root_poa->activate_object (impl);
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
       Test::Peer_var const local_peer = Test::Peer::_narrow (object_act.in ());
-
-      CORBA::Object_var const tmp = orb->string_to_object(options.ior);
-
+      CORBA::Object_var const tmp = orb->string_to_object (options.ior.c_str ());
       Test::Peer_var const peer = Test::Peer::_narrow (tmp.in ());
 
       if (CORBA::is_nil (peer.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::Peer reference <%s>\n",
-                             options.ior),
+                             options.ior.c_str ()),
                             1);
         }
 
@@ -112,33 +130,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ex._tao_print_exception ("Exception caught:");
       return 1;
     }
-
-  return 0;
-}
-
-int
-parse_args (int argc, ACE_TCHAR *argv[], Options &options)
-{
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c;
-
-  while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'k':
-        options.ior = get_opts.opt_arg ();
-        break;
-
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
-  // Indicates successful parsing of the command line
   return 0;
 }
 

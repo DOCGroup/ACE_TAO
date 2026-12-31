@@ -50,7 +50,7 @@ public:
   /// \c static char const *name ();
 
 protected:
-  /// Next command after this one.
+  /// Non-owning link to the next command; TAO_Notify_Tests_Command_Builder owns the chain.
   TAO_Notify_Tests_Command* next_ {};
 
   enum {INVALID = -1};

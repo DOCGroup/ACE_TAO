@@ -12,7 +12,6 @@ namespace ACE_TMCast
   class ACE_TMCast_Export Group
   {
   public:
-    Group& operator= (Group const&) = delete;
     class Aborted {};
     class Failed {};
     class InvalidArg {};
@@ -23,6 +22,8 @@ namespace ACE_TMCast
     Group (ACE_INET_Addr const& addr, char const* id);
     Group (Group&&) = delete;
     Group& operator= (Group&&) = delete;
+    Group (Group const&) = delete;
+    Group& operator= (Group const&) = delete;
 
   public:
     void
@@ -38,10 +39,6 @@ namespace ACE_TMCast
   private:
     class GroupImpl;
     std::unique_ptr<GroupImpl> pimpl_;
-
-  private:
-    Group (Group const&);
-
   };
 }
 

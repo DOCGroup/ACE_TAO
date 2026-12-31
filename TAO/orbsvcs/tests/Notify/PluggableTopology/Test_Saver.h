@@ -16,7 +16,7 @@
 class PLUGTOP_Export Test_Saver : public TAO_Notify::Topology_Saver
 {
 public:
-  Test_Saver();
+  Test_Saver () = default;
   Test_Saver (Test_Saver const&) = delete;
   Test_Saver (Test_Saver&&) = delete;
   Test_Saver& operator= (Test_Saver const&) = delete;

@@ -36,9 +36,10 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
+      Client_Options options;
+
       // Initialize and obtain reference to the Test object.
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 

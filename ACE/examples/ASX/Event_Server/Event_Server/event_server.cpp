@@ -43,8 +43,6 @@ public:
 private:
   /// Handle input when the user types something on stdin to stop the program.
   int handle_input (ACE_HANDLE handle) override;
-  // Hook method called back when a user types something into the
-  // STDIN in order to shut down the program.
 
   /// Set up the modules in the stream.
   int configure_stream ();
@@ -97,11 +95,11 @@ Event_Server::handle_input (ACE_HANDLE)
   ACE_ASSERT (n > 0);
   ACE_UNUSED_ARG (n); // To avoid compile warning with ACE_NDEBUG.
 
-  Options::instance ()->stop_timer ();
+  Options::instance ().stop_timer ();
 
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("(%t) closing down the test\n")));
-  Options::instance ()->print_results ();
+  Options::instance ().print_results ();
 
   ACE_Reactor::instance ()->end_reactor_event_loop ();
   return -1;
@@ -113,13 +111,12 @@ Event_Server::configure_stream ()
   Peer_Router_Context *src {};
   // Create the <Supplier_Router>'s routing context.  This contains a
   // context shared by both the write-side and read-side of the
-  // <Supplier_Router> Module.
-  ACE_NEW_RETURN (src,
-                  Peer_Router_Context (Options::instance ()->supplier_port ()),
-                  -1);
+  // <Supplier_Router> Module; the router tasks manage its lifetime through
+  // the context's explicit reference count.
+  ACE_NEW_RETURN (src, Peer_Router_Context (Options::instance ().supplier_port ()), -1);
 
   MT_Module *srm {};
-  // Create the <Supplier_Router> module.
+  // ACE_Module owns both tasks with its default M_DELETE policy.
   ACE_NEW_RETURN (srm,
                   MT_Module
                   (ACE_TEXT ("Supplier_Router"),
@@ -139,10 +136,9 @@ Event_Server::configure_stream ()
   Peer_Router_Context *crc {};
   // Create the <Consumer_Router>'s routing context.  This contains a
   // context shared by both the write-side and read-side of the
-  // <Consumer_Router> Module.
-  ACE_NEW_RETURN (crc,
-                  Peer_Router_Context (Options::instance ()->consumer_port ()),
-                  -1);
+  // <Consumer_Router> Module; the router tasks manage its lifetime through
+  // the context's explicit reference count.
+  ACE_NEW_RETURN (crc, Peer_Router_Context (Options::instance ().consumer_port ()), -1);
 
   MT_Module *crm {};
   // Create the <Consumer_Router> module.
@@ -153,8 +149,8 @@ Event_Server::configure_stream ()
                    new Consumer_Router (crc)),
                   -1);
 
-  // Push the Modules onto the event_server stream.
-
+  // push() links each module before opening its tasks, so the stream owns
+  // the module even if push() reports an open error.
   if (this->event_server_.push (srm) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -185,19 +181,17 @@ Event_Server::set_watermarks ()
   // Set the high and low water marks appropriately.  The water marks
   // control how much data can be buffered before the queues are
   // considered "full."
-  size_t wm = Options::instance ()->low_water_mark ();
+  size_t low_water_mark = Options::instance ().low_water_mark ();
 
-  if (this->event_server_.control (ACE_IO_Cntl_Msg::SET_LWM,
-                                   &wm) == -1)
+  if (this->event_server_.control (ACE_IO_Cntl_Msg::SET_LWM, &low_water_mark) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                          ACE_TEXT ("push (setting low watermark)")),
                         -1);
     }
 
-  wm = Options::instance ()->high_water_mark ();
-  if (this->event_server_.control (ACE_IO_Cntl_Msg::SET_HWM,
-                                   &wm) == -1)
+  size_t high_water_mark = Options::instance ().high_water_mark ();
+  if (this->event_server_.control (ACE_IO_Cntl_Msg::SET_HWM, &high_water_mark) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                          ACE_TEXT ("push (setting high watermark)")),
@@ -210,7 +204,7 @@ int
 Event_Server::run_event_loop ()
 {
   // Begin the timer.
-  Options::instance ()->start_timer ();
+  Options::instance ().start_timer ();
 
   // Perform the main event loop waiting for the user to type ^C or to
   // enter a line on the ACE_STDIN.
@@ -251,7 +245,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
 #if defined (ACE_HAS_THREADS)
-  Options::instance ()->parse_args (argc, argv);
+  Options::instance ().parse_args (argc, argv);
 
   // Initialize the <Event_Server>.
   Event_Server event_server;

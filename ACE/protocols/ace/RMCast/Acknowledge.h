@@ -24,7 +24,7 @@ namespace ACE_RMCast
   class Acknowledge : public Element
   {
   public:
-    Acknowledge (Parameters const& params);
+    explicit Acknowledge (Parameters const& params);
 
     void in_start (In_Element* in) override;
 
@@ -42,17 +42,14 @@ namespace ACE_RMCast
     {
       //@@ There should be no default c-tor.
       //
-      Descr ()
-          : nak_count_ (0), timer_ (1)
+      Descr () = default;
+
+      explicit Descr (unsigned long timer)
+          : timer_ (timer)
       {
       }
 
-      Descr (unsigned long timer)
-          : nak_count_ (0), timer_ (timer)
-      {
-      }
-
-      Descr (Message_ptr m)
+      explicit Descr (Message_ptr m)
           : m_ (m)
       {
       }
@@ -106,7 +103,7 @@ namespace ACE_RMCast
       Message_ptr m_;
 
       unsigned long nak_count_ {};
-      unsigned long timer_;
+      unsigned long timer_ {1};
     };
 
   private:
@@ -121,7 +118,7 @@ namespace ACE_RMCast
       {
       }
 
-      Queue (u64 sn)
+      explicit Queue (u64 sn)
         : Base (ACE_RMCAST_DEFAULT_MAP_SIZE), sn_ (sn), max_sn_ (sn)
       {
       }

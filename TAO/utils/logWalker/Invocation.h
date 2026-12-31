@@ -3,14 +3,14 @@
 
 #include "ace/SString.h"
 #include "ace/CDR_Stream.h"
-#include "ace/Unbounded_Queue.h"
+#include <vector>
 
 class PeerProcess;
 class PeerObject;
 class Thread;
 class GIOP_Buffer;
 
-using NotifyIncidents = ACE_Unbounded_Queue<ACE_CString>;
+using NotifyIncidents = std::vector<ACE_CString>;
 
 /// Holds the buffer contents for a request/response pair. It may originate
 /// in this process or in a peer process.

@@ -34,7 +34,7 @@ namespace ACE
           {
             public:
               URL ();
-              URL (ACE_CString const& url_string);
+              explicit URL (ACE_CString const& url_string);
               URL (URL const& url);
               ~URL () override;
 
@@ -75,7 +75,7 @@ namespace ACE
               };
 
             protected:
-              URL (u_short port);
+              explicit URL (u_short port);
 
               ACE::INet::ClientRequestHandler* create_default_request_handler () const override;
 

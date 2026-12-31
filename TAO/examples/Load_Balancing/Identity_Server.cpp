@@ -9,13 +9,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-Identity_Server::Identity_Server ()
-  : group_factory_ior_ (0),
-    random_objects_ (5),
-    rr_objects_ (5)
-{
-}
-
 int
 Identity_Server::parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -115,15 +108,13 @@ Identity_Server::init (int argc,
                   ACE_TEXT ("Identity_Server: Registering %B object(s) with ")
                   ACE_TEXT ("<Identity, Random> Object Group\n"),
                   this->random_objects_));
-      create_objects (random_objects_,
-                      random_group.in ());
+      this->create_objects (this->random_objects_, random_group.in ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Identity_Server: Registering %d object(s) "
-                  "with <Identity, Round Robin> Object Group\n",
-                    random_objects_));
-      create_objects (rr_objects_,
-                      rr_group.in ());
+                  ACE_TEXT ("Identity_Server: Registering %B object(s) with ")
+                  ACE_TEXT ("<Identity, Round Robin> Object Group\n"),
+                  this->rr_objects_));
+      this->create_objects (this->rr_objects_, rr_group.in ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -171,11 +162,7 @@ Identity_Server::run ()
   ACE_DEBUG ((LM_DEBUG,
               "Identity_Server: Initialized\n"));
 
-  int result;
-
-  result = this->orb_manager_.run ();
-
-  return result;
+  return this->orb_manager_.run ();
 }
 
 int
@@ -203,6 +190,5 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     return 1;
   }
-  else
-    return 0;
+  return 0;
 }

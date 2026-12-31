@@ -9,6 +9,7 @@
 #include "ace/RW_Process_Mutex.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+#include <iterator>
 #if defined (ACE_HAS_TRACE)
 # include "ace/OS_NS_strings.h"
 # include "ace/Trace.h"
@@ -41,12 +42,15 @@ ACE_Naming_Context::info (ACE_TCHAR **strp,
                     ACE_TEXT ("ACE_Naming_Context"),
                     ACE_TEXT ("Proxy for making calls to a Name Server"));
 
-  if (*strp == nullptr && (*strp = ACE_OS::strdup (buf)) == nullptr)
+  if (*strp == nullptr)
     {
-      return -1;
+      *strp = ACE_OS::strdup (buf);
+      if (*strp == nullptr)
+        {
+          return -1;
+        }
     }
-  else
-    ACE_OS::strsncpy (*strp, buf, length);
+  ACE_OS::strsncpy (*strp, buf, length);
   return static_cast<int> (ACE_OS::strlen (buf));
 }
 
@@ -64,7 +68,7 @@ int
 ACE_Naming_Context::open (Context_Scope_Type scope_in, int lite)
 {
   ACE_TRACE ("ACE_Naming_Context::open");
-  ACE_OS::hostname (this->hostname_, (std::size (this->hostname_)));
+  ACE_OS::hostname (this->hostname_, std::size (this->hostname_));
 
   this->netnameserver_host_ =
     this->name_options_->nameserver_host ();
@@ -144,10 +148,6 @@ ACE_Naming_Context::close ()
 }
 
 ACE_Naming_Context::ACE_Naming_Context ()
-  : name_options_ (nullptr),
-    name_space_ (nullptr),
-    netnameserver_host_ (nullptr),
-    netnameserver_port_ (0)
 {
   ACE_TRACE ("ACE_Naming_Context::ACE_Naming_Context");
 
@@ -157,9 +157,6 @@ ACE_Naming_Context::ACE_Naming_Context ()
 
 ACE_Naming_Context::ACE_Naming_Context (Context_Scope_Type scope_in,
                                         int lite)
-  : name_options_ (nullptr),
-    name_space_ (nullptr),
-    netnameserver_host_ (nullptr)
 {
   ACE_TRACE ("ACE_Naming_Context::ACE_Naming_Context");
 
@@ -430,12 +427,8 @@ ACE_Naming_Context::fini ()
 }
 
 ACE_Name_Options::ACE_Name_Options ()
-  : debugging_ (false),
-    verbosity_ (false),
-    use_registry_ (false),
-    nameserver_port_ (ACE_DEFAULT_SERVER_PORT),
+  : nameserver_port_ (ACE_DEFAULT_SERVER_PORT),
     nameserver_host_ (ACE_OS::strdup (ACE_DEFAULT_SERVER_HOST)),
-    process_name_ (nullptr),
     database_ (ACE_OS::strdup (ACE_DEFAULT_LOCALNAME)),
     base_address_ (ACE_DEFAULT_BASE_ADDR)
 {
@@ -467,15 +460,15 @@ ACE_Name_Options::~ACE_Name_Options ()
   ACE_TRACE ("ACE_Name_Options::~ACE_Name_Options");
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance()->free ((void *) this->nameserver_host_);
+  ACE_Allocator::instance()->free (const_cast<ACE_TCHAR *> (this->nameserver_host_));
   ACE_Allocator::instance()->free (this->namespace_dir_);
-  ACE_Allocator::instance()->free ((void *) this->process_name_ );
-  ACE_Allocator::instance()->free ((void *) this->database_ );
+  ACE_Allocator::instance()->free (const_cast<ACE_TCHAR *> (this->process_name_));
+  ACE_Allocator::instance()->free (const_cast<ACE_TCHAR *> (this->database_));
 #else
-  ACE_OS::free ((void *) this->nameserver_host_);
+  ACE_OS::free (const_cast<ACE_TCHAR *> (this->nameserver_host_));
   ACE_OS::free (this->namespace_dir_);
-  ACE_OS::free ((void *) this->process_name_ );
-  ACE_OS::free ((void *) this->database_ );
+  ACE_OS::free (const_cast<ACE_TCHAR *> (this->process_name_));
+  ACE_OS::free (const_cast<ACE_TCHAR *> (this->database_));
 #endif /* ACE_HAS_ALLOC_HOOKS */
 }
 
@@ -513,9 +506,9 @@ ACE_Name_Options::process_name (ACE_TCHAR const *pname)
   ACE_TRACE ("ACE_Name_Options::process_name");
   ACE_TCHAR const *t = ACE::basename (pname, ACE_DIRECTORY_SEPARATOR_CHAR);
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance()->free ((void *) this->process_name_ );
+  ACE_Allocator::instance()->free (const_cast<ACE_TCHAR *> (this->process_name_));
 #else
-  ACE_OS::free ((void *) this->process_name_ );
+  ACE_OS::free (const_cast<ACE_TCHAR *> (this->process_name_));
 #endif /* ACE_HAS_ALLOC_HOOKS */
   this->process_name_ = ACE_OS::strdup (t);
 }
@@ -525,9 +518,9 @@ ACE_Name_Options::nameserver_host (ACE_TCHAR const *host)
 {
   ACE_TRACE ("ACE_Name_Options::nameserver_host");
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance()->free ((void *) this->nameserver_host_ );
+  ACE_Allocator::instance()->free (const_cast<ACE_TCHAR *> (this->nameserver_host_));
 #else
-  ACE_OS::free ((void *) this->nameserver_host_ );
+  ACE_OS::free (const_cast<ACE_TCHAR *> (this->nameserver_host_));
 #endif /* ACE_HAS_ALLOC_HOOKS */
   this->nameserver_host_ = ACE_OS::strdup (host);
 }
@@ -551,9 +544,9 @@ ACE_Name_Options::database (ACE_TCHAR const *db)
 {
   ACE_TRACE ("ACE_Name_Options::database");
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance()->free ((void *) this->database_);
+  ACE_Allocator::instance()->free (const_cast<ACE_TCHAR *> (this->database_));
 #else
-  ACE_OS::free ((void *) this->database_);
+  ACE_OS::free (const_cast<ACE_TCHAR *> (this->database_));
 #endif /* ACE_HAS_ALLOC_HOOKS */
   this->database_ = ACE_OS::strdup (db);
 }
@@ -613,59 +606,60 @@ ACE_Name_Options::parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("b:c:dh:l:P:p:s:T:vr"));
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
-      {
-      case 'c':
+    {
+      switch (c)
         {
-          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("PROC_LOCAL")) == 0)
-            {
-              this->context (ACE_Naming_Context::PROC_LOCAL);
-            }
-          else if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("NODE_LOCAL")) == 0)
-            {
-              this->context (ACE_Naming_Context::NODE_LOCAL);
-            }
-          else if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("NET_LOCAL")) == 0)
-            {
-              this->context (ACE_Naming_Context::NET_LOCAL);
-            }
-        }
-        break;
-      case 'd':
-        this->debugging_ = true;
-        break;
-      case 'r':
-        this->use_registry_ = true;
-        break;
-      case 'h':
-        this->nameserver_host (get_opt.opt_arg ());
-        break;
-      case 'l':
-        this->namespace_dir (get_opt.opt_arg ());
-        break;
-      case 'P':
-        this->process_name (get_opt.opt_arg ());
-        break;
-      case 'p':
-        this->nameserver_port (ACE_OS::atoi (get_opt.opt_arg ()));
-        break;
-      case 's':
-        this->database (get_opt.opt_arg ());
-        break;
-      case 'b':
-        this->base_address
-          (static_cast<char *> (ACE_OS::atop (get_opt.opt_arg ())));
-        break;
-      case 'T':
+        case 'c':
+          {
+            if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("PROC_LOCAL")) == 0)
+              {
+                this->context (ACE_Naming_Context::PROC_LOCAL);
+              }
+            else if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("NODE_LOCAL")) == 0)
+              {
+                this->context (ACE_Naming_Context::NODE_LOCAL);
+              }
+            else if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("NET_LOCAL")) == 0)
+              {
+                this->context (ACE_Naming_Context::NET_LOCAL);
+              }
+          }
+          break;
+        case 'd':
+          this->debugging_ = true;
+          break;
+        case 'r':
+          this->use_registry_ = true;
+          break;
+        case 'h':
+          this->nameserver_host (get_opt.opt_arg ());
+          break;
+        case 'l':
+          this->namespace_dir (get_opt.opt_arg ());
+          break;
+        case 'P':
+          this->process_name (get_opt.opt_arg ());
+          break;
+        case 'p':
+          this->nameserver_port (ACE_OS::atoi (get_opt.opt_arg ()));
+          break;
+        case 's':
+          this->database (get_opt.opt_arg ());
+          break;
+        case 'b':
+          this->base_address
+            (static_cast<char *> (ACE_OS::atop (get_opt.opt_arg ())));
+          break;
+        case 'T':
 #if defined (ACE_HAS_TRACE)
-        if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("ON")) == 0)
-          {
-            ACE_Trace::start_tracing ();
-          }
-        else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("OFF")) == 0)
-          {
-            ACE_Trace::stop_tracing ();
-          }
+          if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("ON")) == 0)
+            {
+              ACE_Trace::start_tracing ();
+            }
+          else if (ACE_OS::strcasecmp (get_opt.opt_arg (), ACE_TEXT ("OFF")) == 0)
+            {
+              ACE_Trace::stop_tracing ();
+            }
 #endif /* ACE_HAS_TRACE */
           break;
         case 'v':
@@ -686,8 +680,9 @@ ACE_Name_Options::parse_args (int argc, ACE_TCHAR *argv[])
                            ACE_TEXT_ALWAYS_CHAR (argv[0]));
 #endif
           /* NOTREACHED */
-        break;
-      }
+          break;
+        }
+    }
 }
 
 // The following Factory is used by the ACE_Service_Config and

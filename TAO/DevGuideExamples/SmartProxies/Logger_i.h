@@ -13,13 +13,14 @@ class  Logger_i : public virtual POA_Logger
 {
 public:
   Logger_i ();
-  ~Logger_i () override;
+  ~Logger_i () override = default;
   Logger_i (Logger_i const &) = delete;
   Logger_i (Logger_i &&) = delete;
   Logger_i &operator= (Logger_i const &) = delete;
   Logger_i &operator= (Logger_i &&) = delete;
 private:
-  ofstream log_file;      // Output file stream to which messages are logged.
+  /// Output file stream to which messages are logged.
+  std::ofstream log_file_;
   /// Needed for creating a time stamp.
   time_t log_time;
   /// The time stamp string.

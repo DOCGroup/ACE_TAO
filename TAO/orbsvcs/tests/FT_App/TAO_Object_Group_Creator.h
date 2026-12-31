@@ -18,14 +18,14 @@
 #include <orbsvcs/FT_ReplicationManagerC.h>
 #include <orbsvcs/PortableGroupC.h>
 #include <ace/SString.h>
-#include <ace/Vector_T.h>
+#include <vector>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
   class Object_Group_Creator
   {
-    using StringVec = ACE_Vector<ACE_CString>;
+    using StringVec = std::vector<ACE_CString>;
    public:
     ///////////////////////////
     // construction/destruction

@@ -45,7 +45,8 @@ public:
   /// Populate @a qos_properties with properties that can be transfered.Returns -1 on error.
   int transfer (TAO_Notify_QoSProperties& qos_properties);
 
-  ///= Accessors
+  /// @name QoS property accessors
+  /// @{
   TAO_Notify_Property_ThreadPool const& thread_pool () const;
   TAO_Notify_Property_ThreadPoolLanes const& thread_pool_lane () const;
 
@@ -73,6 +74,7 @@ public:
   TAO_Notify_Property_Short& discard_policy();
   TAO_Notify_Property_Short& order_policy();
   TAO_Notify_Property_Time& blocking_policy();
+  /// @}
 
 protected:
   /// Return 1 if @c value is unsupported.
@@ -80,10 +82,13 @@ protected:
 
   static constexpr int UNSUPPORTED_PROPERTY_COUNT = 1;
 
-  ///= Unsupported Properties.
+  /// @name Unsupported properties
+  /// @{
   ACE_CString unsupported_[UNSUPPORTED_PROPERTY_COUNT];
+  /// @}
 
-  ///= Supported standard properties
+  /// @name Supported standard properties
+  /// @{
   TAO_Notify_Property_Short event_reliability_;
   TAO_Notify_Property_Short connection_reliability_;
   TAO_Notify_Property_Short priority_;
@@ -94,6 +99,7 @@ protected:
   TAO_Notify_Property_Long max_events_per_consumer_;
   TAO_Notify_Property_Short discard_policy_;
   TAO_Notify_Property_Short order_policy_;
+  /// @}
 
   /// TAO Extensions
   TAO_Notify_Property_ThreadPool thread_pool_;

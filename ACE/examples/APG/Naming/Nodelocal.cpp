@@ -2,11 +2,12 @@
 #include <iterator>
 #include "Temperature_Monitor.h"
 #include "Temperature_Monitor_Options.h"
+#include <iterator>
 
 // Listing 1 code/ch21
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Temperature_Monitor_Options opt (argc, argv);
+  Temperature_Monitor_Options const opt {argc, argv};
   // Listing 1
 
   // Listing 2 code/ch21

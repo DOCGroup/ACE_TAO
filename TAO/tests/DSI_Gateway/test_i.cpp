@@ -11,6 +11,7 @@ Simple_Server_i::test_method (CORBA::Long x,
                               Structure_out the_out_structure,
                               char *&name)
 {
+  // The generated _out parameter takes ownership of this allocated result.
   Structure *tmp {};
   ACE_NEW_RETURN (tmp, Structure (the_in_structure), -1);
   the_out_structure = tmp;

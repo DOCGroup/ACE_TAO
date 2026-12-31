@@ -22,8 +22,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_UIPMC_Connection_Handler::TAO_UIPMC_Connection_Handler (ACE_Thread_Manager *t)
   : TAO_UIPMC_SVC_HANDLER (t, nullptr, nullptr),
     TAO_Connection_Handler (nullptr),
-    dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2),
-    send_hi_water_mark_ (0u)
+    dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2)
 {
   // This constructor should *never* get called, it is just here to
   // make the compiler happy: the default implementation of the
@@ -36,8 +35,7 @@ TAO_UIPMC_Connection_Handler::TAO_UIPMC_Connection_Handler (ACE_Thread_Manager *
 TAO_UIPMC_Connection_Handler::TAO_UIPMC_Connection_Handler (TAO_ORB_Core *orb_core)
   : TAO_UIPMC_SVC_HANDLER (orb_core->thr_mgr (), nullptr, nullptr),
     TAO_Connection_Handler (orb_core),
-    dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2),
-    send_hi_water_mark_ (0u)
+    dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2)
 {
   TAO_UIPMC_Transport *specific_transport {};
   ACE_NEW(specific_transport,
@@ -264,7 +262,7 @@ TAO_UIPMC_Connection_Handler::open (void*)
       result =
         this->peer ().get_option (SOL_SOCKET,
                                   SO_SNDBUF,
-                                  static_cast<void *> (std::addressof (this->send_hi_water_mark_)),
+                                  std::addressof (this->send_hi_water_mark_),
                                   std::addressof (size));
       if (!result)
         {

@@ -40,14 +40,12 @@ ACE_Token::dump () const
 
 ACE_Token::ACE_Token_Queue_Entry::ACE_Token_Queue_Entry (ACE_Thread_Mutex &m,
                                                          ACE_thread_t t_id)
-  : next_ (nullptr),
-    thread_id_ (t_id),
+  : thread_id_ (t_id),
 #if defined (ACE_TOKEN_USES_SEMAPHORE)
-    cv_ (0),
+    cv_ (0)
 #else
-    cv_ (m),
+    cv_ (m)
 #endif /* ACE_TOKEN_USES_SEMAPHORE */
-    runable_ (0)
 {
 #if defined (ACE_TOKEN_USES_SEMAPHORE)
   ACE_UNUSED_ARG (m);
@@ -59,14 +57,12 @@ ACE_Token::ACE_Token_Queue_Entry::ACE_Token_Queue_Entry (ACE_Thread_Mutex &m,
 ACE_Token::ACE_Token_Queue_Entry::ACE_Token_Queue_Entry (ACE_Thread_Mutex &m,
                                                          ACE_thread_t t_id,
                                                          ACE_Condition_Attributes &attributes)
-  : next_ (nullptr),
-    thread_id_ (t_id),
+  : thread_id_ (t_id),
 #if defined (ACE_TOKEN_USES_SEMAPHORE)
-    cv_ (0),
+    cv_ (0)
 #else
-    cv_ (m, attributes),
+    cv_ (m, attributes)
 #endif /* ACE_TOKEN_USES_SEMAPHORE */
-    runable_ (0)
 {
 #if defined (ACE_TOKEN_USES_SEMAPHORE)
   ACE_UNUSED_ARG (m);
@@ -77,8 +73,6 @@ ACE_Token::ACE_Token_Queue_Entry::ACE_Token_Queue_Entry (ACE_Thread_Mutex &m,
 }
 
 ACE_Token::ACE_Token_Queue::ACE_Token_Queue ()
-  : head_ (nullptr),
-    tail_ (nullptr)
 {
   ACE_TRACE ("ACE_Token::ACE_Token_Queue::ACE_Token_Queue");
 }
@@ -177,11 +171,8 @@ ACE_Token::ACE_Token_Queue::insert_entry (ACE_Token::ACE_Token_Queue_Entry &entr
 }
 
 ACE_Token::ACE_Token (ACE_TCHAR const *name, void *any)
-  : lock_ (name, (ACE_mutexattr_t *) any),
+  : lock_ (name, static_cast<ACE_mutexattr_t *> (any)),
     owner_ (ACE_OS::NULL_thread),
-    in_use_ (0),
-    waiters_ (0),
-    nesting_level_ (0),
     attributes_ (USYNC_THREAD),
     queueing_strategy_ (FIFO)
 {
@@ -200,7 +191,7 @@ ACE_Token::shared_acquire (void (*sleep_hook_func)(void *),
                            ACE_Token_Op_Type op_type)
 {
   ACE_TRACE ("ACE_Token::shared_acquire");
-  ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
 
 #if defined (ACE_TOKEN_DEBUGGING)
   this->dump ();
@@ -375,7 +366,7 @@ ACE_Token::renew (int requeue_position,
                   ACE_Time_Value *timeout)
 {
   ACE_TRACE ("ACE_Token::renew");
-  ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
 
 #if defined (ACE_TOKEN_DEBUGGING)
   this->dump ();
@@ -504,7 +495,7 @@ int
 ACE_Token::release ()
 {
   ACE_TRACE ("ACE_Token::release");
-  ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
 
 #if defined (ACE_TOKEN_DEBUGGING)
   this->dump ();

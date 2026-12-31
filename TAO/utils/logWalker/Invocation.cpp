@@ -1,5 +1,4 @@
 #include "Invocation.h"
-#include <cstring>
 #include "GIOP_Buffer.h"
 #include "PeerProcess.h"
 #include "PeerObject.h"
@@ -7,9 +6,11 @@
 #include "HostProcess.h"
 #include "Thread.h"
 
-#include "ace/OS_NS_string.h"
-#include "ace/OS_NS_stdio.h"
 #include "ace/Log_Msg.h"
+
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
 Invocation::Invocation (PeerProcess *peer, Thread *thr, size_t rid)
   :req_octets_ (nullptr),
@@ -63,7 +64,7 @@ Invocation::init (char const * text, size_t offset, Thread *thread)
 void
 Invocation::add_notify_incident (ACE_CString const &text, size_t /* offset */)
 {
-  this->notify_incidents_.enqueue_tail (text);
+  this->notify_incidents_.push_back (text);
 }
 
 bool
@@ -268,7 +269,7 @@ Invocation::dump_rel_time (ostream &strm, ACE_Time_Value const &tv, ACE_Time_Val
   int subsec = (int)(reltime.usec()/1000);
 
   char buffer[20];
-  ACE_OS::snprintf (buffer, 20, "%d:%02d:%02d.%03d", hours, min, sec, subsec);
+  std::snprintf (buffer, 20, "%d:%02d:%02d.%03d", hours, min, sec, subsec);
 
   strm << buffer << ' ';
 }
@@ -520,14 +521,11 @@ Invocation::dump_detail (ostream &strm,
     this->dump_special_details (strm, indent, opname);
   }
   strm << endl;
-  if (this->notify_incidents_.size() > 0)
+  if (!this->notify_incidents_.empty ())
     {
-      for (NotifyIncidents::ITERATOR i = this->notify_incidents_.begin();
-           !(i.done()); i.advance())
+      for (ACE_CString const & note : this->notify_incidents_)
         {
-          ACE_CString *note = 0;
-          i.next(note);
-          strm << "            " << *note << endl;
+          strm << "            " << note << endl;
         }
     }
 }

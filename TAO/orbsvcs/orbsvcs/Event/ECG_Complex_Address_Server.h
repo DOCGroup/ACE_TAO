@@ -51,27 +51,29 @@ public:
   static PortableServer::Servant_var<TAO_ECG_Complex_Address_Server>
          create (bool is_source_mapping = true);
 
-  virtual ~TAO_ECG_Complex_Address_Server () override;
+  ~TAO_ECG_Complex_Address_Server () override = default;
 
   /// Initializes the mapping from the @a arg string.  See class notes
   /// for the expected format.
   int init (char const *arg);
 
-  // = The RtecUDPAdmin::AddrServer methods
-  virtual void get_addr (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Addr_out addr) override;
-  virtual void get_address (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Address_out addr6) override;
+  /// @name The RtecUDPAdmin::AddrServer methods
+  /// @{
+  void get_addr (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Addr_out addr) override;
+  void get_address (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Address_out addr6) override;
 
   /// Prints out complete content of the address server. Useful for
   /// debugging.
   void dump_content ();
 
+  /// @}
 protected:
   /// Constructor (protected).  Clients can create new
   /// TAO_ECG_Complex_Address_Server objects using the static create()
   /// method.
   /// @c is_source_mapping flag indicates whether this
   /// server maps based on event header source or event header type.
-  TAO_ECG_Complex_Address_Server (bool is_source_mapping = true);
+  explicit TAO_ECG_Complex_Address_Server (bool is_source_mapping = true);
 
 private:
   /// Helper.  Given key and mcast address in string form, add them to

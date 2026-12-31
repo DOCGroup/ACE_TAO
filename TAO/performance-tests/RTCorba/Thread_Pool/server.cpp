@@ -49,7 +49,7 @@ test_i::method (CORBA::ULong work,
                   work));
     }
 
-  for (; work != 0; work--)
+  for (; work != 0; ++work)
     {
       ACE::is_prime (prime_number,
                      2,

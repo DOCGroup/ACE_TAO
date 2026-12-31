@@ -1,6 +1,5 @@
 #define ACE_BUILD_SVC_DLL
 
-#include "ace/OS_NS_string.h"
 #include "Event_Channel.h"
 #include "Concrete_Connection_Handlers.h"
 
@@ -45,13 +44,10 @@ Connection_Handler::total_bytes (size_t bytes)
 Connection_Handler::Connection_Handler (Connection_Config_Info const &pci)
   : local_addr_ (pci.local_port_),
     connection_id_ (pci.connection_id_),
-    total_bytes_ (0),
-    state_ (Connection_Handler::IDLE),
-    timeout_ (1),
     max_timeout_ (pci.max_retry_timeout_),
     event_channel_ (pci.event_channel_)
 {
-  if (ACE_OS::strlen (pci.host_) > 0)
+  if (pci.host_[0] != '\0')
     {
       this->remote_addr_.set (pci.remote_port_, pci.host_);
     }

@@ -1,19 +1,5 @@
 #include "Multiple.h"
 
-Multiple::Multiple ()
-  : cos_ec_ (CosEventChannelAdmin::EventChannel::_nil ()),
-    service_name_ (ACE_TEXT ("CosEventService")),
-    orb_ (CORBA::ORB::_nil ())
-{
-  // No-Op.
-}
-
-
-Multiple::~Multiple ()
-{
-  // No-Op.
-}
-
 int
 Multiple::init (int argc, ACE_TCHAR *argv[])
 {
@@ -64,7 +50,7 @@ Multiple::init_ORB (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception ("Exception in Multiple::init_ORB\n");
+      ex._tao_print_exception (ACE_TEXT ("Exception in Multiple::init_ORB\n"));
       return -1;
     }
 
@@ -87,21 +73,18 @@ Multiple::init_CosEC ()
 
       CosNaming::Name ec_ref_name (1);
       ec_ref_name.length (1);
-      ec_ref_name[0].id =
-        CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(this->service_name_));
+      ec_ref_name[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (this->service_name_.c_str ()));
 
-      CORBA::Object_var EC_obj =
-        this->naming_client_->resolve (ec_ref_name);
+      CORBA::Object_var const ec_obj = this->naming_client_->resolve (ec_ref_name);
 
       // The CORBA::Object_var object is downcast to
       // CosEventChannelAdmin::EventChannel
       // using the <_narrow> method.
-      this->cos_ec_ =
-        CosEventChannelAdmin::EventChannel::_narrow (EC_obj.in ());
+      this->cos_ec_ = CosEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception ("Exception in Multiple::init_ORB\n");
+      ex._tao_print_exception (ACE_TEXT ("Exception in Multiple::init_CosEC\n"));
       return -1;
     }
 
@@ -126,7 +109,7 @@ Multiple::runORB ()
 void
 Multiple::shutdown ()
 {
-  if (!this->orb_->_nil ())
+  if (!CORBA::is_nil (this->orb_.in ()))
   {
     this->orb_->shutdown ();
   }

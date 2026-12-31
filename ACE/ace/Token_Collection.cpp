@@ -2,6 +2,8 @@
 
 #if defined (ACE_HAS_TOKENS_LIBRARY)
 
+#include <memory>
+
 #if !defined (__ACE_INLINE__)
 #include "ace/Token_Collection.inl"
 #endif /* __ACE_INLINE__ */
@@ -39,12 +41,14 @@ ACE_Token_Collection::insert (ACE_Token_Proxy &new_token)
     }
 
   // Clone the new token.
-  ACE_Token_Proxy *temp = new_token.clone ();
+  std::unique_ptr<ACE_Token_Proxy> temp {new_token.clone ()};
 
-  if (collection_.bind (name, temp) == -1)
+  if (collection_.bind (name, temp.get ()) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("bind failed\n")), -1);
     }
+
+  temp.release ();
   return 0;
 }
 
@@ -53,7 +57,7 @@ ACE_Token_Collection::extract (ACE_TCHAR const *token_name, ACE_Token_Proxy *&pr
 {
   ACE_TRACE ("ACE_Token_Collection::extract");
   TOKEN_NAME const name (token_name);
-  return collection_.unbind (token_name, proxy);
+  return collection_.unbind (name, proxy);
 }
 
 ACE_Token_Proxy *
@@ -270,7 +274,7 @@ ACE_Token_Collection::~ACE_Token_Collection ()
        iterator.next (temp) != 0;
        iterator.advance ())
     {
-      delete temp->int_id_;
+      std::unique_ptr<ACE_Token_Proxy> owned_proxy {temp->int_id_};
       // The ext_id_'s delete themselves when the array of
       // COLLECTION::ENTRYs goes away.
     }
@@ -281,7 +285,7 @@ ACE_Token_Proxy *
 ACE_Token_Collection::clone () const
 {
   ACE_TRACE ("ACE_Token_Collection::clone");
-  return (ACE_Token_Proxy *) 0;
+  return nullptr;
 }
 
 // This method doesn't mean anything for a collection.
@@ -289,7 +293,7 @@ ACE_Tokens *
 ACE_Token_Collection::create_token (ACE_TCHAR const *)
 {
   ACE_TRACE ("ACE_Token_Collection::create_token");
-  return (ACE_Tokens *) 0;
+  return nullptr;
 }
 
 void

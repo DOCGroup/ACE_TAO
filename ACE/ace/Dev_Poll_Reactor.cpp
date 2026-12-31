@@ -1,5 +1,4 @@
 #include "ace/OS_NS_errno.h"
-#include <cstring>
 #include "ace/Dev_Poll_Reactor.h"
 #include "ace/Signal.h"
 #include "ace/Sig_Handler.h"
@@ -37,6 +36,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Functor_T.h"
+#include <cstring>
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -46,8 +46,7 @@ ACE_ALLOC_HOOK_DEFINE(ACE_Dev_Poll_Reactor::Event_Tuple)
 ACE_ALLOC_HOOK_DEFINE(ACE_Dev_Poll_Reactor_Notify)
 
 ACE_Dev_Poll_Reactor_Notify::ACE_Dev_Poll_Reactor_Notify ()
-  : dp_reactor_ (nullptr)
-  , notification_pipe_ ()
+  : notification_pipe_ ()
   , max_notify_iterations_ (-1)
 #if defined (ACE_HAS_REACTOR_NOTIFICATION_QUEUE)
   , notification_queue_ ()
@@ -287,7 +286,7 @@ ACE_Dev_Poll_Reactor_Notify::read_notify_pipe (ACE_HANDLE handle,
           // doesn't work we're in big trouble since the input stream
           // won't be aligned correctly.  I'm not sure quite what to
           // do at this point.  It's probably best just to return -1.
-          if (ACE::recv (handle, &read_p[n], remainder) <= 0)
+          if (ACE::recv (handle, read_p + n, remainder) <= 0)
             {
               return -1;
             }
@@ -440,9 +439,6 @@ ACE_Dev_Poll_Reactor_Notify::dequeue_one (ACE_Notification_Buffer &nb)
 
 
 ACE_Dev_Poll_Reactor::Handler_Repository::Handler_Repository ()
-  : size_ (0),
-    max_size_ (0),
-    handlers_ (nullptr)
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::Handler_Repository::Handler_Repository");
 }
@@ -625,25 +621,9 @@ ACE_Dev_Poll_Reactor::ACE_Dev_Poll_Reactor (ACE_Sig_Handler *sh,
                                             ACE_Reactor_Notify *notify,
                                             int mask_signals,
                                             int s_queue)
-  : initialized_ (false)
-  , poll_fd_ (ACE_INVALID_HANDLE)
-  // , ready_set_ ()
-#if defined (ACE_HAS_DEV_POLL)
-  , dp_fds_ (0)
-  , start_pfds_ (0)
-  , end_pfds_ (0)
-#endif  /* ACE_HAS_DEV_POLL */
-  , token_ (*this, s_queue)
+  : token_ (*this, s_queue)
   , lock_adapter_ (token_)
-  , deactivated_ (0)
-  , timer_queue_ (nullptr)
-  , delete_timer_queue_ (false)
-  , signal_handler_ (nullptr)
-  , delete_signal_handler_ (false)
-  , notify_handler_ (nullptr)
-  , delete_notify_handler_ (false)
   , mask_signals_ (mask_signals)
-  , restart_ (0)
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::ACE_Dev_Poll_Reactor");
 
@@ -670,25 +650,9 @@ ACE_Dev_Poll_Reactor::ACE_Dev_Poll_Reactor (size_t size,
                                             ACE_Reactor_Notify *notify,
                                             int mask_signals,
                                             int s_queue)
-  : initialized_ (false)
-  , poll_fd_ (ACE_INVALID_HANDLE)
-  // , ready_set_ ()
-#if defined (ACE_HAS_DEV_POLL)
-  , dp_fds_ (0)
-  , start_pfds_ (0)
-  , end_pfds_ (0)
-#endif  /* ACE_HAS_DEV_POLL */
-  , token_ (*this, s_queue)
+  : token_ (*this, s_queue)
   , lock_adapter_ (token_)
-  , deactivated_ (0)
-  , timer_queue_ (nullptr)
-  , delete_timer_queue_ (false)
-  , signal_handler_ (nullptr)
-  , delete_signal_handler_ (false)
-  , notify_handler_ (nullptr)
-  , delete_notify_handler_ (false)
   , mask_signals_ (mask_signals)
-  , restart_ (0)
 {
   if (this->open (size,
                   rs,
@@ -1153,12 +1117,11 @@ ACE_Dev_Poll_Reactor::dispatch (Token_Guard &guard)
   // We dispatch only one to effectively dispatch events concurrently.
   // As soon as an event is located, the token is released, allowing the
   // next waiter to begin getting an event while we dispatch one here.
-  int result = 0;
-
   // Handle timers early since they may have higher latency
   // constraints than I/O handlers.  Ideally, the order of
   // dispatching should be a strategy...
-  if ((result = this->dispatch_timer_handler (guard)) != 0)
+  int result = this->dispatch_timer_handler (guard);
+  if (result != 0)
     {
       return result;
     }
@@ -2302,7 +2265,10 @@ ACE_Dev_Poll_Reactor::handler (ACE_HANDLE handle,
                            mask))
     {
       if (event_handler != nullptr)
+      {
+        info->event_handler->add_reference ();
         *event_handler = info->event_handler;
+      }
 
       return 0;
     }
@@ -2620,12 +2586,14 @@ ACE_Dev_Poll_Reactor::reactor_mask_to_poll_event (ACE_Reactor_Mask mask)
   ACE_TRACE ("ACE_Dev_Poll_Reactor::reactor_mask_to_poll_event");
 
   if (mask == ACE_Event_Handler::NULL_MASK)
-    // No event.  Remove from interest set.
+    {
+      // No event.  Remove from interest set.
 #if defined (ACE_HAS_EVENT_POLL)
       return EPOLL_CTL_DEL;
 #else
       return POLLREMOVE;
 #endif /* ACE_HAS_EVENT_POLL */
+    }
 
   short events {};
 

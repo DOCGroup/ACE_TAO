@@ -21,9 +21,6 @@ public:
   Hello &operator= (Hello const &) = delete;
   Hello &operator= (Hello &&) = delete;
 
-  // = The skeleton methods
-  char * get_string ();
-
   void shutdown () override;
 
   void throw_exception () override;

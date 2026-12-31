@@ -10,13 +10,7 @@
 #include "Servant_Locator.h"
 #include "ace/Log_Msg.h"
 #include "testC.h"
-#include "ace/OS_NS_string.h"
-
-Servant_Locator::Servant_Locator (CORBA::ORB_ptr orb_ptr)
-  : orb_var_ (CORBA::ORB::_duplicate (orb_ptr))
-{
-}
-
+#include <cstring>
 
 PortableServer::Servant
 Servant_Locator::preinvoke (PortableServer::ObjectId const &oid,
@@ -28,7 +22,7 @@ Servant_Locator::preinvoke (PortableServer::ObjectId const &oid,
 
   ACE_DEBUG ((LM_DEBUG,
               "The OID is <%C>\n", s.in ()));
-  if (ACE_OS::strstr (s.in (), "Simple_Server") == nullptr)
+  if (std::strstr (s.in (), "Simple_Server") == nullptr)
     {
       throw CORBA::OBJECT_NOT_EXIST ();
     }
@@ -57,7 +51,7 @@ Servant_Locator::postinvoke (PortableServer::ObjectId const &,
 }
 
 void
-Servant_Locator::set (CORBA::Object_var objref)
+Servant_Locator::set (CORBA::Object_ptr objref)
 {
-  this->objref_ = CORBA::Object::_duplicate (objref.in ());
+  this->objref_ = CORBA::Object::_duplicate (objref);
 }

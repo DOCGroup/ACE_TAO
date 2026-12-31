@@ -95,7 +95,7 @@ producer (void *args)
 
   ACE_Message_Block *mb {};
 
-  for (char const *c = ACE_ALPHABET; *c != '\0'; c++)
+  for (char const *c = ACE_ALPHABET; *c != '\0'; ++c)
     {
       ++message_count;
 
@@ -120,7 +120,7 @@ producer (void *args)
 
   // Now send a 0-sized shutdown message to the other thread
   ACE_NEW_RETURN (mb,
-                  ACE_Message_Block ((size_t) 0),
+                  ACE_Message_Block (size_t {0}),
                   ACE_THR_FUNC_RETURN_NULL);
 
   if (msg_queue->enqueue_tail (mb) == -1)

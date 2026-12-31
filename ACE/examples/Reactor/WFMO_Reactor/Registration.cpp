@@ -30,10 +30,11 @@
 #include "ace/Auto_Event.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Log_Msg.h"
+#include <atomic>
 #include <memory>
 
 // Globals for this test
-bool stop_test = false;
+std::atomic<bool> stop_test {};
 ACE_Reactor reactor;
 
 class Simple_Handler : public ACE_Event_Handler

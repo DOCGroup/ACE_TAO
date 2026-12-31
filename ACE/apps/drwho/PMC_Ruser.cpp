@@ -1,16 +1,14 @@
 #include "global.h"
-#include <cstdlib>
 #include "Options.h"
 #include "HT_Client.h"
 #include "PMC_Ruser.h"
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_unistd.h"
-#include "ace/OS_NS_stdlib.h"
 #include "ace/OS_Memory.h"
 #include "ace/os_include/os_netdb.h"
+#include <cstdlib>
+#include <cstring>
 
 // This function is pretty much a no-op that just sets up the
 // appropriate lookup function to use.
@@ -18,21 +16,21 @@
 int
 PMC_Ruser::encode (char *packet, int &packet_length)
 {
-  if (Options::get_opt (Options::DEBUGGING) != 0)
+  if (Options::get_opt (Options::DEBUGGING))
     {
       ACE_DEBUG ((LM_DEBUG,
                   "in PMC_Ruser::encode\n"));
     }
 
-  ACE_NEW_RETURN (this->ss,
-                  HT_Client,
-                  -1);
+  Search_Struct *lookup {};
+  ACE_NEW_RETURN (lookup, HT_Client, -1);
+  this->ss.reset (lookup);
 
-  SET_PACKET_TYPE (packet, Options::PROTO_RUSER);
+  drwho_set_packet_type (packet, Options::PROTO_RUSER);
 
-  char *buf_ptr = SKIP_PACKET_TYPE (packet);
+  char *buf_ptr = drwho_skip_packet_type (packet);
 
-  *buf_ptr++ = char (Options::get_opt (Options::PRINT_LOGIN_NAME));
+  *buf_ptr++ = static_cast<char> (Options::get_opt (Options::PRINT_LOGIN_NAME));
 
   packet_length = buf_ptr - packet;
   return 1;

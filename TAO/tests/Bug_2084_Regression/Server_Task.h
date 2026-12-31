@@ -39,7 +39,7 @@ private:
   /// thread.
   ACE_Manual_Event &me_;
 
-  CORBA::ORB_var sorb_ {};
+  CORBA::ORB_var const sorb_;
 };
 
 #include /**/ "ace/post.h"

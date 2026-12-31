@@ -1,18 +1,14 @@
 #include "ace/Guard_T.h"
 
 #include "JAWS/FILE.h"
-
+#include <memory>
 
 JAWS_FILE::JAWS_FILE ()
-  : map_ (0)
+  : map_ ()
 {
 }
 
-JAWS_FILE::~JAWS_FILE ()
-{
-  delete this->map_;
-  this->map_ = 0;
-}
+JAWS_FILE::~JAWS_FILE () = default;
 
 ACE_Mem_Map *
 JAWS_FILE::mem_map (int length,
@@ -40,7 +36,7 @@ JAWS_FILE::mem_map (int length,
 
       if (this->map_ == nullptr)
         {
-          this->map_ = new ACE_Mem_Map;
+          this->map_ = std::make_unique<ACE_Mem_Map> ();
           if (this->map_ != nullptr)
             {
               int const r = this->map_->map (this->get_handle (),
@@ -52,18 +48,17 @@ JAWS_FILE::mem_map (int length,
                                        sa);
               if (r < 0)
                 {
-                  delete this->map_;
-                  this->map_ = 0;
+                  this->map_.reset ();
                 }
             }
         }
     }
 
-  return this->map_;
+  return this->map_.get ();
 }
 
 ACE_Mem_Map *
 JAWS_FILE::map () const
 {
-  return this->map_;
+  return this->map_.get ();
 }

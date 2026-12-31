@@ -9,6 +9,8 @@
 
 #include "tao/Storable_Base.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
@@ -27,7 +29,7 @@ namespace TAO
   {
   public:
     Storable_File_Guard () = delete;
-    Storable_File_Guard (bool redundant, bool use_backup = Storable_Base::use_backup_default);
+    explicit Storable_File_Guard (bool redundant, bool use_backup = Storable_Base::use_backup_default);
     virtual ~Storable_File_Guard () noexcept(false);
     Storable_File_Guard (Storable_File_Guard const &) = delete;
     Storable_File_Guard (Storable_File_Guard &&) = delete;
@@ -97,7 +99,7 @@ namespace TAO
     virtual Storable_Base * create_stream (char const * mode) = 0;
 
     /// The pointer to the actual file I/O (bridge pattern)
-    Storable_Base *fl_;
+    std::unique_ptr<Storable_Base> fl_ {};
 
   private:
     /// Return 0 if successful.
@@ -106,7 +108,7 @@ namespace TAO
     bool const redundant_;
 
     /// A flag to keep us from trying to close things more than once.
-    int closed_;
+    bool closed_ {true};
 
     /// The flags that we were opened with
     int rwflags_ {};

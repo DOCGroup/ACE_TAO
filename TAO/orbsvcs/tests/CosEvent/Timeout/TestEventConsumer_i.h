@@ -24,8 +24,7 @@ public:
 
   struct ORB_task : ACE_Task_Base
   {
-    ORB_task (CORBA::ORB_ptr orb) : orb_ (CORBA::ORB::_duplicate (orb))
-    {}
+    explicit ORB_task (CORBA::ORB_ptr orb);
     ORB_task (ORB_task const &) = delete;
     ORB_task (ORB_task &&) = delete;
     ORB_task &operator= (ORB_task const &) = delete;

@@ -19,8 +19,8 @@ inline constexpr size_t WARRAY_LENGTH = 10;
 class wchar_reference
 {
  public:
-  wchar_reference (int v = 0);
-  void set_verbose (int v);
+  explicit wchar_reference (bool verbose = false);
+  void set_verbose (bool verbose);
   ACE_OS::WChar get_wchar (short key) const;
   ACE_OS::WChar const *get_wstring (short key) const;
   ACE_OS::WChar *get_warray (short key) const;

@@ -1,6 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
 #include <iterator>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/HTIOP/HTIOP_Connection_Handler.h"
 
 #include "orbsvcs/HTIOP/HTIOP_Transport.h"

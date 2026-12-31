@@ -17,15 +17,10 @@
 
 struct ECM_Data
 {
-  // Yes, an STL type could be used here and yes, we could write
-  // generic algorithms for marshalling and demarshalling using
-  // iterators.
-  // But ACE (and TAO) must be ported to platforms whose C++ compilers
-  // will crash and burn when faced with an STL construct.
   using Inventory = ACE_Map_Manager<CORBA::ULong, CORBA::Double, ACE_Null_Mutex>;
 
   CORBA::String_var description;
-  Inventory inventory;
+  Inventory inventory {nullptr};
 };
 
 extern CORBA::Boolean

@@ -22,10 +22,10 @@ class CommandStream : public ACE_Stream<ACE_MT_SYNCH>
 public:
   using inherited = ACE_Stream<ACE_MT_SYNCH>;
 
-  CommandStream (ACE_SOCK_Stream *peer)
+  explicit CommandStream (ACE_SOCK_Stream *peer)
     : inherited (), peer_(peer) { }
 
-  virtual int open (void *arg, ACE_Module<ACE_MT_SYNCH> *head = {}, ACE_Module<ACE_MT_SYNCH> *tail = {});
+  int open (void *arg, ACE_Module<ACE_MT_SYNCH> *head = {}, ACE_Module<ACE_MT_SYNCH> *tail = {}) override;
 
   Command *execute (Command *command);
 

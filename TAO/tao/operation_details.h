@@ -196,7 +196,7 @@ private:
   TAO_Service_Context reply_service_info_;
 
   /// Addressing mode for this request.
-  TAO_Target_Specification::TAO_Target_Address addressing_mode_;
+  TAO_Target_Specification::TAO_Target_Address addressing_mode_ {TAO_Target_Specification::Key_Addr};
 
   /// The arguments of this operation.
   /// @note The return value is also an argument.

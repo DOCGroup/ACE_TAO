@@ -9,7 +9,8 @@ TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i () = default;
 
 TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i (
   CosNotifyChannelAdmin::EventChannelFactory_ptr event_channel_factory)
-  : notify_factory_ (event_channel_factory)
+  : notify_factory_ (CosNotifyChannelAdmin::EventChannelFactory::_duplicate (
+      event_channel_factory))
 {
   CosNotifyChannelAdmin::ChannelID id;
   CosNotifyChannelAdmin::AdminID adminID {};
@@ -33,15 +34,12 @@ TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i (
 
   this->consumer_admin_->subscription_change (added, removed);
 
-    ACE_NEW_THROW_EX (this->notifier_,
-                  TAO_NotifyLogNotification (this->event_channel_.in ()),
-                   CORBA::NO_MEMORY ());
+  TAO_NotifyLogNotification *notifier {};
+  ACE_NEW_THROW_EX (notifier, TAO_NotifyLogNotification (this->event_channel_.in ()), CORBA::NO_MEMORY ());
+  this->notifier_.reset (notifier);
 }
 
-TAO_NotifyLogFactory_i::~TAO_NotifyLogFactory_i()
-{
-  // No-Op.
-}
+TAO_NotifyLogFactory_i::~TAO_NotifyLogFactory_i () = default;
 
 DsNotifyLogAdmin::NotifyLogFactory_ptr
 TAO_NotifyLogFactory_i::activate (CORBA::ORB_ptr orb,
@@ -116,10 +114,10 @@ TAO_NotifyLogFactory_i::create_with_id (
                           & thresholds);
 
 #if (TAO_HAS_MINIMUM_POA == 0)
-  DsLogAdmin::Log_var const log =
+  DsLogAdmin::Log_var log =
     this->create_log_reference (id);
 #else
-  DsLogAdmin::Log_var const log =
+  DsLogAdmin::Log_var log =
     this->create_log_object (id);
 #endif
 
@@ -150,7 +148,7 @@ TAO_NotifyLogFactory_i::create_log_servant (DsLogAdmin::LogId id)
                                      *this,
                                      this->log_mgr_.in (),
                                      this->notify_factory_.in (),
-                                     this->notifier_,
+                                     this->notifier_.get (),
                                      id
                                      ),
                     CORBA::NO_MEMORY ());

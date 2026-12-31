@@ -3,13 +3,14 @@
 #include /**/ "ace/pre.h"
 
 #include "TestS.h"
+#include <cstddef>
 
 /// Implement the Test::Service interface
 class Service
   : public virtual POA_Test::Service
 {
 public:
-  Service ();
+  Service () = default;
   Service (Service const&) = delete;
   Service (Service&&) = delete;
   Service& operator= (Service const&) = delete;
@@ -21,8 +22,10 @@ public:
    */
   void dump_results ();
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void run_test (Test::Crashed_Callback_ptr callback) override;
+  /// @}
 
   CORBA::ORB_var orb_ {};
 
@@ -31,17 +34,17 @@ private:
   /**
    * @return Number of exceptions raised
    */
-  int call_are_you_there (Test::Crashed_Callback_ptr callback);
+  size_t call_are_you_there (Test::Crashed_Callback_ptr callback);
 
   /// Call the test_oneway method mutiple times.
   /**
    * @return Number of exceptions raised
    */
-  int call_test_oneway (Test::Crashed_Callback_ptr callback);
+  size_t call_test_oneway (Test::Crashed_Callback_ptr callback);
 
 private:
   /// Count the number of tests executed
-  int test_count_;
+  size_t test_count_ {};
 };
 
 #include /**/ "ace/post.h"

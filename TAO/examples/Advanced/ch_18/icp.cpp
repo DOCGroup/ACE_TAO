@@ -6,44 +6,49 @@
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
 
-
-
-
-#include    <string>
-#include <cstring>
-#include    <map>
-#include    <algorithm>
-#include    <iostream>
-#include    "icp.h"
+#include "icp.h"
 #include "ace/OS_NS_stdlib.h"
-#include "ace/OS_NS_string.h"
-// #include    <stdlib.h>
 
-using namespace std;
+#include <algorithm>
+#include <cstddef>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <string>
 
-//----------------------------------------------------------------
-
-enum DeviceType { thermometer, thermostat };
+enum class DeviceType { thermometer = 0, thermostat = 1 };
 
 struct DeviceState {                // State for a device
-    DeviceType      type;
+    DeviceType type {DeviceType::thermometer};
     char const *model {};
-    string          location;
+    std::string location {};
     short nominal_temp {};   // For thermostats only
 };
-using StateMap = map<unsigned long, DeviceState>;
+using StateMap = std::map<unsigned long, DeviceState>;
 
-//----------------------------------------------------------------
+constexpr size_t MAXSTR {32};  // Max len of string including NUL
 
-size_t const MAXSTR = 32;       // Max len of string including NUL
-
-long const MIN_TEMP = 40;      // 40 F ==  4.44 C
-long const MAX_TEMP = 90;      // 90 F == 32.22 C
-long const DFLT_TEMP = 68;     // 68 F == 20.00 C
+constexpr long MIN_TEMP {40};      // 40 F ==  4.44 C
+constexpr long MAX_TEMP {90};      // 90 F == 32.22 C
+constexpr long DFLT_TEMP {68};     // 68 F == 20.00 C
 
 static StateMap dstate;         // Map of known devices
 
-//----------------------------------------------------------------
+namespace
+{
+    void copy_string (char *destination, size_t capacity, char const *source)
+    {
+        if (capacity != 0)
+            {
+                size_t const source_size = std::strlen (source);
+                size_t const copy_size = capacity - 1 < source_size ? capacity - 1 : source_size;
+                std::memcpy (destination, source, copy_size);
+                destination[copy_size] = '\0';
+            }
+    }
+}
 
 // ICP_online() simulates adding a new device to the network by
 // adding it to the dstate map.
@@ -73,8 +78,8 @@ ICP_online (unsigned long id)
 
     // Fill in state.
     DeviceState ds {};
-    ds.type = (id % 2) ? thermometer : thermostat;
-    ds.model = (ds.type == thermometer)
+    ds.type = (id % 2) ? DeviceType::thermometer : DeviceType::thermostat;
+    ds.model = (ds.type == DeviceType::thermometer)
                 ? "Sens-A-Temp" : "Select-A-Temp";
     ds.nominal_temp = DFLT_TEMP;
 
@@ -118,7 +123,7 @@ static
 long
 vary_temp (long temp)
 {
-    long r = ACE_OS::rand() % 50;
+    int const r = ACE_OS::rand () % 50;
     long delta {};
     if  (r < 5)
         {
@@ -149,17 +154,12 @@ vary_temp (long temp)
 
 class ThermostatInSameRoom {
 public:
-            ThermostatInSameRoom(
-                StateMap::const_iterator pos
-            ) : m_pos(pos) {}
-    bool    operator()(
-                pair<unsigned long const, DeviceState> & p) const
+            explicit ThermostatInSameRoom (StateMap::const_iterator pos)
+              : m_pos (pos) {}
+    bool    operator() (std::pair<unsigned long const, DeviceState> const& p) const
             {
-                return(
-                        p.second.type == thermostat
-                        && p.second.location
-                                == m_pos->second.location
-                );
+                return p.second.type == DeviceType::thermostat
+                    && p.second.location == m_pos->second.location;
             }
 private:
     StateMap::const_iterator m_pos;
@@ -180,21 +180,15 @@ private:
 
 static
 long
-actual_temp(StateMap::const_iterator pos)
+actual_temp (StateMap::const_iterator pos)
 {
     long sum {};
     long count {};
-    StateMap::const_iterator where = std::find_if(
-                                    dstate.begin(), dstate.end(),
-                                    ThermostatInSameRoom(pos)
-                               );
-    while (where != dstate.end()) {
+    StateMap::const_iterator where = std::find_if (dstate.cbegin (), dstate.cend (), ThermostatInSameRoom (pos));
+    while (where != dstate.cend ()) {
         ++count;
         sum += where->second.nominal_temp;
-        where = std::find_if(
-                    ++where, dstate.end(),
-                    ThermostatInSameRoom(pos)
-                );
+        where = std::find_if (++where, dstate.cend (), ThermostatInSameRoom (pos));
     }
     return vary_temp(count == 0 ? DFLT_TEMP : sum / count);
 }
@@ -223,8 +217,13 @@ extern "C"
 int
 ICP_get (unsigned long   id, char const *attr, void *          value, size_t len)
 {
+    if (attr == nullptr || value == nullptr)
+        {
+            return -1;
+        }
+
     // Look for id in state map
-    StateMap::const_iterator pos = dstate.find(id);
+    StateMap::const_iterator pos = dstate.find (id);
     if (pos == dstate.end ())
         {
             return -1;                      // No such device
@@ -233,12 +232,14 @@ ICP_get (unsigned long   id, char const *attr, void *          value, size_t len
     // Depending on the attribute, return the
     // corresponding piece of state.
     if (std::strcmp (attr, "model") == 0) {
-        ACE_OS::strncpy(static_cast<char *> (value), pos->second.model, len);
+        copy_string (static_cast<char *> (value), len, pos->second.model);
     } else if (std::strcmp (attr, "location") == 0) {
-        ACE_OS::strncpy(static_cast<char *> (value), pos->second.location.c_str(), len);
+        copy_string (static_cast<char *> (value), len, pos->second.location.c_str ());
     } else if (std::strcmp (attr, "nominal_temp") == 0) {
-        if (pos->second.type != thermostat)
-            return -1;                  // Must be thermostat
+        if (pos->second.type != DeviceType::thermostat)
+            {
+                return -1;                  // Must be thermostat
+            }
         std::memcpy (value, &pos->second.nominal_temp, (std::min) (len, sizeof (pos->second.nominal_temp)));
     } else if (std::strcmp (attr, "temperature") == 0) {
         long const temp = actual_temp (pos);
@@ -279,8 +280,10 @@ ICP_set (unsigned long id, char const *attr, void const *value)
             static_cast<char const *> (value), MAXSTR - 1
         );
     } else if (std::strcmp (attr, "nominal_temp") == 0) {
-        if (pos->second.type != thermostat)
-            return -1;                  // Must be thermostat
+        if (pos->second.type != DeviceType::thermostat)
+            {
+                return -1;                  // Must be thermostat
+            }
         short temp {};
         std::memcpy (&temp, value, sizeof (temp));
         if (temp < MIN_TEMP || temp > MAX_TEMP)
@@ -294,20 +297,16 @@ ICP_set (unsigned long id, char const *attr, void const *value)
     return 0;                               // OK
 }
 
-//----------------------------------------------------------------
-
-#include <fstream>
-
 class ICP_Persist {
 public:
-    ICP_Persist(char const *file);
+    explicit ICP_Persist (char const *file);
     ~ICP_Persist();
     ICP_Persist (ICP_Persist const&) = delete;
     ICP_Persist (ICP_Persist&&) = delete;
     ICP_Persist& operator= (ICP_Persist const&) = delete;
     ICP_Persist& operator= (ICP_Persist&&) = delete;
 private:
-    string m_filename;
+    std::string m_filename;
 };
 
 // Read device state from a file and initialize the dstate map.
@@ -329,16 +328,18 @@ ICP_Persist (char const *file) : m_filename (file)
         // Read device type and set model string accordingly.
         int dtype {};
         db >> dtype;
-        ds.type = dtype == thermometer
-                    ? thermometer : thermostat;
-        ds.model = dtype == thermometer
+        ds.type = dtype == static_cast<int> (DeviceType::thermometer)
+                    ? DeviceType::thermometer : DeviceType::thermostat;
+        ds.model = ds.type == DeviceType::thermometer
                     ? "Sens-A-Temp" : "Select-A-Temp";
         char loc[MAXSTR] {};
         db.get (loc[0]);                 // Skip newline
         db.getline (loc, sizeof (loc));   // Read location
         ds.location = loc;
-        if (ds.type == thermostat)
-            db >> ds.nominal_temp;      // Read temperature
+        if (ds.type == DeviceType::thermostat)
+            {
+                db >> ds.nominal_temp;      // Read temperature
+            }
         dstate[id] = ds;                // Add entry to map
     }
 
@@ -362,15 +363,14 @@ ICP_Persist::
     }
 
     // Write the state details for each device.
-    StateMap::const_iterator i;
-    for (i = dstate.begin(); i != dstate.end(); i++) {
+    for (StateMap::const_iterator i = dstate.cbegin (); i != dstate.cend (); ++i) {
         db << i->first << std::endl;
         db << static_cast<unsigned long> (i->second.type) << std::endl;
         db << i->second.location << std::endl;
-        if (i->second.type == thermostat)
-          {
-            db << i->second.nominal_temp << std::endl;
-          }
+        if (i->second.type == DeviceType::thermostat)
+            {
+                db << i->second.nominal_temp << std::endl;
+            }
     }
     if (!db) {
         std::cerr << "Error writing " << m_filename << std::endl;

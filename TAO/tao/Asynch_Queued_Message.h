@@ -15,6 +15,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ace/Time_Value.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Message_Block;
@@ -78,10 +79,10 @@ public:
 
 protected:
   /**
-   * @param buf The buffer that needs to be sent on the wire. The
-   *            buffer will be owned by this class. The buffer will be
-   *            deleted when the destructor is called and hence the
-   *            buffer should always come off the heap!
+   * @param buffer The buffer that needs to be sent on the wire. The
+   *               buffer will be owned by this class. The buffer will be
+   *               deleted when the destructor is called and hence the
+   *               buffer should always come off the heap!
    *
    * @param oc The ORB Core
    *
@@ -94,7 +95,7 @@ protected:
    *
    * @param is_heap_allocated Whether this object was allocated from the heap.
    */
-  TAO_Asynch_Queued_Message (char *buf,
+  TAO_Asynch_Queued_Message (std::unique_ptr<char[]> buffer,
                              TAO_ORB_Core *oc,
                              size_t size,
                              ACE_Time_Value const &abs_timeout,
@@ -113,7 +114,7 @@ private:
   size_t offset_ {};
 
   /// The buffer containing the complete message.
-  char *buffer_;
+  std::unique_ptr<char[]> buffer_;
 
   /// Expiration time.
   ACE_Time_Value abs_timeout_;

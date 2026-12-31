@@ -1,11 +1,13 @@
 #include "ace/FILE_Addr.h"
 #include <iterator>
 #include <memory>
+#include <string>
 #include "ace/Lib_Find.h"
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_string.h"
 #include "ace/os_include/sys/os_socket.h"
+#include <iterator>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/FILE_Addr.inl"
@@ -61,15 +63,15 @@ ACE_FILE_Addr::set (ACE_FILE_Addr const &sa)
     }
   else
     {
-      (void)ACE_OS::strsncpy (this->filename_, sa.filename_, sa.get_size ());
-
-      this->base_set (sa.get_type (), sa.get_size ());
+      int const type = sa.get_type ();
+      this->set (sa.filename_);
+      this->set_type (type);
     }
   return 0;
 }
 
 ACE_FILE_Addr::ACE_FILE_Addr (ACE_FILE_Addr const &sa)
-  : ACE_Addr (AF_FILE, sizeof this->filename_)
+  : ACE_FILE_Addr ()
 {
   this->set (sa);
 }
@@ -77,11 +79,13 @@ ACE_FILE_Addr::ACE_FILE_Addr (ACE_FILE_Addr const &sa)
 int
 ACE_FILE_Addr::set (ACE_TCHAR const *filename)
 {
-  this->ACE_Addr::base_set (AF_FILE,
-                            static_cast<int> (ACE_OS::strlen (filename) + 1));
-  (void) ACE_OS::strsncpy (this->filename_,
-                           filename,
-                           sizeof this->filename_ / sizeof (ACE_TCHAR));
+  size_t const length = filename == nullptr ? 0 : ACE_OS::strnlen (filename, MAXPATHLEN);
+  if (length != 0)
+    {
+      std::char_traits<ACE_TCHAR>::move (this->filename_, filename, length);
+    }
+  this->filename_[length] = 0;
+  this->base_set (AF_FILE, static_cast<int> (length + 1));
   return 0;
 }
 
@@ -114,7 +118,7 @@ ACE_FILE_Addr::addr_to_string (ACE_TCHAR *s, size_t len) const
 void *
 ACE_FILE_Addr::get_addr () const
 {
-  return const_cast<void *> (static_cast<void const *> (std::addressof (this->filename_)));
+  return const_cast<ACE_TCHAR *> (this->filename_);
 }
 
 void

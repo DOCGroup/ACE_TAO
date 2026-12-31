@@ -8,49 +8,37 @@
 #include "ace/SString.h"
 #include "ace/OS_NS_stdio.h"
 
+#include <memory>
+
 #if ! defined (__ACE_INLINE__)
 #include "orbsvcs/Sched/SchedEntry.inl"
 #endif /* __ACE_INLINE__ */
 
+#include <cstdio>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-Task_Entry::Task_Entry ()
-  : rt_info_ (nullptr),
-    effective_period_(0),
-    dfs_status_ (NOT_VISITED),
-    discovered_ (-1),
-    finished_ (-1),
-    is_thread_delineator_ (false),
-    has_unresolved_remote_dependencies_ (false),
-    has_unresolved_local_dependencies_ (false),
-    calls_ (),
-    callers_ ()
-{
-}
 
 Task_Entry::~Task_Entry ()
 {
   // Zero out the task entry ACT in the corresponding rt_info
-  rt_info_->volatile_token = 0;
-
-  ACE_Unbounded_Set_Iterator <Task_Entry_Link *> iter(calls_);
-  Task_Entry_Link **link = nullptr;
+  if (rt_info_ != nullptr)
+    {
+      rt_info_->volatile_token = 0;
+    }
 
   // Iterate through the "calls" set of Task Entry Links and free each one
-
-  for (iter.first ();
-       ! iter.done ();
-       iter.advance (), link = nullptr)
-    {
-      if (iter.next (link) != 0 && link != nullptr && *link != nullptr)
-        {
-          // remove the link object pointer from the calling entry's
-          // "callers" set and destroy the link object
-          (*link)->called ().callers_.remove (*link);
-          delete (*link);
-        }
-    }
+  Task_Entry_Link **link;
+  ACE_Unbounded_Set_Iterator <Task_Entry_Link *> iter (calls_);
+  while (iter.next (link) != 0)
+  {
+    iter.advance ();
+    if (link != nullptr && *link != nullptr)
+      {
+        // Remove the link from the called entry's borrowed set, then destroy it.
+        (*link)->called ().callers_.remove (*link);
+        delete *link;
+      }
+  }
 }
 
 /// Merges dispatches according to info type and type of call, updating
@@ -208,7 +196,7 @@ Task_Entry::disjunctive_merge (Dependency_Type dt,
 
               // Record entry point in list of unresolved remote
               // dependencies
-              ACE_OS::sprintf (string_buffer,
+              std::sprintf (string_buffer,
                                "// %s\n",
                                static_cast<char const *> (this->rt_info ()->entry_point));
               unresolved_remotes +=
@@ -231,7 +219,7 @@ Task_Entry::disjunctive_merge (Dependency_Type dt,
 
               // Record entry point in list of unresolved local
               // dependencies
-              ACE_OS::sprintf (string_buffer,
+              std::sprintf (string_buffer,
                                "// %s\n",
                                static_cast<char const *> (this->rt_info ()->entry_point));
               unresolved_locals +=
@@ -305,7 +293,7 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
 
               // Record entry point in list of unresolved remote
               // dependencies
-              ACE_OS::sprintf (string_buffer,
+              std::sprintf (string_buffer,
                                "// %s\n",
                                static_cast<char const *> (this->rt_info ()->entry_point));
               unresolved_remotes +=
@@ -327,7 +315,7 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
                           static_cast<char const *> (this->rt_info ()->entry_point)));
 
               // Record entry point in list of unresolved local dependencies
-              ACE_OS::sprintf (string_buffer,
+              std::sprintf (string_buffer,
                                "// %s\n",
                                static_cast<char const *> (this->rt_info ()->entry_point));
               unresolved_locals +=
@@ -353,6 +341,31 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
   // conjunction will operate
   ACE_Ordered_MultiSet <Dispatch_Proxy_Iterator *> conj_set;
   ACE_Ordered_MultiSet_Iterator <Dispatch_Proxy_Iterator *> conj_set_iter (conj_set);
+  // The ACE set holds non-owning pointers; this guard owns and deletes them.
+  struct Proxy_Iterator_Set_Cleanup
+  {
+    explicit Proxy_Iterator_Set_Cleanup (ACE_Ordered_MultiSet<Dispatch_Proxy_Iterator *> &set) : set_ (set)
+    {
+    }
+    ~Proxy_Iterator_Set_Cleanup ()
+    {
+      ACE_Ordered_MultiSet_Iterator<Dispatch_Proxy_Iterator *> iter (set_);
+      Dispatch_Proxy_Iterator **proxy {};
+      for (iter.first (); iter.done () == 0; iter.advance ())
+        {
+          if (iter.next (proxy) != 0 && proxy != nullptr && *proxy != nullptr)
+          {
+            delete *proxy;
+          }
+        }
+    }
+    Proxy_Iterator_Set_Cleanup (Proxy_Iterator_Set_Cleanup const &) = delete;
+    Proxy_Iterator_Set_Cleanup (Proxy_Iterator_Set_Cleanup &&) = delete;
+    Proxy_Iterator_Set_Cleanup &operator= (Proxy_Iterator_Set_Cleanup const &) = delete;
+    Proxy_Iterator_Set_Cleanup &operator= (Proxy_Iterator_Set_Cleanup &&) = delete;
+
+    ACE_Ordered_MultiSet<Dispatch_Proxy_Iterator *> &set_;
+  } proxy_iterator_cleanup (conj_set);
 
   // Iterate over the dependencies, and for each of the given call
   // type, create a Dispatch_Proxy_Iterator for the caller's dispatch
@@ -378,6 +391,7 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
                                                    frame_size,
                                                    (*link)->number_of_calls ()),
                           -1);
+          std::unique_ptr<Dispatch_Proxy_Iterator> proxy_owner {proxy_ptr};
 
           // If there are no entries in the virtual set, we're done.
           if (proxy_ptr->done ())
@@ -388,13 +402,14 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
             {
               return -1;
             }
+          proxy_owner.release ();
         }
     }
 
   // loop, adding conjunctive dispatches, until one of the conjunctive
   // dispatch sources runs out of entries over the total frame
   conj_set_iter.first ();
-  int more_dispatches = (conj_set_iter.done ()) ? 0 : 1;
+  bool more_dispatches { !conj_set_iter.done () };
   while (more_dispatches)
     {
       Time arrival {};
@@ -466,6 +481,7 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
                                       OS_priority,
                                       *this),
                       -1);
+      std::unique_ptr<Dispatch_Entry> entry_owner {entry_ptr};
 
       // If even one new dispatch was inserted, result is "something
       // happened".
@@ -477,6 +493,8 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
       {
         return -1;
       }
+      // The dispatch set now owns the entry; dispatch links are non-owning.
+      entry_owner.release ();
 
       // Use iterator for efficient insertion into the dispatch set.
       ACE_Ordered_MultiSet_Iterator <Dispatch_Entry_Link> insert_iter (dispatches_);
@@ -623,6 +641,7 @@ Task_Entry::merge_frames (ACE_Unbounded_Set <Dispatch_Entry *> &dispatch_entries
                                       src_iter.OS_priority (),
                                       owner),
                       -1);
+      std::unique_ptr<Dispatch_Entry> entry_owner {entry_ptr};
 
       // if even one new dispatch was inserted, status is "something happened".
       status = 1;
@@ -633,9 +652,13 @@ Task_Entry::merge_frames (ACE_Unbounded_Set <Dispatch_Entry *> &dispatch_entries
       {
         return -1;
       }
+      // The dispatch set now owns the entry; dispatch links are non-owning.
+      entry_owner.release ();
 
-      else if (dest.insert (Dispatch_Entry_Link (*entry_ptr), dest_iter) < 0)
+      if (dest.insert (Dispatch_Entry_Link (*entry_ptr), dest_iter) < 0)
+      {
         return -1;
+      }
 
       // TBD - Clients are not assigned priority, but rather obtain it
       // from their call dependencies.  We could complain here if
@@ -700,13 +723,13 @@ Dispatch_Entry::operator < (Dispatch_Entry const &d) const
   // lowest arrival time first
   if (this->arrival_ != d.arrival_)
   {
-    return this->arrival_ < d.arrival_ ? true : false;
+    return this->arrival_ < d.arrival_;
   }
 
   // highest priority second
   if (this->priority_ != d.priority_)
   {
-    return this->priority_ > d.priority_ ? true : false;
+    return this->priority_ > d.priority_;
   }
 
   // lowest laxity (highest dynamic sub-priority) third Just use low
@@ -723,12 +746,11 @@ Dispatch_Entry::operator < (Dispatch_Entry const &d) const
 
   if (this_laxity != that_laxity)
   {
-    return (this_laxity < that_laxity) ? true : false;
+    return this_laxity < that_laxity;
   }
 
   // finally, by higher importance
-  return (task_entry ().rt_info ()->importance >
-          d.task_entry ().rt_info ()->importance) ? true : false;
+  return task_entry ().rt_info ()->importance > d.task_entry ().rt_info ()->importance;
 }
 
 Dispatch_Entry_Link::Dispatch_Entry_Link (Dispatch_Entry &d)

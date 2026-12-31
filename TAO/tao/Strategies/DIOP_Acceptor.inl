@@ -18,7 +18,7 @@ TAO_DIOP_Acceptor::endpoints ()
 {
   ACE_ASSERT (this->addrs_ != nullptr);
 
-  return this->addrs_;
+  return this->addrs_.get ();
 }
 
 ACE_INLINE ACE_INET_Addr const&

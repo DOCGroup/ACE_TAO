@@ -16,8 +16,7 @@ class Test_Array_Sequence
 public:
   Test_Array_Sequence ();
 
-  /// dtor
-  ~Test_Array_Sequence ();
+  ~Test_Array_Sequence () = default;
 
   /// run the SII test
   int run_sii_test (Param_Test_ptr objref);
@@ -53,7 +52,7 @@ protected:
 
 private:
   /// operation name
- char *opname_;
+ char const *opname_;
 
   /// in parameter
   Param_Test::ArraySeq in_;

@@ -10,6 +10,7 @@
 
 #include "ace/Profile_Timer.h"
 #include "ace/CORBA_macros.h"
+#include <vector>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -25,11 +26,12 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 class Results
 {
 public:
+  Results () = default;
+  ~Results () = default;
+  Results (Results const &) = delete;
+  Results (Results &&) = delete;
   Results &operator= (Results const &) = delete;
   Results &operator= (Results &&) = delete;
-  /// ctor
-  Results () = default;
-  ~Results ();
 
   /// prints the time stats
   void print_stats ();
@@ -69,7 +71,7 @@ private:
   ACE_Profile_Timer timer_;
 
   /// holds the elapsed time for each iteration
-  ACE_Profile_Timer::ACE_Elapsed_Time *elapsed_time_ {};
+  std::vector<ACE_Profile_Timer::ACE_Elapsed_Time> elapsed_time_;
 };
 
 #endif /* RESULTS_H */

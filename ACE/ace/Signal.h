@@ -21,6 +21,8 @@
 
 #include "ace/OS_NS_signal.h"
 
+#include <memory>
+
 /// Type of the extended signal handler.
 using ACE_Sig_Handler_Ex = void (*) (int, siginfo_t *siginfo, ucontext_t *ucontext);
 
@@ -40,11 +42,11 @@ class ACE_Export ACE_Sig_Set
 public:
   /// Initialize sigset_ with @a sigset.  If @a sigset == 0 then fill
   /// the set.
-  ACE_Sig_Set (sigset_t *sigset);
+  explicit ACE_Sig_Set (sigset_t *sigset);
 
   /// Initialize sigset_ with @a sigset.  If @a sigset == 0 then fill
   /// the set.
-  ACE_Sig_Set (ACE_Sig_Set *sigset);
+  explicit ACE_Sig_Set (ACE_Sig_Set *sigset);
 
   /// If @a fill == false then initialize the sigset_ to be empty, else
   /// full.

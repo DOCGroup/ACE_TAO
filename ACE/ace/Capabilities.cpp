@@ -1,5 +1,4 @@
 #include "ace/Capabilities.h"
-#include <memory>
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_string.h"
@@ -10,7 +9,7 @@
 
 #include "ace/OS_NS_stdio.h"
 
-#define ACE_ESC ((ACE_TCHAR)0x1b)
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -34,7 +33,7 @@ ACE_Capabilities::parse (ACE_TCHAR const *buf, ACE_TString &cap)
           ++buf;
           if (*buf == ACE_TEXT ('E') || *buf == ACE_TEXT ('e'))
             {
-              cap += ACE_ESC;
+              cap += ACE_TEXT ('\033');
               ++buf;
               continue;
             }
@@ -108,8 +107,7 @@ ACE_Capabilities::resetcaps ()
       delete entry->int_id_;
     }
 
-  this->caps_.close ();
-  this->caps_.open ();
+  this->caps_.unbind_all ();
 }
 
 int
@@ -124,7 +122,10 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
       ACE_CapEntry *ce;
 
       // Skip blanks
-      while (*buf && ACE_OS::ace_isspace(*buf)) buf++;
+      while (*buf && ACE_OS::ace_isspace(*buf))
+        {
+          ++buf;
+        }
       // If we get end of line return
 
       if (*buf == ACE_TEXT ('\0'))
@@ -160,11 +161,6 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
           ACE_NEW_RETURN (ce,
                           ACE_StringCapEntry (s),
                           -1);
-          if (this->caps_.bind (name, ce) == -1)
-            {
-              delete ce;
-              return -1;
-            }
           break;
         case ACE_TEXT ('#'):
           // Integer property
@@ -172,25 +168,26 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
           ACE_NEW_RETURN (ce,
                           ACE_IntCapEntry (n),
                           -1);
-          if (this->caps_.bind (name, ce) == -1)
-            {
-              delete ce;
-              return -1;
-            }
           break;
         case ACE_TEXT (','):
           // Boolean
           ACE_NEW_RETURN (ce,
                           ACE_BoolCapEntry (1),
                           -1);
-          if (this->caps_.bind (name, ce) == -1)
-            {
-              delete ce;
-              return -1;
-            }
           break;
         default:
           return 0;
+        }
+
+      std::unique_ptr<ACE_CapEntry> entry (ce);
+      int const bind_result = this->caps_.bind (name, entry.get ());
+      if (bind_result == -1)
+        {
+          return -1;
+        }
+      if (bind_result == 0)
+        {
+          entry.release ();
         }
 
       if (*buf++ != ACE_TEXT (','))
@@ -340,10 +337,10 @@ is_line (ACE_TCHAR const *line)
 int
 ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
 {
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const capabilities_file (
-    ACE_OS::fopen (fname, ACE_TEXT ("r")), &ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const fp {
+    ACE_OS::fopen (fname, ACE_TEXT ("r")), ACE_OS::fclose};
 
-  if (!capabilities_file)
+  if (fp == nullptr)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
                             ACE_TEXT ("Can't open %s file\n"),
@@ -354,7 +351,7 @@ ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
   bool done {};
   ACE_TString line;
 
-  while (0 == (done = (this->getline (capabilities_file.get (), line) == -1))
+  while (!(done = (this->getline (fp.get (), line) == -1))
          && is_empty (line.c_str ()))
     {
       continue;
@@ -365,15 +362,17 @@ ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
       ACE_TString newline;
       ACE_TString description;
 
-      while (0 == (done = (this->getline (capabilities_file.get (), newline) == -1)))
-        if (is_line (newline.c_str ()))
-          {
-            description += newline;
-          }
-        else
-          {
-            break;
-          }
+      while (!(done = (this->getline (fp.get (), newline) == -1)))
+        {
+          if (is_line (newline.c_str ()))
+            {
+              description += newline;
+            }
+          else
+            {
+              break;
+            }
+        }
 
       if (this->is_entry (name, line.c_str()))
         {
@@ -383,7 +382,7 @@ ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
       line = newline;
       while (!done && is_empty (line.c_str ()))
         {
-          done = this->getline (capabilities_file.get (), line) == -1;
+          done = this->getline (fp.get (), line) == -1;
         }
     }
 

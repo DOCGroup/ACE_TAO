@@ -63,8 +63,12 @@ CORBA::string_free (char *str)
 {
 #ifndef TAO_NO_SHARED_NULL_CORBA_STRING
   if (null_char != str)
-#endif /* TAO_NO_SHARED_NULL_CORBA_STRING */
+    {
+      delete [] str;
+    }
+#else
   delete [] str;
+#endif /* TAO_NO_SHARED_NULL_CORBA_STRING */
 }
 
 CORBA::WChar*
@@ -109,8 +113,12 @@ CORBA::wstring_free (CORBA::WChar *const str)
 {
 #ifndef TAO_NO_SHARED_NULL_CORBA_STRING
   if (null_wchar != str)
-#endif /* TAO_NO_SHARED_NULL_CORBA_STRING */
+    {
+      delete [] str;
+    }
+#else
   delete [] str;
+#endif /* TAO_NO_SHARED_NULL_CORBA_STRING */
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

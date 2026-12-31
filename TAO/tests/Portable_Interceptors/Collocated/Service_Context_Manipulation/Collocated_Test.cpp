@@ -11,16 +11,14 @@
 
 struct Options
 {
-  ACE_TCHAR const *output {ACE_TEXT ("test.ior")};
-  ACE_TCHAR const *input {ACE_TEXT ("file://test.ior")};
+  ACE_TString output { ACE_TEXT ("test.ior") };
+  ACE_TString input { ACE_TEXT ("file://test.ior") };
 };
-ACE_CString server_orb;
-ACE_CString client_orb;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:o:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
@@ -44,19 +42,20 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
+  Options options;
   if (parse_args (argc, argv, options) == -1)
   {
     return -1;
   }
 
-  server_orb.set ("server_orb");
-  client_orb.set ("client_orb");
+  char const server_orb[] = "server_orb";
+  char const client_orb[] = "client_orb";
 
   try
     {
       PortableInterceptor::ORBInitializer_ptr temp_initializer {};
 
+      // The ORB initializer var assumes ownership of the ACE_NEW allocation.
       ACE_NEW_RETURN (temp_initializer,
                       Collocated_ORBInitializer,
                       -1);  // No exceptions yet!
@@ -64,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableInterceptor::register_orb_initializer (initializer.in ());
 
-      CORBA::ORB_var const sorb = CORBA::ORB_init (argc, argv, server_orb.c_str ());
+      CORBA::ORB_var const sorb = CORBA::ORB_init (argc, argv, server_orb);
 
       ACE_Manual_Event me;
 
@@ -83,7 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Wait for the server thread to do some processing
       me.wait ();
 
-      CORBA::ORB_var const corb = CORBA::ORB_init (argc, argv, client_orb.c_str ());
+      CORBA::ORB_var const corb = CORBA::ORB_init (argc, argv, client_orb);
 
       Client_Task client_task (options.input,
                                corb.in (),

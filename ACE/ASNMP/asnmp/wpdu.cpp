@@ -9,9 +9,8 @@
 
 #include "asnmp/wpdu.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_stdio.h"
+#include <cstring>
 #include <memory>
 
 #define DEFINE_TRAP_CONSTANTS_
@@ -26,25 +25,14 @@
 #define V1_EGP_NEIGHBOR_LOSS 5
 #define V1_ENT_SPECIFIC 6
 
-inline
-void reset_iov(iovec& iov)
+wpdu::wpdu (Pdu const &pdu, UdpTarget const &target)
+  : valid_flag_(SNMP_CLASS_INVALID)
 {
-  iov.iov_base = 0;
-  iov.iov_len = 0;
-}
-
-wpdu::wpdu(Pdu const& pdu, UdpTarget const& target):
-   valid_flag_(SNMP_CLASS_INVALID ), comm_len(MAX_COMM_STR_LEN)
-{
-   reset_iov(iovec_);
    version_ = target.get_version();
    int status;
    OctetStr comm_str;
 
-   community_name[0] = 0;
-
-   snmp_pdu *raw_pdu;   // create a raw pdu
-   raw_pdu = cmu_snmp::pdu_create(static_cast<int> (pdu.get_type()));
+   snmp_pdu *raw_pdu = cmu_snmp::pdu_create (static_cast<int> (pdu.get_type()));
    if (!raw_pdu) {
      valid_flag_ = SNMP_CLASS_RESOURCE_UNAVAIL;
      return;
@@ -87,7 +75,10 @@ wpdu::wpdu(Pdu const& pdu, UdpTarget const& target):
 
    // TODO: determine how big raw_pdu serializes out to
    iovec_.iov_len = target.get_max_pdu_size();
-   ACE_NEW(iovec_.iov_base, char [iovec_.iov_len]);
+   char *buffer {};
+   ACE_NEW (buffer, char [iovec_.iov_len]);
+   buffer_.reset (buffer);
+   iovec_.iov_base = buffer_.get ();
 
    // create raw byte stream
    // The intermediate integer is to avoid type-punned pointer
@@ -194,33 +185,30 @@ int wpdu::set_trap_info (snmp_pdu *raw_pdu, Pdu const &pdu) const
     GenAddress const addr(localHostName);
     OctetStr octet;
     addr.to_octet(octet);
-    std::memcpy(&(raw_pdu->agent_addr.sin_addr), octet.data(), octet.length());
+    std::memcpy (&raw_pdu->agent_addr.sin_addr, octet.data (), octet.length ());
   }
 
   return 0;
 }
 
-wpdu::wpdu(iovec const& iov): valid_flag_(0),comm_len(MAX_COMM_STR_LEN)
+wpdu::wpdu (iovec const &iov)
 {
-  community_name[0] = 0;
-   reset_iov(iovec_);
-   version_ = version1;         // TODO: figure where this should come from
-   ACE_NEW(iovec_.iov_base, char[iov.iov_len]);
-   if (!iovec_.iov_base) {
+   char *buffer {};
+   ACE_NEW (buffer, char[iov.iov_len]);
+   if (!buffer) {
      valid_flag_ = SNMP_CLASS_RESOURCE_UNAVAIL;
      return;
    }
 
+   buffer_.reset (buffer);
+   iovec_.iov_base = buffer_.get ();
    copy_iovec(iovec_, iov);
    valid_flag_ = SNMP_CLASS_SUCCESS;
 }
 
-wpdu::wpdu(): valid_flag_(0), comm_len(MAX_COMM_STR_LEN)
-{
-  community_name[0] = 0;
-   reset_iov(iovec_);
-   version_ = version1;         // TODO: figure where this should come from
-}
+wpdu::wpdu() = default;
+
+wpdu::~wpdu() = default;
 
 int wpdu::valid () const
 {
@@ -374,12 +362,6 @@ void wpdu::free_smival_descriptor (SmiVALUE *smival)
     break;
   }
   smival->syntax = sNMP_SYNTAX_NULL;
-}
-
-
-wpdu::~wpdu()
-{
-  delete [] (char*) iovec_.iov_base;
 }
 
 iovec const &wpdu::get_buffer () const

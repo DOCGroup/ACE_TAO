@@ -1,5 +1,5 @@
-#include "ace/OS_NS_unistd.h"
 #include <cstring>
+#include "ace/OS_NS_unistd.h"
 #include "Notify_Sequence_Push_Consumer.h"
 #include "Notify_Test_Client.h"
 #include "orbsvcs/TimeBaseC.h"
@@ -14,13 +14,13 @@
 // PriorityOrder, then we want to have exactly BATCH_SIZE events
 // with the highest priority so that we know we received the right ones.
 // We also need to be sure to send a multiple of the batch size.
-static CORBA::Long const BATCH_SIZE = 4;
+constexpr CORBA::Long BATCH_SIZE { 4 };
 
-static TimeBase::TimeT const PACING = 20 * 1000 * 10000;
+constexpr TimeBase::TimeT PACING { 20 * 1000 * 10000 };
 
 // This needs to be big enough to ensure that the supplier has sent
 // all the events.
-static int const FIRST_SLEEP_SECS = 1;
+constexpr int FIRST_SLEEP_SECS { 1 };
 
 Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
                                             char const* name,
@@ -29,10 +29,8 @@ Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
                                             int sent)
  : name_ (name)
  , discard_policy_ (policy)
- , count_ (0)
  , client_ (client)
  , sent_(sent)
- , first_(0)
 {
   this->client_.consumer_start (this);
 }
@@ -111,16 +109,16 @@ Notify_Sequence_Push_Consumer::push_structured_events (
 
   // Validate the batch is ordered
   for (CORBA::Long i = 1; i < BATCH_SIZE; ++i)
-  {
-    CORBA::Long id {};
-    events[i].header.variable_header[0].value >>= id;
-    if (id != id1 + i)
     {
-      ACE_ERROR ((LM_ERROR, "Error: Invalid batch. Expected %d, Was %d\n", id1 + i, id));
-      this->client_.consumer_done (this);
-      return;
+      CORBA::Long id {};
+      events[i].header.variable_header[0].value >>= id;
+      if (id != id1 + i)
+        {
+          ACE_ERROR ((LM_ERROR, "Error: Invalid batch. Expected %d, Was %d\n", id1 + i, id));
+          this->client_.consumer_done (this);
+          return;
+        }
     }
-  }
 
   CORBA::Long expected {};
 

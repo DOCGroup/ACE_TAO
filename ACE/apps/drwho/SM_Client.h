@@ -9,6 +9,7 @@
 #include "PM_Client.h"
 #include "CM_Client.h"
 #include "Select_Manager.h"
+#include <memory>
 
 class SM_Client : public Select_Manager, public CM_Client
 {
@@ -25,7 +26,7 @@ public:
   virtual void process ();
 
 private:
-  PM_Client *pm_client;
+  std::unique_ptr<PM_Client> pm_client_;
 };
 
 #endif /* _SM_CLIENT_H */

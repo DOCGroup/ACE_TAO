@@ -9,18 +9,17 @@
 class HA_Device_Repository
 {
 public:
-  HA_Device_Repository() : owner_(0)
-  { }
+  HA_Device_Repository () = default;
   HA_Device_Repository (HA_Device_Repository const &) = delete;
   HA_Device_Repository (HA_Device_Repository &&) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
 
   bool is_free () const
-    { return (this->owner_ == 0); }
+    { return this->owner_ == nullptr; }
 
-  bool is_owner (ACE_Task_Base* tb) const
-    { return (this->owner_ == tb); }
+  bool is_owner (ACE_Task_Base const *tb) const
+    { return this->owner_ == tb; }
 
   ACE_Task_Base *get_owner () const
     { return this->owner_; }
@@ -31,6 +30,7 @@ public:
   int update_device (int device_id);
 
 private:
+  // Track which thread currently owns the repository lock.
   ACE_Task_Base *owner_ {};
 };
 // Listing 1

@@ -708,14 +708,8 @@ ACE_AIOCB_Notify_Pipe_Manager::handle_read_stream
 
 // Public constructor for common use.
 ACE_POSIX_AIOCB_Proactor::ACE_POSIX_AIOCB_Proactor (size_t max_aio_operations)
-  : aiocb_notify_pipe_manager_ (nullptr),
-    aiocb_list_ (nullptr),
-    result_list_ (nullptr),
-    aiocb_list_max_size_ (max_aio_operations),
-    aiocb_list_cur_size_ (0),
-    notify_pipe_read_handle_ (ACE_INVALID_HANDLE),
-    num_deferred_aiocb_ (0),
-    num_started_aio_ (0)
+  : aiocb_list_max_size_ (max_aio_operations),
+    notify_pipe_read_handle_ (ACE_INVALID_HANDLE)
 {
   // Check for correct value for max_aio_operations
   check_max_aio_num ();
@@ -732,14 +726,8 @@ ACE_POSIX_AIOCB_Proactor::ACE_POSIX_AIOCB_Proactor (size_t max_aio_operations)
 // Special protected constructor for ACE_SUN_Proactor
 ACE_POSIX_AIOCB_Proactor::ACE_POSIX_AIOCB_Proactor (size_t max_aio_operations,
                                                     ACE_POSIX_Proactor::Proactor_Type)
-  : aiocb_notify_pipe_manager_ (nullptr),
-    aiocb_list_ (nullptr),
-    result_list_ (nullptr),
-    aiocb_list_max_size_ (max_aio_operations),
-    aiocb_list_cur_size_ (0),
-    notify_pipe_read_handle_ (ACE_INVALID_HANDLE),
-    num_deferred_aiocb_ (0),
-    num_started_aio_ (0)
+  : aiocb_list_max_size_ (max_aio_operations),
+    notify_pipe_read_handle_ (ACE_INVALID_HANDLE)
 {
   //check for correct value for max_aio_operations
   this->check_max_aio_num ();
@@ -992,7 +980,7 @@ ACE_POSIX_AIOCB_Proactor::notify_completion(int  sig_num)
 int
 ACE_POSIX_AIOCB_Proactor::post_completion (ACE_POSIX_Asynch_Result *result)
 {
-  ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, -1));
 
   int const ret_val = this->putq_result (result);
 
@@ -1027,7 +1015,7 @@ ACE_POSIX_AIOCB_Proactor::putq_result (ACE_POSIX_Asynch_Result *result)
 
 ACE_POSIX_Asynch_Result * ACE_POSIX_AIOCB_Proactor::getq_result ()
 {
-  ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, nullptr));
 
   ACE_POSIX_Asynch_Result* result {};
 
@@ -1183,7 +1171,7 @@ ACE_POSIX_AIOCB_Proactor::find_completed_aio (int &error_status,
   // parameter index defines initial slot to scan
   // parameter count tells us how many slots should we scan
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->mutex_, nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->mutex_, nullptr));
 
   ACE_POSIX_Asynch_Result *asynch_result {};
 
@@ -1192,7 +1180,7 @@ ACE_POSIX_AIOCB_Proactor::find_completed_aio (int &error_status,
       return nullptr;
     }
 
-  for (; count > 0; index++ , count--)
+  for (; count > 0; ++index, --count)
     {
       if (index >= aiocb_list_max_size_) // like a wheel
         {
@@ -1222,9 +1210,9 @@ ACE_POSIX_AIOCB_Proactor::find_completed_aio (int &error_status,
   result_list_[index] = nullptr;
   --aiocb_list_cur_size_;
 
-  num_started_aio_--;  // decrement count active aios
-  index++;             // for next iteration
-  count--;             // for next iteration
+  --num_started_aio_;  // decrement count active aios
+  ++index;              // for next iteration
+  --count;              // for next iteration
 
   this->start_deferred_aio ();
   //make attempt to start deferred AIO
@@ -1239,7 +1227,7 @@ ACE_POSIX_AIOCB_Proactor::start_aio (ACE_POSIX_Asynch_Result *result,
 {
   ACE_TRACE ("ACE_POSIX_AIOCB_Proactor::start_aio");
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->mutex_, -1));
 
   int ret_val = (aiocb_list_cur_size_ >= aiocb_list_max_size_) ? -1 : 0;
 
@@ -1295,7 +1283,7 @@ ACE_POSIX_AIOCB_Proactor::start_aio (ACE_POSIX_Asynch_Result *result,
       return 0;
 
     case 1:     // OS AIO queue overflow
-      num_deferred_aiocb_ ++;
+      ++num_deferred_aiocb_;
       return 0;
 
     default:    // Invalid request, there is no point
@@ -1454,7 +1442,7 @@ ACE_POSIX_AIOCB_Proactor::start_deferred_aio ()
     {
     case 0 :    //started OK , decrement count of deferred AIOs
       aiocb_list_[i] = result;
-      num_deferred_aiocb_ --;
+      --num_deferred_aiocb_;
       return 0;
 
     case 1 :
@@ -1500,7 +1488,7 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
   int    num_cancelled {};
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->mutex_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->mutex_, -1));
 
     size_t ai {};
 
@@ -1539,7 +1527,9 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
             int const rc_cancel = this->cancel_aiocb (asynch_result);
 
             if (rc_cancel == 0)    //notification in the future
-              num_cancelled++;     //it is OS responsiblity
+              {
+                ++num_cancelled;     //it is OS responsiblity
+              }
           }
       }
   } // release mutex_
@@ -1610,7 +1600,7 @@ ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (size_t max_aio_operations)
   return;
 }
 
-ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (sigset_t const signal_set,
+ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (sigset_t signal_set,
                                                 size_t max_aio_operations)
   :  ACE_POSIX_AIOCB_Proactor (max_aio_operations,
                                ACE_POSIX_Proactor::PROACTOR_SIG)
@@ -1619,7 +1609,7 @@ ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (sigset_t const signal_set,
   // up the process signal actions.
 
   // Empty the signal set first.
-  if (sigemptyset (&this->RT_completion_signals_) == -1)
+  if (ACE_OS::sigemptyset (&this->RT_completion_signals_) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
                      ACE_TEXT("Error:(%P | %t):%p\n"),
@@ -1632,8 +1622,7 @@ ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (sigset_t const signal_set,
   int member {};
   for (int si = ACE_SIGRTMIN; si <= ACE_SIGRTMAX; ++si)
     {
-      member = sigismember (&signal_set,
-                            si);
+      member = ACE_OS::sigismember (&signal_set, si);
       if (member == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
@@ -1643,7 +1632,7 @@ ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (sigset_t const signal_set,
         }
       else if (member == 1)
         {
-          sigaddset (&this->RT_completion_signals_, si);
+          ACE_OS::sigaddset (&this->RT_completion_signals_, si);
           this->setup_signal_handler (si);
         }
     }
@@ -1742,8 +1731,7 @@ ACE_POSIX_SIG_Proactor::create_asynch_timer
            (is_member == 0) && (si >= ACE_SIGRTMIN);
            --si)
         {
-          is_member = sigismember (&this->RT_completion_signals_,
-                                   si);
+          is_member = ACE_OS::sigismember (&this->RT_completion_signals_, si);
           if (is_member == -1)
             {
               ACELIB_ERROR_RETURN ((LM_ERROR,
@@ -1807,7 +1795,7 @@ ACE_POSIX_SIG_Proactor::setup_signal_handler (int signal_number) const
   // At least all SunOS have such behavior
 #if 0
   struct sigaction reaction;
-  sigemptyset (&reaction.sa_mask);   // Nothing else to mask.
+  ACE_OS::sigemptyset (&reaction.sa_mask);   // Nothing else to mask.
   reaction.sa_flags = SA_SIGINFO;    // Realtime flag.
   reaction.sa_sigaction = ACE_SIGNAL_C_FUNC (sig_handler); // (SIG_DFL);
   int sigaction_return = ACE_OS::sigaction (signal_number, &reaction, 0);

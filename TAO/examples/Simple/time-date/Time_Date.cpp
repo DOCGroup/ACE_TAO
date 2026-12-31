@@ -14,6 +14,7 @@
 #include "ace/Reactor.h"
 #include "ace/Get_Opt.h"
 #include "ace/Dynamic_Service.h"
+#include <memory>
 
 ACE_Reactor *
 My_Resource_Factory::get_reactor ()
@@ -122,13 +123,6 @@ DLL_ORB::fini ()
   // return 0;
 }
 
-Time_Date_Servant::Time_Date_Servant ()
-  : servant_ (0)
-  , ior_output_file_ (0)
-  , orb_ ("")
-{
-}
-
 int
 Time_Date_Servant::parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -212,9 +206,10 @@ Time_Date_Servant::init (int argc, ACE_TCHAR *argv[])
       CORBA::String_var str =
         orb->orb_->object_to_string (obj.in ());
 
-      if (this->ior_output_file_)
+      if (this->ior_output_file_ != nullptr)
         {
-          FILE *output_file = ACE_OS::fopen (this->ior_output_file_, "w");
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file {
+            ACE_OS::fopen (this->ior_output_file_, "w"), ACE_OS::fclose};
           if (output_file == nullptr)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
@@ -223,10 +218,7 @@ Time_Date_Servant::init (int argc, ACE_TCHAR *argv[])
                                  ACE_TEXT ("fopen")),
                                 -1);
             }
-          ACE_OS::fprintf (output_file,
-                           "%s",
-                           str.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", str.in ());
         }
     }
   catch (CORBA::Exception const &ex)

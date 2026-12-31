@@ -1,4 +1,5 @@
 #include "Test_impl.h"
+#include <cstddef>
 #include <cstring>
 
 Test_impl::Test_impl (CORBA::ORB_ptr orb)
@@ -6,22 +7,18 @@ Test_impl::Test_impl (CORBA::ORB_ptr orb)
 {
 }
 
-// Rotate characters in string, last character becomes the first and
-// all others are shifted to the right.
-void rotate_string(char *s)
+/// Rotate characters in the string, moving the last character to the front.
+static void rotate_string (char *s)
 {
-   unsigned char c;
-   size_t l;
+  size_t const l = std::strlen (s);
 
-   l = std::strlen(s);
-   if (l > 1)
-   {
-      c = s[l-1];
-      ACE_OS::memmove(&s[1], &s[0], l-1);
-      s[0] = c;
-   }
+  if (l > 1)
+    {
+      char const last_char = s[l - 1];
+      std::memmove (s + 1, s, l - 1);
+      s[0] = last_char;
+    }
 }
-
 
 VBlong *
 Test_impl::basic_op1 (VBlong * p1, VBlong *& p2, VBlong_out p3)
@@ -96,16 +93,11 @@ Test_impl::string_op2 (char const *p1, char *& p2, CORBA::String_out p3)
 {
   rotate_string (p2);
 
-  p3 = CORBA::string_alloc (ACE_OS::strlen(p2));
-  ACE_OS::strcpy (p3, p2);
+  p3 = CORBA::string_dup (p2);
 
-  rotate_string ((char *) p1);
-
-  char *return_string;
-  return_string = CORBA::string_alloc (ACE_OS::strlen(p1));
-  ACE_OS::strcpy (return_string, p1);
-
-  return return_string;
+  CORBA::String_var rotated_p1 (CORBA::string_dup (p1));
+  rotate_string (rotated_p1.inout ());
+  return CORBA::string_dup (rotated_p1.in ());
 }
 
 ::VBseqlong *
@@ -116,13 +108,12 @@ Test_impl::seq_op1 (::VBseqlong * p1,
   ACE_NEW_RETURN (p3,
                   VBseqlong(*p2),
                   nullptr);
-  CORBA::ULong i;
-  for (i=0; i<p3->_value().length(); i++)
+  for (CORBA::ULong i {}; i < p3->_value ().length (); ++i)
     {
       (*p3)[i] *= 5;
     }
 
-  for (i=0; i<p2->_value().length(); i++)
+  for (CORBA::ULong i {}; i < p2->_value ().length (); ++i)
     {
       (*p2)[i] *= 3;
     }
@@ -140,13 +131,12 @@ Test_impl::seq_op2 (::TDseqlong const &p1, ::TDseqlong & p2, ::TDseqlong_out p3)
 {
   ACE_NEW (p3,
            TDseqlong(p1));
-  CORBA::ULong i;
-  for (i=0; i<p3->length(); i++)
+  for (CORBA::ULong i {}; i < p3->length (); ++i)
     {
       (*p3)[i] *= 5;
     }
 
-  for (i=0; i<p2.length(); i++)
+  for (CORBA::ULong i {}; i < p2.length (); ++i)
     {
       p2[i] *= 3;
     }
@@ -195,7 +185,7 @@ Test_impl::struct_op3 (::VBvariable_struct1 * p1,
 {
   // transform p2 values
   p2->l (p2->l() * 3);
-  rotate_string ((CORBA::Char *)p2->str());
+  rotate_string (p2->_value ().str.inout ());
 
   ACE_NEW_RETURN (p3,
                   VBvariable_struct1 (p2->_value()),
@@ -218,7 +208,7 @@ Test_impl::struct_op4 (::Variable_Struct1 const &p1, ::Variable_Struct1 & p2, ::
   p3->str = p1.str;
 
   p2.l *=  3;
-  rotate_string ((CORBA::Char *)p2.str.in());
+  rotate_string (p2.str.inout ());
 }
 
 ::VBlongarray *
@@ -226,9 +216,9 @@ Test_impl::array_op1 (::VBlongarray * p1,
                       ::VBlongarray *& p2,
                       ::VBlongarray_out p3)
 {
-  long array_len = sizeof(LongArray) / sizeof(CORBA::Long);
+  size_t const array_len = sizeof (LongArray) / sizeof (CORBA::Long);
 
-  for (long i {}; i<array_len; i++)
+  for (size_t i {}; i < array_len; ++i)
     {
       (*p2)[i] *= 3;
     }
@@ -250,15 +240,14 @@ Test_impl::array_op2 (::LongArray const p1,
                       ::LongArray p2,
                       ::LongArray_out p3)
 {
-  long array_len = sizeof(LongArray) / sizeof(CORBA::Long);
+  size_t const array_len = sizeof (LongArray) / sizeof (CORBA::Long);
 
-  long i;
-  for (i=0; i<array_len; i++)
+  for (size_t i {}; i < array_len; ++i)
     {
       p2[i] *= 3;
     }
 
-  for (i=0; i<array_len; i++)
+  for (size_t i {}; i < array_len; ++i)
     {
       p3[i] = p1[i];
     }
@@ -269,12 +258,11 @@ Test_impl::array_op3 (::VBstringarray * p1,
                       ::VBstringarray *& p2,
                       ::VBstringarray_out p3)
 {
-  long array_len = sizeof( ::StringArray  ) / sizeof( StringArray_slice);
+  size_t const array_len = sizeof (::StringArray) / sizeof (StringArray_slice);
 
-  char * p;
-  for (long i {}; i<array_len; i++)
+  for (size_t i {}; i < array_len; ++i)
     {
-      p = (CORBA::Char *)((*p2)[i]).in();
+      char * const p = (*p2)[i].inout ();
       rotate_string (p);
     }
 
@@ -295,19 +283,17 @@ Test_impl::array_op4 (::StringArray const p1,
                       ::StringArray p2,
                       ::StringArray_out p3)
 {
-  long array_len = sizeof(::StringArray) / sizeof( StringArray_slice);
+  size_t const array_len = sizeof (::StringArray) / sizeof (StringArray_slice);
 
-  char * p;
-  long i;
-  for (i=0; i<array_len; i++)
+  for (size_t i {}; i < array_len; ++i)
     {
-      p = (CORBA::Char *)(p2[i]).in();
+      char * const p = p2[i].inout ();
       rotate_string (p);
     }
 
   StringArray_slice * const sa = StringArray_alloc ();
 
-  for (i=0; i<array_len; i++)
+  for (size_t i {}; i < array_len; ++i)
     {
       sa[i] = p1[i];
     }

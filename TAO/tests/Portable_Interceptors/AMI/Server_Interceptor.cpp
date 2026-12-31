@@ -4,10 +4,9 @@
  */
 
 #include "Server_Interceptor.h"
-#include <cstring>
 #include "Shared_Interceptor.h"
 #include "tao/OctetSeqC.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 char *
 Echo_Server_Request_Interceptor::name ()

@@ -2,11 +2,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class TYPE>
 ACE_INLINE
-ACE_Cleanup_Adapter<TYPE>::ACE_Cleanup_Adapter ()
-  // Note: don't explicitly initialize "object_", because TYPE may not
-  // have a default constructor.  Let the compiler figure it out . . .
-{
-}
+ACE_Cleanup_Adapter<TYPE>::ACE_Cleanup_Adapter () = default;
 
 template <class TYPE>
 ACE_INLINE

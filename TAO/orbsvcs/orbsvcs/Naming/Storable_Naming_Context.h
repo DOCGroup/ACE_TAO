@@ -6,12 +6,12 @@
 #ifndef TAO_STORABLE_NAMING_CONTEXT_H
 #define TAO_STORABLE_NAMING_CONTEXT_H
 #include /**/ "ace/pre.h"
-#include <string>
 
 #include "orbsvcs/Naming/Hash_Naming_Context.h"
 #include "tao/Storable_File_Guard.h"
 #include "ace/Hash_Map_Manager.h"
 #include <memory>
+#include <string>
 
 #include "orbsvcs/Naming/Storable.h"
 

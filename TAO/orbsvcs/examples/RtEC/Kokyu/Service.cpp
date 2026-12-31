@@ -13,17 +13,10 @@
 
 #include "ace/Get_Opt.h"
 #include "ace/Sched_Params.h"
-#include <memory>
-#include "ace/SString.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/Thread.h"
 
-
-namespace
-{
-  int config_run = 0;
-  ACE_CString sched_type ="rms";
-}
+#include <string>
 
 inline RtecScheduler::Period_t time_val_to_period (ACE_Time_Value const &tv)
 {
@@ -31,7 +24,7 @@ inline RtecScheduler::Period_t time_val_to_period (ACE_Time_Value const &tv)
   return static_cast<RtecScheduler::Period_t> (tv.sec () * 1000000 + tv.usec ()) * 10;
 }
 
-int parse_args (int argc, ACE_TCHAR *argv[]);
+int parse_args (int argc, ACE_TCHAR *argv[], std::string &sched_type);
 
 using RECONFIG_RMS_SCHED_TYPE = TAO_Reconfig_Scheduler<TAO_RMS_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX>;
 
@@ -40,8 +33,6 @@ using RECONFIG_MUF_SCHED_TYPE = TAO_Reconfig_Scheduler<TAO_MUF_FAIR_Reconfig_Sch
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_UNUSED_ARG (config_run);
-
   //TAO_EC_Default_Factory::init_svcs ();
 
   TAO_EC_Kokyu_Factory::init_svcs ();
@@ -52,10 +43,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) == -1)
+      std::string sched_type {"rms"};
+      if (parse_args (argc, argv, sched_type) == -1)
         {
           ACE_ERROR ((LM_ERROR,
-                      "Usage: Service [-o IOR_file_name]\n"));
+                      ACE_TEXT ("Usage: Service [-s rms|muf]\n")));
           return 1;
         }
 
@@ -111,7 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //so no need to specify a period here. Specifying
       //criticality is crucial since it propagates from
       //consumer to supplier.
-      ACE_Time_Value tv (0,0);
+      ACE_Time_Value tv {};
       TimeBase::TimeT tmp {};
       ORBSVCS_Time::Time_Value_to_TimeT (tmp, tv);
       scheduler->set (consumer1_rt_info,
@@ -120,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       time_val_to_period (tv),
                       RtecScheduler::VERY_LOW_IMPORTANCE,
                       tmp,
-                      0,
+                      {},
                       RtecScheduler::OPERATION);
 
       scheduler->set (consumer2_rt_info,
@@ -129,7 +121,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       time_val_to_period (tv),
                       RtecScheduler::VERY_HIGH_IMPORTANCE,
                       tmp,
-                      0,
+                      {},
                       RtecScheduler::OPERATION);
 
       ACE_ConsumerQOS_Factory consumer_qos1, consumer_qos2;
@@ -190,7 +182,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       RtecScheduler::handle_t supplier2_rt_info =
         scheduler->create ("supplier2");
 
-      RtecEventComm::EventSourceID supplier_id1 = 1, supplier_id2 = 2;
+      RtecEventComm::EventSourceID const supplier_id1 {1}, supplier_id2 {2};
       ACE_SupplierQOS_Factory supplier_qos1, supplier_qos2;
       supplier_qos1.insert (supplier_id1,
                            ACE_ES_EVENT_UNDEFINED,
@@ -240,7 +232,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         scheduler->create ("supplier1_timeout_consumer");
 
       //Period = 1sec
-      tv.set (1,0);
+      tv.set (1, {});
       ORBSVCS_Time::Time_Value_to_TimeT (tmp, tv);
 
       scheduler->set (supplier1_timeout_consumer_rt_info,
@@ -249,14 +241,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       time_val_to_period (tv),
                       RtecScheduler::VERY_LOW_IMPORTANCE,
                       tmp,
-                      0,
+                      {},
                       RtecScheduler::OPERATION);
 
       RtecScheduler::handle_t supplier2_timeout_consumer_rt_info =
         scheduler->create ("supplier2_timeout_consumer");
 
       //Period = 3sec
-      tv.set (3, 0);
+      tv.set (3, {});
       ORBSVCS_Time::Time_Value_to_TimeT (tmp, tv);
 
       scheduler->set (supplier2_timeout_consumer_rt_info,
@@ -265,7 +257,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       time_val_to_period (tv),
                       RtecScheduler::VERY_HIGH_IMPORTANCE,
                       tmp,
-                      0,
+                      {},
                       RtecScheduler::OPERATION);
 
       ACE_ConsumerQOS_Factory timer_qos1, timer_qos2;
@@ -413,9 +405,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int parse_args (int argc, ACE_TCHAR *argv[])
+int parse_args (int argc, ACE_TCHAR *argv[], std::string &sched_type)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("cs:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("s:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -434,6 +426,12 @@ int parse_args (int argc, ACE_TCHAR *argv[])
                            "-s <rms|muf>"),
                           -1);
       }
+  if (ACE_OS::strcasecmp (sched_type.c_str (), "rms") != 0
+      && ACE_OS::strcasecmp (sched_type.c_str (), "muf") != 0)
+  {
+    return -1;
+  }
+
   // Indicates successful parsing of the command line
   return 0;
 }

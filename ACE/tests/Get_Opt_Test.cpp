@@ -4,13 +4,12 @@
 ///
 /// @author Don Hinton <dhinton@dresystems.com>
 
-#include "test_config.h"
 #include "ace/Get_Opt.h"
+#include "test_config.h"
 #include "ace/ARGV.h"
 #include "ace/SString.h"
-#include "ace/OS_NS_stdlib.h"
-#include "test_config.h"
 
+#include <string>
 
 /*
  * This is the heart of the test. It sets up the optstring, instantiates
@@ -38,8 +37,8 @@ parse_args (int test_number,
   if (skip_argv > 0)
     {
       test = ACE_TEXT ("Test_");
-      ACE_TCHAR s[20];
-      test += ACE_OS::itoa (test_number, s, 10);
+      std::string const test_number_string = std::to_string (test_number);
+      test += ACE_TEXT_CHAR_TO_TCHAR (test_number_string.c_str ());
       test += ACE_TEXT (" ");
     }
 
@@ -142,7 +141,7 @@ parse_args (int test_number,
             ACE_ERROR_RETURN ((LM_ERROR, "  Long option doesn't exist.\n"), 1);
           }
 
-          ACE_DEBUG ((LM_INFO, ACE_TEXT ("   Found long option \"%s\" %s %s\n"),
+          ACE_DEBUG ((LM_INFO, "   Found long option \"%s\" %s %s\n",
                       get_opt.long_option (),
                       get_opt.opt_arg () ? ACE_TEXT ("with argument:")
                                          : ACE_TEXT (""),
@@ -171,7 +170,7 @@ parse_args (int test_number,
         case 'l':
           // This short options was set automatically added to optstring.
           ACE_DEBUG ((LM_INFO,
-                      ACE_TEXT ("   Found option '%s' with optional argument \"%s\"\n"),
+                      "   Found option '%s' with optional argument \"%s\"\n",
                       get_opt.last_option (),
                       get_opt.opt_arg () ? get_opt.opt_arg ()
                                          : ACE_TEXT ("default")));
@@ -186,7 +185,7 @@ parse_args (int test_number,
         case -10:
           // we found the short option that isn't alpha numeric.
           ACE_DEBUG ((LM_INFO,
-                      ACE_TEXT ("   Found option '%s' with optional argument \"%s\"\n"),
+                      "   Found option '%s' with optional argument \"%s\"\n",
                       get_opt.last_option (),
                       get_opt.opt_arg () ? get_opt.opt_arg ()
                                          : ACE_TEXT ("default")));
@@ -225,8 +224,10 @@ parse_args (int test_number,
 
   // Now print them all so we can examine the permuted cmd line.
   for (index = 0; index < args.argc (); ++index)
-    ACE_DEBUG ((LM_INFO, "   argv[%d] \"%s\"\n",
+    {
+      ACE_DEBUG ((LM_INFO, "   argv[%d] \"%s\"\n",
                   index, args.argv ()[index]));
+    }
   return 0;
 }
 

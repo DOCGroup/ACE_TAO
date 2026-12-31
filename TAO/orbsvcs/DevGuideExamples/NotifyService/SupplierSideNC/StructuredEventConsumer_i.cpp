@@ -10,14 +10,17 @@ StructuredEventConsumer_i::StructuredEventConsumer_i (CORBA::ORB_ptr orb)
 void
 StructuredEventConsumer_i::push_structured_event (CosNotification::StructuredEvent const &event)
 {
-   char const *value {};
+  char const *value {};
+  CORBA::ULong const length = event.filterable_data.length ();
+  for (CORBA::ULong i {}; i < length; ++i)
+    {
+      if (event.filterable_data[i].value >>= value)
+      {
+        std::cout << event.filterable_data[i].name << "\t" << value << std::endl;
+      }
+    }
 
-   for (unsigned int i=0; i<event.filterable_data.length(); i++) {
-     event.filterable_data[i].value >>= value;
-     std::cout << event.filterable_data[i].name << "\t" << value << std::endl;
-  }
-
-   std::cerr << "MessengerConsumer: success" << std::endl;
+  std::cerr << "MessengerConsumer: success" << std::endl;
 }
 
 void

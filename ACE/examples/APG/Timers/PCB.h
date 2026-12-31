@@ -5,7 +5,7 @@
 class PCB
 {
 public:
-  PCB ();
+  PCB () = default;
   virtual ~PCB () = default;
   PCB (PCB const &) = delete;
   PCB (PCB &&) = delete;

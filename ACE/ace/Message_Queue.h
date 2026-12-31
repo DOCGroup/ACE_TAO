@@ -42,7 +42,7 @@ class ACE_Export ACE_Message_Queue_Base
 {
 public:
   ACE_Message_Queue_Base (ACE_Message_Queue_Base const &) = delete;
-  void operator= (ACE_Message_Queue_Base const &) = delete;
+  ACE_Message_Queue_Base &operator= (ACE_Message_Queue_Base const &) = delete;
   // Default high and low watermarks.
   /// Default high watermark (16 K).
   static constexpr int DEFAULT_HWM = 16 * 1024;

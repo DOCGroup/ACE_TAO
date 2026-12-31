@@ -100,8 +100,8 @@ extern "C"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-using ACE_TOPTMGMT = struct t_optmgmt;
-using ACE_TBIND = struct t_bind;
+using ACE_TOPTMGMT = struct ::t_optmgmt;
+using ACE_TBIND = struct ::t_bind;
 
 /**
  * @namespace ACE_OS

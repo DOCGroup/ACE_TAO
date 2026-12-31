@@ -97,6 +97,16 @@ if ($ARGC > 0) {
     }
 }
 
+# Verify completion ordering once in the default subtest.
+if ($ARGC == 0) {
+    my $completion = $server->CreateProcess ("completion_order");
+    my $result = $completion->SpawnWaitKill ($server->ProcessStartWaitInterval());
+    if ($result != 0) {
+        print STDERR "ERROR: completion-order test returned $result\n";
+        exit 1;
+    }
+}
+
 #Fill array and delete old ior files.
 for ($i = 0; $i < $num_servants; $i++) {
     my $servant_id = sprintf("%02d", ($i + 1));

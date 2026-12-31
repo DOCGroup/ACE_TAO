@@ -23,17 +23,6 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class HANDLER>
-ACE_Asynch_Acceptor<HANDLER>::ACE_Asynch_Acceptor ()
-  : addr_family_ (0),
-    listen_handle_ (ACE_INVALID_HANDLE),
-    pass_addresses_ (false),
-    validate_new_connection_ (false),
-    reissue_accept_ (1),
-    bytes_to_read_ (0)
-{
-}
-
-template <class HANDLER>
 ACE_Asynch_Acceptor<HANDLER>::~ACE_Asynch_Acceptor ()
 {
   // Close down the listen socket
@@ -224,6 +213,7 @@ ACE_Asynch_Acceptor<HANDLER>::accept (size_t bytes_to_read, void const *act)
   ACE_NEW_RETURN (message_block,
                   ACE_Message_Block (space_needed),
                   -1);
+  ACE_Message_Block_Unique_Ptr message_block_owner {message_block};
 
   // Initiate asynchronous accepts
   if (this->asynch_accept_.accept (*message_block,
@@ -234,10 +224,11 @@ ACE_Asynch_Acceptor<HANDLER>::accept (size_t bytes_to_read, void const *act)
                                    ACE_SIGRTMIN,
                                    this->addr_family_) == -1)
     {
-      // Cleanup on error
-      message_block->release ();
       return -1;
     }
+
+  // Ownership is transferred to the asynchronous accept operation.
+  message_block_owner.release ();
   return 0;
 }
 

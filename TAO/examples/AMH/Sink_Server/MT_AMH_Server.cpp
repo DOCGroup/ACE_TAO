@@ -3,6 +3,7 @@
 
 #include "ace/Task.h"
 #include "ace/Get_Opt.h"
+#include "ace/OS_NS_stdlib.h"
 
 MT_AMH_Server::MT_AMH_Server (int &argc, ACE_TCHAR **argv)
   : Base_Server (argc, argv)

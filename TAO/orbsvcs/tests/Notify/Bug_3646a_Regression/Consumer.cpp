@@ -2,7 +2,6 @@
 
 #include "Notify_Test_Client.h"
 
-#include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
 
 int

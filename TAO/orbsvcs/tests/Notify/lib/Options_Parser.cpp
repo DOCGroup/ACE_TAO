@@ -10,11 +10,9 @@ TAO_Notify_Tests_Options_Parser::~TAO_Notify_Tests_Options_Parser () = default;
 void
 TAO_Notify_Tests_Options_Parser::execute (CosNotification::EventTypeSeq& added, CosNotification::EventTypeSeq& removed, ACE_Arg_Shifter& arg_shifter)
 {
-  ACE_TCHAR const* current_arg = 0;
-
   while (arg_shifter.is_anything_left ())
     {
-      current_arg = arg_shifter.get_current ();
+      ACE_TCHAR const *current_arg = arg_shifter.get_current ();
       arg_shifter.consume_arg ();
 
       if (current_arg[0] == '+')
@@ -68,15 +66,15 @@ TAO_Notify_Tests_Options_Parser::execute (CosNotification::QoSProperties& qos, A
           int const priority= ACE_OS::atoi (current_arg);
           if (priority < NotifyExt::minPriority)
             {
-              NotifyExt::Priority default_priority = NotifyExt::minPriority;
+              NotifyExt::Priority fallback_priority = NotifyExt::minPriority;
               ACE_DEBUG ((LM_DEBUG, "-Priority %d is too small (min priority %d used)\n",
-                          priority, static_cast<int> (default_priority)));
+                          priority, static_cast<int> (fallback_priority)));
             }
           else if (NotifyExt::maxPriority < priority)
             {
-              NotifyExt::Priority default_priority = NotifyExt::maxPriority;
+              NotifyExt::Priority fallback_priority = NotifyExt::maxPriority;
               ACE_DEBUG ((LM_DEBUG, "-Priority %d is too large (max priority %d used)\n",
-                          priority, static_cast<int> (default_priority)));
+                          priority, static_cast<int> (fallback_priority)));
             }
           else
           {

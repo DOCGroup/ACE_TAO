@@ -1,7 +1,6 @@
 #include "ace/INet/HTTP_Status.h"
-#include <cstdlib>
 #include "ace/INet/HeaderBase.h"
-#include "ace/OS_NS_stdlib.h"
+#include <cstdlib>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/INet/HTTP_Status.inl"

@@ -45,7 +45,7 @@ private:
   CosLoadBalancing::LoadManager_var load_manager_;
 
   /// Reference to the location the LoadMonitor resides at.
-  PortableGroup::Location const & location_;
+  PortableGroup::Location location_;
 };
 
 #endif  /* TAO_LB_MONITOR_SIGNAL_HANDLER_H */

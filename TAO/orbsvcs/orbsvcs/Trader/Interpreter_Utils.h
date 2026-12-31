@@ -6,13 +6,12 @@
 #define TAO_INTERPRETER_UTILS_H
 
 #include /**/ "ace/pre.h"
-#include <cstring>
 
 #include "ace/Hash_Map_Manager.h"
 #include "ace/Null_Mutex.h"
 #include "ace/Functor.h"
 #include "ace/ACE.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "tao/CORBA_String.h"

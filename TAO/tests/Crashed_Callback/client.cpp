@@ -3,11 +3,10 @@
 #include "tao/Messaging/Messaging.h"
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/Get_Opt.h"
-
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+#include <memory>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
   int c {};
@@ -81,12 +80,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         policies[0]->destroy ();
       }
 
-      if (parse_args (argc, argv) != 0)
+      ACE_TString ior (ACE_TEXT("file://test.ior"));
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const tmp = orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object(ior.c_str ());
 
       Test::Service_var const service = Test::Service::_narrow(tmp.in ());
 
@@ -94,18 +94,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil service reference <%s>\n",
-                             ior),
+                             ior.c_str ()),
                             1);
         }
 
-      Crashed_Callback *crashed_callback_impl;
-      ACE_NEW_RETURN (crashed_callback_impl,
-                      Crashed_Callback,
-                      1);
-      PortableServer::ServantBase_var owner_transfer(crashed_callback_impl);
+      std::unique_ptr<Crashed_Callback> crashed_callback_impl = std::make_unique<Crashed_Callback> ();
+      PortableServer::ServantBase_var owner_transfer (crashed_callback_impl.release ());
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (crashed_callback_impl);
+      PortableServer::ObjectId_var id = root_poa->activate_object (owner_transfer.in ());
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 

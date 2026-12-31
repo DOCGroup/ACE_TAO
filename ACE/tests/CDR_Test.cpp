@@ -5,7 +5,6 @@
  */
 
 #include "test_config.h"
-#include <cstring>
 #include "ace/Get_Opt.h"
 #include <memory>
 #include "ace/CDR_Stream.h"
@@ -13,9 +12,9 @@
 #include "ace/SString.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_stdlib.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_wchar.h"
 
+#include <cstring>
 
 static int n = 4096;
 static int nloops = 100;

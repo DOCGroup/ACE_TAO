@@ -23,7 +23,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_WIN32_Wakeup_Completion : public ACE_WIN32_Asynch_Result
 {
 public:
-  ACE_WIN32_Wakeup_Completion (
+  explicit ACE_WIN32_Wakeup_Completion (
     ACE_Handler::Proxy_Ptr &handler_proxy,
     void const *act = {},
     ACE_HANDLE event = ACE_INVALID_HANDLE,
@@ -41,9 +41,7 @@ public:
 
 ACE_WIN32_Proactor::ACE_WIN32_Proactor (size_t number_of_threads,
                                         bool used_with_reactor_event_loop)
-  : completion_port_ (0),
-    // This *MUST* be 0, *NOT* ACE_INVALID_HANDLE !!!
-    number_of_threads_ (static_cast<DWORD> (number_of_threads)),
+  : number_of_threads_ (static_cast<DWORD> (number_of_threads)),
     used_with_reactor_event_loop_ (used_with_reactor_event_loop)
 {
   // Create the completion port.

@@ -92,7 +92,14 @@ public:
   int svc () override;
 
 private:
-  signed char is_server_;
+  enum class Worker_Type
+  {
+    unspecified,
+    client,
+    server
+  };
+
+  Worker_Type worker_type_ {};
   std::unique_ptr<Abstract_Worker> worker_ {};
   std::unique_ptr<ACE_ARGV> argv_ {};
 };

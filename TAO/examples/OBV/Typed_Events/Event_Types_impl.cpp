@@ -15,9 +15,8 @@ Event_impl::Event_impl ()
 ::CORBA::ValueBase *
 Event_impl::_copy_value ()
 {
-  ::CORBA::ValueBase *ret_val= 0;
   // Not implemented
-  return ret_val;
+  return nullptr;
 }
 
 void
@@ -48,9 +47,8 @@ Temperature_impl::Temperature_impl (CORBA::Float temp)
 ::CORBA::ValueBase *
 Temperature_impl::_copy_value ()
 {
-  ::CORBA::ValueBase *ret_val= 0;
   // Not implemented
-  return ret_val;
+  return nullptr;
 }
 
 void
@@ -79,9 +77,8 @@ Position_impl::Position_impl (Point const &p)
 ::CORBA::ValueBase *
 Position_impl::_copy_value ()
 {
-  ::CORBA::ValueBase *ret_val= 0;
   // Not implemented
-  return ret_val;
+  return nullptr;
 }
 
 void
@@ -147,9 +144,8 @@ Log_Msg_impl::Log_Msg_impl (CORBA::Short u, char const *m)
 ::CORBA::ValueBase *
 Log_Msg_impl::_copy_value ()
 {
-  ::CORBA::ValueBase *ret_val= 0;
   // Not implemented
-  return ret_val;
+  return nullptr;
 }
 
 void
@@ -190,19 +186,11 @@ Event_List_Link_impl::Event_List_Link_impl (Event *e)
   this->next (nullptr);
 }
 
-Event_List_Link_impl::~Event_List_Link_impl ()
-{
-  // Destructor does nothing explicit, because my_event and next are
-  // _var types, which destroy (decrement the reference counter of)
-  // the held event resp. the next links.
-}
-
 ::CORBA::ValueBase *
 Event_List_Link_impl::_copy_value ()
 {
-  ::CORBA::ValueBase *ret_val= 0;
   // Not implemented
-  return ret_val;
+  return nullptr;
 }
 
 Event*
@@ -234,20 +222,13 @@ Event_List_Link_factory::create_for_unmarshal ()
 Event_List_impl::Event_List_impl ()
 {
   this->first_link (nullptr);
-  this->last_link_cache_ = 0;
-}
-
-Event_List_impl::~Event_List_impl ()
-{
-  // Destructor does nothing explicit, because the _var types do care.
 }
 
 ::CORBA::ValueBase *
 Event_List_impl::_copy_value ()
 {
-  ::CORBA::ValueBase *ret_val= 0;
   // Not implemented
-  return ret_val;
+  return nullptr;
 }
 
 void
@@ -300,16 +281,6 @@ Event_List_factory::create_for_unmarshal ()
 Event_List_Iterator::Event_List_Iterator (Event_List *list)
 {
   this->init (list);
-}
-
-Event_List_Iterator::Event_List_Iterator ()
-{
-  // current_ is a _var and set itself to null.
-}
-
-Event_List_Iterator::~Event_List_Iterator ()
-{
-  // nothing
 }
 
 void
@@ -372,9 +343,8 @@ Temperature_Criterion_impl (CORBA::ULong origin_id, CORBA::Float temp)
 ::CORBA::ValueBase *
 Temperature_Criterion_impl::_copy_value ()
 {
-  ::CORBA::ValueBase *ret_val= 0;
   // Not implemented
-  return ret_val;
+  return nullptr;
 }
 
 CORBA::Boolean
@@ -386,9 +356,7 @@ Temperature_Criterion_impl::is_critical (Event *e)
   if (t)
     {
       // Now return the comparison with the meltingpoint.
-      return
-        (t->temperature_ () > this->meltingpoint ()->temperature_ ()) ?
-        1 : 0;
+      return t->temperature_ () > this->meltingpoint ()->temperature_ ();
     }
   return false;
 }
@@ -419,9 +387,8 @@ Position_Criterion_impl::Position_Criterion_impl (CORBA::ULong origin_id,
 ::CORBA::ValueBase *
 Position_Criterion_impl::_copy_value ()
 {
-  ::CORBA::ValueBase *ret_val= 0;
   // Not implemented
-  return ret_val;
+  return nullptr;
 }
 
 CORBA::Boolean
@@ -432,14 +399,14 @@ Position_Criterion_impl::is_critical (Event *e)
   if (p)
     {
       // If the position of p is out of the box return true.
-      return (
+      return !(
               (p->x () > this->leftbottom ()->x ()) &&
               (p->y () > this->leftbottom ()->y ()) &&
               (p->z () > this->leftbottom ()->z ()) &&
               (p->x () < this->topright ()->x ()) &&
               (p->y () < this->topright ()->y ()) &&
               (p->z () < this->topright ()->z ())
-              ) ? 0 : 1;
+              );
     }
   return false;
 }
@@ -463,9 +430,8 @@ Position_Criterion_factory::create_for_unmarshal ()
 ::CORBA::ValueBase *
 Log_Msg_Criterion_impl::_copy_value ()
 {
-  ::CORBA::ValueBase *ret_val= 0;
   // Not implemented
-  return ret_val;
+  return nullptr;
 }
 
 CORBA::Boolean
@@ -476,7 +442,7 @@ Log_Msg_Criterion_impl::is_critical (Event *e)
   // Is Event really a Log_Msg ?
   if (lm)
     {
-      return (lm->urgency () ? 1 : 0);
+      return lm->urgency () != 0;
     }
   return false;
 }
@@ -508,9 +474,8 @@ Criterion_List_impl::Criterion_List_impl ()
 ::CORBA::ValueBase *
 Criterion_List_impl::_copy_value ()
 {
-  ::CORBA::ValueBase *ret_val= 0;
   // Not implemented
-  return ret_val;
+  return nullptr;
 }
 
 void
@@ -558,11 +523,6 @@ Criterion_List_impl::is_critical (Event *e)
 Criterion_List_Iterator::Criterion_List_Iterator (Criterion_List *list)
 {
   this->init (list);
-}
-
-Criterion_List_Iterator::~Criterion_List_Iterator ()
-{
-  // nothing
 }
 
 void

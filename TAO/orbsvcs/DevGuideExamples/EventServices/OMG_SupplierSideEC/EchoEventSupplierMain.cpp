@@ -37,14 +37,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     poa_manager->activate ();
 
     // Create and activate the event channel servant
-    CosEventChannelAdmin::EventChannel_var echoEC;
-
-    TAO_CEC_EventChannel_Attributes attr(root_poa.in(), root_poa.in());
-    TAO_CEC_EventChannel* ec = new TAO_CEC_EventChannel(attr);
-    ec->activate();
-    PortableServer::ObjectId_var const oid = root_poa->activate_object(ec);
+    TAO_CEC_EventChannel_Attributes const attributes (root_poa.in (), root_poa.in ());
+    TAO_CEC_EventChannel * const event_channel = new TAO_CEC_EventChannel (attributes);
+    PortableServer::ServantBase_var const event_channel_servant (event_channel);
+    event_channel->activate ();
+    PortableServer::ObjectId_var const oid = root_poa->activate_object (event_channel_servant.in ());
     CORBA::Object_var const ec_obj = root_poa->id_to_reference (oid.in ());
-    echoEC = CosEventChannelAdmin::EventChannel::_narrow(ec_obj.in ());
+    CosEventChannelAdmin::EventChannel_var const echoEC = CosEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
 
     // Bind the EventChannel.
     CosNaming::Name_var const name = root_context->to_name ("CosEventService");
@@ -73,17 +72,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
         // Now push the event to the consumer
       consumer->push (any);
 
-      ACE_Time_Value tv (0, 1000 * EVENT_DELAY_MS);
-      orb->run (tv);
+        ACE_Time_Value tv (0, 1000 * EVENT_DELAY_MS);
+        orb->run (tv);
+      }
+  }
+  catch (CORBA::Exception const &exc)
+    {
+      std::cerr << "Caught unknown CORBA::Exception exception" << std::endl << exc << std::endl;
     }
-    orb->destroy();
-
-    return 0;
-  }
-  catch(CORBA::Exception const& exc)
-  {
-    std::cerr << "Caught unknown CORBA::Exception exception" << std::endl << exc << std::endl;
-  }
 
   return 1;
 }

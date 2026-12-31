@@ -41,7 +41,6 @@ public:
 
   /// Returns the color of this object.
   virtual char * color ();
-  // Return the color of this object (interface.)
 
   /// Returns the width of the object.
   CORBA::Long width () override;

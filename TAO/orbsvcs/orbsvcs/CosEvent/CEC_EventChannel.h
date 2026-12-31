@@ -276,8 +276,8 @@ private:
   bool consumer_reconnect_;
   bool supplier_reconnect_;
 
-  /// If not zero we send callbacks when a proxy is disconnected
-  int disconnect_callbacks_;
+  /// If enabled, we send callbacks when a proxy is disconnected.
+  bool disconnect_callbacks_;
 
   /// Strategies to disconnect misbehaving or destroyed consumers and
   /// suppliers

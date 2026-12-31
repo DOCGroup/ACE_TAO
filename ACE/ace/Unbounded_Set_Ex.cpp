@@ -133,9 +133,7 @@ ACE_Unbounded_Set_Ex<T, C>::~ACE_Unbounded_Set_Ex ()
 
 template <class T, class C>
 ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (ACE_Allocator *alloc)
-  : head_ (0),
-    cur_size_ (0),
-    allocator_ (alloc)
+  : allocator_ (alloc)
 {
   // ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex");
 
@@ -154,9 +152,7 @@ ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (ACE_Allocator *alloc)
 template <class T, class C>
 ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (C const &comp,
                                             ACE_Allocator *alloc)
-  : head_ (0),
-    cur_size_ (0),
-    allocator_ (alloc),
+  : allocator_ (alloc),
     comp_ (comp)
 {
   // ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex");
@@ -175,9 +171,7 @@ ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (C const &comp,
 
 template <class T, class C>
 ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (ACE_Unbounded_Set_Ex<T, C> const &us)
-  : head_ (0),
-    cur_size_ (0),
-    allocator_ (us.allocator_),
+  : allocator_ (us.allocator_),
     comp_ (us.comp_)
 {
   ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex");
@@ -392,7 +386,7 @@ ACE_Unbounded_Set_Ex_Iterator<T, C>::operator* ()
   //ACE_TRACE ("ACE_Unbounded_Set_Ex_Iterator<T, C>::operator*");
   T *retv {};
 
-  int const result = this->next (retv);
+  int result = this->next (retv);
   ACE_ASSERT (result != 0);
   ACE_UNUSED_ARG (result);
 

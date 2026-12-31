@@ -5,20 +5,14 @@
  */
 
 #include "helper.h"
-#include <iterator>
 #include "typecode.h"
+#include <iterator>
 
 //               Test_TypeCode
 
 Test_TypeCode::Test_TypeCode ()
-  : opname_ (CORBA::string_dup ("test_typecode"))
+  : opname_ ("test_typecode")
 {
-}
-
-Test_TypeCode::~Test_TypeCode ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *

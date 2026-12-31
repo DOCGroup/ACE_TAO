@@ -1,5 +1,4 @@
 #include "tao/Messaging/AMH_Response_Handler.h"
-#include <memory>
 #include "tao/TAO_Server_Request.h"
 #include "tao/Transport.h"
 #include "tao/CDR.h"
@@ -12,12 +11,13 @@
 #include "tao/Buffer_Allocator_T.h"
 #include "tao/SystemException.h"
 #include "tao/PortableServer/ForwardRequestC.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_AMH_Response_Handler::~TAO_AMH_Response_Handler ()
 {
-  this->transport_->remove_reference ();
+  TAO_Transport_Auto_Ptr const transport (this->transport_);
 
   // Since we are destroying the object we put a huge lock around the
   // whole destruction process (just paranoid).

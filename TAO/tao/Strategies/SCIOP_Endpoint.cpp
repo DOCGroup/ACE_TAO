@@ -11,7 +11,6 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
 #include "ace/Synch.h"
-#include "ace/OS_NS_stdio.h"
 #include "tao/ORB_Core.h"
 #include <cstring>
 
@@ -116,21 +115,7 @@ TAO_SCIOP_Endpoint::set (ACE_INET_Addr const &addr,
 int
 TAO_SCIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 {
-  size_t actual_len =
-    std::strlen (this->host_.in ()) // chars in host name
-    + sizeof (':')                     // delimiter
-    + std::strlen ("65536")         // max port
-    + sizeof ('\0');
-
-  if (length < actual_len)
-    {
-      return -1;
-    }
-
-  ACE_OS::sprintf (buffer, "%s:%d",
-                   this->host_.in (), this->port_);
-
-  return 0;
+  return format_host_port (buffer, length, this->host_.in (), this->port_);
 }
 
 char const *

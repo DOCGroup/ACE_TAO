@@ -10,19 +10,10 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-CC_Lock::CC_Lock ()
-  : mode_ (CosConcurrencyControl::intention_read),
-    lock_held_ (0)
-{
-}
-
 CC_Lock::CC_Lock (CosConcurrencyControl::lock_mode mode)
-  : mode_ (mode),
-    lock_held_ (0)
+  : mode_ (mode)
 {
 }
-
-CC_Lock::~CC_Lock () = default;
 
 void
 CC_Lock::lock ()
@@ -44,7 +35,7 @@ CC_Lock::try_lock ()
               "lock_held_: %i, ",
               lock_held_));
 
-  int const success {}; // semaphore_.tryacquire ();
+  int const success {}; //semaphore_.tryacquire ()
 
   ORBSVCS_DEBUG ((LM_DEBUG,
               "success: %i\n", success));
@@ -78,7 +69,7 @@ CC_Lock::unlock ()
     throw CosConcurrencyControl::LockNotHeld ();
   }
 
-  int const success {}; //semaphore_.release ();
+  int const success {}; //semaphore_.release ()
 
   if (success == -1)
   {
@@ -170,24 +161,8 @@ CC_Lock::dump () const
 //        IR     X
 //        IW  X  X  X
 //
-CORBA::Boolean CC_Lock::compatible_[NUMBER_OF_LOCK_MODES][NUMBER_OF_LOCK_MODES] ={
-  {1, 0, 1, 1, 0},
-  {0, 0, 0, 0, 0},
-  {1, 0, 0, 1, 0},
-  {1, 0, 1, 1, 1},
-  {0, 0, 0, 1, 1}};
-
 // CC_LockModeterator
 
-CC_LockModeIterator::CC_LockModeIterator ()
-  : current_ (CosConcurrencyControl::intention_read)
-{
-}
-
-CC_LockModeIterator::~CC_LockModeIterator ()
-{
-  // Do nothing
-}
 void CC_LockModeIterator::First ()
 {
   current_ = CosConcurrencyControl::intention_read;
@@ -219,10 +194,7 @@ void CC_LockModeIterator::Next ()
 CORBA::Boolean
 CC_LockModeIterator::IsDone () const
 {
-  if (current_ == CosConcurrencyControl::write)
-    return 1;
-  else
-    return 0;
+  return current_ == CosConcurrencyControl::write;
 }
 
 CosConcurrencyControl::lock_mode

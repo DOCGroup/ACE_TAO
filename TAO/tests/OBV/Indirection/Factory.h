@@ -2,9 +2,13 @@
 #include "tao/ORB.h"
 #include "MessengerC.h"
 
+/// The ORB runtime assumes ownership of values returned by these factories.
 class NodeFactory : public CORBA::ValueFactoryBase
 {
- public:
+public:
+  NodeFactory () = default;
+  NodeFactory (NodeFactory const&) = delete;
+  NodeFactory (NodeFactory&&) = delete;
   NodeFactory& operator= (NodeFactory const&) = delete;
   NodeFactory& operator= (NodeFactory&&) = delete;
 
@@ -14,7 +18,10 @@ class NodeFactory : public CORBA::ValueFactoryBase
 
 class BoxedValueFactory : public CORBA::ValueFactoryBase
 {
- public:
+public:
+  BoxedValueFactory () = default;
+  BoxedValueFactory (BoxedValueFactory const&) = delete;
+  BoxedValueFactory (BoxedValueFactory&&) = delete;
   BoxedValueFactory& operator= (BoxedValueFactory const&) = delete;
   BoxedValueFactory& operator= (BoxedValueFactory&&) = delete;
 
@@ -24,7 +31,10 @@ class BoxedValueFactory : public CORBA::ValueFactoryBase
 
 class BaseValueFactory : public CORBA::ValueFactoryBase
 {
- public:
+public:
+  BaseValueFactory () = default;
+  BaseValueFactory (BaseValueFactory const&) = delete;
+  BaseValueFactory (BaseValueFactory&&) = delete;
   BaseValueFactory& operator= (BaseValueFactory const&) = delete;
   BaseValueFactory& operator= (BaseValueFactory&&) = delete;
 
@@ -34,7 +44,10 @@ class BaseValueFactory : public CORBA::ValueFactoryBase
 
 class TValueFactory : public CORBA::ValueFactoryBase
 {
- public:
+public:
+  TValueFactory () = default;
+  TValueFactory (TValueFactory const&) = delete;
+  TValueFactory (TValueFactory&&) = delete;
   TValueFactory& operator= (TValueFactory const&) = delete;
   TValueFactory& operator= (TValueFactory&&) = delete;
   static void register_new_factory (CORBA::ORB& orb);
@@ -43,7 +56,10 @@ class TValueFactory : public CORBA::ValueFactoryBase
 
 class ConfigValueFactory : public CORBA::ValueFactoryBase
 {
- public:
+public:
+  ConfigValueFactory () = default;
+  ConfigValueFactory (ConfigValueFactory const&) = delete;
+  ConfigValueFactory (ConfigValueFactory&&) = delete;
   ConfigValueFactory& operator= (ConfigValueFactory const&) = delete;
   ConfigValueFactory& operator= (ConfigValueFactory&&) = delete;
   static void register_new_factory (CORBA::ORB& orb);

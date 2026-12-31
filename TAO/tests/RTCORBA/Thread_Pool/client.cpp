@@ -1,10 +1,10 @@
 #include "ace/Get_Opt.h"
-#include "testC.h"
-#include "tao/RTCORBA/RTCORBA.h"
-#include "tao/ORB_Core.h"
-#include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
- #include "../check_supported_priorities.cpp"
+#include "ace/Task.h"
+#include "tao/ORB_Core.h"
+#include "tao/RTCORBA/RTCORBA.h"
+#include "testC.h"
+#include "tests/RTCORBA/check_supported_priorities.cpp"
 #include <memory>
 
 struct Client_Options
@@ -62,8 +62,8 @@ public:
 
   int svc () override;
 
-  CORBA::ORB_var orb_;
 private:
+  CORBA::ORB_var const orb_;
   Client_Options const options_;
 };
 
@@ -120,15 +120,16 @@ Task::svc ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
+      Client_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      int result =
-        parse_args (argc, argv, options);
-      if (result != 0)
-        return result;
+      int const parse_args_result = parse_args (argc, argv, options);
+      if (parse_args_result != 0)
+      {
+        return parse_args_result;
+      }
 
       // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;
@@ -140,9 +141,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
-      result =
-        task.activate (flags);
-      if (result == -1)
+      int const activate_result = task.activate (flags);
+      if (activate_result == -1)
         {
           if (errno == EPERM)
             {
@@ -161,9 +161,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Wait for task to exit.
-      result =
-        thread_manager.wait ();
-      ACE_ASSERT (result != -1);
+      int const wait_result = thread_manager.wait ();
+      ACE_TEST_ASSERT (wait_result != -1);
+      ACE_UNUSED_ARG (wait_result);
     }
   catch (CORBA::Exception const &ex)
     {

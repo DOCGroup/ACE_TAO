@@ -100,11 +100,6 @@ TAO_ZIOP_ORBInitializer::register_policy_factories (
         }
       throw;
     }
-  catch (...)
-    {
-      // Rethrow any other exceptions...
-      throw;
-    }
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

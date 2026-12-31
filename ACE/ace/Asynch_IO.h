@@ -164,7 +164,7 @@ public:
 protected:
   /// Constructor. This implementation will not be deleted.  The
   /// implementation will be deleted by the Proactor.
-  ACE_Asynch_Result (ACE_Asynch_Result_Impl *implementation);
+  explicit ACE_Asynch_Result (ACE_Asynch_Result_Impl *implementation);
 
   /// Get the implementation class.
   ACE_Asynch_Result_Impl *implementation () const;
@@ -279,7 +279,7 @@ class ACE_Asynch_Read_Stream_Impl;
 class ACE_Export ACE_Asynch_Read_Stream : public ACE_Asynch_Operation
 {
 public:
-  void operator= (ACE_Asynch_Read_Stream const &) = delete;
+  ACE_Asynch_Read_Stream &operator= (ACE_Asynch_Read_Stream const &) = delete;
   ACE_Asynch_Read_Stream (ACE_Asynch_Read_Stream const &) = delete;
   /// A do nothing constructor.
   ACE_Asynch_Read_Stream ();
@@ -392,7 +392,7 @@ public:
     ACE_Asynch_Read_Stream_Result_Impl *implementation () const;
 
   protected:
-    Result (ACE_Asynch_Read_Stream_Result_Impl *implementation);
+    explicit Result (ACE_Asynch_Read_Stream_Result_Impl *implementation);
     ~Result () override;
 
     /// The implementation class.
@@ -419,7 +419,7 @@ class ACE_Asynch_Write_Stream_Result_Impl;
 class ACE_Export ACE_Asynch_Write_Stream : public ACE_Asynch_Operation
 {
 public:
-  void operator= (ACE_Asynch_Write_Stream const &) = delete;
+  ACE_Asynch_Write_Stream &operator= (ACE_Asynch_Write_Stream const &) = delete;
   ACE_Asynch_Write_Stream (ACE_Asynch_Write_Stream const &) = delete;
   /// A do nothing constructor.
   ACE_Asynch_Write_Stream ();
@@ -542,7 +542,7 @@ public:
     ACE_Asynch_Write_Stream_Result_Impl *implementation () const;
 
   protected:
-    Result (ACE_Asynch_Write_Stream_Result_Impl *implementation);
+    explicit Result (ACE_Asynch_Write_Stream_Result_Impl *implementation);
     ~Result () override;
 
     /// Implementation class.
@@ -572,7 +572,7 @@ class ACE_Asynch_Read_File_Result_Impl;
 class ACE_Export ACE_Asynch_Read_File : public ACE_Asynch_Read_Stream
 {
 public:
-  void operator= (ACE_Asynch_Read_File const &) = delete;
+  ACE_Asynch_Read_File &operator= (ACE_Asynch_Read_File const &) = delete;
   ACE_Asynch_Read_File (ACE_Asynch_Read_File const &) = delete;
   /// A do nothing constructor.
   ACE_Asynch_Read_File ();
@@ -683,7 +683,7 @@ public:
 
   protected:
     /// Constructor. This implementation will not be deleted.
-    Result (ACE_Asynch_Read_File_Result_Impl *implementation);
+    explicit Result (ACE_Asynch_Read_File_Result_Impl *implementation);
     ~Result () override;
 
     /// The implementation class.
@@ -718,7 +718,7 @@ class ACE_Asynch_Write_File_Result_Impl;
 class ACE_Export ACE_Asynch_Write_File : public ACE_Asynch_Write_Stream
 {
 public:
-  void operator= (ACE_Asynch_Write_File const &) = delete;
+  ACE_Asynch_Write_File &operator= (ACE_Asynch_Write_File const &) = delete;
   ACE_Asynch_Write_File (ACE_Asynch_Write_File const &) = delete;
   /// A do nothing constructor.
   ACE_Asynch_Write_File ();
@@ -814,7 +814,7 @@ public:
 
   protected:
     /// Constructor. This implementation will not be deleted.
-    Result (ACE_Asynch_Write_File_Result_Impl *implementation);
+    explicit Result (ACE_Asynch_Write_File_Result_Impl *implementation);
     ~Result () override;
 
     /// The implementation class.
@@ -847,7 +847,7 @@ class ACE_Asynch_Accept_Impl;
 class ACE_Export ACE_Asynch_Accept : public ACE_Asynch_Operation
 {
 public:
-  void operator= (ACE_Asynch_Accept const &) = delete;
+  ACE_Asynch_Accept &operator= (ACE_Asynch_Accept const &) = delete;
   ACE_Asynch_Accept (ACE_Asynch_Accept const &) = delete;
   /// A do nothing constructor.
   ACE_Asynch_Accept ();
@@ -954,7 +954,7 @@ public:
 
   protected:
     /// Constructor. Implementation will not be deleted.
-    Result (ACE_Asynch_Accept_Result_Impl *implementation);
+    explicit Result (ACE_Asynch_Accept_Result_Impl *implementation);
     ~Result () override;
 
     /// Implementation class.
@@ -978,7 +978,7 @@ class ACE_Asynch_Connect_Impl;
 class ACE_Export ACE_Asynch_Connect : public ACE_Asynch_Operation
 {
 public:
-  void operator= (ACE_Asynch_Connect const &) = delete;
+  ACE_Asynch_Connect &operator= (ACE_Asynch_Connect const &) = delete;
   ACE_Asynch_Connect (ACE_Asynch_Connect const &) = delete;
   /// A do nothing constructor.
   ACE_Asynch_Connect ();
@@ -1044,7 +1044,7 @@ public:
 
   protected:
     /// Constructor. Implementation will not be deleted.
-    Result (ACE_Asynch_Connect_Result_Impl *implementation);
+    explicit Result (ACE_Asynch_Connect_Result_Impl *implementation);
     ~Result () override;
 
     /// Implementation class.
@@ -1077,7 +1077,7 @@ class ACE_Asynch_Transmit_File_Impl;
 class ACE_Export ACE_Asynch_Transmit_File : public ACE_Asynch_Operation
 {
 public:
-  void operator= (ACE_Asynch_Transmit_File const &) = delete;
+  ACE_Asynch_Transmit_File &operator= (ACE_Asynch_Transmit_File const &) = delete;
   ACE_Asynch_Transmit_File (ACE_Asynch_Transmit_File const &) = delete;
   // Forward declarations
   class Header_And_Trailer;
@@ -1180,7 +1180,7 @@ public:
     ACE_Asynch_Transmit_File_Result_Impl *implementation () const;
 
   protected:
-    Result (ACE_Asynch_Transmit_File_Result_Impl *implementation);
+    explicit Result (ACE_Asynch_Transmit_File_Result_Impl *implementation);
     ~Result () override;
 
     /// The implementation class.
@@ -1277,7 +1277,7 @@ class ACE_Addr;
 class ACE_Export ACE_Asynch_Read_Dgram : public ACE_Asynch_Operation
 {
 public:
-  void operator= (ACE_Asynch_Read_Dgram const &) = delete;
+  ACE_Asynch_Read_Dgram &operator= (ACE_Asynch_Read_Dgram const &) = delete;
   ACE_Asynch_Read_Dgram (ACE_Asynch_Read_Dgram const &) = delete;
   /// A do nothing constructor.
   ACE_Asynch_Read_Dgram ();
@@ -1378,7 +1378,7 @@ public:
     ACE_Asynch_Read_Dgram_Result_Impl *implementation () const;
 
   protected:
-    Result (ACE_Asynch_Read_Dgram_Result_Impl *implementation);
+    explicit Result (ACE_Asynch_Read_Dgram_Result_Impl *implementation);
     ~Result () override;
 
     /// The implementation class.
@@ -1406,7 +1406,7 @@ class ACE_Asynch_Write_Dgram_Result_Impl;
 class ACE_Export ACE_Asynch_Write_Dgram : public ACE_Asynch_Operation
 {
 public:
-  void operator= (ACE_Asynch_Write_Dgram const &) = delete;
+  ACE_Asynch_Write_Dgram &operator= (ACE_Asynch_Write_Dgram const &) = delete;
   ACE_Asynch_Write_Dgram (ACE_Asynch_Write_Dgram const &) = delete;
   /// A do nothing constructor.
   ACE_Asynch_Write_Dgram ();
@@ -1504,7 +1504,7 @@ public:
     ACE_Asynch_Write_Dgram_Result_Impl *implementation () const;
 
   protected:
-    Result (ACE_Asynch_Write_Dgram_Result_Impl *implementation);
+    explicit Result (ACE_Asynch_Write_Dgram_Result_Impl *implementation);
     ~Result () override;
 
     /// Implementation class.
@@ -1524,12 +1524,13 @@ class ACE_Export ACE_Handler
 {
 public:
   ACE_Handler (ACE_Handler const &) = delete;
-  ACE_Handler operator= (ACE_Handler const &) = delete;
+  ACE_Handler &operator= (ACE_Handler const &) = delete;
   /// A do nothing constructor.
   ACE_Handler ();
 
   /// A do nothing constructor which allows proactor to be set to @a p.
-  ACE_Handler (ACE_Proactor *p);
+  explicit ACE_Handler (ACE_Proactor *p);
+
   /// Virtual destruction.
   virtual ~ACE_Handler ();
   ACE_Handler (ACE_Handler &&) = delete;
@@ -1614,7 +1615,7 @@ public:
   private:
     ACE_Handler *handler_;
   };
-  using Proxy_Ptr = ACE_Refcounted_Auto_Ptr<Proxy, ACE_MT_SYNCH::MUTEX>;
+  using Proxy_Ptr = ACE_Refcounted_Auto_Ptr<Proxy, ACE_SYNCH::MUTEX>;
 
   Proxy_Ptr &proxy ();
 

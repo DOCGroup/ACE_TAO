@@ -19,6 +19,8 @@
 #include "ACEXML/common/Encoding.h"
 #include "zzip/zzip.h"
 
+#include <memory>
+
 // Ugly wart to get aroung a macro version of read defined in zzip.h. Evil...
 #ifdef read
 #undef read
@@ -115,8 +117,8 @@ private:
 
 #endif /* ACE_USES_WCHAR */
 
-  ACEXML_Char*  filename_;
-  ACEXML_Char*  encoding_;
+  std::unique_ptr<ACEXML_Char[]> filename_ {};
+  std::unique_ptr<ACEXML_Char[]> encoding_ {};
   ACE_OFF_T size_ {};
   ZZIP_FILE *infile_ {};
   char buf_[80] {};

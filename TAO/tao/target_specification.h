@@ -17,10 +17,6 @@
 
 #include "tao/Basic_Types.h"
 
-#if !defined (ACE_LACKS_PRAGMA_ONCE)
-# pragma once
-#endif /* ACE_LACKS_PRAGMA_ONCE */
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace IOP
@@ -42,8 +38,7 @@ namespace TAO
 class TAO_Export TAO_Target_Specification
 {
 public:
-  /// Ctor
-  TAO_Target_Specification ();
+  TAO_Target_Specification () = default;
   enum TAO_Target_Address
   {
     // Note that this could be extended for other protocols
@@ -103,7 +98,7 @@ private:
   } u_;
 
   /// The enum identifier
-  TAO_Target_Address specifier_;
+  TAO_Target_Address specifier_ {Key_Addr};
 
   /// The profile index
   CORBA::ULong profile_index_ {};

@@ -14,32 +14,13 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-#include <utility>
 #include <memory>
 #include "kokyu_export.h"
 #include "Kokyu_defs.h"
 
-//Currently I am not seeing a way to avoid including these here. The
-//whole purpose of the pImpl idiom is to avoid this dependency. But
-//using the auto_ptr<> to store the implementation causes a compile
-//error (in the destructor) that the implementation definition is not
-//found. Note that the auto-ptr<T>::~auto_ptr() calls delete on the
-//internal pointer and at this point the class definition needs to be
-//visible. Need to revisit this and see whether there is a work
-//around.
-#include "Dispatcher_Impl.h"
-
-//#################################################################
-//Beware that this interface will be subject to change in the future
-//since this is the very initial release. We will be working on
-//trying to merge the DSRT and EC mechanisms in the future. If you
-//are a user of this interface, kindly let us know so that we can
-//coordinate with you when we refactor this interface.
-//##################################################################
-
 namespace Kokyu
 {
-  //class Dispatcher_Impl;
+  class Dispatcher_Impl;
 
   /**
    * @class Dispatcher
@@ -56,7 +37,7 @@ namespace Kokyu
   class Kokyu_Export Dispatcher
   {
   public:
-    Dispatcher () = default;
+    Dispatcher ();
     Dispatcher (Dispatcher const &) = delete;
     Dispatcher (Dispatcher &&) = delete;
     Dispatcher &operator= (Dispatcher const &) = delete;
@@ -68,7 +49,7 @@ namespace Kokyu
     /// Shut down the dispatcher. The dispatcher will stop processing requests.
     int shutdown ();
 
-    /// Supply this interface with an appripriate implementation.
+    /// Takes ownership of the implementation.
     void implementation (Dispatcher_Impl *);
 
     int activate ();
@@ -76,8 +57,7 @@ namespace Kokyu
     /// @note This class is not intended to be used as a base class.
     ~Dispatcher ();
   private:
-    /// Auto ptr to the implementation. Implementation will be created on the
-    /// heap and deleted automatically when the dispatcher object is destructed.
+    /// Owns the implementation created for this dispatcher.
     std::unique_ptr<Dispatcher_Impl> dispatcher_impl_;
   };
 
@@ -105,18 +85,14 @@ namespace Kokyu
       * (eg. events). The caller is responsible for freeing the
       * returned dynamically allocated memory.
       *
-      * @param attr Configuration information for the dispatcher.
+      * @param attrs Configuration information for the dispatcher.
       *
       * @return pointer to the dispatcher.
       */
     static Dispatcher*
-    create_dispatcher (Dispatcher_Attributes const &attr);
+    create_dispatcher (Dispatcher_Attributes const &attrs);
   };
 } //end of namespace
-
-#if defined (__ACE_INLINE__)
-#include "Kokyu.inl"
-#endif /* __ACE_INLINE__ */
 
 #include /**/ "ace/post.h"
 #endif /* KOKYU_H */

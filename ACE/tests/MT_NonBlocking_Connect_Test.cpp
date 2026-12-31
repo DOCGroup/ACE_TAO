@@ -26,7 +26,10 @@
 #include "ace/Connector.h"
 #include "ace/SOCK_Connector.h"
 #include "ace/Thread_Mutex.h"
+#include <atomic>
 #include <memory>
+#include <vector>
+#include <iterator>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -151,14 +154,14 @@ private:
   CONCURRENCY_STRATEGY cys_;
   BASE_CONNECTOR base_connector_;
 
-  ACE_Atomic_Op<ACE_Thread_Mutex, long> threads_;
+  std::atomic<long> threads_;
 };
 
 int
 Connect_Thread::svc ()
 {
   size_t const nr_names = std::size (hosts);
-  ACE_INET_Addr *addresses = new ACE_INET_Addr[nr_names];
+  std::vector<ACE_INET_Addr> addresses (nr_names);
 
   for (size_t i = 0; i < nr_names; ++i)
     {
@@ -240,8 +243,6 @@ Connect_Thread::svc ()
       // Close the connector.
       this->base_connector_.close ();
     }
-
-  delete[] addresses;
 
   return 0;
 }

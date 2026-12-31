@@ -1,13 +1,11 @@
 #include "server_interceptor.h"
-#include <cstring>
 #include "tao/OctetSeqC.h"
 
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 Ping_Death_Request_Interceptor::Ping_Death_Request_Interceptor (int *counter)
-  : myname_ ("Ping_Death_Interceptor"),
-    counter_ (counter),
+  : counter_ (counter),
     poa_ (PortableServer::POA::_nil())
 {
 }
@@ -21,7 +19,7 @@ Ping_Death_Request_Interceptor::set_poa (PortableServer::POA_ptr poa)
 char *
 Ping_Death_Request_Interceptor::name ()
 {
-  return CORBA::string_dup (this->myname_);
+  return CORBA::string_dup ("Ping_Death_Interceptor");
 }
 
 void

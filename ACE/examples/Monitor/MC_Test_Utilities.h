@@ -18,7 +18,7 @@
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
-using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
+using ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control::Monitor_Control_Types;
 
 #endif /* ACE_HAS_MONITOR_FRAMEWORK==1 */
 

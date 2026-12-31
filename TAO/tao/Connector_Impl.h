@@ -65,8 +65,8 @@ class TAO_Connect_Concurrency_Strategy :
 {
 public:
   TAO_Connect_Concurrency_Strategy () = delete;
-  TAO_Connect_Concurrency_Strategy (TAO_ORB_Core *orb_core);
 
+  explicit TAO_Connect_Concurrency_Strategy (TAO_ORB_Core *orb_core);
 
   /// Activates the Svc_Handler, and if the right wait strategy is in
   /// use, registers the handle with the reactor.

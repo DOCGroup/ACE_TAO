@@ -6,6 +6,8 @@
 #define _SO_GROUP_H_
 
 #include "Library.h"
+#include <memory>
+#include <vector>
 
 /**
  * @brief Holds information used to reduce libraries shared by applications.
@@ -14,7 +16,7 @@ class SO_Group
 {
 public:
   SO_Group ();
-  ~SO_Group ();
+  ~SO_Group () = default;
   SO_Group (SO_Group const &) = delete;
   SO_Group (SO_Group &&) = delete;
   SO_Group &operator= (SO_Group const &) = delete;
@@ -40,9 +42,7 @@ public:
 private:
   Obj_Module undef_wrapper_;
   Sig_List &undefs_;
-  Library **libs_;
-  int max_libs_;
-  int num_libs_;
+  std::vector<std::unique_ptr<Library>> libs_;
 };
 
 #endif //_SO_GROUP_H_

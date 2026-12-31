@@ -4,7 +4,7 @@
 #include "tao/TypeCodeFactory/TypeCodeFactory_Adapter_Impl.h"
 
 // Creates DynUnion using typecodes generated through IDL compiler.
-int runStatic(CORBA::ORB_ptr orb)
+static int runStatic (CORBA::ORB_ptr const orb)
 {
   try
     {
@@ -47,7 +47,7 @@ int runStatic(CORBA::ORB_ptr orb)
 
 // Creates DynUnion from typecode created programmatically
 
-int runDynamic(CORBA::ORB_ptr orb)
+static int runDynamic (CORBA::ORB_ptr const orb)
 {
   try
     {
@@ -60,32 +60,29 @@ int runDynamic(CORBA::ORB_ptr orb)
       eseq[0] = CORBA::string_dup ("ALARM_EVENT");
       eseq[1] = CORBA::string_dup ("LOG_EVENT");
 
-        CORBA::TypeCode_var eventKindTc;
+      CORBA::TypeCode_var const eventKindTc = orb->create_enum_tc ("IDL:DynAnyTest/EventKind:1.0", "EventKind", eseq);
 
-        eventKindTc = orb->create_enum_tc("IDL:DynAnyTest/EventKind:1.0", "EventKind", eseq);
+      // Create typecode for EventData. EventKind tc is used.
 
-        // Create typecode for EventData. EventKind tc is used.
+      CORBA::Any label {};
+      CORBA::UnionMemberSeq useq {};
 
-        CORBA::Any label {};
-        CORBA::UnionMemberSeq useq {};
+      useq.length (2);
 
-        useq.length (2);
+      label <<= DynAnyTest::ALARM_EVENT;
+      useq[0].name = CORBA::string_dup ("ev_data");
+      useq[0].label = label;
+      useq[0].type = CORBA::TypeCode::_duplicate (CORBA::_tc_any);
+      useq[0].type_def = CORBA::IDLType::_nil ();
 
-        label <<= DynAnyTest::ALARM_EVENT;
-        useq[0].name = CORBA::string_dup ("ev_data");
-        useq[0].label = label;
-        useq[0].type = CORBA::TypeCode::_duplicate (CORBA::_tc_any);
-        useq[0].type_def = CORBA::IDLType::_nil ();
+      label <<= DynAnyTest::LOG_EVENT;
+      useq[1].name = CORBA::string_dup ("ev_desc");
+      useq[1].label = label;
+      useq[1].type = CORBA::TypeCode::_duplicate (CORBA::_tc_string);
+      useq[1].type_def = CORBA::IDLType::_nil ();
 
-        label <<= DynAnyTest::LOG_EVENT;
-        useq[1].name = CORBA::string_dup ("ev_desc");
-        useq[1].label = label;
-        useq[1].type = CORBA::TypeCode::_duplicate (CORBA::_tc_string);
-        useq[1].type_def = CORBA::IDLType::_nil ();
-
-        CORBA::TypeCode_var eventDataTc;
-
-        eventDataTc = orb->create_union_tc("IDL:DynAnyTest/EventData:1.0",
+      CORBA::TypeCode_var const eventDataTc =
+        orb->create_union_tc ("IDL:DynAnyTest/EventData:1.0",
                               "EventData",
                               eventKindTc.in (),
                               useq);
@@ -127,6 +124,7 @@ int runDynamic(CORBA::ORB_ptr orb)
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Dynamic Test Failed with exception");
+      return -1;
     }
   return 0;
 }
@@ -137,11 +135,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (runStatic(orb.in()) != 0)
-        return -1;
+      int result = runStatic (orb.in ());
+      if (result == 0)
+      {
+        result = runDynamic (orb.in ());
+      }
 
-      if (runDynamic(orb.in()) != 0)
-        return -1;
+      orb->destroy ();
+      return result;
   }
   catch (CORBA::Exception const &ex)
     {

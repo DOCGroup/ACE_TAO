@@ -8,6 +8,8 @@
 
 #include "Widget_Part.h"
 #include "Widget.h"
+#include <string>
+#include <memory>
 
 /**
  * @class Widget_Part_Impl
@@ -28,14 +30,14 @@ public:
   void print_info () override;
 
   /// Ask the part to remove itself from the widget that contains it.
-  void remove_from_owner () override;
+  std::unique_ptr<Widget_Part> remove_from_owner () override;
 
 private:
   /// The widget that contains this part.
   Widget * const owner_ {};
 
   /// The name of this part.
-  char *name_;
+  std::string const name_;
 
   /// The size of this part.
   int const size_ {};

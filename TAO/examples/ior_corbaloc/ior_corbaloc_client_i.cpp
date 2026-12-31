@@ -9,8 +9,6 @@
  */
 
 #include "ior_corbaloc_client_i.h"
-#include "ace/Get_Opt.h"
-#include "ace/Read_Buffer.h"
 
 int
 IOR_corbaloc_Client_i::run ()
@@ -30,31 +28,33 @@ IOR_corbaloc_Client_i::run ()
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("Object reference is nil for: %s\n"),
-                             corbaloc_url_.c_str() ),
+                             this->corbaloc_url_.c_str ()),
                             1);
         }
 
-      // Invoke a request on the server
       CORBA::Boolean const ret_value = factory->print_status ();
 
-      if (ret_value != 0)
+      if (ret_value)
         {
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("The server has not been contacted. Error!!\n"),
-                    0));
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("The server has not been contacted. Error!!\n")));
+          return -1;
         }
     }
   catch (CosNaming::NamingContext::NotFound const &ex)
     {
       ex._tao_print_exception ("CosNaming::NamingContext::NotFound");
+      return -1;
     }
   catch (CORBA::SystemException const &ex)
     {
       ex._tao_print_exception ("A system exception on client side");
+      return -1;
     }
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
+      return -1;
     }
 
   return 0;
@@ -65,18 +65,19 @@ IOR_corbaloc_Client_i::init (int &argc, ACE_TCHAR *argv[])
 {
   try
     {
-      // First initialize the ORB, that will remove some arguments...
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if(argc < 2){
-              ACE_DEBUG((LM_DEBUG, ACE_TEXT ("\nUsage:\n  %s [corbaloc URL for NameService]\n"), argv[0]));
-              ACE_OS::exit(-1);
-      }
+      if (argc < 2)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("\nUsage:\n  %s [corbaloc URL for NameService]\n"),
+                      argv [0]));
+          return -1;
+        }
 
       this->corbaloc_url_ = argv[1];
 
-      // Get a reference to the Naming Service
-      CORBA::Object_var const naming_context_object = orb->string_to_object (corbaloc_url_.c_str());
+      CORBA::Object_var const naming_context_object = orb->string_to_object (this->corbaloc_url_.c_str ());
 
       if (CORBA::is_nil (naming_context_object.in ()))
         {
@@ -85,7 +86,6 @@ IOR_corbaloc_Client_i::init (int &argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      // Narrow to get the correct reference
       this->naming_context_ =
         CosNaming::NamingContextExt::_narrow (naming_context_object.in ());
 
@@ -104,6 +104,7 @@ IOR_corbaloc_Client_i::init (int &argc, ACE_TCHAR *argv[])
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
+      return -1;
     }
 
   return 0;

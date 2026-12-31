@@ -23,7 +23,7 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::dispatch_info (ACE_Time
                                                            ACE_Timer_Node_Dispatch_Info_T<TYPE> &info)
 {
   ACE_TRACE ("ACE_Timer_Queue_T::dispatch_info");
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, 0));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, 0));
 
   return this->dispatch_info_i (cur_time, info);
 }

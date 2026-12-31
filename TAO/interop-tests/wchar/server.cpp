@@ -55,69 +55,48 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // the run_test script looks for the ior file. By touching it here, the
   // script can run at full speed, rather than timing out waiting for a
   // file that will never come.
-  {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-      ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), &ACE_OS::fclose);
-    if (!output_file)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT("Cannot open output file ")
-                           ACE_TEXT("for writing IOR: %s"),
-                           ior_output_file),
-                          1);
-      }
-    ACE_OS::fprintf (output_file.get (), "no ior\n");
-  }
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
+  if (!output_file)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("Cannot open output file ")
+                         ACE_TEXT("for writing IOR: %s"), ior_output_file), 1);
+    }
+  ACE_OS::fprintf (output_file.get (), "no ior\n");
   ACE_ERROR_RETURN ((LM_ERROR,"This test requires wchar support\n"),0);
 #else
   try
     {
-        // Initialize orb
-        CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-        if (parse_args(argc, argv))
-          {
-            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("failed to parse args")), 1);
-          }
-
-        //Get reference to Root POA
-        CORBA::Object_var obj =
-        orb->resolve_initial_references("RootPOA");
-
-        PortableServer::POA_var const poa =
-          PortableServer::POA::_narrow(obj.in ());
-
-        PortableServer::POAManager_var const mgr =
-          poa->the_POAManager();
-
-        // Activate POA Manager
-        mgr->activate ();
-
-        // Create an object
-        interop_WChar_Passer_i servant (orb.in (), verbose);
-
-        // Register the servant with the RootPOA, obtain its object
-        // reference, stringify it, and write it to a file.
-        obj = poa->servant_to_reference(std::addressof (servant));
-
-        CORBA::String_var const str =
-          orb->object_to_string(obj.in ());
-
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      if (parse_args (argc, argv) != 0)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, ACE_TEXT("w")), &ACE_OS::fclose);
-          if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT("Cannot open output file ")
-                               ACE_TEXT("for writing IOR: %s"),
-                              ior_output_file),
-                              1);
-          ACE_OS::fprintf (output_file.get (), "%s", str.in ());
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("failed to parse args")), 1);
         }
 
-        // Accept requests
-        orb->run ();
-        orb->destroy ();
+      CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POAManager_var const mgr = poa->the_POAManager ();
+      mgr->activate ();
+
+      interop_WChar_Passer_i servant (orb.in (), verbose);
+      obj = poa->servant_to_reference (std::addressof (servant));
+      CORBA::String_var const str = orb->object_to_string (obj.in ());
+
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT("Cannot open output file ")
+                               ACE_TEXT("for writing IOR: %s"), ior_output_file), 1);
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", str.in ());
       }
+
+      orb->run ();
+      orb->destroy ();
+    }
     catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("uncaught exception");

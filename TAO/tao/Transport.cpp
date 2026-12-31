@@ -1,5 +1,4 @@
 #include "tao/Transport.h"
-#include <cstring>
 #include <memory>
 
 #include "tao/LF_Follower.h"
@@ -34,6 +33,7 @@
 #include "ace/High_Res_Timer.h"
 #include "ace/CORBA_macros.h"
 #include "ace/Truncate.h"
+#include <cstring>
 #include <chrono>
 
 #if !defined (__ACE_INLINE__)
@@ -127,8 +127,6 @@ TAO_Transport::TAO_Transport (CORBA::ULong tag,
   : tag_ (tag)
   , orb_core_ (orb_core)
   , cache_map_entry_ (nullptr)
-  , tms_ (nullptr)
-  , ws_ (nullptr)
   , bidirectional_flag_ (-1)
   , opening_connection_role_ (TAO::TAO_UNSPECIFIED_ROLE)
   , head_ (nullptr)
@@ -138,18 +136,16 @@ TAO_Transport::TAO_Transport (CORBA::ULong tag,
   , last_activity_ (monotonic_milliseconds ())
   , transport_timer_ (this)
   , handler_lock_ (orb_core->resource_factory ()->create_cached_connection_lock ())
-  , id_ ((size_t) this)
+  , id_ (reinterpret_cast<size_t> (this))
   , purging_order_ (0)
   , recv_buffer_size_ (0)
   , sent_byte_count_ (0)
   , is_connected_ (false)
   , connection_closed_on_read_ (false)
-  , messaging_object_ (nullptr)
   , char_translator_ (nullptr)
   , wchar_translator_ (nullptr)
   , tcs_set_ (false)
   , first_request_ (true)
-  , partial_message_ (nullptr)
 #if TAO_HAS_SENDFILE == 1
     // The ORB has been configured to use the MMAP allocator, meaning
     // we could/should use sendfile() to send data.  Cast once rather
@@ -160,29 +156,23 @@ TAO_Transport::TAO_Transport (CORBA::ULong tag,
       dynamic_cast<TAO_MMAP_Allocator *> (
         orb_core->output_cdr_buffer_allocator ()))
 #endif  /* TAO_HAS_SENDFILE==1 */
-#if TAO_HAS_TRANSPORT_CURRENT == 1
-  , stats_ (nullptr)
-#endif /* TAO_HAS_TRANSPORT_CURRENT == 1 */
   , flush_in_post_open_ (false)
 {
-  ACE_NEW (this->messaging_object_,
-            TAO_GIOP_Message_Base (orb_core,
-                                   this,
-                                   input_cdr_size));
+  this->messaging_object_ = std::make_unique<TAO_GIOP_Message_Base> (orb_core, this, input_cdr_size);
 
   TAO_Client_Strategy_Factory *cf = this->orb_core_->client_factory ();
 
   // Create WS now.
-  this->ws_ = cf->create_wait_strategy (this);
+  this->ws_.reset (cf->create_wait_strategy (this));
 
   // Create TMS now.
-  this->tms_ = cf->create_transport_mux_strategy (this);
+  this->tms_.reset (cf->create_transport_mux_strategy (this));
 
 #if TAO_HAS_TRANSPORT_CURRENT == 1
   // Allocate stats
-  ACE_NEW_THROW_EX (this->stats_,
-                    TAO::Transport::Stats,
-                    CORBA::NO_MEMORY ());
+  TAO::Transport::Stats *stats {};
+  ACE_NEW_THROW_EX (stats, TAO::Transport::Stats, CORBA::NO_MEMORY ());
+  this->stats_.reset (stats);
 #endif /* TAO_HAS_TRANSPORT_CURRENT == 1 */
 }
 
@@ -194,13 +184,13 @@ TAO_Transport::~TAO_Transport ()
                   this->id_));
     }
 
-  delete this->messaging_object_;
+  this->messaging_object_.reset ();
 
-  delete this->ws_;
+  this->ws_.reset ();
 
-  delete this->tms_;
+  this->tms_.reset ();
 
-  delete this->handler_lock_;
+  this->handler_lock_.reset ();
 
   if (!this->is_connected_)
     {
@@ -211,7 +201,7 @@ TAO_Transport::~TAO_Transport ()
 
   // Release the partial message block, however we may
   // have never allocated one.
-  ACE_Message_Block::release (this->partial_message_);
+  this->partial_message_.reset ();
 
   // By the time the destructor is reached here all the connection stuff
   // *must* have been cleaned up.
@@ -222,7 +212,7 @@ TAO_Transport::~TAO_Transport ()
   ACE_ASSERT (this->cache_map_entry_ == nullptr);
 
 #if TAO_HAS_TRANSPORT_CURRENT == 1
-  delete this->stats_;
+  this->stats_.reset ();
 #endif /* TAO_HAS_TRANSPORT_CURRENT == 1 */
   if (TAO_debug_level > 9)
     {
@@ -595,11 +585,12 @@ TAO_Transport::handle_output (TAO::Transport::Drain_Constraints const & dc)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - Transport[%B]::handle_output")
-                  ACE_TEXT (" - block_on_io=%d, timeout=%d.%06d\n"),
+                  ACE_TEXT (" - block_on_io=%d, timeout=%:.%06q\n"),
                   this->id (),
                   dc.block_on_io(),
                   dc.timeout() ? dc.timeout()->sec() : static_cast<time_t> (-1),
-                  dc.timeout() ? dc.timeout()->usec() : -1 ));
+                  static_cast<ACE_INT64> (
+                    dc.timeout() ? dc.timeout()->usec() : -1)));
     }
 
   // The flushing strategy (potentially via the Reactor) wants to send
@@ -1383,7 +1374,7 @@ TAO_Transport::check_buffering_constraints_i (TAO_Stub *stub, bool &must_flush)
   TAO::Transport_Queueing_Strategy *queue_strategy =
     stub->transport_queueing_strategy ();
 
-  bool constraints_reached = true;
+  bool constraints_reached {true};
 
   if (queue_strategy)
     {
@@ -1505,7 +1496,7 @@ TAO_Transport::send_asynchronous_message_i (TAO_Stub *stub,
 {
   // Let's figure out if the message should be queued without trying
   // to send first:
-  bool try_sending_first = true;
+  bool try_sending_first {true};
 
   bool const queue_empty = this->queue_is_empty_i ();
 
@@ -2127,7 +2118,7 @@ TAO_Transport::handle_input_parse_data  (TAO_Resume_Handle &rh,
   char buf [TAO_MAXBUFSIZE + ACE_CDR::MAX_ALIGNMENT];
 
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
-  (void) std::memset (buf, '\0', sizeof buf);
+  std::memset (buf, '\0', sizeof buf);
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
 
   // Create a data block
@@ -2940,8 +2931,9 @@ TAO_Transport::allocate_partial_message_block ()
        // + this->messaging_object ()->fragment_header_length ();
        // deprecated, conflicts with not-single_read_opt.
 
-      ACE_NEW (this->partial_message_,
-               ACE_Message_Block (partial_message_size));
+      this->partial_message_ = ACE_Message_Block_Unique_Ptr {
+        new ACE_Message_Block (partial_message_size)
+      };
     }
 }
 

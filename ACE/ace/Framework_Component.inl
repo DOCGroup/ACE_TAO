@@ -18,7 +18,7 @@ ACE_INLINE int
 ACE_Framework_Repository::current_size () const
 {
   ACE_TRACE ("ACE_Framework_Repository::current_size");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, const_cast <ACE_SYNCH_MUTEX&>(this->lock_), -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
   return this->current_size_;
 }
 
@@ -26,7 +26,7 @@ ACE_INLINE int
 ACE_Framework_Repository::total_size () const
 {
   ACE_TRACE ("ACE_Framework_Repository::total_size");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, const_cast <ACE_SYNCH_MUTEX&>(this->lock_), -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
   return this->total_size_;
 }
 

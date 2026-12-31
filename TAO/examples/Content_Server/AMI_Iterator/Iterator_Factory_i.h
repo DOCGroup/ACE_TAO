@@ -9,6 +9,8 @@
 
 #include "Web_ServerS.h"
 
+#include <string>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -31,6 +33,9 @@ class Content_Iterator_i;
 class Iterator_Factory_i : virtual public POA_Web_Server::Iterator_Factory
 {
 public:
+  Iterator_Factory_i () = default;
+  Iterator_Factory_i (Iterator_Factory_i const&) = delete;
+  Iterator_Factory_i (Iterator_Factory_i&&) = delete;
   Iterator_Factory_i& operator= (Iterator_Factory_i const&) = delete;
   Iterator_Factory_i& operator= (Iterator_Factory_i&&) = delete;
   /**
@@ -44,12 +49,10 @@ public:
                      Web_Server::Metadata_Type_out metadata) override;
 
   /// Set the file modification date in the metadata structure.
-  int modification_date (ACE_stat *file_status,
-                         Web_Server::Metadata_Type_out metadata);
+  int modification_date (ACE_stat const& file_status, Web_Server::Metadata_Type& metadata);
 
   /// Set the type of file content in the metadata structure.
-  int content_type (char const *filename,
-                    Web_Server::Metadata_Type_out metadata);
+  int content_type (std::string const& filename, Web_Server::Metadata_Type& metadata);
 };
 
 #endif  /* ITERATOR_FACTORY_I_H */

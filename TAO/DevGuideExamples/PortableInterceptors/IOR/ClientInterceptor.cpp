@@ -4,6 +4,8 @@
 #include "tao/PI/ClientRequestInfo.h"
 
 #include <iostream>
+#include <string>
+#include <utility>
 
 constexpr CORBA::ULong service_ctx_id = 0xdeed;
 
@@ -55,10 +57,14 @@ ClientInterceptor::send_request (
   try
     {
       IOP::TaggedComponent_var myTag = ri->get_effective_component(tagID);
-      char *tag =
-        reinterpret_cast<char*> (myTag->component_data.get_buffer());
+      std::string tag;
+      if (myTag->component_data.length () != 0)
+        {
+          tag.assign (reinterpret_cast<char const *> (myTag->component_data.get_buffer ()),
+                      myTag->component_data.length ());
+        }
 
-      std::cout << "IOR Tag is : " << tag << std::endl;
+      std::cout << "IOR Tag is : " << tag.c_str () << std::endl;
     }
   catch(...)
     {
@@ -75,7 +81,8 @@ ClientInterceptor::send_request (
   CORBA::Any gid_as_any;
   gid_as_any <<= gid;
 
-  sc.context_data = *codec->encode(gid_as_any);
+  CORBA::OctetSeq_var encoded {this->codec->encode (gid_as_any)};
+  sc.context_data = std::move (encoded.inout ());
 
   // Add this context to the service context list.
   ri->add_request_service_context (sc, false);

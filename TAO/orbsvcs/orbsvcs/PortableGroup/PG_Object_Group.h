@@ -31,7 +31,8 @@
 #include "orbsvcs/PortableGroupC.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "ace/Hash_Map_Manager_T.h"
-#include "ace/ACE.h"
+#include <optional>
+#include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -71,8 +72,8 @@ namespace TAO
       /// TRUE if this is primary member
       CORBA::Boolean is_primary_ {};
 
-      ///////////////
-      // Methods
+      /// @name Methods
+      /// @{
 
       /// Construct an application-supplied member.
       MemberInfo (CORBA::Object_ptr member, PortableGroup::Location const & location);
@@ -84,6 +85,7 @@ namespace TAO
         PortableGroup::GenericFactory_ptr factory,
         PortableGroup::GenericFactory::FactoryCreationId factory_id);
       ~MemberInfo();
+      /// @}
     };
 
     using MemberMapMutex = TAO_SYNCH_MUTEX;
@@ -102,7 +104,8 @@ namespace TAO
       MemberMapMutex>;
 
   public:
-    PG_Object_Group &operator= (PG_Object_Group const &) = delete;
+    /// @name Construction and destruction
+    /// @{
     /**
      * @@TODO DOC
      */
@@ -126,11 +129,10 @@ namespace TAO
     virtual ~PG_Object_Group ();
     PG_Object_Group (PG_Object_Group &&) = delete;
     PG_Object_Group &operator= (PG_Object_Group &&) = delete;
+    PG_Object_Group (PG_Object_Group const &) = delete;
+    PG_Object_Group &operator= (PG_Object_Group const &) = delete;
+    /// @}
 
-    /////////////////
-    // public methods
-
-  public:
     /// return a duplicated reference to this group (IOGR)
     PortableGroup::ObjectGroup_ptr reference() const;
 
@@ -254,6 +256,8 @@ namespace TAO
     virtual std::optional<std::string> get_name ();
 
   private:
+    /// @name Implementation methods
+    /// @{
     int increment_version ();
 
     void distribute_iogr ();
@@ -264,21 +268,16 @@ namespace TAO
     virtual PortableGroup::ObjectGroup_ptr add_member_to_iogr(CORBA::Object_ptr member);
 
     void clear_members_map ();
+    /// @}
 
   private:
+    /// @name Disabled operations
+    /// @{
     PG_Object_Group ();
-    PG_Object_Group (PG_Object_Group const & rhs);
+    /// @}
 
-
-    /////////////////
-    // Static Methods
-  public:
-    ///////////////
-    // Static Data
-  private:
-    ///////////////
-    // Data Members
-  private:
+    /// @name Data members
+    /// @{
     /**
      * Protect internal state.
      */
@@ -296,13 +295,12 @@ namespace TAO
     TAO::PG_Object_Group_Manipulator & manipulator_;
 
     /// boolean true if updates should be distributed
-    int distribute_;
+    int distribute_ { 1 };
 
     /// boolean true if empty group
-    int empty_;
+    bool empty_ {true};
 
     std::string role_;
-
 
     PortableGroup::TypeId_var type_id_;
 
@@ -330,9 +328,10 @@ namespace TAO
      * an optional attribute of the object group which is a string
      * name that is assigned to the object group by the creator.
      */
-    char* group_name_;
+    std::optional<std::string> group_name_;
 
-    // group members
+    /// The map stores raw pointers; PG_Object_Group owns and deletes each
+    /// MemberInfo when a member is removed or the group is destroyed.
     MemberMap members_;
 
     PortableGroup::Location primary_location_;
@@ -345,6 +344,7 @@ namespace TAO
     PortableGroup::InitialNumberMembersValue initial_number_members_ {};
     PortableGroup::MinimumNumberMembersValue minimum_number_members_ {};
     PortableGroup::FactoryInfos group_specific_factories_;
+    /// @}
   };
 } // namespace TAO
 

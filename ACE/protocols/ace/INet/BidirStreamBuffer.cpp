@@ -1,10 +1,10 @@
 #ifndef ACE_IOS_BIDIR_STREAM_BUFFER_CPP
 #define ACE_IOS_BIDIR_STREAM_BUFFER_CPP
-#include <cstring>
 
 #include "ace/INet/BidirStreamBuffer.h"
-#include "ace/OS_Memory.h"
-#include "ace/OS_NS_string.h"
+#include "ace/OS_Errno.h"
+#include <cstring>
+#include <stdexcept>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -22,14 +22,13 @@ namespace ACE
         stream_ (sh),
         interceptor_ (nullptr)
       {
+        if (bufsz < 5)
+          {
+            throw std::invalid_argument ("INet stream buffer must hold at least five characters");
+          }
+        this->read_buffer_ = std::make_unique<char_type[]> (bufsz);
+        this->write_buffer_ = std::make_unique<char_type[]> (bufsz);
         this->stream_->add_reference ();
-
-        char_type* p = 0;
-        ACE_NEW_NORETURN (p, char_type [bufsz]);
-        this->read_buffer_.reset (p);
-        p = 0;
-        ACE_NEW_NORETURN (p, char_type [bufsz]);
-        this->write_buffer_.reset (p);
 
         this->reset_buffers ();
       }
@@ -51,12 +50,24 @@ namespace ACE
 
         if (c != char_traits::eof ())
         {
+          if (this->pptr () == this->pbase () + this->bufsize_
+              && this->flush_buffer () == -1)
+            {
+              return char_traits::eof ();
+            }
           *this->pptr () = char_traits::to_char_type (c);
           this->pbump (1);
         }
-        if (this->flush_buffer () == std::streamsize (-1)) return char_traits::eof ();
+        if (this->flush_buffer () == std::streamsize (-1))
+          {
+            if (c != char_traits::eof ())
+              {
+                this->pbump (-1);
+              }
+            return char_traits::eof ();
+          }
 
-        return c;
+        return char_traits::not_eof (c);
       }
 
     template <class ACE_CHAR_T, class STREAM_HANDLER, class TR>
@@ -124,6 +135,13 @@ namespace ACE
             }
         }
         return 0;
+      }
+
+    template <class ACE_CHAR_T, class STREAM_HANDLER, class TR>
+    STREAM_HANDLER&
+    BasicBidirStreamBuffer<ACE_CHAR_T, STREAM_HANDLER, TR>::stream ()
+      {
+        return *this->stream_;
       }
 
     template <class ACE_CHAR_T, class STREAM_HANDLER, class TR>
@@ -214,6 +232,11 @@ namespace ACE
           this->pbump (-n);
           return n;
         }
+        if (n_out > 0 && n_out < n)
+          {
+            std::memmove (this->pbase (), this->pbase () + n_out, (n - n_out) * sizeof (char_type));
+            this->pbump (-n_out);
+          }
         return -1;
       }
 

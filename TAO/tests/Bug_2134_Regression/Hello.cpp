@@ -26,12 +26,11 @@ public:
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status {};
-  CORBA::ORB_var orb = CORBA::ORB::_nil ();
 
   try
     {
       // Initialize the ORB
-      orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // create Hello object
       Test::Hello_impl hello_i;

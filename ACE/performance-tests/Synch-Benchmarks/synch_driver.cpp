@@ -20,9 +20,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        sri.next (sr) != 0; )
     {
       // This would greatly benefit from RTTI typesafe downcasting...
-      ACE_Service_Type_Impl const *type = sr->type ();
-      void const *obj = type->object ();
-      ACE_Service_Object *so = static_cast<ACE_Service_Object *> (const_cast<void *> (obj));
+      const ACE_Service_Type_Impl *type = sr->type ();
+      void * const obj = type->object ();
+      ACE_Service_Object *so = static_cast<ACE_Service_Object *> (obj);
       Benchmark_Base *bb = static_cast<Benchmark_Base *> (so);
 
       if (bb->benchmark_type () == Benchmark_Base::METHOD)

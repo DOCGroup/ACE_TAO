@@ -7,9 +7,11 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 
 #include "ace/TMCast/Group.hpp"
+
+#include <cstdio>
+#include <cstring>
 
 class Args {};
 
@@ -19,13 +21,16 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
   int status {};
   try
   {
-    if (argc < 4) throw Args ();
+    if (argc < 4)
+    {
+      throw Args {};
+    }
 
-    bool receiver (true);
-
-    if (argv[1][0] == 'r') receiver = true;
-    else if (argv[1][0] == 's') receiver = false;
-    else throw Args ();
+    if (argv[1][0] != 'r' && argv[1][0] != 's')
+    {
+      throw Args {};
+    }
+    bool const receiver {argv[1][0] == 'r'};
 
     if (!receiver)
     {
@@ -38,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
     if (receiver)
     {
-      for (char buffer[256];;)
+      for (char buffer[256] {}; ;)
       {
         group.recv (buffer, sizeof (buffer));
 
@@ -48,19 +53,20 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     else
     {
       char buffer[256] {};
+      ACE_UINT64 const usec_per_sec {1000000U};
 
-      for (unsigned long i {}; i < 1000; i++)
+      for (unsigned long i {}; i < 1000; ++i)
       {
         // Sleep some random time around 1 sec.
 
-        ACE_UINT64 tmpl = 1000000U;
-        unsigned long const t = static_cast<unsigned long> (((tmpl * ACE_OS::rand ()) / RAND_MAX));
+        unsigned long const t {
+          static_cast<unsigned long> ((usec_per_sec * ACE_OS::rand ()) / RAND_MAX)};
 
         // ACE_DEBUG ((LM_DEBUG, "sleeping for %u\n", t));
 
         ACE_OS::sleep (ACE_Time_Value (0, t));
 
-        ACE_OS::sprintf (buffer, "message # %lu", i);
+        std::snprintf (buffer, sizeof (buffer), "message # %lu", i);
 
         try
         {

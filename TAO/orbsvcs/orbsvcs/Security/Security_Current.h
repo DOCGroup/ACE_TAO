@@ -82,7 +82,7 @@ public:
 
 protected:
   /// Protected to force allocation on the heap.
-  ~TAO_Security_Current () override;
+  ~TAO_Security_Current () override = default;
 
   /// Fully initialize this object.  This method is used predominantly
   /// to set the ORB core pointer.

@@ -14,7 +14,7 @@ Client_Task::Client_Task (ACE_TCHAR const *ior,
 int
 Client_Task::svc ()
 {
-  CORBA::Boolean exception = false;
+  bool exception {};
   try
     {
       CORBA::Object_var const tmp = this->corb_->string_to_object (input_);

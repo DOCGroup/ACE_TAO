@@ -35,7 +35,7 @@
 class Identity_Client
 {
 public:
-  Identity_Client ();
+  Identity_Client () = default;
   ~Identity_Client () = default;
   Identity_Client (Identity_Client const &) = delete;
   Identity_Client (Identity_Client &&) = delete;
@@ -54,13 +54,14 @@ private:
   /// The ORB manager.
   TAO_ORB_Manager orb_manager_;
 
-  /// The ior of the <Object_Group_Factory> object we shall use to
-  /// to obtain an <Object_Group> object.
+  /// The ior of the @c Object_Group_Factory object we shall use to
+  /// to obtain an @c Object_Group object.
+  /// Borrowed from the command-line arguments.
   ACE_TCHAR const *group_factory_ior_ {};
 
   /// Number of times to invoke @c get_name method on @c Identity
   /// objects.  The default value is 5.
-  size_t number_of_invocations_;
+  size_t number_of_invocations_ {5};
 
   /**
    * Flag indicating which @c Object_Group to use to obtain references

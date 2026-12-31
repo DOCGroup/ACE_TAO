@@ -29,17 +29,17 @@ int Map_Example::run ()
 {
   ACE_TRACE ("Map_Example::run");
 
-  // Corresponding KeyType objects are created on the fly.
+  // Construct explicit KeyType values for the integer keys.
   for (int i = 0; i < 100; ++i)
     {
-      map_.bind (i, DataElement (i));
+      map_.bind (KeyType (i), DataElement (i));
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Map has\n")));
   for (int j = 0; j < 100; ++j)
     {
       DataElement d;
-      map_.find (j,d);
+      map_.find (KeyType (j), d);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), d.getData ()));
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));

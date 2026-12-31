@@ -134,7 +134,7 @@ public:
   /// @}
 private:
   /// Parse an argument to set the type of collections used.
-  int parse_collection_arg (ACE_TCHAR *opt);
+  int parse_collection_arg (ACE_TCHAR const *opt);
 
 private:
   /// Several flags to control the kind of object created.

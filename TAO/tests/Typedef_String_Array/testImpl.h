@@ -12,5 +12,5 @@ public:
   void get_strings (ArrayOfString_out strings) override;
 
 private:
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_;
 };

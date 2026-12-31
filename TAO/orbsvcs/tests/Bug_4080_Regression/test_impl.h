@@ -22,6 +22,7 @@ private:
   CORBA::ORB_var orb_;
   ACE_Barrier barrier_;
   TAO_SYNCH_MUTEX lock_;
+  bool shutdown_ {};
 };
 
 #endif // _TEST_IMPL_H_

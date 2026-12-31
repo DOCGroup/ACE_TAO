@@ -4,7 +4,7 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
   bool expect_error {};
 };
 
@@ -41,7 +41,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
+  Client_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -51,16 +51,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
-      Test::Hello_var const hello = Test::Hello::_narrow(tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (object.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              ACE_TEXT ("Nil Test::Hello reference <%s>\n"),
-                             options.ior),
+                             options.ior.c_str ()),
                             1);
         }
 

@@ -12,6 +12,9 @@
 #include "ace/Null_Mutex.h"
 #include "ace/OS_QoS.h"
 
+#include <memory>
+#include <vector>
+
 /**
  * @class Fill_ACE_QoS
  * This class helps users to add new flow specs and provides
@@ -21,9 +24,6 @@
 class Fill_ACE_QoS
 {
 public:
-  using FLOW_SPEC_HASH_MAP = ACE_Hash_Map_Manager<ACE_CString, ACE_Flow_Spec *, ACE_Null_Mutex>;
-
-  //Initialization and termination methods.
   Fill_ACE_QoS ();
   ~Fill_ACE_QoS () = default;
   Fill_ACE_QoS (Fill_ACE_QoS const &) = delete;
@@ -47,18 +47,21 @@ public:
                        ACE_CString const &recv_flow_name,
                        ACE_CString const &send_flow_name);
 
-  /// Returns the hash map of flowspecs indexed by flowspec name.
-  FLOW_SPEC_HASH_MAP& map ();
+  /// Add an owned flow specification indexed by its name.
+  int bind_flow_spec (ACE_CString const &name, std::unique_ptr<ACE_Flow_Spec> flow_spec);
 
 private:
-  // The Service Provider is currently set to NULL for all ACE_QoS.
+  using FLOW_SPEC_HASH_MAP = ACE_Hash_Map_Manager<ACE_CString, ACE_Flow_Spec *, ACE_Null_Mutex>;
+
+  /// The Service Provider is currently set to NULL for all ACE_QoS.
   static iovec const iov_;
 
-  // A NO_TRAFFIC flow spec. Senders set the receiving qos to this
-  // while the receivers set the sending qos to this.
-  ACE_Flow_Spec *default_traffic_;
+  /// A NO_TRAFFIC flow spec. Senders set the receiving qos to this
+  /// while the receivers set the sending qos to this.
+  std::unique_ptr<ACE_Flow_Spec> default_traffic_;
 
-  // A list of flowspecs indexed by the flowspec name.
+  /// The map uses borrowed pointers; the vector owns the flow specs.
+  std::vector<std::unique_ptr<ACE_Flow_Spec>> flow_specs_;
   FLOW_SPEC_HASH_MAP flow_spec_map_;
 };
 

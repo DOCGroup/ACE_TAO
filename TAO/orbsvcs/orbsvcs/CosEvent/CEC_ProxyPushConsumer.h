@@ -125,7 +125,7 @@ private:
   ACE_Lock* lock_ {};
 
   /// The reference count.
-  CORBA::ULong refcount_;
+  CORBA::ULong refcount_ { 1 };
 
   /// The supplier -- use apply_policy() instead of assigning directly to
   /// supplier_.  This will keep supplier_ and nopolicy_supplier_ in sync.

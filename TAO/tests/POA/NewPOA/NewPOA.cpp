@@ -14,8 +14,6 @@
  */
 #include "tao/PortableServer/PortableServer.h"
 #include "tao/ORB.h"
-
-#include "ace/SString.h"
 #include "ace/Log_Msg.h"
 
 void
@@ -82,24 +80,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->create_lifespan_policy (PortableServer::TRANSIENT);
 
       // Creation of the firstPOA
-      ACE_CString name = "firstPOA";
       PortableServer::POA_var const first_poa =
-        root_poa->create_POA (name.c_str (),
+        root_poa->create_POA ("firstPOA",
                               PortableServer::POAManager::_nil (),
                               policies);
 
       // Creation of the new POA, i.e. firstPOA/secondPOA
-      name = "secondPOA";
       PortableServer::POA_var const second_poa =
-        first_poa->create_POA (name.c_str (),
+        first_poa->create_POA ("secondPOA",
                                PortableServer::POAManager::_nil (),
                                policies);
 
       // Creating thirdPOA.
-      name = "thirdPOA";
-
       PortableServer::POA_var const third_poa =
-        root_poa->create_POA (name.c_str (),
+        root_poa->create_POA ("thirdPOA",
                               PortableServer::POAManager::_nil (),
                               policies);
 

@@ -31,7 +31,7 @@
 /// SMI value structure conforming with the SMI RFC.
 ///
 /// SMI value portion of a VarBind.
-typedef struct {
+struct SmiVALUE {
           /// Insert the SNMP_SYNTAX value for the type.
           SmiUINT32 syntax;
         union   {
@@ -51,7 +51,8 @@ typedef struct {
           /// SNMP_SYNTAX_NOSUCHINSTANCE, and SNMP_SYNTAX_ENDOFMIBVIEW.
           SmiBYTE   empty;
                   }   value;
-}    SmiVALUE, *SmiLPVALUE;
+};
+using SmiLPVALUE = SmiVALUE *;
 
 /// An abstract (pure virtual) class that serves as the base class
 /// for all specific SNMP syntax types.

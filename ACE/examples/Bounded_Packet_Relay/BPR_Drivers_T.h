@@ -15,6 +15,7 @@
 #define _BPR_DRIVERS_T_H_
 
 #include "ace/Functor.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -41,8 +42,8 @@ template <class TQ>
 class Bounded_Packet_Relay_Driver
 {
 public:
-  Bounded_Packet_Relay_Driver ();
-  virtual ~Bounded_Packet_Relay_Driver ();
+  Bounded_Packet_Relay_Driver () = default;
+  virtual ~Bounded_Packet_Relay_Driver () = default;
   Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver const &) = delete;
   Bounded_Packet_Relay_Driver (Bounded_Packet_Relay_Driver &&) = delete;
   Bounded_Packet_Relay_Driver &operator= (Bounded_Packet_Relay_Driver const &) = delete;
@@ -108,52 +109,51 @@ public:
   void logging_level (int ll);
 
 protected:
-  // = Major Driver Mechanisms
-
+  /// @name Driver mechanisms
+  /// @{
   /// Timer queue for transmission timeouts.
   TQ timer_queue_;
 
-  // = Set of commands to be executed.
-
   /// Set packet count command.
-  ACE_Command_Base *packet_count_cmd_;
+  std::unique_ptr<ACE_Command_Base> packet_count_cmd_ {};
 
   /// Set arrival period command.
-  ACE_Command_Base *arrival_period_cmd_;
+  std::unique_ptr<ACE_Command_Base> arrival_period_cmd_ {};
 
   /// Set transmit period command.
-  ACE_Command_Base *transmit_period_cmd_;
+  std::unique_ptr<ACE_Command_Base> transmit_period_cmd_ {};
 
   /// Set duration limit command.
-  ACE_Command_Base *duration_limit_cmd_;
+  std::unique_ptr<ACE_Command_Base> duration_limit_cmd_ {};
 
   /// Set logging level command.
-  ACE_Command_Base *logging_level_cmd_;
+  std::unique_ptr<ACE_Command_Base> logging_level_cmd_ {};
 
   /// Run transmission command.
-  ACE_Command_Base *run_transmission_cmd_;
+  std::unique_ptr<ACE_Command_Base> run_transmission_cmd_ {};
 
   /// Cancel transmission command.
-  ACE_Command_Base *cancel_transmission_cmd_;
+  std::unique_ptr<ACE_Command_Base> cancel_transmission_cmd_ {};
+  /// @}
 
   /// Report statistics command.
-  ACE_Command_Base *report_stats_cmd_;
+  std::unique_ptr<ACE_Command_Base> report_stats_cmd_ {};
 
   /// Shut down the driver.
-  ACE_Command_Base *shutdown_cmd_;
+  std::unique_ptr<ACE_Command_Base> shutdown_cmd_ {};
 
 private:
   /// Count of packets to send in a transmission.
-  u_long packet_count_;
+  u_long packet_count_ {1000};
 
   /// Rate at which input packets are to arrive.
-  u_long arrival_period_;
+  u_long arrival_period_ {10000};
 
   /// Rate at which packets are to be relayed (usec).
-  u_long send_period_;
+  u_long send_period_ {10000};
 
   /// Limit on the duration of the transmission (usec).
-  u_long duration_limit_;
+  u_long duration_limit_ {20000000};
 
   /// Logging level.
   int logging_level_ {};

@@ -4,6 +4,7 @@
 
 # if defined (ACE_HAS_THREADS)
 
+#include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Service_Repository.h"
 #include "ace/Get_Opt.h"
@@ -18,10 +19,7 @@ Baseline_Test_Options baseline_options;
 // and the test statistics.
 
 Baseline_Test_Base::Baseline_Test_Base ()
-  : Benchmark_Base (Benchmark_Base::BASELINE),
-    yield_method_ (Baseline_Test_Options::USE_SLEEP_ZERO),
-    iteration_ (DEFAULT_ITERATIONS),
-    what_(TEST_LOCK)
+  : Benchmark_Base (Benchmark_Base::BASELINE)
 {
 }
 
@@ -38,17 +36,18 @@ Baseline_Test_Base::parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
-      {
-      case 'i':                 // Total iterations
+  {
+      switch (c)
         {
-          int const tmp = ACE_OS::atoi (get_opt.opt_arg ());
-          if (tmp <= 0)
-            {
-              ACE_ERROR_RETURN ((LM_ERROR,
+        case 'i':                 // Total iterations
+          {
+            int const tmp = ACE_OS::atoi (get_opt.opt_arg ());
+            if (tmp <= 0)
+              {
+                ACE_ERROR_RETURN ((LM_ERROR,
                                    "%d is not a valid value for iteration\n",
                                    tmp), -1);
-            }
+              }
           else
             {
               this->iteration_ = static_cast<size_t> (tmp);
@@ -56,33 +55,34 @@ Baseline_Test_Base::parse_args (int argc, ACE_TCHAR *argv[])
           }
           break;
 
-      case 'y':                 // Use thr_yield.
-        this->yield_method_ = Baseline_Test_Options::USE_THR_YIELD;
-        break;
+        case 'y':                 // Use thr_yield.
+          this->yield_method_ = Baseline_Yield_Method::thread_yield;
+          break;
 
-      case 'l':
-        this->what_ = TEST_LOCK;
-        break;
+        case 'l':
+          this->what_ = Lock_Type::lock;
+          break;
 
-      case 'r':
-        this->what_ = TEST_READLOCK;
-        break;
+        case 'r':
+          this->what_ = Lock_Type::read_lock;
+          break;
 
-      case 'w':
-        this->what_ = TEST_WRITELOCK;
-        break;
+        case 'w':
+          this->what_ = Lock_Type::write_lock;
+          break;
 
-      default:
-        ACE_ERROR ((LM_ERROR, "Invalid argument %c used\n", c));
-        break;
-      }
+        default:
+          ACE_ERROR ((LM_ERROR, "Invalid argument %c used\n", c));
+          break;
+        }
+  }
   return 0;
 }
 
 void
 Baseline_Test_Base::yield () const
 {
-  if (this->yield_method_ == Baseline_Test_Options::USE_SLEEP_ZERO)
+  if (this->yield_method_ == Baseline_Yield_Method::sleep_zero)
     {
       ACE_OS::sleep (0);
     }
@@ -90,15 +90,6 @@ Baseline_Test_Base::yield () const
   {
     ACE_OS::thr_yield ();
   }
-}
-
-Baseline_Test_Options::Baseline_Test_Options ()
-  : test_try_lock_ (0),
-    verbose_ (0),
-    current_yield_method_ (0),
-    current_iteration_ (0),
-    total_iteration_ (DEFAULT_ITERATIONS)
-{
 }
 
 int
@@ -129,16 +120,14 @@ Baseline_Test_Options::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
-Baseline_Test_Options::reset_params (size_t iteration,
-                                     int yield)
+void
+Baseline_Test_Options::reset_params (size_t iteration, Baseline_Yield_Method yield)
 {
   this->current_iteration_ = 0;
   this->timer.reset ();
 
   this->current_yield_method_ = yield;
   this->total_iteration_ = iteration;
-  return 0;
 }
 
 void
@@ -150,17 +139,16 @@ Baseline_Test_Options::print_result ()
   this->timer.elapsed_time_incr (tv);
   this->timer.elapsed_time_incr (nsec);
   ACE_DEBUG ((LM_DEBUG,
-              "Total Time: %d sec %d usec for a "
-              "total of %d iterations\n"
-              "Average time: %d nanoseconds.\n",
-              tv.sec (), tv.usec (),
+              "Total Time: %: sec %q usec for a "
+              "total of %B iterations\n"
+              "Average time: %Q nanoseconds.\n",
+              tv.sec (), static_cast<ACE_INT64> (tv.usec ()),
               this->current_iteration_,
-              (int) (nsec / this->current_iteration_)));
+              static_cast<ACE_UINT64> (nsec / this->current_iteration_)));
 }
 
 Baseline_Test::Baseline_Test ()
-  : current_test_ (0),
-    get_lock_ (2),
+  : get_lock_ (2),
     let_go_lock_ (2)
 {
 }

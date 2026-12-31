@@ -7,7 +7,11 @@
 #include "testS.h"
 #include "ace/Get_Opt.h"
 #include <memory>
-#include "ace/OS_NS_string.h"
+
+struct Options
+{
+  ACE_TCHAR const *ior_output_file {};
+};
 
 // The servant
 
@@ -55,13 +59,8 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-struct Options
-{
-  ACE_TCHAR const *ior_output_file {};
-};
-
-int
-parse_args (int argc, ACE_TCHAR *argv[], Options &options)
+static int
+parse_args (Options &options, int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c;
@@ -90,12 +89,12 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
+      Options options;
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv, options) != 0)
+      if (parse_args (options, argc, argv) != 0)
       {
         return 1;
       }
@@ -126,8 +125,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // If the ior_output_file exists, output the ior to it
       if (options.ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
 
           if (!output_file)
             {

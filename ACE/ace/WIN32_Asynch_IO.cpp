@@ -178,9 +178,9 @@ ACE_WIN32_Asynch_Operation::cancel ()
   // operations will occur normally.
 
 #if (_WIN32_WINNT < 0x0600)
-  int const result = (int) ::CancelIo (this->handle_);
+  BOOL const result = ::CancelIo (this->handle_);
 #else
-  int const result = (int) ::CancelIoEx (this->handle_, nullptr);
+  BOOL const result = ::CancelIoEx (this->handle_, nullptr);
 #endif // < _WIN32_WINNT_VISTA
   if (result == 0)
     {
@@ -1337,7 +1337,7 @@ ACE_WIN32_Asynch_Read_File::read (ACE_Message_Block &message_block,
                   -1);
 
   // Shared read
-  int const return_val = this->shared_read (result);
+  int return_val = this->shared_read (result);
 
   // Upon errors
   if (return_val == -1)
@@ -2222,8 +2222,8 @@ ACE_WIN32_Asynch_Accept::accept (ACE_Message_Block &message_block,
   u_long bytes_read;
 
   // Initiate the accept.
-  int initiate_result = ::AcceptEx ((SOCKET) result->listen_handle (),
-                                    (SOCKET) result->accept_handle (),
+  int initiate_result = ::AcceptEx (reinterpret_cast<SOCKET> (result->listen_handle ()),
+                                    reinterpret_cast<SOCKET> (result->accept_handle ()),
                                     result->message_block ().wr_ptr (),
                                     dword_bytes_to_read,
                                     static_cast<DWORD> (address_size),
@@ -2541,7 +2541,7 @@ ACE_WIN32_Asynch_Connect::connect (ACE_HANDLE connect_handle,
 
   //  Enqueue result we will wait for completion
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
     if (this->result_map_.bind (connect_handle, result) == -1)
       {
@@ -2563,7 +2563,7 @@ ACE_WIN32_Asynch_Connect::connect (ACE_HANDLE connect_handle,
     {
       result = nullptr;
       {
-        ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+        ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
         this->result_map_.unbind (connect_handle, result);
       }
       if (result != nullptr)
@@ -2738,12 +2738,19 @@ ACE_WIN32_Asynch_Connect::cancel_uncompleted (bool flg_notify,
 
   set.reset ();
 
-  for (; iter.next (me) != 0; retval++, iter.advance ())
+  int const saved_error = ACE_OS::last_error ();
+  MAP_MANAGER::ITERATOR handle_iter (result_map_);
+  for (; handle_iter.next (me) != 0; handle_iter.advance ())
     {
-       ACE_HANDLE handle = me->ext_id_;
-       ACE_WIN32_Asynch_Connect_Result* result = me->int_id_ ;
+      // An unrepresentable handle must not prevent the remaining
+      // results from being cancelled and posted.
+      (void) set.set_bit_checked (me->ext_id_);
+    }
+  ACE_OS::last_error (saved_error);
 
-       set.set_bit (handle);
+  for (; iter.next (me) != 0; ++retval, iter.advance ())
+    {
+       ACE_WIN32_Asynch_Connect_Result* result = me->int_id_ ;
 
        result->set_bytes_transferred (0);
        result->set_error (ERROR_OPERATION_ABORTED);
@@ -2765,7 +2772,7 @@ ACE_WIN32_Asynch_Connect::cancel ()
   ACE_Handle_Set set;
   int num_cancelled {};
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
     num_cancelled = cancel_uncompleted (flg_open_, set);
   }
@@ -2798,7 +2805,7 @@ ACE_WIN32_Asynch_Connect::close ()
   ACE_Handle_Set set;
   int num_cancelled {};
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
     num_cancelled = cancel_uncompleted (flg_open_, set);
   }
@@ -2837,7 +2844,7 @@ ACE_WIN32_Asynch_Connect::handle_output (ACE_HANDLE fd)
   ACE_WIN32_Asynch_Connect_Result* result {};
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
     if (this->result_map_.unbind (fd, result) != 0) // not found
       {
         return -1;
@@ -2878,7 +2885,7 @@ ACE_WIN32_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
   ACE_WIN32_Asynch_Connect_Result* result {};
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
     if (this->result_map_.unbind (fd, result) != 0) // not found
       {
         return -1;
@@ -3124,7 +3131,7 @@ ACE_WIN32_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
     }
 
   // Initiate the transmit file
-  int initiate_result = ::TransmitFile ((SOCKET) result->socket (),
+  int initiate_result = ::TransmitFile (reinterpret_cast<SOCKET> (result->socket ()),
                                         result->file (),
                                         dword_bytes_to_write,
                                         dword_bytes_per_send,
@@ -3237,7 +3244,7 @@ ACE_WIN32_Asynch_Read_Dgram_Result::remote_address (ACE_Addr& addr) const
 sockaddr *
 ACE_WIN32_Asynch_Read_Dgram_Result::saddr () const
 {
-  return (sockaddr *) this->remote_address_->get_addr ();
+  return static_cast<sockaddr *> (this->remote_address_->get_addr ());
 }
 
 int
@@ -3817,7 +3824,7 @@ ACE_WIN32_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
                                             iovcnt,
                                             number_of_bytes_sent,
                                             result->flags_,
-                                            (sockaddr *) addr.get_addr (),
+                                            static_cast<sockaddr const *> (addr.get_addr ()),
                                             addr.get_size(),
                                             result,
                                             0);

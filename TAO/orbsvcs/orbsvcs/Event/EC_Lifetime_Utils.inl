@@ -6,7 +6,6 @@ ACE_INLINE
 TAO_EC_Object_Deactivator::TAO_EC_Object_Deactivator ()
   : poa_ ()
   , id_ ()
-  , deactivate_ (0)
 {
 }
 

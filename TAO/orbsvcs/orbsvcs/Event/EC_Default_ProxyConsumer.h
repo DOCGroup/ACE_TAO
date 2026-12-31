@@ -34,25 +34,28 @@ class TAO_RTEvent_Serv_Export TAO_EC_Default_ProxyPushConsumer :
   public TAO_EC_ProxyPushConsumer
 {
 public:
-  /// Constructor...
-  TAO_EC_Default_ProxyPushConsumer (TAO_EC_Event_Channel_Base* event_channel);
+  explicit TAO_EC_Default_ProxyPushConsumer (TAO_EC_Event_Channel_Base* event_channel);
 
   virtual ~TAO_EC_Default_ProxyPushConsumer () = default;
 
   void activate (RtecEventChannelAdmin::ProxyPushConsumer_ptr &proxy) override;
 
-  // = The RtecEventChannelAdmin::ProxyPushConsumer methods...
+  /// @name The RtecEventChannelAdmin::ProxyPushConsumer methods
+  /// @{
   void connect_push_supplier (
     RtecEventComm::PushSupplier_ptr push_supplier,
     RtecEventChannelAdmin::SupplierQOS const& qos) override;
   void push (RtecEventComm::EventSet const & event) override;
   void disconnect_push_consumer () override;
 
-  // = The Servant methods
+  /// @}
+  /// @name The Servant methods
+  /// @{
   PortableServer::POA_ptr _default_POA () override;
   void _add_ref () override;
   void _remove_ref () override;
 
+  /// @}
 private:
   PortableServer::ObjectId object_id () override;
 };

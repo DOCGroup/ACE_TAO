@@ -236,7 +236,7 @@ TAO_ECG_CDR_Message_Sender::send_fragment (ACE_INET_Addr const &addr,
     }
   if (n > 0 && size_t(n) != expected_n)
     {
-      ORBSVCS_ERROR ((LM_ERROR, ("Sent only %d out of %d bytes "
+      ORBSVCS_ERROR ((LM_ERROR, ("Sent only %b out of %B bytes "
                               "for mcast fragment.\n"),
                   n,
                   expected_n));

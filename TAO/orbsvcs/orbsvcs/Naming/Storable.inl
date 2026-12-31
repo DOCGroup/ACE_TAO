@@ -49,7 +49,7 @@ TAO_NS_Persistence_Record::type (Record_Type type)
   this->type_ = type;
 }
 
-ACE_INLINE std::string
+ACE_INLINE std::string const &
 TAO_NS_Persistence_Record::id () const
 {
   return this->id_;
@@ -61,7 +61,7 @@ TAO_NS_Persistence_Record::id (std::string const &id)
   this->id_ = id;
 }
 
-ACE_INLINE std::string
+ACE_INLINE std::string const &
 TAO_NS_Persistence_Record::kind () const
 {
   return this->kind_;
@@ -73,7 +73,7 @@ TAO_NS_Persistence_Record::kind (std::string const &kind)
   this->kind_ = kind;
 }
 
-ACE_INLINE std::string
+ACE_INLINE std::string const &
 TAO_NS_Persistence_Record::ref () const
 {
   return this->ref_;

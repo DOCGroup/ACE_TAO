@@ -18,8 +18,8 @@ public:
   /// @name Skeleton methods
   /// @{
   ::CORBA::ULong SendSequenceOf10Long (
-    ::CORBA::ULong LengthSent,
-    ::Test::BoundSequences::SequenceOf10Long const &inSeq) override;
+    ::CORBA::ULong length_sent,
+    ::Test::BoundSequences::SequenceOf10Long const &in_seq) override;
 
   void shutdown () override;
   /// @}

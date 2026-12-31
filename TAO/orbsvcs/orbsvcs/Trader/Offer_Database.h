@@ -11,6 +11,8 @@
 #include "orbsvcs/Trader/Offer_Iterators.h"
 #include "ace/Null_Mutex.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class LOCK_TYPE> class TAO_Service_Offer_Iterator;
@@ -54,23 +56,22 @@ public:
   TAO_Offer_Database ();
   ~TAO_Offer_Database ();
 
-  /// Add an offer of type @ type and generate a CosTrading::OfferId
+  /// Take ownership of an offer of type @ type and generate a CosTrading::OfferId
   /// for it. Returns 0 on failure.
   CosTrading::OfferId insert_offer (char const *type, CosTrading::Offer* offer);
 
-  int remove_offer (CosTrading::OfferId const offer_id);
+  int remove_offer (char const* offer_id);
 
   /// Lookup an offer whose offer_id is @a offer_id, and return
   /// it. Otherwise, throw the appropriate exception.
-  CosTrading::Offer* lookup_offer (CosTrading::OfferId const offer_id);
+  CosTrading::Offer* lookup_offer (char const* offer_id);
 
   /**
    * Lookup an offer whose OfferId is @a offer_id and return in
    * @a type_name the type name of the object. Type name is just a
    * pointer to a location in offer_id, so DON'T DELETE IT.
    */
-  CosTrading::Offer* lookup_offer (CosTrading::OfferId const offer_id,
-                                   char const *& type_name);
+  CosTrading::Offer* lookup_offer (char const* offer_id, char const*& type_name);
 
   /// Return an iterator that will traverse and return all the offer
   /// ids in the service type map.
@@ -78,13 +79,18 @@ public:
 
   struct Offer_Map_Entry
   {
+    Offer_Map_Entry () = default;
+    Offer_Map_Entry (Offer_Map_Entry const&) = delete;
     Offer_Map_Entry& operator= (Offer_Map_Entry const&) = delete;
+    Offer_Map_Entry (Offer_Map_Entry&&) = delete;
     Offer_Map_Entry& operator= (Offer_Map_Entry&&) = delete;
-    TAO_Offer_Map* offer_map_;
+    std::unique_ptr<TAO_Offer_Map> offer_map_;
     CORBA::ULong counter_;
     LOCK_TYPE lock_;
   };
 
+  /// The database explicitly manages the lifetime of each map entry.
+  /// Entries are stored by pointer because they contain noncopyable locks.
   using Offer_Database = ACE_Hash_Map_Manager_Ex<CORBA::String_var,
                                                   Offer_Map_Entry*,
                                                   ACE_Hash<CORBA::String_var>,
@@ -109,9 +115,7 @@ private:
 
   /// Take in a previously generated offer id and return the type
   /// and id that were used to generate the offer id.
-  static void parse_offer_id (CosTrading::OfferId const offer_id,
-                              char const *&service_type,
-                              CORBA::ULong& id);
+  static void parse_offer_id (char const* offer_id, char const*& service_type, CORBA::ULong& id);
 
   LOCK_TYPE db_lock_;
 
@@ -142,7 +146,7 @@ public:
   /// Release all the locks acquired.
   ~TAO_Service_Offer_Iterator ();
 
-  /// Returns 1 if there are more offers, 0 otherwise.
+  /// Returns true if there are more offers, otherwise returns false.
   bool has_more_offers ();
 
   /// Get the id for the current offer.
@@ -162,7 +166,7 @@ public:
   LOCK_TYPE* lock_;
 
   /// Iterator over the actual offer map.
-  TAO_Offer_Map::iterator* offer_iter_;
+  std::unique_ptr<TAO_Offer_Map::iterator> offer_iter_;
 
   /// The name of the type. Used for constructing offer ids.
   char const *type_;

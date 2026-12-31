@@ -54,7 +54,6 @@ private:
   /// other sessions.
   void validate_connections ();
 
-private:
   /// Synchronize the internal state
   TAO_SYNCH_MUTEX mutex_;
 
@@ -62,8 +61,8 @@ private:
   /// when the test finishes.
   Test::Session_Control_var control_;
 
-  /// Keep track of wether the test is running.
-  int running_;
+  /// Keep track of whether the test is running.
+  bool running_ {};
 
   /// The other session objects participating in the test
   Test::Session_List other_sessions_;

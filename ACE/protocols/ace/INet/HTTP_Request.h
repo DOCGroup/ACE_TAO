@@ -33,7 +33,7 @@ namespace ACE
               Request();
 
               /// Constructor; creates a GET request with given version.
-              Request(ACE_CString const& version);
+              explicit Request(ACE_CString const& version);
 
               /// Constructor; creates a HTTP/1.0 request with given method and URI.
               Request(ACE_CString const& method, ACE_CString const& uri);

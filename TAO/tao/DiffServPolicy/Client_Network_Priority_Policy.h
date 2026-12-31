@@ -38,8 +38,6 @@ class TAO_DiffServPolicy_Export TAO_Client_Network_Priority_Policy
     public ::CORBA::LocalObject
 {
 public:
-  TAO_Client_Network_Priority_Policy &operator= (TAO_Client_Network_Priority_Policy const &) = delete;
-  TAO_Client_Network_Priority_Policy &operator= (TAO_Client_Network_Priority_Policy &&) = delete;
   TAO_Client_Network_Priority_Policy () = default;
 
   TAO_Client_Network_Priority_Policy (
@@ -78,6 +76,8 @@ public:
   /// Returns the scope at which this policy can be applied. See orbconf.h.
   TAO_Policy_Scope _tao_scope () const override;
 
+  TAO_Client_Network_Priority_Policy &operator= (TAO_Client_Network_Priority_Policy const &) = delete;
+  TAO_Client_Network_Priority_Policy &operator= (TAO_Client_Network_Priority_Policy &&) = delete;
 private:
   TAO::DiffservCodepoint request_diffserv_codepoint_ {};
   TAO::DiffservCodepoint reply_diffserv_codepoint_ {};

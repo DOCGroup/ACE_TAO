@@ -9,7 +9,7 @@ struct Pong_Options
   int iterations {60};
   int period {10};
   int kill_on {30};
-  ACE_TCHAR const *ior {ACE_TEXT ("file://ping.ior")};
+  ACE_TString ior {ACE_TEXT ("file://ping.ior")};
 };
 
 int
@@ -108,7 +108,7 @@ run_client (CORBA::ORB_ptr orb, PingObject_ptr server, PingObject_ptr callback, 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Pong_Options options {};
+  Pong_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -140,7 +140,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
       PingObject_var const server = PingObject::_narrow (object.in ());
 
@@ -148,7 +148,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("Object reference <%s> is nil.\n"),
-                             options.ior),
+                             options.ior.c_str ()),
                             1);
         }
 
@@ -160,8 +160,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PingObject_var const callback = PingObject::_narrow (object_act.in ());
 
-
-      // If the ior_output_file exists, output the ior to it
       run_client (orb.in (), server.in (), callback.in (), options);
 
       persistent_poa->destroy (true, true);

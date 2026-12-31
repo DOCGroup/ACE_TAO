@@ -34,8 +34,7 @@ private:
 };
 
 test_i::test_i (PortableServer::POA_ptr poa)
-  : poa_ (PortableServer::POA::_duplicate (poa)),
-    called_self_ (0)
+  : poa_ (PortableServer::POA::_duplicate (poa))
 {
 }
 
@@ -50,7 +49,7 @@ test_i::method ()
   ACE_DEBUG ((LM_DEBUG,
               "Done resting from %t\n"));
 
-  if (this->called_self_ == 0)
+  if (!this->called_self_)
     {
       this->called_self_ = true;
 

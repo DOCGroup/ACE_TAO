@@ -19,6 +19,7 @@
 #include "ace/Connector.h"
 #include "ace/Addr.h"
 #include "ace/SOCK_Dgram.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -38,7 +39,7 @@ class TAO_AV_Export TAO_AV_Transport_Item
 public:
   /// Creator method, the Transport name can only be set when the
   /// object is created.
-  TAO_AV_Transport_Item (ACE_CString const &name);
+  explicit TAO_AV_Transport_Item (ACE_CString const &name);
   TAO_AV_Transport_Item (TAO_AV_Transport_Item const &) = delete;
   TAO_AV_Transport_Item &operator= (TAO_AV_Transport_Item const &) = delete;
   TAO_AV_Transport_Item (TAO_AV_Transport_Item &&) = delete;
@@ -58,7 +59,7 @@ private:
   /// Transport factory name.
   ACE_CString name_;
 
-  /// Pointer to factory object.
+  /// Non-owning pointer; AV_Core conditionally deletes the factory by ref_count.
   TAO_AV_Transport_Factory *factory_ {};
 };
 
@@ -73,7 +74,7 @@ class TAO_AV_Export TAO_AV_Flow_Protocol_Item
 public:
   /// creator method, the Flow_Protocol name can only be set when the
   /// object is created.
-  TAO_AV_Flow_Protocol_Item (ACE_CString const &name);
+  explicit TAO_AV_Flow_Protocol_Item (ACE_CString const &name);
   TAO_AV_Flow_Protocol_Item (TAO_AV_Flow_Protocol_Item const &) = delete;
   TAO_AV_Flow_Protocol_Item &operator= (TAO_AV_Flow_Protocol_Item const &) = delete;
   TAO_AV_Flow_Protocol_Item (TAO_AV_Flow_Protocol_Item &&) = delete;
@@ -93,7 +94,7 @@ private:
   /// Flow_Protocol factory name.
   ACE_CString name_;
 
-  /// pointer to factory object.
+  /// Non-owning pointer; AV_Core conditionally deletes the factory by ref_count.
   TAO_AV_Flow_Protocol_Factory *factory_ {};
 };
 
@@ -141,10 +142,10 @@ public:
   virtual int change_qos (AVStreams::QoS);
 
 protected:
-  TAO_AV_Transport *transport_;
+  std::unique_ptr<TAO_AV_Transport> transport_;
   TAO_AV_Callback *callback_ {};
   TAO_AV_Protocol_Object *protocol_object_ {};
-  long timer_id_;
+  long timer_id_ {-1};
   ACE_Reactor *reactor_ {};
   void *timeout_arg_ {};
 };
@@ -271,7 +272,7 @@ protected:
 };
 
 using TAO_AV_ConnectorSet = ACE_Unbounded_Set<TAO_AV_Connector *>;
-using TAO_AV_ConnectorSetItor = ACE_Unbounded_Set_Iterator<TAO_AV_Connector*>;
+using TAO_AV_ConnectorSetItor = TAO_AV_ConnectorSet::iterator;
 
 /**
  * @class TAO_AV_Connector_Registry
@@ -304,7 +305,7 @@ protected:
 };
 
 using TAO_AV_AcceptorSet = ACE_Unbounded_Set<TAO_AV_Acceptor *>;
-using TAO_AV_AcceptorSetItor = ACE_Unbounded_Set_Iterator<TAO_AV_Acceptor*>;
+using TAO_AV_AcceptorSetItor = TAO_AV_AcceptorSet::iterator;
 
 /**
  * @class TAO_AV_Acceptor_Registry

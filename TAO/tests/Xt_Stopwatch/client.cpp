@@ -59,9 +59,9 @@ Client::parse_args (int argc,
       case '?':
       default:
         ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("usage:  %s ")
-                    "-k <ior> "
-                    "\n",
+                    ACE_TEXT ("usage:  %s "
+                              "-k <ior> "
+                              "\n"),
                     argv [0]));
       }
 

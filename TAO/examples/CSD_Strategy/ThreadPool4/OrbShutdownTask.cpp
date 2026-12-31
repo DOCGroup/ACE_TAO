@@ -4,7 +4,7 @@
  */
 
 #include "OrbShutdownTask.h"
-#include "ace/CORBA_macros.h"
+#include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
 
 void
@@ -34,7 +34,7 @@ int
 OrbShutdownTask::svc ()
 {
   ACE_OS::sleep (2);
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t)OrbShutdownTask::svc shutdown orb\n"));
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) OrbShutdownTask::svc shutdown orb\n"));
   try
     {
       this->orb_->shutdown (false);

@@ -14,9 +14,8 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-#include "ace/Message_Queue.h"
 #include "ace/Condition_Thread_Mutex.h"
-#include "ace/Unbounded_Queue.h"
+#include <deque>
 
 #include "orbsvcs/CosEvent/event_serv_export.h"
 
@@ -135,7 +134,7 @@ private:
   ACE_Lock* lock_ {};
 
   /// The reference count.
-  CORBA::ULong refcount_;
+  CORBA::ULong refcount_ { 1 };
 
   /// The consumer -- use apply_policy() instead of assigning directly to
   /// consumer_.  This will keep consumer_ and nopolicy_consumer_ in sync.
@@ -144,9 +143,8 @@ private:
   /// The consumer without any policies applied
   CosEventComm::PullConsumer_var nopolicy_consumer_;
 
-  /// If the flag is not zero then we are connected, notice that the
-  /// consumer can be nil.
-  int connected_;
+  /// Whether the proxy is connected. The consumer can be nil.
+  bool connected_ {};
 
   /// Store the default POA.
   PortableServer::POA_var default_POA_;
@@ -154,7 +152,7 @@ private:
   /// Use a message queue to pass the
   TAO_SYNCH_MUTEX queue_lock_;
   TAO_SYNCH_CONDITION wait_not_empty_;
-  ACE_Unbounded_Queue<CORBA::Any> queue_;
+  std::deque<CORBA::Any> queue_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

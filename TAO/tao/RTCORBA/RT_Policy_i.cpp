@@ -573,7 +573,7 @@ TAO_ClientProtocolPolicy::_tao_decode (TAO_InputCDR &in_cdr)
 
   this->protocols_.length (length);
 
-  for (CORBA::ULong i {}; (i < length) && is_read_ok; i++)
+  for (CORBA::ULong i {}; (i < length) && is_read_ok; ++i)
     {
       is_read_ok = in_cdr >> this->protocols_[i].protocol_type;
 

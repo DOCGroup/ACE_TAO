@@ -101,10 +101,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-    static CORBA::Short const increment = get_increment();
-    for(CORBA::ULong i = 0; i < get_total_lanes(); i++) {
+    CORBA::Short const increment = get_increment ();
+    CORBA::ULong const total_lanes = get_total_lanes ();
+    for (CORBA::ULong i = 0; i < total_lanes; ++i)
+    {
       // Set the priority to one that matches one of the lanes
-      CORBA::Short const priority = i * increment;
+      CORBA::Short const priority = static_cast<CORBA::Short> (i * increment);
       current->the_priority (priority);
 
       // Send the message

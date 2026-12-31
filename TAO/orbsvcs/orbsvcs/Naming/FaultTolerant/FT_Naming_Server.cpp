@@ -27,10 +27,11 @@
 #include "tao/debug.h"
 #include "tao/default_ports.h"
 #include "tao/Storable_FlatFileStream.h"
+#include <array>
 #include <memory>
+#include <string>
+#include <utility>
 
-#include "tao/debug.h"
-#include "tao/default_ports.h"
 #include "tao/IORTable/IORTable.h"
 #include "tao/IORManipulation/IORManip_Loader.h"
 
@@ -69,7 +70,6 @@ TAO_FTNS_Notifier::handle_exception (ACE_HANDLE )
 TAO_FT_Naming_Server::TAO_FT_Naming_Server ()
   : TAO_Naming_Server (IOR_ARRAY_SIZE),
     naming_manager_ (),
-    use_object_group_persistence_ (0),
     server_role_ (STANDALONE),
     ft_endpoint_ (""),
     ft_update_delay_ (ACE_Time_Value::zero),
@@ -88,16 +88,18 @@ TAO_FT_Naming_Server::update_info_i ()
 {
   while (true)
     {
-      FT_Naming::UpdateInfoSeq_var block;
+      std::unique_ptr<FT_Naming::UpdateInfoSeq> block;
       {
         ACE_GUARD(TAO_SYNCH_MUTEX, guard, this->info_lock_);
-        if (this->u_infos_.dequeue_head(block.out()) == -1)
+        if (this->u_infos_.empty ())
           {
             break;
           }
+        block = std::move (this->u_infos_.front ());
+        this->u_infos_.pop_front ();
       }
 
-      for (CORBA::ULong i {}; i < block->length(); i++)
+      for (CORBA::ULong i {}; i < block->length (); ++i)
         {
           FT_Naming::UpdateInfo &infoRef = (*block)[i];
 
@@ -118,11 +120,12 @@ TAO_FT_Naming_Server::update_info (FT_Naming::UpdateInfoSeq &infos)
 {
   CORBA::ULong count = infos.length();
   FT_Naming::UpdateInfo* guts = infos.get_buffer(true);
-  FT_Naming::UpdateInfoSeq_var block {};
+  FT_Naming::UpdateInfoSeq* block {};
   ACE_NEW (block, FT_Naming::UpdateInfoSeq (count,count,guts,true));
+  std::unique_ptr<FT_Naming::UpdateInfoSeq> block_owner (block);
   {
     ACE_GUARD(TAO_SYNCH_MUTEX, guard, this->info_lock_);
-    this->u_infos_.enqueue_tail (block._retn());
+    this->u_infos_.push_back (std::move (block_owner));
   }
 
   this->orb_->orb_core ()->reactor ()->notify (std::addressof (this->info_notifier_));
@@ -136,10 +139,12 @@ TAO_FT_Naming_Server::update_iors_i ()
       FT_Naming::ReplicaInfo rep;
       {
         ACE_GUARD(TAO_SYNCH_MUTEX, guard, this->ior_lock_);
-        if (this->u_iors_.dequeue_head(rep) == -1)
+        if (this->u_iors_.empty ())
           {
             break;
           }
+        rep = this->u_iors_.front ();
+        this->u_iors_.pop_front ();
       }
 
       if (rep.combined)
@@ -161,7 +166,7 @@ TAO_FT_Naming_Server::update_iors (FT_Naming::ReplicaInfo const &iors)
 {
   {
     ACE_GUARD(TAO_SYNCH_MUTEX, guard, this->ior_lock_);
-    this->u_iors_.enqueue_tail(iors);
+    this->u_iors_.push_back (iors);
   }
   this->orb_->orb_core ()->reactor ()->notify (std::addressof (this->ior_notifier_));
 }
@@ -171,7 +176,9 @@ TAO_FT_Naming_Server::init_with_orb (int argc,
                                      ACE_TCHAR *argv [],
                                      CORBA::ORB_ptr orb)
 {
-  ACE_NEW_RETURN (this->replicator_, TAO_FT_Naming_Replication_Manager (*this), -1);
+  TAO_FT_Naming_Replication_Manager *replicator {};
+  ACE_NEW_RETURN (replicator, TAO_FT_Naming_Replication_Manager (*this), -1);
+  this->replicator_.reset (replicator);
 
   // Invoke the base class initialization to setup the naming service
   // What follows after that are the initialization steps to support
@@ -196,17 +203,8 @@ TAO_FT_Naming_Server::init_with_orb (int argc,
         }
 
       TAO::Storable_Factory * object_group_storable_factory;
-#if defined (ACE_USES_WCHAR)
-      std::string alt_group_dir =
-        ACE_TEXT_ALWAYS_CHAR (this->object_group_dir_.c_str());
-      ACE_NEW_RETURN (object_group_storable_factory,
-                      TAO::Storable_FlatFileFactory (alt_group_dir),
-                      -1);
-#else
-      ACE_NEW_RETURN (object_group_storable_factory,
-                      TAO::Storable_FlatFileFactory (this->object_group_dir_.c_str ()),
-                      -1);
-#endif /* ACE_USES_WCHAR */
+      std::string const object_group_dir = ACE_TEXT_ALWAYS_CHAR (this->object_group_dir_.c_str());
+      ACE_NEW_RETURN (object_group_storable_factory, TAO::Storable_FlatFileFactory (object_group_dir), -1);
 
       naming_manager_.set_object_group_storable_factory (object_group_storable_factory);
     }
@@ -234,7 +232,7 @@ TAO_FT_Naming_Server::init_with_orb (int argc,
 
       // Setup the pairing with peer
       init_replication_pairing ();
-      this->naming_manager_.set_replicator (this->replicator_);
+      this->naming_manager_.set_replicator (this->replicator_.get ());
     }
   catch (CORBA::Exception const &ex)
     { // No exceptions are expected.
@@ -595,8 +593,7 @@ TAO_FT_Naming_Server::parse_args (int argc,
                           -1);
       }
 
-
-  if (f_opt_used + u_opt_used + r_opt_used > 1)
+  if ((f_opt_used && (u_opt_used || r_opt_used)) || (u_opt_used && r_opt_used))
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("ERROR: Only one persistence option ")
@@ -627,19 +624,7 @@ TAO_FT_Naming_Server::parse_args (int argc,
 int
 TAO_FT_Naming_Server::fini ()
 {
-  if (this->replicator_ != nullptr)
-    {
-      try
-        {
-          this->replicator_->stop ();
-        }
-      catch (CORBA::Exception const&)
-        {
-          // Ignore
-        }
-      delete replicator_;
-      replicator_ = nullptr;
-    }
+  this->stop_replicator ();
   try
     {
       if (!CORBA::is_nil (this->naming_manager_poa_.in ()))
@@ -694,7 +679,7 @@ TAO_FT_Naming_Server::fini ()
 TAO_Storable_Naming_Context_Factory *
 TAO_FT_Naming_Server::storable_naming_context_factory (size_t context_size)
 {
-  return new (std::nothrow) TAO_FT_Storable_Naming_Context_Factory (context_size, this->replicator_);
+  return new (std::nothrow) TAO_FT_Storable_Naming_Context_Factory (context_size, this->replicator_.get ());
 }
 
 TAO_Persistent_Naming_Context_Factory *
@@ -731,7 +716,7 @@ TAO_FT_Naming_Server::update_object_group (FT_Naming::ObjectGroupUpdate const &g
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) - ")
-                      ACE_TEXT ("An update of object group with ID %lld ")
+                      ACE_TEXT ("An update of object group with ID %Q ")
                       ACE_TEXT ("has been made by the peer\n"),
                       group_info.id
                       ));
@@ -784,7 +769,7 @@ TAO_FT_Naming_Server::update_naming_context (FT_Naming::NamingContextUpdate cons
   { // Another type of class was used as the servant. Should not happen.
     ORBSVCS_ERROR ((LM_ERROR,
                ACE_TEXT ("(%P|%t) ERROR: Invalid servant type registered")
-               ACE_TEXT (" with oid: %s"),
+               ACE_TEXT (" with oid: %C"),
                context_info.context_name.in ()));
     return -1;
   }
@@ -793,10 +778,8 @@ TAO_FT_Naming_Server::update_naming_context (FT_Naming::NamingContextUpdate cons
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%T %n (%P|%t) - ")
-                  ACE_TEXT ("An update of naming context with name %s ")
-                  ACE_TEXT ("has been made by the peer"),
-                  context_info.context_name.in ()
-                  ));
+                  ACE_TEXT ("An update of naming context with name %C ")
+                  ACE_TEXT ("has been made by the peer"), context_info.context_name.in () ));
     }
 
   // Mark the local context stale, so we will reload it next
@@ -808,8 +791,31 @@ TAO_FT_Naming_Server::update_naming_context (FT_Naming::NamingContextUpdate cons
 
 TAO_FT_Naming_Server::~TAO_FT_Naming_Server ()
 {
+  this->stop_replicator ();
+
   // Clear out the static naming manager from the persistent naming context
   TAO_FT_Persistent_Naming_Context::set_naming_manager_impl (nullptr);
+}
+
+void
+TAO_FT_Naming_Server::stop_replicator ()
+{
+  if (!this->replicator_)
+    {
+      return;
+    }
+
+  try
+    {
+      this->replicator_->stop ();
+    }
+  catch (CORBA::Exception const &)
+    {
+      // Ignore
+    }
+
+  this->naming_manager_.set_replicator (nullptr);
+  this->replicator_.reset ();
 }
 
 CosNaming::NamingContext_ptr
@@ -957,10 +963,10 @@ TAO_FT_Naming_Server::recover_iors ()
          ACE_TEXT ("recover_ior should not be called.\n")), -1);
     }
 
-  size_t index[2] = {FT_ROOT, FT_GROUP};
-  for (int i = 0; i < 2; i++)
+  std::array<size_t, 2> const indexes {FT_ROOT, FT_GROUP};
+  for (size_t const index : indexes)
     {
-      ACE_TString const fname = this->iors_[index[i]].filename_;
+      ACE_TString const fname = this->iors_[index].filename_;
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_INFO, ACE_TEXT ("recover_ior <%C>\n"),
@@ -971,14 +977,13 @@ TAO_FT_Naming_Server::recover_iors ()
         return -1;
       }
 
-      CORBA::Object_ptr obj = CORBA::Object::_nil();
       try
         {
           ACE_TString const combined_ior = ACE_TEXT ("file://") + fname;
-          obj = this->orb_->string_to_object (combined_ior.c_str());
-          if (!CORBA::is_nil (obj))
+          CORBA::Object_var obj = this->orb_->string_to_object (combined_ior.c_str());
+          if (!CORBA::is_nil (obj.in ()))
             {
-              this->assign(index[i], true, obj);
+              this->assign (index, true, obj._retn ());
             }
         }
       catch (CORBA::Exception const &ex)

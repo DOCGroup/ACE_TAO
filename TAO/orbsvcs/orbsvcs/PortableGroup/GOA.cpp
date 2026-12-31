@@ -355,8 +355,7 @@ TAO_GOA::find_group_component (CORBA::Object_ptr const the_ref,
 
   // Iterate through the tagged profiles, and
   // create acceptors for the multicast ones.
-  slot = 0;
-  while (0 != (profile = profiles.get_profile (slot)))
+  while ((profile = profiles.get_profile (slot)) != nullptr)
     {
       if (this->find_group_component_in_profile (profile, group) == 0)
       {
@@ -420,8 +419,7 @@ TAO_GOA::create_group_acceptors (CORBA::Object_ptr the_ref,
 
   // Iterate through the tagged profiles, and
   // create acceptors for the multicast ones.
-  slot = 0;
-  while (0 != (profile = profiles.get_profile (slot)))
+  while ((profile = profiles.get_profile (slot)) != nullptr)
     {
       if (profile->supports_multicast ())
         {

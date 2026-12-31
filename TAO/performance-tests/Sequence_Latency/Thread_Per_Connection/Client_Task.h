@@ -33,13 +33,8 @@ private:
   /// Make sure that the current thread has a connection available.
   void validate_connection ();
 
-  /// Some performance test methods
-  void test_octet_seq ();
-  void test_long_seq ();
-  void test_short_seq ();
-  void test_char_seq ();
-  void test_longlong_seq ();
-  void test_double_seq ();
+  template <typename Sequence, typename Operation>
+  void test_sequence (Operation const operation);
 
 private:
   /// The data type of the sequence load to be tested

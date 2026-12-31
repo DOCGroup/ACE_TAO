@@ -77,7 +77,7 @@ TAO_GIOP_Message_Generator_Parser_12::write_request_header (
     }
 
   // The reserved field
-  CORBA::Octet reserved[3] = {0, 0, 0};
+  CORBA::Octet reserved[3] {};
 
   msg.write_octet_array (reserved, 3);
 
@@ -128,7 +128,7 @@ TAO_GIOP_Message_Generator_Parser_12::write_locate_request_header (
   // here.
   // We need to align the pointer
   //  if (msg.align_write_ptr (TAO_GIOP_MESSAGE_ALIGN_PTR) == -1)
-  //  return false;
+  //  return 0;
 
   // Return success
   return true;
@@ -263,7 +263,7 @@ TAO_GIOP_Message_Generator_Parser_12::parse_request_header (
 
   request.request_id (req_id);
 
-  CORBA::Octet response_flags = CORBA::Octet();
+  CORBA::Octet response_flags {};
   hdr_status = hdr_status && input.read_octet (response_flags);
 
   request.response_expected ((response_flags > 0));

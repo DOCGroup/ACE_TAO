@@ -10,12 +10,12 @@
 #include "ace/Basic_Stats.h"
 #include "ace/Sched_Params.h"
 #include "ace/OS_NS_errno.h"
+
 #include <memory>
 
-
-int iterations = 1000;
-int do_dump_history {};
-ACE_TCHAR const *ec_ior = ACE_TEXT("file://ec.ior");
+static int iterations {1000};
+static bool do_dump_history {};
+static ACE_TCHAR const* ec_ior = ACE_TEXT("file://ec.ior");
 
 /// Parse the arguments.
 static int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -23,9 +23,9 @@ static int parse_args (int argc, ACE_TCHAR *argv[]);
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int priority =
+  int priority {
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
-     + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
+     + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2};
   priority = ACE_Sched_Params::next_priority (ACE_SCHED_FIFO,
                                                   priority);
 
@@ -210,7 +210,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_hrtime_t const elapsed_microseconds = (end - start) / gsf;
       double const elapsed_seconds = ACE_CU64_TO_CU32(elapsed_microseconds) / 1000000.0;
-      double const throughput = double(iterations) / elapsed_seconds;
+      double const throughput = static_cast<double> (iterations) / elapsed_seconds;
 
       ACE_DEBUG ((LM_DEBUG, "Throughtput: %f\n", throughput));
 

@@ -7,19 +7,20 @@ class Controller
   : public virtual POA_Test::Controller
 {
 public:
-  Controller () = default;
   Controller (Controller const &) = delete;
   Controller (Controller &&) = delete;
   Controller & operator= (Controller const &) = delete;
   Controller & operator= (Controller &&) = delete;
+  Controller () = default;
 
   /// Print the results and any errors.
   void dump_results ();
-  // Print out the results and any errors
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void worker_started () override;
   void worker_finished () override;
+  /// @}
 
 private:
   TAO_SYNCH_MUTEX mutex_;

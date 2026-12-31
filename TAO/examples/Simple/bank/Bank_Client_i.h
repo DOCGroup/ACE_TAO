@@ -21,8 +21,8 @@
 class Bank_Client_i
 {
 public:
-  Bank_Client_i ();
-  ~Bank_Client_i ();
+  Bank_Client_i () = default;
+  ~Bank_Client_i () = default;
   Bank_Client_i (Bank_Client_i const &) = delete;
   Bank_Client_i &operator= (Bank_Client_i const &) = delete;
   Bank_Client_i (Bank_Client_i &&) = delete;

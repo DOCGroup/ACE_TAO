@@ -2,9 +2,11 @@
 #ifndef ACE_ACE_H
 #  include "ace/ACE.h"
 #endif /* !ACE_ACE_H */
-#include <cstring>
 
 #include "ace/OS_NS_stdlib.h"
+
+#include <memory>
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -119,7 +121,7 @@ ACE_SString::operator < (ACE_SString const &s) const
 
   return (this->rep_ && s.rep_)
     ? std::strcmp (this->rep_, s.rep_) < 0
-    : ((s.rep_) ? true : false);
+    : s.rep_ != nullptr;
 }
 
 // Greater than comparison operator.
@@ -131,7 +133,7 @@ ACE_SString::operator > (ACE_SString const &s) const
 
   return (this->rep_ && s.rep_)
     ? std::strcmp (this->rep_, s.rep_) > 0
-    : ((this->rep_) ? true : false );
+    : this->rep_ != nullptr;
 }
 
 // Comparison operator.

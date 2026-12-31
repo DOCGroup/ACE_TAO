@@ -317,8 +317,7 @@ Consumer_Handler::put (ACE_Message_Block *event,
 }
 
 Supplier_Handler::Supplier_Handler (Connection_Config_Info const &pci)
-  : Connection_Handler (pci),
-    msg_frag_ (0)
+  : Connection_Handler (pci)
 {
   this->connection_role_ = 'S';
   this->msg_queue ()->high_water_mark (0);
@@ -552,7 +551,6 @@ Thr_Consumer_Handler::Thr_Consumer_Handler (Connection_Config_Info const &pci)
   : Consumer_Handler (pci)
 {
   // It is not in thread svc() now.
-  in_thread_ = 0;
 }
 
 // Overriding handle_close() method.  If in thread svc(), no need to
@@ -714,7 +712,7 @@ Thr_Consumer_Handler::svc ()
           ACE_Time_Value const tv (this->timeout ());
 
           ACE_ERROR ((LM_ERROR,
-                      "(%t) reattempting connection, sec = %d\n",
+                      "(%t) reattempting connection, sec = %:\n",
                       tv.sec ()));
 
           ACE_OS::sleep (tv);
@@ -728,7 +726,6 @@ Thr_Supplier_Handler::Thr_Supplier_Handler (Connection_Config_Info const &pci)
   : Supplier_Handler (pci)
 {
   // It is not in thread svc() now.
-  in_thread_ = 0;
 }
 
 // Overriding handle_close() method.  If in thread svc(), no need to
@@ -831,7 +828,7 @@ Thr_Supplier_Handler::svc ()
         {
           ACE_Time_Value const tv (this->timeout ());
           ACE_ERROR ((LM_ERROR,
-                      "(%t) reattempting connection, sec = %d\n",
+                      "(%t) reattempting connection, sec = %:\n",
                       tv.sec ()));
           ACE_OS::sleep (tv);
         }

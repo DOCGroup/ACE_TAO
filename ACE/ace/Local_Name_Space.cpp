@@ -2,7 +2,6 @@
 #include "ace/ACE.h"
 #include "ace/RW_Process_Mutex.h"
 #include "ace/SString.h"
-#include "ace/OS_NS_string.h"
 #include "ace/Truncate.h"
 #include <cstring>
 
@@ -50,9 +49,6 @@ ACE_NS_String::char_rep () const
 }
 
 ACE_NS_String::ACE_NS_String ()
-  : len_ (0),
-    rep_ (nullptr),
-    delete_rep_ (false)
 {
   ACE_TRACE ("ACE_NS_String::ACE_NS_String");
 }
@@ -114,8 +110,7 @@ ACE_NS_String::operator == (ACE_NS_String const &s) const
 {
   ACE_TRACE ("ACE_NS_String::operator ==");
   return this->len_ == s.len_
-    && ACE_OS::memcmp ((void *) this->rep_,
-                       (void *) s.rep_, this->len_) == 0;
+    && (this->len_ == 0 || std::memcmp (this->rep_, s.rep_, this->len_) == 0);
 }
 
 bool
@@ -125,15 +120,13 @@ ACE_NS_String::operator != (ACE_NS_String const &s) const
   return !this->operator == (s);
 }
 
-ACE_NS_String::ACE_NS_String (ACE_WCHAR_T *dst,
-                              ACE_WCHAR_T const *src,
-                              size_t bytes)
-  : len_ (bytes),
-    rep_ (dst),
-    delete_rep_ (false)
+ACE_NS_String::ACE_NS_String (ACE_WCHAR_T *dst, ACE_WCHAR_T const *src, size_t bytes) : len_ (bytes), rep_ (dst)
 {
   ACE_TRACE ("ACE_NS_String::ACE_NS_String");
-  std::memcpy (this->rep_, src, bytes);
+  if (bytes != 0)
+    {
+      std::memcpy (this->rep_, src, bytes);
+    }
 }
 
 u_long
@@ -145,8 +138,7 @@ ACE_NS_String::hash () const
 }
 
 ACE_NS_Internal::ACE_NS_Internal ()
-  : value_ (),
-    type_ ()
+  : value_ ()
 {
 }
 

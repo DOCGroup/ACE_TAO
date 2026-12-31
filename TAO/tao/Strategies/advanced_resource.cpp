@@ -1,5 +1,4 @@
 #include "ace/Service_Config.h"
-#include <string>
 #include "tao/Strategies/advanced_resource.h"
 
 #include "tao/Strategies/UIOP_Factory.h"
@@ -24,7 +23,6 @@
 #include "tao/Load_Protocol_Factory_T.h"
 
 #include "ace/Arg_Shifter.h"
-#include "ace/Service_Config.h"
 #include "ace/Select_Reactor.h"
 #include "ace/Single_Input_Reactor.h"
 #include "ace/WFMO_Reactor.h"
@@ -80,6 +78,7 @@ TAO_Advanced_Resource_Factory::TAO_Advanced_Resource_Factory ()
 
 TAO_Advanced_Resource_Factory::~TAO_Advanced_Resource_Factory ()
 {
+  // The resource factory owns the protocol factories registered in this set.
   TAO_ProtocolFactorySetItor const end = this->protocol_factories_.end ();
 
   for (TAO_ProtocolFactorySetItor iterator =
@@ -134,7 +133,8 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
                                 ACE_TEXT ("-ORBReactorRegistry no longer supported\n")),
                                 -1);
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorLock"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorLock"));
+      if (current_arg != nullptr)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
                          ACE_TEXT ("TAO_Advanced_Resource_Factory - obsolete -ORBReactorLock ")
@@ -150,8 +150,10 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
             }
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorType"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorType"));
+      if (current_arg != nullptr)
         {
           if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("select_mt")) == 0)
             {
@@ -212,8 +214,10 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
           }
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBInputCDRAllocator"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBInputCDRAllocator"));
+      if (current_arg != nullptr)
         {
           if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("null")) == 0)
             {
@@ -231,8 +235,10 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
             }
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBAMHResponseHandlerAllocator"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBAMHResponseHandlerAllocator"));
+      if (current_arg != nullptr)
         {
           if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("null")) == 0)
             {
@@ -248,8 +254,10 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
             }
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBAMIResponseHandlerAllocator"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBAMIResponseHandlerAllocator"));
+      if (current_arg != nullptr)
         {
           if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("null")) == 0)
             {
@@ -265,8 +273,10 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
             }
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorThreadQueue"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorThreadQueue"));
+      if (current_arg != nullptr)
         {
           if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("LIFO")) == 0)
             {

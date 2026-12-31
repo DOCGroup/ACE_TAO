@@ -1,13 +1,9 @@
 #include "test_i.h"
 #include "tao/PortableServer/ForwardRequestC.h"
 
-test_i::test_i (CORBA::Short id,
-                CORBA::ORB_ptr orb)
+test_i::test_i (CORBA::Short const id)
   : id_ (id)
-  , orb_ (CORBA::ORB::_duplicate (orb))
   , to_ (CORBA::Object::_nil ())
-  , request_pass_count_ (0)
-  , request_count_ (0)
 {
 }
 

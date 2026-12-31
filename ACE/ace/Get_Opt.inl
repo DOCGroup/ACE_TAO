@@ -48,17 +48,10 @@ ACE_INLINE  ACE_Get_Opt::ACE_Get_Opt (int argc,
     argv_ (argv),
     optind (skip_args),
     opterr (report_errors),
-    optarg (0),
-    optstring_ (0),
-    long_only_ (long_only),
-    has_colon_ (0),
-    last_option_ (0),
-    nextchar_ (0),
-    optopt_ (0),
+    long_only_ (long_only != 0),
     ordering_ (ordering),
     nonopt_start_ (optind),
-    nonopt_end_ (optind),
-    long_option_ (0)
+    nonopt_end_ (optind)
 {
   ACE_Get_Opt_Init (optstring);
 }
@@ -74,17 +67,10 @@ ACE_INLINE  ACE_Get_Opt::ACE_Get_Opt (int argc,
     argv_ (argv),
     optind (skip_args),
     opterr (report_errors),
-    optarg (0),
-    optstring_ (),
-    long_only_ (long_only),
-    has_colon_ (0),
-    last_option_ (0),
-    nextchar_ (0),
-    optopt_ (0),
+    long_only_ (long_only != 0),
     ordering_ (ordering),
     nonopt_start_ (optind),
-    nonopt_end_ (optind),
-    long_option_ (0)
+    nonopt_end_ (optind)
 {
   ACE_Get_Opt_Init (ACE_TEXT_CHAR_TO_TCHAR (optstring));
 }

@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <string>
 #include "orbsvcs/Naming/Naming_Server.h"
 
 // Placing the include of Messaging.h at this point
@@ -19,6 +18,7 @@
 #include "orbsvcs/Naming/Storable_Naming_Context_Activator.h"
 
 #include "tao/Storable_FlatFileStream.h"
+#include <string>
 
 #endif /* CORBA_E_MICRO */
 
@@ -40,25 +40,11 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Naming_Server::TAO_Naming_Server (size_t bsize)
-  : ior_multicast_ (0),
-    pid_file_name_ (0),
-    iors_ (0),
-    bundle_size_ (bsize),
-    context_size_ (ACE_DEFAULT_MAP_SIZE),
-    multicast_ (0),
-#if !defined (CORBA_E_MICRO)
-    context_index_ (0),
-    persistence_dir_ (0),
-    base_address_ (TAO_NAMING_BASE_ADDR),
-    use_storable_context_ (0),
-    use_servant_activator_ (false),
-    servant_activator_ (0),
-#endif /* CORBA_E_MICRO */
-    use_redundancy_(0),
-    round_trip_timeout_ (0),
-    use_round_trip_timeout_ (0)
+  : bundle_size_ (bsize)
 {
-  ACE_NEW (iors_, IOR_Bundle[bsize]);
+  IOR_Bundle* iors {};
+  ACE_NEW (iors, IOR_Bundle[bsize]);
+  this->iors_.reset (iors);
 }
 
 TAO_Naming_Server::TAO_Naming_Server (CORBA::ORB_ptr orb,
@@ -73,25 +59,14 @@ TAO_Naming_Server::TAO_Naming_Server (CORBA::ORB_ptr orb,
                                       int round_trip_timeout,
                                       int use_round_trip_timeout,
                                       size_t bsize)
-  : ior_multicast_ (0),
-    pid_file_name_ (0),
-    iors_ (0),
-    bundle_size_ (bsize),
-    context_size_ (ACE_DEFAULT_MAP_SIZE),
-    multicast_ (0),
+  : bundle_size_ (bsize)
 #if !defined (CORBA_E_MICRO)
-    context_index_ (0),
-    persistence_dir_ (0),
-    base_address_ (TAO_NAMING_BASE_ADDR),
-    use_storable_context_ (use_storable_context),
-    use_servant_activator_ (false),
-    servant_activator_ (0),
+  , use_storable_context_ (use_storable_context)
 #endif /* CORBA_E_MICRO */
-    use_redundancy_(0),
-    round_trip_timeout_ (0),
-    use_round_trip_timeout_ (0)
 {
-  ACE_NEW (iors_, IOR_Bundle[bsize]);
+  IOR_Bundle* iors {};
+  ACE_NEW (iors, IOR_Bundle[bsize]);
+  this->iors_.reset (iors);
   if (this->init (orb,
                   poa,
                   context_size,
@@ -105,8 +80,8 @@ TAO_Naming_Server::TAO_Naming_Server (CORBA::ORB_ptr orb,
                   use_round_trip_timeout) == -1)
     {
       ORBSVCS_ERROR ((LM_ERROR,
-                  "(%P|%t) %p\n",
-                  "TAO_Naming_Server::init"));
+                      "(%P|%t) %p\n",
+                      ACE_TEXT ("TAO_Naming_Server::init")));
     }
 }
 
@@ -127,7 +102,7 @@ TAO_Naming_Server::init (CORBA::ORB_ptr orb,
     {
       this->orb_ = CORBA::ORB::_duplicate (orb);
     }
-  for (size_t i {}; i < bundle_size_; i++ )
+  for (size_t i {}; i < bundle_size_; ++i)
     {
       this->iors_[i].ref_ = CORBA::Object::_nil();
     }
@@ -301,7 +276,7 @@ TAO_Naming_Server::parse_args (int argc,
                           -1);
       }
 
-  if (f_opt_used + u_opt_used + r_opt_used > 1)
+  if ((f_opt_used && (u_opt_used || r_opt_used)) || (u_opt_used && r_opt_used))
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("Only one persistence option can be passed")
@@ -457,11 +432,13 @@ TAO_Naming_Server::init_with_orb (int argc,
 
   if (this->pid_file_name_ != nullptr)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
-        ACE_OS::fopen (this->pid_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
-      if (pid_file)
+      std::unique_ptr<FILE, int (*) (FILE *)> pidf (
+        ACE_OS::fopen (this->pid_file_name_, ACE_TEXT ("w")), ACE_OS::fclose);
+      if (pidf)
         {
-          ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
+          ACE_OS::fprintf (pidf.get (),
+                           "%ld\n",
+                           static_cast<long> (ACE_OS::getpid ()));
         }
     }
 
@@ -501,7 +478,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           ACE_NEW_RETURN (pf, TAO::Storable_FlatFileFactory (directory), -1);
           std::unique_ptr<TAO::Storable_Factory> persFactory(pf);
 
-          // Use an auto_ptr to ensure that we clean up the factory in the case
+          // Use a unique_ptr to ensure that we clean up the factory in the case
           // of a failure in creating and registering the Activator.
           TAO_Storable_Naming_Context_Factory* cf =
             this->storable_naming_context_factory (context_size);
@@ -528,7 +505,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
                 "Invalid persistence directory %C %p\n",
-                persistence_location, "access"), -1);
+                persistence_location, ACE_TEXT ("access")), -1);
             }
 
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT)
@@ -556,7 +533,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           }
           catch (CORBA::Exception const &ex)
           {
-            // The activator already took over the factories so we need to release the auto_ptr
+            // The activator already took over the factories so we need to release the unique_ptr
             if (this->use_servant_activator_)
             {
               // The context factory is now owned by the activator
@@ -600,9 +577,9 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           }
 
           // Allocate and initialize Persistent Context Index.
-          ACE_NEW_RETURN (this->context_index_,
-                          TAO_Persistent_Context_Index (orb, poa, naming_context_factory),
-                          -1);
+          TAO_Persistent_Context_Index* context_index {};
+          ACE_NEW_RETURN (context_index, TAO_Persistent_Context_Index (orb, poa, naming_context_factory), -1);
+          this->context_index_.reset (context_index);
 
           if (this->context_index_->open (persistence_location,
                                           base_addr) == -1
@@ -808,7 +785,7 @@ TAO_Naming_Server::fini ()
       this->ior_multicast_ = nullptr;
     }
 
-  for (size_t i {}; i < bundle_size_; i++ )
+  for (size_t i {}; i < bundle_size_; ++i)
     {
       this->iors_[i].ref_ = CORBA::Object::_nil();
     }
@@ -861,7 +838,7 @@ TAO_Naming_Server::fini ()
   orb_ = CORBA::ORB::_nil ();
 
 #if !defined (CORBA_E_MICRO)
-  delete this->context_index_;
+  this->context_index_.reset ();
 #endif /* CORBA_E_MICRO */
 
   return 0;
@@ -889,7 +866,6 @@ TAO_Naming_Server::operator-> () const
 
 TAO_Naming_Server::~TAO_Naming_Server ()
 {
-  delete [] this->iors_;
 
 #if (TAO_HAS_MINIMUM_POA == 0) && \
     !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
@@ -911,7 +887,7 @@ TAO_Naming_Server::bundle_at(size_t ndx)
       {
       ORBSVCS_ERROR((LM_ERROR,
         ACE_TEXT("(%P|%t) TAO_naming_Server::bundle_at, ")
-        ACE_TEXT("index %d out of range\n"),
+        ACE_TEXT("index %B out of range\n"),
         ndx));
       }
     return nullptr;
@@ -928,7 +904,7 @@ TAO_Naming_Server::bundle_at(size_t ndx) const
       {
       ORBSVCS_ERROR((LM_ERROR,
         ACE_TEXT("(%P|%t) const TAO_naming_Server::bundle_at, ")
-        ACE_TEXT("index %d out of range\n"),
+        ACE_TEXT("index %B out of range\n"),
         ndx));
       }
     return nullptr;
@@ -961,23 +937,20 @@ TAO_Naming_Server::write(size_t ndx) const
       return -1;
     }
 
-  {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
-      ACE_OS::fopen (b->filename_.c_str(), ACE_TEXT("w")), &ACE_OS::fclose);
-    if (!ior_file)
-      {
-        if (TAO_debug_level > 0)
-          {
-            ORBSVCS_ERROR ((LM_ERROR,
+  std::unique_ptr<FILE, int (*) (FILE *)> iorf (ACE_OS::fopen (b->filename_.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
+  if (!iorf)
+    {
+      if (TAO_debug_level > 0)
+        {
+          ORBSVCS_ERROR ((LM_ERROR,
                           ACE_TEXT("Unable to open %C for writing:(%u) %p\n"),
                           b->filename_.c_str(),
                           ACE_ERRNO_GET,
                           ACE_TEXT("IOR_Bundle::write")));
-          }
-        return -1;
-      }
-    ACE_OS::fprintf (ior_file.get (), "%s\n", b->ior_.c_str());
-  }
+        }
+      return -1;
+    }
+  ACE_OS::fprintf (iorf.get (), "%s\n", b->ior_.c_str ());
 
   return 0;
 }

@@ -316,7 +316,7 @@ namespace CORBA
 
   protected:
     /// Initializing a local object.
-    Object (int dummy = 0);
+    explicit Object (int dummy = 0);
 
     /// Convenience accessor for the object proxy broker of the
     /// underlying stub.

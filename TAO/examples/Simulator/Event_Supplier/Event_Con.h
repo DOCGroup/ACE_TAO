@@ -16,6 +16,8 @@
 #include "orbsvcs/RtecEventCommS.h"
 #include "orbsvcs/RtecSchedulerC.h"
 
+#include <memory>
+
 /**
  * @class Demo_Consumer
  *
@@ -46,7 +48,6 @@ public:
   /// The channel is disconnecting.
   void disconnect_push_consumer () override;
 
-  // = (not protected to allow short-circuiting) protected:
   /**
    * If the @c events[0] is a notification, prints out the data from
    * the supplier.  If its a shutdown message, the consumer

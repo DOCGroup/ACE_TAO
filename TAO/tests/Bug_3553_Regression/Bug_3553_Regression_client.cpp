@@ -1,28 +1,25 @@
 #include "TestC.h"
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/Policy_Current.h"
-#include "tao/Policy_Current.h"
 #include "ace/Get_Opt.h"
-#include <memory>
-
-int cache_size = 512;
-int port_nr = 27530;
+#include <string>
+#include <vector>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], int &cache_size, int &port_number)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("c:p:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'c':
         cache_size = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'p':
-        port_nr = ACE_OS::atoi (get_opts.opt_arg ());
+        port_number = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -45,7 +42,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      int cache_size {512};
+      int port_number {27530};
+
+      if (parse_args (argc, argv, cache_size, port_number) != 0)
       {
         return 1;
       }
@@ -70,30 +70,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       policy_current->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
 
-      std::unique_ptr<Test::Hello_var[]> hello_array =
-        std::make_unique<Test::Hello_var[]> (cache_size);
+      std::vector<Test::Hello_var> hello_array (cache_size);
 
-      int iter = 1;
-      for (iter = 1; iter <= cache_size; ++iter)
+      for (int iteration {1}; iteration <= cache_size; ++iteration)
         {
-          char object_string[256];
-          char reference_string[256];
-          ACE_OS::sprintf (reference_string, "TransportCacheTest%d", iter);
-          ACE_OS::sprintf (object_string, "corbaloc:iiop:localhost:%d/", port_nr);
-          ACE_OS::strcat (object_string, reference_string);
+          std::string const reference_string = "TransportCacheTest" + std::to_string (iteration);
+          std::string const object_string = "corbaloc:iiop:localhost:"
+            + std::to_string (port_number) + "/" + reference_string;
 
-          CORBA::Object_var const hello_obj = orb->string_to_object (object_string);
-          orb->register_initial_reference (reference_string, hello_obj.in ());
+          CORBA::Object_var const hello_obj = orb->string_to_object (object_string.c_str ());
+          orb->register_initial_reference (reference_string.c_str (), hello_obj.in ());
 
           CORBA::String_var const ior_string = orb->object_to_string (hello_obj.in ());
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IOR string for reference %d : %C\n"),
-            iter, ior_string.in ()));
-          hello_array[iter - 1] = Test::Hello::_narrow (hello_obj.in ());
+                      iteration, ior_string.in ()));
+          hello_array[iteration - 1] = Test::Hello::_narrow (hello_obj.in ());
         }
       //now we've got the references -> call each and everyone of them
-      for (iter = 0; iter < cache_size; ++iter)
+      for (int iteration {}; iteration < cache_size; ++iteration)
         {
-          Test::Hello_var hello = hello_array[iter];
+          Test::Hello_var const &hello = hello_array[iteration];
           if (CORBA::is_nil (hello.in ()))
             {
               ACE_ERROR_RETURN ((LM_DEBUG,
@@ -104,11 +100,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::String_var const the_string = hello->get_string ();
 
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C> from reference %d\n",
-                      the_string.in (), iter + 1));
+                      the_string.in (), iteration + 1));
         }
       //shutdown the server
-      if (iter >= 0)
-        hello_array[0]->shutdown ();
+      if (!hello_array.empty ())
+      {
+        hello_array.front ()->shutdown ();
+      }
 
       orb->destroy ();
     }

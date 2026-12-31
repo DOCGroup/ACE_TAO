@@ -36,11 +36,13 @@ class TAO_Notify_Serv_Export TAO_Notify_SequenceProxyPushConsumer
   using SuperClass = TAO_Notify_ProxyConsumer_T <POA_CosNotifyChannelAdmin::SequenceProxyPushConsumer>;
   friend class TAO_Notify_Builder;
 public:
+  TAO_Notify_SequenceProxyPushConsumer ();
+
+  ~TAO_Notify_SequenceProxyPushConsumer () override = default;
+  TAO_Notify_SequenceProxyPushConsumer (TAO_Notify_SequenceProxyPushConsumer const &) = delete;
+  TAO_Notify_SequenceProxyPushConsumer (TAO_Notify_SequenceProxyPushConsumer &&) = delete;
   TAO_Notify_SequenceProxyPushConsumer &operator= (TAO_Notify_SequenceProxyPushConsumer const &) = delete;
   TAO_Notify_SequenceProxyPushConsumer &operator= (TAO_Notify_SequenceProxyPushConsumer &&) = delete;
-  TAO_Notify_SequenceProxyPushConsumer ();
-  ~TAO_Notify_SequenceProxyPushConsumer () override;
-
   char const * get_proxy_type_name () const override;
 
   void load_attrs (TAO_Notify::NVPList const &attrs) override;

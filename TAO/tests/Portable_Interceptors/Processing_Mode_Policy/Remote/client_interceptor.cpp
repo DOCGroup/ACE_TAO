@@ -1,14 +1,12 @@
 #include "client_interceptor.h"
-#include <cstring>
 #include "tao/AnyTypeCode/AnyTypeCode_Adapter_Impl.h"
 #include "tao/AnyTypeCode/DynamicC.h"
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
 
-char const *request_msg = "The Echo_Client_Request_Interceptor request message";
-char const *reply_msg = "The Echo_Client_Request_Interceptor reply message";
-CORBA::ULong Echo_Client_Request_Interceptor::client_interceptor_check_ = 0;
+#include <cstring>
+
+CORBA::ULong Echo_Client_Request_Interceptor::client_interceptor_check_ {};
 
 Echo_Client_Request_Interceptor::Echo_Client_Request_Interceptor ()
   : myname_ ("Echo_Client_Interceptor")

@@ -1,7 +1,6 @@
 #include "test_i.h"
-#include <cstring>
 #include "ace/OS_NS_unistd.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 test_i::test_i (CORBA::ORB_ptr orb,
                 PortableServer::POA_ptr poa)

@@ -2,11 +2,9 @@
 #define Thread_Action_H
 
 #include "tao/RTScheduling/RTScheduler.h"
-#include <string>
 #include "ace/Log_Msg.h"
 #include <cstring>
-#include "ace/OS_NS_string.h"
-#include "ace/SString.h"
+#include <string>
 
 class Data
 {
@@ -19,15 +17,12 @@ class Test_Thread_Action:
 public RTScheduling::ThreadAction
 {
  public:
-  Test_Thread_Action ();
+  Test_Thread_Action () = default;
 
   void _cxx_do (CORBA::VoidData data) override;
 };
 
 #endif /*Thread_Action_H*/
-
-
-Test_Thread_Action::Test_Thread_Action () = default;
 
 void
 Test_Thread_Action::_cxx_do (CORBA::VoidData data)
@@ -52,7 +47,7 @@ Test_Thread_Action::_cxx_do (CORBA::VoidData data)
               "Segment Names for DT %B:\n",
               count));
 
-  for (unsigned int i = 0; i < segment_name_list->length (); i++)
+  for (CORBA::ULong i {}; i < segment_name_list->length (); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "%C\n",

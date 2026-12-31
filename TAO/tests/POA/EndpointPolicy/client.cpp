@@ -59,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("client: Invocation expecting to %s\n"),
+      ACE_DEBUG ((LM_DEBUG, "client: Invocation expecting to %s\n",
                   (bad_ior ? ACE_TEXT ("fail") : ACE_TEXT ("work"))));
       Test::Hello_var hello =
         Test::Hello::_narrow (tmp.in ());

@@ -27,8 +27,8 @@
  */
 
 #include "test_config.h"
-#include "ace/OS_NS_string.h"
 #include <cstring>
+#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Acceptor.h"
 #include "ace/Handle_Set.h"
@@ -239,6 +239,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
       break;
 #else
       ACE_TEST_ASSERT ("PROCESS invalid on this platform" == 0);
+      [[fallthrough]];
 #endif /* !defined (ACE_LACKS_FORK) */
     case Options::THREAD:
 #if defined (ACE_HAS_THREADS)
@@ -251,6 +252,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
       break;
 #else
       ACE_TEST_ASSERT (!"THREAD invalid on this platform");
+      [[fallthrough]];
 #endif /* !ACE_HAS_THREADS */
     case Options::REACTIVE:
       // Settle for the purely Reactive strategy.

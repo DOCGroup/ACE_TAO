@@ -18,11 +18,8 @@ class UDP_PerformanceClient
   : public ACE_Task_Base
 {
 public:
-  UDP_PerformanceClient (CORBA::ORB_ptr orb,
-                         UDP_ptr udp,
-                         UDP_i *udpHandler,
-                         ACE_UINT32 burst_messages);
-  ~UDP_PerformanceClient () override;
+  UDP_PerformanceClient (CORBA::ORB_ptr orb, UDP_ptr udp, UDP_i &udpHandler, ACE_UINT32 burst_messages);
+  ~UDP_PerformanceClient () override = default;
   UDP_PerformanceClient (UDP_PerformanceClient const &) = delete;
   UDP_PerformanceClient &operator= (UDP_PerformanceClient const &) = delete;
   UDP_PerformanceClient (UDP_PerformanceClient &&) = delete;
@@ -37,7 +34,7 @@ private:
 
   UDP_var udp_ {};
 
-  UDP_i *udpHandler_;
+  UDP_i &udpHandler_;
 
   ACE_UINT32 last_wrong_messages_ {};
 

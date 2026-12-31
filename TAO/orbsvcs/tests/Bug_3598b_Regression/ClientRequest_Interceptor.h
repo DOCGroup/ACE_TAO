@@ -21,7 +21,7 @@ class ClientRequest_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  ClientRequest_Interceptor ();
+  ClientRequest_Interceptor () = default;
 
   ClientRequest_Interceptor (ClientRequest_Interceptor const &) = delete;
   ClientRequest_Interceptor (ClientRequest_Interceptor &&) = delete;
@@ -45,12 +45,7 @@ public:
 
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-
-static CORBA::Boolean success_flag_;
-
-private:
-  /// Name of the interceptor
-  char const *name_;
+  static CORBA::Boolean success_flag_;
 };
 #if defined(_MSC_VER)
 #pragma warning(pop)

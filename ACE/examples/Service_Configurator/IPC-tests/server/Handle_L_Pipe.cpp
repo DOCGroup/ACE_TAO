@@ -25,8 +25,8 @@ Handle_L_Pipe::handle_input (ACE_HANDLE)
 {
   ACE_LSOCK_Stream new_local_stream;
   int n {};
-  ACE_HANDLE fd1 = ACE_INVALID_HANDLE;
-  ACE_HANDLE fd2 = ACE_INVALID_HANDLE;
+  ACE_HANDLE fd1 { ACE_INVALID_HANDLE };
+  ACE_HANDLE fd2 { ACE_INVALID_HANDLE };
   char buf[BUFSIZ];
 
   if (this->accept (new_local_stream) == -1)
@@ -74,7 +74,10 @@ ACE_TCHAR const *Handle_L_Pipe::DEFAULT_RENDEZVOUS = ACE_TEXT ("/tmp/foo_pipe");
 #include "Handle_L_Pipe.inl"
 #endif /* __ACE_INLINE__ */
 
-Handle_L_Pipe local_pipe;
+extern "C"
+{
+  ACE_Svc_Export Handle_L_Pipe local_pipe;
+}
 ACE_Service_Object_Type lp (&local_pipe, ACE_TEXT ("Local_Pipe"));
 
 #endif /* ACE_LACKS_UNIX_DOMAIN_SOCKETS */

@@ -30,9 +30,9 @@ Server_ORBInitializer::post_init (
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-  PortableInterceptor::ServerRequestInterceptor_var const server_interceptor = interceptor;
+  PortableInterceptor::ServerRequestInterceptor_var const server_interceptor (interceptor);
 
-  info->add_server_request_interceptor (interceptor);
+  info->add_server_request_interceptor (server_interceptor.in ());
 }
 
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */

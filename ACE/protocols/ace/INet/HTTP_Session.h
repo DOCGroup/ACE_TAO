@@ -12,6 +12,7 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/INet/StreamHandler.h"
 #include "ace/INet/Sock_IOStream.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -33,7 +34,7 @@ namespace ACE
 
               Session_T (bool keep_alive = false);
 
-              Session_T (ACE_Time_Value const& timeout,
+              explicit Session_T (ACE_Time_Value const& timeout,
                          bool keep_alive = false,
                          ACE_Time_Value const* alive_timeout = nullptr);
               ~Session_T () override;
@@ -60,7 +61,7 @@ namespace ACE
 
               /// The session holds an ACE event-handler reference to this connection.
               connection_type* connection_ {};
-              sock_stream_type* sock_stream_;
+              std::unique_ptr<sock_stream_type> sock_stream_ {};
           };
 
         using Session = Session_T<ACE_NULL_SYNCH>;

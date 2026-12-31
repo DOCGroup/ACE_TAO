@@ -29,13 +29,15 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_Serv_Export TAO_Notify_Timer_Reactor : public TAO_Notify_Timer
 {
 public:
-  TAO_Notify_Timer_Reactor &operator= (TAO_Notify_Timer_Reactor const &) = delete;
-  TAO_Notify_Timer_Reactor &operator= (TAO_Notify_Timer_Reactor &&) = delete;
   using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_Timer_Reactor>;
 
   TAO_Notify_Timer_Reactor ();
   ~TAO_Notify_Timer_Reactor () override;
 
+  TAO_Notify_Timer_Reactor (TAO_Notify_Timer_Reactor const &) = delete;
+  TAO_Notify_Timer_Reactor (TAO_Notify_Timer_Reactor &&) = delete;
+  TAO_Notify_Timer_Reactor &operator= (TAO_Notify_Timer_Reactor const &) = delete;
+  TAO_Notify_Timer_Reactor &operator= (TAO_Notify_Timer_Reactor &&) = delete;
   /// Schedule a timer
   long schedule_timer (ACE_Event_Handler *handler,
                        ACE_Time_Value const &delay_time,

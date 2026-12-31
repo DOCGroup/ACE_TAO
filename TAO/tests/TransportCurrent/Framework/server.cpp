@@ -1,5 +1,4 @@
 #include "ace/Get_Opt.h"
-#include "ace/OS_NS_stdio.h"
 #include "ace/Task.h"
 
 #include "tao/ORBInitializer_Registry.h"
@@ -7,6 +6,8 @@
 #include "Current_Test_Impl.h"
 #include "Server_Request_Interceptor.h"
 #include "Server_ORBInitializer.h"
+
+#include <fstream>
 
 struct Options
 {
@@ -25,7 +26,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
     switch (c)
       {
       case 'c':
-        options.use_collocated_call = ACE_OS::atoi (get_opts.opt_arg ());
+        options.use_collocated_call = ACE_OS::atoi (get_opts.opt_arg ()) != 0;
         break;
       case 'o':
         options.ior_output_file = get_opts.opt_arg ();
@@ -65,7 +66,7 @@ public:
 
 private:
   // The ORB
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_;
 };
 
 Worker::Worker (CORBA::ORB_ptr orb)
@@ -99,7 +100,6 @@ server_main (int argc,
 {
 #if TAO_HAS_TRANSPORT_CURRENT == 1
 
-  Options options {};
   try
     {
       PortableInterceptor::ORBInitializer_ptr temp_initializer {};
@@ -130,6 +130,7 @@ server_main (int argc,
 
       poa_manager->activate ();
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return -1;
@@ -156,16 +157,15 @@ server_main (int argc,
       // If the ior_output_file exists, output the IOR to it.
       if (options.ior_output_file != nullptr)
         {
-          FILE *output_file = ACE_OS::fopen (options.ior_output_file, "w");
-          if (output_file == 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Server (%P|%t) Cannot write %s "
-                               "IOR: %C - %m",
-                               options.ior_output_file,
-                               ior.in ()),
-                              -1);
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          std::ofstream output_file (ACE_TEXT_ALWAYS_CHAR (options.ior_output_file));
+          if (!output_file)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Server (%P|%t) Cannot write %s IOR\n"),
+                                 options.ior_output_file),
+                                -1);
+            }
+          output_file << ior.in ();
         }
 
       // Spawn a number of clients doing the same thing for a

@@ -11,7 +11,7 @@ Foo_i::Foo_i (CORBA::ORB_ptr orb,
 void
 Foo_i::baz ()
 {
-  if (this->current_.in() == 0)
+  if (CORBA::is_nil (this->current_.in ()))
     {
       ACE_DEBUG ((LM_DEBUG, "FOO (%P|%t) No ClientCredentials available\n"));
       return;

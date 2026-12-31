@@ -3,10 +3,8 @@
 #include "ace/OS_NS_unistd.h"
 #include "tao/Strategies/advanced_resource.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("server.ior");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c {};
@@ -38,7 +36,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      ACE_TString ior (ACE_TEXT ("server.ior"));
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
@@ -64,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 {
                   ACE_ERROR_RETURN ((LM_DEBUG,
                                      "Nil test reference <%s>\n",
-                                     ior),
+                                     ior.c_str ()),
                                     1);
                 }
 

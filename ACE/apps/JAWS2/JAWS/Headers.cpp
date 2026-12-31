@@ -23,12 +23,8 @@ JAWS_Header_Data::JAWS_Header_Data (char const *name, int type,
 
 JAWS_Header_Data::~JAWS_Header_Data ()
 {
-  if ( this->header_name_ )
-      ACE_OS::free ((void *)this->header_name_);
-  if ( this->header_value_ )
-  ACE_OS::free ((void *)this->header_value_);
-  this->header_name_ = 0;
-  this->header_value_ = 0;
+  ACE_OS::free (this->header_name_);
+  ACE_OS::free (this->header_value_);
 }
 
 char const *
@@ -52,16 +48,14 @@ JAWS_Header_Data::header_type () const
 void
 JAWS_Header_Data::header_name (char const *name)
 {
-  if (this->header_name_)
-    ACE_OS::free ((void *)this->header_name_);
+  ACE_OS::free (this->header_name_);
   this->header_name_ = name ? ACE_OS::strdup (name) : nullptr;
 }
 
 void
 JAWS_Header_Data::header_value (char const *value)
 {
-  if (this->header_value_)
-    ACE_OS::free ((void *)this->header_value_);
+  ACE_OS::free (this->header_value_);
   this->header_value_ = value ? ACE_OS::strdup (value) : nullptr;
 }
 

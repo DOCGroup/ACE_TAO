@@ -1,5 +1,4 @@
 #include "ace/Malloc.h"
-#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/Malloc.inl"
@@ -9,6 +8,8 @@
 #include "ace/Malloc_Base.h"
 #include "ace/OS_NS_string.h"
 #include <memory>
+
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -81,7 +82,7 @@ ACE_Control_Block::dump () const
   this->base_.dump ();
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nMalloc Header:\n")));
-  for (ACE_Malloc_Header *nexth = ((ACE_Malloc_Header *)this->freep_)->next_block_;
+  for (ACE_Malloc_Header *nexth = this->freep_->next_block_;
        nexth != 0 && nexth != std::addressof (this->base_);
        nexth = nexth->next_block_)
     nexth->dump ();
@@ -92,10 +93,6 @@ ACE_Control_Block::dump () const
 }
 
 ACE_Control_Block::ACE_Name_Node::ACE_Name_Node ()
-  : name_ (nullptr),
-    pointer_ (nullptr),
-    next_ (nullptr),
-    prev_ (nullptr)
 {
   ACE_TRACE ("ACE_Control_Block::ACE_Name_Node::ACE_Name_Node");
 }
@@ -106,8 +103,7 @@ ACE_Control_Block::ACE_Name_Node::ACE_Name_Node (char const *name,
                                                  ACE_Name_Node *next)
   : name_ (name_ptr),
     pointer_ (pointer),
-    next_ (next),
-    prev_ (nullptr)
+    next_ (next)
 {
   ACE_TRACE ("ACE_Control_Block::ACE_Name_Node::ACE_Name_Node");
   char *n = this->name_;
@@ -124,11 +120,7 @@ ACE_Control_Block::ACE_Name_Node::name () const
   return this->name_;
 }
 
-ACE_Control_Block::ACE_Malloc_Header::ACE_Malloc_Header ()
-  : next_block_ (nullptr),
-    size_ (0)
-{
-}
+ACE_Control_Block::ACE_Malloc_Header::ACE_Malloc_Header () = default;
 
 void
 ACE_Control_Block::ACE_Name_Node::dump () const
@@ -141,7 +133,7 @@ ACE_Control_Block::ACE_Name_Node::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nnext_ = %@"), this->next_));
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\nname_ = (%@, %C)\n"),
-              (char const *) this->name_,
+              static_cast<void *> (this->name_),
               this->name_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -149,9 +141,6 @@ ACE_Control_Block::ACE_Name_Node::dump () const
 
 #if defined (ACE_HAS_MALLOC_STATS)
 ACE_Malloc_Stats::ACE_Malloc_Stats ()
-  : nchunks_ (0),
-    nblocks_ (0),
-    ninuse_ (0)
 {
   ACE_TRACE ("ACE_Malloc_Stats::ACE_Malloc_Stats");
 }
@@ -163,9 +152,9 @@ ACE_Malloc_Stats::dump () const
   ACE_TRACE ("ACE_Malloc_Stats::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  int const nblocks = this->nblocks_.value ();
-  int const ninuse  = this->ninuse_.value ();
-  int const nchunks = this->nchunks_.value ();
+  int const nblocks = this->nblocks_.load ();
+  int const ninuse  = this->ninuse_.load ();
+  int const nchunks = this->nchunks_.load ();
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT("nblocks = %d"), nblocks));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT("\nninuse = %d"), ninuse));

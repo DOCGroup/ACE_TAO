@@ -7,7 +7,7 @@
 
 #include "ace/Truncate.h"
 #include <memory>
-
+#include <utility>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -15,11 +15,11 @@ namespace ACE
 {
   namespace HTTP
   {
-    StreamBuffer::StreamBuffer (std::iostream& stream, StreamBuffer::policy_type* policy)
+    StreamBuffer::StreamBuffer (std::iostream& stream, std::unique_ptr<StreamBuffer::policy_type> policy)
       : ACE::IOS::BufferedStreamBuffer (BUFFER_SIZE,
                                         std::ios::in | std::ios::out),
         stream_ (stream),
-        policy_ (policy)
+        policy_ (std::move (policy))
       {
         if (this->policy_)
         {
@@ -27,11 +27,7 @@ namespace ACE
         }
       }
 
-    StreamBuffer::~StreamBuffer ()
-      {
-        if (this->policy_)
-          delete this->policy_;
-      }
+    StreamBuffer::~StreamBuffer () = default;
 
     int StreamBuffer::read_from_stream (char* buffer, std::streamsize length)
       {
@@ -78,8 +74,8 @@ namespace ACE
         return this->stream_.sync ();
       }
 
-    IOS::IOS (std::iostream& stream, StreamBuffer::policy_type* policy)
-      : streambuf_ (stream, policy)
+    IOS::IOS (std::iostream& stream, std::unique_ptr<StreamBuffer::policy_type> policy)
+      : streambuf_ (stream, std::move (policy))
       {
         ace_ios_init (std::addressof (this->streambuf_));
       }
@@ -95,15 +91,15 @@ namespace ACE
           }
       }
 
-    OStream::OStream(std::iostream& stream, StreamBuffer::policy_type* policy)
-      : IOS (stream, policy), std::ostream (std::addressof (streambuf_))
+    OStream::OStream (std::iostream& stream, std::unique_ptr<StreamBuffer::policy_type> policy)
+      : IOS (stream, std::move (policy)), std::ostream (std::addressof (streambuf_))
       {
       }
 
     OStream::~OStream() = default;
 
-    IStream::IStream(std::iostream& stream, StreamBuffer::policy_type* policy)
-      : IOS (stream, policy), std::istream (std::addressof (streambuf_))
+    IStream::IStream (std::iostream& stream, std::unique_ptr<StreamBuffer::policy_type> policy)
+      : IOS (stream, std::move (policy)), std::istream (std::addressof (streambuf_))
       {
       }
 

@@ -29,8 +29,7 @@ ServantActivator_i::incarnate (PortableServer::ObjectId const &oid,
   {
     return servant;
   }
-  else
-    throw CORBA::OBJECT_NOT_EXIST ();
+  throw CORBA::OBJECT_NOT_EXIST ();
 }
 
 // This is the method invoked when the object is deactivated or the
@@ -47,7 +46,7 @@ ServantActivator_i::etherealize (PortableServer::ObjectId const &oid,
   // with test servant, deactivate it.  Etheralization happens on
   // POA::destroy() and/or Object::deactivate().
 
-  if (remaining_activations == 0)
+  if (!remaining_activations)
   {
     this->servant_manager_.destroy_servant (servant, oid);
   }

@@ -1,10 +1,10 @@
 #include "orbsvcs/HTIOP/HTIOP_Factory.h"
-#include <string>
 #include "orbsvcs/HTIOP/HTIOP_Acceptor.h"
 #include "orbsvcs/HTIOP/HTIOP_Connector.h"
 #include "orbsvcs/HTIOP/HTIOP_Profile.h"
 
 #include "ace/HTBP/HTBP_Environment.h"
+#include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_sys_stat.h"
 #include "tao/IOPC.h"
@@ -15,15 +15,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::HTIOP::Protocol_Factory::Protocol_Factory ()
   : TAO_Protocol_Factory (OCI_TAG_HTIOP_PROFILE),
-     ht_env_ (nullptr),
-     inside_ (-1)
+    inside_ {-1}
 {
 }
 
-TAO::HTIOP::Protocol_Factory::~Protocol_Factory ()
-{
-  delete this->ht_env_;
-}
+TAO::HTIOP::Protocol_Factory::~Protocol_Factory () = default;
 
 int
 TAO::HTIOP::Protocol_Factory::match_prefix (std::string const &prefix)
@@ -56,7 +52,7 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
   ACE_stat statbuf;
   bool use_registry {};
 
-  for (int i {}; i < argc; i++)
+  for (int i {}; i < argc; ++i)
     {
       if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-config")) == 0)
         {
@@ -86,7 +82,7 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
         {
           if (++i < argc)
             {
-              this->inside_ = ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR(argv[i]));
+              this->inside_ = ACE_OS::atoi (argv[i]);
             }
         }
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-proxy_port")) == 0)
@@ -94,7 +90,7 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
           if (++i < argc)
             {
               proxy_port = static_cast<unsigned>
-                (ACE_OS::atoi (ACE_TEXT_ALWAYS_CHAR(argv[i])));
+                (ACE_OS::atoi (argv[i]));
             }
         }
       else if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-proxy_host")) == 0)
@@ -109,11 +105,9 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
         }
     }
 
-  ACE_NEW_RETURN (this->ht_env_,
-                  ACE::HTBP::Environment(0,
-                                       use_registry,
-                                       persist_file),
-                  -1);
+  ACE::HTBP::Environment *ht_env {};
+  ACE_NEW_RETURN (ht_env, ACE::HTBP::Environment(0, use_registry, persist_file), -1);
+  this->ht_env_.reset (ht_env);
 
   if (config_file != nullptr)
     {
@@ -138,10 +132,7 @@ TAO::HTIOP::Protocol_Factory::make_acceptor ()
 {
   TAO_Acceptor *acceptor {};
 
-  ACE_NEW_RETURN (acceptor,
-                  TAO::HTIOP::Acceptor (this->ht_env_,
-                                        this->inside_),
-                  nullptr);
+  ACE_NEW_RETURN (acceptor, TAO::HTIOP::Acceptor (this->ht_env_.get (), this->inside_), nullptr);
   return acceptor;
 }
 
@@ -149,9 +140,7 @@ TAO_Connector *
 TAO::HTIOP::Protocol_Factory::make_connector ()
 {
   TAO_Connector *connector {};
-  ACE_NEW_RETURN (connector,
-                  TAO::HTIOP::Connector (this->ht_env_),
-                  nullptr);
+  ACE_NEW_RETURN (connector, TAO::HTIOP::Connector (this->ht_env_.get ()), nullptr);
   return connector;
 }
 

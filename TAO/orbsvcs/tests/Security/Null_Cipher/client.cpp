@@ -1,36 +1,26 @@
 #include "ace/Get_Opt.h"
 #include "FooC.h"
-#include "ace/SString.h"
 #include "orbsvcs/SecurityC.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-char const *cert_file = "cacert.pem";
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+};
 
 void
-null_cipher_test (CORBA::ORB_ptr orb,
-                  CORBA::Object_ptr obj)
+null_cipher_test (CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_TCHAR const *ior)
 {
   Security::QOP const qop = Security::SecQOPIntegrity;
-  //  Security::EstablishTrust establish_trust = {0,1};
-
   CORBA::Any protection;
   protection <<= qop;
 
-  CORBA::PolicyList policy_list (2);
+  CORBA::PolicyList policy_list (1);
   policy_list.length (1);
-  policy_list[0] =
-    orb->create_policy (Security::SecQOPPolicy, protection);
-//   policy_list[1] =
-//     orb->create_policy (Security::SecEstablishTrustPolicy, trust);
+  policy_list[0] = orb->create_policy (Security::SecQOPPolicy, protection);
 
-  // Create an object reference that uses plain IIOP (i.e. no
-  // protection).
-  CORBA::Object_var object =
-    obj->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
-
-  Foo_var server =
-    Foo::_narrow (object.in ());
-
+  // Create an object reference that uses plain IIOP (i.e. no protection).
+  CORBA::Object_var object = obj->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
+  Foo_var server = Foo::_narrow (object.in ());
   if (CORBA::is_nil (server.in ()))
     {
       ACE_ERROR ((LM_ERROR,
@@ -52,7 +42,7 @@ null_cipher_test (CORBA::ORB_ptr orb,
 }
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c {};
@@ -61,18 +51,16 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Usage:  %s "
-                           "-k <ior> "
-                           "\n",
+                           ACE_TEXT ("Usage: %s -k <ior>\n"),
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
+
   return 0;
 }
 
@@ -81,19 +69,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
-
-      if (parse_args (argc, argv) != 0)
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      Client_Options options;
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
-
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
-
-      null_cipher_test (orb.in (), object.in ());
-
+      CORBA::Object_var object = orb->string_to_object (options.ior);
+      null_cipher_test (orb.in (), object.in (), options.ior);
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)
@@ -104,6 +87,5 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\nSecure_Invocation test passed.\n")));
-
   return 0;
 }

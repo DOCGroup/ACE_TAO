@@ -31,18 +31,16 @@ private:
   int remove_all ();
 
 private:
-  Tree<KeyType, DataElement*> tree_;
+  Tree<KeyType, DataElement> tree_;
 };
 
 int Tree_Example::run ()
 {
   ACE_TRACE ("Tree_Example::run");
 
-  DataElement *d {};
   for (int i = 0; i < 100; ++i)
     {
-      ACE_NEW_RETURN (d, DataElement (i), -1);
-      int const result = tree_.bind(i, d);
+      int const result = tree_.bind (KeyType (i), DataElement (i));
       if (result != 0)
         {
           ACE_ERROR_RETURN((LM_ERROR, "%p\n", "Bind"), -1);
@@ -52,13 +50,13 @@ int Tree_Example::run ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Using find:\n")));
   for (int j = 0; j < 100; ++j)
     {
-      DataElement* d {};
-      int const result = tree_.find (j, d);
+      DataElement d;
+      int const result = tree_.find (KeyType (j), d);
       if (result != 0)
         {
           ACE_ERROR_RETURN((LM_ERROR, "%p\n", "Find"), -1);
         }
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), d->getData ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), d.getData ()));
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
 
@@ -69,7 +67,8 @@ int Tree_Example::run ()
   this->iterate_reverse ();
 
   // Remove all elements from the tree.
-  ACE_ASSERT (this->remove_all ()!= -1);
+  int const remove_result = this->remove_all ();
+  ACE_TEST_ASSERT (remove_result != -1);
 
   // Iterate through once again.
   this->iterate_forward ();
@@ -82,10 +81,10 @@ void Tree_Example::iterate_forward ()
   ACE_TRACE ("Tree_Example::iterate_forward");
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Forward Iteration\n")));
-  for (Tree<KeyType, DataElement *>::iterator iter = tree_.begin ();
+  for (Tree<KeyType, DataElement>::iterator iter = tree_.begin ();
        iter != tree_.end (); ++iter)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), (*iter).item ()->getData ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), (*iter).item ().getData ()));
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
 }
@@ -95,10 +94,10 @@ void Tree_Example::iterate_reverse ()
   ACE_TRACE ("Tree_Example::iterate_reverse");
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Reverse Iteration\n")));
-  for (Tree<KeyType, DataElement *>::reverse_iterator iter = tree_.rbegin ();
+  for (Tree<KeyType, DataElement>::reverse_iterator iter = tree_.rbegin ();
        iter != tree_.rend (); ++iter)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), (*iter).item ()->getData ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), (*iter).item ().getData ()));
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
 }
@@ -110,14 +109,13 @@ int Tree_Example::remove_all ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Removing elements\n")));
   for (int i = 0; i < 100; ++i)
     {
-      DataElement * d {};
-      int const result = tree_.unbind (i, d);
+      DataElement d;
+      int const result = tree_.unbind (KeyType (i), d);
       if (result != 0)
         {
           ACE_ERROR_RETURN((LM_ERROR, "%p\n", "Unbind"), -1);
         }
-      ACE_ASSERT (d != nullptr);
-      delete d;
+      ACE_TEST_ASSERT (d.getData () == i);
     }
 
   return 0;

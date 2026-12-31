@@ -64,8 +64,8 @@ class ACE_Locked_Free_List : public ACE_Free_List<T>
 public:
   ACE_Locked_Free_List (ACE_Locked_Free_List &&) = delete;
   ACE_Locked_Free_List &operator= (ACE_Locked_Free_List &&) = delete;
-  ACE_Locked_Free_List (ACE_Locked_Free_List<T, ACE_LOCK> const &) = delete;
-  void operator= (ACE_Locked_Free_List<T, ACE_LOCK> const &) = delete;
+  ACE_Locked_Free_List (ACE_Locked_Free_List const &) = delete;
+  ACE_Locked_Free_List &operator= (ACE_Locked_Free_List const &) = delete;
   /**
    * Constructor takes a @a mode (i.e., ACE_FREE_LIST_WITH_POOL or
    * ACE_PURE_FREE_LIST), a count of the number of nodes to

@@ -12,7 +12,7 @@
 class HTTPU_Export Parse_HTTP_Response
 {
 public:
-  Parse_HTTP_Response (char const *response = nullptr);
+  explicit Parse_HTTP_Response (char const *response = nullptr);
   ~Parse_HTTP_Response ();
   Parse_HTTP_Response (Parse_HTTP_Response const &) = delete;
   Parse_HTTP_Response (Parse_HTTP_Response &&) = delete;
@@ -40,6 +40,7 @@ private:
   int major_version_;
   int minor_version_;
   char *version_;
+  /// Owns the buffer; code_str_ and version_ point into it.
   char *response_;
   int error_;
 };

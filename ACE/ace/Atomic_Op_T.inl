@@ -9,7 +9,7 @@ ACE_INLINE TYPE
 ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator++ ()
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator++");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, this->value_);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, this->value_);
   return ++this->value_;
 }
 
@@ -19,7 +19,7 @@ ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator+= (
   typename ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::arg_type rhs)
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator+=");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, this->value_);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, this->value_);
   return this->value_ += rhs;
 }
 
@@ -28,7 +28,7 @@ ACE_INLINE TYPE
 ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator-- ()
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator--");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, this->value_);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, this->value_);
   return --this->value_;
 }
 
@@ -38,7 +38,7 @@ ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator-= (
   typename ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::arg_type rhs)
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator-=");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, this->value_);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, this->value_);
   return this->value_ -= rhs;
 }
 
@@ -57,7 +57,7 @@ ACE_INLINE TYPE
 ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator++ (int)
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator++");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, this->value_);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, this->value_);
   return this->value_++;
 }
 
@@ -66,7 +66,7 @@ ACE_INLINE TYPE
 ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator-- (int)
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator--");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, this->value_);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, this->value_);
   return this->value_--;
 }
 
@@ -76,7 +76,7 @@ ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator== (
   typename ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::arg_type rhs) const
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator==");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, false);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, false);
   return this->value_ == rhs;
 }
 
@@ -95,7 +95,7 @@ ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator>= (
   typename ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::arg_type rhs) const
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator>=");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, false);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, false);
   return this->value_ >= rhs;
 }
 
@@ -105,7 +105,7 @@ ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator> (
   typename ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::arg_type rhs) const
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator>");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, false);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, false);
   return this->value_ > rhs;
 }
 
@@ -115,7 +115,7 @@ ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator<= (
   typename ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::arg_type rhs) const
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator<=");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, false);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, false);
   return this->value_ <= rhs;
 }
 
@@ -125,7 +125,7 @@ ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator< (
   typename ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::arg_type rhs) const
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator<");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, false);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, false);
   return this->value_ < rhs;
 }
 
@@ -138,7 +138,7 @@ ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator= (
 
   ACE_Atomic_Op_Ex<ACE_LOCK, TYPE> tmp (rhs);
 
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, *this);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, *this);
   std::swap (this->value_, tmp.value_);
 
   return *this;
@@ -149,7 +149,7 @@ ACE_INLINE TYPE
 ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::exchange (TYPE newval)
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::exchange");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, this->value_);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, this->value_);
   std::swap (this->value_, newval);
   return newval;
 }
@@ -159,7 +159,7 @@ ACE_INLINE TYPE
 ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::value () const
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::value");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, this->value_);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, this->value_);
   return this->value_;
 }
 
@@ -176,11 +176,10 @@ ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::value_i ()
 
 template <class ACE_LOCK, class TYPE>
 ACE_INLINE ACE_Atomic_Op_Ex<ACE_LOCK, TYPE> &
-ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator= (
-  typename ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::arg_type rhs)
+ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator= (arg_type rhs)
 {
   // ACE_TRACE ("ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator=");
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, *this);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, *this);
   this->value_ = rhs;
   return *this;
 }
@@ -195,8 +194,7 @@ ACE_Atomic_Op<ACE_LOCK, TYPE>::ACE_Atomic_Op (
 
 template <class ACE_LOCK, class TYPE>
 ACE_INLINE ACE_Atomic_Op<ACE_LOCK, TYPE> &
-ACE_Atomic_Op<ACE_LOCK, TYPE>::operator= (
-  typename ACE_Atomic_Op<ACE_LOCK, TYPE>::arg_type i)
+ACE_Atomic_Op<ACE_LOCK, TYPE>::operator= (arg_type i)
 {
   this->impl_ = i;
   return *this;

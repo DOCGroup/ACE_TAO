@@ -1,12 +1,10 @@
-#include "Hello.h"
 #include <memory>
+#include "Hello.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c {};
@@ -34,6 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
   try
     {
       CORBA::ORB_var const orb =
@@ -52,18 +51,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior_output_file) != 0)
       {
         return 1;
       }
 
+      // ACE_NEW_RETURN preserves the CORBA allocation-failure return; the servant var takes ownership below.
       Hello *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
                       Hello (orb.in ()),
                       1);
+      // ServantBase_var owns the reference until the POA takes its own reference.
       PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
-      PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (owner_transfer.in ());
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
@@ -73,8 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), 1);

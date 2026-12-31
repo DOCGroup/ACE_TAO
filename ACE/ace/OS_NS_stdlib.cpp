@@ -1,5 +1,4 @@
 #include "ace/OS_NS_stdlib.h"
-#include <cstring>
 
 #include "ace/Default_Constants.h"
 
@@ -15,6 +14,8 @@
 # include "ace/OS_NS_wchar.h"
 #endif /* ACE_HAS_WCHAR */
 
+#include <cstring>
+
 #if defined (ACE_LACKS_MKTEMP) \
     || defined (ACE_LACKS_MKSTEMP) \
     || defined (ACE_LACKS_REALPATH)
@@ -27,7 +28,7 @@
 # include "ace/OS_NS_ctype.h"
 # include "ace/OS_NS_sys_time.h"
 # include "ace/OS_NS_Thread.h"
-# include "ace/Numeric_Limits.h"
+# include <limits>
 #endif  /* ACE_LACKS_MKSTEMP */
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -108,14 +109,15 @@ ACE_OS::getenvstrings ()
 ACE_TCHAR *
 ACE_OS::strenvdup (ACE_TCHAR const *str)
 {
-  ACE_TCHAR const * start = nullptr;
-  if ((start = ACE_OS::strchr (str, ACE_TEXT ('$'))) != nullptr)
+  ACE_TCHAR const * const start = ACE_OS::strchr (str, ACE_TEXT ('$'));
+  if (start != nullptr)
     {
-      ACE_TCHAR buf[ACE_DEFAULT_ARGV_BUFSIZ];
-      size_t var_len = ACE_OS::strcspn (&start[1],
+      size_t const var_len = ACE_OS::strcspn (start + 1,
         ACE_TEXT ("$~!#%^&*()-+=\\|/?,.;:'\"`[]{} \t\n\r"));
-      ACE_OS::strncpy (buf, &start[1], var_len);
-      buf[var_len++] = ACE_TEXT ('\0');
+      size_t const var_name_len = var_len + 1;
+      ACE_TCHAR *buf {};
+      ACE_NEW_RETURN (buf, ACE_TCHAR[var_name_len], nullptr);
+      ACE_OS::strsncpy (buf, start + 1, var_name_len);
 #  if defined (ACE_WIN32)
       // Always use the ACE_TCHAR for Windows.
       ACE_TCHAR *temp = ACE_OS::getenv (buf);
@@ -123,9 +125,31 @@ ACE_OS::strenvdup (ACE_TCHAR const *str)
       // Use char * for environment on non-Windows.
       char *temp = ACE_OS::getenv (ACE_TEXT_ALWAYS_CHAR (buf));
 #  endif /* ACE_WIN32 */
+      delete [] buf;
       size_t buf_len = ACE_OS::strlen (str) + 1;
       if (temp != nullptr)
-        buf_len += ACE_OS::strlen (temp) - var_len;
+      {
+        size_t const replacement_len = ACE_OS::strlen (temp);
+        if (replacement_len >= var_name_len)
+          {
+            size_t const extra_len = replacement_len - var_name_len;
+            if (extra_len > static_cast<size_t> (-1) - buf_len)
+              {
+                errno = ENOMEM;
+                return nullptr;
+              }
+            buf_len += extra_len;
+          }
+        else
+          {
+            buf_len -= var_name_len - replacement_len;
+          }
+      }
+      if (buf_len > static_cast<size_t> (-1) / sizeof (ACE_TCHAR))
+        {
+          errno = ENOMEM;
+          return nullptr;
+        }
       ACE_TCHAR *buf_p =
 #if defined (ACE_HAS_ALLOC_HOOKS)
         static_cast<ACE_TCHAR *> (ACE_Allocator::instance ()->malloc (buf_len * sizeof (ACE_TCHAR)));
@@ -140,7 +164,7 @@ ACE_OS::strenvdup (ACE_TCHAR const *str)
         }
       ACE_TCHAR * p = buf_p;
       size_t const len = static_cast<size_t> (start - str);
-      ACE_OS::strncpy (p, str, len);
+      std::memcpy (p, str, len * sizeof (ACE_TCHAR));
       p += len;
       if (temp != nullptr)
         {
@@ -152,11 +176,11 @@ ACE_OS::strenvdup (ACE_TCHAR const *str)
         }
       else
         {
-          ACE_OS::strncpy (p, start, var_len);
-          p += var_len;
+          std::memcpy (p, start, var_name_len * sizeof (ACE_TCHAR));
+          p += var_name_len;
           *p = ACE_TEXT ('\0');
         }
-      ACE_OS::strcpy (p, &start[var_len]);
+      ACE_OS::strcpy (p, start + var_name_len);
       return buf_p;
     }
   else
@@ -529,25 +553,27 @@ ACE_OS::realpath (char const *file_name,
 
               char link_buf[PATH_MAX];
 
-              ssize_t const link_len = ACE_OS::readlink (rpath, link_buf, PATH_MAX);
-              int tail_len = ACE_OS::strlen (file_name) + 1;
+              ssize_t const link_len = ACE_OS::readlink (rpath, link_buf, sizeof (link_buf));
+              size_t const tail_len = std::strlen (file_name) + 1;
 
-              // Check if there is room to expand link?
-              if (link_len + tail_len > PATH_MAX)
+              if (link_len < 0 || tail_len > sizeof (expand_buf) - static_cast<size_t> (link_len))
                 {
-                  errno = ENAMETOOLONG;
+                  int const error = link_len < 0 ? errno : ENAMETOOLONG;
                   if (resolved_name == nullptr)
+                    {
 #if defined (ACE_HAS_ALLOC_HOOKS)
                       ACE_Allocator::instance()->free (rpath);
 #else
                       ACE_OS::free (rpath);
 #endif /* ACE_HAS_ALLOC_HOOKS */
+                    }
+                  errno = error;
                   return nullptr;
                 }
 
               // Move tail and prefix it with expanded link
-              ACE_OS::memmove (expand_buf + link_len, file_name, tail_len);
-              ACE_OS::memcpy (expand_buf, link_buf, link_len);
+              std::memmove (expand_buf + link_len, file_name, tail_len);
+              std::memcpy (expand_buf, link_buf, static_cast<size_t> (link_len));
 
               if (*link_buf == '/') // Absolute link?
                 {
@@ -1129,8 +1155,8 @@ ACE_OS::mkstemp_emulation (ACE_TCHAR * s)
       return ACE_INVALID_HANDLE;
     }
 
-  static unsigned int const NUM_RETRIES = 50;
-  static unsigned int const NUM_CHARS   = 6;  // Do not change!
+  static constexpr unsigned int NUM_RETRIES = 50;
+  static constexpr unsigned int NUM_CHARS = 6;  // Do not change!
 
   // Use ACE_Time_Value::msec(ACE_UINT64&) as opposed to
   // ACE_Time_Value::msec() to avoid truncation.
@@ -1159,13 +1185,7 @@ ACE_OS::mkstemp_emulation (ACE_TCHAR * s)
   // greatly slowing down this mkstemp() implementation.  It is more
   // practical to limit the search space to UTF-8 / ASCII characters
   // (i.e. 127 characters).
-  //
-  // Note that we can't make this constant static since the compiler
-  // may not inline the return value of ACE_Numeric_Limits::max(),
-  // meaning multiple threads could potentially initialize this value
-  // in parallel.
-  float const MAX_VAL =
-    static_cast<float> (ACE_Numeric_Limits<char>::max ());
+  constexpr float MAX_VAL = static_cast<float> ((std::numeric_limits<char>::max) ());
 
   // Use high-order bits rather than low-order ones (e.g. rand() %
   // MAX_VAL).  See Numerical Recipes in C: The Art of Scientific
@@ -1249,17 +1269,21 @@ ACE_OS::setprogname_emulation (char const* progname)
 {
   char const *p = std::strrchr (progname, '/');
   if (p != nullptr)
+    {
 #  if defined (ACE_INTEGRITY)
     __progname = const_cast<char*> (p + 1);
 #  else
     __progname = p + 1;
 #  endif
+    }
   else
+    {
 #  if defined (ACE_INTEGRITY)
     __progname = const_cast<char*> (progname);
 # else
     __progname = progname;
 # endif
+    }
 }
 #endif /* !ACE_HAS_SETPROGNAME */
 

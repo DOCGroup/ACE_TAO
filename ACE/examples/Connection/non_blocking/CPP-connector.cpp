@@ -7,7 +7,7 @@
 #include "ace/Signal.h"
 #include <memory>
 
-inline void
+[[maybe_unused]] static void
 end_client_reactor_event_loop (int, siginfo_t *, ucontext_t *)
 {
   ACE_Reactor::end_event_loop ();
@@ -49,7 +49,8 @@ Peer_Handler<PEER_STREAM>::open (void *)
   else
     {
       while (this->connected () != -1)
-        continue;
+        {
+        }
 
       this->handle_close (ACE_INVALID_HANDLE,
                           ACE_Event_Handler::READ_MASK);
@@ -204,6 +205,7 @@ Peer_Handler<PEER_STREAM>::handle_close (ACE_HANDLE h,
         }
       else
         {
+          // No reactor is responsible for closing this handler.
           delete this;
         }
     }
@@ -260,6 +262,7 @@ IPC_Client<SVC_HANDLER, PEER_CONNECTOR>::init (int argc, ACE_TCHAR *argv[])
   this->options_.set (ACE_Synch_Options::USE_REACTOR,
                       timeout);
 
+  // ACE_Connector owns this handler and may destroy it through close() on failure.
   SVC_HANDLER *sh {};
   ACE_NEW_RETURN (sh,
                   SVC_HANDLER (this->reactor ()),
@@ -281,8 +284,5 @@ IPC_Client<SVC_HANDLER, PEER_CONNECTOR>::init (int argc, ACE_TCHAR *argv[])
       return 0;
     }
 }
-
-template <typename SVC_HANDLER, typename PEER_CONNECTOR>
-IPC_Client<SVC_HANDLER, PEER_CONNECTOR>::~IPC_Client () = default;
 
 #endif /* CPP_CONNECTOR_C */

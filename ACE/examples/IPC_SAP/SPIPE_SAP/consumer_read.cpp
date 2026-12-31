@@ -5,15 +5,15 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Time_Value.h"
-#include <memory>
 
+#include <memory>
 
 #if defined (ACE_HAS_STREAM_PIPES)
 
 #include "shared.h"
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR * const argv[])
 {
   ACE_SPIPE_Acceptor peer_acceptor;
   ACE_SPIPE_Stream new_stream;

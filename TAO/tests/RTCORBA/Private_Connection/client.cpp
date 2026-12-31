@@ -58,7 +58,6 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       // Initialize the ORB, resolve references and parse arguments.
@@ -67,6 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
+      Client_Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return -1;

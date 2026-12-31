@@ -19,7 +19,7 @@
 class Receiver_i : public POA_Receiver
 {
 public:
-  Receiver_i ();
+  Receiver_i () = default;
   ~Receiver_i () override = default;
   Receiver_i (Receiver_i const &) = delete;
   Receiver_i &operator= (Receiver_i const &) = delete;

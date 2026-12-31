@@ -1,7 +1,6 @@
 #include "test_config.h"
-#include <cstring>
 #include "ace/CDR_Base.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 #include <stdexcept>
 
 #ifndef ACE_LACKS_IOSTREAM_TOTALLY

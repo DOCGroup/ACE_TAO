@@ -8,8 +8,6 @@
  */
 
 #include "test_config.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
 #include "ace/Reactor.h"
 #include "ace/Select_Reactor.h"
 #include "ace/WFMO_Reactor.h"
@@ -18,6 +16,7 @@
 #include "ace/ACE.h"
 #include <memory>
 
+#include <cstring>
 
 #if defined (ACE_HAS_DEV_POLL) || defined (ACE_HAS_EVENT_POLL)
 

@@ -31,8 +31,8 @@
 #include "ace/INET_Addr.h"
 #include "ace/Process.h"
 #include "ace/Log_Msg.h"
-#include <memory>
 
+#include <memory>
 
 /// Port used to receive datagrams.
 static u_short port1 {};
@@ -150,10 +150,8 @@ run_test (u_short localport,
                          "ACE_Reactor::register_handler"),
                         -1);
     }
-  char buf[BUFSIZ];
-  ACE_OS::strcpy (buf,
-                  "Data to transmit");
-  size_t const len = ACE_OS::strlen (buf);
+  char const buf[] = "Data to transmit";
+  size_t const len = sizeof (buf) - 1;
 
   // "peer1" is the "initiator."
   if (ACE_OS::strncmp (peer, ACE_TEXT("peer1"), 5) == 0)

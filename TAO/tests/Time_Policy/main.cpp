@@ -32,9 +32,8 @@ class TestHandler
   : public ACE_Event_Handler
 {
 public:
-  TestHandler (CORBA::ORB_ptr orb)
-    : orb_ (CORBA::ORB::_duplicate (orb)),
-      timeout_triggered_ (false)
+  explicit TestHandler (CORBA::ORB_ptr orb)
+    : orb_ (CORBA::ORB::_duplicate (orb))
   {}
   TestHandler (TestHandler const &) = delete;
   TestHandler &operator= (TestHandler const &) = delete;
@@ -64,7 +63,7 @@ int TestHandler::handle_timeout (ACE_Time_Value const &,
 
 bool TestHandler::trigger_in (ACE_Time_Value const &delay)
 {
-  return -1 != this->orb_->orb_core ()->reactor ()->schedule_timer (this, nullptr, delay, ACE_Time_Value (0));
+  return -1 != this->orb_->orb_core ()->reactor ()->schedule_timer (this, nullptr, delay, ACE_Time_Value::zero);
 }
 
 int

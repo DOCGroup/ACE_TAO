@@ -1,7 +1,5 @@
 // author    : Boris Kolpackov <boris@kolpackov.net>
 #include "tao/LocalObject.h"
-#include <memory>
-#include <cstring>
 #include "tao/ORBInitializer_Registry.h"
 
 #include "tao/PI/PI.h"
@@ -9,6 +7,8 @@
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
+#include <cstring>
+#include <memory>
 
 #include "StateTransferS.h"
 
@@ -61,7 +61,7 @@ public:
     // Prepare state update.
     //
     Any state;
-    CORBA::Long const number = 5;
+    CORBA::Long const number {5};
     state <<= number;
 
     Object_var const obj (orb_->resolve_initial_references ("PICurrent"));
@@ -116,13 +116,13 @@ public:
   void receive_request (ServerRequestInfo_ptr ri) override
   {
     Any state;
-    CORBA::Long const number = 5;
+    CORBA::Long const number {5};
     state <<= number;
 
     // After we have set things to TSC, change the value in RSC, at this
     // moment no copy should be done anymore.
     pi_current_->set_slot (slot_id, state);
-    CORBA::Long const number6 = 6;
+    CORBA::Long const number6 {6};
     state <<= number6;
     ri->set_slot (slot_id, state);
 
@@ -239,8 +239,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Dump the ior.
       //
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,

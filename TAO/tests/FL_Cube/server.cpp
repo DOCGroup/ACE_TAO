@@ -5,10 +5,8 @@
 #include <FL/Fl.H>
 #include <memory>
 
-const ACE_TCHAR *ior_output_file {};
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c {};
@@ -23,9 +21,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
+                           ACE_TEXT ("usage: %s -o <iorfile>\n"),
                            argv [0]),
                           -1);
       }
@@ -47,10 +43,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      ACE_TCHAR const *ior_output_file {};
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior_output_file) != 0)
         {
           return 1;
         }
@@ -86,11 +82,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
           if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s\n"),
                                ior_output_file),
                               1);
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
@@ -99,9 +95,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       if (Fl::run () == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("Fl::run")), -1);
-      }
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", ACE_TEXT ("Fl::run")), -1);
+    }
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
     }
   catch (CORBA::Exception const &ex)

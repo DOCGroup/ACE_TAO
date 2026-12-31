@@ -14,7 +14,6 @@
  */
 
 #include "test_config.h"
-#include <iterator>
 #include "ace/Reactor.h"
 #include "ace/TP_Reactor.h"
 #include "ace/Pipe.h"
@@ -22,6 +21,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <iterator>
 
 int overall_result = 0;
 

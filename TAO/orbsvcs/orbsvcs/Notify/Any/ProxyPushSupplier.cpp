@@ -4,11 +4,11 @@
 #include "orbsvcs/Notify/Any/PushConsumer.h"
 #include "orbsvcs/Notify/Properties.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_ProxyPushSupplier::TAO_Notify_ProxyPushSupplier () = default;
-
-TAO_Notify_ProxyPushSupplier::~TAO_Notify_ProxyPushSupplier () = default;
 
 void
 TAO_Notify_ProxyPushSupplier::release ()
@@ -26,9 +26,10 @@ TAO_Notify_ProxyPushSupplier::connect_any_push_consumer (CosEventComm::PushConsu
                     TAO_Notify_PushConsumer (this),
                     CORBA::NO_MEMORY ());
 
-  consumer->init (push_consumer);
+  std::unique_ptr<TAO_Notify_PushConsumer> consumer_guard (consumer);
+  consumer_guard->init (push_consumer);
 
-  this->connect (consumer);
+  this->connect (consumer_guard.release ());
   this->self_change ();
 }
 

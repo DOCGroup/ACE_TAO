@@ -6,6 +6,8 @@
 #include "ace/ARGV.h"
 #include "ace/Task.h"
 
+#include <string>
+
 class Client_Task : public ACE_Task_Base
 {
 public:

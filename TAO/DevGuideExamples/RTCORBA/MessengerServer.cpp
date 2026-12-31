@@ -2,7 +2,6 @@
 #include "common.h"
 #include <iostream>
 #include <fstream>
-#include <fstream>
 #include "tao/RTCORBA/RTCORBA.h"
 #include "ace/Get_Opt.h"
 
@@ -72,15 +71,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Create the thread-pool
     CORBA::Short const increment = get_increment ();
-    RTCORBA::ThreadpoolLanes lanes(get_total_lanes());
-    lanes.length(get_total_lanes());
-    std::cout << "Creating " << get_total_lanes() << " lane"
-              << (get_total_lanes() == 1 ? "" : "s") << std::endl;
-    for(CORBA::ULong i = 0; i < get_total_lanes(); i++) {
+    CORBA::ULong const total_lanes = get_total_lanes ();
+    RTCORBA::ThreadpoolLanes lanes (total_lanes);
+    lanes.length (total_lanes);
+    std::cout << "Creating " << total_lanes << " lane"
+              << (total_lanes == 1 ? "" : "s") << std::endl;
+    for (CORBA::ULong i = 0; i < total_lanes; ++i)
+    {
       lanes[i].static_threads = 1;
       lanes[i].dynamic_threads = 0;
 
-      lanes[i].lane_priority = i * increment;
+      lanes[i].lane_priority = static_cast<CORBA::Short> (i * increment);
       std::cout << "  Priority: " << lanes[i].lane_priority << std::endl;
     }
 

@@ -23,7 +23,6 @@ public:
   MTD_Task& operator= (MTD_Task const &) = delete;
   MTD_Task& operator= (MTD_Task&&) = delete;
 
-  // = Check the ACE_Task_Base documentation.
   int svc () override;
 
   /// Run a single iteration of the test
@@ -31,11 +30,11 @@ public:
 
 private:
   /// The event channel used on the test
-  CosEventChannelAdmin::EventChannel_var event_channel {};
+  CosEventChannelAdmin::EventChannel_var const event_channel;
 
   /// Does the event channel send any callback messages when a client
   /// diconnects
-  int use_callbacks;
+  bool const use_callbacks_;
 };
 
 #endif /* EC_DISCONNECT_H */

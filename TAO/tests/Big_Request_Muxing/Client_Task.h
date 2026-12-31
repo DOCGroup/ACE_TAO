@@ -7,7 +7,7 @@
 #include "ace/Task.h"
 #include "ace/SString.h"
 #include "ace/OS_NS_unistd.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -52,15 +52,15 @@ private:
 
   /// Keep a reference to the ORB, used to initialize the SyncScope
   /// policy
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_;
 
   /// The SyncScope used in this Task
   Messaging::SyncScope const sync_scope_;
 
   /// Track the number of tasks still running.
-  ACE_Atomic_Op<TAO_SYNCH_MUTEX, unsigned long> tasks_running_;
+  std::atomic<unsigned long> tasks_running_ {0};
 
-  bool done_;
+  std::atomic<bool> done_ {false};
 
   ACE_CString const id_;
 };

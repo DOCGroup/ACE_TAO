@@ -36,7 +36,7 @@ private:
   CORBA::ULong session_count_;
 
   /// Set to falso if any session reported a failure
-  CORBA::Boolean success_;
+  bool success_ {true};
 };
 
 #include /**/ "ace/post.h"

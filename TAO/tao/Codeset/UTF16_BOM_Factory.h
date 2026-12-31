@@ -14,6 +14,8 @@
 #include "tao/Codeset/UTF16_BOM_Translator.h"
 #include "tao/Codeset/codeset_export.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_Codeset_Export TAO_UTF16_BOM_Factory
@@ -25,7 +27,7 @@ public:
   TAO_UTF16_BOM_Factory (TAO_UTF16_BOM_Factory &&) = delete;
   TAO_UTF16_BOM_Factory &operator= (TAO_UTF16_BOM_Factory &&) = delete;
   TAO_UTF16_BOM_Factory () = default;
-  ~TAO_UTF16_BOM_Factory () override;
+  ~TAO_UTF16_BOM_Factory () override = default;
   int init (int argc, ACE_TCHAR *argv[]) override;
 
   /// ncs returns the translator's native codeset ID.
@@ -45,11 +47,10 @@ public:
   void assign (TAO_OutputCDR *) const override;
 
 private:
-  void create_translator () const;
+  bool create_translator () const;
   int parse_one_arg (int argc, ACE_TCHAR *argv[]);
 
-private:
-  TAO_UTF16_BOM_Translator *translator_ {};
+  mutable std::unique_ptr<TAO_UTF16_BOM_Translator> translator_ {};
   /// Force big endian wchar, warray, & wstring
   bool forceBE_ {};
 };

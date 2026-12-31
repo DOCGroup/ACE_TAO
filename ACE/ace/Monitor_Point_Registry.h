@@ -70,7 +70,7 @@ namespace ACE
       Monitor_Point_Registry () = default;
 
       /// Underlying container for the registry.
-      using Map = ACE_Hash_Map_Manager<ACE_CString, Monitor_Base *, ACE_MT_SYNCH::NULL_MUTEX>;
+      using Map = ACE_Hash_Map_Manager<ACE_CString, Monitor_Base *, ACE_SYNCH::NULL_MUTEX>;
 
       mutable ACE_SYNCH_MUTEX mutex_;
       Map map_;

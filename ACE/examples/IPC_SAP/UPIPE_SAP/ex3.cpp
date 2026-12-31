@@ -80,9 +80,7 @@ consumer (void *)
               "(%t) consumer spawning the supplier thread\n"));
 
   // Spawn the supplier thread.
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (supplier),
-                                              nullptr,
-                                              THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (supplier, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
@@ -128,7 +126,7 @@ consumer (void *)
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) Transferred %d blocks of size %d\n"
-              "The program ran %d seconds\n",
+              "The program ran %: seconds\n",
               blocks,
               size,
               secs));
@@ -143,9 +141,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   iterations = argc > 2 ? ACE_OS::atoi (argv[2]) : 16;
 
   // Spawn the thread.
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (consumer),
-                                              nullptr,
-                                              THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (consumer, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",

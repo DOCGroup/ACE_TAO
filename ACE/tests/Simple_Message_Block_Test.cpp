@@ -13,11 +13,10 @@
 #include "ace/Message_Block.h"
 #include "ace/Synch_Traits.h"
 #include "ace/Lock_Adapter_T.h"
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/Thread_Mutex.h"
-#include <memory>
 
+#include <cstring>
+#include <memory>
 
 int
 run_main (int, ACE_TCHAR *[])

@@ -14,11 +14,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       IOP::Codec_var const codec = codec_factory->create_codec (encoding);
 
       CORBA::Any any_o;
-      Value *value = new OBV_Value;
-      any_o <<= &value;
+      Value_var value (new OBV_Value);
+      Value *value_to_insert = value._retn ();
+      // The non-copying Any insertion takes ownership of value_to_insert.
+      any_o <<= &value_to_insert;
 
       CORBA::OctetSeq_var const bin = codec->encode (any_o);
       CORBA::Any_var const any_n = codec->decode (bin.in ());
+
+      orb->destroy ();
     }
   catch (CORBA::Exception const &ex)
     {

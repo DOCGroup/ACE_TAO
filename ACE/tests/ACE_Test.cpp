@@ -5,10 +5,10 @@
 /// @author Steve Huston <shuston@riverace.com>
 
 #include "test_config.h"
-#include <iterator>
 
 #include "ace/ACE.h"
 #include "ace/OS_NS_stdlib.h"
+#include <iterator>
 
 int
 log2_test ()

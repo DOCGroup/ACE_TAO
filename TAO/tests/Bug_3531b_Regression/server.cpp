@@ -14,8 +14,7 @@
 
 #if defined (ACE_HAS_THREADS)
 
-int nthreads = 4;
-bool debug = false;
+static bool debug {};
 
 // TEST_ASSERT is exactly the same as ACE_ASSERT except it is active
 // for both debug and *release* builds.
@@ -32,7 +31,7 @@ bool debug = false;
 
 class Worker;
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("d"));
@@ -61,9 +60,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Command: public ACE_Message_Block
 {
 public:
+  Command () = default;
+
+  virtual int execute (Worker *) = 0;
+
+  Command (Command const &) = delete;
+  Command (Command &&) = delete;
   Command &operator= (Command const &) = delete;
   Command &operator= (Command &&) = delete;
-  virtual int execute (Worker *) = 0;
 };
 
 //////////////////////////////////////////////////////////////////////
@@ -92,7 +96,7 @@ private:
   bool shutdown_;
 };
 
-ACE_TSS<Worker> *workers_p = nullptr;
+static ACE_TSS<Worker> *workers_p {};
 #define workers (*workers_p)
 
 int Worker::svc ()
@@ -102,7 +106,7 @@ int Worker::svc ()
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Worker thread starting up.\n")));
   }
   // Register this worker
-  workers.ts_object (const_cast<Worker*> (this));
+  workers.ts_object (this);
   int retval {};
   while (!shutdown_ && retval != -1)
     {
@@ -124,6 +128,7 @@ int Worker::close (u_long)
 
 int Worker::put (ACE_Message_Block * mblk, ACE_Time_Value * tv)
 {
+  // On success the queue owns mblk; process_cmd releases each command after execution.
   return this->putq (mblk, tv);
 }
 
@@ -210,9 +215,6 @@ public:
 class Test_Resource_Factory: public TAO_Default_Resource_Factory
 {
 public:
-  Test_Resource_Factory ()
-  {}
-
   ACE_Reactor_Impl *allocate_reactor_impl () const override
   {
     ACE_Reactor_Impl *impl {};
@@ -226,8 +228,6 @@ public:
                     nullptr);
     return impl;
   }
-
-private:
 };
 
 // force export flag otherwise Windows will complain
@@ -248,9 +248,6 @@ int const load_test_resources = ACE_Service_Config::process_directive (ace_svc_d
 class Test_LF_Event: public TAO_LF_Event
 {
 public:
-  Test_LF_Event()
-  {}
-
   void complete_event (TAO_Leader_Follower &lf)
   {
     if (debug)
@@ -533,13 +530,13 @@ void Test_1 (TAO_ORB_Core *const orb_core)
 
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 
-  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper>
-    elt (new TAO_LF_Event_Loop_Thread_Helper(leader_follower,
-                                             lf_strategy,
-                                             0));
+  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper> elt {
+    std::make_unique<TAO_LF_Event_Loop_Thread_Helper> (leader_follower,
+                                                        lf_strategy,
+                                                        nullptr)};
   TSS_ASSERT (tss, leader_follower, 1, 0, true);
 
-  elt.reset (0);
+  elt.reset ();
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 }
 
@@ -554,20 +551,20 @@ void Test_2 (TAO_ORB_Core *const orb_core)
 
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 
-  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper>
-    elt1 (new TAO_LF_Event_Loop_Thread_Helper(leader_follower,
-                                              lf_strategy, 0));
+  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper> elt1 {
+    std::make_unique<TAO_LF_Event_Loop_Thread_Helper> (leader_follower,
+                                                       lf_strategy, nullptr)};
   TSS_ASSERT (tss, leader_follower, 1, 0, true);
 
-  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper>
-    elt2 (new TAO_LF_Event_Loop_Thread_Helper(leader_follower,
-                                              lf_strategy, 0));
+  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper> elt2 {
+    std::make_unique<TAO_LF_Event_Loop_Thread_Helper> (leader_follower,
+                                                       lf_strategy, nullptr)};
   TSS_ASSERT (tss, leader_follower, 2, 0, true);
 
-  elt2.reset (0);
+  elt2.reset ();
   TSS_ASSERT (tss, leader_follower, 1, 0, true);
 
-  elt1.reset (0);
+  elt1.reset ();
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 }
 
@@ -582,23 +579,23 @@ void Test_3 (TAO_ORB_Core *const orb_core)
 
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 
-  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper>
-    elt1 (new TAO_LF_Event_Loop_Thread_Helper(leader_follower,
-                                              lf_strategy, 0));
+  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper> elt1 {
+    std::make_unique<TAO_LF_Event_Loop_Thread_Helper> (leader_follower,
+                                                        lf_strategy, nullptr)};
   TSS_ASSERT (tss, leader_follower, 1, 0, true);
 
   leader_follower.set_upcall_thread ();
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 
-  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper>
-    elt2 (new TAO_LF_Event_Loop_Thread_Helper(leader_follower,
-                                              lf_strategy, 0));
+  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper> elt2 {
+    std::make_unique<TAO_LF_Event_Loop_Thread_Helper> (leader_follower,
+                                                        lf_strategy, nullptr)};
   TSS_ASSERT (tss, leader_follower, 1, 0, true);
 
-  elt2.reset (0);
+  elt2.reset ();
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 
-  elt1.reset (0);
+  elt1.reset ();
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 }
 
@@ -1081,7 +1078,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv)};
       if (parse_args (argc, argv) != 0)
       {
         return 1;

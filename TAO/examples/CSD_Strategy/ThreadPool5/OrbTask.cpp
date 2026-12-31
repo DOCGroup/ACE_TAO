@@ -5,12 +5,12 @@
 
 #include "OrbTask.h"
 
-namespace { enum { MAX_ORB_TASK_WORKER_THREADS = 20 }; }
+constexpr unsigned MAX_ORB_TASK_WORKER_THREADS = 20;
 
 OrbTask::OrbTask (CORBA::ORB_ptr orb, unsigned num_threads)
-  : num_threads_(num_threads)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    num_threads_ (num_threads)
 {
-  this->orb_ = CORBA::ORB::_duplicate(orb);
 }
 
 int

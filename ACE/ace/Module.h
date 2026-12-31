@@ -79,7 +79,7 @@ public:
   ~ACE_Module () override;
   /// Create an initialized module with @a module_name as its identity
   /// and @a reader and @a writer as its tasks.
-  ACE_Module (ACE_TCHAR const *module_name,
+  explicit ACE_Module (ACE_TCHAR const *module_name,
               ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *writer = nullptr,
               ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *reader = nullptr,
               void *args = nullptr,
@@ -198,7 +198,7 @@ private:
 
   /// Holds flags which are used to determine if the reader and writer
   /// task have to be deleted on exit
-  int flags_;
+  int flags_ {M_FLAGS_NOT_SET};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

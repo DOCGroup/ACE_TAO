@@ -19,8 +19,6 @@
 #include "orbsvcs/Notify/Consumer_Map.h"
 #include "orbsvcs/Notify/Delivery_Request.h"
 
-#include "orbsvcs/ESF/ESF_Worker.h"
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_Notify_Method_Request_Lookup_Queueable;
@@ -39,7 +37,7 @@ public:
   /// an arbitrary code (Octet) to identify this type of request in persistent storage
   static constexpr int persistence_code = 2;
 
-  ~TAO_Notify_Method_Request_Lookup () override;
+  ~TAO_Notify_Method_Request_Lookup () override = default;
 
   /// Static method used to reconstruct a Method Request Dispatch
   static TAO_Notify_Method_Request_Lookup_Queueable * unmarshal (
@@ -54,7 +52,6 @@ protected:
   /// Execute the dispatch operation.
   int execute_i ();
 
-  ///= TAO_ESF_Worker method
   void work (TAO_Notify_ProxySupplier* proxy_supplier) override;
 
 protected:
@@ -81,7 +78,7 @@ public:
   TAO_Notify_Method_Request_Lookup_Queueable (
     TAO_Notify::Delivery_Request_Ptr & request,
     TAO_Notify_ProxyConsumer * proxy_consumer);
-  ~TAO_Notify_Method_Request_Lookup_Queueable () override;
+  ~TAO_Notify_Method_Request_Lookup_Queueable () override = default;
 
   /// Execute the Request
   int execute () override;
@@ -104,7 +101,7 @@ public:
   TAO_Notify_Method_Request_Lookup_No_Copy (
     TAO_Notify_Event const* event,
     TAO_Notify_ProxyConsumer* proxy_consumer);
-  ~TAO_Notify_Method_Request_Lookup_No_Copy () override;
+  ~TAO_Notify_Method_Request_Lookup_No_Copy () override = default;
 
   /// Execute the Request
   int execute () override;

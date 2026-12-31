@@ -8,16 +8,7 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/Task.h"
 
-TAO_FT_Naming_Service::TAO_FT_Naming_Service ()
-  : time_ (0),
-    num_threads_ (1)
-{
-}
-
-// Constructor taking command-line arguments.
 TAO_FT_Naming_Service::TAO_FT_Naming_Service (int argc, ACE_TCHAR * argv[])
-  : time_ (0),
-    num_threads_ (1)
 {
   this->init (argc, argv);
 }
@@ -85,7 +76,7 @@ TAO_FT_Naming_Service::parse_args (int & argc, ACE_TCHAR * argv[])
 
             // Decrement the value of argc to reflect the removal
             // of '-t' option.
-            argc = argc - 2;
+            argc -= 2;
             break;
           }
         case 'n':
@@ -103,7 +94,7 @@ TAO_FT_Naming_Service::parse_args (int & argc, ACE_TCHAR * argv[])
 
             // Decrement the value of argc to reflect the removal
             // of '-n' option.
-            argc = argc - 2;
+            argc -= 2;
             break;
           }
 
@@ -117,8 +108,6 @@ TAO_FT_Naming_Service::parse_args (int & argc, ACE_TCHAR * argv[])
   return 0;
 }
 
-// Run the ORB event loop.
-
 class ORB_Runner : public ACE_Task_Base
 {
 public:
@@ -126,14 +115,14 @@ public:
   ORB_Runner (ORB_Runner &&) = delete;
   ORB_Runner & operator= (ORB_Runner const &) = delete;
   ORB_Runner & operator= (ORB_Runner &&) = delete;
-  ORB_Runner (CORBA::ORB_ptr o, long t)
-    : orb_(CORBA::ORB::_duplicate (o)),
-      time_(t)
+  ORB_Runner (CORBA::ORB_ptr orb, long timeout)
+    : orb_ (CORBA::ORB::_duplicate (orb))
+    , time_ (timeout)
   {}
 
   int svc () override
   {
-    if (!CORBA::is_nil (orb_.in ()))
+    if (!CORBA::is_nil (this->orb_.in ()))
       {
         if (this->time_ == 0)
           {
@@ -164,9 +153,8 @@ TAO_FT_Naming_Service::run ()
     }
   else
     {
-      int grpid = runner.activate ( THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED,
-                                    this->num_threads_);
-      if (grpid == -1)
+      int const group_id = runner.activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED, this->num_threads_);
+      if (group_id == -1)
         {
           ORBSVCS_ERROR ((LM_ERROR,
                           ACE_TEXT ("FT_Naming_Service(%P)::run %p\n"),
@@ -195,7 +183,7 @@ TAO_FT_Naming_Service::fini ()
   try
   {
     // destroy implies shutdown
-    if (!CORBA::is_nil (this->orb_.in ()))
+    if (!CORBA::is_nil (orb_.in ()))
       {
         this->orb_->destroy ();
       }

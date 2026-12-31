@@ -34,17 +34,17 @@ int
 OrbShutdownTask::svc ()
 {
   ACE_OS::sleep (2);
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t)OrbShutdownTask::svc shutdown orb\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) OrbShutdownTask::svc shutting down ORB\n")));
   try
     {
       this->orb_->shutdown (false);
     }
   catch (...)
-  {
-    ACE_ERROR ((LM_ERROR,
-      ACE_TEXT ("(%P|%t) Exception raised by ORB::shutdown() call ")
-      ACE_TEXT ("in OrbShutdownTask::svc().\n")));
-  }
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) Exception raised by ORB::shutdown() call ")
+                  ACE_TEXT ("in OrbShutdownTask::svc().\n")));
+    }
 
   return 0;
 }

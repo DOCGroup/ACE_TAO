@@ -1,6 +1,5 @@
 #ifndef ACE_PI_MALLOC_CPP
 #define ACE_PI_MALLOC_CPP
-#include <cstring>
 
 #include "ace/PI_Malloc.h"
 
@@ -13,7 +12,7 @@
 #include "ace/Object_Manager.h"
 #include "ace/Process_Mutex.h"
 #include <memory>
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -116,12 +115,6 @@ ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node (char const *name,
   }
 }
 
-ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node (ACE_Name_Node const &)
-{
-  ACE_TRACE ("ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node");
-  ACE_ASSERT (false); // not implemented!
-}
-
 char const *
 ACE_PI_Control_Block::ACE_Name_Node::name () const
 {
@@ -134,11 +127,7 @@ ACE_PI_Control_Block::ACE_Name_Node::name (char const *)
   ACE_ASSERT (false); // not implemented yet.
 }
 
-ACE_PI_Control_Block::ACE_Malloc_Header::ACE_Malloc_Header ()
-  : next_block_ (nullptr),
-    size_ (0)
-{
-}
+ACE_PI_Control_Block::ACE_Malloc_Header::ACE_Malloc_Header () = default;
 
 void
 ACE_PI_Control_Block::ACE_Name_Node::dump () const
@@ -146,13 +135,16 @@ ACE_PI_Control_Block::ACE_Name_Node::dump () const
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_PI_Control_Block::ACE_Name_Node::dump");
 
+  char * const pointer = this->pointer_;
+  char * const name = this->name_;
+  ACE_Name_Node * const next = this->next_;
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT("pointer = %x"), (char const *) this->pointer_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT("\nnext_ = %x"), (ACE_Name_Node *) this->next_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT("pointer = %@"), static_cast<void *> (pointer)));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT("\nnext_ = %@"), static_cast<void *> (next)));
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT("\nname_ = (%x, %s)"),
-              (char const *) this->name_,
-              (char const *) this->name_));
+              ACE_TEXT("\nname_ = (%@, %C)"),
+              static_cast<void *> (name),
+              name));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT("\n")));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */

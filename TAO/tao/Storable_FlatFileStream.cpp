@@ -5,15 +5,13 @@
  */
 
 #include "tao/Storable_FlatFileStream.h"
-#include <string>
-#include <cstring>
 
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_Errno.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_strings.h"
-#include "ace/Numeric_Limits.h"
+#include <limits>
 #include "ace/Truncate.h"
 #include "tao/debug.h"
 
@@ -21,6 +19,8 @@
 #include <mntent.h>
 #endif /* ACE_HAS_MNTENT */
 
+#include <cstdio>
+#include <cstring>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -35,7 +35,7 @@ namespace
   void read_integer(char const *format, T & i, TAO::Storable_Base::Storable_State & state, FILE * fl)
   {
     char buf[BUFSIZ];
-    char * result = fgets (buf, BUFSIZ, fl);
+    char * result = ACE_OS::fgets (buf, BUFSIZ, fl);
 
     if (result == nullptr)
       {
@@ -52,7 +52,7 @@ namespace
     /// do.
     if (buf[0] == '\n')
       {
-        result = fgets (buf, BUFSIZ, fl);
+        result = ACE_OS::fgets (buf, BUFSIZ, fl);
       }
 
     if (result == nullptr)
@@ -66,7 +66,7 @@ namespace
         return;
       }
 
-    switch (sscanf (buf, format, std::addressof (i)))
+    switch (std::sscanf (buf, format, std::addressof (i)))
       {
       case 0:
         state = TAO::Storable_Base::badbit;
@@ -124,7 +124,6 @@ TAO::Storable_FlatFileStream::Storable_FlatFileStream (std::string const &file,
                                                        bool retry_on_ebadf)
   : Storable_Base(use_backup, retry_on_ebadf)
   , filelock_ ()
-  , fl_ (nullptr)
   , file_(file)
   , mode_ (mode != nullptr ? mode : "")
 {
@@ -174,15 +173,17 @@ TAO::Storable_FlatFileStream::open()
   // For now, three flags exist "r", "w",  and "c"
   int flags {};
   char const *fdmode {};
-  if( ACE_OS::strchr(mode_.c_str(), 'r') )
-    if( ACE_OS::strchr(mode_.c_str(), 'w') )
-      {
-        flags = O_RDWR, fdmode = "w+";
-      }
-    else
-      {
-        flags = O_RDONLY, fdmode = "r";
-      }
+  if (std::strchr (mode_.c_str (), 'r'))
+    {
+      if (std::strchr (mode_.c_str (), 'w'))
+        {
+          flags = O_RDWR, fdmode = "w+";
+        }
+      else
+        {
+          flags = O_RDONLY, fdmode = "r";
+        }
+    }
   else
     {
       flags = O_WRONLY, fdmode = "w";
@@ -203,12 +204,15 @@ TAO::Storable_FlatFileStream::open()
                            -1);
     }
 #else
-  if( (filelock_.handle_= ACE_OS::open (file_.c_str(), flags, 0)) == ACE_INVALID_HANDLE )
-    TAOLIB_ERROR_RETURN ((LM_ERROR,
+  filelock_.handle_ = ACE_OS::open (file_.c_str (), flags, 0);
+  if (filelock_.handle_ == ACE_INVALID_HANDLE)
+    {
+      TAOLIB_ERROR_RETURN ((LM_ERROR,
                             ACE_TEXT ("(%P|%t) Storable_FFS::open ")
                             ACE_TEXT ("Cannot open file %C for mode %C: %p\n"),
                             file_.c_str (), mode_.c_str (), ACE_TEXT ("ACE_OS::open")),
                            -1);
+    }
 #endif
 
   this->fl_ = nullptr;
@@ -216,7 +220,22 @@ TAO::Storable_FlatFileStream::open()
        attempts > 0 && this->fl_ == nullptr;
        --attempts)
     {
+#if !defined (ACE_WIN32) && !defined (ACE_LACKS_DUP)
+      ACE_HANDLE const stream_handle = ACE_OS::dup (filelock_.handle_);
+      if (stream_handle == ACE_INVALID_HANDLE)
+        {
+          break;
+        }
+      this->fl_ = ACE_OS::fdopen (stream_handle, ACE_TEXT_CHAR_TO_TCHAR (fdmode));
+      if (this->fl_ == nullptr)
+        {
+          int const saved_errno = errno;
+          ACE_OS::close (stream_handle);
+          errno = saved_errno;
+        }
+#else
       this->fl_ = ACE_OS::fdopen (filelock_.handle_, ACE_TEXT_CHAR_TO_TCHAR (fdmode));
+#endif
 
       if (this->fl_ == nullptr)
         {
@@ -233,6 +252,14 @@ TAO::Storable_FlatFileStream::open()
             }
         }
     }
+#ifndef ACE_WIN32
+  if (this->fl_ == nullptr)
+    {
+      int const saved_errno = errno;
+      ACE_OS::flock_destroy (std::addressof (filelock_), 0);
+      errno = saved_errno;
+    }
+#endif
   return this->fl_ == nullptr ? -1 : 0;
 }
 
@@ -241,6 +268,11 @@ TAO::Storable_FlatFileStream::close()
 {
   ACE_OS::fflush(fl_);
 #ifndef ACE_WIN32
+# if defined (ACE_LACKS_DUP)
+  // The stream owns the lock's handle when it cannot be duplicated.
+  ACE_OS::flock_unlock (std::addressof (filelock_));
+  filelock_.handle_ = ACE_INVALID_HANDLE;
+# endif
   ACE_OS::flock_destroy (std::addressof (filelock_), 0);
 #endif
   ACE_OS::fclose (fl_);
@@ -437,10 +469,9 @@ TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator >> (std::string &str)
 {
   int bufSize {};
-  std::string::size_type const max_buf_len =
-    ACE_Numeric_Limits<std::string::size_type>::max ();
-  int const max_int = ACE_Numeric_Limits<int>::max ();
-  switch (fscanf(fl_, "%d\n", std::addressof (bufSize)))
+  std::string::size_type const max_buf_len = (std::numeric_limits<std::string::size_type>::max) ();
+  int const max_int = (std::numeric_limits<int>::max) ();
+  switch (std::fscanf (fl_, "%d\n", std::addressof (bufSize)))
     {
     case 0:
       this->throw_on_read_error (badbit);
@@ -463,7 +494,7 @@ TAO::Storable_FlatFileStream::operator >> (std::string &str)
       {
         this->throw_on_read_error (badbit);
       }
-    str = str_array.get ();
+    str.assign (str_array.get (), static_cast<std::string::size_type> (bufSize));
   }
 
   return *this;
@@ -695,7 +726,7 @@ TAO::Storable_FlatFileStream::restore_backup ()
         return -1;
       }
 
-    if (ACE_OS::strchr (this->mode_.c_str (), 'w') == nullptr)
+    if (std::strchr (this->mode_.c_str (), 'w') == nullptr)
       {
         this->mode_ += 'w';
       }
@@ -742,7 +773,8 @@ TAO::Storable_FlatFileStream::throw_on_write_error (Storable_State state)
     }
 }
 
-TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(std::string const &directory,
+
+TAO::Storable_FlatFileFactory::Storable_FlatFileFactory (std::string const &directory,
                                                         bool use_backup,
                                                         bool retry_on_ebadf)
   : Storable_Factory ()
@@ -752,7 +784,7 @@ TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(std::string const &direc
 {
 }
 
-TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(std::string const &directory,
+TAO::Storable_FlatFileFactory::Storable_FlatFileFactory (std::string const &directory,
                                                         bool use_backup)
   : Storable_Factory ()
   , directory_(directory)
@@ -784,7 +816,8 @@ TAO::Storable_FlatFileFactory::is_nfs (std::string const &directory)
           return ret;
         }
       size_t const rootlen = std::strlen(rpath);
-      if ((rootlen + directory.length() +1) > PATH_MAX)
+      if (rootlen > PATH_MAX - 2 ||
+          directory.length() > PATH_MAX - rootlen - 2)
         {
           if (TAO_debug_level > 0)
             {
@@ -797,12 +830,11 @@ TAO::Storable_FlatFileFactory::is_nfs (std::string const &directory)
         }
       char *pos = rpath + rootlen;
       *pos++ = '/';
-      ACE_OS::strcpy (pos,directory.c_str());
+      std::memcpy (pos, directory.c_str (), directory.length () + 1);
       dir = rpath;
     }
   size_t match {};
   size_t const dirlen = std::strlen(dir);
-  struct mntent *ent = nullptr;
   char const *fname = "/etc/mtab";
   FILE *mt = ::setmntent(fname,"r");
   if (mt == nullptr)
@@ -816,7 +848,9 @@ TAO::Storable_FlatFileFactory::is_nfs (std::string const &directory)
         }
       return ret;
     }
-  while ((ent = ::getmntent(mt)) != nullptr)
+  for (struct mntent *ent = ::getmntent (mt);
+       ent != nullptr;
+       ent = ::getmntent (mt))
     {
       size_t const len = std::strlen(ent->mnt_dir);
 

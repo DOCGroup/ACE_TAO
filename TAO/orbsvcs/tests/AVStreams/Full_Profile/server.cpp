@@ -1,9 +1,11 @@
 #include "server.h"
+#include <cstddef>
+#include <memory>
 
 FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint ()
   : TAO_FlowConsumer ("Data", FTP_SERVER::instance ()->protocols (), FTP_SERVER::instance ()->format ())
 {
-  AVStreams::protocolSpec protocols (2);
+  AVStreams::protocolSpec protocols (3);
   protocols.length (3);
   protocols [0] = CORBA::string_dup ("TCP");
   protocols [1] = CORBA::string_dup ("UDP");
@@ -23,9 +25,7 @@ int
 FTP_Server_FlowEndPoint::get_callback (char const *,
                                        TAO_AV_Callback *&callback)
 {
-  ACE_NEW_RETURN (callback,
-                  FTP_Server_Callback,
-                  -1);
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
@@ -33,7 +33,7 @@ int
 FTP_Server_Callback::handle_stop ()
 {
   ACE_DEBUG ((LM_DEBUG, "FTP_Server_Callback::stop\n"));
-  ACE_OS::fclose (FTP_SERVER::instance ()->file ());
+  FTP_SERVER::instance ()->close_file ();
   TAO_AV_CORE::instance ()->orb ()->shutdown ();
   return 0;
 }
@@ -46,11 +46,12 @@ FTP_Server_Callback::receive_frame (ACE_Message_Block *frame,
   ACE_DEBUG ((LM_DEBUG, "FTP_Server_Callback::receive_frame\n"));
   while (frame != nullptr)
     {
-      int result = ACE_OS::fwrite (frame->rd_ptr (),
+      size_t const items_written =
+        std::fwrite (frame->rd_ptr (),
                      frame->length (),
                      1,
                      FTP_SERVER::instance ()->file ());
-      if (result == 0)
+      if (items_written != 1)
       {
         ACE_ERROR_RETURN ((LM_ERROR, "FTP_Server_Flow_Handler::fwrite failed\n"), -1);
       }
@@ -59,17 +60,10 @@ FTP_Server_Callback::receive_frame (ACE_Message_Block *frame,
   return 0;
 }
 
-int
-FTP_Server_Callback::handle_end_stream ()
-{
-  CORBA::ORB_var orb = TAO_AV_CORE::instance ()->orb ();
-  orb->shutdown ();
-  return 0;
-}
-
 Server::Server ()
-  :orb_ (TAO_AV_CORE::instance ()->orb ()),
-   poa_ (TAO_AV_CORE::instance ()->poa ())
+  : file_ (nullptr, std::fclose),
+    orb_ (CORBA::ORB::_duplicate (TAO_AV_CORE::instance ()->orb ())),
+    poa_ (PortableServer::POA::_duplicate (TAO_AV_CORE::instance ()->poa ()))
 {
   reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                            TAO_AV_CORE::instance ()->poa ());
@@ -117,18 +111,21 @@ Server::init (int argc,
                             -1);
         }
 
-      ACE_NEW_RETURN (this->streamendpoint_b_, TAO_StreamEndPoint_B, -1);
+      TAO_StreamEndPoint_B *streamendpoint_b {};
+      ACE_NEW_RETURN (streamendpoint_b, TAO_StreamEndPoint_B, -1);
+      PortableServer::ServantBase_var safe_streamendpoint_b = streamendpoint_b;
 
-      ACE_NEW_RETURN (this->fep_b_, FTP_Server_FlowEndPoint, -1);
+      FTP_Server_FlowEndPoint *fep_b {};
+      ACE_NEW_RETURN (fep_b, FTP_Server_FlowEndPoint, -1);
+      PortableServer::ServantBase_var safe_fep_b = fep_b;
 
-      sep_b_ = this->streamendpoint_b_->_this ();
+      this->sep_b_ = streamendpoint_b->_this ();
 
-      fep_b_obj_ = this->fep_b_->_this ();
+      this->fep_b_obj_ = fep_b->_this ();
 
-      CORBA::String_var s1 = sep_b_->add_fep( fep_b_obj_.in());
+      CORBA::String_var s1 = this->sep_b_->add_fep (this->fep_b_obj_.in ());
 
-     ACE_DEBUG ((LM_DEBUG, "(%N,%l) Added flowendpoint named: %C\n", s1.in ()));
-
+      ACE_DEBUG ((LM_DEBUG, "(%N,%l) Added flowendpoint named: %C\n", s1.in ()));
 
       // Register the mmdevice with the naming service.
       CosNaming::Name server_sep_b_name (1);
@@ -164,7 +161,7 @@ Server::run ()
 int
 Server::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:p:"));
+  ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:"));
 
   int c {};
   while ((c = opts ()) != -1)
@@ -172,24 +169,22 @@ Server::parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'f':
-          this->fp_ = ACE_OS::fopen (opts.opt_arg (),"w");
-          if (this->fp_ != 0)
-            {
-              ACE_DEBUG ((LM_DEBUG, "file opened successfully\n"));
-            }
-          break;
-        case 'p':
-          this->protocol_ = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ()));
+          this->file_.reset (ACE_OS::fopen (opts.opt_arg (), ACE_TEXT("w")));
+          if (!this->file_)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file\n"), -1);
+          }
+          ACE_DEBUG ((LM_DEBUG, "file opened successfully\n"));
           break;
         default:
           ACE_ERROR_RETURN ((LM_ERROR, "Usage: server -f filename\n"), -1);
         }
     }
 
-    if( ! this->fp_ )
-    {
-       ACE_ERROR_RETURN ((LM_ERROR, "Invalid file!\nUsage: server -f filename\n"), -1);
-    }
+  if (!this->file_)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR, "Invalid file!\nUsage: server -f filename\n"), -1);
+  }
 
   return 0;
 }
@@ -197,14 +192,18 @@ Server::parse_args (int argc, ACE_TCHAR *argv[])
 FILE *
 Server::file () const
 {
-  return this->fp_;
+  return this->file_.get ();
+}
+
+void
+Server::close_file ()
+{
+  this->file_.reset ();
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
-
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
@@ -222,7 +221,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  result = FTP_SERVER::instance ()->init (argc, argv);
+  int result = FTP_SERVER::instance ()->init (argc, argv);
 
   if (result < 0)
   {

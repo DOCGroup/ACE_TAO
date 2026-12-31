@@ -3,14 +3,12 @@
 // The bug manifests itself in the server.
 
 #include "TestC.h"
-#include <cstring>
 #include "ace/Get_Opt.h"
-#include "ace/OS_NS_string.h"
 
-ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+#include <cstring>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c {};
@@ -41,13 +39,14 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   CORBA::Boolean testFailed {};
+  ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
   ACE_DEBUG( (LM_INFO, "Regression test for Bug 2234 (Interceptor arg list with var len out params)\n"));
   try
   {
     CORBA::ORB_var
        orb = CORBA::ORB_init (argc, argv);
 
-    if (parse_args (argc, argv) != 0)
+    if (parse_args (argc, argv, ior) != 0)
     {
       return 1;
     }

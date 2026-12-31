@@ -42,14 +42,16 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 class Task : public ACE_Task_Base
 {
 public:
+  Task (Task const &) = delete;
   Task &operator= (Task const &) = delete;
+  Task (Task &&) = delete;
   Task &operator= (Task &&) = delete;
   Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
 
   int svc () override;
 
-  CORBA::ORB_var orb_;
 private:
+  CORBA::ORB_var orb_;
   Client_Options const options_;
 };
 
@@ -113,8 +115,8 @@ Task::svc ()
       RTCORBA::PriorityMappingManager_var const mapping_manager =
         RTCORBA::PriorityMappingManager::_narrow (object.in ());
 
-      RTCORBA::PriorityMapping *pm =
-        mapping_manager->mapping ();
+      // The mapping manager owns this mapping; this pointer is borrowed.
+      RTCORBA::PriorityMapping *pm = mapping_manager->mapping ();
 
       int const sched_policy = this->orb_->orb_core ()->orb_params ()->ace_sched_policy ();
 
@@ -173,7 +175,6 @@ Task::svc ()
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       // Register the interceptors to check for the RTCORBA
@@ -192,6 +193,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
+      Client_Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return -1;

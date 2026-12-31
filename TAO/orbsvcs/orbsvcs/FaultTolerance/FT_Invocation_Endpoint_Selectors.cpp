@@ -11,10 +11,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_FT_Invocation_Endpoint_Selector::TAO_FT_Invocation_Endpoint_Selector ()
-  : TAO_Default_Endpoint_Selector ()
-{
-}
+TAO_FT_Invocation_Endpoint_Selector::TAO_FT_Invocation_Endpoint_Selector () = default;
 
 TAO_FT_Invocation_Endpoint_Selector::~TAO_FT_Invocation_Endpoint_Selector () = default;
 
@@ -23,14 +20,12 @@ TAO_FT_Invocation_Endpoint_Selector::select_endpoint (
     TAO::Profile_Transport_Resolver *r,
     ACE_Time_Value *val)
 {
-  bool retval = this->select_primary (r, val);
-
-  if (retval)
+  if (this->select_primary (r, val))
   {
     return;
   }
 
-  retval = this->select_secondary (r, val);
+  this->select_secondary (r, val);
 
   // If we get here and still haven't found a primary or
   // secondary then we used to throw a TRANSIENT exception here.

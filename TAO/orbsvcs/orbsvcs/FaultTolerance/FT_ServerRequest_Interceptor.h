@@ -87,7 +87,6 @@ namespace TAO
     void update_iogr (
         PortableInterceptor::ServerRequestInfo_ptr ri);
 
-  private:
     CORBA::ULong object_group_ref_version_ {};
 
     CORBA::Boolean is_primary_ {};

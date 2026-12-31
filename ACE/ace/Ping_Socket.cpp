@@ -1,17 +1,17 @@
 #include "ace/Ping_Socket.h"
-#include <cstring>
 
 #if defined (ACE_HAS_ICMP_SUPPORT) && (ACE_HAS_ICMP_SUPPORT == 1)
 
 #include "ace/INET_Addr.h"
 #include "ace/Log_Category.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_unistd.h"
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
 #endif /* ACE_HAS_ALLOC_HOOKS */
+
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 # include "ace/Ping_Socket.inl"
@@ -79,8 +79,8 @@ struct icmp
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-int const ICMP_MIN = 8;  // Minimal size of ICMP packet, header only
-int const ICMP_DATA_LENGTH = 56;  // For ICMP data with Echo request
+constexpr int ICMP_MIN = 8;  // Minimal size of ICMP packet, header only
+constexpr int ICMP_DATA_LENGTH = 56;  // For ICMP data with Echo request
 ACE_Time_Value const ACE_Ping_Socket::time_default_ (0, 500000);
 
 void
@@ -97,8 +97,6 @@ ACE_Ping_Socket::ACE_Ping_Socket ()
 ACE_Ping_Socket::ACE_Ping_Socket (ACE_Addr const & local,
                                   int protocol,
                                   int reuse_addr)
-  : sequence_number_ (0),
-    connected_socket_ (false)
 {
   ACE_TRACE ("ACE_Ping_Socket::ACE_Ping_Socket");
 
@@ -116,7 +114,7 @@ ACE_Ping_Socket::ACE_Ping_Socket (ACE_Addr const & local,
   // trying to increase the size of socket receive buffer - some
   // protection from multiple responses e.g., when falling to the
   // multi-cast address
-  int size = 64 * 1024;
+  int size {64 * 1024};
   ACE_SOCK::set_option (SOL_SOCKET,
                         SO_RCVBUF,
                         static_cast<void *> (&size),
@@ -142,10 +140,9 @@ ACE_Ping_Socket::receive_echo_reply (ACE_Time_Value const * timeout)
 {
   ACE_TRACE ("ACE_Ping_Socket::receive_echo_reply");
 
-  ACE_Time_Value const before = ACE_OS::gettimeofday ();
-  ACE_Time_Value after;
+  ACE_Time_Value const before {ACE_OS::gettimeofday ()};
   ACE_Time_Value time_left;
-  ACE_Time_Value *wait_time = const_cast<ACE_Time_Value *> (timeout);
+  ACE_Time_Value *wait_time {const_cast<ACE_Time_Value *> (timeout)};
   ACE_Time_Value const half_millisec (0, 500);
 
   std::memset (icmp_recv_buff_, 0, sizeof icmp_recv_buff_);
@@ -157,7 +154,7 @@ ACE_Ping_Socket::receive_echo_reply (ACE_Time_Value const * timeout)
         {
           if (errno == EINTR)
             {
-              after = ACE_OS::gettimeofday ();
+              ACE_Time_Value const after {ACE_OS::gettimeofday ()};
               time_left = *timeout - after + before;
 
               // If more than .5 ms left, wait on select()
@@ -179,7 +176,7 @@ ACE_Ping_Socket::receive_echo_reply (ACE_Time_Value const * timeout)
         }
       else
         {
-          after = ACE_OS::gettimeofday ();
+          ACE_Time_Value const after {ACE_OS::gettimeofday ()};
           if ((after - before) >= *timeout)
             {
               errno = ETIMEDOUT;
@@ -197,24 +194,20 @@ ACE_Ping_Socket::receive_echo_reply (ACE_Time_Value const * timeout)
 int
 ACE_Ping_Socket::process_incoming_dgram (char * ptr, ssize_t len)
 {
-  unsigned char hlen1;
-  ssize_t icmplen;
-  struct ip const *ip;
-  struct icmp const *icmp;
-
-  ip = reinterpret_cast<struct ip const *> (ptr);                 // start of IP header
+  unsigned char hlen1 {static_cast<unsigned char> (*ptr)};
+  struct ip const *ip {reinterpret_cast<struct ip const *> (ptr)};
 
   // Warning... using knowledge of IP header layout. This avoids a maze of
   // #if blocks for various systems. The first byte of the header has the
   // IP version in the left-most 4 bits and the length in the other 4 bits.
-  hlen1 = static_cast<unsigned char>(*ptr);
   hlen1 <<= 4;                            // Bump the version off
   hlen1 >>= 4;                            // Zero-extended length remains
   hlen1 <<= 2;                            // Now it counts bytes, not words
 
-  icmp = reinterpret_cast<struct icmp const *> (ptr + hlen1);   // start of ICMP header
+  struct icmp const *icmp {reinterpret_cast<struct icmp const *> (ptr + hlen1)};
+  ssize_t const icmplen {len - hlen1};
 
-  if ((icmplen = len - hlen1) < ICMP_MIN)
+  if (icmplen < ICMP_MIN)
     {
       ACELIB_DEBUG
         ((LM_DEBUG,
@@ -286,16 +279,14 @@ ACE_Ping_Socket::send_echo_check (ACE_INET_Addr &remote_addr,
       return -1;
     }
 
-  sockaddr_in *addr_connect = nullptr;
-  addr_connect = reinterpret_cast<sockaddr_in *> (remote_addr.get_addr ());
+  sockaddr_in * const addr_connect {
+    reinterpret_cast<sockaddr_in *> (remote_addr.get_addr ())};
 
   /*
    * Nulling port field to prevent strange behavior, when a raw
    * socket is "connected" to a sockaddr_in with a non-nulled port.
    */
-  ACE_OS::memset ((void*) &addr_connect->sin_port,
-                  0,
-                  sizeof (addr_connect->sin_port));
+  std::memset (&addr_connect->sin_port, 0, sizeof (addr_connect->sin_port));
 
   // to connect the socket
   if (to_connect && !this->connected_socket_)
@@ -312,34 +303,32 @@ ACE_Ping_Socket::send_echo_check (ACE_INET_Addr &remote_addr,
       this->connected_socket_ = true;
     }
 
-  ACE_OS::memset (this->icmp_send_buff_, 0, sizeof this->icmp_send_buff_);
-  int const datalen = ICMP_DATA_LENGTH;
-  struct icmp *_icmp = nullptr;
-
-  _icmp = reinterpret_cast<struct icmp *> (this->icmp_send_buff_);
-  _icmp->icmp_type = ICMP_ECHO;
-  _icmp->icmp_code = 0;
-  _icmp->icmp_id = ACE_OS::getpid () & 0xFFFF;
-  _icmp->icmp_seq = sequence_number_++;
+  std::memset (this->icmp_send_buff_, 0, sizeof this->icmp_send_buff_);
+  int const datalen {ICMP_DATA_LENGTH};
+  struct icmp * const icmp_header {
+    reinterpret_cast<struct icmp *> (this->icmp_send_buff_)};
+  icmp_header->icmp_type = ICMP_ECHO;
+  icmp_header->icmp_code = 0;
+  icmp_header->icmp_id = ACE_OS::getpid () & 0xFFFF;
+  icmp_header->icmp_seq = sequence_number_++;
 
 #if defined (ACE_WIN32)
-  _icmp->icmp_data = GetTickCount ();
+  icmp_header->icmp_data = GetTickCount ();
 #else  /* #if defined (ACE_WIN32) */
-  gettimeofday (reinterpret_cast<struct timeval *> (&_icmp->icmp_data), nullptr);
+  *reinterpret_cast<struct timeval *> (&icmp_header->icmp_data) =
+    ACE_OS::gettimeofday ();
 #endif  /* #if defined (ACE_WIN32) */
 
-  int const length_icmp = ICMP_MIN + datalen; // checksum ICMP header and data.
-  _icmp->icmp_cksum = 0;
-  _icmp->icmp_cksum = inherited::calculate_checksum (reinterpret_cast<u_short *> (_icmp),
-                                                     length_icmp);
-  ssize_t rval_send = -1;
+  int const length_icmp {ICMP_MIN + datalen}; // checksum ICMP header and data.
+  icmp_header->icmp_cksum = 0;
+  icmp_header->icmp_cksum = inherited::calculate_checksum (reinterpret_cast<u_short *> (icmp_header), length_icmp);
 
-  if ((rval_send = send ((void const *) icmp_send_buff_,
-                         length_icmp,
-                         remote_addr)) != length_icmp)
-    {
-      return -1;
-    }
+  ssize_t const rval_send = send (icmp_send_buff_, length_icmp, remote_addr);
+  if (rval_send != length_icmp)
+  {
+    return -1;
+  }
+
   return 0;
 }
 
@@ -348,10 +337,8 @@ ACE_Ping_Socket::make_echo_check (ACE_INET_Addr & remote_addr,
                                   bool to_connect,
                                   ACE_Time_Value const * timeout)
 {
-  int rval_send = -1;
-
-  if ((rval_send = this->send_echo_check (remote_addr,
-                                          to_connect)) == -1)
+  int const rval_send = this->send_echo_check (remote_addr, to_connect);
+  if (rval_send == -1)
   {
     return -1;
   }

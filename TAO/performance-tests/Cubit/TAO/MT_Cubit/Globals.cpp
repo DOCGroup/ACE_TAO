@@ -5,15 +5,7 @@
 #include "ace/Null_Mutex.h"
 
 Globals::Globals ()
-  : thr_create_flags (0),
-    default_priority (0),
-    ior_file (0),
-    num_of_objs (2),
-    thread_per_rate (0),
-    use_multiple_priority (0),
-    ready_ (0),
-    ready_cnd_ (ready_mtx_),
-    barrier_ (0)
+  : ready_cnd_ (ready_mtx_)
 {
   ACE_TCHAR const default_endpoint[] = ACE_TEXT("iiop://");
   // Default to iiop
@@ -38,12 +30,13 @@ Globals::parse_args (int argc, ACE_TCHAR *argv[])
         thread_per_rate = 1;
         break;
       case 'f':
-        ACE_NEW_RETURN (ior_file,
-                        ACE_TCHAR[BUFSIZ],
-                        -1);
-        ACE_OS::strcpy (ior_file,
-                        opts.opt_arg ());
-        break;
+        {
+          ACE_TCHAR *file_name {};
+          ACE_NEW_RETURN (file_name, ACE_TCHAR[BUFSIZ], -1);
+          ior_file.reset (file_name);
+          ACE_OS::strcpy (ior_file.get (), opts.opt_arg ());
+          break;
+        }
       case 'e':
         ACE_OS::strcpy (endpoint, opts.opt_arg ());
         break;

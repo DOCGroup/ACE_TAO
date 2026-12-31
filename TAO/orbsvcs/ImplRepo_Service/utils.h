@@ -12,6 +12,9 @@
 class ImR_Utils
 {
 public:
+  /// Marks a server that may have only one running instance.
+  static constexpr char unique_prefix[] = "\001\002\003\004";
+
   static char const *activationModeToString (ImplementationRepository::ActivationMode mode);
   static ImplementationRepository::ActivationMode stringToActivationMode (ACE_CString const& s);
 

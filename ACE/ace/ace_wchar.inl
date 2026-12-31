@@ -148,8 +148,7 @@ ACE_Ascii_To_Wide::convert (char const *str)
   if((hr==size_t(-1))||(lenwi==ACE_MAX_ICONV_BUFFER)){
   wchar_t *wstr=new wchar_t[len*sizeof(wchar_t)];
   for (size_t i {}; i < len; ++i){
-    char *t = const_cast<char *> (str);
-    wstr[i] = static_cast<wchar_t> (*((unsigned char*)t + i));
+    wstr[i] = static_cast<wchar_t> (static_cast<unsigned char> (str[i]));
   }
 
   return wstr;
@@ -159,8 +158,7 @@ ACE_Ascii_To_Wide::convert (char const *str)
 # else /* ACE_HAS_ICONV */
   for (size_t i {}; i < len; ++i)
     {
-      char *t = const_cast<char *> (str);
-      wstr[i] = static_cast<wchar_t> (*((unsigned char*)(t + i)));
+      wstr[i] = static_cast<wchar_t> (static_cast<unsigned char> (str[i]));
     }
 # endif /* ACE_WIN32 */
   return wstr;

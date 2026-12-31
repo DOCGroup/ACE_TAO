@@ -25,8 +25,8 @@ int argc;
 char **argv, *opts;
 {
     static int sp = 1;
-    register int c;
-    register char *cp;
+    int c;
+    char *cp;
 
     if(sp == 1)
         if(optind >= argc ||
@@ -47,9 +47,9 @@ char **argv, *opts;
     }
     if(*++cp == ':') {
         if(argv[optind][sp+1] != '\0')
-          {
-            optarg = &argv[optind++][sp+1];
-          }
+            {
+                optarg = &argv[optind++][sp+1];
+            }
         else if(++optind >= argc) {
             ERR(": argument missing for -", c);
             sp = 1;

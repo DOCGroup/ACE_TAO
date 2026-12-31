@@ -179,7 +179,7 @@ UTL_ListActiveIterator::UTL_ListActiveIterator (UTL_List *s)
 bool
 UTL_ListActiveIterator::is_done () const
 {
-  return (this->source == nullptr) ? true : false;
+  return this->source == nullptr;
 }
 
 // Advance to next item.

@@ -96,7 +96,7 @@ template <class ServerInterface>
 class Client
 {
 public:
-  Client ();
+  Client () = default;
   ~Client ();
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;

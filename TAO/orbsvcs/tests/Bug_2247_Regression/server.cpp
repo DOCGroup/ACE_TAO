@@ -1,37 +1,40 @@
 #include "test_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+#include <cstdio>
 #include <memory>
-ACE_TCHAR const *ior_output_file {};
-ACE_TCHAR const *key {};
+
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {};
+  ACE_TCHAR const *key {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:k:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        ior_output_file = get_opts.opt_arg ();
-        break;
-      case 'k':
-        key = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+        case 'o':
+          options.ior_output_file = get_opts.opt_arg ();
+          break;
+        case 'k':
+          options.key = get_opts.opt_arg ();
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "-k <key>"
-                           "\n",
-                           argv[0]),
-                          -1);
-      }
-  // Indicates successful parsing of the command line
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("usage: %s -o <iorfile> -k <key>\n"),
+                             argv[0]),
+                            -1);
+        }
+    }
   return 0;
 }
 
@@ -42,8 +45,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      // We do the command line parsing first
-      if (parse_args (argc, argv) != 0)
+      Server_Options options {};
+
+      if (parse_args (argc, argv, options) != 0
+          || options.ior_output_file == nullptr
+          || options.key == nullptr)
       {
         return 1;
       }
@@ -71,13 +77,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POA_var const poa = root_poa->create_POA ("PERS_POA", poa_manager.in (), policies);
 
-      for (CORBA::ULong i {}; i < policies.length (); ++i)
+      CORBA::ULong const policy_count = policies.length ();
+      for (CORBA::ULong i {}; i < policy_count; ++i)
         {
           policies[i]->destroy ();
         }
 
-      // Instantiate the LCD_Display implementation class
-      Simple_Server_i display_impl (orb.in (), ACE_TEXT_ALWAYS_CHAR(key));
+      Simple_Server_i display_impl (orb.in (), ACE_TEXT_ALWAYS_CHAR (options.key));
       PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("IOGR_OID");
 
       poa->activate_object_with_id (id.in (), std::addressof (display_impl));
@@ -88,18 +94,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
-      // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
-        {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
-          if (!output_file)
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (options.ior_output_file, ACE_TEXT ("w")), std::fclose);
+        if (!output_file)
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               ior_output_file),
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s\n"),
+                               options.ior_output_file),
                               1);
-          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+          }
+        if (std::fprintf (output_file.get (), "%s", ior.in ()) < 0)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot write IOR to output file\n")), 1);
         }
+      }
 
       poa_manager->activate ();
 

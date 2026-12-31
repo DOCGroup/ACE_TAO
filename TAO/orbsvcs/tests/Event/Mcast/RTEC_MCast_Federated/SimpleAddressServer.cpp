@@ -5,8 +5,8 @@
 #include <cstring>
 
 SimpleAddressServer::SimpleAddressServer (ACE_INET_Addr const &address)
+  : addr_ (address)
 {
-  this->addr_ = address;
 }
 
 void

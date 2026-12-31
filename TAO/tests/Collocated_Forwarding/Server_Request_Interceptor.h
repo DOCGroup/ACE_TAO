@@ -72,7 +72,7 @@ private:
   CORBA::ULong request_count_ {};
 
   /// References to the object used in this test.
-  CORBA::Object_ptr to_;
+  CORBA::Object_var to_;
 };
 
 #if defined(_MSC_VER)

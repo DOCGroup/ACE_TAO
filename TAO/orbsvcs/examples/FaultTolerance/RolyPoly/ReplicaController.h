@@ -4,7 +4,6 @@
 #define REPLICA_CONTROLLER_H
 
 #include "ace/TMCast/GroupFwd.hpp"
-#include <cstring>
 
 #include "tao/LocalObject.h"
 #include "tao/PortableInterceptorC.h"
@@ -12,6 +11,7 @@
 #include "tao/PortableServer/PortableServer.h"
 
 #include "Log.h"
+#include <cstring>
 #include <memory>
 
 // State management
@@ -27,9 +27,7 @@ class ReplicaController
     public virtual ::CORBA::LocalObject
 {
 public:
-  virtual
-  ~ReplicaController ();
-  ReplicaController (CORBA::ORB_ptr orb);
+  explicit ReplicaController (CORBA::ORB_ptr orb);
   ReplicaController (ReplicaController const &) = delete;
   ReplicaController (ReplicaController &&) = delete;
   ReplicaController &operator= (ReplicaController const &) = delete;

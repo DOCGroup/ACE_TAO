@@ -131,7 +131,7 @@ FileImpl::Descriptor::write (File::Descriptor::DataBuffer const &buffer)
 {
   ACE_HANDLE const file_descriptor = this->fd ();
 
-  CORBA::Octet const *data = &buffer[0];
+  CORBA::Octet const *data = buffer.get_buffer ();
 
   ssize_t const len = ACE_OS::write (file_descriptor, data, buffer.length ());
   if (len > 0)
@@ -147,16 +147,15 @@ FileImpl::Descriptor::read (CORBA::Long num_bytes)
 {
   ACE_HANDLE const file_descriptor = this->fd ();
 
-  CORBA::Octet *buffer = File::Descriptor::DataBuffer::allocbuf (num_bytes);
-  ssize_t const length = ACE_OS::read (file_descriptor, buffer, num_bytes);
+  File::Descriptor::DataBuffer_var buffer = new File::Descriptor::DataBuffer (num_bytes);
+  ssize_t const length = ACE_OS::read (file_descriptor, buffer->get_buffer (), num_bytes);
 
   if (length > 0)
-    return new File::Descriptor::DataBuffer (length,
-                                             length,
-                                             buffer,
-                                             1);
+    {
+      buffer->length (static_cast<CORBA::ULong> (length));
+      return buffer._retn ();
+    }
 
-  File::Descriptor::DataBuffer::freebuf (buffer);
   throw File::IOError ();
 }
 

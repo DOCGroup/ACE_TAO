@@ -22,8 +22,6 @@ template<class COLLECTION, class ITERATOR>
 class TAO_ESF_Copy_On_Write_Collection
 {
 public:
-  TAO_ESF_Copy_On_Write_Collection &operator= (TAO_ESF_Copy_On_Write_Collection const &) = delete;
-  TAO_ESF_Copy_On_Write_Collection &operator= (TAO_ESF_Copy_On_Write_Collection &&) = delete;
   TAO_ESF_Copy_On_Write_Collection ();
 
   /// Increment the reference count
@@ -35,6 +33,10 @@ public:
   /// The actual collection
   COLLECTION collection;
 
+  TAO_ESF_Copy_On_Write_Collection (TAO_ESF_Copy_On_Write_Collection const &) = delete;
+  TAO_ESF_Copy_On_Write_Collection (TAO_ESF_Copy_On_Write_Collection &&) = delete;
+  TAO_ESF_Copy_On_Write_Collection &operator= (TAO_ESF_Copy_On_Write_Collection const &) = delete;
+  TAO_ESF_Copy_On_Write_Collection &operator= (TAO_ESF_Copy_On_Write_Collection &&) = delete;
 private:
   /// The reference count
   CORBA::ULong refcount_;
@@ -53,13 +55,15 @@ template<class COLLECTION, class ITERATOR, class ACE_LOCK>
 class TAO_ESF_Copy_On_Write_Read_Guard
 {
 public:
-  TAO_ESF_Copy_On_Write_Read_Guard &operator= (TAO_ESF_Copy_On_Write_Read_Guard const &) = delete;
-  TAO_ESF_Copy_On_Write_Read_Guard &operator= (TAO_ESF_Copy_On_Write_Read_Guard &&) = delete;
   using Collection = TAO_ESF_Copy_On_Write_Collection<COLLECTION, ITERATOR>;
   TAO_ESF_Copy_On_Write_Read_Guard (ACE_LOCK &mutex,
                                     Collection *&collection);
   ~TAO_ESF_Copy_On_Write_Read_Guard ();
 
+  TAO_ESF_Copy_On_Write_Read_Guard (TAO_ESF_Copy_On_Write_Read_Guard const &) = delete;
+  TAO_ESF_Copy_On_Write_Read_Guard (TAO_ESF_Copy_On_Write_Read_Guard &&) = delete;
+  TAO_ESF_Copy_On_Write_Read_Guard &operator= (TAO_ESF_Copy_On_Write_Read_Guard const &) = delete;
+  TAO_ESF_Copy_On_Write_Read_Guard &operator= (TAO_ESF_Copy_On_Write_Read_Guard &&) = delete;
   Collection *collection;
 
 private:

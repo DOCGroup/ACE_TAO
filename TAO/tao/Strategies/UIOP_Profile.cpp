@@ -10,10 +10,9 @@
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
-#include "ace/OS_NS_ctype.h"
+#include <cctype>
 #include <cstring>
+#include <cstdio>
 #include <memory>
 
 static char const prefix_[] = "uiop";
@@ -103,9 +102,9 @@ TAO_UIOP_Profile::parse_string_i (char const *string)
   // version is one that we accept.
 
   // Check for version
-  if (ACE_OS::ace_isdigit (string [0]) &&
+  if (std::isdigit (static_cast<unsigned char> (string [0])) &&
       string[1] == '.' &&
-      ACE_OS::ace_isdigit (string [2]) &&
+      std::isdigit (static_cast<unsigned char> (string [2])) &&
       string[3] == '@')
     {
       // @@ This may fail for non-ascii character sets [but take that
@@ -147,7 +146,7 @@ TAO_UIOP_Profile::parse_string_i (char const *string)
 
   CORBA::String_var rendezvous = CORBA::string_alloc (length);
 
-  ACE_OS::strncpy (rendezvous.inout (), start, length);
+  std::memcpy (rendezvous.inout (), start, length);
   rendezvous[length] = '\0';
 
   if (this->endpoint_.object_addr_.set (rendezvous.in ()) != 0)
@@ -260,7 +259,7 @@ TAO_UIOP_Profile::to_string () const
 
   static char const digits [] = "0123456789";
 
-  ACE_OS::sprintf (buf,
+  std::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s%c%s",
                    ::prefix_,
                    digits [this->version_.major],
@@ -283,7 +282,9 @@ TAO_UIOP_Profile::decode_profile (TAO_InputCDR& cdr)
   char *rendezvous {};
 
   // Get rendezvous_point
-  if (cdr.read_string (rendezvous) == 0)
+  int const read_result = cdr.read_string (rendezvous);
+  std::unique_ptr<char[]> const rendezvous_owner (rendezvous);
+  if (read_result == 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG, "error decoding UIOP rendezvous_point"));
       return -1;
@@ -304,9 +305,6 @@ TAO_UIOP_Profile::decode_profile (TAO_InputCDR& cdr)
                       ACE_TEXT ("ACE_UNIX_Addr::set() failed\n")));
         }
     }
-
-  // Clean up
-  delete [] rendezvous;
 
   return 1;
 }

@@ -33,8 +33,7 @@ class HA_CommandHandler : public ACE_Task_Base
 public:
   static constexpr int NUM_USES {10};
 
-  HA_CommandHandler (HA_Device_Repository& rep) : rep_(rep)
-  { }
+  explicit HA_CommandHandler (HA_Device_Repository &rep) : rep_ (rep) {}
   HA_CommandHandler (HA_CommandHandler const &) = delete;
   HA_CommandHandler (HA_CommandHandler &&) = delete;
   HA_CommandHandler &operator= (HA_CommandHandler const &) = delete;

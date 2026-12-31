@@ -4,7 +4,7 @@ Baseline_Test_Base::iteration () const
   return this->iteration_;
 }
 
-ACE_INLINE int
+ACE_INLINE Baseline_Yield_Method
 Baseline_Test_Base::yield_method () const
 {
   return this->yield_method_;
@@ -14,12 +14,6 @@ ACE_INLINE bool
 Baseline_Test_Options::test_try_lock () const
 {
   return this->test_try_lock_;
-}
-
-ACE_INLINE size_t
-Baseline_Test_Options::current_iteration ()
-{
-  return this->current_iteration_;
 }
 
 ACE_INLINE void

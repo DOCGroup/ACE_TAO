@@ -480,7 +480,7 @@ ACE_Logging_Strategy::handle_timeout (ACE_Time_Value const &, void const *)
 #endif /* ACE_LACKS_IOSTREAM_TOTALLY */
     {
       // Lock out any other logging.
-      ACE_GUARD_RETURN (ACE_Log_Msg, guard, *this->log_msg_, -1);
+      ACE_GUARD_RETURN_CONST (ACE_Log_Msg, guard, *this->log_msg_, -1);
 
       // Close the current ostream.
 #if defined (ACE_LACKS_IOSTREAM_TOTALLY)

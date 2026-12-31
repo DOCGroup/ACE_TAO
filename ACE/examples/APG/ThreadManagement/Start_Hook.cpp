@@ -8,6 +8,9 @@
 class HA_ThreadHook : public ACE_Thread_Hook
 {
 public:
+  HA_ThreadHook () = default;
+  HA_ThreadHook (HA_ThreadHook const &) = delete;
+  HA_ThreadHook (HA_ThreadHook &&) = delete;
   HA_ThreadHook &operator= (HA_ThreadHook const &) = delete;
   HA_ThreadHook &operator= (HA_ThreadHook &&) = delete;
 
@@ -36,6 +39,9 @@ HA_ThreadHook::add_sec_context_thr (ACE_TSS<SecurityContext> const &secCtx)
 class HA_CommandHandler : public ACE_Task_Base
 {
 public:
+  HA_CommandHandler () = default;
+  HA_CommandHandler (HA_CommandHandler const &) = delete;
+  HA_CommandHandler (HA_CommandHandler &&) = delete;
   HA_CommandHandler &operator= (HA_CommandHandler const &) = delete;
   HA_CommandHandler &operator= (HA_CommandHandler &&) = delete;
 

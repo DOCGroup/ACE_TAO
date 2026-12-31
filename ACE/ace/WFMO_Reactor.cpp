@@ -313,7 +313,7 @@ ACE_WFMO_Reactor_Handler_Repository::remove_handler_i (size_t slot,
       // events that the <event_handler> is interested in. I don't
       // think we can do anything about errors here, so I will not
       // check this.
-      ::WSAEventSelect ((SOCKET) this->current_info_[slot].io_handle_,
+      ::WSAEventSelect (reinterpret_cast<SOCKET> (this->current_info_[slot].io_handle_),
                         this->current_handles_[slot],
                         this->current_info_[slot].network_events_);
     }
@@ -385,7 +385,7 @@ ACE_WFMO_Reactor_Handler_Repository::remove_suspended_handler_i (size_t slot,
       // events that the <event_handler> is interested in. I don't
       // think we can do anything about errors here, so I will not
       // check this.
-      ::WSAEventSelect ((SOCKET) this->current_suspended_info_[slot].io_handle_,
+      ::WSAEventSelect (reinterpret_cast<SOCKET> (this->current_suspended_info_[slot].io_handle_),
                         this->current_suspended_info_[slot].event_handle_,
                         this->current_suspended_info_[slot].network_events_);
     }
@@ -456,7 +456,7 @@ ACE_WFMO_Reactor_Handler_Repository::remove_to_be_added_handler_i (size_t slot,
       // events that the <event_handler> is interested in. I don't
       // think we can do anything about errors here, so I will not
       // check this.
-      ::WSAEventSelect ((SOCKET) this->to_be_added_info_[slot].io_handle_,
+      ::WSAEventSelect (reinterpret_cast<SOCKET> (this->to_be_added_info_[slot].io_handle_),
                         this->to_be_added_info_[slot].event_handle_,
                         this->to_be_added_info_[slot].network_events_);
     }
@@ -641,7 +641,7 @@ void
 ACE_WFMO_Reactor_Handler_Repository::unbind_all ()
 {
   {
-    ACE_GUARD (ACE_Process_Mutex, ace_mon, this->wfmo_reactor_.lock_);
+    ACE_GUARD_CONST (ACE_Process_Mutex, ace_mon, this->wfmo_reactor_.lock_);
 
     bool dummy;
     size_t i;
@@ -1143,11 +1143,7 @@ ACE_WFMO_Reactor::work_pending (ACE_Time_Value const &)
 ACE_WFMO_Reactor::ACE_WFMO_Reactor (ACE_Sig_Handler *sh,
                                     ACE_Timer_Queue *tq,
                                     ACE_Reactor_Notify *notify)
-  : delete_signal_handler_ (false),
-    delete_timer_queue_ (false),
-    delete_handler_rep_ (false),
-    delete_notify_handler_ (false),
-    lock_adapter_ (lock_),
+  : lock_adapter_ (lock_),
     handler_rep_ (*this),
     // this event is initially signaled
     ok_to_wait_ (1),
@@ -1174,11 +1170,7 @@ ACE_WFMO_Reactor::ACE_WFMO_Reactor (size_t size,
                                     ACE_Sig_Handler *sh,
                                     ACE_Timer_Queue *tq,
                                     ACE_Reactor_Notify *notify)
-  : delete_signal_handler_ (false),
-    delete_timer_queue_ (false),
-    delete_handler_rep_ (false),
-    delete_notify_handler_ (false),
-    lock_adapter_ (lock_),
+  : lock_adapter_ (lock_),
     handler_rep_ (*this),
     // this event is initially signaled
     ok_to_wait_ (1),
@@ -1220,7 +1212,7 @@ ACE_WFMO_Reactor::open (size_t size,
                         ACE_Reactor_Notify *notify)
 {
   // This GUARD is necessary since we are updating shared state.
-  ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Process_Mutex, ace_mon, this->lock_, -1);
 
   // If we are already open, return -1
   if (this->open_for_business_)
@@ -1401,7 +1393,7 @@ int
 ACE_WFMO_Reactor::close ()
 {
   // This GUARD is necessary since we are updating shared state.
-  ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Process_Mutex, ace_mon, this->lock_, -1);
 
   // If we are already closed, return error
   if (!this->open_for_business_)
@@ -1511,9 +1503,7 @@ ACE_WFMO_Reactor::register_handler_i (ACE_HANDLE event_handle,
       delete_event = true;
     }
 
-  int result = ::WSAEventSelect ((SOCKET) io_handle,
-                                 event_handle,
-                                 new_network_events);
+  int result = ::WSAEventSelect (reinterpret_cast<SOCKET> (io_handle), event_handle, new_network_events);
   // If we had found the <Event_Handler> there is nothing more to do
   if (found)
     {
@@ -1534,7 +1524,7 @@ ACE_WFMO_Reactor::register_handler_i (ACE_HANDLE event_handle,
           // Clear out the handle in the ACE_Auto_Event so that when
           // it is destroyed, the handle isn't closed out from under
           // the reactor. After setting it, running down the event
-          // (via auto_ptr<> event, above) at function return will
+          // (via the unique_ptr<ACE_Auto_Event> above) at function return will
           // cause an error because it'll try to close an invalid handle.
           // To avoid that smashing the errno value, save the errno
           // here, explicitly remove the event so the dtor won't do it
@@ -1580,9 +1570,7 @@ ACE_WFMO_Reactor::mask_ops_i (ACE_HANDLE io_handle,
                                                           operation);
   if (found)
     {
-      int result = ::WSAEventSelect ((SOCKET) io_handle,
-                                     event_handle,
-                                     new_network_events);
+      int result = ::WSAEventSelect (reinterpret_cast<SOCKET> (io_handle), event_handle, new_network_events);
       if (result == 0)
         {
           return old_masks;
@@ -1752,13 +1740,14 @@ ACE_WFMO_Reactor_Handler_Repository::handler (ACE_HANDLE handle,
 
   // Otherwise, make sure that the masks that the user is looking for
   // are on.
-  if (found &&
-      ACE_BIT_ENABLED (user_masks, ACE_Event_Handler::READ_MASK))
-    if (!ACE_BIT_ENABLED (existing_masks, FD_READ) &&
-        !ACE_BIT_ENABLED (existing_masks, FD_CLOSE))
-      {
-        found = false;
-      }
+  if (ACE_BIT_ENABLED (user_masks, ACE_Event_Handler::READ_MASK))
+    {
+      if (!ACE_BIT_ENABLED (existing_masks, FD_READ) &&
+          !ACE_BIT_ENABLED (existing_masks, FD_CLOSE))
+        {
+          found = false;
+        }
+    }
 
   if (found &&
       ACE_BIT_ENABLED (user_masks, ACE_Event_Handler::WRITE_MASK))
@@ -2194,9 +2183,8 @@ ACE_WFMO_Reactor::complex_dispatch_handler (DWORD slot,
 
   WSANETWORKEVENTS events;
   ACE_Reactor_Mask problems = ACE_Event_Handler::NULL_MASK;
-  if (::WSAEnumNetworkEvents ((SOCKET) current_info.io_handle_,
-                              event_handle,
-                              &events) == SOCKET_ERROR)
+  if (::WSAEnumNetworkEvents (reinterpret_cast<SOCKET> (current_info.io_handle_), event_handle, &events)
+      == SOCKET_ERROR)
     problems = ACE_Event_Handler::ALL_EVENTS_MASK;
   else
     {
@@ -2529,8 +2517,7 @@ ACE_WFMO_Reactor_Notify::close ()
 }
 
 ACE_WFMO_Reactor_Notify::ACE_WFMO_Reactor_Notify (size_t max_notifies)
-  : timer_queue_ (0),
-    message_queue_ (max_notifies * sizeof (ACE_Notification_Buffer),
+  : message_queue_ (max_notifies * sizeof (ACE_Notification_Buffer),
                     max_notifies * sizeof (ACE_Notification_Buffer)),
     max_notify_iterations_ (-1)
 {
@@ -2752,7 +2739,7 @@ ACE_WFMO_Reactor_Notify::purge_pending_notifications (ACE_Event_Handler *eh,
   // protecting the queue is really a CriticalSection, which is
   // recursive. This is how we can get away with locking it down here
   // and still calling member functions on the queue object.
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, monitor, this->message_queue_.lock(), -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, monitor, this->message_queue_.lock(), -1);
 
   // first, copy all to our own local queue. Since we've locked everyone out
   // of here, there's no need to use any synchronization on this queue.
@@ -2856,7 +2843,7 @@ void
 ACE_WFMO_Reactor::max_notify_iterations (int iterations)
 {
   ACE_TRACE ("ACE_WFMO_Reactor::max_notify_iterations");
-  ACE_GUARD (ACE_Process_Mutex, monitor, this->lock_);
+  ACE_GUARD_CONST (ACE_Process_Mutex, monitor, this->lock_);
 
   // Must always be > 0 or < 0 to optimize the loop exit condition.
   this->notify_handler_->max_notify_iterations (iterations);
@@ -2866,7 +2853,7 @@ int
 ACE_WFMO_Reactor::max_notify_iterations ()
 {
   ACE_TRACE ("ACE_WFMO_Reactor::max_notify_iterations");
-  ACE_GUARD_RETURN (ACE_Process_Mutex, monitor, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Process_Mutex, monitor, this->lock_, -1);
 
   return this->notify_handler_->max_notify_iterations ();
 }

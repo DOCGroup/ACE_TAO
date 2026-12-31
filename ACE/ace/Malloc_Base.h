@@ -160,6 +160,29 @@ private:
 
 /// Deallocates array storage allocated through ACE's allocation macros.
 template <typename T>
+struct ACE_Array_Deleter
+{
+  void operator() (T *ptr) const
+  {
+    if (ptr != nullptr)
+      {
+#if defined (ACE_HAS_ALLOC_HOOKS)
+        ACE_Allocator::instance ()->free (ptr);
+#else
+        delete [] ptr;
+#endif /* ACE_HAS_ALLOC_HOOKS */
+      }
+  }
+};
+
+/**
+ * @class ACE_Allocator_Std_Adapter
+ *
+ * @brief Model of std::allocator that forwards requests to
+#  ACE_Allocator::instance.  To be used with STL containers.
+ */
+
+template <typename T>
 class ACE_Export ACE_Allocator_Std_Adapter
 {
 public:
@@ -168,7 +191,7 @@ public:
   using const_pointer = T const *;
   using reference = T &;
   using const_reference = T const &;
-  using size_type = std::size_t;
+  using size_type = size_t;
   using difference_type = std::ptrdiff_t;
   template <typename U> struct rebind { using other = ACE_Allocator_Std_Adapter<U>; };
 
@@ -177,7 +200,7 @@ public:
   template <typename U>
   ACE_Allocator_Std_Adapter(ACE_Allocator_Std_Adapter<U> const &) {}
 
-  static T* allocate(std::size_t n)
+  static T* allocate(size_t n)
   {
     void* raw_mem = ACE_Allocator::instance()->malloc(n * sizeof(T));
 #if !defined (ACE_INTEGRITY) || _HAS_EXCEPTIONS
@@ -189,7 +212,7 @@ public:
     return static_cast<T*>(raw_mem);
   }
 
-  static void deallocate(T* ptr, std::size_t)
+  static void deallocate(T* ptr, size_t)
   {
     ACE_Allocator::instance()->free(ptr);
   }

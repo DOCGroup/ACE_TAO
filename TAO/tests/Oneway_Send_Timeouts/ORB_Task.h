@@ -14,7 +14,7 @@ public:
   explicit ORB_Task (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
-    if (CORBA::is_nil (orb_.in ()) == 1)
+    if (CORBA::is_nil (orb_.in ()))
     {
       ACE_ERROR ((LM_ERROR, "ORB_Task> Ctr> Orb is NULL\n"));
     }
@@ -26,7 +26,7 @@ public:
 
   int svc () override
   {
-    if (CORBA::is_nil (orb_.in ()) == 0)
+    if (!CORBA::is_nil (orb_.in ()))
     {
       orb_->run ();
     }

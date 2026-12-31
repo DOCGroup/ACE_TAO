@@ -16,7 +16,7 @@
 #include "tao/PortableInterceptorC.h"
 #include "tao/LocalObject.h"
 
-#include "ace/Atomic_Op.h"
+#include <atomic>
 
 #if defined(_MSC_VER)
 #pragma warning(push)
@@ -41,9 +41,11 @@ class ServerRequestInterceptor
     public virtual ::CORBA::LocalObject
 {
 public:
+  ServerRequestInterceptor () = default;
+  ServerRequestInterceptor (ServerRequestInterceptor const &) = delete;
+  ServerRequestInterceptor (ServerRequestInterceptor &&) = delete;
   ServerRequestInterceptor &operator= (ServerRequestInterceptor const &) = delete;
   ServerRequestInterceptor &operator= (ServerRequestInterceptor &&) = delete;
-  ServerRequestInterceptor ();
 
   /**
    * @name Methods Required by the ServerRequestInterceptor
@@ -84,7 +86,7 @@ protected:
 
 private:
   /// The number of requests that have arrived on the server.
-  ACE_Atomic_Op<TAO_SYNCH_MUTEX, long> request_count_;
+  std::atomic<CORBA::Long> request_count_ {CORBA::Long {}};
 };
 
 #if defined(_MSC_VER)

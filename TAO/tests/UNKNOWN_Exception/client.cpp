@@ -1,8 +1,9 @@
 #include "ace/Get_Opt.h"
 #include "testC.h"
+#include <string>
 
-static ACE_TCHAR const *ior = ACE_TEXT("file://ior");
-static int shutdown_server = 1;
+static std::basic_string<ACE_TCHAR> ior = ACE_TEXT ("file://ior");
+static bool shutdown_server {true};
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
@@ -18,7 +19,7 @@ parse_args (int argc, ACE_TCHAR **argv)
         break;
 
       case 'x':
-        shutdown_server = ACE_OS::atoi (get_opts.opt_arg ());
+        shutdown_server = ACE_OS::atoi (get_opts.opt_arg ()) != 0;
         break;
 
       case '?':
@@ -29,7 +30,7 @@ parse_args (int argc, ACE_TCHAR **argv)
                            "\t-x <shutdown server> [defaults to %d]\n"
                            "\n",
                            argv [0],
-                           ior,
+                           ior.c_str (),
                            shutdown_server),
                           -1);
       }
@@ -51,7 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return result;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior.c_str ());
 
       test_factory_var const test_factory = test_factory::_narrow (object.in ());
 
@@ -74,14 +75,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "\tThis is expected behavior\n\n"));
         }
 
-      if  (unknown_exception_raised != 1)
+      if (!unknown_exception_raised)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                             "Failure: unknown excep not raised\n"),
                             -1);
         }
-
-      unknown_exception_raised = 0;
 
       test->unknown_exception_during_deactivation ();
 

@@ -15,7 +15,7 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include <memory>
 
 #if defined (ACE_HAS_MONOTONIC_TIME_POLICY) && defined (ACE_HAS_MONOTONIC_CONDITIONS)
@@ -45,8 +45,8 @@ static ACE_Time_Value *initial_timeout;
 
 // Number of wakeups.
 #    if defined (ACE_HAS_BUILTIN_ATOMIC_OP)
-static ACE_Atomic_Op<ACE_Thread_Mutex, long>   n_awoken;
-static ACE_Atomic_Op<ACE_Thread_Mutex, long>   n_awoken2;
+static std::atomic<long>   n_awoken;
+static std::atomic<long>   n_awoken2;
 #    else
 static long                                    n_awoken;
 static long                                    n_awoken2;
@@ -69,17 +69,19 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
       {
-      case 'w':
-        n_workers = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 's':
-        use_monotonic = false;
-        break;
-      default:
-        print_usage_and_die ();
-        break;
+        switch (c)
+          {
+          case 'w':
+            n_workers = ACE_OS::atoi (get_opt.opt_arg ());
+            break;
+          case 's':
+            use_monotonic = false;
+            break;
+          default:
+            print_usage_and_die ();
+            break;
+          }
       }
 }
 
@@ -118,16 +120,18 @@ worker (void *)
       if (ACE_OS::last_error () == ETIME)
         {
           ACE_Time_Value tm_now = initial_timeout->now ();
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT (" (%P|%t) Timed out waiting for start pulse at %#T\n"),
-                             std::addressof (tm_now)),
-                            0);
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT (" (%P|%t) Timed out waiting for start pulse at %#T\n"),
+                      std::addressof (tm_now)));
+          return ACE_THR_FUNC_RETURN_NULL;
         }
       else
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT (" (%P|%t) %p\n"),
-                           ACE_TEXT ("Failed waiting for pulse ()")),
-                          0);
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT (" (%P|%t) %p\n"),
+                      ACE_TEXT ("Failed waiting for pulse ()")));
+          return ACE_THR_FUNC_RETURN_NULL;
+        }
     }
 
   ACE_Time_Value tm_now = initial_timeout->now ();

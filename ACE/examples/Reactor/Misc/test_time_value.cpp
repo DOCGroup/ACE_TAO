@@ -4,8 +4,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Time_Value.h"
 
-
-inline int my_abs (int d) { return d > 0 ? d : -d; }
+constexpr int my_abs (int d) { return d > 0 ? d : -d; }
 
 ostream &
 operator<< (ostream &stream, ACE_Time_Value const &tv)

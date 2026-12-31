@@ -23,7 +23,7 @@ public:
   /// @}
 
 private:
-  PortableServer::POA_var poa_ {};
+  PortableServer::POA_var const poa_;
 };
 
 #include /**/ "ace/post.h"

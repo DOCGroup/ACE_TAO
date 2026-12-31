@@ -10,9 +10,10 @@ Server_ORBInitializer::pre_init (
   POA_TestModule::test *test {};
   ACE_NEW (test,
            test_i);
+  // Transfer ownership of the servant to the CORBA var.
   PortableServer::ServantBase_var safe (test);
 
-  CORBA::Object_var const object = test->_this ();
+  CORBA::Object_var const object (test->_this ());
 
   orbinitinfo->register_initial_reference ("MyService",
                                            object.in ());

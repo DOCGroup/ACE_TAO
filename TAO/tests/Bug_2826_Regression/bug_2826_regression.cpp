@@ -1,4 +1,4 @@
-#include "tao/ORB_Core.h"
+#include "tao/ORB.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "fooS.h"
 #include <memory>
@@ -8,7 +8,10 @@ namespace
 class Foo_i : public virtual POA_foo
 {
 public:
+  Foo_i () = default;
+  Foo_i (Foo_i const &) = delete;
   Foo_i &operator= (Foo_i const &) = delete;
+  Foo_i (Foo_i &&) = delete;
   Foo_i &operator= (Foo_i &&) = delete;
 
   void check () override
@@ -62,10 +65,9 @@ vc_check (foo_ptr ff, bool const active = true)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::ORB_var orb;
   try
     {
-      orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var const root_poa_o = orb->resolve_initial_references ("RootPOA");
 
@@ -98,6 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           policies[i]->destroy ();
         }
 
+      // The POA borrows this stack servant until it is explicitly deactivated.
       Foo_i servant;
       PortableServer::ObjectId_var const oid = fooPoa->activate_object (std::addressof (servant));
 
@@ -120,6 +123,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           orb->destroy ();
           return 2;
         }
+
+      orb->destroy ();
     }
   catch (...)
     {

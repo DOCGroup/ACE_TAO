@@ -9,6 +9,7 @@
 #include "PM_Server.h"
 #include "CM_Server.h"
 #include "Select_Manager.h"
+#include <memory>
 
 class SM_Server : public Select_Manager, public CM_Server
 {
@@ -23,7 +24,7 @@ public:
   int demux (char *packet, int &packet_length) override;
 
 private:
-  PM_Server *pm_server;
+  std::unique_ptr<PM_Server> pm_server_;
 };
 
 #endif /* _SM_SERVER_H */

@@ -4,24 +4,16 @@
 Sender_i::Sender_i (CORBA::ULong no_clients,
                     ACE_Manual_Event &event)
   : event_ (event)
-  , receivers_ (0)
+  , receivers_ (no_clients)
   , no_clients_ (no_clients)
   , last_index_ (0)
   , payload_ (32768)
 {
-  ACE_NEW (this->receivers_,
-           Receiver_var [no_clients]);
-
   // Okay to have a magic number...
   this->payload_.length (32768);
 
   for (CORBA::ULong j = 0; j != this->payload_.length (); ++j)
     this->payload_[j] = (j % 256);
-}
-
-Sender_i::~Sender_i ()
-{
-  delete []this->receivers_;
 }
 
 CORBA::Long

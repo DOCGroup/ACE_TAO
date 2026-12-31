@@ -22,7 +22,7 @@ public:
   void
   insert (RecordIdType const &ri, RecordValueType const &rv)
   {
-    if (!map_.insert (std::make_pair (ri, rv)).second)
+    if (!map_.emplace (ri, rv).second)
     {
       throw Duplicate ();
     }
@@ -31,7 +31,7 @@ public:
   bool
   contains (RecordIdType const &ri) const
   {
-    return map_.count (ri) != 0;
+    return map_.find (ri) != map_.end ();
   }
 
   RecordValueType const &

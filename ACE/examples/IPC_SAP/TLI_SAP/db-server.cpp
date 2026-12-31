@@ -1,10 +1,9 @@
 // Simple multi-threaded database server example.
 
 #include "ace/OS_NS_stdio.h"
-#include <cstdint>
 #include "ace/TLI_Acceptor.h"
 #include "ace/Thread_Manager.h"
-
+#include <cstdint>
 
 #if defined (ACE_HAS_THREADS) && defined (ACE_HAS_TLI)
 
@@ -111,13 +110,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (;;)
     {
       if (server.accept (new_stream) == -1)
-        ACE_OS::t_error ("server.accept error");
+        {
+          ACE_OS::t_error ("server.accept error");
+          continue;
+        }
 
       if (thr_mgr.spawn (lookup_name,
                          reinterpret_cast<void *> (static_cast<std::intptr_t> (new_stream.get_handle ())),
                          THR_DETACHED) == -1)
-        ACE_DEBUG ((LM_ERROR,
-                    "server: can't create worker thread %d\n"));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      "server: can't create worker thread\n"));
+        }
     }
 
   ACE_NOTREACHED (return 0);

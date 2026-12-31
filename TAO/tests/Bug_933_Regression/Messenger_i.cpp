@@ -6,11 +6,6 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr const orb)
 {
 }
 
-Messenger_i::~Messenger_i ()
-{
-}
-
-
 void
 Messenger_i::send_message (CORBA::OctetSeq const &user_name)
 {

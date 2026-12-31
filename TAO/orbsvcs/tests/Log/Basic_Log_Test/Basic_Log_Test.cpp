@@ -4,17 +4,10 @@
 
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
-#include "ace/SString.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 
-char const* BasicLog_Test::basic_log_factory_name_= "BasicLogFactory";
-char const* BasicLog_Test::naming_service_name_ = "NameService";
-
-BasicLog_Test::BasicLog_Test()
-  : argc_ (0), argv_(0), logServiceIor_ (0)
-{
-}
+#include <string>
 
 BasicLog_Test::~BasicLog_Test ()
 {
@@ -195,7 +188,7 @@ BasicLog_Test::test_LogAction ()
     {
       ACE_DEBUG ((LM_DEBUG,"Correctly caught exception LogFull\n"));
 
-      CORBA::ULongLong nrecords = basicLog_->get_n_records ();
+      CORBA::ULongLong const nrecords = basicLog_->get_n_records ();
 
       ACE_DEBUG ((LM_ERROR,
                   "The number of records written was %d\n",
@@ -269,23 +262,20 @@ int BasicLog_Test::write_records (CORBA::ULongLong numberOfRecords)
   ACE_DEBUG ((LM_INFO,"B_test: Write_records: Max size in bytes %Q.\n", numOfRecs));
 
   int i {};
-  CORBA::ULongLong l = 0;
 
   if (numOfRecs == 0)
   {
+    CORBA::ULongLong l {};
     for (;;)
     {
         DsLogAdmin::Anys record;
         record.length(1);
-        ACE_CString str ("For the test of log "
-                         "full action, writing test record, ");
-        char number[32];
-        ACE_OS::sprintf (number, "%d.", i);
-        str += number;
+        std::string const str = "For the test of log "
+                                "full action, writing test record, " + std::to_string (i) + ".";
         l += str.length ();
         // record owns internal os string
         ++i;
-        CORBA::String_var t(str.c_str ());
+        CORBA::String_var t (CORBA::string_dup (str.c_str ()));
         record[0] <<= t.in ();
         basicLog_->write_records(record);
         if (l == 0)
@@ -296,19 +286,16 @@ int BasicLog_Test::write_records (CORBA::ULongLong numberOfRecords)
   }
   else
   {
-    for(l = 0 ; l < numOfRecs ;)
+    for (CORBA::ULongLong l {}; l < numOfRecs;)
     {
         DsLogAdmin::Anys record;
         record.length(1);
-        ACE_CString str ("For the test of log "
-                         "full action, writing test record, ");
-        char number[32];
-        ACE_OS::sprintf (number, "%d.", i);
-        str += number;
+        std::string const str = "For the test of log "
+                                "full action, writing test record, " + std::to_string (i) + ".";
         l += str.length ();
         // record owns internal os string
         ++i;
-        CORBA::String_var t(str.c_str ());
+        CORBA::String_var t (CORBA::string_dup (str.c_str ()));
         record[0] <<= t.in ();
         basicLog_->write_records(record);
       }
@@ -318,7 +305,7 @@ int BasicLog_Test::write_records (CORBA::ULongLong numberOfRecords)
                basicLog_->get_current_size()));
 
 //dhanvey
-  CORBA::ULongLong nrecords = basicLog_->get_n_records ();
+  CORBA::ULongLong const nrecords = basicLog_->get_n_records ();
 
   ACE_DEBUG ((LM_ERROR,"The number of records in log is %d\n", ACE_U64_TO_U32(nrecords)));
 
@@ -386,7 +373,7 @@ BasicLog_Test::test_logSize ()
     {
       basicLog_->set_max_size (10000);
 
-      CORBA::ULongLong nrecords = basicLog_->get_n_records ();
+      CORBA::ULongLong const nrecords = basicLog_->get_n_records ();
       int const i = this->write_records (0);
 
       ACE_DEBUG ((LM_DEBUG,
@@ -409,7 +396,7 @@ int
 BasicLog_Test::test_logCompaction(CORBA::ULong lifeExpectancy)
 {
   CORBA::ULongLong const old_n_records = basicLog_->get_n_records ();
-  if (old_n_records <= 0)
+  if (old_n_records == 0)
     {
       try
         {
@@ -465,14 +452,8 @@ BasicLog_Test::test_logCompaction(CORBA::ULong lifeExpectancy)
 int
 BasicLog_Test::test_retrieval (CORBA::ULong /* numberOfRecordsToWrite */)
 {
-  int rc = 0;
-
-  if (!rc)
-    {
-      ACE_DEBUG ((LM_ERROR,"Test of retrieval: succeeded.\n"));
-    }
-
-  return rc;
+  ACE_DEBUG ((LM_ERROR,"Test of retrieval: succeeded.\n"));
+  return 0;
 }
 
 int
@@ -703,7 +684,7 @@ BasicLog_Test::test_capacity_alarm_threshold ()
 
   basicLog_->set_capacity_alarm_thresholds (list);
 
-  CORBA::ULongLong nrecords = basicLog_->get_n_records ();
+  CORBA::ULongLong const nrecords = basicLog_->get_n_records ();
 
   ACE_DEBUG ((LM_ERROR,
               "The number of records is %d\n",

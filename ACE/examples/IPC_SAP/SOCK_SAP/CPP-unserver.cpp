@@ -6,8 +6,8 @@
 #include "ace/Thread_Manager.h"
 #include "ace/OS_main.h"
 #include "ace/OS_NS_unistd.h"
-#include <memory>
 
+#include <memory>
 
 #if !defined (ACE_LACKS_UNIX_DOMAIN_SOCKETS)
 

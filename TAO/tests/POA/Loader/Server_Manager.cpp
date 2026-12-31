@@ -1,26 +1,26 @@
 #include "Server_Manager.h"
-#include <memory>
-#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
+#include <cstring>
+#include <memory>
+#include <string>
+
 Server_i::Server_i ()
-  : ior_output_file_ (0),
-    policies_ (4)
-{
-}
+  : policies_ (4)
+{}
 
 Server_i::~Server_i ()
 {
-  delete this->servant_activator_;
-  delete this->servant_locator_;
+  this->servant_activator_.reset ();
+  this->servant_locator_.reset ();
   this->orb_->destroy ();
 }
 
 // This method parses the input.
 
 int
-Server_i::parse_args (int argc, ACE_TCHAR **argv)
+Server_i::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("f:"));
   int c {};
@@ -55,26 +55,26 @@ Server_i::write_iors_to_file (char const *first_ior,
                               char const *second_ior)
 {
   if (ior_output_file_ == nullptr)
-    // No filename was specified; simply return
-    return 0;
+    {
+      // No filename was specified; simply return
+      return 0;
+    }
 
-  char ior_output_file_1[BUFSIZ];
-  char ior_output_file_2[BUFSIZ];
+  std::string const ior_output_file_1 = std::string (ACE_TEXT_ALWAYS_CHAR (ior_output_file_)) + "_1";
+  std::string const ior_output_file_2 = std::string (ACE_TEXT_ALWAYS_CHAR (ior_output_file_)) + "_2";
 
-  ACE_OS::sprintf (ior_output_file_1, "%s_1", ACE_TEXT_ALWAYS_CHAR(ior_output_file_));
-  ACE_OS::sprintf (ior_output_file_2, "%s_2", ACE_TEXT_ALWAYS_CHAR(ior_output_file_));
-
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_1 (
-    ACE_OS::fopen (ior_output_file_1, "w"), &ACE_OS::fclose);
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_2 (
-    ACE_OS::fopen (ior_output_file_2, "w"), &ACE_OS::fclose);
-  if (!output_file_1
-      || !output_file_2)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Cannot open output files for writing IORs: %C, %C\n",
-                       ior_output_file_1,
-                       ior_output_file_2),
-                      -1);
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file_1 (
+    ACE_OS::fopen (ior_output_file_1.c_str (), "w"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file_2 (
+    ACE_OS::fopen (ior_output_file_2.c_str (), "w"), ACE_OS::fclose);
+  if (!output_file_1 || !output_file_2)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Cannot open output files for writing IORs: %C, %C\n",
+                         ior_output_file_1.c_str (),
+                         ior_output_file_2.c_str ()),
+                        -1);
+    }
 
   int result = ACE_OS::fprintf (output_file_1.get (),
                                 "%s",
@@ -85,7 +85,7 @@ Server_i::write_iors_to_file (char const *first_ior,
       ACE_ERROR_RETURN ((LM_ERROR,
                          "ACE_OS::fprintf failed while writing %C to %C\n",
                          first_ior,
-                         ior_output_file_1),
+                         ior_output_file_1.c_str ()),
                         -1);
     }
 
@@ -98,7 +98,7 @@ Server_i::write_iors_to_file (char const *first_ior,
       ACE_ERROR_RETURN ((LM_ERROR,
                          "ACE_OS::fprintf failed while writing %C to %C\n",
                          second_ior,
-                         ior_output_file_2),
+                         ior_output_file_2.c_str ()),
                         -1);
     }
   return 0;
@@ -212,7 +212,7 @@ Server_i::create_poa (char const *name,
 // The Servant Activator object is created and initialised.
 
 int
-Server_i::create_activator (PortableServer::POA_var first_poa)
+Server_i::create_activator (PortableServer::POA_var const &first_poa)
 {
   try
     {
@@ -228,8 +228,8 @@ Server_i::create_activator (PortableServer::POA_var first_poa)
 
       // Set ServantActivator object as the servant_manager of
       // firstPOA.
-      this->servant_activator_ = temp_servant_activator;
-      first_poa->set_servant_manager (this->servant_activator_);
+      this->servant_activator_.reset (temp_servant_activator);
+      first_poa->set_servant_manager (this->servant_activator_.get ());
       // For the code above, we're using the CORBA 3.0 servant manager
       // semantics supported by TAO.  For CORBA 2.x ORBs you'd need to
       // use the following code in place of the previous lines:
@@ -259,7 +259,7 @@ Server_i::create_activator (PortableServer::POA_var first_poa)
 // The Servant Locator object is created and initialised.
 
 int
-Server_i::create_locator (PortableServer::POA_var second_poa)
+Server_i::create_locator (PortableServer::POA_var const &second_poa)
 {
   try
     {
@@ -274,8 +274,8 @@ Server_i::create_locator (PortableServer::POA_var second_poa)
                       0);
       // Set ServantLocator object as the servant Manager of
       // secondPOA.
-      this->servant_locator_ = temp_servant_locator;
-      second_poa->set_servant_manager (this->servant_locator_);
+      this->servant_locator_.reset (temp_servant_locator);
+      second_poa->set_servant_manager (this->servant_locator_.get ());
       // For the code above, we're using the CORBA 3.0 servant manager
       // semantics supported by TAO.  For CORBA 2.x ORBs you'd need to
       // use the following code in place of the previous lines:

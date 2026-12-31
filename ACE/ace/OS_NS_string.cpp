@@ -1,9 +1,9 @@
 #include "ace/ACE.h"
-#include <cstring>
 #include "ace/Global_Macros.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_stdlib.h"
+#include <cstring>
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
 # include "ace/OS_NS_string.inl"
@@ -60,7 +60,8 @@ ACE_OS::strecpy (char *s, char const *t)
   char const *sscan = t;
 
   while ((*dscan++ = *sscan++) != '\0')
-    continue;
+    {
+    }
 
   return dscan;
 }
@@ -73,7 +74,8 @@ ACE_OS::strecpy (wchar_t *s, wchar_t const *t)
   wchar_t const *sscan = t;
 
   while ((*dscan++ = *sscan++) != ACE_TEXT_WIDE ('\0'))
-    continue;
+    {
+    }
 
   return dscan;
 }
@@ -162,7 +164,7 @@ ACE_OS::strsignal (int signum)
 # endif /* (ACE_NEEDS_STRSIGNAL_RANGE_CHECK */
   ret_val = ::strsignal (signum);
 
-  if (ret_val <= reinterpret_cast<char *> (0))
+  if (ret_val == nullptr)
     {
       ACE_OS::snprintf (signal_text, 128, "Unknown signal: %d", signum);
       ret_val = signal_text;
@@ -197,7 +199,7 @@ ACE_OS::strerror_r (int errnum, char *buf, size_t buflen)
   return ::strerror_r (errnum, buf, buflen);
 # endif
 #else
-  return ACE_OS::strncpy (buf, strerror (errnum), buflen);
+  return ACE_OS::strsncpy (buf, strerror (errnum), buflen);
 #endif
 }
 
@@ -205,9 +207,11 @@ char const *
 ACE_OS::strnchr (char const *s, int c, size_t len)
 {
   for (size_t i {}; i < len; ++i)
-    if (s[i] == c)
       {
-        return s + i;
+        if (s[i] == c)
+          {
+            return s + i;
+          }
       }
 
   return nullptr;
@@ -271,7 +275,7 @@ ACE_OS::strnstr (ACE_WCHAR_T const *s1, ACE_WCHAR_T const *s2, size_t len2)
 
   for (size_t i {}; i <= len; ++i)
     {
-      if (ACE_OS::memcmp (s1 + i, s2, len2 * sizeof (ACE_WCHAR_T)) == 0)
+      if (std::memcmp (s1 + i, s2, len2 * sizeof (ACE_WCHAR_T)) == 0)
         {
           // Found a match!  Return the index.
           return s1 + i;
@@ -374,7 +378,7 @@ ACE_OS::strtok_r_emulation (ACE_WCHAR_T *s,
                             ACE_WCHAR_T const *tokens,
                             ACE_WCHAR_T **lasts)
 {
-  ACE_WCHAR_T* sbegin = s ? s : *lasts;
+  ACE_WCHAR_T* sbegin = s != nullptr ? s : *lasts;
   sbegin += ACE_OS::strspn(sbegin, tokens);
   if (*sbegin == 0)
     {

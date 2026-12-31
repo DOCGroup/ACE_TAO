@@ -3,6 +3,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 
+#include <cstdio>
 
 char const *TT_Info::INTERFACE_NAMES[] =
 {
@@ -124,7 +125,6 @@ char const *TT_Info::MODEL_NUMBERS[] =
   "9q834jidlj234ujof"
 };
 
-int const TT_Info::NUM_QUERIES = 9;
 char const *TT_Info::QUERIES[][4] =
 {
   {INTERFACE_NAMES[REMOTE_IO], "", "", "45"},
@@ -143,10 +143,10 @@ TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boole
 {
   TAO_Property_Evaluator prop_eval (prop_seq);
 
-  for (int length = prop_seq.length (), k = 0; k < length; k++)
+  CORBA::ULong const property_count = prop_seq.length ();
+  for (CORBA::ULong k {}; k < property_count; ++k)
     {
-      CORBA::ULong seq_length = 0, i= 0;
-      CORBA::Any const *value {};
+      CORBA::Any const* value {};
       CORBA::TypeCode_ptr tc {};
       ACE_DEBUG ((LM_DEBUG, "%-15s: ", prop_seq[k].name.in ()));
       try
@@ -174,28 +174,26 @@ TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boole
       {
         continue;
       }
-      int check = tc->equal (TAO_Trader_Test::_tc_StringSeq);
-
-      if (check)
+      if (tc->equal (TAO_Trader_Test::_tc_StringSeq))
         {
           TAO_Trader_Test::StringSeq const *str_seq {};
           (*value) >>= str_seq;
 
-          for (seq_length = str_seq->length (), i = 0; i < seq_length; i++)
+          CORBA::ULong const sequence_length = str_seq->length ();
+          for (CORBA::ULong i {}; i < sequence_length; ++i)
             ACE_DEBUG ((LM_DEBUG, "%C ", static_cast<char const *> ((*str_seq)[i])));
 
           ACE_DEBUG ((LM_DEBUG, "\n"));
         }
       else
         {
-          check = tc->equal (TAO_Trader_Test::_tc_ULongSeq);
-
-          if (check)
+          if (tc->equal (TAO_Trader_Test::_tc_ULongSeq))
             {
               TAO_Trader_Test::ULongSeq const *ulong_seq {};
               (*value) >>= ulong_seq;
 
-              for (seq_length = ulong_seq->length (), i = 0; i < seq_length; i++)
+              CORBA::ULong const sequence_length = ulong_seq->length ();
+              for (CORBA::ULong i {}; i < sequence_length; ++i)
                 ACE_DEBUG ((LM_DEBUG, "%u ", (*ulong_seq)[i]));
 
               ACE_DEBUG ((LM_DEBUG, "\n"));
@@ -261,9 +259,8 @@ TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boole
 }
 
 TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
-  : federated_ (0),
-    quiet_ (0),
-    ior_ (0)
+  : federated_ (false),
+    quiet_ (false)
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
@@ -288,30 +285,33 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
         {
           arg_shifter.consume_arg ();
           FILE* ior_file {};
+          bool close_ior_file {};
 
           if (arg_shifter.is_parameter_next ())
             {
               ACE_TCHAR const * const file_name = arg_shifter.get_current ();
-              ior_file = ACE_OS::fopen (file_name, "r");
+              ior_file = ACE_OS::fopen (file_name, ACE_TEXT ("r"));
+              close_ior_file = ior_file != nullptr;
 
               if (ior_file == nullptr)
                 {
                   ACE_ERROR ((LM_ERROR,
                               "Unable to open %s for reading: %p\n",
-                              file_name));
+                              file_name, ACE_TEXT ("fopen")));
                 }
 
               arg_shifter.consume_arg ();
             }
           else
             {
-              ior_file = ACE_OS::fdopen (ACE_STDIN, ACE_TEXT("r"));
+              ior_file = stdin;
             }
 
           if (ior_file != nullptr)
             {
-              ACE_Read_Buffer read_buffer (ior_file, 1);
-              this->ior_ = read_buffer.read ();
+              ACE_Read_Buffer read_buffer (ior_file, close_ior_file);
+              this->ior_ = ACE_Read_Buffer_Unique_Ptr (
+                read_buffer.read (), {read_buffer.alloc ()});
             }
           else
             {
@@ -327,12 +327,7 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
     }
 }
 
-TT_Parse_Args::~TT_Parse_Args ()
-{
-  // Reclaim the ior string's memory.
-  ACE_Allocator* alloc = ACE_Allocator::instance ();
-  alloc->free (this->ior_);
-}
+TT_Parse_Args::~TT_Parse_Args () = default;
 
 bool
 TT_Parse_Args::federated () const
@@ -349,5 +344,5 @@ TT_Parse_Args::quiet () const
 char*
 TT_Parse_Args::ior () const
 {
-  return this->ior_;
+  return this->ior_.get ();
 }

@@ -63,7 +63,7 @@ class TAO_EC_QOS_Info;
 class TAO_RTEvent_Serv_Export TAO_EC_Supplier_Filter
 {
 public:
-  virtual ~TAO_EC_Supplier_Filter ();
+  virtual ~TAO_EC_Supplier_Filter () = default;
 
   /**
    * Whenever a ProxyPushConsumer is initialized it calls this method

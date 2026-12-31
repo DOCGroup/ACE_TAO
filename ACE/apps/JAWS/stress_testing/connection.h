@@ -4,6 +4,9 @@
 #define _D_connection
 class connection {
 public:
+  connection () = default;
+  connection (connection const &) = delete;
+  connection (connection &&) = delete;
   connection &operator= (connection const &) = delete;
   connection &operator= (connection &&) = delete;
   int connect (char const *hostname_opt_port, int tcp_nodelay, int sockbufsiz);
@@ -16,6 +19,5 @@ public:
 
 private:
   ACE_SOCK_Stream stream_;
-  char sockbuf[66000];
 };
 #endif

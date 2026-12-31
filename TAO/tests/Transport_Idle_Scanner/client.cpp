@@ -1,15 +1,14 @@
 #include "ace/SOCK_Connector.h"
-#include <cstring>
 #include "ace/SOCK_Stream.h"
 #include "ace/CDR_Base.h"
 #include "ace/INET_Addr.h"
 #include "ace/OS_NS_unistd.h"
-#include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
+#include <cstring>
 #include <memory>
 
 // Probe without consuming anything. A timeout means the peer is still open.
-bool expect_open (ACE_SOCK_Stream &stream, bool open)
+static bool expect_open (ACE_SOCK_Stream &stream, bool open)
 {
   char byte {};
   ACE_Time_Value timeout (0, 100000);
@@ -18,14 +17,16 @@ bool expect_open (ACE_SOCK_Stream &stream, bool open)
     && (errno == ETIME || errno == ETIMEDOUT || errno == EWOULDBLOCK);
   if (actual != open)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) socket open=%d, expected=%d, recv=%d errno=%d\n"),
-                  actual, open, result, errno));
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) socket open=%d, expected=%d, recv=")
+                  ACE_TEXT ("%b errno=%m\n"),
+                  actual, open, result));
       return false;
     }
   return true;
 }
 
-bool expect_close_connection (ACE_SOCK_Stream &stream)
+static bool expect_close_connection (ACE_SOCK_Stream &stream)
 {
   unsigned char message[12];
   ACE_Time_Value timeout (5);
@@ -37,8 +38,9 @@ bool expect_close_connection (ACE_SOCK_Stream &stream)
       || std::memcmp (message, expected, sizeof expected) != 0)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) expected GIOP::CloseConnection, recv=%d errno=%d\n"),
-                  result, errno));
+                  ACE_TEXT ("(%P|%t) expected GIOP::CloseConnection, recv=")
+                  ACE_TEXT ("%b errno=%m\n"),
+                  result));
       return false;
     }
   return true;

@@ -11,8 +11,7 @@
 class Country_i : public virtual POA_Country
 {
 public:
-  Country_i (CORBA::ORB_ptr orb);
-  virtual ~Country_i ();
+  explicit Country_i (CORBA::ORB_ptr orb);
   Country_i (Country_i const &) = delete;
   Country_i (Country_i &&) = delete;
   Country_i &operator= (Country_i const &) = delete;

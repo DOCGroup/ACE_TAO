@@ -19,7 +19,7 @@
 class TAO_Notify_ORB_Run_Task : public ACE_Task_Base
 {
 public:
-  TAO_Notify_ORB_Run_Task (TAO_Notify_ORB_Objects& orb_objects);
+  explicit TAO_Notify_ORB_Run_Task (TAO_Notify_ORB_Objects& orb_objects);
   ~TAO_Notify_ORB_Run_Task () override = default;
   TAO_Notify_ORB_Run_Task (TAO_Notify_ORB_Run_Task const&) = delete;
   TAO_Notify_ORB_Run_Task& operator= (TAO_Notify_ORB_Run_Task const&) = delete;
@@ -31,7 +31,7 @@ public:
 
 private:
   /// ORB Objects.
-  TAO_Notify_ORB_Objects orb_objects_;
+  TAO_Notify_ORB_Objects& orb_objects_;
 };
 
 #include /**/ "ace/post.h"

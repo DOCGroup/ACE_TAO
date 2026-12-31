@@ -35,7 +35,7 @@ private:
   int num_exceptions_to_throw_;
   int num_exceptions_thrown_;
 
-  int const raise_exception_;
+  int raise_exception_;
 };
 
 #endif /* TAO_RETRY_ON_REPLY_FAILURE_I_H */

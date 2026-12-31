@@ -1,6 +1,6 @@
 #include "ace/Registry.h"
-#include <iterator>
 #include <memory>
+#include <iterator>
 
 #if defined (ACE_WIN32)
 
@@ -10,14 +10,17 @@
 // Funky macro to deal with strange error passing semantics
 // of Win32 Reg*() functions
 #define ACE_REGISTRY_CALL_RETURN(X) \
-  do { \
-    if (X != ERROR_SUCCESS) \
+  do \
     { \
-      errno = X; \
-      return -1; \
-    } \
+    if (X != ERROR_SUCCESS) \
+      { \
+        errno = X; \
+        return -1; \
+      } \
     else \
-      return 0; \
+      { \
+        return 0; \
+      } \
     } while (0)
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -38,12 +41,7 @@ ACE_Registry::Name_Component::operator!= (Name_Component const &rhs) const
   return !this->operator== (rhs);
 }
 
-// Simple binding constructor
-ACE_Registry::Binding::Binding ()
-  : name_ (),
-    type_ (INVALID)
-{
-}
+ACE_Registry::Binding::Binding () = default;
 
 // Binding constructor
 // (Name version)
@@ -155,39 +153,11 @@ ACE_Registry::Object::type () const
   return this->type_;
 }
 
-// Simple context constructor
-ACE_Registry::Naming_Context::Naming_Context ()
-  : key_ ((HKEY) 0),
-    parent_key_ ((HKEY) 0),
-    name_ ()
-{
-}
+ACE_Registry::Naming_Context::Naming_Context () = default;
 
-// Context constructor
 ACE_Registry::Naming_Context::Naming_Context (HKEY const &key)
-  : key_ (key),
-    parent_key_ ((HKEY) 0),
-    name_ ()
+  : key_ (key)
 {
-}
-
-ACE_Registry::Naming_Context::Naming_Context (Naming_Context const &rhs)
-  : key_ (rhs.key_),
-    parent_key_ (rhs.parent_key_),
-    name_ (rhs.name_)
-{
-  // This is incorrect.
-  // Rather than copying key, we should call ::DuplicateHandle()
-  // But since this is private (and not used), I don't care much
-}
-
-ACE_Registry::Naming_Context const &
-ACE_Registry::Naming_Context::operator= (Naming_Context const &rhs)
-{
-        ACE_UNUSED_ARG(rhs);
-
-        // Not implemented
-        return *this;
 }
 
 ACE_Registry::Naming_Context::~Naming_Context ()
@@ -397,7 +367,7 @@ ACE_Registry::Naming_Context::bind_new_context (ACE_TString const &name,
           // Close the key first
           ::RegCloseKey (naming_context.key_);
           // Reset key
-          naming_context.key_ = (HKEY) 0;
+          naming_context.key_ = nullptr;
         }
     }
 
@@ -569,15 +539,12 @@ ACE_Registry::Naming_Context::close ()
 
 // Convert a <name> to a <string>
 ACE_TString
-ACE_Registry::make_string (Name const &const_name)
+ACE_Registry::make_string (Name const &name)
 {
   ACE_TString string;
-  Name const &name = const_name;
 
   // Iterator through the components of name
-  for (Name::const_iterator iterator = name.begin ();
-       iterator != name.end ();
-       ++iterator)
+  for (Name::const_iterator iterator = name.begin (); iterator != name.end (); ++iterator)
     {
       if (iterator != name.begin ())
         {
@@ -743,11 +710,10 @@ ACE_Registry::Naming_Context::list (Binding_List &list)
   // Start iterations from the objects
   iterator.current_enumeration (iterator.object_iteration_);
 
-  long result = 0;
-  while (1)
+  while (true)
     {
       ACE_Registry::Binding binding;
-      result = iterator.next_one (binding);
+      long const result = iterator.next_one (binding);
       if (result == 0)
         {
           list.insert (binding);
@@ -765,7 +731,6 @@ ACE_Registry::Binding_Iterator::Binding_Iterator ()
   this->object_iteration_.iterator (this);
   this->context_iteration_.iterator (this);
   this->iteration_complete_.iterator (this);
-  this->reset ();
 }
 
 void
@@ -1028,10 +993,7 @@ ACE_Predefined_Naming_Contexts::connect (ACE_Registry::Naming_Context &naming_co
 
   if (predefined == HKEY_LOCAL_MACHINE || predefined == HKEY_USERS)
     {
-      result =
-        ACE_TEXT_RegConnectRegistry (const_cast<ACE_TCHAR *> (machine_name),
-                                     predefined,
-                                     &naming_context.key_);
+      result = ACE_TEXT_RegConnectRegistry (machine_name, predefined, &naming_context.key_);
     }
   if (predefined == HKEY_CURRENT_USER || predefined == HKEY_CLASSES_ROOT)
     {
@@ -1057,12 +1019,12 @@ bool
 ACE_Predefined_Naming_Contexts::is_local_host (ACE_TCHAR const *machine_name)
 {
   ACE_TCHAR local_host[MAXHOSTNAMELEN];
-  int result = ACE_OS::hostname (local_host, std::size (local_host));
-  if (result == 0)
-    result = !ACE_OS::strcmp (local_host, machine_name);
-  else
-    result = 0;
-  return result;
+  if (ACE_OS::hostname (local_host, std::size (local_host)) == 0)
+    {
+      return ACE_OS::strcmp (local_host, machine_name) == 0;
+    }
+
+  return false;
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

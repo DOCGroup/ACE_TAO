@@ -7,7 +7,6 @@
 #define TAO_DIOP_FACTORY_H
 
 #include /**/ "ace/pre.h"
-#include <string>
 
 #include "tao/orbconf.h"
 

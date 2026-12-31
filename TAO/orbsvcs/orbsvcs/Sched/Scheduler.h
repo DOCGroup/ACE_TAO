@@ -55,7 +55,7 @@ public:
   /// Objects are named by unique strings.
   using Object_Name = char const *;
 
-  static mode_t const CURRENT_MODE;
+  static constexpr mode_t CURRENT_MODE = 0xFFFFFFFF;
 
   enum status_t {
     // The following are used both by the runtime Scheduler and during
@@ -88,10 +88,10 @@ public:
     , UNABLE_TO_WRITE_SCHEDULE_FILE
   };
 
-  virtual ~ACE_Scheduler ();
+  virtual ~ACE_Scheduler () = default;
 
-  // = Utility function for outputting the textual representation of a
-  //   status_t value to a FILE.
+  /// Utility function for outputting the textual representation of a
+  /// status_t value to a FILE.
   static void output (FILE *, status_t);
 
   /// Initialize the scheduler.
@@ -236,10 +236,10 @@ public:
                                       Dispatching_Type & d_type);
 
 protected:
-  ACE_Scheduler ();
+  ACE_Scheduler () = default;
 
-  // = Set the minimum priority value.
-  void minimum_priority_queue (u_int const minimum_priority_queue_number)
+  /// Set the minimum priority value.
+  void minimum_priority_queue (u_int minimum_priority_queue_number)
     { minimum_priority_queue_ = minimum_priority_queue_number; }
 
   /// Set the number of modes.
@@ -280,7 +280,7 @@ private:
   u_int threads_ {};
 
   mode_t mode_ {};
-  status_t status_;
+  status_t status_ {NOT_SCHEDULED};
   u_int output_level_ {};
 };
 

@@ -13,8 +13,7 @@ TAO_PG_Group_Guard::TAO_PG_Group_Guard (
   : generic_factory_ (generic_factory),
     factory_set_ (factory_set),
     group_manager_ (group_manager),
-    oid_ (oid),
-    released_ (false)
+    oid_ (oid)
 {
 }
 

@@ -6,7 +6,6 @@
  */
 
 #include "tao/Storable_Base.h"
-#include <string>
 
 #if !defined (__ACE_INLINE__)
 #include "tao/Storable_Base.inl"
@@ -16,6 +15,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 bool TAO::Storable_Base::use_backup_default = false;
 bool TAO::Storable_Base::retry_on_ebadf_default = false;
+
+TAO::Storable_Base::~Storable_Base () = default;
 
 void
 TAO::Storable_Base::remove ()

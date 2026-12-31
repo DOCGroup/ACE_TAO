@@ -23,16 +23,14 @@
 class Supplier : public POA_CosEventComm::PushSupplier
 {
 public:
-  Supplier () = default;
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;
   Supplier &operator= (Supplier &&) = delete;
+  Supplier () = default;
 
+  /// Run the test.
   int run (int argc, ACE_TCHAR *argv[]);
-  // Run the test
-
-  // = The CosEventComm::PushSupplier methods
 
   /// The skeleton method.
   void disconnect_push_supplier () override;

@@ -14,6 +14,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include <memory>
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -114,8 +115,7 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
 ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Acceptor (ACE_Reactor *reactor,
                                                               int use_select)
-  :flags_ (0),
-   use_select_ (use_select),
+  : use_select_ (use_select),
    reuse_addr_ (1)
 {
   ACE_TRACE ("ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Acceptor");
@@ -193,7 +193,7 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
   // That makes the possible total length of the combined string (given the
   // size of the literal string constants) 3 + 12 + BUFSIZE + 19 + 1.
   //
-  size_t const additional = 35;
+  constexpr size_t additional = 35;
   ACE_TCHAR buf[BUFSIZ + additional];
   ACE_OS::snprintf (buf, sizeof buf,
                     ACE_TEXT ("%s\t %s %s"),
@@ -201,12 +201,15 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
                     addr_str,
                     ACE_TEXT ("# acceptor factory\n"));
 
-  if (*strp == nullptr && (*strp = ACE_OS::strdup (buf)) == nullptr)
+  if (*strp == nullptr)
     {
-      return -1;
+      *strp = ACE_OS::strdup (buf);
+      if (*strp == nullptr)
+        {
+          return -1;
+        }
     }
-  else
-    ACE_OS::strsncpy (*strp, buf, length);
+  ACE_OS::strsncpy (*strp, buf, length);
   return static_cast<int> (ACE_OS::strlen (buf));
 }
 
@@ -696,16 +699,6 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Strategy_Acceptor
    ACE_TCHAR const service_description[],
    int use_select,
    int reuse_addr)
-    : creation_strategy_ (0),
-      delete_creation_strategy_ (false),
-      accept_strategy_ (0),
-      delete_accept_strategy_ (false),
-      concurrency_strategy_ (0),
-      delete_concurrency_strategy_ (false),
-      scheduling_strategy_ (0),
-      delete_scheduling_strategy_ (false),
-      service_name_ (nullptr),
-      service_description_ (nullptr)
 {
   ACE_TRACE ("ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Strategy_Acceptor");
 
@@ -735,16 +728,6 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Strategy_Acceptor
    ACE_TCHAR const service_description[],
    int use_select,
    int reuse_addr)
-    : creation_strategy_ (0),
-      delete_creation_strategy_ (false),
-      accept_strategy_ (0),
-      delete_accept_strategy_ (false),
-      concurrency_strategy_ (0),
-      delete_concurrency_strategy_ (false),
-      scheduling_strategy_ (0),
-      delete_scheduling_strategy_ (false),
-      service_name_ (nullptr),
-      service_description_ (nullptr)
 {
   ACE_TRACE ("ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Strategy_Acceptor");
 
@@ -861,8 +844,7 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::activate_svc_handler
 {
   ACE_TRACE ("ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::activate_svc_handler");
   return this->concurrency_strategy_->activate_svc_handler
-    (svc_handler,
-     (void *) this);
+    (svc_handler, this);
 }
 
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
@@ -901,32 +883,32 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
       return -1;
     }
 
-  //
-  // gcc10 complains that it is possible that buf could be truncated by up to
-  // 6 bytes in this call to snprintf.  Technically, this is possible
-  // (however unlikely that may be).  Since service_addr_str is defined to be
-  // of size BUFSIZ, gcc assumes that the string could actually be BUFSIZ in
-  // length.  That makes the possible total length of the combined string
-  // (given the size of the literal string constants) 5 + BUFSIZE + 1.
-  //
-  size_t const additional = 6;
-  ACE_TCHAR buf[BUFSIZ + additional];
+  // Bound each field and allow space for all three, separators, and the
+  // terminating null character.
+  size_t const additional {8};
+  ACE_TCHAR buf[3 * BUFSIZ + additional];
   ACE_OS::snprintf (buf, std::size (buf),
-                    ACE_TEXT ("%s\t %s #%s\n"),
+                    ACE_TEXT ("%.*s\t %.*s #%.*s\n"),
+                    BUFSIZ,
                     this->service_name_ == nullptr
                     ? ACE_TEXT ("<unknown>")
                     : this->service_name_,
+                    BUFSIZ,
                     service_addr_str,
+                    BUFSIZ,
                     this->service_description_ == nullptr
                     ? ACE_TEXT ("<unknown>")
                     : this->service_description_);
 
-  if (*strp == nullptr && (*strp = ACE_OS::strdup (buf)) == nullptr)
+  if (*strp == nullptr)
     {
-      return -1;
+      *strp = ACE_OS::strdup (buf);
+      if (*strp == nullptr)
+        {
+          return -1;
+        }
     }
-  else
-    ACE_OS::strsncpy (*strp, buf, length);
+  ACE_OS::strsncpy (*strp, buf, length);
   return static_cast<int> (ACE_OS::strlen (buf));
 }
 
@@ -982,10 +964,6 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::open
 
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
 ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Oneshot_Acceptor ()
-  : svc_handler_ (0),
-    restart_ (false),
-    concurrency_strategy_ (0),
-    delete_concurrency_strategy_ (false)
 {
   ACE_TRACE ("ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Oneshot_Acceptor");
   this->reactor (nullptr);
@@ -996,10 +974,6 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Oneshot_Acceptor
   (typename PEER_ACCEPTOR::PEER_ADDR const &local_addr,
    ACE_Reactor *reactor,
    ACE_Concurrency_Strategy<SVC_HANDLER> *cs)
-    : svc_handler_ (0),
-      restart_ (false),
-      concurrency_strategy_ (0),
-      delete_concurrency_strategy_ (false)
 {
   ACE_TRACE ("ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Oneshot_Acceptor");
   if (this->open (local_addr, reactor, cs) == -1)
@@ -1135,8 +1109,7 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::activate_svc_handler
 {
   ACE_TRACE ("ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::activate_svc_handler");
   return this->concurrency_strategy_->activate_svc_handler
-    (svc_handler,
-     (void *) this);
+    (svc_handler, this);
 }
 
 // Factors out the code shared between the <accept> and <handle_input>
@@ -1316,12 +1289,15 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
                     addr_str,
                     ACE_TEXT ("#oneshot acceptor factory\n"));
 
-  if (*strp == nullptr && (*strp = ACE_OS::strdup (buf)) == nullptr)
+  if (*strp == nullptr)
     {
-      return -1;
+      *strp = ACE_OS::strdup (buf);
+      if (*strp == nullptr)
+        {
+          return -1;
+        }
     }
-  else
-    ACE_OS::strsncpy (*strp, buf, length);
+  ACE_OS::strsncpy (*strp, buf, length);
   return static_cast<int> (ACE_OS::strlen (buf));
 }
 

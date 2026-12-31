@@ -8,6 +8,7 @@
 #include "ace/OS_NS_time.h"
 #include "ace/os_include/os_netdb.h"
 #include <memory>
+#include <iterator>
 
 ACE_TS_Clerk_Handler::ACE_TS_Clerk_Handler (ACE_TS_Clerk_Processor *processor,
                                             ACE_INET_Addr &addr)
@@ -285,7 +286,6 @@ ACE_TS_Clerk_Handler::send_request (ACE_UINT32 sequence_num, ACE_Time_Info &time
 {
   ACE_TRACE ("ACE_TS_Clerk_Handler::send_request");
   void    *buffer;
-  ssize_t length;
 
   // Update current sequence number
   this->cur_sequence_num_ = sequence_num;
@@ -297,7 +297,8 @@ ACE_TS_Clerk_Handler::send_request (ACE_UINT32 sequence_num, ACE_Time_Info &time
   // Now prepare a new time update request
   ACE_Time_Request request (ACE_Time_Request::TIME_UPDATE, 0, nullptr);
 
-  if ((length = request.encode (buffer)) == -1)
+  ssize_t const length = request.encode (buffer);
+  if (length == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                          ACE_TEXT ("encode failed")), -1);
@@ -622,7 +623,7 @@ ACE_TS_Clerk_Processor::parse_args (int argc, ACE_TCHAR *argv[])
           break;
         case 'p':
           // Get the poolname
-          ACE_OS::strncpy (this->poolname_, get_opt.opt_arg (), std::size (this->poolname_));
+          ACE_OS::strsncpy (this->poolname_, get_opt.opt_arg (), std::size (this->poolname_));
           break;
         case 'b':
           // Blocking semantics

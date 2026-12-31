@@ -31,8 +31,6 @@ public:
   int run (int argc, ACE_TCHAR* argv[]);
 
   void disconnect_push_supplier () override;
-
-private:
 };
 
 #endif /* SUPPLIER_H */

@@ -14,8 +14,8 @@ public:
   using T_stub_ptr = typename T::_stub_ptr_type;
   using T_stub_var = typename T::_stub_var_type;
 
-  ServantList();
-  ~ServantList();
+  ServantList () = default;
+  ~ServantList () = default;
   ServantList (ServantList const &) = delete;
   ServantList (ServantList &&) = delete;
   ServantList & operator= (ServantList const &) = delete;

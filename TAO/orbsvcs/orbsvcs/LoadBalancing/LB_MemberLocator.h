@@ -35,7 +35,7 @@ class TAO_LB_MemberLocator
     public virtual ::CORBA::LocalObject
 {
 public:
-  TAO_LB_MemberLocator (TAO_LB_LoadManager * load_balancer);
+  explicit TAO_LB_MemberLocator (TAO_LB_LoadManager * load_balancer);
 
   /**
    * @name The PortableServer::ServantLocator methods.
@@ -68,7 +68,7 @@ public:
   /// @}
 
 private:
-  /// The load balancer/manager implementation.
+  /// Borrowed manager; its lifetime must exceed that of this POA-owned locator.
   TAO_LB_LoadManager * load_manager_;
 };
 

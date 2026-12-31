@@ -6,7 +6,6 @@
 
 #include "ace/Get_Opt.h"
 #include "testC.h"
-#include "ace/OS_NS_string.h"
 
 struct Client_Options
 {
@@ -56,12 +55,12 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
+      Client_Options options;
       int const parse_args_result = parse_args (argc, argv, options);
       if (parse_args_result != 0)
       {

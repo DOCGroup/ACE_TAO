@@ -1,7 +1,6 @@
 #include "Multicast_Manager.h"
 #include "ace/Mem_Map.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_arpa_inet.h"
 #include "ace/OS_NS_netdb.h"
 #include "ace/OS_Memory.h"
@@ -18,7 +17,7 @@ Host_Elem *Multicast_Manager::current_ptr {};
 char const *Multicast_Manager::host_names[] =
 {
   "tango.cs.wustl.edu",
-  nullptr // The NULL entry...
+  nullptr // The null entry...
 };
 
 void
@@ -96,7 +95,7 @@ Multicast_Manager::get_next_host_addr (in_addr &host_addr)
           continue;
         }
 
-      Multicast_Manager::received_host_count++;
+      ++Multicast_Manager::received_host_count;
       std::memcpy (std::addressof (host_addr), hp->h_addr, sizeof host_addr);
       std::memcpy (std::addressof (Multicast_Manager::current_ptr->host_addr), hp->h_addr, sizeof host_addr);
       return 1;
@@ -153,13 +152,15 @@ Multicast_Manager::checkoff_host (in_addr host_addr)
   for (Host_Elem *tmp = Multicast_Manager::drwho_list;
        tmp != nullptr;
        tmp = tmp->next)
-    if (ACE_OS::memcmp (std::addressof (tmp->host_addr.s_addr),
-                        std::addressof (host_addr.s_addr),
-                        sizeof host_addr.s_addr) == 0)
       {
-        tmp->checked_off = 1;
-        Multicast_Manager::received_host_count--;
-        return;
+        if (std::memcmp (std::addressof (tmp->host_addr.s_addr),
+                         std::addressof (host_addr.s_addr),
+                         sizeof host_addr.s_addr) == 0)
+          {
+            tmp->checked_off = true;
+            --Multicast_Manager::received_host_count;
+            return;
+          }
       }
 }
 
@@ -172,10 +173,12 @@ Multicast_Manager::get_next_non_responding_host (char const *&host_name)
            : Multicast_Manager::current_ptr->next;
        Multicast_Manager::current_ptr != nullptr;
        Multicast_Manager::current_ptr = Multicast_Manager::current_ptr->next)
-    if (Multicast_Manager::current_ptr->checked_off == 0)
       {
-        host_name = Multicast_Manager::current_ptr->host_name;
-        return 1;
+        if (!Multicast_Manager::current_ptr->checked_off)
+          {
+            host_name = Multicast_Manager::current_ptr->host_name;
+            return 1;
+          }
       }
 
   return 0;
@@ -184,7 +187,6 @@ Multicast_Manager::get_next_non_responding_host (char const *&host_name)
 Host_Elem::Host_Elem (char const *h_name,
                       Host_Elem *n)
   : host_name (h_name),
-    checked_off (0),
     next (n)
 {
 }

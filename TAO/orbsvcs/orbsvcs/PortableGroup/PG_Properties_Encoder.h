@@ -16,8 +16,8 @@
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/PortableGroup/portablegroup_export.h"
 
-#include "ace/Vector_T.h"
 #include "ace/SString.h"
+#include <vector>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -44,20 +44,19 @@ namespace TAO_PG
       NamedValue (ACE_CString const & name, PortableGroup::Value const & value);
       NamedValue (NamedValue const & rhs);
       NamedValue & operator = (NamedValue const & rhs);
-      /// Meaningless method to keep ACE_Vector happy
-      bool operator == (NamedValue const &rhs) const;
-      /// Meaningless method to keep ACE_Vector happy
-      bool operator != (NamedValue const &rhs) const;
     };
-    using NamedValueVec = ACE_Vector<NamedValue, 10>;
+    using NamedValueVec = std::vector<NamedValue>;
 
   public:
-    Properties_Encoder (Properties_Encoder const & rhs) = delete;
-    Properties_Encoder & operator = (Properties_Encoder const & rhs) = delete;
+    Properties_Encoder (Properties_Encoder const &) = delete;
+    Properties_Encoder &operator= (Properties_Encoder const &) = delete;
     /**
      * Construct an empty set of properties.
      */
-    Properties_Encoder ();
+    Properties_Encoder ()
+    {
+      values_.reserve (10);
+    }
     ~Properties_Encoder () = default;
     Properties_Encoder (Properties_Encoder &&) = delete;
     Properties_Encoder &operator= (Properties_Encoder &&) = delete;
@@ -73,7 +72,6 @@ namespace TAO_PG
      */
     void encode (PortableGroup::Properties * property_set) const;
 
-  private:
     NamedValueVec values_;
   };
 } //namespace TAO_PG

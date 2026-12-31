@@ -45,13 +45,6 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Wheel_T
   (FUNCTOR *upcall_functor, FreeList *freelist, TIME_POLICY const &time_policy)
   : Base_Timer_Queue (upcall_functor, freelist, time_policy)
-, spokes_(0)
-, spoke_count_(0) // calculated in open_i
-, spoke_bits_(0)
-, res_bits_ (0)
-, earliest_spoke_ (0)
-, iterator_(0)
-, timer_count_(0)
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::ACE_Timer_Wheel_T");
   this->open_i (0,
@@ -78,14 +71,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Wheel_T
    FUNCTOR *upcall_functor,
    FreeList *freelist,
    TIME_POLICY const &time_policy)
-: Base_Timer_Queue (upcall_functor, freelist, time_policy)
-, spokes_ (0)
-, spoke_count_ (0) // calculated in open_i
-, spoke_bits_ (0)
-, res_bits_ (0)
-, earliest_spoke_ (0)
-, iterator_ (0)
-, timer_count_ (0)
+  : Base_Timer_Queue (upcall_functor, freelist, time_policy)
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::ACE_Timer_Wheel_T");
   this->open_i (prealloc, spoke_count, resolution);
@@ -143,9 +129,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::open_i
 
   // Rather than waste bits in our timer id, we might as well round up
   // the spoke count to the next power of two - 1 . (i.e 1,3,7,15,...127,etc.)
-  int const MIN_SPOKE_BITS = 3;  // Allow between 8 and 4096 spokes
-  int const MAX_SPOKE_BITS = 12;
-  int const MAX_RES_BITS = 20;   // 20 is plenty, even on 64 bit platforms.
+  constexpr int MIN_SPOKE_BITS = 3;  // Allow between 8 and 4096 spokes
+  constexpr int MAX_SPOKE_BITS = 12;
+  constexpr int MAX_RES_BITS = 20;   // 20 is plenty, even on 64 bit platforms.
 
   this->spoke_bits_ = power2bits (spokes, MIN_SPOKE_BITS, MAX_SPOKE_BITS);
   this->res_bits_ = power2bits (res, 1, MAX_RES_BITS);
@@ -156,7 +142,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::open_i
 
   this->wheel_time_.msec (1 << (this->res_bits_));
 
-  ACE_NEW (this->spokes_, ACE_Timer_Node_T<TYPE>* [this->spoke_count_]);
+  ACE_Timer_Node_T<TYPE> **spoke_array {};
+  ACE_NEW (spoke_array, ACE_Timer_Node_T<TYPE> *[this->spoke_count_]);
+  this->spokes_.reset (spoke_array);
 
   // Create the root nodes. These will be treated specially
   for (u_int i {}; i < this->spoke_count_; ++i)
@@ -184,8 +172,6 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::~ACE_Timer_Wheel_T ()
     ACE_Timer_Node_T<TYPE> *root = this->spokes_[i];
     this->free_node (root);
   }
-
-  delete[] this->spokes_;
 }
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> int
@@ -361,7 +347,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::generate_timer_id (u_in
       // root node's timer_id - it stays at max until the spoke clears out and
       // starts over.
       long const id = (cnt << this->spoke_bits_) | spoke;
-      if (0 == this->find_spoke_node (spoke, id))
+      if (this->find_spoke_node (spoke, id) == nullptr)
         {
           return id;
         }
@@ -489,7 +475,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> int
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reset_interval (long timer_id, ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::reset_interval");
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
   ACE_Timer_Node_T<TYPE>* n = this->find_node (timer_id);
   if (n != nullptr)
     {
@@ -520,7 +506,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &typ
   int num_canceled {}; // Note : Technically this can overflow.
   int cookie {};
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 
   if (!this->is_empty ())
     {
@@ -604,7 +590,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (long timer_id,
                                                     int skip_close)
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::cancel");
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
   ACE_Timer_Node_T<TYPE>* n = this->find_node (timer_id);
   if (n != nullptr)
     {
@@ -674,7 +660,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::recalc_earliest
   // We will have to go around the wheel at most one time.
   for (u_int i {}; i < this->spoke_count_; ++i)
     {
-      ACE_Timer_Node_T<TYPE>* const root = this->spokes_[spoke];
+      ACE_Timer_Node_T<TYPE>* root = this->spokes_[spoke];
       ACE_Timer_Node_T<TYPE>* n = root->get_next ();
       if (n != root)
         {
@@ -828,7 +814,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::expire (ACE_Time_Value 
 
   int expcount {};
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 
   ACE_Timer_Node_T<TYPE>* n = this->remove_first_expired (cur_time);
 

@@ -1,9 +1,8 @@
 #include "ace/config-all.h"
-#include <cstring>
-#include <memory>
 #include "ace/Log_Msg.h"
 #include "ace/OS_Memory.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
+#include <memory>
 
 #include "Options.h"
 #include "Protocol_Manager.h"

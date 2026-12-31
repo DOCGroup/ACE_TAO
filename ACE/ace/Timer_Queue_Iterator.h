@@ -147,7 +147,7 @@ private:
   ACE_Timer_Node_T<TYPE> *next_ {};
 
   /// Id of this timer (used to cancel timers before they expire).
-  long timer_id_;
+  long timer_id_ {-1};
 };
 
 /**
@@ -165,6 +165,10 @@ class ACE_Timer_Queue_Iterator_T
 {
 public:
   ACE_Timer_Queue_Iterator_T () = default;
+  ACE_Timer_Queue_Iterator_T (ACE_Timer_Queue_Iterator_T const &) = default;
+  ACE_Timer_Queue_Iterator_T (ACE_Timer_Queue_Iterator_T &&) = default;
+  ACE_Timer_Queue_Iterator_T &operator= (ACE_Timer_Queue_Iterator_T const &) = default;
+  ACE_Timer_Queue_Iterator_T &operator= (ACE_Timer_Queue_Iterator_T &&) = default;
   virtual ~ACE_Timer_Queue_Iterator_T ();
 
   /// Positions the iterator at the earliest node in the Timer Queue

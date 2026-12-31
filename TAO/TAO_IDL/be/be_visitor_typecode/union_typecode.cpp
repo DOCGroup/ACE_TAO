@@ -68,7 +68,8 @@ TAO::be_visitor_union_typecode::visit_union (be_union * node)
                         -1);
     }
 
-  if (this->visit_cases (node) != 0)
+  ACE_CDR::Long default_index = -1;
+  if (this->visit_cases (node, default_index) != 0)
     {
       return -1;
     }
@@ -108,7 +109,7 @@ TAO::be_visitor_union_typecode::visit_union (be_union * node)
      << "_tao_cases_" << node->flat_name () << "," << be_nl
      << "sizeof (_tao_cases_" << node->flat_name () << ")/"
         "sizeof (_tao_cases_" << node->flat_name () << "[0])," << be_nl
-     << node->default_index () << ");" << be_uidt_nl
+     << default_index << ");" << be_uidt_nl
      << be_uidt_nl;
 
   if (this->gen_typecode_ptr (dynamic_cast<be_type*> (node)) != 0)
@@ -160,7 +161,7 @@ TAO::be_visitor_union_typecode::gen_case_typecodes (be_union * node)
 }
 
 int
-TAO::be_visitor_union_typecode::visit_cases (be_union * node)
+TAO::be_visitor_union_typecode::visit_cases (be_union * node, ACE_CDR::Long &default_index)
 {
   // Generate array containing union case/branch characterstics.
 
@@ -186,48 +187,24 @@ TAO::be_visitor_union_typecode::visit_cases (be_union * node)
         dynamic_cast<be_union_branch*> (member_ptr);
 
       ACE_ASSERT (branch != nullptr);
-      size_t numberOfLabels = branch->label_list_length ();
-
-      // Check for a default branch for the current union field.
-      size_t labelNumber;
-      for (labelNumber= 0u; labelNumber < numberOfLabels; ++labelNumber)
-        if (branch->label (labelNumber)->label_kind ()
-            == AST_UnionLabel::UL_default)
-          {
-            // Generate the default branch ONLY for the current union field.
-            os << "static TAO::TypeCode::Case_T<"
-               << discriminant_type->full_name () << ", "
-               << "char const *, ::CORBA::TypeCode_ptr const *> const "
-               << fields_name << "__" << countLabels++ << " (";
-
-            branch->gen_default_label_value (&os, node);
-
-            os << ", \"" << branch->original_local_name () << "\", "
-               << "std::addressof (" << type->tc_name () << ")"
-               << ");" << be_nl;
-
-            // Since we have just generated the default case, there is no
-            // point in generating the other alternative cases as they
-            // are all covered by this default anyway and any other
-            // cases covered by the default will take up extra static
-            // memory space for no reason.
-            numberOfLabels = 0u;
-            break;
-          }
-
-      // Now we have handled the default case for this type (if any),
-      // generate all the other alternate case labels for the type.
-      for (labelNumber= 0u; labelNumber < numberOfLabels; ++labelNumber)
+      size_t const numberOfLabels = branch->label_list_length ();
+      for (size_t labelNumber {}; labelNumber < numberOfLabels; ++labelNumber)
         {
-          ACE_ASSERT (branch->label (labelNumber)->label_kind ()
-                      == AST_UnionLabel::UL_label);
-
           os << "static TAO::TypeCode::Case_T<"
              << discriminant_type->full_name () << ", "
              << "char const *, ::CORBA::TypeCode_ptr const *> const "
-             << fields_name << "__" << countLabels++ << " (";
+             << fields_name << "__" << countLabels << " (";
 
-          branch->gen_label_value (&os, labelNumber);
+          if (branch->label (labelNumber)->label_kind () == AST_UnionLabel::UL_default)
+            {
+              default_index = static_cast<ACE_CDR::Long> (countLabels);
+              branch->gen_default_label_value (&os, node);
+            }
+          else
+            {
+              branch->gen_label_value (&os, labelNumber);
+            }
+          ++countLabels;
 
           os << ", \"" << branch->original_local_name () << "\", "
              << "std::addressof (" << type->tc_name () << ")"

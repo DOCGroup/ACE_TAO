@@ -3,9 +3,10 @@
 #include "ace/Thread.h"
 #include "ace/Sig_Handler.h"
 #include "ace/OS_NS_errno.h"
-#include <memory>
 
 #if defined (ACE_WIN32)
+
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -336,11 +337,11 @@ ACE_WFMO_Reactor_Handler_Repository::scheduled_for_deletion (size_t slot) const
 {
   if (ACE_Thread::self () == this->wfmo_reactor_.owner_i ())
     {
-      return this->current_info_[slot].delete_entry_ == true;
+      return this->current_info_[slot].delete_entry_;
     }
   else
     {
-      return this->current_info_[slot + 1].delete_entry_ == true;
+      return this->current_info_[slot + 1].delete_entry_;
     }
 }
 

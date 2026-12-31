@@ -1,29 +1,34 @@
 #include "testS.h"
-#include <memory>
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-/// Implements the Test interface defined in test.idl.
+#include <memory>
+
+/// Implements the Test interface declared in test.idl.
 class Test_i : public POA_Test
 {
 public:
-  Test_i (CORBA::ORB_ptr orb);
   Test_i (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i const &) = delete;
   Test_i &operator= (Test_i &&) = delete;
+  explicit Test_i (CORBA::ORB_ptr orb);
+  ~Test_i () override = default;
 
-  // = The Test methods.
+  /// @name Test operations
+  /// @{
   void test_method () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
+  /// @}
 
 private:
-  CORBA::ORB_var orb_;
+  /// ORB used to shut down the server.
+  CORBA::ORB_var const orb_;
 };
 
 Test_i::Test_i (CORBA::ORB_ptr orb)
@@ -115,9 +120,8 @@ create_object (PortableServer::POA_ptr poa, CORBA::ORB_ptr orb, Test_i * const s
   // Print ior to the file.
   if (filename != nullptr)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-        ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
-      if (!output_file)
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (filename, ACE_TEXT("w")), ACE_OS::fclose);
+      if (output_file == nullptr)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", filename), -1);
         }
@@ -130,13 +134,13 @@ create_object (PortableServer::POA_ptr poa, CORBA::ORB_ptr orb, Test_i * const s
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
       // ORB.
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
+      Server_Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return -1;
@@ -158,11 +162,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test_i server_impl2 (orb.in ());
 
       // Create Objects.
-      int result;
-      result = create_object (root_poa.in (),
-                              orb.in (),
-                              &server_impl1,
-                              options.ior_output_file1);
+      int result = create_object (root_poa.in (), orb.in (), &server_impl1, options.ior_output_file1);
       if (result == -1)
       {
         return -1;

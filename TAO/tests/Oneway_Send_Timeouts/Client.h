@@ -23,7 +23,7 @@ class Client
   bool init (int argc, ACE_TCHAR *argv[]);
   bool parse_args (int argc, ACE_TCHAR *argv[]);
 
-  enum Flushing_Strategy
+  enum class Flushing_Strategy
   {
     LF,
     BLOCKING,

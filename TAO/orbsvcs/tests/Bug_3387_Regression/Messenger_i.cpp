@@ -1,7 +1,8 @@
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
-#include "ace/OS_NS_stdio.h"
+#include <cstdio>
+#include "ace/OS_Memory.h"
 
 #include "Messenger_i.h"
 #include "StructuredEventSupplier_i.h"
@@ -45,8 +46,10 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       CosNotifyChannelAdmin::STRUCTURED_EVENT,
       supplieradmin_proxy_id);
 
-  StructuredEventSupplier_i *servant =
-    new StructuredEventSupplier_i(orb_.in());
+  // ACE_NEW_THROW_EX needs a writable raw pointer; servant_owner adopts it below.
+  StructuredEventSupplier_i *servant {};
+  ACE_NEW_THROW_EX (servant, StructuredEventSupplier_i (orb_.in ()), CORBA::NO_MEMORY ());
+  PortableServer::ServantBase_var const servant_owner (servant);
 
   CORBA::Object_var const poa_obj = orb_->resolve_initial_references ("RootPOA");
   PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());
@@ -71,13 +74,8 @@ CORBA::Boolean Messenger_i::send_message (
     char const *subject,
     char *& message)
 {
-  ACE_OS::printf("Message from: %s\nSubject:      %s\nMessage:      %s\n",
+  std::printf ("Message from: %s\nSubject:      %s\nMessage:      %s\n",
                user_name, subject, message);
-  //cout << "Message from: " << user_name << endl;
-  //cout << "Subject:      " << subject << endl;
-  //cout << "Message:      " << message << endl;
-
-  // Event Definition
   CosNotification::StructuredEvent event;
 
   event.header.fixed_header.event_type.domain_name =

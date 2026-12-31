@@ -15,6 +15,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ace/Svc_Handler.h"
+#include "ace/SOCK_Stream.h"
 #include "ace/Reactor_Notification_Strategy.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

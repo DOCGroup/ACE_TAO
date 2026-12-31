@@ -1,12 +1,8 @@
 #include "Consumer.h"
 
 void
-Consumer::open (CosEventChannelAdmin::EventChannel_ptr event_channel,
-                     CORBA::ORB_ptr orb)
+Consumer::open (CosEventChannelAdmin::EventChannel_ptr const event_channel)
 {
-  this->orb_ = orb;
-
-  // = Connect as a consumer.
   this->consumer_admin_ =
     event_channel->for_consumers ();
 }
@@ -56,7 +52,6 @@ Consumer::push (CORBA::Any const &)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("in Consumer::push\n")));
-  // this->orb_->shutdown ();
   // @@ read comment in run
 }
 

@@ -3,9 +3,7 @@
 #include "ace/Get_Opt.h"
 
 FactoryDriver::FactoryDriver (ACE_TCHAR const *name)
-  :factoryName_ (name),
-   child_poa_name_ ("CosEC_ChildPOA"),
-   factory_servant_ (0)
+  : factory_name_ (name == nullptr ? ACE_TEXT ("CosEC_Factory") : name)
 {
 }
 
@@ -23,7 +21,7 @@ FactoryDriver::parse_args (int argc, ACE_TCHAR *argv [])
         break;
 
       case 'r':
-        factoryName_ = get_opts.opt_arg ();
+        this->factory_name_ = get_opts.opt_arg ();
         break;
 
       case '?':  // display help for use of the server.
@@ -52,11 +50,6 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
         return -1;
       }
 
-      // Ref counted servants are on the heap..
-      ACE_NEW_RETURN (factory_servant_,
-                      TAO_CosEventChannelFactory_i (),
-                      -1);
-
       CORBA::Object_var const poa_object = orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
@@ -83,19 +76,24 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
 
       CosNaming::NamingContext_var const context = naming_client_.get_context ();
 
-      if (factory_servant_->init (root_poa_.in (),
-                                  child_poa_name_,
-                                  context.in ()) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) Unable to initialize ")
-                           ACE_TEXT ("the factory.\n")),
-                          1);
+      TAO_CosEventChannelFactory_i *factory_servant {};
+      ACE_NEW_RETURN (factory_servant, TAO_CosEventChannelFactory_i, -1);
 
-      // activate the factory in the root poa.
-      factory_ = factory_servant_->_this ();
+      {
+        // Keep the initial servant reference owned through POA activation.
+        PortableServer::ServantBase_var const factory_servant_owner (factory_servant);
 
-      // Give the ownership to the POA.
-      factory_servant_->_remove_ref ();
+        if (factory_servant->init (root_poa_.in (), child_poa_name_, context.in ()) != 0)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("(%P|%t) Unable to initialize ")
+                               ACE_TEXT ("the factory.\n")),
+                              1);
+          }
+
+        // Activate the factory in the root POA.
+        factory_ = factory_servant->_this ();
+      }
 
       CORBA::String_var const str = orb_->object_to_string (factory_.in ());
 
@@ -103,24 +101,25 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
                   ACE_TEXT ("CosEvent_Service: The Cos Event Channel Factory IOR is <%C>\n"),
                   str.in ()));
 
-      CosNaming::Name name (1);
+      CosNaming::Name name;
       name.length (1);
-      name[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(factoryName_));
+      name[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (this->factory_name_.c_str ()));
       naming_client_->rebind (name, factory_.in ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Registered with the naming service as %s\n"), factoryName_));
+                  ACE_TEXT ("Registered with the naming service as %s\n"),
+                  this->factory_name_.c_str ()));
 
       orb_->run ();
     }
   catch (CORBA::UserException const &ue)
     {
-      ue._tao_print_exception ("cosecfactory: ");
+      ue._tao_print_exception (ACE_TEXT ("cosecfactory: "));
       return 1;
     }
   catch (CORBA::SystemException const &se)
     {
-      se._tao_print_exception ("cosecfactory: ");
+      se._tao_print_exception (ACE_TEXT ("cosecfactory: "));
       return 1;
     }
 

@@ -1,5 +1,4 @@
 #include "ace/Get_Opt.h"
-#include "ace/Task.h"
 #include "simple_testC.h"
 
 struct Client_Options
@@ -8,13 +7,14 @@ struct Client_Options
   bool server_shutdown {};
 };
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:x"));
   int c {};
 
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'k':
@@ -27,41 +27,22 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("usage:  %s ")
-                           "-k <ior> "
-                           "\n",
+                           ACE_TEXT ("usage:  %s "
+                                     "-k <ior> "
+                                     "\n"),
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
+  }
   return 0;
-}
-
-class Client
-{
-  // = TITLE
-  //     Defines a class that is used to test and understand the
-  //     different ways of loading the default and advanced TAO
-  //     strategies.
-  //
-  // = DESCRIPTION
-  //     A simple client which receives the CORBA boolean variabel
-  //     from the server to indicate that everything went on good.
-  //
-public:
-  Client ();
-};
-
-Client::Client ()
-{
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
+      Client_Options options {};
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
@@ -82,14 +63,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Invoke a request on the server
-      CORBA::Boolean ret_value =
-        server->print_status ();
-
-      if (ret_value == 0)
+      if (!server->print_status ())
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("The server has been contacted !!\n"),
-                      0));
+                      ACE_TEXT ("The server has been contacted !!\n")));
         }
 
       if (options.server_shutdown)

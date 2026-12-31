@@ -32,19 +32,13 @@ TAO_AMH_DSI_Exception_Holder::TAO_AMH_DSI_Exception_Holder (CORBA::Exception *ex
 {
 }
 
-TAO_AMH_DSI_Exception_Holder::~TAO_AMH_DSI_Exception_Holder () = default;
-
 ::CORBA::ValueBase *
 TAO_AMH_DSI_Exception_Holder::_copy_value ()
 {
+  std::unique_ptr<CORBA::Exception> exception (this->exception_->_tao_duplicate ());
   ::CORBA::ValueBase *ret_val {};
-  ACE_NEW_THROW_EX (
-    ret_val,
-    TAO_AMH_DSI_Exception_Holder (
-      exception_
-    ),
-    ::CORBA::NO_MEMORY ()
-  );
+  ACE_NEW_THROW_EX (ret_val, TAO_AMH_DSI_Exception_Holder (exception.get () ), ::CORBA::NO_MEMORY () );
+  exception.release ();
   return ret_val;
 }
 
@@ -190,14 +184,14 @@ TAO_AMH_DSI_Exception_Holder_out::TAO_AMH_DSI_Exception_Holder_out (
 
 TAO_AMH_DSI_Exception_Holder_out::TAO_AMH_DSI_Exception_Holder_out (
     TAO_AMH_DSI_Exception_Holder_out const &p)
-  : ptr_ (const_cast<TAO_AMH_DSI_Exception_Holder_out&> (p).ptr_)
+  : ptr_ (p.ptr_)
 {}
 
 TAO_AMH_DSI_Exception_Holder_out &
 TAO_AMH_DSI_Exception_Holder_out::operator= (
     TAO_AMH_DSI_Exception_Holder_out const &p)
 {
-  this->ptr_ = const_cast<TAO_AMH_DSI_Exception_Holder_out &> (p).ptr_;
+  this->ptr_ = p.ptr_;
   return *this;
 }
 
@@ -303,7 +297,6 @@ TAO_AMH_DSI_Exception_Holder::_tao_unmarshal (
 void
 TAO_AMH_DSI_Exception_Holder::raise_invoke ()
 {
-  std::unique_ptr< ::CORBA::Exception> safety (this->exception_);
   this->exception_->_raise ();
 }
 
@@ -320,8 +313,6 @@ TAO_AMH_DSI_Response_Handler::TAO_AMH_DSI_Response_Handler (
     orb_core_ (sr.orb_core ())
 {
 }
-
-TAO_AMH_DSI_Response_Handler::~TAO_AMH_DSI_Response_Handler () = default;
 
 void
 TAO_AMH_DSI_Response_Handler::invoke_reply (CORBA::NVList_ptr args,

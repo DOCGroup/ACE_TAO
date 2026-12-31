@@ -15,30 +15,30 @@ char const *CC_TestUtils::get_lock_mode_name (CosConcurrencyControl::lock_mode m
 {
   if (mode == CosConcurrencyControl::read)
   {
-    return const_cast<char*> ("read");
+    return "read";
   }
 
   if (mode == CosConcurrencyControl::write)
   {
-    return  const_cast<char*> ("write");
+    return "write";
   }
 
   if (mode == CosConcurrencyControl::upgrade)
   {
-    return const_cast<char*> ("upgrade");
+    return "upgrade";
   }
 
   if (mode == CosConcurrencyControl::intention_read)
   {
-    return const_cast<char*> ("intention_read");
+    return "intention_read";
   }
 
   if (mode == CosConcurrencyControl::intention_write)
   {
-    return const_cast<char*> ("intention_write");
+    return "intention_write";
   }
 
-  return const_cast<char*> ("unknown lock mode");
+  return "unknown lock mode";
 }
 
 CosConcurrencyControl::LockSet_ptr
@@ -53,9 +53,11 @@ CC_TestUtils::create_lock_set ()
         CC_naming_service::Instance()->get_lock_set_factory ()->create ();
 
       if (CORBA::is_nil (lock_set))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("null lock set objref returned by factory\n")),
-                          0);
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("null lock set objref returned by factory\n")));
+          return nullptr;
+        }
     }
   catch (CORBA::Exception const &ex)
     {

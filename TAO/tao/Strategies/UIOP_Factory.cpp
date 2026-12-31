@@ -1,5 +1,4 @@
 #include "tao/Strategies/UIOP_Factory.h"
-#include <string>
 
 #if TAO_HAS_UIOP == 1
 
@@ -16,8 +15,6 @@ TAO_UIOP_Protocol_Factory::TAO_UIOP_Protocol_Factory ()
   :  TAO_Protocol_Factory (TAO_TAG_UIOP_PROFILE)
 {
 }
-
-TAO_UIOP_Protocol_Factory::~TAO_UIOP_Protocol_Factory () = default;
 
 int
 TAO_UIOP_Protocol_Factory::match_prefix (std::string const &prefix)

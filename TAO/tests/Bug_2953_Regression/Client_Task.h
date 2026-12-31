@@ -27,7 +27,7 @@ public:
 
 private:
   /// Reference to the ORB
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_;
 
   /// A mutex, synchronize access to the termination flag
   TAO_SYNCH_MUTEX mutex_;

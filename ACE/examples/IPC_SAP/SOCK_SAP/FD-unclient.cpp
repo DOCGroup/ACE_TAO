@@ -3,7 +3,7 @@
 #include "ace/UNIX_Addr.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_main.h"
-
+#include "ace/OS_NS_unistd.h"
 
 #if defined (ACE_HAS_MSG) && !defined (ACE_LACKS_UNIX_DOMAIN_SOCKETS)
 // ACE_LSOCK Client.
@@ -34,20 +34,33 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Send handle to server (correctly handles incomplete writes).
   if (cli_stream.send_handle (handle) == -1)
+  {
+    ACE_OS::close (handle);
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p"), ACE_TEXT ("send")), -1);
+  }
 
   char buf[BUFSIZ];
   ssize_t const n = cli_stream.recv (buf, sizeof buf);
 
   if (n == -1)
+  {
+    ACE_OS::close (handle);
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p"), ACE_TEXT ("recv")), -1);
+  }
   else if (n == 0)
+  {
     //FUZZ: disable check_for_lack_ACE_OS
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("server shutdown (bug in kernel?)\n")));
     //FUZZ: enable check_for_lack_ACE_OS
+  }
   else
   {
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("server %*C shutdown\n"), n, buf));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("server %*C shutdown\n"), static_cast<int> (n), buf));
+  }
+
+  if (ACE_OS::close (handle) == -1)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p"), ACE_TEXT ("close handle")), -1);
   }
 
   // Explicitly close the connection.

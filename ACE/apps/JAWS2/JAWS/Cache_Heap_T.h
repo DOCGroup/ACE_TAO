@@ -19,9 +19,8 @@ public:
   using Cache_Manager = JAWS_Cache_Manager<EXT_ID, FACT, H_FN, E_FN>;
   using Cache_Heap_Item = JAWS_Cache_Heap_Item<EXT_ID, FACT, H_FN, E_FN>;
 
-  JAWS_Cache_Heap (ACE_Allocator *alloc = nullptr, size_t maxsize = 8192);
-  // maxsize is the total number of objects the in memory cache is
-  // willing to manage
+  /// Construct a heap that manages at most maxsize objects.
+  explicit JAWS_Cache_Heap (ACE_Allocator *alloc = nullptr, size_t maxsize = 8192);
   ~JAWS_Cache_Heap ();
   JAWS_Cache_Heap (JAWS_Cache_Heap const &) = delete;
   JAWS_Cache_Heap (JAWS_Cache_Heap &&) = delete;
@@ -65,6 +64,7 @@ private:
   size_t maxsize_;
   size_t size_;
 
+  /// Allocator-owned array of heap item pointers.
   Cache_Heap_Item **heap_ {};
 };
 

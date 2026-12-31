@@ -9,7 +9,7 @@
 
 #include "Servant_Activator.h"
 #include "test_i.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 ServantActivator::ServantActivator (CORBA::ORB_ptr orb,
                                     ACE_thread_t thrid)
@@ -32,12 +32,11 @@ ServantActivator::incarnate (PortableServer::ObjectId const &oid,
   // If ObjectId string has a test substring, create and return a
   // test_i.
 
-  if (ACE_OS::strstr (s.in (), "test") != 0)
-    return new test_i (this->orb_.in (), poa, this->thr_id_);
-  else
-    {
-      throw CORBA::OBJECT_NOT_EXIST ();
-    }
+  if (std::strstr (s.in (), "test") == nullptr)
+  {
+    throw CORBA::OBJECT_NOT_EXIST ();
+  }
+  return new test_i (this->orb_.in (), poa, this->thr_id_);
 }
 
 void

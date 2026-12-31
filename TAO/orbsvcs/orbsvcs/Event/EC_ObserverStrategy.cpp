@@ -13,7 +13,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_ObserverStrategy::~TAO_EC_ObserverStrategy () = default;
 
 RtecEventChannelAdmin::Observer_Handle
 TAO_EC_Null_ObserverStrategy::append_observer (
@@ -49,11 +48,7 @@ TAO_EC_Null_ObserverStrategy::disconnected (TAO_EC_ProxyPushSupplier*)
 {
 }
 
-TAO_EC_Basic_ObserverStrategy::~TAO_EC_Basic_ObserverStrategy ()
-{
-  delete this->lock_;
-  this->lock_ = nullptr;
-}
+TAO_EC_Basic_ObserverStrategy::~TAO_EC_Basic_ObserverStrategy () = default;
 
 RtecEventChannelAdmin::Observer_Handle
 TAO_EC_Basic_ObserverStrategy::append_observer (
@@ -258,7 +253,6 @@ TAO_EC_Basic_ObserverStrategy::fill_qos (
     }
 }
 
-TAO_EC_Reactive_ObserverStrategy::~TAO_EC_Reactive_ObserverStrategy () = default;
 
 void
 TAO_EC_Reactive_ObserverStrategy::supplier_qos_update (

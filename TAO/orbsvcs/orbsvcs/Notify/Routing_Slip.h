@@ -14,8 +14,9 @@
 
 #include "orbsvcs/Notify/Persistent_File_Allocator.h"  // for Persistent_Callback
 
-#include <ace/Vector_T.h>
 #include <ace/Malloc_Base.h>  // necessary?
+
+#include <vector>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -39,10 +40,10 @@ class Routing_Slip_Persistence_Manager;
 // referenced from this header
 
 /// A vector of Delivery Requests.  The body of a Routing_Slip.
-using Delivery_Request_Vec = ACE_Vector <Delivery_Request_Ptr>;
+using Delivery_Request_Vec = std::vector<Delivery_Request_Ptr>;
 
 /// A vector of Methods_.  Used during recovery.
-using Delivery_Method_Vec = ACE_Vector <TAO_Notify_Method_Request_Queueable *>;
+using Delivery_Method_Vec = std::vector<TAO_Notify_Method_Request_Queueable *>;
 
 class Routing_Slip;
 /// A reference-counted smart pointer to a Routing_Slip
@@ -147,7 +148,7 @@ private:
   bool create_persistence_manager();
 
   /// Private constructor for use by create method
-  Routing_Slip(TAO_Notify_Event::Ptr const& event);
+  explicit Routing_Slip(TAO_Notify_Event::Ptr const& event);
 
   /// Test to see if all deliveries are complete.
   bool all_deliveries_complete () const;
@@ -194,7 +195,7 @@ private:
     rssCOMPLETE,
     rssDELETING,
     rssTERMINAL
-  } state_;
+  } state_ = rssCREATING;
 
   /// A collection of delivery requests
   Delivery_Request_Vec delivery_requests_;

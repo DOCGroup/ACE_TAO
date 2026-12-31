@@ -7,11 +7,9 @@ Session::Session (Test::Session_Control_ptr control,
                   CORBA::ULong message_count,
                   CORBA::ULong peer_count)
   : control_ (Test::Session_Control::_duplicate (control))
-  , running_ (0)
   , payload_size_ (payload_size)
   , thread_count_ (thread_count)
   , message_count_ (message_count)
-  , active_thread_count_ (0)
   , expected_messages_ (thread_count * message_count * (peer_count - 1))
   , task_ (this)
   , barrier_ (thread_count + 1)
@@ -142,7 +140,7 @@ Session::start (Test::Session_List const &other_sessions)
 
   this->barrier_.wait ();
 
-  if (this->running_ != 0)
+  if (this->running_)
   {
     return;
   }
@@ -216,8 +214,10 @@ Session::more_work () const
 {
   if (this->expected_messages_ > 0
       || this->active_thread_count_ > 0
-      || this->running_ == 0)
+      || !this->running_)
+  {
     return true;
+  }
 
   return false;
 }

@@ -3,6 +3,22 @@
 
 #include "tao/ORB_Constants.h"
 
+#include <cstring>
+
+namespace
+{
+  void check_adapter_name (PortableInterceptor::ObjectReferenceTemplate *value,
+                           PortableInterceptor::AdapterName const &expected)
+  {
+    PortableInterceptor::AdapterName_var name = value->adapter_name ();
+    ACE_TEST_ASSERT (name->length () == expected.length ());
+    for (CORBA::ULong i {}; i < expected.length (); ++i)
+      {
+        ACE_TEST_ASSERT (std::strcmp (name[i], expected[i]) == 0);
+      }
+  }
+}
+
 ORT_test_IORInterceptor::ORT_test_IORInterceptor ()
   : establish_count_ (0),
     components_establish_count_ (0)
@@ -44,6 +60,17 @@ ORT_test_IORInterceptor::components_established (
               "components_established() has been invoked %d times\n",
               this->establish_count_));
 
+  PortableInterceptor::ObjectReferenceTemplate_var original = info->adapter_template ();
+  PortableInterceptor::AdapterName_var expected = original->adapter_name ();
+  {
+    CORBA::ValueBase_var value = original->_copy_value ();
+    PortableInterceptor::ObjectReferenceTemplate * const copy =
+      PortableInterceptor::ObjectReferenceTemplate::_downcast (value.in ());
+    ACE_TEST_ASSERT (copy != nullptr && copy != original.in ());
+    check_adapter_name (copy, expected.in ());
+  }
+  check_adapter_name (original.in (), expected.in ());
+
   // Swap out the current ObjectReferenceFactory with our own.
 
   // Save a copy of the current ObjectReferenceFactory.
@@ -62,6 +89,12 @@ ORT_test_IORInterceptor::components_established (
   PortableInterceptor::ObjectReferenceFactory_var orf = tmp;
 
   info->current_factory (orf.in ());
+  CORBA::ULong const refs = orf->_refcount_value ();
+  info->current_factory (orf.in ());
+  ACE_TEST_ASSERT (orf->_refcount_value () == refs);
+
+  PortableInterceptor::ObjectReferenceFactory_var current = info->current_factory ();
+  ACE_TEST_ASSERT (current.in () == orf.in ());
 }
 
 void

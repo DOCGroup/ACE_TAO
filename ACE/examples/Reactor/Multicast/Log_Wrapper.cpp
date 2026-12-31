@@ -4,21 +4,15 @@
 #include "ace/Truncate.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_utsname.h"
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_netdb.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_stdlib.h"
+
+#include <cstring>
 #include <memory>
 
-Log_Wrapper::Log_Wrapper ()
-{
-  sequence_number_ = 0;
-  this->log_msg_.app_id = ACE_OS::getpid ();
-}
-
-/// Sets the host address in the log record and joins the multicast group.
+/// Sets the host address in the log record.
 int
 Log_Wrapper::open (int const port, char const *mcast_addr)
 {
@@ -30,12 +24,14 @@ Log_Wrapper::open (int const port, char const *mcast_addr)
     return -1;
   }
 
-  if ((host_info = ACE_OS::gethostbyname (host_data.nodename)) == 0)
+  host_info = ACE_OS::gethostbyname (host_data.nodename);
+  if (host_info == nullptr)
   {
     return -1;
   }
-  else
-    std::memcpy (std::addressof (this->log_msg_.host), host_info->h_addr, host_info->h_length);
+
+  std::memcpy (std::addressof (this->log_msg_.host), host_info->h_addr, host_info->h_length);
+  this->log_msg_.app_id = ACE_OS::getpid ();
 
   // This starts out initialized to all zeros!
   server_ = ACE_INET_Addr (port, mcast_addr);

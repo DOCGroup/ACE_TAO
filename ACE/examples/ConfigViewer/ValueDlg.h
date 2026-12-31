@@ -40,7 +40,6 @@ protected:
   wxString    m_Value;
   u_int       m_UINTValue;
 
-private:
 };
 
 #endif

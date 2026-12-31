@@ -11,7 +11,6 @@
  */
 
 #include "ace/Signal.h"
-#include <cstring>
 
 #include "ace/Service_Config.h"
 #include "ace/Proactor.h"
@@ -31,6 +30,7 @@
 #include "ace/Task.h"
 #include "ace/OS_main.h"
 
+#include <cstring>
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
   // This only works on Win32 platforms and on Unix platforms supporting
@@ -136,7 +136,7 @@ Receiver::Receiver ()
     nIOCount ( 0 )
 {
   ACE_GUARD (MyMutex, locker, m_Mtx);
-  nSessions ++ ;
+  ++nSessions;
   ACE_DEBUG ((LM_DEBUG, "Receiver Ctor nSessions=%Ld\n",
               nSessions));
 }
@@ -144,7 +144,7 @@ Receiver::Receiver ()
 Receiver::~Receiver ()
 {
   ACE_GUARD (MyMutex, locker, m_Mtx);
-  nSessions -- ;
+  --nSessions;
   ACE_OS::closesocket (this->handle_);
   ACE_DEBUG ((LM_DEBUG, "~Receiver Dtor nSessions=%Ld\n", nSessions));
 }
@@ -255,10 +255,9 @@ Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
   ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered",
               result.bytes_transferred ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "act", const_cast<void *> (result.act ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "completion_key", (u_long)
-              result.completion_key ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "completion_key", const_cast<void *> (result.completion_key ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "error", result.error ()));
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
   ACE_DEBUG ((LM_DEBUG, "%s = %s\n", "message_block",
@@ -306,10 +305,9 @@ Receiver::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
   ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered",
               result.bytes_transferred ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "act", const_cast<void *> (result.act ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "completion_key", (u_long)
-              result.completion_key ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "completion_key", const_cast<void *> (result.completion_key ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "error", result.error ()));
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
 
@@ -526,10 +524,9 @@ void Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
   ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered",
               result.bytes_transferred ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "act", const_cast<void *> (result.act ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "completion_key", (u_long)
-              result.completion_key ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "completion_key", const_cast<void *> (result.completion_key ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "error", result.error ()));
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
   ACE_DEBUG ((LM_DEBUG, "%s = %s\n", "message_block",
@@ -550,7 +547,7 @@ void Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
     }
 
   {
-    ACE_GUARD_RETURN (MyMutex, locker, m_Mtx);
+    ACE_GUARD (MyMutex, locker, m_Mtx);
     --nIOCount;
   }
 }
@@ -571,10 +568,9 @@ Sender::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
   ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered",
               result.bytes_transferred ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "act", const_cast<void *> (result.act ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "completion_key", (u_long)
-              result.completion_key ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "completion_key", const_cast<void *> (result.completion_key ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "error", result.error ()));
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
   ACE_DEBUG ((LM_DEBUG, "%s = %s\n", "message_block",
@@ -744,7 +740,6 @@ int PrintSigMask ()
 #ifndef ACE_WIN32
 
   sigset_t  mask ;
-  int member = 0;
 
   COUT ( "\n=============Signal Mask==========" )
 
@@ -754,19 +749,21 @@ int PrintSigMask ()
                     "Error:(%P | %t):%p\n",
                     "ACE_OS::pthread_sigmask failed"));
       }
-    else  for (int i = 1 ; i < 1000; i++)
+    else
       {
-        member = ACE_OS::sigismember (&mask,i);
+        for (int i = 1 ; i < 1000; ++i)
+          {
+            int const member = ACE_OS::sigismember (&mask,i);
 
-        COUT ( "\nSig " )
-          COUT ( i )
-          COUT ( " is " )
-          COUT (member )
-
-          if (member == -1)
-            {
-              break ;
-            }
+            COUT ( "\nSig " )
+              COUT ( i )
+              COUT ( " is " )
+              COUT (member )
+              if (member == -1)
+                {
+                  break ;
+                }
+          }
       }
 #endif
   return 0;

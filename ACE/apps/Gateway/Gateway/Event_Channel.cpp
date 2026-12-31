@@ -4,6 +4,7 @@
 #include "Event_Channel.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/Signal.h"
+#include <memory>
 
 Event_Channel::~Event_Channel () = default;
 
@@ -463,7 +464,7 @@ Event_Channel::close (u_long)
 
     // Iterate over all the handlers and shut them down.
 
-    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to 0.
+    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to nullptr.
          cmi.next (me) != 0;
          cmi.advance ())
       {
@@ -498,7 +499,7 @@ Event_Channel::close (u_long)
   {
     CONNECTION_MAP_ITERATOR cmi (this->connection_map_);
 
-    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to 0.
+    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to nullptr.
          cmi.next (me) != 0;
          cmi.advance ())
       {
@@ -555,10 +556,9 @@ Event_Channel::bind_proxy (Connection_Handler *connection_handler)
 }
 
 int
-Event_Channel::subscribe (Event_Key const &event_addr,
-                          Consumer_Dispatch_Set *cds)
+Event_Channel::subscribe (Event_Key const &event_addr, std::unique_ptr<Consumer_Dispatch_Set> cds)
 {
-  int const result = this->efd_.bind (event_addr, cds);
+  int const result = this->efd_.bind (event_addr, cds.get ());
 
   // Bind with consumer map, keyed by peer address.
   switch (result)
@@ -577,7 +577,8 @@ Event_Channel::subscribe (Event_Key const &event_addr,
                         -1);
       /* NOTREACHED */
     case 0:
-      // Success.
+      // The discriminator now owns the dispatch set.
+      cds.release ();
       return 0;
     default:
       ACE_ERROR_RETURN ((LM_DEBUG,

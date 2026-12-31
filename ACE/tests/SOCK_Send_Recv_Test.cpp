@@ -23,8 +23,8 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/SOCK_Acceptor.h"
 #include "ace/SOCK_Stream.h"
-#include <memory>
 
+#include <memory>
 
 // Change to non-zero if test fails
 static int Test_Result = 0;
@@ -45,7 +45,7 @@ size_t const Test3_Total_Size = Test3_Send_Size * Test3_Loops;
 ACE_THR_FUNC_RETURN
 client (void *arg)
 {
-  ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
+  ACE_INET_Addr *remote_addr = static_cast<ACE_INET_Addr *> (arg);
   ACE_INET_Addr server_addr (remote_addr->get_port_number (),
                              ACE_LOCALHOST);
   ACE_SOCK_Stream cli_stream;
@@ -129,19 +129,19 @@ client (void *arg)
 
   iovec iov[5];
 
-  iov[0].iov_base = reinterpret_cast<char *> (&buffer[0]);
+  iov[0].iov_base = reinterpret_cast<char *> (buffer);
   iov[0].iov_len = 50;
 
-  iov[1].iov_base = reinterpret_cast<char *> (&buffer[50]);
+  iov[1].iov_base = reinterpret_cast<char *> (buffer + 50);
   iov[1].iov_len = 25;
 
-  iov[2].iov_base = reinterpret_cast<char *> (&buffer[75]);
+  iov[2].iov_base = reinterpret_cast<char *> (buffer + 75);
   iov[2].iov_len = 150;
 
-  iov[3].iov_base = reinterpret_cast<char *> (&buffer[225]);
+  iov[3].iov_base = reinterpret_cast<char *> (buffer + 225);
   iov[3].iov_len = 29;
 
-  iov[4].iov_base = reinterpret_cast<char *> (&buffer[254]);
+  iov[4].iov_base = reinterpret_cast<char *> (buffer + 254);
   iov[4].iov_len = 1;
 
   len = cli_stream.sendv (iov, 5);
@@ -168,11 +168,7 @@ client (void *arg)
   // Give it a chance to get here
   ACE_OS::sleep (2);
 #ifndef ACE_LACKS_VA_FUNCTIONS
-  len = cli_stream.recv (4,
-                         buffer2,
-                         150,
-                         &buffer2[150],
-                         105);
+  len = cli_stream.recv (4, buffer2, 150, buffer2 + 150, 105);
 #endif
   if (len != 255)
     {
@@ -182,13 +178,15 @@ client (void *arg)
     }
 
   for (i = 0; i < 255; ++i)
-    if (buffer2[i] != buffer[i])
-      {
-        ACE_ERROR ((LM_ERROR,
+    {
+      if (buffer2[i] != buffer[i])
+        {
+          ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) Test 2, rcvd byte %B is %d, not %d\n"),
                       i, buffer2[i], buffer[i]));
-        Test_Result = 1;
-      }
+          Test_Result = 1;
+        }
+    }
 
   //*******************   TEST 3   ******************************
   //
@@ -270,13 +268,13 @@ server (void *arg)
   ssize_t len;
   int i;
 
-  iov[0].iov_base = reinterpret_cast<char *> (&buffer[0]);
+  iov[0].iov_base = reinterpret_cast<char *> (buffer);
   iov[0].iov_len = 75;
 
-  iov[1].iov_base = reinterpret_cast<char *> (&buffer[75]);
+  iov[1].iov_base = reinterpret_cast<char *> (buffer + 75);
   iov[1].iov_len = 100;
 
-  iov[2].iov_base = reinterpret_cast<char *> (&buffer[175]);
+  iov[2].iov_base = reinterpret_cast<char *> (buffer + 175);
   iov[2].iov_len = 80;
 
   len = sock_str.recvv_n (iov, 3);
@@ -312,13 +310,7 @@ server (void *arg)
   // Send the buffer back, using send (size_t n, ...) in 3 pieces.
 
 #ifndef ACE_LACKS_VA_FUNCTIONS
-  len = sock_str.send (6,
-                       buffer,
-                       42,
-                       &buffer[42],
-                       189,
-                       &buffer[231],
-                       24);
+  len = sock_str.send (6, buffer, 42, buffer + 42, 189, buffer + 231, 24);
 #endif
 
   if (len != 255)
@@ -417,13 +409,13 @@ spawn ()
           ACE_OS::exit (0);
           /* NOTREACHED */
         default:
-          server (reinterpret_cast<void *> (std::addressof (peer_acceptor)));
+          server (std::addressof (peer_acceptor));
           ACE_OS::waitpid (0, nullptr, 0);
         }
 #elif defined (ACE_HAS_THREADS)
       if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (server),
-           reinterpret_cast<void *> (&peer_acceptor),
+          (server,
+           &peer_acceptor,
            THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
@@ -431,8 +423,8 @@ spawn ()
                     1));
 
       if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (client),
-           reinterpret_cast<void *> (&server_addr),
+          (client,
+           &server_addr,
            THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),

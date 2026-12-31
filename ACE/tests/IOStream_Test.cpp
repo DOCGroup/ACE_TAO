@@ -107,15 +107,19 @@ operator>> (ACE_SOCK_IOStream & stream, qchar *buf)
         }
     }
   else
-    for (; stream.get (c) && c != '"'; *buf++ = c)
-      if (c == '\\')
+    {
+      for (; stream.get (c) && c != '"'; *buf++ = c)
         {
-          stream.get (c);
-          if (c != '"')
+          if (c == '\\')
             {
-              *buf++ = '\\';
+              stream.get (c);
+              if (c != '"')
+                {
+                  *buf++ = '\\';
+                }
             }
         }
+    }
 
   *buf = '\0';
 
@@ -157,8 +161,6 @@ operator<< (ostream &stream, qchar *buf)
 static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
-  ACE_UNUSED_ARG (arg);
-
   // We don't _need_ to dynamically allocate the ACE_SOCK_IOStream.
   // But if we don't, it doesn't get destroyed on some platforms,
   // If we manage the storage ourselves, we _will_ destroy it at
@@ -171,10 +173,12 @@ client (void *arg)
   ACE_SOCK_Connector connector;
 
   if (connector.connect (server, addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT (" (%t) %p\n"),
-                       ACE_TEXT ("Failed to connect to server thread")),
-                      0);
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT (" (%t) %p\n"),
+                  ACE_TEXT ("Failed to connect to server thread")));
+      return ACE_THR_FUNC_RETURN_NULL;
+    }
 
   // Send a string to the server which it can interpret as a qchar[]
   char const *str = "\"This is a test     string.\"";
@@ -284,23 +288,28 @@ server (void *arg)
   ACE_SOCK_Acceptor *acceptor = static_cast<ACE_SOCK_Acceptor *> (arg);
 
   if (acceptor->get_local_addr (server_addr) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("get_local_addr")),
-                      0);
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n"),
+                  ACE_TEXT ("get_local_addr")));
+      return ACE_THR_FUNC_RETURN_NULL;
+    }
 
 #if defined (ACE_HAS_THREADS)
   if (ACE_Thread_Manager::instance ()->spawn (client, &server_addr, THR_NEW_LWP | THR_DETACHED) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT (" (%t) %p\n"),
-                       ACE_TEXT ("spawing client thread")),
-                      0);
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT (" (%t) %p\n"),
+                  ACE_TEXT ("spawing client thread")));
+      return ACE_THR_FUNC_RETURN_NULL;
+    }
 #endif /* ACE_HAS_THREADS */
 
   if (acceptor->accept (client_handler) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT (" (%P|%t) Failed to accept new client_handler")),
-                      0);
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT (" (%P|%t) Failed to accept new client_handler")));
+      return ACE_THR_FUNC_RETURN_NULL;
+    }
 
   // Read a qbuf[] from the client.  Notice that all of the client's
   // whitespace is preserved.

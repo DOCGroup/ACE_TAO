@@ -7,7 +7,6 @@
 #ifndef TAO_SCIOP_FACTORY_H
 #define TAO_SCIOP_FACTORY_H
 #include /**/ "ace/pre.h"
-#include <string>
 
 #include "tao/orbconf.h"
 
@@ -50,7 +49,6 @@ public:
   /// where its options begin.
   char options_delimiter () const override;
 
-  // = Check Protocol_Factory.h for a description of these methods.
   TAO_Acceptor  *make_acceptor () override;
   TAO_Connector *make_connector () override;
   int requires_explicit_endpoint () const override;

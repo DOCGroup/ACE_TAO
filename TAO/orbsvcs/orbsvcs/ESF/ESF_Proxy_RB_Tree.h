@@ -14,6 +14,7 @@
 
 #include /**/ "tao/Versioned_Namespace.h"
 
+#include <cstddef>
 #include "ace/RB_Tree.h"
 #include "ace/Null_Mutex.h"
 
@@ -28,7 +29,7 @@ public:
                                                 ACE_Less_Than<PROXY *>,
                                                 ACE_Null_Mutex>;
 
-  TAO_ESF_Proxy_RB_Tree_Iterator (Implementation const &i);
+  explicit TAO_ESF_Proxy_RB_Tree_Iterator (Implementation const &i);
 
   bool operator == (TAO_ESF_Proxy_RB_Tree_Iterator<PROXY> const &rhs) const;
   bool operator != (TAO_ESF_Proxy_RB_Tree_Iterator<PROXY> const &rhs) const;
@@ -57,8 +58,6 @@ public:
 
   /// An alias for the underlying iterator
   using Iterator = TAO_ESF_Proxy_RB_Tree_Iterator<PROXY>;
-
-  TAO_ESF_Proxy_RB_Tree ();
 
   /// Return the first element in the collection, or end() if there
   /// are none

@@ -78,23 +78,25 @@ Consumer::initialize (int argc, ACE_TCHAR *argv[])
 {
   // Initialize the <Consumer_Handler>.
   if (this->ch_.init (argc, argv, this) == -1)
-     ACE_ERROR_RETURN ((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("Consumer_Handler failed to initialize\n")),
-                       -1);
-   // Initialize the <Consumer_Input_Handler>.
+    {
+       ACE_ERROR_RETURN ((LM_ERROR,
+                          "%p\n",
+                          ACE_TEXT ("Consumer_Handler failed to initialize\n")),
+                         -1);
+     // Initialize the <Consumer_Input_Handler>.
+    }
   else if (this->ih_.initialize (std::addressof (this->ch_)) == -1)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("Consumer_Input_Handler failed to initialize\n")),
-                        -1);
+       ACE_ERROR_RETURN ((LM_ERROR,
+                          "%p\n",
+                          ACE_TEXT ("Consumer_Input_Handler failed to initialize\n")),
+                         -1);
     }
   else if (this->ch_.reactor ()->register_handler (SIGINT,
                                               this) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
+                         "%p\n",
                          ACE_TEXT ("register_handler")),
                         -1);
     }
@@ -113,7 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (consumer.initialize (argc, argv) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
+                         "%p\n",
                          ACE_TEXT ("Consumer init failed\n")),
                         1);
     }
@@ -122,7 +124,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (consumer.run () == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
+                         "%p\n",
                          ACE_TEXT ("Consumer run failed\n")),
                         1);
     }

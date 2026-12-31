@@ -8,6 +8,9 @@
 class ThreadOne : public ACE_Task_Base
 {
 public:
+  ThreadOne () = default;
+  ThreadOne (ThreadOne const &) = delete;
+  ThreadOne (ThreadOne &&) = delete;
   ThreadOne &operator= (ThreadOne const &) = delete;
   ThreadOne &operator= (ThreadOne &&) = delete;
 
@@ -27,6 +30,9 @@ public:
 class ThreadTwo : public ACE_Task_Base
 {
 public:
+  ThreadTwo () = default;
+  ThreadTwo (ThreadTwo const &) = delete;
+  ThreadTwo (ThreadTwo &&) = delete;
   ThreadTwo &operator= (ThreadTwo const &) = delete;
   ThreadTwo &operator= (ThreadTwo &&) = delete;
 

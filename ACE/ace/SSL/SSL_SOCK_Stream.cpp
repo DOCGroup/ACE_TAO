@@ -31,7 +31,7 @@ ACE_SSL_SOCK_Stream::ACE_SSL_SOCK_Stream (ACE_SSL_Context *context)
   if (!this->ssl_)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) ACE_SSL_SOCK_Stream ")
+                  "(%P|%t) ACE_SSL_SOCK_Stream "
                   "- cannot allocate new SSL structure %p\n",
                   ACE_TEXT ("")));
     }
@@ -135,13 +135,10 @@ ACE_SSL_SOCK_Stream::recvv (iovec *io_vec,
 
   io_vec->iov_base = nullptr;
 
+  int const select_width = handle_set.select_width ();
+
   // Check the status of the current socket.
-  switch (
-    ACE_OS::select (handle_set.select_width (),
-                    handle_set,
-                    nullptr,
-                    nullptr,
-                    timeout))
+  switch (ACE_OS::select (select_width, handle_set, nullptr, nullptr, timeout))
     {
     case -1:
       return -1;

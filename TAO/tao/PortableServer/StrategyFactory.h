@@ -25,7 +25,7 @@ namespace TAO
       : public ACE_Service_Object
     {
     public:
-      ~StrategyFactory () override;
+      ~StrategyFactory () override = default;
     };
   } /* namespace Portable_Server */
 } /* namespace TAO */

@@ -8,5 +8,3 @@ inline constexpr long B_EVENT_TYPE = A_EVENT_TYPE + 1;
 inline constexpr long C_EVENT_TYPE = B_EVENT_TYPE + 1;
 
 inline constexpr long SOURCE_ID = ACE_ES_EVENT_SOURCE_ANY + 1;
-
-#endif /* TAO_EVENT_MCAST_COMPLEX_CONSTANTS_H */

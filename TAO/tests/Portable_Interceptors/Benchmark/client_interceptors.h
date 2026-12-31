@@ -21,14 +21,13 @@ class Vault_Client_Request_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Client-side Vault interceptor.  For checking interceptor visually only.
 public:
-  Vault_Client_Request_Interceptor ();
-  ~Vault_Client_Request_Interceptor () override = default;
   Vault_Client_Request_Interceptor (Vault_Client_Request_Interceptor const &) = delete;
   Vault_Client_Request_Interceptor (Vault_Client_Request_Interceptor &&) = delete;
   Vault_Client_Request_Interceptor &operator= (Vault_Client_Request_Interceptor const &) = delete;
   Vault_Client_Request_Interceptor &operator= (Vault_Client_Request_Interceptor &&) = delete;
+  Vault_Client_Request_Interceptor () = default;
+  ~Vault_Client_Request_Interceptor () override = default;
 
   /// Canonical name of the interceptor.
   char * name () override;
@@ -46,7 +45,7 @@ public:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  char const *myname_;
+  char const *const myname_ { "Vault_Client_Interceptor" };
 };
 
 /// Client-side Vault interceptor.  For checking interceptor visually only.
@@ -54,14 +53,13 @@ class Vault_Client_Request_Context_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Client-side Vault interceptor.  For checking interceptor visually only.
 public:
-  Vault_Client_Request_Context_Interceptor ();
-  ~Vault_Client_Request_Context_Interceptor () override = default;
   Vault_Client_Request_Context_Interceptor (Vault_Client_Request_Context_Interceptor const &) = delete;
   Vault_Client_Request_Context_Interceptor (Vault_Client_Request_Context_Interceptor &&) = delete;
   Vault_Client_Request_Context_Interceptor &operator= (Vault_Client_Request_Context_Interceptor const &) = delete;
   Vault_Client_Request_Context_Interceptor &operator= (Vault_Client_Request_Context_Interceptor &&) = delete;
+  Vault_Client_Request_Context_Interceptor () = default;
+  ~Vault_Client_Request_Context_Interceptor () override = default;
 
   /// Canonical name of the interceptor.
   char * name () override;
@@ -79,7 +77,7 @@ public:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  char const *myname_;
+  char const *const myname_ { "Vault_Client_Context_Interceptor" };
 };
 
 /// Client-side Vault interceptor.  For checking interceptor visually only.
@@ -87,14 +85,13 @@ class Vault_Client_Request_Dynamic_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Client-side Vault interceptor.  For checking interceptor visually only.
 public:
-  Vault_Client_Request_Dynamic_Interceptor ();
-  ~Vault_Client_Request_Dynamic_Interceptor () override = default;
   Vault_Client_Request_Dynamic_Interceptor (Vault_Client_Request_Dynamic_Interceptor const &) = delete;
   Vault_Client_Request_Dynamic_Interceptor (Vault_Client_Request_Dynamic_Interceptor &&) = delete;
   Vault_Client_Request_Dynamic_Interceptor &operator= (Vault_Client_Request_Dynamic_Interceptor const &) = delete;
   Vault_Client_Request_Dynamic_Interceptor &operator= (Vault_Client_Request_Dynamic_Interceptor &&) = delete;
+  Vault_Client_Request_Dynamic_Interceptor () = default;
+  ~Vault_Client_Request_Dynamic_Interceptor () override = default;
 
   /// Canonical name of the interceptor.
   char * name () override;
@@ -112,7 +109,7 @@ public:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  char const *myname_;
+  char const *const myname_ { "Vault_Client_Dynamic_Interceptor" };
 };
 
 /// Client-side Vault interceptor.  For checking interceptor visually only.
@@ -120,14 +117,13 @@ class Vault_Client_Request_NOOP_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Client-side Vault interceptor.  For checking interceptor visually only.
 public:
-  Vault_Client_Request_NOOP_Interceptor ();
-  ~Vault_Client_Request_NOOP_Interceptor () override = default;
   Vault_Client_Request_NOOP_Interceptor (Vault_Client_Request_NOOP_Interceptor const &) = delete;
   Vault_Client_Request_NOOP_Interceptor (Vault_Client_Request_NOOP_Interceptor &&) = delete;
   Vault_Client_Request_NOOP_Interceptor &operator= (Vault_Client_Request_NOOP_Interceptor const &) = delete;
   Vault_Client_Request_NOOP_Interceptor &operator= (Vault_Client_Request_NOOP_Interceptor &&) = delete;
+  Vault_Client_Request_NOOP_Interceptor () = default;
+  ~Vault_Client_Request_NOOP_Interceptor () override = default;
 
   /// Canonical name of the interceptor.
   char * name () override;
@@ -145,7 +141,7 @@ public:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  char const *myname_;
+  char const *const myname_ { "Vault_Client_NOOP_Interceptor" };
 };
 
 #if defined(_MSC_VER)

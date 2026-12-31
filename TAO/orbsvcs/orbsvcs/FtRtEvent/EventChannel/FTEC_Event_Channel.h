@@ -7,6 +7,7 @@
 
 #include "orbsvcs/FtRtEvent/EventChannel/ftrtec_export.h"
 #include "orbsvcs/FtRtecEventChannelAdminS.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -129,7 +130,7 @@ public:
 private:
   CORBA::ORB_var orb_;
   PortableServer::POA_var poa_, persistent_poa_;
-  TAO_FTEC_Event_Channel_Impl* ec_impl_;
+  std::unique_ptr<TAO_FTEC_Event_Channel_Impl> ec_impl_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -18,10 +18,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Connection_Handler::TAO_Connection_Handler (TAO_ORB_Core *orb_core)
-  : orb_core_ (orb_core),
-    transport_ (nullptr),
-    connection_pending_ (false),
-    is_closed_ (false)
+  : orb_core_ (orb_core)
 {
   // Put ourselves in the connection wait state as soon as we get
   // created
@@ -349,7 +346,7 @@ TAO_Connection_Handler::close_connection_eh (ACE_Event_Handler *eh)
       TAOLIB_DEBUG  ((LM_DEBUG,
                    "TAO (%P|%t) - Connection_Handler[%B]::"
                    "close_connection_eh, purging entry from cache\n",
-                   handle));
+                   id));
     }
 
   this->transport ()->pre_close ();
@@ -360,7 +357,7 @@ TAO_Connection_Handler::close_connection_eh (ACE_Event_Handler *eh)
     {
       ACE_Reactor *eh_reactor = eh->reactor ();
 
-      if (this->orb_core_->has_shutdown () == 0)
+      if (!this->orb_core_->has_shutdown ())
         {
           // If the ORB is nil, get the reactor from orb_core which gets it
           // from LF.
@@ -379,7 +376,7 @@ TAO_Connection_Handler::close_connection_eh (ACE_Event_Handler *eh)
           TAOLIB_DEBUG  ((LM_DEBUG,
                        "TAO (%P|%t) - Connection_Handler[%B]::"
                        "close_connection_eh, removing from the reactor\n",
-                       handle));
+                       id));
         }
 
       // Use id instead of handle. Why? "handle" may be invalid for RW
@@ -405,7 +402,7 @@ TAO_Connection_Handler::close_connection_eh (ACE_Event_Handler *eh)
           TAOLIB_DEBUG  ((LM_DEBUG,
                        "TAO (%P|%t) - Connection_Handler[%B]::"
                        "close_connection_eh, cancel all timers\n",
-                       handle));
+                       id));
         }
 
       eh_reactor->cancel_timer (eh);

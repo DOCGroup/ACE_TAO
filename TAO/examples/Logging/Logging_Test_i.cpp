@@ -9,16 +9,6 @@
 #include "ace/OS_NS_arpa_inet.h"
 #include "ace/OS_NS_sys_time.h"
 
-  Logger_Client::Logger_Client ()
-{
-  // Do nothing
-}
-
-Logger_Client::~Logger_Client ()
-{
-  // Do nothing
-}
-
 int
 Logger_Client::init (int argc, ACE_TCHAR *argv[])
 {
@@ -216,7 +206,6 @@ Logger_Client::run ()
       Logger::Log_Record rec2;
       Logger::Log_Record rec3;
       Logger::Log_Record rec4;
-      ;
       // Setup the first log record
       this->init_record (rec1,
                          Logger::LM_DEBUG,
@@ -347,9 +336,8 @@ Logger_Client::init_record (Logger::Log_Record &newrec,
   // Get and store the IP of the local host .
   char name[MAXHOSTNAMELEN] {};
   ACE_OS::hostname (name, MAXHOSTNAMELEN);
-  hostent *he = ACE_OS::gethostbyname (name);
-  newrec.host_addr =
-    (reinterpret_cast<in_addr *> (he->h_addr_list[0])->s_addr);
+  hostent const *he = ACE_OS::gethostbyname (name);
+  newrec.host_addr = reinterpret_cast<in_addr const *> (he->h_addr_list[0])->s_addr;
 }
 
 void

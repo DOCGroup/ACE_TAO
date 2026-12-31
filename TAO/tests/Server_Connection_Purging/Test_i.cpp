@@ -15,6 +15,6 @@ void
 test_i::shutdown ()
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) About to invoke shudown...\n"));
+              "(%P|%t) About to invoke shutdown...\n"));
   this->orb_->shutdown (false);
 }

@@ -77,7 +77,7 @@ ACE_Dynamic_Service_Base::instance (ACE_Service_Gestalt const* repo,
 
   if (ACE::debug ())
     {
-      ACE_GUARD_RETURN (ACE_Log_Msg, log_guard, *ACE_Log_Msg::instance (), nullptr);
+      ACE_GUARD_RETURN_CONST (ACE_Log_Msg, log_guard, *ACE_Log_Msg::instance (), nullptr);
 
       if (repo->repo_ != repo_found->repo_)
         {

@@ -9,13 +9,11 @@
  */
 
 #include "ace/OS_main.h"
-#include <cstdio>
 #include "ace/Log_Msg.h"
 #include "ace/Log_Msg_Callback.h"
 #include "ace/Log_Record.h"
+#include <cstdio>
 #include <memory>
-#include "ace/OS_NS_stdio.h"
-
 
 /**
  * @class Logger
@@ -31,7 +29,7 @@ public:
   Logger &operator= (Logger &&) = delete;
   // Constructor sets whether we're testing "recursive" callback
   // logging!
-  Logger (bool be_recursive = true);
+  explicit Logger (bool be_recursive = true);
 
   /// Logging callback hook.
   void log (ACE_Log_Record &log_record) override;

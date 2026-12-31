@@ -9,6 +9,7 @@
 
 #include "ace/Task.h"
 #include "ace/Synch_Traits.h"
+#include <memory>
 
 #include "JAWS/Export.h"
 #include "JAWS/Jaws_IO.h"
@@ -46,14 +47,13 @@ public:
 
   /// Handle the callback made when an accept completes.
   virtual int activate_hook ();
-  // callback for IO_Handler when accept completes
 
   virtual ACE_Message_Block *singleton_mb ();
 
 protected:
   int mb_acquired_;
   ACE_Message_Block *mb_;
-  JAWS_Reaper *reaper_;
+  std::unique_ptr<JAWS_Reaper> reaper_;
   ACE_SYNCH_MUTEX lock_;
 };
 
@@ -97,10 +97,8 @@ public:
   int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
 
   int svc_loop (JAWS_Data_Block *db) override;
-  // a single iteration
 
   int activate_hook () override;
-  // callback for IO_Handler when accept completes
 
 private:
   long flags_;

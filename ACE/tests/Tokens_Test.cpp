@@ -26,6 +26,9 @@
 #include "ace/Barrier.h"
 #include "ace/OS_NS_unistd.h"
 
+#include <cstring>
+#include <memory>
+
 #if defined (ACE_HAS_THREADS) && defined (ACE_HAS_TOKENS_LIBRARY)
 
 using TOKEN_INVARIANTS = ACE_Token_Invariant_Manager;
@@ -37,7 +40,7 @@ static constexpr int server_port = 23456;
 // has a chance to finish and clean up the TSS objects.  To avoid
 // creating a static object, it is dynamically allocated, before
 // spawning any threads.
-static ACE_Barrier *thread_start;
+static std::unique_ptr<ACE_Barrier> thread_start;
 
 struct Test_Params
 {
@@ -188,25 +191,48 @@ run_main (int, ACE_TCHAR *[])
   ACE_START_TEST (ACE_TEXT ("Tokens_Test"));
 #if defined (ACE_HAS_THREADS)
 #if defined (ACE_HAS_TOKENS_LIBRARY)
-  ACE_Token_Proxy *A = 0, *B = 0, *R = 0, *W = 0;
+#if defined (ACE_NO_TSS_TOKENS)
+  ACE_TSS_TPQ_Entry entry (nullptr, ACE_TEXT ("direct-entry-client"));
+  ACE_TSS_TPQ_Entry const &const_entry = entry;
+  ACE_TEST_ASSERT (ACE_OS::strcmp (const_entry->client_id (), ACE_TEXT ("direct-entry-client")) == 0);
+  ACE_TEST_ASSERT (const_entry->proxy () == nullptr);
+  ACE_TSS_TPQ_Entry generated_entry (nullptr, nullptr);
+  ACE_TPQ_Entry const * const generated = generated_entry.operator ACE_TPQ_Entry * ();
+  ACE_TEST_ASSERT (generated->client_id ()[0] != '\0');
+#endif /* ACE_NO_TSS_TOKENS */
 
-  ACE_NEW_RETURN (A,
-                  ACE_Local_Mutex (ACE_TEXT ("L Mutex A"), 0, 0),
-                  -1);
-  ACE_NEW_RETURN (B,
-                  ACE_Local_Mutex (ACE_TEXT ("L Mutex B"), 0, 0),
-                  -1);
-  ACE_NEW_RETURN (R,
-                  ACE_Local_RLock (ACE_TEXT ("L Reader Lock"), 0, 0),
-                  -1);
-  ACE_NEW_RETURN (W,
-                  ACE_Local_WLock (ACE_TEXT ("L Writer Lock"), 0, 0),
-                  -1);
-  ACE_NEW_RETURN (thread_start,
-                  ACE_Barrier (3),
-                  -1);
+  ACE_Token_Request request (0, 0, 0, ACE_TEXT ("token"), ACE_TEXT ("client"), ACE_Synch_Options::defaults);
+  ACE_Token_Request received (0, 0, 0, ACE_TEXT (""), ACE_TEXT (""), ACE_Synch_Options::defaults);
+  void *request_buffer {};
+  void *received_buffer {};
+  int const request_length = request.encode (request_buffer);
+  received.encode (received_buffer);
+  ACE_TEST_ASSERT (request_length == ACE_TOKEN_REQUEST_HEADER_SIZE + 14 * sizeof (ACE_TCHAR));
+  std::memcpy (received_buffer, request_buffer, request.length ());
+  int const decode_result = received.decode ();
+  ACE_TEST_ASSERT (decode_result == 0);
+  ACE_TEST_ASSERT (ACE_OS::strcmp (received.token_name (), ACE_TEXT ("token")) == 0);
+  ACE_TEST_ASSERT (ACE_OS::strcmp (received.client_id (), ACE_TEXT ("client")) == 0);
 
-  run_test (A, B, R, W);
+  ACE_Token_Proxy *token {};
+  std::unique_ptr<ACE_Token_Proxy> A;
+  std::unique_ptr<ACE_Token_Proxy> B;
+  std::unique_ptr<ACE_Token_Proxy> R;
+  std::unique_ptr<ACE_Token_Proxy> W;
+
+  ACE_NEW_RETURN (token, ACE_Local_Mutex (ACE_TEXT ("L Mutex A"), 0, 0), -1);
+  A.reset (token);
+  ACE_NEW_RETURN (token, ACE_Local_Mutex (ACE_TEXT ("L Mutex B"), 0, 0), -1);
+  B.reset (token);
+  ACE_NEW_RETURN (token, ACE_Local_RLock (ACE_TEXT ("L Reader Lock"), 0, 0), -1);
+  R.reset (token);
+  ACE_NEW_RETURN (token, ACE_Local_WLock (ACE_TEXT ("L Writer Lock"), 0, 0), -1);
+  W.reset (token);
+  ACE_Barrier *barrier {};
+  ACE_NEW_RETURN (barrier, ACE_Barrier (3), -1);
+  thread_start.reset (barrier);
+
+  run_test (A.get (), B.get (), R.get (), W.get ());
 
   ACE_TCHAR const *token_exe =
     ACE_TEXT ("..") ACE_DIRECTORY_SEPARATOR_STR
@@ -262,25 +288,16 @@ run_main (int, ACE_TCHAR *[])
           ACE_Remote_Mutex::set_server_address (ACE_INET_Addr (server_port,
                                                                server_host));
 
-          delete A;
-          delete B;
-          delete R;
-          delete W;
+          ACE_NEW_RETURN (token, ACE_Remote_Mutex (ACE_TEXT ("R Mutex A"), 0, 1), -1);
+          A.reset (token);
+          ACE_NEW_RETURN (token, ACE_Remote_Mutex (ACE_TEXT ("R Mutex B"), 0, 1), -1);
+          B.reset (token);
+          ACE_NEW_RETURN (token, ACE_Remote_RLock (ACE_TEXT ("R Reader Lock"), 0, 1), -1);
+          R.reset (token);
+          ACE_NEW_RETURN (token, ACE_Remote_WLock (ACE_TEXT ("R Writer Lock"), 0, 1), -1);
+          W.reset (token);
 
-          ACE_NEW_RETURN (A,
-                          ACE_Remote_Mutex (ACE_TEXT ("R Mutex A"), 0, 1),
-                          -1);
-          ACE_NEW_RETURN (B,
-                          ACE_Remote_Mutex (ACE_TEXT ("R Mutex B"), 0, 1),
-                          -1);
-          ACE_NEW_RETURN (R,
-                          ACE_Remote_RLock (ACE_TEXT ("R Reader Lock"), 0, 1),
-                          -1);
-          ACE_NEW_RETURN (W,
-                          ACE_Remote_WLock (ACE_TEXT ("R Writer Lock"), 0, 1),
-                          -1);
-
-          run_test (A, B, R, W);
+          run_test (A.get (), B.get (), R.get (), W.get ());
 
           // Wait for the server to finish.
           ACE_OS::sleep (3);
@@ -294,12 +311,7 @@ run_main (int, ACE_TCHAR *[])
             }
         }
 
-      delete thread_start;
-      thread_start = 0;
-      delete A;
-      delete B;
-      delete R;
-      delete W;
+      thread_start.reset ();
     }
 
   ACE_DEBUG ((LM_DEBUG,

@@ -11,8 +11,7 @@
 class  Messenger_i : public virtual POA_Messenger
 {
 public:
-  Messenger_i (CORBA::ORB_ptr const orb);
-  virtual ~Messenger_i ();
+  explicit Messenger_i (CORBA::ORB_ptr const orb);
   Messenger_i (Messenger_i const &) = delete;
   Messenger_i (Messenger_i &&) = delete;
   Messenger_i &operator= (Messenger_i const &) = delete;

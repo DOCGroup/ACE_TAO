@@ -10,8 +10,8 @@
 #include "ace/OS_NS_ctype.h"
 
 Consumer_Input_Handler::Consumer_Input_Handler (Consumer_Handler *consumer_handler)
+  : consumer_handler_ (consumer_handler)
 {
-  consumer_handler_ = consumer_handler;
 }
 
 int
@@ -118,7 +118,7 @@ Consumer_Input_Handler::unregister_consumer ()
 {
   // Only if the consumer is registered can the
   // unregistration take place.
-  if (consumer_handler_->registered_ == 1)
+  if (consumer_handler_->registered_)
     {
       this->consumer_handler_->server_->unregister_callback (this->consumer_handler_->consumer_var_.in());
 
@@ -144,7 +144,7 @@ Consumer_Input_Handler::quit_consumer_process ()
 
   try
     {
-      if (consumer_handler_->unregistered_ != 1 && consumer_handler_->registered_ == 1)
+      if (!consumer_handler_->unregistered_ && consumer_handler_->registered_)
         {
           // If the notifier has exited and the consumer tries to call
           // the unregister_callback method tehn an exception will be

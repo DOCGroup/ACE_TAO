@@ -4,9 +4,9 @@ ACE_INLINE
 TAO_CEC_EventChannel_Attributes::
 TAO_CEC_EventChannel_Attributes (PortableServer::POA_ptr s_poa,
                                   PortableServer::POA_ptr c_poa)
-  :  consumer_reconnect (TAO_CEC_DEFAULT_CONSUMER_RECONNECT),
-     supplier_reconnect (TAO_CEC_DEFAULT_SUPPLIER_RECONNECT),
-     disconnect_callbacks (TAO_CEC_DEFAULT_DISCONNECT_CALLBACKS),
+  :  consumer_reconnect (TAO_CEC_DEFAULT_CONSUMER_RECONNECT != 0),
+     supplier_reconnect (TAO_CEC_DEFAULT_SUPPLIER_RECONNECT != 0),
+     disconnect_callbacks (TAO_CEC_DEFAULT_DISCONNECT_CALLBACKS != 0),
      supplier_poa (s_poa),
      consumer_poa (c_poa)
 {

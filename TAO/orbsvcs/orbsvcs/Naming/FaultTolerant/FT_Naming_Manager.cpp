@@ -21,13 +21,15 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_strings.h"
 
+#include <memory>
+
 // Use this macro at the beginning of CORBA methods
 // to aid in debugging.
 #define METHOD_ENTRY(name)    \
   if (TAO_debug_level > 6)    \
   {                           \
     ORBSVCS_DEBUG (( LM_DEBUG,    \
-    "Enter %s\n", #name       \
+    "Enter %C\n", #name       \
       ));                     \
   }
 
@@ -46,7 +48,7 @@
   if (TAO_debug_level > 6)    \
   {                           \
     ORBSVCS_DEBUG (( LM_DEBUG,    \
-      "Leave %s\n", #name     \
+      "Leave %C\n", #name     \
       ));                     \
   }                           \
   return /* value goes here */
@@ -125,7 +127,7 @@ TAO_FT_Naming_Manager::create_object_group (
   // When creating the object group, it starts as a generic
   // CORBA Object. It will become the type of the first added
   // member.
-  char const * type_id = "IDL:omg.org:CORBA/Object:1.0";
+  char const * type_id = "IDL:omg.org/CORBA/Object:1.0";
 
   // Add the group name to the criteria and create the object
   TAO::PG_Property_Set property_set (the_criteria);
@@ -816,7 +818,7 @@ TAO_FT_Naming_Manager::next_member (PortableGroup::ObjectGroup_ptr object_group)
     break;
   }
 
-  if (result == true)
+  if (result)
     {
       return this->get_member_ref (object_group, next_location);
     }

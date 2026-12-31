@@ -46,16 +46,17 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
                          msg),
                         -1);
     }
-  else
-    return 0;
+
+  return 0;
 }
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
+      Client_Options options;
+
       // Initialize the ORB, parse arguments, and resolve references.
 
       // ORB.
@@ -119,7 +120,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "\n     Test 1\n"));
 
       CORBA::PolicyList_var pols;
-      int status = server->_validate_connection (pols.out ());
+      CORBA::Boolean status = server->_validate_connection (pols.out ());
 
       if (!status)
         {

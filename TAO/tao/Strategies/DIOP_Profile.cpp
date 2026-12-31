@@ -1,5 +1,4 @@
 #include "tao/Strategies/DIOP_Profile.h"
-#include <cstdlib>
 #include <memory>
 
 #if defined (TAO_HAS_DIOP) && (TAO_HAS_DIOP != 0)
@@ -11,11 +10,11 @@
 #include "tao/debug.h"
 #include "tao/IIOP_EndpointsC.h"
 
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
 #include "ace/os_include/os_netdb.h"
 #include "ace/Truncate.h"
 #include <cstring>
+#include <cstdio>
+#include <cstdlib>
 
 static char const the_prefix[] = "diop";
 
@@ -198,7 +197,7 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
 
       CORBA::String_var tmp = CORBA::string_alloc (length_port);
 
-      ACE_OS::strncpy (tmp.inout (), cp_pos + 1, length_port);
+      std::memcpy (tmp.inout (), cp_pos + 1, length_port);
       tmp[length_port] = '\0';
 
       if (std::strspn (tmp.in (), "1234567890") == length_port)
@@ -241,12 +240,14 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
 #if defined (ACE_HAS_IPV6)
   if (ipv6_in_host)
     {
-      ACE_OS::strncpy (tmp.inout (), ior + 1, length_host);
+      std::memcpy (tmp.inout (), ior + 1, length_host);
     }
   else
 #endif /* ACE_HAS_IPV6 */
-  // Skip the trailing '/'
-  ACE_OS::strncpy (tmp.inout (), ior, length_host);
+    {
+      // Skip the trailing '/'
+      std::memcpy (tmp.inout (), ior, length_host);
+    }
   tmp[length_host] = '\0';
 
   this->endpoint_.host_ = tmp._retn ();
@@ -427,7 +428,9 @@ TAO_DIOP_Profile::to_string () const
   for (endp = std::addressof (this->endpoint_); endp != nullptr; endp = endp->next_)
     {
       if (std::addressof (this->endpoint_) != endp)
-      ACE_OS::strcat (buf, ",");
+      {
+        std::strcat (buf, ",");
+      }
 
 #if defined (ACE_HAS_IPV6)
       if (endp->is_ipv6_decimal_)
@@ -440,7 +443,7 @@ TAO_DIOP_Profile::to_string () const
               tmp = tmp.substr (0, pos + 1);
               tmp[pos] = '\0';
             }
-          ACE_OS::sprintf (buf + std::strlen (buf),
+          std::sprintf (buf + std::strlen (buf),
                   "%s:%c.%c@[%s]:%d",
                   ::the_prefix,
                   digits [this->version_.major],
@@ -450,15 +453,17 @@ TAO_DIOP_Profile::to_string () const
         }
       else
 #endif
-      ACE_OS::sprintf (buf + std::strlen (buf),
+        {
+          std::sprintf (buf + std::strlen (buf),
               "%s:%c.%c@%s:%d",
               ::the_prefix,
               digits [this->version_.major],
               digits [this->version_.minor],
               endp->host (),
               endp->port ());
+        }
   }
-  ACE_OS::sprintf (buf + std::strlen (buf), "%c%s", this->object_key_delimiter_, key.in ());
+  std::sprintf (buf + std::strlen (buf), "%c%s", this->object_key_delimiter_, key.in ());
 
   return buf;
 }

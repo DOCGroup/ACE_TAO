@@ -267,8 +267,10 @@ Acceptor::Acceptor ()
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
 
-  for (size_t i = 0; i < MAX_RECEIVERS; ++i)
-     this->list_receivers_[i] =nullptr;
+  for (Receiver *&receiver : this->list_receivers_)
+    {
+      receiver = nullptr;
+    }
 }
 
 Acceptor::~Acceptor ()
@@ -285,10 +287,10 @@ Acceptor::stop ()
 
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
 
-  for (size_t i = 0; i < MAX_RECEIVERS; ++i)
+  for (Receiver *&receiver : this->list_receivers_)
     {
-      delete this->list_receivers_[i];
-      this->list_receivers_[i] =nullptr;
+      delete receiver;
+      receiver = nullptr;
     }
 }
 
@@ -666,8 +668,10 @@ Connector::Connector ()
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
 
-  for (size_t i = 0; i < MAX_SENDERS; ++i)
-     this->list_senders_[i] = nullptr;
+  for (Sender *&sender : this->list_senders_)
+    {
+      sender = nullptr;
+    }
 }
 
 Connector::~Connector ()
@@ -685,10 +689,10 @@ Connector::stop ()
 
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
 
-  for (size_t i = 0; i < MAX_SENDERS; ++i)
+  for (Sender *&sender : this->list_senders_)
     {
-      delete this->list_senders_[i];
-      this->list_senders_[i] =nullptr;
+      delete sender;
+      sender = nullptr;
     }
 }
 

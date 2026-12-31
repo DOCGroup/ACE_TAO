@@ -85,8 +85,8 @@ TAO_Control_Registry::names ()
           while (itr.next (entry))
             {
               this->name_cache_.length (length + 1);
-              this->name_cache_[length++] =
-                        CORBA::string_dup (entry->key ().c_str ());
+              this->name_cache_[length] = CORBA::string_dup (entry->key ().c_str ());
+              ++length;
               itr.advance ();
             }
         }

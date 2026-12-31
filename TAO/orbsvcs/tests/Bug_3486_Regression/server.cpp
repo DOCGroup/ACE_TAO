@@ -3,8 +3,6 @@
 
 #include "DllORB.h"
 
-char const * const scpc_orbId = "testDllOrb";
-
 ACE_TCHAR const * const scpc_loadOrb = ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE(
   "testDllOrb",
   "bug3486",
@@ -35,11 +33,11 @@ void loadunloadcycle ()
               ACE_TEXT ("(%P|%t) loadunloadcycle - loading ORB done. Result: <%d>\n"),
               result));
 
+  // ACE_Dynamic_Service returns a borrowed pointer owned by the service repository.
   DllORB * const p_orb = ACE_Dynamic_Service<DllORB>::instance ("testDllOrb");
 
-  CORBA::ORB_var v_orb;
-  v_orb = p_orb->orb();
-    ACE_DEBUG((LM_DEBUG,
+  CORBA::ORB_var v_orb (p_orb->orb ());
+  ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) loadunloadcycle - v_orb OK\n")));
 
   CORBA::Object_var v_poa =
@@ -57,10 +55,10 @@ void loadunloadcycle ()
               ACE_TEXT ("(%P|%t) loadunloadcycle - loading NamingService done. Result: <%d>\n"),
               result));
 
-  TAO_Naming_Loader * p_NamingService =
-    ACE_Dynamic_Service<TAO_Naming_Loader>::instance ("testNamingService");
+  // This service pointer is also borrowed; its lifetime follows the service repository.
+  TAO_Naming_Loader * const p_naming_service = ACE_Dynamic_Service<TAO_Naming_Loader>::instance ("testNamingService");
 
-  ACE_UNUSED_ARG (p_NamingService);
+  ACE_UNUSED_ARG (p_naming_service);
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) loadunloadcycle - unloading\n")));

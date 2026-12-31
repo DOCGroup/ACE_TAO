@@ -14,7 +14,6 @@ TAO_CEC_MT_Dispatching::TAO_CEC_MT_Dispatching (int nthreads,
      thread_priority_ (thread_priority),
      force_activate_ (force_activate),
      task_ (std::addressof (this->thread_manager_)),
-     active_ (0),
      wait_for_shutdown_thread_completion_(shutdown_completion)
 {
 }
@@ -24,7 +23,7 @@ TAO_CEC_MT_Dispatching::activate ()
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
-  if (this->active_ != 0)
+  if (this->active_)
   {
     return;
   }
@@ -36,7 +35,7 @@ TAO_CEC_MT_Dispatching::activate ()
                             1,
                             this->thread_priority_) == -1)
     {
-      if (this->force_activate_ != 0)
+      if (this->force_activate_)
         {
           if (this->task_.activate (THR_BOUND, this->nthreads_) == -1)
             {
@@ -52,7 +51,7 @@ TAO_CEC_MT_Dispatching::shutdown ()
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
-  if (this->active_ == 0)
+  if (!this->active_)
   {
     return;
   }
@@ -83,7 +82,7 @@ void
 TAO_CEC_MT_Dispatching::push_nocopy (TAO_CEC_ProxyPushSupplier *proxy, CORBA::Any &event)
 {
   // Double checked locking....
-  if (this->active_ == 0)
+  if (!this->active_)
   {
     this->activate ();
   }
@@ -103,7 +102,7 @@ void
 TAO_CEC_MT_Dispatching::invoke_nocopy (TAO_CEC_ProxyPushSupplier *proxy, TAO_CEC_TypedEvent &typed_event)
 {
   // Double checked locking....
-  if (this->active_ == 0)
+  if (!this->active_)
   {
     this->activate ();
   }

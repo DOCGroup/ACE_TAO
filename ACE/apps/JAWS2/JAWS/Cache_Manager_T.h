@@ -23,7 +23,7 @@ public:
   using Cache_Hash = JAWS_Cache_Hash<KEY, HASH_FUNC, EQ_FUNC>;
   using Cache_Heap = JAWS_Cache_List<KEY, FACTORY, HASH_FUNC, EQ_FUNC>;
 
-  JAWS_Cache_Manager (ACE_Allocator *alloc = nullptr,
+  explicit JAWS_Cache_Manager (ACE_Allocator *alloc = nullptr,
                      JAWS_Cache_Object_Factory *cof = nullptr,
 
                      size_t hashsize = 8192,   // number of hash buckets

@@ -5,14 +5,15 @@
  */
 
 #include "test_config.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
+#include "ace/OS_NS_stdlib.h"
 #include "ace/Malloc_T.h"
 #include "ace/Free_List.h"
 #include "ace/High_Res_Timer.h"
 
 #include "ace/Synch_Traits.h"
 #include "ace/Null_Mutex.h"
+
+#include <cstring>
 
 namespace
 {
@@ -185,6 +186,8 @@ run_main (int argc, ACE_TCHAR *argv[])
   constexpr char str1[] = "12345678";
   constexpr char str3[] = "ABCDEFGH";
 
+  static_assert (sizeof str1 == sizeof str3);
+
   if (argc < 2)
     {
       loops = 10000000;
@@ -196,7 +199,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   n_chunks = 2;
 
-  for (chunk_size = 1; chunk_size <= 9; ++chunk_size) // 9 is strlen(str1 or str2) + 1
+  for (chunk_size = 1; chunk_size <= sizeof str1; ++chunk_size)
     {
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT (" (%t) Creating allocator: ")

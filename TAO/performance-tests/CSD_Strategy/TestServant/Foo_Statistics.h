@@ -1,6 +1,7 @@
 #ifndef FOO_STATISTICS_H
 #define FOO_STATISTICS_H
 
+#include <array>
 #include "CSD_PT_TestServant_Export.h"
 
 class CSD_PT_TestServant_Export Foo_Statistics
@@ -22,12 +23,11 @@ class CSD_PT_TestServant_Export Foo_Statistics
 
   unsigned total () const;
 
-
-  private:
-    unsigned num_clients_ {};
-    unsigned num_loops_ {};
-    unsigned expected_[5];
-    unsigned actual_[5];
+private:
+  unsigned num_clients_ {};
+  unsigned num_loops_ {};
+  std::array<unsigned, 5> expected_ {};
+  std::array<unsigned, 5> actual_ {};
 };
 
 #endif

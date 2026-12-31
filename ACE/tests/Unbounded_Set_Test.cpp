@@ -17,13 +17,13 @@ struct MyNode
   unsigned k {};
 
   MyNode () = default;
-  MyNode (int pk) : k (pk) {}
-  MyNode (MyNode const& o) : k (o.k) {}
-  MyNode (MyNode&& o) : k(o.k) {}
-  MyNode& operator=(MyNode const& o) { k = o.k; return *this; }
-  MyNode& operator=(MyNode&& o) { k = o.k; return *this; }
-  bool operator== (MyNode const& o) const { return (k == o.k); }
-  bool operator!= (MyNode const& o) const { return (k != o.k); }
+  explicit MyNode (int pk) : k (pk) {}
+  MyNode (MyNode const&) = default;
+  MyNode (MyNode&&) = default;
+  MyNode& operator= (MyNode const&) = default;
+  MyNode& operator= (MyNode&&) = default;
+  bool operator== (MyNode const& o) const { return k == o.k; }
+  bool operator!= (MyNode const& o) const { return k != o.k; }
 };
 
 size_t count_const_set (ACE_Unbounded_Set<MyNode> const& cubs)
@@ -41,7 +41,6 @@ run_main (int, ACE_TCHAR *[])
 {
   int r;
   int retval {};
-  unsigned k;
   MyNode node (1);
 
   ACE_START_TEST (ACE_TEXT ("Unbounded_Set_Test"));
@@ -110,7 +109,7 @@ run_main (int, ACE_TCHAR *[])
   {
     MySet::ITERATOR it1 (ubs);
     MySet::iterator it2 (ubs2);
-    for (k = 1; k <= 5; k++)
+    for (unsigned k = 1; k <= 5; ++k)
       {
         if (it1.done ())
           {
@@ -163,7 +162,7 @@ run_main (int, ACE_TCHAR *[])
                            current iterator position, is below.  */
         if (n.k % 2 == 1)
           {
-            r = ubs2.remove (n);
+            ubs2.remove (n);
             ++deleted;
           }
       }
@@ -213,14 +212,14 @@ run_main (int, ACE_TCHAR *[])
   // Test iterating through a set and deleting elements.
   {
     ACE_Unbounded_Set<MyNode*> ubs3;
-    MyNode *n = nullptr;
     for (int i = 0; i < 10; ++i)
       {
-        n = new MyNode (i);
+        MyNode * const n = new MyNode (i);
         ubs3.insert (n);
       }
     MyNode **i_n {};
     ACE_Unbounded_Set_Iterator<MyNode*> ubs3_iter (ubs3.begin ());
+    // The set stores non-owning pointers; delete each pointee after iteration.
     for (; ubs3_iter.next (i_n); ++ubs3_iter)
       {
         delete *i_n;

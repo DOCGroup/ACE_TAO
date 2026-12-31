@@ -20,14 +20,15 @@
 class TAO_Notify_ORB_Objects
 {
 public:
-  TAO_Notify_ORB_Objects (TAO_Notify_ORB_Objects const &) = default;
+  TAO_Notify_ORB_Objects () = default;
+  TAO_Notify_ORB_Objects (TAO_Notify_ORB_Objects const&) = delete;
+  TAO_Notify_ORB_Objects (TAO_Notify_ORB_Objects&&) = delete;
   TAO_Notify_ORB_Objects& operator= (TAO_Notify_ORB_Objects const&) = delete;
   TAO_Notify_ORB_Objects& operator= (TAO_Notify_ORB_Objects&&) = delete;
-  TAO_Notify_ORB_Objects () = default;
   ~TAO_Notify_ORB_Objects () = default;
 
   /// Resolves all the references.
-  void init (CORBA::ORB_var& orb);
+  void init (CORBA::ORB_ptr orb);
 
   /// Resolve Notification
   CosNotifyChannelAdmin::EventChannelFactory_ptr notify_factory () const;

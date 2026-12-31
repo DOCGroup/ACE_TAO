@@ -40,8 +40,8 @@ most_eligible (DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>& item)
       return -1;
     }
 
-  PRIO_QUEUE_ITERATOR const start = dispatch_items_prio_queue_.begin ();
-  PRIO_QUEUE_ENTRY &ent = (*start);
+  PRIO_QUEUE_ITERATOR const start = this->dispatch_items_prio_queue_.begin ();
+  PRIO_QUEUE_ENTRY &ent = *start;
   item = ent.item ();
   return 0;
 }
@@ -80,82 +80,31 @@ insert (DSRT_Dispatch_Item<DSRT_Scheduler_Traits>* item)
 
   ACE_GUARD_RETURN (ACE_LOCK, mon, lock_, -1);
 
-  RB_Tree_Dispatch_Item_Node* rb_tree_node;
-  Guid_t guid = item->guid ();
+  RB_Tree_Dispatch_Item_Node *node {};
+  Guid_t const &guid = item->guid ();
 
-#ifdef KOKYU_DSRT_LOGGING
-  ACE_hthread_t thr_handle = item->thread_handle ();
-
-  ACE_DEBUG ((LM_DEBUG,
-              "(%t|%T) about to insert %d in sched queue\n",
-              thr_handle));
-#endif
-
-  if (dispatch_items_hash_map_.find (guid, rb_tree_node) == -1)
+  if (this->dispatch_items_hash_map_.find (guid, node) == 0)
     {
-#ifdef KOKYU_DSRT_LOGGING
-      ACE_DEBUG ((LM_DEBUG,
-                  "(%t|%T) %d not found in hashmap\n", thr_handle));
-#endif
-      if (dispatch_items_prio_queue_.bind (item_var,
-                                           item_var,
-                                           rb_tree_node) == 0)
-        {
-#ifdef KOKYU_DSRT_LOGGING
-          ACE_DEBUG ((LM_DEBUG, "(%t|%T): item bound in rbtree\n"));
-#endif
-          if (dispatch_items_hash_map_.bind (guid, rb_tree_node) == 0)
-            {
-#ifdef KOKYU_DSRT_LOGGING
-              ACE_DEBUG ((LM_DEBUG, "(%t|%T): item bound in hashmap\n"));
-              ACE_DEBUG ((LM_DEBUG,
-                  "<===Hash Table contents Begin===>\n"));
-              dispatch_items_hash_map_.dump ();
-              ACE_DEBUG ((LM_DEBUG,
-                          "<===Hash Table contents End=====>\n"));
-#endif
-              return 0;
-            }
-        }
-    }
-  else
-    {
-#ifdef KOKYU_DSRT_LOGGING
-      ACE_DEBUG ((LM_DEBUG,
-                  "(%t|%T) %d found in hashmap\n", thr_handle));
-#endif
-      dispatch_items_hash_map_.unbind (guid);
-      dispatch_items_prio_queue_.unbind (rb_tree_node);
-
-#ifdef KOKYU_DSRT_LOGGING
-      ACE_DEBUG ((LM_DEBUG,
-                  "(%t|%T) %d removed from hashmap and rbtree\n", thr_handle));
-#endif
-      if (dispatch_items_prio_queue_.bind (item_var,
-                                           item_var,
-                                           rb_tree_node) == 0)
-        {
-#ifdef KOKYU_DSRT_LOGGING
-          ACE_DEBUG ((LM_DEBUG,
-                      "(%t|%T) %d bound to rbtree\n", thr_handle));
-#endif
-          if (dispatch_items_hash_map_.bind (guid, rb_tree_node) == 0)
-            {
-#ifdef KOKYU_DSRT_LOGGING
-              ACE_DEBUG ((LM_DEBUG,
-                          "(%t|%T) %d bound to hashmap\n", thr_handle));
-              ACE_DEBUG ((LM_DEBUG,
-                  "<===Hash Table contents Begin===>\n"));
-              dispatch_items_hash_map_.dump ();
-              ACE_DEBUG ((LM_DEBUG,
-                  "<===Hash Table contents End===>\n"));
-#endif
-              return 0;
-            }
-        }
+      this->dispatch_items_hash_map_.unbind (guid);
+      this->dispatch_items_prio_queue_.unbind (node);
     }
 
-  return -1;
+  if (this->dispatch_items_prio_queue_.bind (item_var, item_var, node) != 0)
+    {
+      return -1;
+    }
+
+  if (this->dispatch_items_hash_map_.bind (guid, node) != 0)
+    {
+      this->dispatch_items_prio_queue_.unbind (node);
+      return -1;
+    }
+
+#ifdef KOKYU_DSRT_LOGGING
+  ACE_DEBUG ((LM_DEBUG, "(%t|%T): item bound in ready queue\n"));
+  this->dispatch_items_hash_map_.dump ();
+#endif
+  return 0;
 }
 
 template <class DSRT_Scheduler_Traits,
@@ -195,30 +144,6 @@ dump ()
 {
   ACE_GUARD (ACE_LOCK, mon, lock_);
   ACE_DEBUG ((LM_DEBUG, "(%t|%T):##########################\n"));
-  if (dispatch_items_prio_queue_.current_size ())
-    {
-      PRIO_QUEUE_ITERATOR const end_iter = dispatch_items_prio_queue_.end ();
-      PRIO_QUEUE_ITERATOR iter;
-
-      iter = dispatch_items_prio_queue_.begin ();
-      while( iter != end_iter )
-        {
-          PRIO_QUEUE_ENTRY &ent = (*iter);
-          DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>
-            item_var = ent.item ();
-          /*
-          int guid;
-          ACE_OS::memcpy (&guid,
-                  item_var->guid ().get_buffer (),
-                  item_var->guid ().length ());
-
-          ACE_DEBUG ((LM_DEBUG, "(%t|%T):guid %d, thr_handle = %d\n",
-                      guid, item_var->thread_handle ()));
-          */
-          ++iter;
-        }
-    }
-  ACE_DEBUG ((LM_DEBUG, "(%t|%T):##########################\n"));
 }
 
 template <class DSRT_Scheduler_Traits,
@@ -239,7 +164,7 @@ change_prio (int old_prio, int new_prio, int policy)
       while (iter != end_iter)
         {
           PRIO_QUEUE_ENTRY &ent = (*iter);
-          DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> item_var = ent.item ();
+          DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> const item_var = ent.item ();
           ACE_OS::thr_getprio (item_var->thread_handle (), prio);
           if (prio == old_prio)
             {
@@ -248,7 +173,7 @@ change_prio (int old_prio, int new_prio, int policy)
           ++iter;
         }
     }
-    return(0);
+  return 0;
 }
 }
 

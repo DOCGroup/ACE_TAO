@@ -23,11 +23,25 @@ ACE_INLINE void
 TAO_EC_Event_Channel_Base::factory (TAO_EC_Factory* factory,
                                     int own_factory)
 {
-  if (this->own_factory_)
-    delete this->factory_;
+  if (this->factory_ == factory)
+    {
+      if (own_factory != 0 && this->owned_factory_.get () != factory)
+        {
+          this->owned_factory_.reset (factory);
+        }
+      else if (own_factory == 0 && this->owned_factory_.get () == factory)
+        {
+          this->owned_factory_.release ();
+        }
+      return;
+    }
 
+  this->owned_factory_.reset ();
+  if (own_factory != 0)
+    {
+      this->owned_factory_.reset (factory);
+    }
   this->factory_ = factory;
-  this->own_factory_ = own_factory;
 }
 
 ACE_INLINE TAO_EC_Dispatching*
@@ -196,7 +210,7 @@ ACE_INLINE bool
 TAO_EC_Event_Channel_Base::destroyed () const
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, false);
-  return (this->status_ == EC_S_DESTROYED);
+  return this->status_ == Status::destroyed;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

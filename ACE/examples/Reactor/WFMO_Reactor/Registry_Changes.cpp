@@ -15,22 +15,23 @@
 #include "ace/Registry.h"
 #include "ace/Auto_Event.h"
 #include "ace/OS_NS_unistd.h"
+#include <atomic>
 #include <memory>
 
-static int stop_test {};
+static std::atomic<bool> stop_test {};
 static HKEY context_to_monitor = HKEY_CURRENT_USER;
-static ACE_TCHAR const *temp_context_name = ACE_TEXT ("ACE temporary context");
+static ACE_TCHAR const temp_context_name[] = ACE_TEXT ("ACE temporary context");
 
 class Event_Handler : public ACE_Event_Handler
 {
 public:
-  Event_Handler (ACE_Reactor &reactor);
-  ~Event_Handler () override;
   Event_Handler (Event_Handler const &) = delete;
   Event_Handler (Event_Handler &&) = delete;
   Event_Handler &operator= (Event_Handler const &) = delete;
   Event_Handler &operator= (Event_Handler &&) = delete;
-  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr);
+  explicit Event_Handler (ACE_Reactor &reactor);
+  ~Event_Handler () override = default;
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
   ACE_Registry::Naming_Context &context ();
@@ -59,8 +60,6 @@ Event_Handler::Event_Handler (ACE_Reactor &reactor)
       ACE_ERROR ((LM_ERROR, "Registration with Reactor could not be done\n"));
     }
 }
-
-Event_Handler::~Event_Handler () = default;
 
 int
 Event_Handler::handle_signal (int, siginfo_t *, ucontext_t *)
@@ -130,10 +129,10 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Reactor reactor;
   Event_Handler handler (reactor);
 
-  int result = ACE_OS::thr_create (worker, std::addressof (handler), 0, 0);
-  ACE_TEST_ASSERT (result == 0);
+  int const thread_result = ACE_OS::thr_create (worker, std::addressof (handler), 0, 0);
+  ACE_TEST_ASSERT (thread_result == 0);
 
-  for (result = 0; result != -1; result = reactor.handle_events ())
+  for (int result = 0; result != -1; result = reactor.handle_events ())
     continue;
 
   return 0;

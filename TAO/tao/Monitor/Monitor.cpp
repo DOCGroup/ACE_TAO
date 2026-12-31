@@ -24,14 +24,14 @@ TAO_Monitor_Init::create_object (CORBA::ORB_ptr orb,
       mgr->activate ();
 
       Monitor_Impl *servant {};
-      ACE_NEW_RETURN (servant,
-                      Monitor_Impl (orb),
-                      CORBA::Object::_nil ());
+      ACE_NEW_RETURN (servant, Monitor_Impl (), CORBA::Object::_nil ());
 
-      PortableServer::ObjectId_var const id = poa->activate_object (servant);
-
-      PortableServer::ServantBase_var const safe_servant = servant;
-      obj = servant->_this ();
+      {
+        // Keep a local reference until the POA retains the servant.
+        PortableServer::ServantBase_var const safe_servant = servant;
+        PortableServer::ObjectId_var const id = poa->activate_object (servant);
+        obj = servant->_this ();
+      }
 
       return obj._retn ();
     }

@@ -8,6 +8,7 @@
 
 #include "orbsvcs/FtRtecEventChannelAdminC.h"
 #include "orbsvcs/FtRtEvent/EventChannel/FTEC_Fault_Listener.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -57,7 +58,7 @@ private:
 
 protected:
   FTRT::FaultListener_var listener_;
-  TAO_FTEC_Group_Manager_Impl* impl_;
+  std::unique_ptr<TAO_FTEC_Group_Manager_Impl> impl_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

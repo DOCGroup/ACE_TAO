@@ -107,7 +107,6 @@ ACE_TLI_Acceptor::dump () const
 }
 
 ACE_TLI_Acceptor::ACE_TLI_Acceptor ()
-  : queue_ (0)
 {
   ACE_TRACE ("ACE_TLI_Acceptor::ACE_TLI_Acceptor");
 }
@@ -224,11 +223,6 @@ ACE_TLI_Request_Queue::open (ACE_HANDLE f, int sz)
 }
 
 ACE_TLI_Request_Queue::ACE_TLI_Request_Queue ()
-  : size_ (0),
-    current_count_ (0),
-    base_ (0),
-    tail_ (0),
-    free_list_ (0)
 {
   ACE_TRACE ("ACE_TLI_Request_Queue::ACE_TLI_Request_Queue");
 }
@@ -516,15 +510,11 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
 
   if (udata != 0)
     {
-      ACE_OS::memcpy ((void *) &req->callp_->udata,
-                      (void *) udata,
-                      sizeof *udata);
+      ACE_OS::memcpy (&req->callp_->udata, udata, sizeof *udata);
     }
   if (opt != 0)
     {
-      ACE_OS::memcpy ((void *) &req->callp_->opt,
-                      (void *) opt,
-                      sizeof *opt);
+      ACE_OS::memcpy (&req->callp_->opt, opt, sizeof *opt);
     }
 
   while (res != -1)

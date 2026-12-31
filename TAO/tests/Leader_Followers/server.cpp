@@ -1,13 +1,19 @@
 #include "ace/Get_Opt.h"
+#include "ace/Log_Msg.h"
+#include "ace/OS_NS_stdio.h"
+#include "ace/OS_NS_stdlib.h"
 #include "ace/Task.h"
 #include "test_i.h"
 
 #include "tao/Strategies/advanced_resource.h"
+
+#include <cstdio>
 #include <memory>
+#include <string>
 
 struct Server_Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("ior")};
+  std::basic_string<ACE_TCHAR> ior_output_file {ACE_TEXT ("ior")};
   int event_loop_threads {1};
 };
 
@@ -31,15 +37,14 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("usage:  %s ")
-                           "-o <iorfile> "
-                           "-e <number of event loop threads> "
-                           "\n",
+                           ACE_TEXT ("usage:  %s "
+                                     "-o <iorfile> "
+                                     "-e <number of event loop threads> "
+                                     "\n"),
                            argv [0]),
                           -1);
       }
 
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -72,13 +77,12 @@ public:
 
 private:
   // ORB reference.
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_;
 };
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -91,6 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
+      Server_Options options {};
       if (parse_args (argc, argv, options) != 0)
       {
         return -1;
@@ -109,12 +114,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Activated as <%C>\n"), ior.in ()));
 
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")), std::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"),
-                             options.ior_output_file), -1);
-        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                               options.ior_output_file.c_str ()),
+                              -1);
+          }
+        std::fprintf (output_file.get (), "%s", ior.in ());
       }
 
       Event_Loop_Task event_loop_task (orb.in ());

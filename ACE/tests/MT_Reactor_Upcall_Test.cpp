@@ -9,8 +9,6 @@
  */
 
 #include "test_config.h"
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Reactor.h"
 #include "ace/TP_Reactor.h"
@@ -20,8 +18,9 @@
 #include "ace/Task.h"
 #include "ace/Get_Opt.h"
 #include "ace/ACE.h"
-#include <memory>
 
+#include <cstring>
+#include <memory>
 
 int number_of_event_loop_threads = 3;
 int number_of_messages = 10;

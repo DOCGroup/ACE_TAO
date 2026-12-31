@@ -17,14 +17,14 @@
 #include "orbsvcs/Naming/Naming_Client.h"
 
 #include "demux_test_i.h"
+#include "demux_test_file.h"
 #include "demux_test_macros.h"
 
 class Demux_Test_Server
 {
 public:
   Demux_Test_Server ();
-  /// dtor
-  ~Demux_Test_Server ();
+  ~Demux_Test_Server () = default;
   Demux_Test_Server (Demux_Test_Server const &) = delete;
   Demux_Test_Server &operator= (Demux_Test_Server const &) = delete;
   Demux_Test_Server (Demux_Test_Server &&) = delete;
@@ -79,13 +79,13 @@ private:
   CORBA::ULong  num_objs_;
 
   /// file storing POA names
-  FILE *poa_fp_;
+  Demux_Test_Utils::File_Handle poa_fp_;
 
   /// file for storing IORs
-  FILE *ior_fp_;
+  Demux_Test_Utils::File_Handle ior_fp_;
 
   /// file for storing Servant Names.
-  FILE *servant_fp_;
+  Demux_Test_Utils::File_Handle servant_fp_;
 
   /// Use the USER_ID policy for servants as opposed to System ID.
   bool use_user_id_;

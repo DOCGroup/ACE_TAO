@@ -7,6 +7,7 @@
 #define ALT_MAPPING_I_H
 
 #include "alt_mappingS.h"
+#include <string>
 
 /**
  * @class Alt_Mapping_i

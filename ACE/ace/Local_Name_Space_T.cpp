@@ -1,7 +1,5 @@
 #ifndef ACE_LOCAL_NAME_SPACE_T_CPP
 #define ACE_LOCAL_NAME_SPACE_T_CPP
-#include <cstring>
-#include <iterator>
 
 #include "ace/ACE.h"
 
@@ -10,11 +8,14 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ace/Local_Name_Space.h"
+#include "ace/Malloc_Base.h"
 #include "ace/Guard_T.h"
 #include "ace/OS_NS_regex.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
 #include <memory>
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -160,10 +161,10 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::shared_bind_i (
       // retrieve this pointer later on in unbind().
       ACE_WCHAR_T *value_rep = reinterpret_cast<ACE_WCHAR_T *> (ptr);
       ACE_WCHAR_T *name_rep = reinterpret_cast<ACE_WCHAR_T *> (ptr + value_len);
-      char *new_type = (char *) (ptr + value_len + name_len);
+      char *new_type = ptr + value_len + name_len;
 
-      std::unique_ptr<ACE_WCHAR_T[]> name_urep (name.rep ());
-      std::unique_ptr<ACE_WCHAR_T[]> value_urep (value.rep ());
+      std::unique_ptr<ACE_WCHAR_T[], ACE_Array_Deleter<ACE_WCHAR_T>> name_urep (name.rep ());
+      std::unique_ptr<ACE_WCHAR_T[], ACE_Array_Deleter<ACE_WCHAR_T>> value_urep (value.rep ());
       ACE_NS_String new_name (name_rep, name_urep.get (), name_len);
       ACE_NS_String new_value (value_rep, value_urep.get (), value_len);
 
@@ -171,13 +172,11 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::shared_bind_i (
       ACE_NS_Internal new_internal (new_value, new_type);
       int result = -1;
 
-      if (rebind == 0)
+      if (!rebind)
         {
           // Do a normal bind.  This will fail if there's already an
           // <new_internal> with the same name.
-          result = this->name_space_map_->bind (new_name,
-                                                new_internal,
-                                                this->allocator_);
+          result = this->name_space_map_->bind (new_name, new_internal, this->allocator_.get ());
 
           if (result == 1)
             {
@@ -197,7 +196,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::shared_bind_i (
 
           result = this->name_space_map_->rebind (new_name, new_internal,
                                                   old_name, old_internal,
-                                                  this->allocator_);
+                                                  this->allocator_.get ());
           if (result == 1)
             {
               // Free up the memory we allocated in shared_bind().
@@ -252,9 +251,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::unbind_i (
   ACE_WRITE_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
   ACE_NS_String ns_name (name);
   ACE_NS_Internal ns_internal;
-  if (this->name_space_map_->unbind (ns_name,
-                                     ns_internal,
-                                     this->allocator_) != 0)
+  if (this->name_space_map_->unbind (ns_name, ns_internal, this->allocator_.get ()) != 0)
     {
       return -1;
     }
@@ -324,9 +321,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::resolve_i (
   ACE_NS_Internal ns_internal;
   ACE_NS_String nbc_string; // Note the classy variable name! :)
 
-  if (this->name_space_map_->find (ns_name,
-                                   ns_internal,
-                                   this->allocator_) != 0)
+  if (this->name_space_map_->find (ns_name, ns_internal, this->allocator_.get ()) != 0)
     {
       return -1;
     }
@@ -372,9 +367,6 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::open (
 
 template <ACE_MEM_POOL_1, class ACE_LOCK>
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::ACE_Local_Name_Space ()
-  : allocator_ (0),
-    name_space_map_ (0),
-    name_options_ (nullptr)
 {
   ACE_TRACE ("ACE_Local_Name_Space::ACE_Local_Name_Space");
 }
@@ -383,26 +375,13 @@ template <ACE_MEM_POOL_1, class ACE_LOCK>
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::ACE_Local_Name_Space (
   ACE_Naming_Context::Context_Scope_Type scope_in,
   ACE_Name_Options *name_options)
-  : allocator_ (0),
-    name_space_map_ (0),
-    name_options_ (name_options),
-    lock_ (0)
+  : name_options_ (name_options)
 {
   ACE_TRACE ("ACE_Local_Name_Space::ACE_Local_Name_Space");
   if (this->open (scope_in) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,  ACE_TEXT ("%p\n"),  ACE_TEXT ("ACE_Local_Name_Space::ACE_Local_Name_Space")));
     }
-}
-
-template <ACE_MEM_POOL_1, class ACE_LOCK>
-ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::~ACE_Local_Name_Space ()
-{
-  ACE_TRACE ("ACE_Local_Name_Space::~ACE_Local_Name_Space");
-
-  // Remove the map.
-  delete this->allocator_;
-  delete this->lock_;
 }
 
 ACE_ALLOC_HOOK_DEFINE_Tcc(ACE_Local_Name_Space)
@@ -460,13 +439,13 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::create_manager_i ()
 
   ACE_OS::strncat (lock_name_for_local_name_space,
                    ACE_DIRECTORY_SEPARATOR_STR,
-                   length -  ACE_OS::strlen (lock_name_for_local_name_space));
+                   length - ACE_OS::strlen (lock_name_for_local_name_space) - 1);
   ACE_OS::strncat (lock_name_for_local_name_space,
                    ACE_TEXT ("name_space_"),
-                   length -  ACE_OS::strlen (lock_name_for_local_name_space));
+                   length - ACE_OS::strlen (lock_name_for_local_name_space) - 1);
   ACE_OS::strncat (lock_name_for_local_name_space,
                    postfix,
-                   length -  ACE_OS::strlen (lock_name_for_local_name_space));
+                   length - ACE_OS::strlen (lock_name_for_local_name_space) - 1);
 
   length = std::size (lock_name_for_backing_store);
   ACE_OS::strsncpy (lock_name_for_backing_store,
@@ -474,19 +453,16 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::create_manager_i ()
                     length);
   ACE_OS::strncat (lock_name_for_backing_store,
                    ACE_DIRECTORY_SEPARATOR_STR,
-                   length -  ACE_OS::strlen (lock_name_for_backing_store));
+                   length - ACE_OS::strlen (lock_name_for_backing_store) - 1);
   ACE_OS::strncat (lock_name_for_backing_store,
                    ACE_TEXT ("backing_store_"),
-                   length -  ACE_OS::strlen (lock_name_for_backing_store));
-  ACE_OS::strncat (lock_name_for_backing_store,
-                   postfix,
-                   length - ACE_OS::strlen (ACE_TEXT ("backing_store_")));
+                   length - ACE_OS::strlen (lock_name_for_backing_store) - 1);
+  ACE_OS::strncat (lock_name_for_backing_store, postfix, length - ACE_OS::strlen (lock_name_for_backing_store) - 1);
 
   // Create the allocator with the appropriate options.
-  ACE_NEW_RETURN (this->allocator_,
-                  ALLOCATOR (this->context_file_,
-                             lock_name_for_backing_store,
-                             &options), -1);
+  ALLOCATOR *allocator {};
+  ACE_NEW_RETURN (allocator, ALLOCATOR (this->context_file_, lock_name_for_backing_store, &options), -1);
+  this->allocator_.reset (allocator);
 
   if (ACE_LOG_MSG->op_status ())
     {
@@ -495,9 +471,9 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::create_manager_i ()
                         -1);
     }
 
-  ACE_NEW_RETURN (this->lock_,
-                  ACE_LOCK (lock_name_for_local_name_space),
-                  -1);
+  ACE_LOCK *lock {};
+  ACE_NEW_RETURN (lock, ACE_LOCK (lock_name_for_local_name_space), -1);
+  this->lock_.reset (lock);
 
 #if !defined (ACE_LACKS_ACCESS)
   // Now check if the backing store has been created successfully
@@ -548,8 +524,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::create_manager_i ()
           ns_map = this->allocator_->malloc (map_size);
 
           // Initialize the map into its memory location (e.g., shared memory).
-          this->name_space_map_ =
-            new (ns_map) ACE_Name_Space_Map <ALLOCATOR> (this->allocator_);
+          this->name_space_map_ = new (ns_map) ACE_Name_Space_Map <ALLOCATOR> (this->allocator_.get ());
 
           if (this->allocator_->bind (ACE_NAME_SERVER_MAP, ns_map) == -1)
             {
@@ -656,15 +631,17 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_types_i (
 
   // Note that char_rep() allocates memory so we need to delete it
   char *pattern_rep = pattern.char_rep ();
+  bool const wildcard = pattern_rep == nullptr || pattern_rep[0] == '\0';
 
   // Check for wildcard case first.
-  if (ACE_OS::strcmp ("", pattern_rep) == 0)
-    ACE_ALLOCATOR_RETURN (compiled_regexp,
-                          ACE_OS::strdup (""),
-                          -1);
+  if (wildcard)
+    {
+      compiled_regexp = ACE_OS::strdup ("");
+    }
   else
-    // Compile the regular expression (the 0's cause ACE_OS::compile
-    // to allocate space).
+    {
+      // Compile the regular expression (the 0's cause ACE_OS::compile
+      // to allocate space).
 #if defined (ACE_HAS_REGEX)
       compiled_regexp = ACE_OS::compile (pattern_rep, 0, 0);
 #else
@@ -672,6 +649,17 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_types_i (
       // directly.
   compiled_regexp = pattern_rep;
 #endif /* ACE_HAS_REGEX */
+    }
+
+  if (compiled_regexp == nullptr)
+    {
+#if defined (ACE_HAS_ALLOC_HOOKS)
+      ACE_Allocator::instance ()->free (pattern_rep);
+#else
+      delete [] pattern_rep;
+#endif /* ACE_HAS_ALLOC_HOOKS */
+      return -1;
+    }
 
   int result = 1;
 
@@ -683,7 +671,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_types_i (
       char const *type = map_entry->int_id_.type ();
 
       // Everything matches the wildcard.
-      if (ACE_OS::strcmp ("", pattern_rep) == 0
+      if (wildcard
 #if defined (ACE_HAS_REGEX)
           || ACE_OS::step (type, compiled_regexp) != 0)
 #else
@@ -795,21 +783,36 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_type_entries_i (
   char *compiled_regexp {};
   // Note that char_rep() allocates memory so we need to delete it
   char *pattern_rep = pattern.char_rep ();
+  bool const wildcard = pattern_rep == nullptr || pattern_rep[0] == '\0';
 
   // Check for wildcard case first.
-  if (ACE_OS::strcmp ("", pattern_rep) == 0)
+  if (wildcard)
     {
       compiled_regexp = ACE_OS::strdup ("");
     }
   else
-    // Compile the regular expression (the 0's cause ACE_OS::compile
-    // to allocate space).
+    {
+      // Compile the regular expression (the 0's cause ACE_OS::compile
+      // to allocate space).
 #if defined (ACE_HAS_REGEX)
       compiled_regexp = ACE_OS::compile (pattern_rep, 0, 0);
 #else /* If we don't have regular expressions just the pattern
          directly. */
       compiled_regexp = pattern_rep;
 #endif /* ACE_HAS_REGEX */
+    }
+
+  if (compiled_regexp == nullptr)
+    {
+#if defined (ACE_HAS_ALLOC_HOOKS)
+      ACE_Allocator::instance ()->free (pattern_rep);
+#else
+      delete [] pattern_rep;
+#endif /* ACE_HAS_ALLOC_HOOKS */
+      return -1;
+    }
+
+  int result {};
 
   for (map_entry = nullptr;
        map_iterator.next (map_entry) != 0;
@@ -818,8 +821,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_type_entries_i (
       // Get the type.
       char const *type = map_entry->int_id_.type ();
 
-      if (ACE_OS::strcmp ("", pattern_rep) == 0 // Everything matches
-                                                // the wildcard.
+      if (wildcard // Everything matches the wildcard.
 #if defined (ACE_HAS_REGEX)
           || ACE_OS::step (type, compiled_regexp) != 0)
 #else /* If we don't have regular expressions just use strstr() for
@@ -832,7 +834,10 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_type_entries_i (
                                   map_entry->int_id_.type ());
 
           if (set.insert (entry) == -1)
-            return -1;
+            {
+              result = -1;
+              break;
+            }
         }
     }
 #if defined (ACE_HAS_REGEX)
@@ -846,7 +851,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_type_entries_i (
 #else
   delete [] pattern_rep;  // delete pattern_rep;
 #endif /* ACE_HAS_ALLOC_HOOKS */
-  return 0;
+  return result;
 }
 
 template <ACE_MEM_POOL_1, class ACE_LOCK> void

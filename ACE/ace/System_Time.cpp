@@ -8,12 +8,11 @@
 
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_time.h"
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_System_Time::ACE_System_Time (ACE_TCHAR const *poolname)
-  : shmem_ (nullptr)
-  , delta_time_ (nullptr)
 {
   ACE_TRACE ("ACE_System_Time::ACE_System_Time");
 
@@ -43,17 +42,17 @@ ACE_System_Time::ACE_System_Time (ACE_TCHAR const *poolname)
     }
   else
     {
-      ACE_OS::strsncpy (this->poolname_, poolname, (std::size (this->poolname_)));
+      ACE_OS::strsncpy (this->poolname_, poolname, std::size (this->poolname_));
     }
 
-  ACE_NEW (this->shmem_,
-           ALLOCATOR (this->poolname_));
+  ALLOCATOR *shmem {};
+  ACE_NEW (shmem, ALLOCATOR (this->poolname_));
+  this->shmem_.reset (shmem);
 }
 
 ACE_System_Time::~ACE_System_Time ()
 {
   ACE_TRACE ("ACE_System_Time::~ACE_System_Time");
-  delete this->shmem_;
 }
 
 // Get the local system time.

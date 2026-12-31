@@ -58,7 +58,7 @@ disable_signal (int sigmin, int sigmax)
   if (ACE_OS::sigemptyset (&signal_set) == - 1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Error: (%P|%t):%p\n"),
+                  ACE_TEXT ("Error: (%P|%t): %p\n"),
                   ACE_TEXT ("sigemptyset failed")));
     }
 
@@ -168,9 +168,12 @@ get_dh1024 ()
   static unsigned char dh1024_g[]={
     0x02,
   };
-  DH *dh;
+  DH *dh = DH_new ();
 
-  if ((dh=DH_new()) == 0) return(0);
+  if (dh == nullptr)
+    {
+      return nullptr;
+    }
 
   BIGNUM* p = BN_bin2bn(dh1024_p,sizeof(dh1024_p),0);
   BIGNUM* g = BN_bin2bn(dh1024_g,sizeof(dh1024_g),0);
@@ -178,7 +181,7 @@ get_dh1024 ()
   if ((p == nullptr) || (g == nullptr))
     {
       DH_free(dh);
-      return(0);
+      return nullptr;
     }
 
 #if (OPENSSL_VERSION_NUMBER < 0x10100000L)
@@ -188,7 +191,7 @@ get_dh1024 ()
   DH_set0_pqg(dh, p, nullptr, g);
 #endif
 
-  return(dh);
+  return dh;
 }
 
 extern "C" DH*
@@ -210,7 +213,7 @@ tmp_dh_callback (SSL *s, int is_export, int keylength)
       ACE_TEXT ("tmp_dh_callback, unsupported key length, %d\n"),
       keylength));
   }
-  return(0);
+  return nullptr;
 }
 
 bool
@@ -547,13 +550,13 @@ public:
 
   int cancel () override;
 
-  virtual int validate_connection (const ACE_Asynch_Accept::Result &result,
-    ACE_INET_Addr const &remote, const ACE_INET_Addr& local);
+  int validate_connection (const ACE_Asynch_Accept::Result &result,
+    const ACE_INET_Addr &remote, const ACE_INET_Addr& local);
 
   Server_Service_Handler *make_handler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int accept (size_t bytes_to_read = 0, const void *act = {});
+  int accept (size_t bytes_to_read = 0, const void *act = {}) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
   void handle_accept (ACE_Asynch_Accept::Result const &result) override;
@@ -620,7 +623,7 @@ Acceptor::validate_connection (ACE_Asynch_Accept::Result const& result,
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, -1);
 
-  if (0 != this->service_handler_ && result.success ())
+  if (this->service_handler_ != nullptr && result.success ())
   {
     return 0;
   }
@@ -635,7 +638,7 @@ Acceptor::make_handler ()
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, nullptr);
 
-  ACE_ASSERT (0 != this->service_handler_);
+  ACE_ASSERT (this->service_handler_ != nullptr);
   Server_Service_Handler *service_handler = this->service_handler_;
   this->service_handler_ = nullptr;
   return service_handler;
@@ -1024,12 +1027,12 @@ public:
   ~Connector () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int connect (
-    ACE_INET_Addr const &remote_sap,
-    ACE_INET_Addr const &local_sap =
+  int connect (
+    const ACE_INET_Addr &remote_sap,
+    const ACE_INET_Addr &local_sap =
       (const ACE_INET_Addr &)ACE_Addr::sap_any,
     int reuse_addr = 1,
-    void const *act = nullptr);
+    const void *act = nullptr) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
   int validate_connection (
@@ -1111,7 +1114,7 @@ Connector::make_handler ()
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, nullptr);
 
-  ACE_ASSERT(0 != this->service_handler_);
+  ACE_ASSERT (this->service_handler_ != nullptr);
   Client_Service_Handler *service_handler = this->service_handler_;
   this->service_handler_ = nullptr;
   return service_handler;

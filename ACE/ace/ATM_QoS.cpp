@@ -2,6 +2,12 @@
 
 #if defined (ACE_HAS_ATM)
 
+#include "ace/Log_Category.h"
+#include "ace/OS_NS_stdio.h"
+#include "ace/OS_NS_stdlib.h"
+#include "ace/OS_NS_string.h"
+#include <memory>
+
 #if !defined (__ACE_INLINE__)
 #include "ace/ATM_QoS.inl"
 #endif /* __ACE_INLINE__ */
@@ -193,8 +199,8 @@ ACE_ATM_QoS::ACE_ATM_QoS(int rate,
                 15,
                 ACE_DEFAULT_THREAD_PRIORITY );
 
-  qos_.sending_flowspec (send_fspec);
-  qos_.receiving_flowspec (recv_fspec);
+  qos_.sending_flowspec (std::addressof (send_fspec));
+  qos_.receiving_flowspec (std::addressof (recv_fspec));
 #elif defined (ACE_HAS_FORE_ATM_XTI)
   ACE_UNUSED_ARG (rate);
   ACE_UNUSED_ARG (pktSize);
@@ -329,7 +335,7 @@ ACE_ATM_QoS::set_cbr_rate (int rate,
   ACE_OS::memcpy(ie_ptr->IE, &ie_qos, sizeof(ATM_QOS_CLASS_IE));
   */
 
-  const int BYTES_PER_ATM_CELL = 53;
+  constexpr int BYTES_PER_ATM_CELL = 53;
   ACE_OS::memset(&qos_, 0, sizeof(ATM_QoS));
   // Setting the token rate sets the minimum rate. 3 Mbits/sec seems too high.
   //  Certainly for Vaudeville audio, we only need about 1000 c/s which is

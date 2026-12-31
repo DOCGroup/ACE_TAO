@@ -11,6 +11,8 @@
 #include "Notify_PushConsumer.h"
 #include "Notify_PushSupplier.h"
 
+#include <atomic>
+
 #if defined(_MSC_VER)
 #pragma warning(push)
 #pragma warning(disable:4250)
@@ -23,8 +25,10 @@ class Event_AnyPushConsumer : public TAO_Notify_Tests_PushConsumer
 public:
   explicit Event_AnyPushConsumer (Simple_Test *test_client);
 
-  // = PushSupplier methods
+  /// @name PushConsumer operations
+  /// @{
   void push (CORBA::Any const &data) override;
+  /// @}
 
 protected:
   Simple_Test * test_client_;
@@ -73,7 +77,7 @@ protected:
   void create_EC ();
 
   /// Number of events received so far.
-  ACE_Atomic_Op <TAO_SYNCH_MUTEX, int> result_count_;
+  std::atomic<int> result_count_ {0};
 
   /// Number of events to send
   int event_count_;

@@ -357,14 +357,9 @@ TAO_OutStream::print (char const *format, ...)
     {
       this->flush_pending_whitespace ();
     }
-  int result {};
   va_list ap;
   va_start (ap, format);
-  ACE_OSCALL (::vfprintf (this->fp_,
-                          format,
-                          ap),
-              int,
-              result);
+  int const result = std::vfprintf (this->fp_, format, ap);
   va_end (ap);
   this->consecutive_newlines_ = 0;
 

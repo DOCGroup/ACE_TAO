@@ -108,10 +108,12 @@ worker (void*)
   ACE_Reactor::instance ()->owner (ACE_OS::thr_self ());
 
   for (;;)
-    if (ACE_Reactor::instance ()->handle_events () == -1)
       {
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%t) exception return\n")));
-        break;
+        if (ACE_Reactor::instance ()->handle_events () == -1)
+          {
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%t) exception return\n")));
+            break;
+          }
       }
 
   return ACE_THR_FUNC_RETURN_NULL;

@@ -5,7 +5,6 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "FT_ReplicationManagerFaultAnalyzer.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/FT_NotifierC.h"
@@ -15,14 +14,14 @@
 #include "orbsvcs/PortableGroup/PG_Operators.h"
 #include "orbsvcs/FaultTolerance/FT_IOGR_Property.h"
 #include "tao/debug.h"
+#include <cstring>
 #include <iostream>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::FT_ReplicationManagerFaultAnalyzer::FT_ReplicationManagerFaultAnalyzer (
-  TAO::FT_ReplicationManager *replication_manager)
-  : replication_manager_ (
-      replication_manager)
+  TAO::FT_ReplicationManager * replication_manager)
+  : replication_manager_ (replication_manager)
 {
 }
 
@@ -109,19 +108,19 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event (
   }
 
   // A specific object at a location failed.
-  if ((result == 0) && (fault_event_desc.object_at_location_failed))
+  if ((result == 0) && fault_event_desc.object_at_location_failed)
   {
     result = this->single_replica_failure (fault_event_desc);
   }
 
   // All objects at location failed.
-  if ((result == 0) && (fault_event_desc.all_at_location_failed))
+  if ((result == 0) && fault_event_desc.all_at_location_failed)
   {
     result = this->location_failure (fault_event_desc);
   }
 
   // All objects of type at location failed.
-  if ((result == 0) && (fault_event_desc.all_of_type_at_location_failed))
+  if ((result == 0) && fault_event_desc.all_of_type_at_location_failed)
   {
     result = this->type_failure (fault_event_desc);
   }

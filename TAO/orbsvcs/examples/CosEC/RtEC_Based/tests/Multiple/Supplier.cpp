@@ -1,12 +1,6 @@
 #include "Supplier.h"
 #include "ace/Get_Opt.h"
 
-Supplier::Supplier ()
-  : event_count_ (1)
-{
-  // No-Op.
-}
-
 int
 Supplier::parse_args (int argc, ACE_TCHAR *argv [])
 {
@@ -110,9 +104,9 @@ Supplier::run ()
     {
       // Create an Any type to pass to the Cos EC.
       CORBA::Any any {};
-      any <<= CORBA::Long (50);
+      any <<= static_cast<CORBA::Long> (50);
 
-      this->open (this->cos_ec_);
+      this->open (this->cos_ec_.in ());
 
       this->connect ();
 
@@ -134,7 +128,7 @@ Supplier::run ()
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception ("Exception in CosEC_Multiple::run\n");
+      ex._tao_print_exception (ACE_TEXT ("Exception in CosEC_Multiple::run\n"));
     }
 }
 

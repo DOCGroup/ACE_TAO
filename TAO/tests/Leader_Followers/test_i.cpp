@@ -1,4 +1,5 @@
 #include "test_i.h"
+#include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
 
 test_i::test_i (CORBA::ORB_ptr orb)

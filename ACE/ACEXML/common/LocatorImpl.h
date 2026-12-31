@@ -15,6 +15,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ACEXML/common/Locator.h"
+#include <memory>
 
 /**
  * @class ACEXML_LocatorImpl
@@ -116,9 +117,9 @@ public:
   void reset ();
 
 private:
-  ACEXML_Char *publicId_;
-  ACEXML_Char *systemId_;
-  int lineNumber_;
+  std::unique_ptr<ACEXML_Char[]> publicId_ {};
+  std::unique_ptr<ACEXML_Char[]> systemId_ {};
+  int lineNumber_ {1};
   int columnNumber_ {};
 };
 

@@ -1,8 +1,7 @@
 #include "server_i.h"
 
 server_i::server_i (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb)),
-    client_ ()
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 

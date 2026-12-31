@@ -69,7 +69,7 @@ public:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
   void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri) override;
-  //@}
+  /// @}
 
 private:
   /// The CDR encapsulation coder/decoder used to retrieve data

@@ -109,7 +109,7 @@ public:
 protected:
   ACE_Base_Thread_Adapter (ACE_THR_FUNC user_func,
                            void *arg,
-                           ACE_THR_C_FUNC entry_point = (ACE_THR_C_FUNC) ACE_THREAD_ADAPTER_NAME,
+                           ACE_THR_C_FUNC entry_point = reinterpret_cast<ACE_THR_C_FUNC> (ACE_THREAD_ADAPTER_NAME),
                            ACE_OS_Thread_Descriptor *td = nullptr
 # if defined (ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS)
                            , ACE_SEH_EXCEPT_HANDLER selector = nullptr

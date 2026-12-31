@@ -1,12 +1,5 @@
 #include "INS_i.h"
 
-// Set the ORB pointer.
-void
-INS_i::orb (CORBA::ORB_ptr o)
-{
-  this->orb_ = CORBA::ORB::_duplicate (o);
-}
-
 char *
 INS_i::test_ins ()
 {

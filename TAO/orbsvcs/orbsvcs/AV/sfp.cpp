@@ -1,34 +1,15 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstdlib>
-#include <cstring>
-#include <memory>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/sfp.h"
 #include "tao/debug.h"
 #include "ace/ARGV.h"
 #include "ace/OS_NS_strings.h"
 
+#include <cstring>
+#include <memory>
+#include <string>
+#include <cstdlib>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-// default arguments to pass to use for the ORB
-char const TAO_SFP_Base::TAO_SFP_ORB_ARGUMENTS[] = "-ORBObjRefStyle URL";
-
-// SFP magic numbers
-char const TAO_SFP_Base::TAO_SFP_MAGIC_NUMBER[] = "=SFP";
-char const TAO_SFP_Base::TAO_SFP_FRAGMENT_MAGIC_NUMBER[] = "FRAG";
-char const TAO_SFP_Base::TAO_SFP_START_MAGIC_NUMBER[] = "=STA";
-char const TAO_SFP_Base::TAO_SFP_CREDIT_MAGIC_NUMBER[] = "=CRE";
-char const TAO_SFP_Base::TAO_SFP_STARTREPLY_MAGIC_NUMBER[] = "=STR";
-
-// SFP version 1.0
-unsigned char const TAO_SFP_Base::TAO_SFP_MAJOR_VERSION = 1;
-unsigned char const TAO_SFP_Base::TAO_SFP_MINOR_VERSION = 0;
-
-// lengths of various SFP headers
-unsigned char const TAO_SFP_Base::TAO_SFP_FRAME_HEADER_LEN = 12;
-unsigned char const TAO_SFP_Base::TAO_SFP_MESSAGE_SIZE_OFFSET = 8;
-unsigned char const TAO_SFP_Base::TAO_SFP_FRAGMENT_SIZE_OFFSET = 16;
 
 u_int TAO_SFP_Base::frame_header_len;
 u_int TAO_SFP_Base::start_reply_len;
@@ -153,10 +134,10 @@ TAO_SFP_Base::handle_input (TAO_AV_Transport *transport,
         {
           return result;
         }
-        int result =TAO_SFP_Base::read_frame (transport, state.frame_header_, state, frame_info);
-        if (result < 0)
+        int const frame_result = TAO_SFP_Base::read_frame (transport, state.frame_header_, state, frame_info);
+        if (frame_result < 0)
         {
-          return result;
+          return frame_result;
         }
         break;
       }
@@ -207,7 +188,6 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
                           TAO_AV_frame_info *&frame_info)
 {
   ACE_Message_Block *message_block {};
-  int result = -1;
 
   if (TAO_debug_level > 0)
   {
@@ -215,20 +195,22 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
   }
   // Check to see what the length of the message is.
   int const byte_order = frame_header.flags & 0x1;
-  int message_len = frame_header.message_size;
+  size_t const message_len = frame_header.message_size;
+  if (message_len < frame_header_len || message_len > state.static_frame_.size ())
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "SFP::read_frame: invalid message size\n"), -1);
+    }
 
 //       ACE_NEW_RETURN (message_block,
 //                       ACE_Message_Block (message_len),
 //                       0);
   state.static_frame_.rd_ptr (state.static_frame_.base ());
   state.static_frame_.wr_ptr (state.static_frame_.base ());
-  int n = transport->recv (state.static_frame_.rd_ptr (), message_len);
-  if (n == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"SFP::handle_input -peek"),0);
-  else if (n==0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"SFP::handle_input -peek"),0);
-  else if (n != message_len)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"SFP::read_simple_frame:message truncated\n"),0);
+  ssize_t const n = transport->recv (state.static_frame_.rd_ptr (), message_len);
+  if (n < 0 || static_cast<size_t> (n) != message_len)
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "SFP::read_frame: message truncated\n"), -1);
+    }
   message_block = std::addressof (state.static_frame_);
   // print the buffer.
   //      this->dump_buf (message,n);
@@ -239,6 +221,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
   TAO_SFP_Fragment_Table_Entry *fragment_entry {};
   if (frame_header.flags & 0x2)
     {
+      int result {};
       if (TAO_debug_level > 0)
       {
         ORBSVCS_DEBUG ((LM_DEBUG,"fragmented frame:0th fragment\n"));
@@ -286,7 +269,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
         }
       if (TAO_debug_level > 0)
       {
-        ORBSVCS_DEBUG ((LM_DEBUG,"Length of 0th fragment= %d\n",data->length ()));
+        ORBSVCS_DEBUG ((LM_DEBUG,"Length of 0th fragment= %B\n",data->length ()));
       }
       TAO_SFP_Fragment_Table *fragment_table {};
       result = state.fragment_table_map_.find (ssrc,fragment_table);
@@ -390,7 +373,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
       state.more_fragments_ = false;
       state.frame_block_ = message_block;
     }
-  if (state.more_fragments_ == 0)
+  if (!state.more_fragments_)
     {
       if (fragment_entry != nullptr)
         {
@@ -412,28 +395,41 @@ TAO_SFP_Base::read_fragment (TAO_AV_Transport *transport,
   TAO_SFP_Fragment_Table_Entry *fragment_entry {};
   int result = -1;
 
-  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"frag_number = %d, frag_size = %d,source_id  = %d sequnce_num = %d\n",
-              fragment.frag_number,fragment.frag_sz,fragment.source_id,fragment.sequence_num));
+  if (TAO_debug_level > 0)
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                      "frag_number = %u, frag_size = %u,source_id  = %u sequnce_num = %u\n",
+                      fragment.frag_number,fragment.frag_sz,fragment.source_id,fragment.sequence_num));
+    }
+
+  if (fragment.frag_sz < fragment_len)
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "SFP::read_fragment: invalid fragment size\n"), -1);
+    }
 
   ACE_Message_Block *data;
   ACE_NEW_RETURN (data, ACE_Message_Block(fragment.frag_sz), -1);
+  ACE_Message_Block_Unique_Ptr data_owner (data);
 
   // Read the fragment.
-  int n = transport->recv (data->wr_ptr (), fragment.frag_sz);
-  if ((n == -1) || (n==0))
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"TAO_SFP::read_fragment:%p",""),-1);
+  ssize_t const n = transport->recv (data->wr_ptr (), fragment.frag_sz);
+  if (n < 0 || static_cast<size_t> (n) != fragment.frag_sz)
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "SFP::read_fragment: fragment truncated\n"), -1);
+    }
   // move past the fragment header.
   data->rd_ptr (fragment_len);
   data->wr_ptr (n);
   //  TAO_SFP_Base::dump_buf (data->rd_ptr (),data->length ());
-  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"length of %dth fragment is: %d\n",
-              fragment.frag_number,
-              data->length ()));
+  if (TAO_debug_level > 0)
+  {
+    ORBSVCS_DEBUG ((LM_DEBUG, "length of %uth fragment is: %B\n", fragment.frag_number, data->length ()));
+  }
 
   TAO_SFP_Fragment_Node *new_node;
   ACE_NEW_RETURN (new_node, TAO_SFP_Fragment_Node, -1);
   new_node->fragment_info_ = fragment;
-  new_node->data_ = data;
+  new_node->data_ = data_owner.release ();
   TAO_SFP_Fragment_Table *fragment_table {};
   result = state.fragment_table_map_.find (fragment.source_id,fragment_table);
   if (result != 0)
@@ -494,7 +490,11 @@ TAO_SFP_Base::read_fragment (TAO_AV_Transport *transport,
 ACE_Message_Block*
 TAO_SFP_Base::check_all_fragments (TAO_SFP_Fragment_Table_Entry *fragment_entry)
 {
-  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"table size: %d, num_fragments: %d\n",fragment_entry->fragment_set_.size (),fragment_entry->num_fragments_));
+  if (TAO_debug_level > 0)
+  {
+    ORBSVCS_DEBUG ((LM_DEBUG,"table size: %B, num_fragments: %B\n",
+                   fragment_entry->fragment_set_.size (),fragment_entry->num_fragments_));
+  }
   // check to see if all the frames have been received.
   if (fragment_entry->fragment_set_.size () == fragment_entry->num_fragments_)
     {
@@ -715,18 +715,17 @@ int
 TAO_SFP_Base::peek_message_type (TAO_AV_Transport *transport,
                                  flowProtocol::MsgType &msg_type)
 {
-  char peek_buffer [TAO_SFP_MAGIC_NUMBER_LEN+2];// 2 is for flags + message_type.
-  int peek_len = TAO_SFP_MAGIC_NUMBER_LEN +2;
+  // The flags and message type follow the magic number.
+  char peek_buffer[TAO_SFP_MAGIC_NUMBER_LEN + 2];
+  ssize_t const n = transport->recv (peek_buffer, sizeof (peek_buffer), MSG_PEEK);
+  if (n < TAO_SFP_MAGIC_NUMBER_LEN)
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "SFP::handle_input - incomplete header\n"), -1);
+    }
+
   char magic_number[TAO_SFP_MAGIC_NUMBER_LEN + 1];
-  ssize_t const n =transport->recv (peek_buffer, peek_len, MSG_PEEK);
-  ACE_OS::strncpy (magic_number,
-                   peek_buffer,
-                   TAO_SFP_MAGIC_NUMBER_LEN);
-  magic_number [TAO_SFP_MAGIC_NUMBER_LEN] = 0;
-  if (n == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"SFP::handle_input -peek"),-1);
-  else if (n==0)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"SFP::handle_input -peek"),-1);
+  std::memcpy (magic_number, peek_buffer, TAO_SFP_MAGIC_NUMBER_LEN);
+  magic_number[TAO_SFP_MAGIC_NUMBER_LEN] = '\0';
 
   if (std::strcmp (magic_number,TAO_SFP_START_MAGIC_NUMBER) == 0)
     {
@@ -746,6 +745,10 @@ TAO_SFP_Base::peek_message_type (TAO_AV_Transport *transport,
     }
   else if (std::strcmp (magic_number,TAO_SFP_MAGIC_NUMBER) == 0)
     {
+      if (n < static_cast<ssize_t> (sizeof (peek_buffer)))
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, "SFP::handle_input - incomplete frame header\n"), -1);
+        }
       if (TAO_debug_level > 0)
       {
         ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t) frameHeader received\n"));
@@ -785,17 +788,19 @@ TAO_SFP_Base::read_start_message (TAO_AV_Transport *transport,
                                   flowProtocol::Start &start,
                                   TAO_InputCDR &input)
 {
-  input.grow (start_len);
-  char *buf = input.rd_ptr ();
-  int n = transport->recv (buf, start_len);
-  if (n != static_cast<int> (start_len))
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"%p","TAO_SFP_Base::read_start\n"),0);
-  else
+  if (input.grow (start_len) != 0)
     {
-      if (!(input >> start))
-        {
-          return -1;
-        }
+      return -1;
+    }
+  char *buf = input.rd_ptr ();
+  ssize_t const n = transport->recv (buf, start_len);
+  if (n != static_cast<ssize_t> (start_len))
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_SFP_Base::read_start_message: incomplete message\n"), -1);
+    }
+  if (!(input >> start))
+    {
+      return -1;
     }
   return 0;
 }
@@ -805,17 +810,19 @@ TAO_SFP_Base::read_start_reply_message (TAO_AV_Transport *transport,
                                         flowProtocol::StartReply &start_reply,
                                         TAO_InputCDR &input)
 {
-  input.grow (start_len);
-  char *buf = input.rd_ptr ();
-  int n = transport->recv (buf, start_reply_len);
-  if (n != static_cast<int> (start_len))
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"%p","TAO_SFP_Base::read_start_reply_message"),0);
-  else
+  if (input.grow (start_reply_len) != 0)
     {
-      if (!(input >> start_reply))
-        {
-          return -1;
-        }
+      return -1;
+    }
+  char *buf = input.rd_ptr ();
+  ssize_t const n = transport->recv (buf, start_reply_len);
+  if (n != static_cast<ssize_t> (start_reply_len))
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_SFP_Base::read_start_reply_message: incomplete reply\n"), -1);
+    }
+  if (!(input >> start_reply))
+    {
+      return -1;
     }
   return 0;
 }
@@ -823,17 +830,19 @@ TAO_SFP_Base::read_start_reply_message (TAO_AV_Transport *transport,
 int
 TAO_SFP_Base::read_credit_message (TAO_AV_Transport *transport, flowProtocol::credit &credit, TAO_InputCDR &input)
 {
-  input.grow (start_len);
-  char *buf = input.rd_ptr ();
-  int n = transport->recv (buf, credit_len);
-  if (n != static_cast<int> (credit_len))
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"%p","TAO_SFP_Base::read_credit_message"),0);
-  else
+  if (input.grow (credit_len) != 0)
     {
-      if (!(input >> credit))
-        {
-          return -1;
-        }
+      return -1;
+    }
+  char *buf = input.rd_ptr ();
+  ssize_t const n = transport->recv (buf, credit_len);
+  if (n != static_cast<ssize_t> (credit_len))
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_SFP_Base::read_credit_message: incomplete message\n"), -1);
+    }
+  if (!(input >> credit))
+    {
+      return -1;
     }
   return 0;
 }
@@ -843,17 +852,19 @@ TAO_SFP_Base::read_endofstream_message (TAO_AV_Transport *transport,
                                         flowProtocol::frameHeader &endofstream,
                                         TAO_InputCDR &input)
 {
-  input.grow (start_len);
-  char *buf = input.rd_ptr ();
-  int n = transport->recv (buf, frame_header_len);
-  if (n != static_cast<int> (frame_header_len))
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"%p","TAO_SFP_Base::read_endofstream_message"),0);
-  else
+  if (input.grow (frame_header_len) != 0)
     {
-      if (!(input >> endofstream))
-        {
-          return -1;
-        }
+      return -1;
+    }
+  char *buf = input.rd_ptr ();
+  ssize_t const n = transport->recv (buf, frame_header_len);
+  if (n != static_cast<ssize_t> (frame_header_len))
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_SFP_Base::read_endofstream_message: incomplete message\n"), -1);
+    }
+  if (!(input >> endofstream))
+    {
+      return -1;
     }
   return 0;
 }
@@ -861,17 +872,19 @@ TAO_SFP_Base::read_endofstream_message (TAO_AV_Transport *transport,
 int
 TAO_SFP_Base::peek_frame_header (TAO_AV_Transport *transport, flowProtocol::frameHeader &header, TAO_InputCDR &input)
 {
-  input.grow (frame_header_len);
-  char *buf = input.rd_ptr ();
-  int n = transport->recv (buf, frame_header_len, MSG_PEEK);
-  if (n != static_cast<int> (frame_header_len))
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"%p","TAO_SFP_Base::read_endofstream_message"),0);
-  else
+  if (input.grow (frame_header_len) != 0)
     {
-      if (!(input >> header))
-        {
-          return -1;
-        }
+      return -1;
+    }
+  char *buf = input.rd_ptr ();
+  ssize_t const n = transport->recv (buf, frame_header_len, MSG_PEEK);
+  if (n != static_cast<ssize_t> (frame_header_len))
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_SFP_Base::peek_frame_header: incomplete message\n"), -1);
+    }
+  if (!(input >> header))
+    {
+      return -1;
     }
   return 0;
 }
@@ -879,17 +892,19 @@ TAO_SFP_Base::peek_frame_header (TAO_AV_Transport *transport, flowProtocol::fram
 int
 TAO_SFP_Base::peek_fragment_header (TAO_AV_Transport *transport, flowProtocol::fragment &fragment, TAO_InputCDR &input)
 {
-  input.grow (fragment_len);
-  char *buf = input.rd_ptr ();
-  int n = transport->recv (buf, fragment_len, MSG_PEEK);
-  if (n != static_cast<int> (fragment_len))
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,"%p","TAO_SFP_Base::read_endofstream_message"),0);
-  else
+  if (input.grow (fragment_len) != 0)
     {
-      if (!(input >> fragment))
-        {
-          return -1;
-        }
+      return -1;
+    }
+  char *buf = input.rd_ptr ();
+  ssize_t const n = transport->recv (buf, fragment_len, MSG_PEEK);
+  if (n != static_cast<ssize_t> (fragment_len))
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_SFP_Base::peek_fragment_header: incomplete message\n"), -1);
+    }
+  if (!(input >> fragment))
+    {
+      return -1;
     }
   return 0;
 }
@@ -899,14 +914,16 @@ TAO_SFP_Base::dump_buf (char *buffer,int size)
 {
   char *buf = buffer;
   if (TAO_debug_level > 0)
-    {
-      ORBSVCS_DEBUG ((LM_DEBUG,"\n========================================\n"));
-    }
-  for (int i {};i<size;i++)
+  {
+    ORBSVCS_DEBUG ((LM_DEBUG,"\n========================================\n"));
+  }
+  for (int i{}; i < size; ++i)
+  {
     if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,"%d ",buf[i]));
     }
+  }
   if (TAO_debug_level > 0)
   {
     ORBSVCS_DEBUG ((LM_DEBUG,"\n========================================\n"));
@@ -971,10 +988,13 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
       // if we have enough credit then we send.
       size_t total_length {};
       for (ACE_Message_Block* temp = frame; temp != nullptr; temp = temp->cont ())
+    {
+      total_length += temp->length ();
+    }
+      if (TAO_debug_level > 0)
       {
-        total_length += temp->length ();
+        ORBSVCS_DEBUG ((LM_DEBUG,"total_length of frame=%B\n",total_length));
       }
-      if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"total_length of frame=%d\n",total_length));
       if (total_length < (TAO_SFP_MAX_PACKET_SIZE -TAO_SFP_Base::frame_header_len))
         {
           if (frame_info != nullptr)
@@ -1196,7 +1216,7 @@ int
 TAO_SFP_Object::set_policies (TAO_AV_PolicyList const &policies)
 {
   TAO_AV_Policy *policy {};
-  for (CORBA::ULong i {};i<policies.length ();i++)
+  for (CORBA::ULong i {}; i < policies.length (); ++i)
     {
       policy = policies[i];
       switch (policies[i]->type ())
@@ -1229,9 +1249,8 @@ TAO_SFP_Consumer_Object::TAO_SFP_Consumer_Object (TAO_AV_Callback *callback,
   if (this->max_credit_ > 0)
     {
       sfp_options = "sfp:1.0:credit=";
-      char buf[10];
-      ACE_OS::sprintf(buf, "%d", this->max_credit_);
-      sfp_options += buf;
+      std::string const credit = std::to_string (this->max_credit_);
+      sfp_options += credit.c_str ();
     }
 }
 
@@ -1255,20 +1274,14 @@ TAO_SFP_Consumer_Object::handle_input ()
   }
   if (this->state_.is_complete ())
     {
-      this->callback_->receive_frame (this->state_.frame_block_,
-                                      frame_info);
-      // Now release the memory for the frame.
-      if (this->state_.frame_block_ != std::addressof (this->state_.static_frame_))
+      ACE_Message_Block * const frame_block = this->state_.frame_block_;
+      ACE_Message_Block_Unique_Ptr frame_block_owner;
+      if (frame_block != std::addressof (this->state_.static_frame_))
         {
-          ACE_Message_Block *temp = nullptr;
-          for (temp = this->state_.frame_block_;
-               temp != nullptr;
-               temp = temp->cont ())
-            {
-              temp->release ();
-              delete temp;
-            }
+          this->state_.frame_block_ = nullptr;
+          frame_block_owner.reset (frame_block);
         }
+      this->callback_->receive_frame (frame_block, frame_info);
       this->state_.reset ();
     }
   return 0;
@@ -1414,17 +1427,7 @@ TAO_AV_SFP_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
 // TAO_SFP_Frame_State
 
 TAO_SFP_Frame_State::TAO_SFP_Frame_State ()
-  :cdr (new ACE_Data_Block (ACE_CDR::DEFAULT_BUFSIZE,
-                            ACE_Message_Block::MB_DATA,
-                            0,
-                            0,
-                            0,
-                            0,
-                            0),
-        0,
-        TAO_ENCAP_BYTE_ORDER),
-   more_fragments_ (0),
-   frame_block_ (nullptr)
+  : cdr (ACE_CDR::DEFAULT_BUFSIZE, TAO_ENCAP_BYTE_ORDER)
 {
 }
 

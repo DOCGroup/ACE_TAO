@@ -14,12 +14,12 @@ EventSequenceConsumer_i::push_structured_events (CosNotification::EventBatch con
 
   char const *value {};
 
-  for (unsigned int n {}; n < events.length(); ++n) {
-    for (unsigned int i {}; i < events[n].filterable_data.length(); ++i) {
-      events[n].filterable_data[i].value >>= value;
-      std::cout << events[n].filterable_data[i].name.in () << "\t" << value << std::endl;
-    }
-  }
+  for (CORBA::ULong n {}; n < events.length (); ++n)
+    for (CORBA::ULong i {}; i < events[n].filterable_data.length (); ++i)
+      {
+        events[n].filterable_data[i].value >>= value;
+        std::cout << events[n].filterable_data[i].name.in () << "\t" << value << std::endl;
+      }
 }
 
 void

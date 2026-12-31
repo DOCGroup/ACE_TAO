@@ -18,6 +18,8 @@
 #include "ace/Sig_Handler.h"
 #include "ace/Condition_Recursive_Thread_Mutex.h"
 
+#include <memory>
+
 #if defined (ACE_HAS_DEFERRED_TIMER_COMMANDS)
 #  include "ace/Unbounded_Queue.h"
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -216,11 +218,11 @@ private:
 # endif /* ACE_HAS_DEFERRED_TIMER_COMMANDS */
 
   /// The underlying Timer_Queue.
+  /// Observed active queue; owned_timer_queue_ owns it when created by this adapter.
   TQ *timer_queue_ {};
 
-  /// Keeps track of whether we should delete the timer queue (if we
-  /// didn't create it, then we don't delete it).
-  bool delete_timer_queue_;
+  /// Owns the queue when this adapter creates it.
+  std::unique_ptr<TQ> owned_timer_queue_;
 
   /// The mutual exclusion mechanism that is required to use the
   /// @c condition_.

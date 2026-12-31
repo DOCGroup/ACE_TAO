@@ -4,21 +4,15 @@
  */
 
 #include "Identity_Client.h"
-#include <cstring>
 #include "IdentityC.h"
 #include "Load_BalancerC.h"
 
 #include "tao/debug.h"
 
 #include "ace/Get_Opt.h"
-#include "ace/OS_NS_string.h"
+#include "ace/OS_NS_stdlib.h"
 
-Identity_Client::Identity_Client ()
-  : group_factory_ior_ (0),
-    number_of_invocations_ (5),
-    use_random_ (false)
-{
-}
+#include <cstring>
 
 int
 Identity_Client::parse_args (int argc, ACE_TCHAR *argv[])
@@ -109,11 +103,9 @@ Identity_Client::run ()
                         -1);
     }
 
-  char const *group_name = 0;
-  if (this->use_random_)
-    group_name = "Identity, Random";
-  else
-    group_name = "Identity, Round Robin";
+  char const *group_name = this->use_random_
+    ? "Identity, Random"
+    : "Identity, Round Robin";
 
   ACE_DEBUG ((LM_DEBUG,
               "Identity_Client: Requesting Object Group "
@@ -144,8 +136,10 @@ Identity_Client::run ()
               "Identity_Client: The Group contains %u members:\n",
               id_list->length ()));
   for (CORBA::ULong i {}; i < id_list->length (); ++i)
-    ACE_DEBUG ((LM_DEBUG, "                 <%C>\n",
-                static_cast<char const*>((id_list[i]))));
+    {
+      ACE_DEBUG ((LM_DEBUG, "                 <%C>\n",
+                  static_cast<char const *> (id_list[i])));
+    }
 
   // Perform <number_of_invocations_> method calls on <Identity>
   // objects, which are members of the <Object_Group>.  Before each
@@ -208,6 +202,5 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     return 1;
   }
-  else
-    return 0;
+  return 0;
 }

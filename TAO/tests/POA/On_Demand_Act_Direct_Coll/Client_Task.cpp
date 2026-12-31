@@ -1,6 +1,6 @@
 #include "Client_Task.h"
-#include <cstring>
 #include "testC.h"
+#include <cstring>
 
 Client_Task::Client_Task (ACE_TCHAR const *ior,
                           CORBA::ORB_ptr corb,
@@ -39,36 +39,36 @@ Client_Task::svc ()
         {
           CORBA::String_var const the_string = test->get_string ();
           if (std::strcmp (the_string.in (), "Hello there!") != 0)
-             {
-               ACE_ERROR ((LM_ERROR,
+            {
+              ACE_ERROR ((LM_ERROR,
                           "(%P|%t) - Error, incorrect string returned <%C>\n",
                           the_string.in ()));
-             }
-           else
-             {
-               ACE_DEBUG ((LM_DEBUG, "(%P|%t) - OK , correct string returned <%C>\n",
-                 the_string.in ()));
-               }
+            }
+          else
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "(%P|%t) - OK, correct string returned <%C>\n",
+                          the_string.in ()));
+            }
         }
-      catch (CORBA::INTERNAL const&)
-         {
-           if (this->except_)
-             {
-               ACE_DEBUG ((LM_DEBUG,
-                   "OK: Client_Task Expected excep with "
-                   "direct collocation received\n"));
-                  status = 0;
-             }
-           else
-             {
-               ACE_ERROR ((LM_ERROR,
-                    "ERROR: Client_Task Unxpected exception with"
-                    "thru_poa collocation received\n"));
-                   status = 1;
-             }
-           corb_->destroy ();
-           return 1;
-         }
+      catch (CORBA::INTERNAL const &)
+        {
+          if (this->except_)
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "OK: Client_Task expected exception with "
+                          "direct collocation received\n"));
+            }
+          else
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "ERROR: Client_Task unexpected exception with "
+                          "thru_poa collocation received\n"));
+              status = 1;
+            }
+          this->corb_->destroy ();
+          return status;
+        }
     }
   catch (CORBA::Exception const &ex)
     {

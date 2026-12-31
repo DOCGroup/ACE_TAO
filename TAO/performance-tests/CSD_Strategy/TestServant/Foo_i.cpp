@@ -2,14 +2,7 @@
 #include "TestInf/AppShutdown.h"
 #include "ace/Time_Value.h"
 
-Foo_i::Foo_i()
-{
-  for (unsigned i = 0; i < 5; i++)
-    {
-      this->op_count_[i] = 0;
-    }
-}
-
+Foo_i::Foo_i () = default;
 
 Foo_i::~Foo_i () = default;
 
@@ -56,7 +49,7 @@ Foo_i::done ()
 void
 Foo_i::gather_stats (Foo_Statistics& stats)
 {
-  for (unsigned i = 0; i < 5; i++)
+  for (unsigned i = 0; i < this->op_count_.size (); ++i)
     {
       stats.actual (i + 1, this->op_count_[i]);
     }

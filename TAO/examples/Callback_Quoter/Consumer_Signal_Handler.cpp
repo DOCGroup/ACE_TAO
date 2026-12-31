@@ -41,8 +41,7 @@ Consumer_Signal_Handler::quit_on_signal ()
   // necessary to unregister and then shutdown.
   try
     {
-      if (consumer_handler_->unregistered_ != 1
-          && consumer_handler_->registered_ == 1)
+      if (!consumer_handler_->unregistered_ && consumer_handler_->registered_)
         {
           this->consumer_handler_->server_->unregister_callback
             (this->consumer_handler_->consumer_var_.in ());

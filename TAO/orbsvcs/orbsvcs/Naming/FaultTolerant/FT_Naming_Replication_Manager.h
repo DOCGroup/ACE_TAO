@@ -10,7 +10,6 @@
 #define FT_REPLICATOR_H
 
 #include "ace/config-lite.h"
-#include <string>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -22,6 +21,7 @@
 #include "ace/Task.h"
 
 #include <set>
+#include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -35,7 +35,7 @@ public:
   FT_Update_Replicant_i (FT_Update_Replicant_i &&) = delete;
   FT_Update_Replicant_i &operator= (FT_Update_Replicant_i const &) = delete;
   FT_Update_Replicant_i &operator= (FT_Update_Replicant_i &&) = delete;
-  FT_Update_Replicant_i (TAO_FT_Naming_Replication_Manager &owner);
+  explicit FT_Update_Replicant_i (TAO_FT_Naming_Replication_Manager &owner);
 
   void register_peer (::FT_Naming::UpdatePushNotifier_ptr peer,
                       ::FT_Naming::ReplicaInfo const &info,
@@ -73,7 +73,7 @@ public:
   using Replica_var = FT_Naming::UpdatePushNotifier_var;
   using Replica_ptr = FT_Naming::UpdatePushNotifier_ptr;
 
-  TAO_FT_Naming_Replication_Manager (TAO_FT_Naming_Server &owner);
+  explicit TAO_FT_Naming_Replication_Manager (TAO_FT_Naming_Server &owner);
   ~TAO_FT_Naming_Replication_Manager () override = default;
 
   int svc () override;
@@ -101,6 +101,7 @@ private:
   CORBA::ULongLong replica_seq_num_;
   TAO_FT_Naming_Server &server_;
   CORBA::ORB_var orb_;
+  /// Borrowed from the ORB core; the core owns the reactor.
   ACE_Reactor *reactor_ {};
   TAO_SYNCH_MUTEX lock_;
   bool notified_;

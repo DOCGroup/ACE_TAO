@@ -37,7 +37,7 @@ public:
   Connection_Handler () = default;
 
   /// Real constructor.
-  Connection_Handler (Connection_Config_Info const &);
+  explicit Connection_Handler (Connection_Config_Info const &);
   Connection_Handler (Connection_Handler const &) = delete;
   Connection_Handler (Connection_Handler &&) = delete;
   Connection_Handler &operator= (Connection_Handler const &) = delete;
@@ -116,7 +116,7 @@ protected:
   size_t total_bytes_ {};
 
   /// The current state of the proxy.
-  State state_ {IDLE};
+  State state_ {Connection_Handler::IDLE};
 
   /// Amount of time to wait between reconnection attempts.
   long timeout_ {1};

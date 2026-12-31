@@ -7,8 +7,6 @@
 #include "tao/CDR.h"
 #include <cstring>
 
-#include "ace/OS_NS_string.h"
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
@@ -38,7 +36,7 @@ namespace TAO
       PG_Utils::encode_properties (cdr,
                                    tg);
 
-    if (retval == 0)
+    if (!retval)
     {
       return retval;
     }

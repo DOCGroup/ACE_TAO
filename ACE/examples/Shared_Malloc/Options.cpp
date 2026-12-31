@@ -2,27 +2,23 @@
 #include "Options.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdlib.h"
-#include "ace/OS_NS_string.h"
 
-// Static Singleton instance.
-Options *Options::instance_ = nullptr;
+#include <memory>
 
 Options *
 Options::instance ()
 {
-  if (Options::instance_ == nullptr)
-    Options::instance_ = new Options ();
-
-  return Options::instance_;
+  static Options instance;
+  return std::addressof (instance);
 }
 
-char const *
+std::string const &
 Options::program_name () const
 {
   return this->program_name_;
 }
 
-char const *
+std::string const &
 Options::slave_name () const
 {
   return this->slave_name_;
@@ -112,31 +108,16 @@ Options::print_usage_and_die ()
   /* NOTREACHED */
 }
 
-Options::Options ()
-  : debug_ (0),
-    exec_slave_ (0),
-    iteration_count_ (100),
-    use_sbrk_ (0),
-    use_shmem_ (0),
-    max_msg_size_ (127),
-    spawn_count_ (1),
-    spawn_threads_ (1),
-    use_mmap_ (0),
-    child_ (0)
-{
-  ACE_OS::strcpy (this->slave_name_, "slave");
-}
-
 void
 Options::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("dehlL:mn:pst:T"));
 
-  ACE_OS::strcpy (this->program_name_, ACE_TEXT_ALWAYS_CHAR (argv[0]));
+  this->program_name_ = ACE_TEXT_ALWAYS_CHAR (argv[0]);
   ACE_LOG_MSG->open (argv[0]);
 
   // Put in a special-case check for child process.
-  if (ACE_OS::strcmp (this->program_name_, slave_name_) == 0)
+  if (this->program_name_ == this->slave_name_)
     {
       this->child_ = true;
       this->use_mmap_ = true;
@@ -193,6 +174,8 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
     }
 
   // Switch to using MMAP when the -p and -e options are enabled.
-  if (this->exec_slave_ == 1 && this->spawn_threads_ == 0)
-    this->use_mmap_ = 1;
+  if (this->exec_slave_ && !this->spawn_threads_)
+  {
+    this->use_mmap_ = true;
+  }
 }

@@ -15,8 +15,7 @@ class Test_Short
 public:
   Test_Short ();
 
-  /// dtor
-  ~Test_Short ();
+  ~Test_Short () = default;
 
   /// run the SII test
   int run_sii_test (Param_Test_ptr objref);
@@ -44,7 +43,7 @@ public:
 
 private:
   /// operation name
-  char *opname_;
+  char const *opname_;
 
   /// in parameter
   CORBA::Short in_;

@@ -18,8 +18,7 @@
 class AMI_Test_i : public POA_A::AMI_Test
 {
 public:
-  /// ctor
-  AMI_Test_i (CORBA::ORB_ptr orb);
+  explicit AMI_Test_i (CORBA::ORB_ptr orb);
 
   /// @name AMI_Test operations
   /// @{

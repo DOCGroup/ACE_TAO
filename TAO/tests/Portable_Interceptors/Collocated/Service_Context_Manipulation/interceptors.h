@@ -21,14 +21,13 @@ class Echo_Client_Request_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Client-side echo interceptor.  For checking interceptor visually only.
 public:
-  Echo_Client_Request_Interceptor (char const *orb_id);
-  ~Echo_Client_Request_Interceptor () override = default;
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor const &) = delete;
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor &&) = delete;
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor const &) = delete;
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor &&) = delete;
+  explicit Echo_Client_Request_Interceptor (char const *orb_id);
+  ~Echo_Client_Request_Interceptor () override = default;
 
   /// Canonical name of the interceptor.
   char * name () override;
@@ -46,13 +45,11 @@ public:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  char const *myname_;
+  char const *const myname_ { "Echo_Client_Interceptor" };
 
   /// The ID of the ORB where this interceptor was created, usually
   /// obtained from the ORBInitInfo.
   CORBA::String_var orb_id_;
-  // The ID of the ORB where this interceptor was created, usually
-  // obtained from the ORBInitInfo
 
   CORBA::ORB_var orb_;
 };
@@ -62,16 +59,13 @@ class Echo_Server_Request_Interceptor
   : public virtual PortableInterceptor::ServerRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Server-side echo interceptor.  For checking interceptor visually only.
 public:
-  Echo_Server_Request_Interceptor ();
-  // cotr.
+  Echo_Server_Request_Interceptor () = default;
   ~Echo_Server_Request_Interceptor ();
   Echo_Server_Request_Interceptor (Echo_Server_Request_Interceptor const &) = delete;
   Echo_Server_Request_Interceptor (Echo_Server_Request_Interceptor &&) = delete;
   Echo_Server_Request_Interceptor &operator= (Echo_Server_Request_Interceptor const &) = delete;
   Echo_Server_Request_Interceptor &operator= (Echo_Server_Request_Interceptor &&) = delete;
-  // dotr.
 
   /// Canonical name of the interceptor.
   char * name () override;
@@ -89,7 +83,7 @@ public:
   void send_other (PortableInterceptor::ServerRequestInfo_ptr) override;
 
 private:
-  char const *myname_;
+  char const *const myname_ { "Echo_Server_Interceptor" };
 };
 
 #if defined(_MSC_VER)

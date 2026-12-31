@@ -13,9 +13,6 @@ TAO_EC_RTCORBA_Factory::
 {
 }
 
-TAO_EC_RTCORBA_Factory::~TAO_EC_RTCORBA_Factory () = default;
-
-
 int
 TAO_EC_RTCORBA_Factory::init (int argc, ACE_TCHAR* argv[])
 {

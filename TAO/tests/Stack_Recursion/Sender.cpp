@@ -61,13 +61,13 @@ Sender::ping ()
 void
 Sender::shutdown ()
 {
-  if (this->is_done_ == false)
+  if (!this->is_done_)
     {
       ACE_GUARD (TAO_SYNCH_MUTEX,
                  ace_mon,
                  this->mutex_);
 
-      if (this->is_done_ == false)
+      if (!this->is_done_)
       {
         this->is_done_ = true;
       }

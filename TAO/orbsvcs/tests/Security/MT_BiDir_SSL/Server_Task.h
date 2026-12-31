@@ -21,20 +21,22 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class Server_Task : public ACE_Task_Base
 {
 public:
-  Server_Task &operator= (Server_Task const &) = delete;
-  Server_Task &operator= (Server_Task &&) = delete;
-  Server_Task (Sender_i *s,
+  Server_Task (Sender_i &sender,
                ACE_Manual_Event &event,
                int no_iterations,
                CORBA::ORB_ptr orb,
                ACE_Thread_Manager *thr_mgr);
+  Server_Task (Server_Task const &) = delete;
+  Server_Task (Server_Task &&) = delete;
+  Server_Task &operator= (Server_Task const &) = delete;
+  Server_Task &operator= (Server_Task &&) = delete;
 
   /// Thread entry point
   int svc () override;
 
 private:
-  /// The sender object
-  Sender_i *sender_;
+  /// The sender object, whose lifetime is managed by the POA.
+  Sender_i &sender_;
 
   /// The synchronizer
   ACE_Manual_Event &event_;

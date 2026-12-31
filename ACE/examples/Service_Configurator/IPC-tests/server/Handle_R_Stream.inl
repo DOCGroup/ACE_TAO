@@ -54,13 +54,17 @@ Handle_R_Stream::info (ACE_TCHAR **strp, size_t length) const
                    ACE_TEXT("tcp"),
                    ACE_TEXT("# tests remote stream\n"));
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == nullptr)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (buf);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
     {
-      ACE_OS::strncpy (*strp, buf, length);
+      ACE_OS::strsncpy (*strp, buf, length);
     }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (buf));
@@ -158,7 +162,7 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
 
   ACE_OS::puts (ACE_TEXT ("----------------------------------------"));
 
-  time_t const t = ACE_OS::time (0L);
+  time_t const t = ACE_OS::time (nullptr);
   ACE_TCHAR *cs = ACE_OS::ctime (&t);
 
   if (this->new_remote_stream.send (4,

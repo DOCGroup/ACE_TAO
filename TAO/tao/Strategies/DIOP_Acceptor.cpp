@@ -1,5 +1,4 @@
 #include "tao/Strategies/DIOP_Acceptor.h"
-#include <cstdlib>
 
 #if defined (TAO_HAS_DIOP) && (TAO_HAS_DIOP != 0)
 
@@ -11,8 +10,6 @@
 #include "tao/Codeset_Manager.h"
 #include "tao/CDR.h"
 
-#include "ace/OS_NS_string.h"
-
 #if !defined(__ACE_INLINE__)
 #include "tao/Strategies/DIOP_Acceptor.inl"
 #endif /* __ACE_INLINE__ */
@@ -21,6 +18,7 @@
 #include <cstring>
 #include <memory>
 #include <algorithm>
+#include <cstdlib>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -41,18 +39,14 @@ TAO_DIOP_Acceptor::~TAO_DIOP_Acceptor ()
   // strategies.
   this->close ();
 
-  delete [] this->addrs_;
-
-  for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
+  if (this->hosts_ != nullptr)
     {
-      CORBA::string_free (this->hosts_[i]);
+      for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
+        {
+          CORBA::string_free (this->hosts_[i]);
+        }
     }
-
-  delete [] this->hosts_;
 }
-
-// TODO =
-//    2) For V1.[1,2] there are tagged components
 
 int
 TAO_DIOP_Acceptor::create_profile (TAO::ObjectKey const & object_key,
@@ -352,13 +346,13 @@ TAO_DIOP_Acceptor::open (TAO_ORB_Core *orb_core,
 
   this->endpoint_count_ = 1;  // Only one hostname to store
 
-  ACE_NEW_RETURN (this->addrs_,
-                  ACE_INET_Addr[this->endpoint_count_],
-                  -1);
+  ACE_INET_Addr *addrs {};
+  ACE_NEW_RETURN (addrs, ACE_INET_Addr[this->endpoint_count_], -1);
+  this->addrs_.reset (addrs);
 
-  ACE_NEW_RETURN (this->hosts_,
-                  char *[this->endpoint_count_],
-                  -1);
+  char **hosts {};
+  ACE_NEW_RETURN (hosts, char *[this->endpoint_count_], -1);
+  this->hosts_.reset (hosts);
 
   this->hosts_[0] = nullptr;
 
@@ -669,7 +663,14 @@ TAO_DIOP_Acceptor::parse_address (char const *address,
             tmp_host[len] = '\0';
           }
         else
-          ACE_OS::strcpy (tmp_host, address);
+        {
+          size_t const len = std::strlen (address);
+          if (len >= sizeof (tmp_host))
+            {
+              return -1;
+            }
+          std::memcpy (tmp_host, address, len + 1);
+        }
       }
 
   if (!ipv6_in_host && !host_defaulted)
@@ -797,9 +798,11 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
   ACE_INET_Addr *if_addrs {};
   size_t if_cnt {};
 
-  if (ACE::get_ip_interfaces (if_cnt,
-                              if_addrs) != 0
-      && errno != ENOTSUP)
+  int const interface_result = ACE::get_ip_interfaces (if_cnt, if_addrs);
+  // The instantiation for this template is in tao/DIOP_Connector.cpp.
+  std::unique_ptr<ACE_INET_Addr[]> safe_if_addrs (if_addrs);
+
+  if (interface_result != 0 && errno != ENOTSUP)
     {
       // In the case where errno == ENOTSUP, if_cnt and if_addrs will
       // not be modified, and will each remain equal to zero.  This
@@ -817,10 +820,11 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
         }
 
       if_cnt = 1; // Force the network interface count to be one.
-      delete [] if_addrs;
-      ACE_NEW_RETURN (if_addrs,
-                      ACE_INET_Addr[if_cnt],
-                      -1);
+      safe_if_addrs.reset ();
+      ACE_INET_Addr *default_if_addrs {};
+      ACE_NEW_RETURN (default_if_addrs, ACE_INET_Addr[if_cnt], -1);
+      safe_if_addrs.reset (default_if_addrs);
+      if_addrs = safe_if_addrs.get ();
     }
 
   // Scan for the loopback interface since it shouldn't be included in
@@ -864,10 +868,6 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
         }
     }
 #endif /* ACE_HAS_IPV6 */
-
-  // The instantiation for this template is in
-  // tao/DIOP_Connector.cpp.
-  std::unique_ptr<ACE_INET_Addr[]> safe_if_addrs (if_addrs);
 
 #if defined (ACE_HAS_IPV6)
   bool ipv4_only = def_type == AF_INET;
@@ -960,15 +960,15 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
       return -1;
     }
 
-  ACE_NEW_RETURN (this->addrs_,
-                  ACE_INET_Addr[this->endpoint_count_],
-                  -1);
+  ACE_INET_Addr *addrs {};
+  ACE_NEW_RETURN (addrs, ACE_INET_Addr[this->endpoint_count_], -1);
+  this->addrs_.reset (addrs);
 
-  ACE_NEW_RETURN (this->hosts_,
-                  char *[this->endpoint_count_],
-                  -1);
+  char **hosts {};
+  ACE_NEW_RETURN (hosts, char *[this->endpoint_count_], -1);
+  this->hosts_.reset (hosts);
 
-  ACE_OS::memset (this->hosts_, 0, sizeof (char*) * this->endpoint_count_);
+  std::fill_n (this->hosts_.get (), this->endpoint_count_, nullptr);
 
   // The number of hosts/interfaces we want to cache may not be the
   // same as the number of detected interfaces so keep a separate

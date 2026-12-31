@@ -7,14 +7,11 @@ struct Options
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
 };
 
-namespace
-{
-  // There are 3 clients so the server should expect:
-  // 3 * NUM_MSGS * NUM_THRDS total messages.
-  int constexpr NUM_MSGS = 100;
-  int constexpr NUM_THRDS = 2;
-  int constexpr MSG_SIZE = 4096;
-}
+// There are 3 clients so the server should expect:
+// 3 * NUM_MSGS * NUM_THRDS total messages.
+int constexpr NUM_MSGS = 100;
+int constexpr NUM_THRDS = 2;
+int constexpr MSG_SIZE = 4096;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
@@ -45,13 +42,13 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   ACE_DEBUG ((LM_DEBUG, "(%P) Starting client\n"));
 
   try
   {
     CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
+    Options options;
     if (parse_args (argc, argv, options) != 0)
       {
         return 1;

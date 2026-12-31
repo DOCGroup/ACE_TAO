@@ -220,13 +220,13 @@ class ACE_Export ACE_Service_Repository_Iterator
 {
 public:
   /// Constructor initializes the iterator.
-  ACE_Service_Repository_Iterator (ACE_Service_Repository &sr, bool ignored_suspended = true);
+  explicit ACE_Service_Repository_Iterator (ACE_Service_Repository &sr, bool ignored_suspended = true);
+  ACE_Service_Repository_Iterator (ACE_Service_Repository_Iterator const &) = delete;
   ~ACE_Service_Repository_Iterator ();
   ACE_Service_Repository_Iterator &operator= (ACE_Service_Repository_Iterator const &) = delete;
   ACE_Service_Repository_Iterator (ACE_Service_Repository_Iterator &&) = delete;
   ACE_Service_Repository_Iterator &operator= (ACE_Service_Repository_Iterator &&) = delete;
 
-public:
   /// @name Iteration methods
   /// @{
   /// Pass back the @a next_item that hasn't been seen in the repository.
@@ -251,8 +251,6 @@ private:
   bool valid () const;
 
 private:
-  ACE_Service_Repository_Iterator (ACE_Service_Repository_Iterator const&);
-
   /// Reference to the Service Repository we are iterating over.
   ACE_Service_Repository &svc_rep_;
 

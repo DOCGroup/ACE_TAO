@@ -2,7 +2,6 @@
 #include "server_interceptor.h"
 #include "tao/PI/ORBInitInfo.h"
 #include "tao/ORB_Core.h"
-#include "ace/OS_NS_string.h"
 
 Echo_Server_ORBInitializer::Echo_Server_ORBInitializer (
     PortableInterceptor::ProcessingMode proc_mode)
@@ -39,8 +38,7 @@ Echo_Server_ORBInitializer::post_init (
       throw CORBA::INTERNAL ();
     }
 
-  PortableInterceptor::ServerRequestInterceptor_ptr interceptor =
-    PortableInterceptor::ServerRequestInterceptor::_nil ();
+  PortableInterceptor::ServerRequestInterceptor_ptr interceptor {};
 
   // Install the Echo server request interceptor
   ACE_NEW_THROW_EX (interceptor,

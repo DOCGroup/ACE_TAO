@@ -28,7 +28,7 @@ class JAWS_Export JAWS_Protocol_Handler
   friend class JAWS_THYBRID_Concurrency;
 
 public:
-  JAWS_Protocol_Handler (JAWS_Protocol_State *state = nullptr, void *data = nullptr);
+  explicit JAWS_Protocol_Handler (JAWS_Protocol_State *state = nullptr, void *data = nullptr);
   JAWS_Protocol_Handler (JAWS_Protocol_Handler const &) = delete;
   JAWS_Protocol_Handler (JAWS_Protocol_Handler &&) = delete;
   JAWS_Protocol_Handler &operator= (JAWS_Protocol_Handler const &) = delete;

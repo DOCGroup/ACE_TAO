@@ -1,7 +1,6 @@
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/Global_Macros.h"
 #include "ace/OS_NS_arpa_inet.h"
+#include <cstring>
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

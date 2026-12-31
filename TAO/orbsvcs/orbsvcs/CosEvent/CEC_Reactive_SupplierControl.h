@@ -46,7 +46,7 @@ class TAO_Event_Serv_Export TAO_CEC_SupplierControl_Adapter
   : public ACE_Event_Handler
 {
 public:
-  TAO_CEC_SupplierControl_Adapter (TAO_CEC_Reactive_SupplierControl *adaptee);
+  explicit TAO_CEC_SupplierControl_Adapter (TAO_CEC_Reactive_SupplierControl *adaptee);
 
   TAO_CEC_SupplierControl_Adapter (TAO_CEC_SupplierControl_Adapter const &) = delete;
   TAO_CEC_SupplierControl_Adapter (TAO_CEC_SupplierControl_Adapter &&) = delete;
@@ -169,7 +169,7 @@ private:
 class TAO_CEC_Ping_Push_Supplier : public TAO_ESF_Worker<TAO_CEC_ProxyPushConsumer>
 {
 public:
-  TAO_CEC_Ping_Push_Supplier (TAO_CEC_SupplierControl *control);
+  explicit TAO_CEC_Ping_Push_Supplier (TAO_CEC_SupplierControl *control);
 
   TAO_CEC_Ping_Push_Supplier (TAO_CEC_Ping_Push_Supplier const &) = delete;
   TAO_CEC_Ping_Push_Supplier (TAO_CEC_Ping_Push_Supplier &&) = delete;
@@ -186,7 +186,7 @@ private:
 class TAO_CEC_Ping_Typed_Push_Supplier : public TAO_ESF_Worker<TAO_CEC_TypedProxyPushConsumer>
 {
 public:
-  TAO_CEC_Ping_Typed_Push_Supplier (TAO_CEC_SupplierControl *control);
+  explicit TAO_CEC_Ping_Typed_Push_Supplier (TAO_CEC_SupplierControl *control);
 
   TAO_CEC_Ping_Typed_Push_Supplier (TAO_CEC_Ping_Typed_Push_Supplier const &) = delete;
   TAO_CEC_Ping_Typed_Push_Supplier (TAO_CEC_Ping_Typed_Push_Supplier &&) = delete;
@@ -204,7 +204,7 @@ private:
 class TAO_CEC_Ping_Pull_Supplier : public TAO_ESF_Worker<TAO_CEC_ProxyPullConsumer>
 {
 public:
-  TAO_CEC_Ping_Pull_Supplier (TAO_CEC_SupplierControl *control);
+  explicit TAO_CEC_Ping_Pull_Supplier (TAO_CEC_SupplierControl *control);
 
   TAO_CEC_Ping_Pull_Supplier (TAO_CEC_Ping_Pull_Supplier const &) = delete;
   TAO_CEC_Ping_Pull_Supplier (TAO_CEC_Ping_Pull_Supplier &&) = delete;

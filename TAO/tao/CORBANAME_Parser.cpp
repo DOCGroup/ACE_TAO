@@ -1,5 +1,4 @@
 #include "tao/CORBANAME_Parser.h"
-#include <cstring>
 
 #if (TAO_HAS_CORBANAME_PARSER == 1)
 
@@ -12,7 +11,7 @@
 
 #include "ace/Log_Msg.h"
 #include "ace/SString.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 static char const corbaname_prefix[] = "corbaname:";
 

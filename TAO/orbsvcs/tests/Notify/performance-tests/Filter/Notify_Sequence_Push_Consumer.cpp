@@ -9,9 +9,8 @@ Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
   unsigned int expected,
   Notify_Test_Client& client)
   : name_ (name),
-  expected_ (expected),
-  count_ (0),
-  client_ (client)
+    expected_ (expected),
+    client_ (client)
 {
   this->client_.consumer_start (this);
 }
@@ -39,9 +38,6 @@ Notify_Sequence_Push_Consumer::_connect (
 
   proxy_->set_qos (properties);
   proxy_->connect_sequence_push_consumer (objref.in ());
-
-  // give ownership to POA
-  this->_remove_ref ();
 }
 
 void

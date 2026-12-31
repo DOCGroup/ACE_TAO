@@ -3,6 +3,7 @@
 
 #include "ace/IOStream_T.h"
 #include "ace/OS_Memory.h"
+#include "ace/OS_NS_ctype.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -108,29 +109,26 @@ ACE_IOStream<STREAM>::ACE_IOStream (STREAM &stream,
   : iostream (nullptr),
     STREAM (stream)
 {
-  ACE_NEW (streambuf_,
-           ACE_Streambuf_T<STREAM> (static_cast<STREAM *> (this),
-                                    streambuf_size));
-  iostream::init (this->streambuf_);
+  this->streambuf_.reset (new (ACE_nothrow) ACE_Streambuf_T<STREAM> (static_cast<STREAM *> (this), streambuf_size));
+  if (this->streambuf_ == nullptr)
+    {
+      errno = ENOMEM;
+      return;
+    }
+  iostream::init (this->streambuf_.get ());
 }
 
 template <class STREAM>
 ACE_IOStream<STREAM>::ACE_IOStream (u_int streambuf_size)
   : iostream (nullptr)
 {
-  ACE_NEW (this->streambuf_,
-           ACE_Streambuf_T<STREAM> (static_cast<STREAM *> (this),
-                                    streambuf_size));
-  iostream::init (this->streambuf_);
-}
-
-// We have to get rid of the streambuf_ ourselves since we gave it to
-// iostream ()
-
-template <class STREAM>
-ACE_IOStream<STREAM>::~ACE_IOStream ()
-{
-  delete this->streambuf_;
+  this->streambuf_.reset (new (ACE_nothrow) ACE_Streambuf_T<STREAM> (static_cast<STREAM *> (this), streambuf_size));
+  if (this->streambuf_ == nullptr)
+    {
+      errno = ENOMEM;
+      return;
+    }
+  iostream::init (this->streambuf_.get ());
 }
 
 // The only ambituity in the multiple inheritance is the close ()
@@ -162,7 +160,7 @@ ACE_IOStream<STREAM>::operator>> (ACE_IOStream_String &v)
       this->get (c);
 
       for (v = c;
-           this->get (c) && !isspace (c);
+           this->get (c) && !ACE_OS::ace_isspace (c);
            v += c)
         continue;
     }
@@ -209,20 +207,26 @@ operator>> (STREAM &stream,
 
   // if we don't have a quote, append until we see space
   if (c != '"')
-    for (str = c; stream.get (c) && !isspace (c); str += c)
-      {
-        continue;
-      }
-  else
-    for (; stream.get (c) && c != '"'; str += c)
-      if (c == '\\')
+    {
+      for (str = c; stream.get (c) && !ACE_OS::ace_isspace (c); str += c)
         {
-          stream.get (c);
-          if (c != '"')
+          continue;
+        }
+    }
+  else
+    {
+      for (; stream.get (c) && c != '"'; str += c)
+        {
+          if (c == '\\')
             {
-              str += '\\';
+              stream.get (c);
+              if (c != '"')
+                {
+                  str += '\\';
+                }
             }
         }
+    }
 
   return stream;
 }

@@ -19,6 +19,7 @@
 #include "asnmp/asn1.h"
 #include "asnmp/pdu.h"
 #include "asnmp/target.h"
+#include <memory>
 
 struct snmp_pdu;
 /**
@@ -37,7 +38,7 @@ public:
   /// construct HP SNMP++ objects from raw buffer via CMU SNMP datatypes
   wpdu (Pdu const &pdu, UdpTarget const &target);
   wpdu (iovec const &buffer);
-  wpdu(); // same as using iovec?
+  wpdu ();
   ~wpdu();
   wpdu (wpdu const &) = delete;
   wpdu &operator= (wpdu const &) = delete;
@@ -65,16 +66,17 @@ private:
   int set_trap_info (snmp_pdu *raw_pdu, Pdu const &pdu) const;
 
   /// raw format
+  std::unique_ptr<char[]> buffer_ {};
   iovec iovec_ {};
 
   /// object construction state
   int valid_flag_ {};
 
   /// snmp version
-  snmp_version version_;
+  snmp_version version_ {version1};
 
   unsigned char community_name[MAX_COMM_STR_LEN] {};
-  unsigned long comm_len; // = MAX_COMM_STR_LEN;
+  unsigned long comm_len {MAX_COMM_STR_LEN};
 };
 
 #endif // WPDU_H_

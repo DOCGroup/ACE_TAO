@@ -8,7 +8,6 @@
 #define FT_REPLICATION_MANAGER_H_
 
 #include /**/ "ace/pre.h"
-#include <string>
 #include <ace/ACE.h>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -16,6 +15,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include <orbsvcs/FT_ReplicationManagerS.h>
+#include <string>
 //#include <orbsvcs/PortableGroup/PG_PropertyManager.h>
 //#include <orbsvcs/PortableGroup/PG_GenericFactory.h>
 //#include <orbsvcs/PortableGroup/PG_ObjectGroupManager.h>
@@ -333,6 +333,8 @@ namespace TAO
     /// @}
 
   private:
+    /// @name Implementation methods
+    /// @{
     /**
      * Write this factory's IOR to a file
      */
@@ -340,8 +342,15 @@ namespace TAO
 
     /// Registers the Fault Notifier with the Replication Manager.
     void register_fault_notifier_i (FT::FaultNotifier_ptr fault_notifier);
+    /// @}
+
+    /// @name Disabled operations
+    /// @{
+    /// @}
 
   private:
+    /// @name Data members
+    /// @{
     /// The orb
     CORBA::ORB_var orb_;
 
@@ -349,7 +358,7 @@ namespace TAO
     PortableServer::POA_var poa_;
 
     /// A file to which the factory's IOR should be written.
-    ACE_TCHAR const * ior_output_file_;
+    std::basic_string<ACE_TCHAR> ior_output_file_;
 
     /// A name to be used to register the factory with the name service.
     std::string ns_name_;
@@ -371,7 +380,7 @@ namespace TAO
     /// The fault notifier.
     FT::FaultNotifier_var fault_notifier_;
     /// set by command line -f option
-    ACE_TCHAR const * fault_notifier_ior_string_;
+    std::basic_string<ACE_TCHAR> fault_notifier_ior_string_;
 
     /// The fault consumer.
     TAO::FT_FaultConsumer fault_consumer_;
@@ -380,7 +389,8 @@ namespace TAO
     TAO::PG_FactoryRegistry factory_registry_;
 
     /// Quit flag.
-    int quit_;
+    bool quit_ {};
+    /// @}
   };
 } // namespace TAO
 

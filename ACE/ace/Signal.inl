@@ -1,9 +1,9 @@
 #include "ace/OS_NS_signal.h"
-#include <memory>
 #include "ace/config-all.h"
 #include "ace/Trace.h"
 #include "ace/Object_Manager_Base.h"
 #include "ace/OS_NS_Thread.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 

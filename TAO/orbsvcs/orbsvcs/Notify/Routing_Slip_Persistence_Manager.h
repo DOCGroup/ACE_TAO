@@ -52,7 +52,7 @@ public:
   /// A code to indicate the type of block in persistent storage.
   using Block_Type = ACE_UINT16;
 
-  Routing_Slip_Persistence_Manager(Standard_Event_Persistence_Factory* factory);
+  explicit Routing_Slip_Persistence_Manager(Standard_Event_Persistence_Factory* factory);
   ~Routing_Slip_Persistence_Manager();
   Routing_Slip_Persistence_Manager (Routing_Slip_Persistence_Manager const &) = delete;
   Routing_Slip_Persistence_Manager (Routing_Slip_Persistence_Manager &&) = delete;
@@ -128,7 +128,7 @@ private:
       BT_Overflow
       };
 
-    Block_Header(Header_Type type);
+    explicit Block_Header(Header_Type type);
     virtual ~Block_Header ();
     virtual size_t extract_header(Persistent_Storage_Block& psb,
       size_t offset = 0);
@@ -250,9 +250,9 @@ private:
   ACE_Unbounded_Stack<size_t> allocated_routing_slip_blocks_;
   Persistent_Callback* callback_ {};
 
-  /// If these are non-zero we own 'em
-  ACE_Message_Block * event_mb_;
-  ACE_Message_Block * routing_slip_mb_;
+  /// If these are non-null, we own them.
+  ACE_Message_Block_Unique_Ptr event_mb_ {};
+  ACE_Message_Block_Unique_Ptr routing_slip_mb_ {};
 };
 } /* namespace TAO_Notify */
 

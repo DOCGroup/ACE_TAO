@@ -20,8 +20,6 @@ Client_Task::Client_Task (ACE_Thread_Manager *thr_mgr,
   , event_size_ (event_size)
   , orb_ (CORBA::ORB::_duplicate (orb))
   , sync_scope_ (sync_scope)
-  , tasks_running_(0)
-  , done_(false)
   , id_ (ident)
 {
 }
@@ -29,8 +27,10 @@ Client_Task::Client_Task (ACE_Thread_Manager *thr_mgr,
 bool
 Client_Task::done () const
 {
-  if (tasks_running_ == 0)
-    return done_;
+  if (this->tasks_running_.load () == 0)
+  {
+    return this->done_.load ();
+  }
 
   //else
   return false;
@@ -83,7 +83,7 @@ Client_Task::svc ()
                      this->ID (), this->event_count_));
         }
       int transient_count {};
-      for (int i = 0; i != this->event_count_; ++i)
+      for (CORBA::Long i {}; i != this->event_count_; ++i)
         {
           try
             {
@@ -141,7 +141,6 @@ Client_Task::validate_connection ()
   try
     {
       int transient_count {};
-      Test::Payload payload(0);
       for (int i {}; i != 100; ++i)
         {
           try

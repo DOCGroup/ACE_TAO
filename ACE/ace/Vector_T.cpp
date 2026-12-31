@@ -69,9 +69,11 @@ ACE_Vector<T, DEFAULT_SIZE>::operator== (ACE_Vector<T, DEFAULT_SIZE> const &s) c
 
   size_t const len = s.size ();
   for (size_t slot {}; slot < len; ++slot)
-    if ((*this)[slot] != s[slot])
       {
-        return false;
+        if ((*this)[slot] != s[slot])
+          {
+            return false;
+          }
       }
 
   return true;

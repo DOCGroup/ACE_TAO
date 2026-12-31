@@ -5,7 +5,6 @@
  */
 
 #include "tao/Storable_File_Guard.h"
-#include <string>
 #include "tao/Storable_Base.h"
 
 #include "tao/SystemException.h"
@@ -13,24 +12,20 @@
 
 TAO::Storable_File_Guard::
 Storable_File_Guard (bool redundant, bool use_backup)
-  : fl_(nullptr)
-  , redundant_(redundant)
-  , closed_(1)
-  , rwflags_(0)
-  , use_backup_(use_backup)
+  : redundant_ (redundant),
+    use_backup_ (use_backup)
 {
 }
 
 TAO::Storable_File_Guard::
 ~Storable_File_Guard () noexcept(false)
 {
-  delete fl_;
 }
 
 void
 TAO::Storable_File_Guard::init_no_load (Method_Type method_type)
 {
-  ACE_CString mode;
+  char const *mode {};
   this->rwflags_ = 0;
   switch (method_type)
     {
@@ -62,7 +57,7 @@ TAO::Storable_File_Guard::init_no_load (Method_Type method_type)
     }
 
   // Create the stream
-  fl_ = this->create_stream(mode.c_str ());
+  this->fl_.reset (this->create_stream (mode));
 }
 
 void

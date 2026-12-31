@@ -38,10 +38,10 @@
 #include "ace/Log_Msg.h"
 #include "ace/ACE.h"
 #include "ace/Test_and_Set.h"
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/Null_Mutex.h"
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
+#include <memory>
 #if defined (ACE_WIN32)
 #  include "ace/Barrier.h"
 #  include "ace/Thread.h"
@@ -50,7 +50,7 @@
 class Ping_Pong : public ACE_Test_and_Set<ACE_Null_Mutex, sig_atomic_t>
 {
 public:
-  Ping_Pong (char const b[], ACE_HANDLE f);
+  Ping_Pong (char const *b, ACE_HANDLE f);
   Ping_Pong (Ping_Pong const &) = delete;
   Ping_Pong (Ping_Pong &&) = delete;
   Ping_Pong &operator= (Ping_Pong const &) = delete;
@@ -71,20 +71,21 @@ private:
   int pid_ {};
   // Process ID.
 
+  int count_ {};
+  // Number of messages sent on stream pipes.
+
   ACE_HANDLE handle_ {};
   // Open handle.
 };
 
-Ping_Pong::Ping_Pong (char const b[], ACE_HANDLE f)
+Ping_Pong::Ping_Pong (char const *b, ACE_HANDLE f)
   : buflen_ (std::strlen (b) + 1 + (2 * sizeof (int))),
-    pid_ (ACE_OS::getpid ()),
+    pid_ (static_cast<int> (ACE_OS::getpid ())),
     handle_ (f)
 {
-  int *pi_buf = (int *) this->buf_;
-  *(pi_buf) = (int) this->pid_;
-  pi_buf = (int *) (this->buf_ + sizeof (int));
-  *(pi_buf) = 0;
-  ACE_OS::strcpy (this->buf_ + (2 * sizeof (int)), b);
+  std::memcpy (this->buf_, std::addressof (this->pid_), sizeof (this->pid_));
+  std::memcpy (this->buf_ + sizeof (this->pid_), std::addressof (this->count_), sizeof (this->count_));
+  std::memcpy (this->buf_ + (2 * sizeof (int)), b, std::strlen (b) + 1);
   this->buf_[this->buflen_ - 1] = '\n';
   this->buf_[this->buflen_] = '\0';
 }
@@ -98,6 +99,7 @@ Ping_Pong::get_handle () const
 int
 Ping_Pong::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
+  // This handler is self-owned and deletes itself when the reactor closes it.
   delete this; // Cleanup when we're removed from the reactor.
   return 0;
 }
@@ -108,7 +110,7 @@ Ping_Pong::handle_input (ACE_HANDLE)
 #if defined (ACE_HAS_STREAM_PIPES)
   // We can rely on record-oriented reads...
 
-  ssize_t n = ACE::recv (this->handle_, this->buf_, this->buflen_);
+  ssize_t const n = ACE::recv (this->handle_, this->buf_, this->buflen_);
 
   if (n != (ssize_t) this->buflen_)
     {
@@ -119,14 +121,20 @@ Ping_Pong::handle_input (ACE_HANDLE)
                         -1);
     }
 
+  int process_id {};
+  int count {};
+  std::memcpy (&process_id, this->buf_, sizeof (process_id));
+  std::memcpy (&count, this->buf_ + sizeof (process_id), sizeof (count));
+  char const *message = this->buf_ + (2 * sizeof (int));
+
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) reading <%H> (%d) [%d] = %C\n"),
               this->handle_,
-              *(int *) this->buf_,
-              *(int *) (this->buf_ + sizeof (int)),
-              this->buf_ + (2 * sizeof (int))));
+              process_id,
+              count,
+              message));
 #else
-  ssize_t n = ACE::recv (this->handle_, this->buf_, this->buflen_);
+  ssize_t const n = ACE::recv (this->handle_, this->buf_, this->buflen_);
   if (n == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -135,13 +143,11 @@ Ping_Pong::handle_input (ACE_HANDLE)
                          ACE_TEXT ("read")),
                         -1);
     }
-  n -= (2 * sizeof (int));
-  char *buf = this->buf_ + (2 * sizeof (int));
+  char const *buf = this->buf_ + (2 * sizeof (int));
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) reading <%H> = %*C\n"),
+              ACE_TEXT ("(%P|%t) reading <%H> = %C\n"),
               this->handle_,
-              n,
               buf));
 #endif /* ACE_HAS_STREAM_PIPES */
   return 0;
@@ -153,11 +159,10 @@ Ping_Pong::handle_output (ACE_HANDLE)
 #if defined (ACE_HAS_STREAM_PIPES)
   // We can rely on record-oriented reads...
 
-  (*(int *) (this->buf_)) = this->pid_;
-  (*(int *) (this->buf_ + sizeof (int)))++;
-  if (ACE::send (this->handle_,
-                 this->buf_,
-                 this->buflen_) == -1)
+  ++this->count_;
+  std::memcpy (this->buf_, std::addressof (this->pid_), sizeof (this->pid_));
+  std::memcpy (this->buf_ + sizeof (this->pid_), std::addressof (this->count_), sizeof (this->count_));
+  if (ACE::send (this->handle_, this->buf_, this->buflen_) == -1)
     {
       return -1;
     }

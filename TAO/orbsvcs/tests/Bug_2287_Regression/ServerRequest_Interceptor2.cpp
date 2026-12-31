@@ -1,24 +1,12 @@
 #include "ServerRequest_Interceptor2.h"
-#include <cstring>
 #include "orbsvcs/FT_CORBA_ORBC.h"
 #include "tao/IOPC.h"
-#include "tao/ORB_Constants.h"
-#include "tao/AnyTypeCode/DynamicC.h"
-#include "tao/AnyTypeCode/TypeCode.h"
 #include "tao/CDR.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_unistd.h"
-#include "Hello.h"
-#include "ace/OS_NS_sys_time.h"
 #include "tao/PI/PIForwardRequestC.h"
+#include "ace/OS_NS_sys_time.h"
 
-TAO249_ServerRequest_Interceptor2::TAO249_ServerRequest_Interceptor2 ()
-  : orb_ (nullptr)
-  , expired_ (false)
-{
-}
+#include <cstring>
 
 char *
 TAO249_ServerRequest_Interceptor2::name ()
@@ -29,6 +17,12 @@ TAO249_ServerRequest_Interceptor2::name ()
 void
 TAO249_ServerRequest_Interceptor2::destroy ()
 {
+}
+
+void
+TAO249_ServerRequest_Interceptor2::server_iogr (CORBA::Object_ptr object)
+{
+  this->server_iogr_ = CORBA::Object::_duplicate (object);
 }
 
 void
@@ -43,8 +37,8 @@ TAO249_ServerRequest_Interceptor2::receive_request (
 {
   CORBA::String_var const op = ri->operation ();
 
-  if (std::strcmp (op.in (), "throw_location_forward"))
-  {
+  if (std::strcmp (op.in (), "throw_location_forward") != 0)
+    {
       // Ignore operations that are not relevant to this regression.
       return;
     }
@@ -92,7 +86,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
           // A request has been received after the expiration time.
           // This could legitimately happen - it is only definitely a problem if
           // the client keeps on retrying after now. We set a flag so we can check for this.
-          expired_ = 1;
+          this->expired_ = true;
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The expiration time has now passed !!\n")));
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Expiration time  : %Q\n"), ftrsc.expiration_time));
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Time now         : %Q\n"), now));
@@ -109,16 +103,14 @@ TimeBase::TimeT
 TAO249_ServerRequest_Interceptor2::get_now ()
 {
   // 1582...
-  TimeBase::TimeT const timeOffset = ACE_UINT64_LITERAL (0x1B21DD213814000);
+  TimeBase::TimeT const time_offset = ACE_UINT64_LITERAL (0x1B21DD213814000);
 
   // Now in posix
   ACE_Time_Value const time_value = ACE_OS::gettimeofday ();
 
-  TimeBase::TimeT sec_part  = time_value.sec ();
-  sec_part = sec_part  * 10000000;
-  TimeBase::TimeT usec_part = time_value.usec ();
-  usec_part = usec_part * 10;
-  return (sec_part + usec_part + timeOffset);
+  TimeBase::TimeT const sec_part = time_value.sec () * 10000000;
+  TimeBase::TimeT const usec_part = time_value.usec () * 10;
+  return sec_part + usec_part + time_offset;
 }
 
 void

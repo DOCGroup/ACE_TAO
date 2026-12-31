@@ -14,7 +14,7 @@ Client_ORBInitializer::post_init (
 {
   CORBA::String_var const orb_id = info->orb_id ();
 
-  PortableInterceptor::ClientRequestInterceptor_ptr interceptor =
+  PortableInterceptor::ClientRequestInterceptor_ptr interceptor {};
     PortableInterceptor::ClientRequestInterceptor::_nil ();
 
   // Install the Echo client request interceptor
@@ -22,8 +22,8 @@ Client_ORBInitializer::post_init (
                     Echo_Client_Request_Interceptor (orb_id.in ()),
                     CORBA::NO_MEMORY ());
 
-  PortableInterceptor::ClientRequestInterceptor_var
-    client_interceptor = interceptor;
+  // The var owns the newly allocated interceptor reference.
+  PortableInterceptor::ClientRequestInterceptor_var const client_interceptor = interceptor;
 
   info->add_client_request_interceptor (client_interceptor.in ());
 }

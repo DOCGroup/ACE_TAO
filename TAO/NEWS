@@ -1,6 +1,11 @@
 USER VISIBLE CHANGES BETWEEN TAO-4.0.8 and TAO-4.0.9
 ====================================================
 
+. Octet sequence copies traverse message-block chains, stopping at the
+  logical sequence length, and refer to cloned message-block storage when
+  needed. Empty octet sequences and object keys avoid comparisons through
+  null buffers.
+
 . PG_Object_Group::get_name() and its storable override now return
   std::optional<std::string>: std::nullopt indicates an unnamed group, while
   an assigned name is returned as an owned copy, including an empty name.

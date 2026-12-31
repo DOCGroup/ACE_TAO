@@ -177,9 +177,7 @@ ACE_Test_Output::set_output (ACE_TCHAR const *filename, bool append)
 {
   ACE_TCHAR temp[MAXPATHLEN];
   // Ignore the error value since the directory may already exist.
-  ACE_TCHAR const *test_dir {};
-
-  test_dir = ACE_OS::getenv (ACE_TEXT ("ACE_TEST_DIR"));
+  ACE_TCHAR const *test_dir = ACE_OS::getenv (ACE_TEXT ("ACE_TEST_DIR"));
 
   if (test_dir == nullptr)
     {
@@ -277,7 +275,7 @@ randomize (int array[], size_t size)
     }
 }
 
-typedef ACE_Singleton<ACE_Test_Output, ACE_Null_Mutex> ace_file_stream;
+using ace_file_stream = ACE_Singleton<ACE_Test_Output, ACE_Null_Mutex>;
 
 #if defined (ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION)
 template ACE_Singleton<ACE_Test_Output, ACE_Null_Mutex> *

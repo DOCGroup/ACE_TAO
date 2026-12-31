@@ -84,7 +84,7 @@ myallocator (void const *base_addr = nullptr)
 {
   static std::unique_ptr<MALLOC> static_allocator;
 
-  if (static_allocator.get () == nullptr)
+  if (!static_allocator)
     {
       ACE_MMAP_Memory_Pool_Options options (base_addr);
 
@@ -354,7 +354,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P) PARENT allocator at = %@, ")
                   ACE_TEXT ("data allocated at %@\n"),
-                  myalloc,
+                  static_cast<void *> (myalloc),
                   data));
       myalloc->dump ();
       int result = myalloc->bind ("foo", data);
@@ -398,7 +398,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P) CHILD allocator at = %@, ")
                   ACE_TEXT ("data allocated at %@\n"),
-                  myalloc,
+                  static_cast<void *> (myalloc),
                   data));
       myalloc->dump ();
       child ();

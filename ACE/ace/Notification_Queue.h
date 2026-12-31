@@ -24,12 +24,14 @@ class ACE_Export ACE_Notification_Queue_Node
   : public ACE_Intrusive_List_Node<ACE_Notification_Queue_Node>
 {
 public:
-  ACE_Notification_Queue_Node &operator= (ACE_Notification_Queue_Node const &) = delete;
-  ACE_Notification_Queue_Node &operator= (ACE_Notification_Queue_Node &&) = delete;
   /**
    * @brief Constructor
    */
   ACE_Notification_Queue_Node();
+  ACE_Notification_Queue_Node (ACE_Notification_Queue_Node const &) = delete;
+  ACE_Notification_Queue_Node (ACE_Notification_Queue_Node &&) = delete;
+  ACE_Notification_Queue_Node &operator= (ACE_Notification_Queue_Node const &) = delete;
+  ACE_Notification_Queue_Node &operator= (ACE_Notification_Queue_Node &&) = delete;
 
   /**
    * @brief Modifier change the contained buffer
@@ -60,7 +62,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
-  ACE_Notification_Buffer contents_;
+  ACE_Notification_Buffer contents_ {nullptr, ACE_Event_Handler::NULL_MASK};
 };
 
 /**
@@ -131,7 +133,6 @@ private:
    */
   int allocate_more_buffers();
 
-private:
   /// Keeps track of allocated arrays of type
   /// ACE_Notification_Buffer.  The idea is to amortize allocation
   /// costs by allocating multiple ACE_Notification_Buffer objects at

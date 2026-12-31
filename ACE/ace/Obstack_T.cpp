@@ -3,7 +3,6 @@
 
 #include "ace/Obstack_T.h"
 #include "ace/Malloc_Base.h"
-#include "ace/OS_NS_string.h"
 #include <cstring>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -127,9 +126,7 @@ template <class ACE_CHAR_T>
 ACE_Obstack_T<ACE_CHAR_T>::ACE_Obstack_T (size_t size,
                                           ACE_Allocator *allocator_strategy)
   : allocator_strategy_ (allocator_strategy),
-    size_ (size),
-    head_ (nullptr),
-    curr_ (nullptr)
+    size_ (size)
 {
   ACE_TRACE ("ACE_Obstack_T<ACE_CHAR_T>::ACE_Obstack");
 

@@ -1,13 +1,11 @@
 #include "Stock_Factory_i.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/streams.h"
 #include "ace/OS_NS_stdio.h"
-
-ACE_TCHAR const *ior_output_file = ACE_TEXT ("server.ior");
+#include <memory>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c {};
@@ -39,8 +37,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try {
     // First initialize the ORB, that will remove some arguments...
     CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "TestORB");
+    // The selected path points to either this literal or an argv entry.
+    ACE_TCHAR const *ior_output_file = ACE_TEXT ("server.ior");
 
-    if (parse_args (argc, argv) != 0)
+    if (parse_args (argc, argv, ior_output_file) != 0)
     {
       return 1;
     }
@@ -72,6 +72,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_NEW_RETURN (stock_factory_i,
                     Quoter_Stock_Factory_i,
                     -1);
+    // The ServantBase_var takes ownership of the newly allocated servant.
     PortableServer::ServantBase_var safe (stock_factory_i);
 
     // Activate it to obtain the object reference
@@ -84,10 +85,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Put the object reference as an IOR string
     CORBA::String_var const ior = orb->object_to_string (stock_factory.in ());
 
-    // Output the IOR to the <ior_output_file>
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-        ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+      // Output the IOR to the <ior_output_file>.
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
       if (!output_file)
         {
           ACE_ERROR_RETURN ((LM_ERROR,

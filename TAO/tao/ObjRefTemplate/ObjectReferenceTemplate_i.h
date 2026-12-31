@@ -19,6 +19,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "tao/ObjRefTemplate/Default_ORTC.h"
+#include <string>
 
 #if defined(_MSC_VER)
 #pragma warning(push)
@@ -54,9 +55,9 @@ namespace TAO
     ObjectReferenceTemplate &operator= (ObjectReferenceTemplate const &) = delete;
     ObjectReferenceTemplate (ObjectReferenceTemplate &&) = delete;
     ObjectReferenceTemplate &operator= (ObjectReferenceTemplate &&) = delete;
-    ObjectReferenceTemplate (char const *server_id,
-                             char const *orb_id,
-                             PortableInterceptor::AdapterName *adapter_name,
+    ObjectReferenceTemplate (std::string const &server_id,
+                             std::string const &orb_id,
+                             PortableInterceptor::AdapterName adapter_name,
                              PortableServer::POA_ptr poa);
     ::CORBA::ValueBase *_copy_value () override;
 
@@ -92,9 +93,9 @@ namespace TAO
     ~ObjectReferenceTemplate () override = default;
 
   private:
-    char const *server_id_;
-    char const *orb_id_;
-    PortableInterceptor::AdapterName_var adapter_name_;
+    std::string server_id_;
+    std::string orb_id_;
+    PortableInterceptor::AdapterName adapter_name_;
     PortableServer::POA_var poa_;
   };
 }

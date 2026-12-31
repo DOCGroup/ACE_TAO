@@ -66,16 +66,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Connector
 TAO_Connector::TAO_Connector (CORBA::ULong tag)
-  : active_connect_strategy_ (nullptr),
-    tag_ (tag),
-    orb_core_ (nullptr)
+  : tag_ (tag)
 {
 }
 
-TAO_Connector::~TAO_Connector ()
-{
-  delete this->active_connect_strategy_;
-}
+TAO_Connector::~TAO_Connector () = default;
 
 TAO_Profile *
 TAO_Connector::corbaloc_scan (char const *str, size_t &len)
@@ -907,7 +902,7 @@ TAO_Connector::cleanup_pending (TAO_Transport *&the_winner,
   // It is possible that we have more than one connection that happened
   // to complete, or that none completed. Therefore we need to traverse
   // the list and ensure that all of the losers are closed.
-  for (unsigned int i {}; i < count; i++)
+  for (unsigned int i {}; i < count; ++i)
     {
       if (transport[i] != the_winner)
       {
@@ -935,7 +930,7 @@ TAO_Connector::wait_for_connection_completion (
                   ACE_TEXT("waiting for connection completion on ")
                   ACE_TEXT("%d transports, ["),
                   count));
-      for (unsigned int i {}; i < count; i++)
+      for (unsigned int i {}; i < count; ++i)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
                          ACE_TEXT("%B%C"), transport[i]->id (),
@@ -973,12 +968,14 @@ TAO_Connector::wait_for_connection_completion (
       // the pending connections.
       // Of course, this shouldn't happen in any case, since the wait
       // strategy is called with a timeout value of 0.
-      for (unsigned int i {}; i < count; i++)
-        if (!transport[i]->connection_handler()->is_closed())
-          {
-            the_winner = transport[i];
-            break;
-          }
+      for (unsigned int i {}; i < count; ++i)
+        {
+          if (!transport[i]->connection_handler()->is_closed())
+            {
+              the_winner = transport[i];
+              break;
+            }
+        }
     }
 
   this->cleanup_pending (the_winner, transport, count);
@@ -1031,9 +1028,9 @@ TAO_Connector::create_connect_strategy ()
 {
   if (this->active_connect_strategy_ == nullptr)
     {
-      this->active_connect_strategy_ =
+      this->active_connect_strategy_.reset (
         this->orb_core_->client_factory ()->create_connect_strategy (
-          this->orb_core_);
+          this->orb_core_));
     }
 
   if (this->active_connect_strategy_ == nullptr)

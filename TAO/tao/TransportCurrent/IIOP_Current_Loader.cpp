@@ -22,8 +22,6 @@ namespace TAO
   {
     namespace IIOP
     {
-      Current_Loader::~Current_Loader () = default;
-
       /// Initializes object when dynamic linking occurs.
       int
       Current_Loader::init (int, ACE_TCHAR *[])
@@ -65,9 +63,9 @@ namespace TAO
       }
     }
   }
+}
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-}
 #endif /* defined (TAO_AS_STATIC_LIBS) */
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

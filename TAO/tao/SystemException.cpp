@@ -1,7 +1,6 @@
 #include "tao/SystemException.h"
 #include <iterator>
 #include <memory>
-#include <cstring>
 #include "tao/ORB_Constants.h"
 #include "tao/CORBA_String.h"
 #include "tao/CDR.h"
@@ -11,7 +10,6 @@
 #include "ace/Malloc.h"
 #include "ace/SString.h"
 #include "ace/OS_NS_string.h"
-#include "ace/OS_NS_stdio.h"
 #include "ace/Dynamic_Service.h"
 
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
@@ -19,6 +17,10 @@
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 #endif /* (ACE_LACKS_IOSTREAM_TOTALLY) */
+
+#include <cstring>
+#include <cstdio>
+#include <iterator>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/SystemException.inl"
@@ -58,11 +60,7 @@ CORBA::ULong const TAO_ENOTSUP_MINOR_CODE            = 0x14U;
 
 // ****************************************************************
 
-CORBA::SystemException::SystemException ()
-  : minor_ (0),
-    completed_ (CORBA::COMPLETED_NO)
-{
-}
+CORBA::SystemException::SystemException () = default;
 
 CORBA::SystemException::SystemException (char const *repository_id,
                                          char const *local_name,
@@ -374,14 +372,14 @@ CORBA::SystemException::_info () const
         default:
           {
             // 7 bits of some other errno.
-            ACE_OS::sprintf (unknown_errno, "low 7 bits of errno: %3u %s", minor_code, ACE_OS::strerror (minor_code));
+            std::sprintf (unknown_errno, "low 7 bits of errno: %3u %s", minor_code, ACE_OS::strerror (minor_code));
 
             errno_indication = unknown_errno;
           }
         }
 
       char buffer[BUFSIZ];
-      ACE_OS::sprintf (buffer,
+      std::sprintf (buffer,
                        "TAO exception, "
                        "minor code = %x (%s; %s), "
 #if defined (TAO_SUPPRESS_NEW_LINE_IN_EXCEPTION_LOGGING)
@@ -418,7 +416,7 @@ CORBA::SystemException::_info () const
         }
 
       char buffer[BUFSIZ];
-      ACE_OS::sprintf (buffer,
+      std::sprintf (buffer,
                        "OMG minor code (%d), "
                        "described as '%s', "
 #if defined (TAO_SUPPRESS_NEW_LINE_IN_EXCEPTION_LOGGING)
@@ -438,7 +436,7 @@ CORBA::SystemException::_info () const
   else
     {
       char buffer[BUFSIZ];
-      ACE_OS::sprintf (buffer,
+      std::sprintf (buffer,
                        "Unknown vendor minor code id (%x), "
 #if defined (TAO_SUPPRESS_NEW_LINE_IN_EXCEPTION_LOGGING)
                        "minor code = %x, completed = %s; ",
@@ -938,7 +936,7 @@ static char const *repo_id_array[] = {
   };
 
 // Since we add an extra element subtract 1
-static CORBA::ULong const array_sz = (std::size (repo_id_array)) - 1;
+static CORBA::ULong const array_sz = std::size (repo_id_array) - 1;
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -979,7 +977,9 @@ CORBA::name ::_tao_type () const \
     ACE_Dynamic_Service<TAO_AnyTypeCode_Adapter>::instance ( \
         "AnyTypeCode_Adapter"); \
   if (adapter != nullptr) \
-    return adapter->_tao_type_ ## name (); \
+    { \
+      return adapter->_tao_type_ ## name (); \
+    } \
   else \
     { \
       TAOLIB_ERROR ((LM_ERROR, \

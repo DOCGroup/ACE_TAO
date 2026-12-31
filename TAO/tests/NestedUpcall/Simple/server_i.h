@@ -17,8 +17,8 @@ public:
   void shutdown () override;
 
 private:
-  int quiet_;
-  // Be quiet.
+  /// Be quiet.
+  bool quiet_ {};
 
   /// Pointer to the client.
   client_var client_ {};

@@ -61,10 +61,10 @@ private:
 
 private:
   /// A reference to the ORB
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_;
 
   /// Reference to the test interface
-  Test::Sleep_Service_var sleep_service_ {};
+  Test::Sleep_Service_var const sleep_service_;
 
   /// Total number of processes created by each thread
   int const iterations_;

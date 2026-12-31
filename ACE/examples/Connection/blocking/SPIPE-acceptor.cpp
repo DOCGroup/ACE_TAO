@@ -1,7 +1,6 @@
 #if !defined (SPIPE_ACCEPTOR_C)
 #define SPIPE_ACCEPTOR_C
 
-#include "ace/OS_NS_string.h"
 #include "ace/SPIPE_Addr.h"
 #include "ace/SPIPE_Acceptor.h"
 #include "ace/Proactor.h"
@@ -59,13 +58,6 @@ Svc_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
     }
 }
 
-IPC_Server::IPC_Server ()
-  : n_threads_ (1),
-    shutdown_ (0)
-{
-  ACE_OS::strcpy (rendezvous_, ACE_TEXT ("acepipe"));
-}
-
 int
 IPC_Server::handle_signal (int, siginfo_t *, ucontext_t *)
 {
@@ -88,10 +80,10 @@ IPC_Server::init (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Opening %s\n"), rendezvous_));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Opening %s\n"), this->rendezvous_.c_str ()));
 
   // Initialize named pipe listener.
-  if (this->open (ACE_SPIPE_Addr (rendezvous_)) == -1)
+  if (this->open (ACE_SPIPE_Addr (this->rendezvous_.c_str ())) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -127,9 +119,7 @@ IPC_Server::parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'r':
-          ACE_OS::strncpy (rendezvous_,
-                           get_opt.opt_arg (),
-                           sizeof (rendezvous_) / sizeof (ACE_TCHAR));
+          this->rendezvous_ = get_opt.opt_arg ();
           break;
         case 't':
           this->n_threads_ = ACE_OS::atoi (get_opt.opt_arg ());
@@ -179,9 +169,6 @@ IPC_Server::svc ()
                              ACE_TEXT ("accept")),
                             1);
         }
-
-      // SH's destructor closes the stream implicitly but the
-      // listening endpoint stays open.
       else
         {
           // Run single-threaded.

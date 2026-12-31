@@ -11,7 +11,7 @@ class ClientInterceptor:
   public virtual ::CORBA::LocalObject
 {
  public:
-  ClientInterceptor (IOP::CodecFactory_var) ;
+  explicit ClientInterceptor (IOP::CodecFactory_var);
   ~ClientInterceptor () override = default;
   ClientInterceptor (ClientInterceptor const &) = delete;
   ClientInterceptor (ClientInterceptor &&) = delete;

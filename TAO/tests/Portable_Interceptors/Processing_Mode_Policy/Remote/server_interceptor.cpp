@@ -1,14 +1,12 @@
 #include "server_interceptor.h"
-#include <cstring>
 #include "tao/AnyTypeCode/AnyTypeCode_Adapter_Impl.h"
 #include "tao/AnyTypeCode/DynamicC.h"
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
 
-char const *request_msg = "The Echo_Server_Request_Interceptor request message";
-char const *reply_msg = "The Echo_Server_Request_Interceptor reply message";
-CORBA::ULong Echo_Server_Request_Interceptor::server_interceptor_check_ = 0;
+#include <cstring>
+
+CORBA::ULong Echo_Server_Request_Interceptor::server_interceptor_check_ {};
 
 Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor ()
   : myname_ ("Echo_Server_Interceptor")
@@ -52,7 +50,7 @@ Echo_Server_Request_Interceptor::receive_request (
         ri->arguments ();
 
       CORBA::Long param {};
-      CORBA::ULong i {};  // index -- explicitly used to avoid
+      CORBA::ULong const i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
 
@@ -86,7 +84,7 @@ Echo_Server_Request_Interceptor::send_reply (
         ri->arguments ();
 
       CORBA::Long param {};
-      CORBA::ULong i {};  // index -- explicitly used to avoid
+      CORBA::ULong const i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
       ACE_DEBUG ((LM_DEBUG,
@@ -132,7 +130,7 @@ Echo_Server_Request_Interceptor::send_exception (
     ri->sending_exception ();
 
   CORBA::TypeCode_var const type = any->type ();
-  if (0 == type.in())
+  if (type.in () == nullptr)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "No TypeCode information available; perhaps the user IDL\n"
@@ -142,11 +140,11 @@ Echo_Server_Request_Interceptor::send_exception (
 
   ++server_interceptor_check_;
 
-  char const *exception_id = type->id ();
+  CORBA::String_var const exception_id = type->id ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Exception ID = %C\n",
-              exception_id));
+              exception_id.in ()));
 }
 
 void

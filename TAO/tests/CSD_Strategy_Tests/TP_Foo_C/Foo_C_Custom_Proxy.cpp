@@ -60,8 +60,7 @@ Foo_C_Custom_Proxy::op2(CORBA::Long x)
 CORBA::Long
 Foo_C_Custom_Proxy::op3(CORBA::Long x)
 {
-  CORBA::Long result = this->objref_->op3(x);
-  return result;
+  return this->objref_->op3(x);
 }
 
 void
@@ -101,7 +100,7 @@ Foo_C_Custom_Proxy::cust_op3(long x)
 {
   Foo_C_cust_op3_Handle op = new Foo_C_cust_op3(this->servant_, x);
   this->strategy_->custom_synch_request(op.in());
-  int const ret = op->result();
+  const int ret = op->result();
   return ret;
 }
 

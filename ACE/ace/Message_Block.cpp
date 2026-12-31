@@ -7,7 +7,6 @@
 #include "ace/Guard_T.h"
 #include "ace/Log_Category.h"
 #include "ace/Malloc_Base.h"
-#include "ace/OS_NS_string.h"
 #include <cstring>
 
 //#define ACE_ENABLE_TIMEPROBES
@@ -88,7 +87,7 @@ ACE_Message_Block::copy (char const *buf, size_t n)
     }
   else
     {
-      (void) std::memcpy (this->wr_ptr (), buf, n);
+      std::memcpy (this->wr_ptr (), buf, n);
       this->wr_ptr (n);
       return 0;
     }
@@ -112,7 +111,7 @@ ACE_Message_Block::copy (char const *buf)
     }
   else
     {
-      (void) std::memcpy (this->wr_ptr (), buf, buflen);
+      std::memcpy (this->wr_ptr (), buf, buflen);
       this->wr_ptr (buflen);
       return 0;
     }
@@ -129,7 +128,7 @@ ACE_Message_Block::crunch ()
       }
 
       size_t const len = this->length ();
-      (void) std::memmove (this->base (), this->rd_ptr (), len);
+      std::memmove (this->base (), this->rd_ptr (), len);
       this->rd_ptr (this->base ());
       this->wr_ptr (this->base () + len);
     }
@@ -196,7 +195,7 @@ ACE_Data_Block::reference_count () const
   if (this->locking_strategy_)
     {
       // We need to acquire the lock before retrieving the count
-      ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->locking_strategy_, 0);
+      ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *this->locking_strategy_, 0);
 
       return this->reference_count_i ();
     }
@@ -319,13 +318,10 @@ ACE_Message_Block::total_capacity () const
 
 ACE_Data_Block::ACE_Data_Block ()
   : type_ (ACE_Message_Block::MB_DATA),
-    cur_size_ (0),
-    max_size_ (0),
     flags_ (ACE_Message_Block::DONT_DELETE),
     base_ (nullptr),
     allocator_strategy_ (nullptr),
     locking_strategy_ (nullptr),
-    reference_count_ (1),
     data_block_allocator_ (nullptr)
 {
   ACE_TRACE ("ACE_Data_Block::ACE_Data_Block");
@@ -346,13 +342,10 @@ ACE_Data_Block::ACE_Data_Block (size_t size,
                                 ACE_Message_Block::Message_Flags flags,
                                 ACE_Allocator *data_block_allocator)
   : type_ (msg_type),
-    cur_size_ (0),          // Reset later if memory alloc'd ok
-    max_size_ (0),
     flags_ (flags),
     base_ (const_cast <char *> (msg_data)),
     allocator_strategy_ (allocator_strategy),
     locking_strategy_ (locking_strategy),
-    reference_count_ (1),
     data_block_allocator_ (data_block_allocator)
 {
   ACE_TRACE ("ACE_Data_Block::ACE_Data_Block");
@@ -377,7 +370,7 @@ ACE_Data_Block::ACE_Data_Block (size_t size,
       ACE_ALLOCATOR (this->base_,
                      static_cast<char *> (this->allocator_strategy_->malloc (size)));
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
-      (void) std::memset (this->base_, '\0', size);
+      std::memset (this->base_, '\0', size);
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
     }
 
@@ -396,8 +389,6 @@ ACE_Data_Block::ACE_Data_Block (size_t size,
 ACE_Message_Block::ACE_Message_Block (char const *data,
                                       size_t size,
                                       unsigned long priority)
-  : flags_ (0),
-    data_block_ (nullptr)
 {
   ACE_TRACE ("ACE_Message_Block::ACE_Message_Block");
 
@@ -420,8 +411,6 @@ ACE_Message_Block::ACE_Message_Block (char const *data,
 }
 
 ACE_Message_Block::ACE_Message_Block (ACE_Allocator *message_block_allocator)
-  : flags_ (0),
-    data_block_ (nullptr)
 {
   ACE_TRACE ("ACE_Message_Block::ACE_Message_Block");
 
@@ -454,8 +443,6 @@ ACE_Message_Block::ACE_Message_Block (size_t size,
                                       ACE_Time_Value const &deadline_time,
                                       ACE_Allocator *data_block_allocator,
                                       ACE_Allocator *message_block_allocator)
-  :flags_ (0),
-   data_block_ (nullptr)
 {
   ACE_TRACE ("ACE_Message_Block::ACE_Message_Block");
 
@@ -541,8 +528,6 @@ ACE_Message_Block::ACE_Message_Block (size_t size,
                                       ACE_Data_Block *db,
                                       ACE_Allocator *data_block_allocator,
                                       ACE_Allocator *message_block_allocator)
-  : flags_ (0),
-    data_block_ (nullptr)
 {
   ACE_TRACE ("ACE_Message_Block::ACE_Message_Block");
 
@@ -567,8 +552,7 @@ ACE_Message_Block::ACE_Message_Block (size_t size,
 ACE_Message_Block::ACE_Message_Block (ACE_Data_Block *data_block,
                                       ACE_Message_Block::Message_Flags flags,
                                       ACE_Allocator *message_block_allocator)
-  : flags_ (flags),
-    data_block_ (nullptr)
+  : flags_ (flags)
 {
   ACE_TRACE ("ACE_Message_Block::ACE_Message_Block");
 
@@ -592,8 +576,6 @@ ACE_Message_Block::ACE_Message_Block (ACE_Data_Block *data_block,
 
 ACE_Message_Block::ACE_Message_Block (ACE_Message_Block const &mb,
                                       size_t align)
-  :flags_ (0),
-   data_block_ (nullptr)
 {
   ACE_TRACE ("ACE_Message_Block::ACE_Message_Block");
 
@@ -671,7 +653,7 @@ ACE_Message_Block::ACE_Message_Block (ACE_Message_Block const &mb,
       size_t const wr_offset = mb.wr_ptr_ - (start - mb.base ());
 
       // Copy wr_offset amount of data in to <this->data_block>
-      (void) std::memcpy (this->wr_ptr (), start, wr_offset);
+      std::memcpy (this->wr_ptr (), start, wr_offset);
 
       // Don't move the write pointer, just leave it to the application
       // to do what it wants
@@ -842,7 +824,7 @@ ACE_Data_Block::release_no_delete (ACE_Lock *lock)
   // before decrementing the count.
   if (lock_to_be_used != nullptr)
     {
-      ACE_GUARD_RETURN (ACE_Lock, ace_mon, *lock_to_be_used, nullptr);
+      ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *lock_to_be_used, nullptr);
 
       result = this->release_i ();
     }
@@ -887,19 +869,17 @@ ACE_Message_Block::release ()
   // This flag is set to 1 when we have to destroy the data_block
   int destroy_dblock {};
 
-  ACE_Lock *lock = nullptr;
-
   // Do we have a valid data block
   if (this->data_block ())
     {
       // Grab the lock that belongs to my data block
-      lock = this->data_block ()->locking_strategy ();
+      ACE_Lock *lock = this->data_block ()->locking_strategy ();
 
       // if we have a lock
       if (lock != nullptr)
         {
           // One guard for all
-          ACE_GUARD_RETURN (ACE_Lock, ace_mon, *lock, nullptr);
+          ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *lock, nullptr);
 
           // Call non-guarded release with @a lock
           destroy_dblock = this->release_i (lock);
@@ -1028,7 +1008,7 @@ ACE_Data_Block::duplicate ()
   if (this->locking_strategy_)
     {
       // We need to acquire the lock before incrementing the count.
-      ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->locking_strategy_, nullptr);
+      ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *this->locking_strategy_, nullptr);
       ++this->reference_count_;
     }
   else
@@ -1315,14 +1295,6 @@ ACE_Message_Block::clone (Message_Flags mask) const
   while (old_message_block != nullptr);
 
   return new_root_message_block;
-}
-
-// This is private.
-ACE_Message_Block &
-ACE_Message_Block::operator= (ACE_Message_Block const &)
-{
-  ACE_TRACE ("ACE_Message_Block::operator=");
-  return *this;
 }
 
 void

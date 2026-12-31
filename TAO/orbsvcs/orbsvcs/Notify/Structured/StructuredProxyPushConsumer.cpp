@@ -7,11 +7,11 @@
 #include "orbsvcs/Notify/AdminProperties.h"
 #include "orbsvcs/Notify/Properties.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_StructuredProxyPushConsumer::TAO_Notify_StructuredProxyPushConsumer () = default;
-
-TAO_Notify_StructuredProxyPushConsumer::~TAO_Notify_StructuredProxyPushConsumer () = default;
 
 void
 TAO_Notify_StructuredProxyPushConsumer::release ()
@@ -35,8 +35,9 @@ TAO_Notify_StructuredProxyPushConsumer::connect_structured_push_supplier (CosNot
                     TAO_Notify_StructuredPushSupplier (this),
                     CORBA::NO_MEMORY ());
 
-  supplier->init (push_supplier);
-  this->connect (supplier);
+  std::unique_ptr<TAO_Notify_StructuredPushSupplier> supplier_guard (supplier);
+  supplier_guard->init (push_supplier);
+  this->connect (supplier_guard.release ());
   this->self_change ();
 }
 
@@ -50,7 +51,7 @@ TAO_Notify_StructuredProxyPushConsumer::push_structured_event (CosNotification::
     throw CORBA::IMP_LIMIT ();
   }
 
-  if (this->is_connected () == 0)
+  if (!this->is_connected ())
     {
       throw CosEventComm::Disconnected ();
     }

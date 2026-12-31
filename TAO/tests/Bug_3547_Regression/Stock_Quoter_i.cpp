@@ -1,6 +1,6 @@
 #include "Stock_Quoter_i.h"
-#include <cstring>
 #include "ace/Log_Msg.h"
+#include <cstring>
 
 Stock_Quoter_i::Stock_Quoter_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))

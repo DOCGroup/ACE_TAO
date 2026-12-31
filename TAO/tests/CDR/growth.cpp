@@ -57,10 +57,10 @@ test_read (TAO_InputCDR &cdr, int const n)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int n = 100;
-  int low = 64;
-  int hi = 4096;
-  int s = 4;
+  int n {100};
+  int low {64};
+  int hi {4096};
+  int s {4};
   bool quiet {};
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("dn:l:h:s:q"));

@@ -15,6 +15,9 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
+#include <utility>
+#include <iterator>
 
 static int
 test (ACE_Configuration *config,
@@ -408,6 +411,50 @@ test_subkey_path (ACE_Configuration* config)
 }
 
 static int
+test_ini_whitespace ()
+{
+  ACE_Configuration_Heap config;
+  if (config.open () != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Failed to open configuration\n")), -1);
+    }
+
+  ACE_TString filename;
+#if defined (TEST_DIR)
+  filename = TEST_DIR;
+  filename += ACE_DIRECTORY_SEPARATOR_STR;
+#endif
+  filename += ACE_TEXT ("Config_Test_Whitespace.ini");
+  ACE_Ini_ImpExp importer (config);
+  if (importer.import_config (filename.c_str ()) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Failed to import whitespace test\n")), -1);
+    }
+
+  ACE_Configuration_Section_Key section;
+  if (config.open_section (config.root_section (), ACE_TEXT ("Whitespace"), false, section) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Missing whitespace test section\n")), -1);
+    }
+
+  ACE_TCHAR const *const names[] = { ACE_TEXT ("Empty"), ACE_TEXT ("Spaces"),
+                                     ACE_TEXT ("One"), ACE_TEXT ("Trimmed") };
+  ACE_TCHAR const *const expected[] = { ACE_TEXT (""), ACE_TEXT (""),
+                                        ACE_TEXT ("x"), ACE_TEXT ("value") };
+  for (size_t i = 0; i < std::size (names); ++i)
+    {
+      ACE_TString value;
+      if (config.get_string_value (section, names[i], value) != 0 ||
+          value != expected[i])
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unexpected value for %s\n"),
+                             names[i]), -1);
+        }
+    }
+  return 0;
+}
+
+static int
 run_tests ()
 {
   int status;
@@ -423,23 +470,23 @@ run_tests ()
     }
     ACE_Ini_ImpExp import (cf);
     // This one should work...
-    ACE_TCHAR import_file_name [MAXPATHLEN];
+    ACE_TString import_file_name;
 #if defined (TEST_DIR)
-    ACE_OS::strcpy (import_file_name, TEST_DIR);
-    ACE_OS::strcat (import_file_name, ACE_DIRECTORY_SEPARATOR_STR);
-    ACE_OS::strcat (import_file_name, ACE_TEXT ("Config_Test_Import_1.ini"));
+    import_file_name = TEST_DIR;
+    import_file_name += ACE_DIRECTORY_SEPARATOR_STR;
+    import_file_name += ACE_TEXT ("Config_Test_Import_1.ini");
 #else
-    ACE_OS::strcpy (import_file_name, ACE_TEXT ("Config_Test_Import_1.ini"));
+    import_file_name = ACE_TEXT ("Config_Test_Import_1.ini");
 #endif
 
-    status = import.import_config (import_file_name);
+    status = import.import_config (import_file_name.c_str ());
     if (status != 0) {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p: %s\n"),
                   ACE_TEXT ("Config_Test_Import_1.ini failed"),
-                  import_file_name));
+                  import_file_name.c_str ()));
     }
     else {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s imported\n"), import_file_name));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s imported\n"), import_file_name.c_str ()));
 
       // Imported clean; verify content.  See ini file for expected content.
       // Verify the expected sections are there, but no others. Verify the
@@ -979,6 +1026,47 @@ Config_Test::testEquality ()
                         -1);
     }
 
+  ACE_Configuration_Section_Key binarySection;
+  if (heap1.open_section (heap1.root_section (), ACE_TEXT ("binary"), false, binarySection))
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Cannot open binary section\n")),
+                      -1);
+  }
+
+  u_char binaryData[80];
+  for (size_t i = 0; i < sizeof binaryData; ++i)
+    {
+      binaryData[i] = static_cast<u_char> (i + 128);
+    }
+  ++binaryData[0];
+  if (heap1.set_binary_value (binarySection, ACE_TEXT ("data"), binaryData, sizeof binaryData))
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Cannot change binary value\n")),
+                      -1);
+  }
+  if (heap1 == heap2)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Different binary values compared equal\n")),
+                      -1);
+  }
+
+  --binaryData[0];
+  if (heap1.set_binary_value (binarySection, ACE_TEXT ("data"), binaryData, sizeof binaryData))
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Cannot restore binary value\n")),
+                      -1);
+  }
+  if (heap1 != heap2)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Restored binary values did not compare equal\n")),
+                      -1);
+  }
+
   // add a section and value to heap1
   ACE_Configuration_Section_Key root1 = heap1.root_section ();
   ACE_Configuration_Section_Key NewSection;
@@ -993,6 +1081,18 @@ Config_Test::testEquality ()
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error adding value to heap1\n")),
                       -2);
+  }
+
+  ACE_Configuration_Section_Key moveSource {heap1.root_section ()};
+  ACE_Configuration_Section_Key movedRoot {std::move (moveSource)};
+  ACE_Configuration_Section_Key assignedRoot;
+  assignedRoot = std::move (movedRoot);
+  ACE_Configuration_Section_Key movedSection;
+  if (heap1.open_section (assignedRoot, ACE_TEXT ("NewSection"), false, movedSection))
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Move operations lost the section key\n")),
+                      -1);
   }
 
   // test equality
@@ -1705,9 +1805,7 @@ Config_Test::get_section_string (ACE_Configuration&             config,
 
   if (config.get_string_value (SectionKey, pszName, StringValue) == 0)
     {
-      ACE_OS::strncpy (pszVariable,
-                       StringValue.c_str (),
-                       nMaxLength);
+      ACE_OS::strsncpy (pszVariable, StringValue.c_str (), nMaxLength);
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%s = %s\n"),
                   pszName,
@@ -1732,9 +1830,7 @@ Config_Test::get_section_integer (ACE_Configuration&             config,
 
   if (config.get_string_value (SectionKey, pszName, StringValue) == 0)
     {
-      ACE_OS::strncpy (pszString,
-                       StringValue.c_str (),
-                       30);
+      ACE_OS::strsncpy (pszString, StringValue.c_str (), std::size (pszString));
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%s = %s\n"),
                   pszName,
@@ -1762,9 +1858,7 @@ Config_Test::get_section_boolean (ACE_Configuration&             config,
 
   if (config.get_string_value (SectionKey, pszName, StringValue) == 0)
     {
-      ACE_OS::strncpy (pszString,
-                       StringValue.c_str (),
-                       10);
+      ACE_OS::strsncpy (pszString, StringValue.c_str (), std::size (pszString));
       for (ACE_TCHAR* pSrc = pszString;
            *pSrc != ACE_TEXT ('\0');
            ++pSrc)
@@ -1818,6 +1912,11 @@ run_main (int, ACE_TCHAR *[])
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Failed in run_tests\n")));
   }
+
+  if (test_ini_whitespace () != 0)
+    {
+      ++errors;
+    }
 
   ACE_END_TEST;
   return errors == 0 ? 0 : 1;

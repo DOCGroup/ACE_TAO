@@ -68,7 +68,6 @@ namespace TAO
       TAO_FT_Naming_Replication_Manager *replicator);
     ~FT_PG_Object_Group_Storable () override = default;
 
-  public:
     void stale (bool is_stale) override;
     bool stale () override;
 
@@ -89,6 +88,7 @@ namespace TAO
     /// so can know if we should propagate a change type of NEW.
     bool file_created_;
 
+    /// Borrowed from the Naming server.
     TAO_FT_Naming_Replication_Manager *replicator_;
     /**
      * Although it is assumed for replication that services

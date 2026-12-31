@@ -467,9 +467,11 @@ namespace CORBA
     virtual TypeCode_ptr concrete_base_type_i () const;
     /// @}
 
+  private:
+    /// Copying and assignment are disabled.
   protected:
     /// The kind of TypeCode, resolved after construction for recursive types.
-    TCKind const kind_;
+    TCKind kind_;
   };
 }  // End namespace CORBA
 

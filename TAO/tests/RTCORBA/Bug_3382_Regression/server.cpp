@@ -4,27 +4,34 @@
 #include "tao/ORB_Core.h"
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
+#include "ace/OS_NS_stdio.h"
 #include "../check_supported_priorities.cpp"
 #include <memory>
 
-/// Implements the Test interface defined in test.idl.
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+};
+
+/// Implements the Test interface declared in test.idl.
 class Test_i : public POA_Test
 {
 public:
-  Test_i (CORBA::ORB_ptr orb);
   Test_i (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i const &) = delete;
   Test_i &operator= (Test_i &&) = delete;
-
-  // = The Test methods.
+  explicit Test_i (CORBA::ORB_ptr orb);
+  /// @name Test operations
+  /// @{
   void test_method (CORBA::Short priority) override;
 
   void shutdown () override;
+  /// @}
 
 private:
-  CORBA::ORB_var orb_;
-  // The ORB
+  /// ORB used to inspect RTCurrent and shut down the server.
+  CORBA::ORB_var const orb_;
 };
 
 Test_i::Test_i (CORBA::ORB_ptr orb)
@@ -69,20 +76,18 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
-
-// Parse command-line arguments.
+/// Parses command-line arguments.
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, "o:");
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -101,8 +106,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, ACE_TCHAR const *ior_output_file);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -110,13 +114,16 @@ public:
 
   int svc () override;
 
-  CORBA::ORB_var orb_;
+private:
+  CORBA::ORB_var const orb_;
+  ACE_TCHAR const * const ior_output_file_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb)
+            CORBA::ORB_ptr orb,
+            ACE_TCHAR const *ior_output_file)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb))
+    orb_ (CORBA::ORB::_duplicate (orb)), ior_output_file_ (ior_output_file)
 {
 }
 
@@ -169,15 +176,17 @@ Task::svc ()
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n\n", ior.in ()));
 
-      if (ior_output_file != 0)
+      if (this->ior_output_file_ != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+            ACE_OS::fopen (this->ior_output_file_, "w"), ACE_OS::fclose);
           if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
-                               ior_output_file),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                                 this->ior_output_file_),
+                                -1);
+            }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
@@ -232,7 +241,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // RootPOA, RTORB, RTCurrent, POAManager).
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      Server_Options options;
+      if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
@@ -248,8 +258,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in ());
+      Task task (thread_manager, orb.in (), options.ior_output_file);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();

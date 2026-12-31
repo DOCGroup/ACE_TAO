@@ -11,10 +11,15 @@
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> const one (new ACE_Service_Gestalt());
+  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> const one {
+    new ACE_Service_Gestalt ()
+  };
 
-  one->process_directive (ace_svc_desc_TAO_CORBANAME_Parser);
-  one->process_directive (ace_svc_desc_TAO_CORBALOC_Parser);
+  if (one->process_directive (ace_svc_desc_TAO_CORBANAME_Parser) != 0
+      || one->process_directive (ace_svc_desc_TAO_CORBALOC_Parser) != 0)
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Failed to register parser services\n")),
+                      -1);
 
   TAO_Protocol_Factory const * const p1 =
     ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (one.get (), "IIOP_Factory");

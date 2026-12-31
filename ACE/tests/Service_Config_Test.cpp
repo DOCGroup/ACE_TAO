@@ -9,7 +9,6 @@
  */
 
 #include "test_config.h"
-#include <iterator>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_Thread.h"
@@ -23,6 +22,7 @@
 #include "ace/Thread_Manager.h"
 #include "ace/ARGV.h"
 #include <memory>
+#include <iterator>
 
 static u_int const VARIETIES = 3;
 
@@ -116,7 +116,7 @@ Test_Singleton::~Test_Singleton ()
   if (variety_ != --current_)
     {
       ACE_OS::fprintf (stderr,
-                       ACE_TEXT ("ERROR: instance %u destroyed out of order!\n"),
+                       ACE_TEXT ("ERROR: instance %d destroyed out of order!\n"),
                        variety_);
       /* ACE_DEBUG ((LM_ERROR, ACE_TEXT ("ERROR: instance %u destroyed out of order!\n"),
                  variety_)); */
@@ -402,7 +402,8 @@ testUnloadingACELoggingStrategy (int, ACE_TCHAR *[])
   ACE_Reactor *r2 = ACE_Reactor::instance ();
   if (r1 != r2)
   {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Reactor before %@, after %@\n"), r1, r2));
+    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Reactor before %@, after %@\n"),
+                static_cast<void *> (r1), static_cast<void *> (r2)));
   }
 }
 

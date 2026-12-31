@@ -13,7 +13,6 @@ struct Client_Options
   int iterations {1000};
   bool shutdown_server {};
 };
-bool decreased = false;
 
 char const *
 sched_policy_name (int sched_policy)
@@ -39,11 +38,11 @@ sched_policy_name (int sched_policy)
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, "xk:i:");
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:i:"));
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'x':
         options.shutdown_server = true;
@@ -60,16 +59,15 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("usage:  %s ")
-                           "-k <ior> "
-                           "-i <iterations> "
-                           "-x [shutdown server] "
-                           "\n",
+                           ACE_TEXT ("usage:  %s "
+                                     "-k <ior> "
+                                     "-i <iterations> "
+                                     "-x [shutdown server] "
+                                     "\n"),
                            argv [0]),
                           -1);
       }
 
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -83,10 +81,12 @@ public:
   Task &operator= (Task &&) = delete;
 
   int svc () override;
+  bool decreased () const;
 
-  CORBA::ORB_var orb_;
 private:
+  CORBA::ORB_var const orb_;
   Client_Options const options_;
+  bool decreased_ {};
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
@@ -107,11 +107,10 @@ Task::svc ()
       test_var const test = test::_narrow (object.in ());
 
       pid_t const pid = ACE_OS::getpid ();
+      CORBA::Long thread_count {};
 
-      CORBA::Long tc = 0;
-
-      struct timespec millis;
-      millis.tv_sec  = 0L;
+      timespec millis {};
+      millis.tv_sec = 0;
       millis.tv_nsec = 50 * 1000000L; // 1e6 nanos per milli
 
       ACE_hrtime_t const start = ACE_OS::gethrtime ();
@@ -121,51 +120,43 @@ Task::svc ()
           // ~20 req/sec means to sleep 50 millis between each
           ACE_OS::nanosleep (&millis); // ignore signals
 
-          CORBA::Long mtc = 0;
-          CORBA::Long r =
-            test->method (pid,
-                          i,
-                          mtc);
+          CORBA::Long current_thread_count {};
+          CORBA::Long const result = test->method (pid, i, current_thread_count);
 
-          ACE_ASSERT (r == i);
-          // Assert disappears on with optimizations on.
-          ACE_UNUSED_ARG (r);
+          ACE_ASSERT (result == i);
+          // Assert disappears with optimizations on.
+          ACE_UNUSED_ARG (result);
 
-          if (mtc > tc)
+          if (current_thread_count > thread_count)
             {
-              // Number of threads increased, so store this.
-              ACE_DEBUG ((LM_DEBUG, "Thread count increased to %d\n", mtc));
-              tc = mtc;
+              ACE_DEBUG ((LM_DEBUG, "Thread count increased to %d\n", current_thread_count));
+              thread_count = current_thread_count;
             }
-          else if (mtc < tc)
+          else if (current_thread_count < thread_count)
             {
-              // Number of threads decreased!
-              ACE_DEBUG ((LM_DEBUG, "Thread count decreased to %d\n", mtc));
-              decreased = true;
-              tc = mtc;
+              ACE_DEBUG ((LM_DEBUG, "Thread count decreased to %d\n", current_thread_count));
+              this->decreased_ = true;
+              thread_count = current_thread_count;
             }
         }
 
       ACE_hrtime_t const duration = ACE_OS::gethrtime () - start;
-      double tp = static_cast<double> (this->options_.iterations) / (duration / 1000000);
-      tp *= 1000.0;
-      ACE_DEBUG ((LM_DEBUG, "Throughput: %d\n", tp));
+      double const throughput = static_cast<double> (this->options_.iterations) /
+                                (duration / 1000000) * 1000.0;
+      ACE_DEBUG ((LM_DEBUG, "Throughput: %f\n", throughput));
 
       ACE_OS::sleep (10);
 
-      CORBA::Long end = 0;
-      CORBA::Long re =
-        test->method (pid,
-                      0,
-                      end);
+      CORBA::Long final_thread_count {};
+      CORBA::Long const result = test->method (pid, 0, final_thread_count);
 
-      ACE_ASSERT (re == 0);
-      // Assert disappears on with optimizations on.
-      ACE_UNUSED_ARG (re);
+      ACE_ASSERT (result == 0);
+      // Assert disappears with optimizations on.
+      ACE_UNUSED_ARG (result);
 
-      if (end != 0)
+      if (final_thread_count != 0)
         {
-          ACE_ERROR ((LM_ERROR, "Dynamic thread count should be 0, not %d\n", end));
+          ACE_ERROR ((LM_ERROR, "Dynamic thread count should be 0, not %d\n", final_thread_count));
         }
 
       if (this->options_.shutdown_server)
@@ -182,31 +173,31 @@ Task::svc ()
   return 0;
 }
 
+bool
+Task::decreased () const
+{
+  return this->decreased_;
+}
+
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      int result =
-        parse_args (argc, argv, options);
+      Client_Options options;
+      int result = parse_args (argc, argv, options);
       if (result != 0)
       {
         return result;
       }
 
-      // Thread Manager for managing task.
       ACE_Thread_Manager thread_manager;
-
-      // Create task.
       Task task (thread_manager, orb.in (), options);
 
-      // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
-      // Activate task.
       result = task.activate (flags);
 
       if (result == -1)
@@ -221,19 +212,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 2);
             }
           else
-            // Unexpected error.
+          {
             ACE_ASSERT (0);
+          }
         }
 
-      // Wait for task to exit.
-      result =
-        thread_manager.wait ();
+      result = thread_manager.wait ();
       ACE_ASSERT (result != -1);
 
-      if (decreased == false)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR, "ERROR: Number of threads didn't decrease\n"), -1);
-        }
+      if (!task.decreased ())
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, "ERROR: Number of threads didn't decrease\n"), -1);
+      }
     }
   catch (CORBA::Exception const &ex)
     {

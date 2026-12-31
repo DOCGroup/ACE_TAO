@@ -8,10 +8,11 @@
  */
 
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "test_i.h"
 #include "Servant_Activator.h"
 #include "ace/OS_NS_stdio.h"
+
+#include <memory>
 
 struct Server_Options
 {
@@ -23,28 +24,30 @@ static int
 parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("f:o:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'f':
-        options.forward_to_ior = get_opts.opt_arg ();
-        break;
+  while ((option = get_opts ()) != -1)
+    {
+      switch (option)
+        {
+        case 'f':
+          options.forward_to_ior = get_opts.opt_arg ();
+          break;
 
-      case 'o':
-        options.ior_output_file = get_opts.opt_arg ();
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
+        case 'o':
+          options.ior_output_file = get_opts.opt_arg ();
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
                              "\nusage:  %s\n"
                              "-f forward to IOR\n"
                              "-o output file for IOR\n"
                              "\n",
                              argv [0]),
                             -1);
-      }
+        }
+    }
 
   if (options.ior_output_file == nullptr)
     {
@@ -97,7 +100,7 @@ ServantActivator *
 create_servant_manager (CORBA::ORB_ptr orb, PortableServer::POA_ptr child_poa, Server_Options const &options)
 {
   CORBA::Object_var forward_to;
-  if (options.forward_to_ior)
+  if (options.forward_to_ior != nullptr)
     {
       forward_to = orb->string_to_object (options.forward_to_ior);
     }
@@ -107,6 +110,7 @@ create_servant_manager (CORBA::ORB_ptr orb, PortableServer::POA_ptr child_poa, S
                   ServantActivator (orb,
                                     forward_to.in ()),
                   nullptr);
+  PortableServer::Servant_var<ServantActivator> activator_owner (activator);
 
   // Set ServantActivator to be the servant activator.
   child_poa->set_servant_manager (activator);
@@ -137,8 +141,7 @@ create_servant_manager (CORBA::ORB_ptr orb, PortableServer::POA_ptr child_poa, S
     orb->object_to_string (test.in ());
 
   {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-      ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+    std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
     if (!output_file)
       {
         ACE_ERROR ((LM_ERROR,
@@ -151,22 +154,22 @@ create_servant_manager (CORBA::ORB_ptr orb, PortableServer::POA_ptr child_poa, S
       }
   }
 
-  return activator;
+  return activator_owner._retn ();
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
       // Initialize the ORB first.
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
+      Server_Options options;
       int const result = parse_args (argc, argv, options);
 
-      if (result == -1)
+      if (result != 0)
       {
         return -1;
       }
@@ -185,7 +188,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var child_poa =
         setup_poa (root_poa.in ());
 
-      ServantActivator *manager =
+      PortableServer::Servant_var<ServantActivator> manager =
         create_servant_manager (orb.in (),
                                 child_poa.in (),
                                 options);
@@ -195,8 +198,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb->run ();
 
       orb->destroy ();
-
-      delete manager;
     }
   catch (CORBA::Exception const &ex)
     {

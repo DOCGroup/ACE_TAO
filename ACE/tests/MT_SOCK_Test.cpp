@@ -83,8 +83,9 @@ client (void *arg)
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) client: Sending data...\n"));
 
-  for (char const *c = ACE_ALPHABET; *c != '\0'; c++)
-    if (cli_stream.send_n (c, 1) == -1)
+  for (char const *c = ACE_ALPHABET; *c != '\0'; ++c)
+    {
+      if (cli_stream.send_n (c, 1) == -1)
       {
         // This is, I believe, more of an issue with WinXP-64 _server_
         // side, but we can trap it here since we know we're connecting
@@ -112,6 +113,7 @@ client (void *arg)
         cli_stream.close();
         return ACE_THR_FUNC_RETURN_NULL;
       }
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) client: Closing writer...\n")));

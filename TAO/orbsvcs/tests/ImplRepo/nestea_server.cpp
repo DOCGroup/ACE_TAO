@@ -11,12 +11,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       int const retval = server.init (argc, argv);
 
-      if (retval == -1)
-        return -1;
-      else
-        {
-          server.run ();
-        }
+      if (retval != 0)
+      {
+        return retval;
+      }
+
+      return server.run ();
     }
   catch (CORBA::SystemException const &sysex)
     {

@@ -1,6 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstdlib>
-#include <cstring>
 #include "orbsvcs/PortableGroup/UIPMC_Profile.h"
 #include "orbsvcs/PortableGroup/miopconf.h"
 #include "tao/CDR.h"
@@ -8,8 +6,11 @@
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 #include "tao/target_specification.h"
+#include <cctype>
+#include <cstdlib>
+#include <cstring>
+#include <cstdio>
 #include <memory>
-#include "ace/OS_NS_ctype.h"
 
 #include "orbsvcs/miopC.h"
 #include "orbsvcs/PortableGroupC.h"
@@ -18,12 +19,9 @@ static constexpr char the_prefix[] = "miop";
 
 // UIPMC doesn't support object keys, so send profiles by default in the
 // GIOP 1.2 target specification.
-static CORBA::Short const default_addressing_mode_ =
-  TAO_Target_Specification::Profile_Addr;
+static constexpr CORBA::Short default_addressing_mode_ = TAO_Target_Specification::Profile_Addr;
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-const char TAO_UIPMC_Profile::object_key_delimiter_ = '/';
 
 char
 TAO_UIPMC_Profile::object_key_delimiter () const
@@ -38,14 +36,7 @@ TAO_UIPMC_Profile::TAO_UIPMC_Profile (TAO_ORB_Core *orb_core)
                                            TAO_DEF_GIOP_MINOR))
   , endpoint_ ()
   , tagged_profile_ ()
-  , group_id_ (0)
-  , ref_version_ (0)
-  , has_ref_version_ (false)
 {
-  // The default for component version is 1.0.
-  this->component_version_.major = 1;
-  this->component_version_.minor = 0;
-
   this->addressing_mode_ = default_addressing_mode_;
 }
 
@@ -57,14 +48,7 @@ TAO_UIPMC_Profile::TAO_UIPMC_Profile (ACE_INET_Addr const &addr,
                                            TAO_DEF_GIOP_MINOR))
   , endpoint_ (addr)
   , tagged_profile_ ()
-  , group_id_ (0)
-  , ref_version_ (0)
-  , has_ref_version_ (false)
 {
-  // The default for component version is 1.0.
-  this->component_version_.major = 1;
-  this->component_version_.minor = 0;
-
   this->addressing_mode_ = default_addressing_mode_;
 }
 
@@ -123,7 +107,7 @@ TAO_UIPMC_Profile::decode (TAO_InputCDR& cdr)
       // If there is extra data in the profile we are supposed to
       // ignore it, but print a warning just in case...
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - UIPMC_Profile::decode, %d bytes ")
+                  ACE_TEXT ("TAO (%P|%t) - UIPMC_Profile::decode, %B bytes ")
                   ACE_TEXT ("out of %u left after profile data\n"),
                   cdr.length (),
                   encap_len));
@@ -187,9 +171,9 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
   // version is one that we accept.
 
   // Check for MIOP version
-  if (ACE_OS::ace_isdigit (string [0]) &&
+  if (std::isdigit (static_cast<unsigned char> (string [0])) &&
       string[1] == '.' &&
-      ACE_OS::ace_isdigit (string [2]) &&
+      std::isdigit (static_cast<unsigned char> (string [2])) &&
       string[3] == '@')
     {
       char const
@@ -215,9 +199,9 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
 
   // Parse the group component version.
   GIOP::Version component_version;
-  if (ACE_OS::ace_isdigit (string [0]) &&
+  if (std::isdigit (static_cast<unsigned char> (string [0])) &&
       string[1] == '.' &&
-      ACE_OS::ace_isdigit (string [2]) &&
+      std::isdigit (static_cast<unsigned char> (string [2])) &&
       string[3] == '-')
     {
       component_version.major = string [0] - '0';
@@ -339,7 +323,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
         {
             ORBSVCS_ERROR ((LM_ERROR,
                         ACE_TEXT ("TAO (%P|%t) - UIPMC_Profile: ")
-                        ACE_TEXT ("Invalid ref: can't find multicast address in %s\n"),
+                        ACE_TEXT ("Invalid ref: can't find multicast address in %C\n"),
                         string
                        ));
         }
@@ -542,7 +526,7 @@ TAO_UIPMC_Profile::to_string () const
 
   char * buf = CORBA::string_alloc (static_cast<CORBA::ULong> (buflen));
 
-  ACE_OS::sprintf (buf,
+  std::sprintf (buf,
                    "corbaloc:%s:%c.%c@%c.%c-%s-"
                    ACE_UINT64_FORMAT_SPECIFIER_ASCII,
                    ::the_prefix,
@@ -555,7 +539,7 @@ TAO_UIPMC_Profile::to_string () const
 
   if (this->has_ref_version_)
     {
-      ACE_OS::sprintf (&buf[std::strlen (buf)],
+      std::sprintf (&buf[std::strlen (buf)],
                        "-" ACE_UINT32_FORMAT_SPECIFIER_ASCII,
                        this->ref_version_);
     }
@@ -563,11 +547,11 @@ TAO_UIPMC_Profile::to_string () const
 #if defined (ACE_HAS_IPV6)
   if (this->endpoint_.object_addr ().get_type () == AF_INET6)
     {
-      ACE_OS::sprintf (&buf[std::strlen (buf)], "/[%s]:%d", this->endpoint_.host (), this->endpoint_.port ());
+      std::sprintf (&buf[std::strlen (buf)], "/[%s]:%d", this->endpoint_.host (), this->endpoint_.port ());
     }
   else
 #endif /* ACE_HAS_IPV6 */
-  ACE_OS::sprintf (&buf[std::strlen (buf)], "/%s:%d", this->endpoint_.host (), this->endpoint_.port ());
+  std::sprintf (&buf[std::strlen (buf)], "/%s:%d", this->endpoint_.host (), this->endpoint_.port ());
 
   return buf;
 }

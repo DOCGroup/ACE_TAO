@@ -1,10 +1,11 @@
 #include "ace/Get_Opt.h"
-#include <cstring>
 #include "ace/ACE.h"
 #include "testC.h"
 #include "ace/OS_NS_time.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+
+#include <array>
+#include <cstring>
 
 struct Client_Options
 {
@@ -14,7 +15,7 @@ struct Client_Options
   bool verbose {};
 };
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("vk:i:s:"));
@@ -58,12 +59,12 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
+      Client_Options options {};
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
@@ -102,41 +103,38 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "Seed value is %d\n", options.seed));
         }
 
-      int const nelements = 64; // @@ TODO
-      int const maxsize = 1024;
-      Test::OctetSeq elements[nelements];
+      constexpr size_t nelements = 64; // @@ TODO
+      constexpr size_t maxsize = 1024;
+      std::array<Test::OctetSeq, nelements> elements {};
 
       for (int i {}; i != options.niterations; ++i)
         {
-          CORBA::ULong r = ACE_OS::rand_r (&options.seed);
-          Test::Index const idx = (r % nelements);
+          CORBA::ULong const r = ACE_OS::rand_r (&options.seed);
+          Test::Index const idx = static_cast<Test::Index> (r % nelements);
 
           if (i % 100 == 0)
             {
-              for (int j = 0; j != nelements; ++j)
+              for (size_t j {}; j != nelements; ++j)
                 {
-                  CORBA::ULong r = ACE_OS::rand_r (&options.seed);
-                  CORBA::ULong const l = r % maxsize;
+                  CORBA::ULong fill_random = ACE_OS::rand_r (&options.seed);
+                  CORBA::ULong const l = fill_random % maxsize;
                   elements[j].length (l);
                   CORBA::Double token {};
                   for (CORBA::ULong k {}; k != l; ++k)
                     {
-                      r = ACE_OS::rand_r (&options.seed);
-                      elements[j][k] = (r % 128);
-                      token += r;
+                      fill_random = ACE_OS::rand_r (&options.seed);
+                      elements[j][k] = (fill_random % 128);
+                      token += fill_random;
                     }
                   CORBA::Double returned_token {};
-                  server->set (Test::Index (j),
-                               elements[j],
-                               token,
-                               returned_token);
+                  server->set (static_cast<Test::Index> (j), elements[j], token, returned_token);
 
                   if (!ACE::is_equal (token, returned_token))
                     {
                       ACE_ERROR ((LM_ERROR,
                                   "ERROR - invalid token <%f> returned,"
                                   " expecting %f in (%d,%d)\n",
-                                  returned_token, token, i, j));
+                                  returned_token, token, i, static_cast<int> (j)));
                     }
                 }
             }
@@ -150,7 +148,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_DEBUG ((LM_DEBUG,
                           "CRC mismatch for element %d\n", idx));
             }
-          else if (options.verbose == 1)
+          else if (options.verbose)
             {
               ACE_DEBUG ((LM_DEBUG,
                           "CRC <%u> matched for element %d\n",

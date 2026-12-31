@@ -18,14 +18,14 @@
 class Simple_Server_i : public POA_Simple_Server
 {
 public:
-  /// ctor
-  Simple_Server_i (CORBA::ORB_ptr orb);
+  explicit Simple_Server_i (CORBA::ORB_ptr orb);
   Simple_Server_i (Simple_Server_i const &) = delete;
   Simple_Server_i (Simple_Server_i &&) = delete;
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-  // = The Simple_Server methods.
+  /// @name Simple_Server operations
+  /// @{
   void ping () override;
 
   void validate_protocol () override;
@@ -33,6 +33,7 @@ public:
   CORBA::Long test_method (CORBA::Long x) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// The ORB

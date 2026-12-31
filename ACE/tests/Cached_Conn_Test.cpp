@@ -68,7 +68,7 @@ using NULL_CREATION_STRATEGY = ACE_NOOP_Creation_Strategy<Svc_Handler>;
 
 using NULL_ACTIVATION_STRATEGY = ACE_NOOP_Concurrency_Strategy<Svc_Handler>;
 
-using CACHED_CONNECT_STRATEGY = ACCSE<Svc_Handler, ACE_SOCK_Connector, CACHING_STRATEGY, ATTRIBUTES, ACE_MT_SYNCH::NULL_MUTEX>;
+using CACHED_CONNECT_STRATEGY = ACCSE<Svc_Handler, ACE_SOCK_Connector, CACHING_STRATEGY, ATTRIBUTES, ACE_SYNCH::NULL_MUTEX>;
 
 #endif /* CACHED_CONNECT_TEST */
 
@@ -86,7 +86,7 @@ Svc_Handler::open (void *)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("opening Svc_Handler %@ with handle %H\n"),
-                  this,
+                  static_cast<void *> (this),
                   this->peer ().get_handle ()));
     }
 
@@ -98,7 +98,7 @@ Svc_Handler::close (u_long flags)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Closing Svc_Handler %@ with handle %H\n"),
-              this,
+              static_cast<void *> (this),
               this->peer ().get_handle ()));
   return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::close (flags);
 }

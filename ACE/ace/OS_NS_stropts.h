@@ -32,12 +32,12 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
-typedef WSAPROTOCOL_INFO ACE_Protocol_Info;
+using ACE_Protocol_Info = WSAPROTOCOL_INFO;
 
 // Callback function that's used by the QoS-enabled <ACE_OS::ioctl>
 // method.
-typedef LPWSAOVERLAPPED_COMPLETION_ROUTINE ACE_OVERLAPPED_COMPLETION_FUNC;
-typedef GROUP ACE_SOCK_GROUP;
+using ACE_OVERLAPPED_COMPLETION_FUNC = LPWSAOVERLAPPED_COMPLETION_ROUTINE;
+using ACE_SOCK_GROUP = GROUP;
 #else  /*  (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0) */
 struct ACE_Protocol_Info
 {
@@ -50,7 +50,7 @@ struct ACE_Protocol_Info
 // Callback function that's used by the QoS-enabled <ACE_OS::ioctl>
 // method.
 using ACE_OVERLAPPED_COMPLETION_FUNC = void (*)(unsigned long, unsigned long, ACE_OVERLAPPED *, unsigned long);
-typedef unsigned long ACE_S;
+using ACE_S = unsigned long;
 using ACE_SOCK_GROUP = unsigned long;
 
 #endif /* (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0) */

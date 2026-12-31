@@ -1,18 +1,22 @@
 #include "ace/Get_Opt.h"
-#include <memory>
-#include <cstring>
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/ORB_Constants.h"
 #include "tao/Policy_CurrentC.h"
 #include "tao/debug.h"
 #include "testS.h"
+#include <cstring>
+#include <memory>
 
-static ACE_TCHAR const *ior_file = ACE_TEXT ("distributor.ior");
-static ACE_TCHAR const *ior = ACE_TEXT ("file://receiver.ior");
-static int number_of_connection_attempts = 20;
+struct Options
+{
+  ACE_TCHAR const *ior_file {ACE_TEXT ("distributor.ior")};
+  ACE_TCHAR const *ior {ACE_TEXT ("file://receiver.ior")};
+};
+
+static Options options;
+static int const number_of_connection_attempts {20};
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
@@ -24,11 +28,11 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'f':
-        ior_file = get_opts.opt_arg ();
+        options.ior_file = get_opts.opt_arg ();
         break;
 
       default:
@@ -38,8 +42,8 @@ parse_args (int argc, ACE_TCHAR **argv)
                            "\t-k <ior> (defaults to %s)\n"
                            "\n",
                            argv[0],
-                           ior_file,
-                           ior),
+                           options.ior_file,
+                           options.ior),
                           -1);
       }
 
@@ -55,7 +59,8 @@ public:
           RTCORBA::RTORB_ptr rtorb,
           CORBA::PolicyManager_ptr policy_manager,
           test_ptr receiver);
-  ~test_i () override;
+
+  ~test_i () override = default;
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
@@ -129,8 +134,6 @@ test_i::test_i (CORBA::ORB_ptr orb,
   this->base_protocol_policy_[0] =
     this->rtorb_->create_client_protocol_policy (protocols);
 }
-
-test_i::~test_i () = default;
 
 void
 test_i::start_test (CORBA::Long session_id,
@@ -348,18 +351,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      object =
-        orb->string_to_object (ior);
+      object = orb->string_to_object (options.ior);
 
       test_var receiver =
         test::_narrow (object.in ());
 
-      test_i *servant =
-        new test_i (orb.in (),
-                    root_poa.in (),
-                    rtorb.in (),
-                    policy_manager.in (),
-                    receiver.in ());
+      test_i *servant {};
+      ACE_NEW_RETURN (servant,
+                      test_i (orb.in (),
+                              root_poa.in (),
+                              rtorb.in (),
+                              policy_manager.in (),
+                              receiver.in ()),
+                      -1);
       PortableServer::ServantBase_var safe_servant (servant);
       ACE_UNUSED_ARG (safe_servant);
 
@@ -370,12 +374,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->object_to_string (test.in ());
 
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
-        if (!output_file)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), -1);
-          }
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (options.ior_file, "w"), ACE_OS::fclose);
+        ACE_ASSERT (output_file != nullptr);
 
         u_int const result = ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         ACE_ASSERT (result == std::strlen (ior.in ()));

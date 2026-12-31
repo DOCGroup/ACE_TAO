@@ -84,7 +84,7 @@ public:
   ACE_Suspend_Node &operator= (ACE_Suspend_Node &&) = delete;
   ACE_Suspend_Node (ACE_Suspend_Node const &) = delete;
   ACE_Suspend_Node &operator= (ACE_Suspend_Node const &) = delete;
-  ACE_Suspend_Node (ACE_TCHAR const *name);
+  explicit ACE_Suspend_Node (ACE_TCHAR const *name);
   ~ACE_Suspend_Node () override;
 
   void apply (ACE_Service_Gestalt *cfg, int &yyerrno) override;
@@ -112,7 +112,7 @@ public:
   ACE_Resume_Node &operator= (ACE_Resume_Node &&) = delete;
   ACE_Resume_Node (ACE_Resume_Node const &) = delete;
   ACE_Resume_Node &operator= (ACE_Resume_Node const &) = delete;
-  ACE_Resume_Node (ACE_TCHAR const *name);
+  explicit ACE_Resume_Node (ACE_TCHAR const *name);
   ~ACE_Resume_Node () override;
 
   void apply (ACE_Service_Gestalt *cfg, int &yyerrno) override;
@@ -140,7 +140,7 @@ public:
   ACE_Remove_Node &operator= (ACE_Remove_Node &&) = delete;
   ACE_Remove_Node (ACE_Remove_Node const &) = delete;
   ACE_Remove_Node &operator= (ACE_Remove_Node const &) = delete;
-  ACE_Remove_Node (ACE_TCHAR const *name);
+  explicit ACE_Remove_Node (ACE_TCHAR const *name);
   ~ACE_Remove_Node () override;
 
   void apply (ACE_Service_Gestalt *cfg, int &yyerrno) override;
@@ -168,7 +168,7 @@ public:
   ACE_Static_Node &operator= (ACE_Static_Node &&) = delete;
   ACE_Static_Node (ACE_Static_Node const &) = delete;
   ACE_Static_Node &operator= (ACE_Static_Node const &) = delete;
-  ACE_Static_Node (ACE_TCHAR const *name, ACE_TCHAR *params = nullptr);
+  explicit ACE_Static_Node (ACE_TCHAR const *name, ACE_TCHAR *params = nullptr);
   ~ACE_Static_Node () override;
 
   void apply (ACE_Service_Gestalt *cfg, int &yyerrno) override;

@@ -53,7 +53,8 @@ namespace ACE_RMCast
 
   void Retransmit::recv (Message_ptr m)
   {
-    if (NAK const* nak = static_cast<NAK const*> (m->find (NAK::id)))
+    NAK const *nak = static_cast<NAK const *> (m->find (NAK::id));
+    if (nak != nullptr)
     {
       Address to (static_cast<To const*> (m->find (To::id))->address ());
 
@@ -61,35 +62,30 @@ namespace ACE_RMCast
       {
         Lock l (mutex_);
 
-        for (NAK::iterator j (const_cast<NAK*> (nak)->begin ());
-             !j.done ();
-             j.advance ())
+        for (u64 const sn : nak->serial_numbers ())
         {
-          u64* psn;
-          j.next (psn);
-
-          Message_ptr m;
+          Message_ptr retransmit_message;
 
           Queue::ENTRY* pair;
 
-          if (queue_.find (*psn, pair) == 0)
+          if (queue_.find (sn, pair) == 0)
           {
             //cerr << 5 << "PRTM " << to << " " << pair->ext_id_ << endl;
 
-            m = pair->int_id_.message ();
+            retransmit_message = pair->int_id_.message ();
 
             pair->int_id_.reset ();
           }
           else
           {
-            //cerr << 4 << "message " << *psn << " not available" << endl;
+            //cerr << 4 << "message " << sn << " not available" << endl;
 
-            m = Message_ptr (new Message);
-            m->add (Profile_ptr (new SN (*psn)));
-            m->add (Profile_ptr (new NoData));
+            retransmit_message = Message_ptr (new Message);
+            retransmit_message->add (Profile_ptr (new SN (sn)));
+            retransmit_message->add (Profile_ptr (new NoData));
           }
 
-          out_->send (m);
+          out_->send (retransmit_message);
         }
       }
     }
@@ -100,7 +96,7 @@ namespace ACE_RMCast
   ACE_THR_FUNC_RETURN Retransmit::
   track_thunk (void* obj)
   {
-    reinterpret_cast<Retransmit*> (obj)->track ();
+    static_cast<Retransmit*> (obj)->track ();
     return ACE_THR_FUNC_RETURN_NULL;
   }
 
@@ -134,19 +130,19 @@ namespace ACE_RMCast
       time += params_.tick ();
 
       while (!stop_)
-      {
-        if (cond_.wait (std::addressof (time)) == -1)
         {
-          if (errno != ETIME)
+          if (cond_.wait (std::addressof (time)) == -1)
             {
-              ACE_OS::abort ();
-            }
-          else
-            {
-              break;
+              if (errno != ETIME)
+                {
+                  ACE_OS::abort ();
+                }
+              else
+                {
+                  break;
+                }
             }
         }
-      }
 
       if (stop_)
         {

@@ -11,17 +11,19 @@
 /// @author Brian Johnson <johnsonb@ociweb.com>
 
 #include "test_config.h"
-#include <cstring>
 #include "ace/SOCK_Connector.h"
 #include "ace/LOCK_SOCK_Acceptor.h"
 #include "ace/Acceptor.h"
 #include "ace/Handle_Set.h"
 #include "ace/Connector.h"
+#include "ace/Countdown_Time.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_sys_wait.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
+#include <cstring>
 #include <memory>
+#include <new>
 
 // The following works around bugs with some operating systems, which
 // don't allow multiple threads/process to call accept() on the same
@@ -180,13 +182,14 @@ namespace {
   struct IovecGuard
   {
     IovecGuard(const int count, const int slot, const buffer_len max);
-    ~IovecGuard();
+    ~IovecGuard () = default;
     char* getBufferAtOffset(ssize_t const offset);
 
     int const iovcnt_;
     buffer_len totalBytes_;
-    iovec* iov_;
-    static int const ALL_SLOTS = -1;
+    std::unique_ptr<iovec[]> iov_;
+    std::unique_ptr<char[]> buffer_;
+    static const int ALL_SLOTS = -1;
   };
 
   /*
@@ -196,7 +199,6 @@ namespace {
   class Svc_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
   {
   public:
-    // Do-nothing constructor.
     Svc_Handler (ACE_Thread_Manager * = nullptr);
 
     // Initialization hook.
@@ -213,6 +215,8 @@ namespace {
 
   private:
     enum Direction { READX, WRITEX }; // VxWorks defines READ and WRITE
+    void send_data_i ();
+    void finish_send_data (bool successful);
     bool wait_for_completion(Direction direction);
 
     ssize_t send (IovecGuard& iovec_array,
@@ -231,9 +235,9 @@ using CONNECTOR = ACE_Connector<Svc_Handler, ACE_SOCK_Connector>;
 
 IovecGuard::IovecGuard(int const count, int const slot, buffer_len const max)
   : iovcnt_(count),
-    totalBytes_(0)
+    totalBytes_(0),
+    iov_(new iovec[iovcnt_])
 {
-  ACE_NEW (iov_,iovec[iovcnt_]);
   int i {};
   char expChar = START_CHAR;
   for ( ; i < iovcnt_; ++i)
@@ -241,10 +245,9 @@ IovecGuard::IovecGuard(int const count, int const slot, buffer_len const max)
       iov_[i].iov_len = ((slot == i) || (slot == ALL_SLOTS)) ? max : 10;
       totalBytes_ += iov_[i].iov_len;
     }
-  char* totalBuffer;
   // allocate all iov_bases as one big chunk
-  ACE_NEW (totalBuffer,
-           char[totalBytes_]);
+  this->buffer_.reset (new char[this->totalBytes_]);
+  char *totalBuffer = this->buffer_.get ();
   for (i = 0; i < iovcnt_; ++i)
     {
       iov_[i].iov_base = totalBuffer;
@@ -258,19 +261,10 @@ IovecGuard::IovecGuard(int const count, int const slot, buffer_len const max)
     }
 }
 
-IovecGuard::~IovecGuard()
-{
-  // iov_bases are all just part of one big buffer
-  char* totalBuffer = static_cast<char *>(iov_[0].iov_base);
-  delete [] totalBuffer;
-  delete [] iov_;
-}
-
 char*
 IovecGuard::getBufferAtOffset(ssize_t const offset)
 {
-  char * totalBuffer = static_cast<char *>(iov_[0].iov_base);
-  return totalBuffer + offset;
+  return this->buffer_.get () + offset;
 }
 
 Svc_Handler::Svc_Handler (ACE_Thread_Manager *)
@@ -283,7 +277,7 @@ Svc_Handler::open (void *)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) opening Svc_Handler %@ with handle %H\n"),
-              this,
+              static_cast<void *> (this),
               this->peer ().get_handle ()));
   // Enable non-blocking I/O.
   if (this->peer ().enable (ACE_NONBLOCK) == -1)
@@ -298,6 +292,22 @@ Svc_Handler::open (void *)
 
 void
 Svc_Handler::send_data ()
+{
+  try
+    {
+      this->send_data_i ();
+    }
+  catch (std::bad_alloc const &)
+    {
+      ACE_DEBUG ((LM_INFO,
+                  ACE_TEXT ("(%P|%t) unable to allocate a larger test buffer; ")
+                  ACE_TEXT ("the partial-send threshold was not reached\n")));
+      this->finish_send_data (true);
+    }
+}
+
+void
+Svc_Handler::send_data_i ()
 {
   bool successful = true;
   bool win32_test = false;
@@ -595,10 +605,16 @@ Svc_Handler::send_data ()
       successful = false;
     }
 
+  this->finish_send_data (successful);
+}
+
+void
+Svc_Handler::finish_send_data (bool const successful)
+{
   // need to indicate that the message is restarting
   // this may fail if the server reads the char and closes before
   // it is done, so let the server report the error if there was one
-  send_desc = ACE_TEXT ("indicating no more messages");
+  ACE_TCHAR const * const send_desc = ACE_TEXT ("indicating no more messages");
   this->send (FINISHED_CHAR, send_desc);
 
   this->wait_for_completion (READX);
@@ -651,20 +667,24 @@ Svc_Handler::send (IovecGuard& iovec_array,
   ssize_t actual_send_status;
 
   if (use_sendv)
-    while (((actual_send_status =
-             this->peer ().sendv (iovec_array.iov_,
-                                  iovec_array.iovcnt_,
-                                  &DEFAULT_TIME_VALUE)) == -1) &&
-           (errno == EWOULDBLOCK))
       {
+        while (((actual_send_status =
+                 this->peer ().sendv (iovec_array.iov_.get (),
+                                      iovec_array.iovcnt_,
+                                      &DEFAULT_TIME_VALUE)) == -1) &&
+               (errno == EWOULDBLOCK))
+          {
+          }
       }
   else
-    while (((actual_send_status =
-             this->peer ().send (iovec_array.iov_->iov_base,
-                                 iovec_array.iov_->iov_len,
-                                 &DEFAULT_TIME_VALUE)) == -1) &&
-           (errno == EWOULDBLOCK))
       {
+        while (((actual_send_status =
+                 this->peer ().send (iovec_array.iov_[0].iov_base,
+                                     iovec_array.iov_[0].iov_len,
+                                     &DEFAULT_TIME_VALUE)) == -1) &&
+               (errno == EWOULDBLOCK))
+          {
+          }
       }
 
   if (actual_send_status == 0)
@@ -839,13 +859,17 @@ Svc_Handler::recv_data ()
   for (;;)
     {
       if (!this->wait_for_completion(READX))
-        ACE_ERROR ((LM_ERROR,
+        {
+          ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) %p\n"),
                       ACE_TEXT ("select")));
+          new_stream.close ();
+          return;
+        }
       else
         {
           for ( ;
-                ((r_bytes = new_stream.recv(&buffer[0], BUFFER_SIZE)) > 0);
+                ((r_bytes = new_stream.recv (buffer, BUFFER_SIZE)) > 0);
                 total_bytes += r_bytes)
             {
               bool finished = false;
@@ -969,16 +993,36 @@ Svc_Handler::wait_for_completion(Direction direction)
   ACE_SOCK_Stream &new_stream = this->peer ();
 
   ACE_Handle_Set handle_set;
-  handle_set.set_bit (new_stream.get_handle ());
-
+  ACE_HANDLE const handle = new_stream.get_handle ();
+  if (handle_set.set_bit_checked (handle) == -1)
+    {
+      return false;
+    }
   // Since we're in non-blocking mode we need to use <select> to
   // avoid busy waiting.
   int const select_width = handle_set.select_width ();
+  ACE_Time_Value timeout (DEFAULT_TIME_VALUE);
+  ACE_Countdown_Time countdown (std::addressof (timeout));
 
-  int result =
-   (direction == READX) ?
-    ACE_OS::select (select_width, handle_set, nullptr, nullptr, &DEFAULT_TIME_VALUE) :
-    ACE_OS::select (select_width, nullptr, handle_set, nullptr, &DEFAULT_TIME_VALUE);
+  int result;
+  do
+    {
+      handle_set.reset ();
+      if (handle_set.set_bit_checked (handle) == -1)
+        {
+          return false;
+        }
+      result =
+        (direction == READX) ?
+        ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (timeout)) :
+        ACE_OS::select (select_width, nullptr, handle_set, nullptr, std::addressof (timeout));
+      if (result == -1 && errno == EINTR)
+        {
+          countdown.update ();
+        }
+    }
+  while (result == -1 && errno == EINTR);
+
   return result != -1;
 }
 
@@ -1155,6 +1199,15 @@ int
 run_main (int , ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_3943_Regression_Test"));
+#if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
+  // After ENOBUFS, a one-byte send has no smaller nonempty prefix to try.
+  char byte {};
+  iovec const buffers[] {{0, &byte}, {1, &byte}, {0, &byte}};
+  ACE_TEST_ASSERT (ACE_OS::sendv_partial_i (ACE_INVALID_HANDLE, buffers, 3) == -1 && errno == ENOBUFS);
+# if !defined (ACE_LACKS_SEND)
+  ACE_TEST_ASSERT (ACE_OS::send_partial_i (ACE_INVALID_HANDLE, &byte, 1, 0) == -1 && errno == ENOBUFS);
+# endif
+#endif
   int status {};
 #if defined (ACE_HAS_THREADS)
 # if !defined (ACE_WIN32) || ((defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)) || !defined (ACE_LACKS_SEND))

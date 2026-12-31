@@ -15,6 +15,8 @@
 
 #include "orbsvcs/CosEvent/CEC_EventChannel.h"
 
+#include <memory>
+
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
 #include "orbsvcs/CosEvent/CEC_TypedEventChannel.h"
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
@@ -37,7 +39,7 @@ public:
   TAO_CEC_Event_Loader &operator= (TAO_CEC_Event_Loader const &) = delete;
   TAO_CEC_Event_Loader (TAO_CEC_Event_Loader &&) = delete;
   TAO_CEC_Event_Loader &operator= (TAO_CEC_Event_Loader &&) = delete;
-  TAO_CEC_Event_Loader ();
+  TAO_CEC_Event_Loader () = default;
   ~TAO_CEC_Event_Loader () override = default;
 
   /// @{
@@ -65,20 +67,20 @@ protected:
   bool terminate_flag_ {};
 
   /// Attributes used to configure the Event Service properties.
-  TAO_CEC_EventChannel_Attributes *attributes_;
+  std::unique_ptr<TAO_CEC_EventChannel_Attributes> attributes_;
 
   /// Factory used to configure the Event Service strategies.
   TAO_CEC_Factory *factory_ {};
 
   /// The Event Service implementation class.
-  TAO_CEC_EventChannel *ec_impl_;
+  std::unique_ptr<TAO_CEC_EventChannel> ec_impl_;
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
   /// Attributes used to configure the Typed Event Service properties.
-  TAO_CEC_TypedEventChannel_Attributes *typed_attributes_;
+  std::unique_ptr<TAO_CEC_TypedEventChannel_Attributes> typed_attributes_;
 
   /// The Typed Event Service implementation class.
-  TAO_CEC_TypedEventChannel *typed_ec_impl_;
+  std::unique_ptr<TAO_CEC_TypedEventChannel> typed_ec_impl_;
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
   /// Naming Context needed if '-x' option is passed

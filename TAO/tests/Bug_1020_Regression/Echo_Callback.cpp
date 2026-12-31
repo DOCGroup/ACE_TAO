@@ -4,6 +4,7 @@
  */
 
 #include "Echo_Callback.h"
+#include "ace/OS_NS_unistd.h"
 
 void
 Echo_Callback::echo_payload (Test::Payload const &)

@@ -5,12 +5,12 @@
  */
 
 #include "orbsvcs/Naming/Storable_Naming_Context_ReaderWriter.h"
-#include <string>
 #include "orbsvcs/Naming/Storable_Naming_Context.h"
 #include "orbsvcs/Naming/Storable.h"
 
 #include "tao/Storable_Base.h"
 #include "tao/Storable_FlatFileStream.h"
+#include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -85,8 +85,7 @@ TAO_Storable_Naming_Context_ReaderWriter::write (TAO_Storable_Naming_Context & c
               oid = context.poa_->reference_to_id (obj.in ());
             CORBA::String_var
               nm = PortableServer::ObjectId_to_string (oid.in ());
-            char const
-              *newname = nm.in ();
+            char const *newname = nm.in ();
             name = newname; // The local ObjectID (persistance filename)
             record.type (TAO_NS_Persistence_Record::LOCAL_NCONTEXT);
           }
@@ -111,12 +110,10 @@ TAO_Storable_Naming_Context_ReaderWriter::write (TAO_Storable_Naming_Context & c
       }
     record.ref(name);
 
-    char const *myid = (*it).ext_id_.id();
-    std::string id(myid);
+    std::string id ((*it).ext_id_.id());
     record.id(id);
 
-    char const *mykind = (*it).ext_id_.kind();
-    std::string kind(mykind);
+    std::string kind ((*it).ext_id_.kind());
     record.kind(kind);
 
     write_record (record);

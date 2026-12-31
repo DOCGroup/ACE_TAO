@@ -243,7 +243,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
   if (acceptor.open (address, std::addressof (r)) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
+                         "%p\n",
                          ACE_TEXT ("open acceptor")),
                         -1);
     }

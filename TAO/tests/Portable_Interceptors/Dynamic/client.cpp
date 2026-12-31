@@ -40,8 +40,9 @@ run_test (Test_Interceptors::Visual_ptr server)
 
   server->normal (10, msg.out ());
 
-  CORBA::Long one = 1, two = 1, result = 0;
-  result = server->calculate (one, two);
+  CORBA::Long const one {1};
+  CORBA::Long const two {1};
+  CORBA::Long const result {server->calculate (one, two)};
 
   ACE_DEBUG ((LM_DEBUG,
               "calculate() result = %d\n",

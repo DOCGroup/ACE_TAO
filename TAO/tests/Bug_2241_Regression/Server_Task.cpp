@@ -1,9 +1,9 @@
 #include "Server_Task.h"
-#include <memory>
 #include "TestS.h"
 #include "Hello.h"
 
 #include "ace/Manual_Event.h"
+#include <memory>
 
 Server_Task::Server_Task (ACE_TCHAR const *output,
                           CORBA::ORB_ptr sorb,
@@ -37,7 +37,8 @@ Server_Task::svc ()
       Hello *hello_impl {};
       ACE_NEW_RETURN (hello_impl, Hello (this->sorb_.in ()), 1);
 
-     PortableServer::ServantBase_var owner_transfer (hello_impl);
+      // Transfer servant ownership to the reference-counted wrapper.
+      PortableServer::ServantBase_var owner_transfer (hello_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);
 
@@ -47,12 +48,13 @@ Server_Task::svc ()
 
       CORBA::String_var const ior = this->sorb_->object_to_string (hello.in ());
 
-     // Output the IOR to the <this->output_>
-     {
-       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-         ACE_OS::fopen (this->output_, "w"), &ACE_OS::fclose);
-       if (!output_file)
-         ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->output_), 1);
+      // Output the IOR to the <this->output_>
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (this->output_, "w"), ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->output_), 1);
+          }
 
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

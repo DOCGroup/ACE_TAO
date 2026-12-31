@@ -1,6 +1,7 @@
 // file      : RolyPoly/ReplicaController.cpp
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 #include "tao/AnyTypeCode/Any_Impl.h"
+#include "ace/OS_NS_stdlib.h"
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "tao/AnyTypeCode/DynamicC.h"
 #include "tao/PortableServer/Servant_Base.h"
@@ -11,12 +12,15 @@
 #include "ace/UUID.h"
 #include "ace/Thread_Manager.h"
 #include "ace/TMCast/Group.hpp"
+#include <cstddef>
+#include <cstdlib>
+#include <cstring>
+#include <utility>
 
 #include "CrashPoint.h"
 #include "StateUpdate.h"
 #include "ReplicaController.h"
-#include <cstring>
-
+#include <memory>
 
 // State slot.
 //
@@ -38,9 +42,6 @@ state_slot_id (PortableInterceptor::SlotId slot_id)
   state_slot_id_ = slot_id;
 }
 
-Checkpointable::
-~Checkpointable () = default;
-
 CORBA::Any* Checkpointable::
 get_state ()
 {
@@ -60,17 +61,12 @@ associate_state (CORBA::ORB_ptr orb, CORBA::Any const& state)
   }
   catch (CORBA::Exception const &ex)
   {
-    ex._tao_print_exception ("Caught exception:");
+    ex._tao_print_exception (ACE_TEXT ("Caught exception:"));
   }
 }
 
 // ReplyLogger
 //
-
-ReplicaController::
-~ReplicaController ()
-{
-}
 
 ReplicaController::
 ReplicaController (CORBA::ORB_ptr orb)
@@ -84,8 +80,8 @@ ReplicaController (CORBA::ORB_ptr orb)
   }
   catch (CORBA::Exception const &ex)
   {
-    ex._tao_print_exception ("Caught exception:");
-    ACE_OS::abort ();
+    ex._tao_print_exception (ACE_TEXT ("Caught exception:"));
+    std::abort ();
   }
 
   // Generate member id
@@ -98,7 +94,7 @@ ReplicaController (CORBA::ORB_ptr orb)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Becoming a member with id %C\n"),
               uuid.to_string ()->c_str ()));
 
-  group_.reset (new ACE_TMCast::Group (address, uuid.to_string ()->c_str ()));
+  group_ = std::make_unique<ACE_TMCast::Group> (address, uuid.to_string ()->c_str ());
 
   int const r = ACE_Thread_Manager::instance ()->spawn (&ReplicaController::listener_thunk, this);
 
@@ -136,8 +132,8 @@ listener ()
       cdr >> state;
 
       if (!cdr.good_bit ())
-      {
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("CDR failed\n")));
+        {
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("CDR failed\n")));
           //@@ what to do?
         }
 
@@ -148,7 +144,7 @@ listener ()
 
       RecordId rid (client_id.in (), retention_id);
 
-      CORBA::OctetSeq_var const tmp (new CORBA::OctetSeq (reply));
+      CORBA::OctetSeq_var const tmp (new CORBA::OctetSeq (std::move (reply)));
       log_.insert (rid, tmp);
 
       // Update state.
@@ -162,7 +158,10 @@ listener ()
 
         Checkpointable * const target = dynamic_cast<Checkpointable*> (servant.in ());
 
-        if (target) target->set_state (state);
+        if (target != nullptr)
+        {
+          target->set_state (state);
+        }
       }
     }
   }
@@ -253,8 +252,8 @@ ReplicaController::send_reply (
   CORBA::Any_var result =
     ri->result ();
 
-  TAO_OutputCDR cdr;
-  result->impl ()->marshal_value (cdr);
+  TAO_OutputCDR reply_cdr;
+  result->impl ()->marshal_value (reply_cdr);
 
   Dynamic::ParameterList_var pl =
     ri->arguments ();
@@ -266,26 +265,26 @@ ReplicaController::send_reply (
     //@@ No chance for PARAM_OUT
     if ((*pl)[index].mode == CORBA::PARAM_INOUT)
     {
-      (*pl)[index].argument.impl ()->marshal_value (cdr);
+      (*pl)[index].argument.impl ()->marshal_value (reply_cdr);
     }
   }
 
-  CORBA::OctetSeq_var reply;
+  CORBA::OctetSeq *raw_reply {};
+  ACE_NEW (raw_reply, CORBA::OctetSeq (reply_cdr.total_length ()));
+  CORBA::OctetSeq_var reply (raw_reply);
 
-  ACE_NEW (reply.out (), CORBA::OctetSeq (cdr.total_length ()));
+  reply->length (reply_cdr.total_length ());
 
-  reply->length (cdr.total_length ());
-
-  CORBA::Octet* buf = reply->get_buffer ();
+  CORBA::Octet* reply_buffer = reply->get_buffer ();
 
   // @@ What if this throws an exception??  We don't have any way to
   // check whether this succeeded
-  for (ACE_Message_Block const* mb = cdr.begin ();
+  for (ACE_Message_Block const *mb = reply_cdr.begin ();
        mb != nullptr;
        mb = mb->cont ())
   {
-    std::memcpy (buf, mb->rd_ptr (), mb->length ());
-    buf += mb->length ();
+    std::memcpy (reply_buffer, mb->rd_ptr (), mb->length ());
+    reply_buffer += mb->length ();
   }
 
   // Logging the reply and state update.
@@ -304,60 +303,63 @@ ReplicaController::send_reply (
     CORBA::TypeCode_var const tc = state->type ();
 
     if (tc->kind () == CORBA::tk_null)
-    {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Slot update is void\n")));
-
-      PortableServer::POA_var const poa = resolve_poa (an.in ());
-
-      PortableServer::ServantBase_var const servant = poa->id_to_servant (oid.in ());
-
-      Checkpointable * const target = dynamic_cast<Checkpointable*> (servant.in ());
-
-      if (target)
       {
-        CORBA::Any_var tmp = target->get_state ();
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Slot update is void\n")));
 
-        if (tmp.ptr () != nullptr)
+        PortableServer::POA_var const poa = resolve_poa (an.in ());
+
+        PortableServer::ServantBase_var const servant = poa->id_to_servant (oid.in ());
+
+        Checkpointable * const target = dynamic_cast<Checkpointable*> (servant.in ());
+
+      if (target != nullptr)
         {
-          state = tmp._retn ();
+          CORBA::Any_var tmp = target->get_state ();
+
+          if (tmp.ptr () != nullptr)
+          {
+            state = tmp._retn ();
+          }
         }
       }
-    }
 
-    TAO_OutputCDR cdr;
+    TAO_OutputCDR log_cdr;
 
-    cdr << oid.in ();
-    cdr << an.in ();
-    cdr << ftr->client_id.in ();
-    cdr << ftr->retention_id;
-    cdr << reply.in ();
-    cdr << state.in ();
+    log_cdr << oid.in ();
+    log_cdr << an.in ();
+    log_cdr << ftr->client_id.in ();
+    log_cdr << ftr->retention_id;
+    log_cdr << reply.in ();
+    log_cdr << state.in ();
 
-    size_t size = cdr.total_length ();
+    size_t const size = log_cdr.total_length ();
 
-    CORBA::OctetSeq_var msg;
-
-    ACE_NEW (msg.out (), CORBA::OctetSeq (size));
+    CORBA::OctetSeq *raw_msg {};
+    ACE_NEW (raw_msg, CORBA::OctetSeq (size));
+    CORBA::OctetSeq_var msg (raw_msg);
 
     msg->length (size);
 
     {
-      CORBA::Octet* buf = msg->get_buffer ();
+      CORBA::Octet* log_buffer = msg->get_buffer ();
 
-      for (ACE_Message_Block const* mb = cdr.begin ();
+      for (ACE_Message_Block const *mb = log_cdr.begin ();
            mb != nullptr;
            mb = mb->cont ())
       {
-        std::memcpy (buf, mb->rd_ptr (), mb->length ());
-        buf += mb->length ();
+        std::memcpy (log_buffer, mb->rd_ptr (), mb->length ());
+        log_buffer += mb->length ();
       }
     }
 
-    CORBA::Octet* buf = msg->get_buffer ();
+    CORBA::Octet* message_buffer = msg->get_buffer ();
 
     // Crash point 1.
     //
-    if (crash_point == 1 && ftr->retention_id > 2) ACE_OS::exit (1);
+    if (crash_point == 1 && ftr->retention_id > 2)
+    {
+      ACE_OS::exit (1);
+    }
 
     try
     {
@@ -365,7 +367,7 @@ ReplicaController::send_reply (
       {
         try
         {
-          group_->send (buf, size);
+          group_->send (message_buffer, size);
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Sent log record of length %B\n"), size));
           break;
@@ -393,7 +395,10 @@ ReplicaController::send_reply (
 
   // Crash point 2.
   //
-  if (crash_point == 2 && ftr->retention_id > 2) ACE_OS::exit (1);
+  if (crash_point == 2 && ftr->retention_id > 2)
+  {
+    ACE_OS::exit (1);
+  }
 }
 
 namespace

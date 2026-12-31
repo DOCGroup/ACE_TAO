@@ -2,10 +2,11 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include "ace/SString.h"
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://gateway.ior")};
+  ACE_TString ior {ACE_TEXT ("file://gateway.ior")};
   int iterations {5};
   bool do_shutdown {};
   bool test_user_exception {};
@@ -44,13 +45,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-x "
-                           "-u "
-                           "-s "
-                           "-k <ior> "
-                           "-i <niterations> "
-                           "\n",
+                           ACE_TEXT ("usage: %s -x -u -s -k <ior> -i <niterations>\n"),
                            argv [0]),
                           -1);
       }
@@ -62,7 +57,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
+  Client_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -72,26 +67,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      CORBA::Object_var const object = orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
-                             options.ior),
+                             ACE_TEXT ("Object reference <%C> is nil.\n"),
+                             ACE_TEXT_ALWAYS_CHAR (options.ior.c_str ())),
                             1);
         }
 
       Structure the_in_structure {};
       the_in_structure.seq.length (10);
 
-      if (options.test_user_exception == 1)
+      if (options.test_user_exception)
         {
           server->raise_user_exception ();
         }
-      else if (options.test_system_exception == 1)
+      else if (options.test_system_exception)
         {
           server->raise_system_exception ();
         }
@@ -158,7 +153,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (test_exception const &ex)
     {
-      if (options.test_user_exception == 1)
+      if (options.test_user_exception)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Client: caught expected user exception: %C\n",
@@ -177,11 +172,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   ex.error_message.in (),
                   ex.status_message.in ()));
 
-      return options.test_user_exception == 1 ? 0 : 1;
+      return options.test_user_exception ? 0 : 1;
     }
   catch (CORBA::NO_PERMISSION const &ex)
     {
-      if (options.test_system_exception == 1)
+      if (options.test_system_exception)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Client: caught expected system exception: %C\n",
@@ -192,7 +187,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ex._tao_print_exception ("Client: exception caught - ");
       }
 
-      return options.test_system_exception == 1 ? 0 : 1;
+      return options.test_system_exception ? 0 : 1;
     }
   catch (CORBA::Exception const &ex)
     {

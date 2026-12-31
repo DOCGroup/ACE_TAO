@@ -107,7 +107,7 @@ public:
 
   void request_excep (::Messaging::ExceptionHolder *excep_holder) override;
 
-  void report (void) override;
+  void report () override;
 
   void report_excep (::Messaging::ExceptionHolder *excep_holder) override;
 

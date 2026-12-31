@@ -164,8 +164,8 @@ public:
   TAO_GOA & operator= (TAO_GOA const &) = delete;
   TAO_GOA & operator= (TAO_GOA &&) = delete;
 
-    // Used to force the initialization of the code.
-    static int Initializer ();
+  /// Used to force the initialization of the code.
+  static int Initializer ();
 
 protected:
   /// Template method for creating new POA's of this type.

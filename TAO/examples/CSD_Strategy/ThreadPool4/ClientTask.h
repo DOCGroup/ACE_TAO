@@ -20,7 +20,7 @@ public:
   ClientTask & operator= (ClientTask const &) = delete;
   ClientTask & operator= (ClientTask &&) = delete;
 
-  int open(void* x = 0) override;
+  int open (void * = nullptr) override;
   int svc () override;
   int close (u_long) override;
 

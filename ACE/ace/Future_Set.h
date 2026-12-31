@@ -12,6 +12,7 @@
 #include "ace/Future.h"
 #include "ace/Hash_Map_Manager_T.h"
 #include "ace/Null_Mutex.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
@@ -86,7 +87,7 @@ public:
 
   /// Called by the ACE_Future subject in which we are subscribed to
   /// when its value is written to.
-  virtual void update (ACE_Future<T> const &future);
+  void update (ACE_Future<T> const &future) override;
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
@@ -110,10 +111,10 @@ private:
 
   /// Message queue for notifying the reader thread of @c ACE_Futures which
   /// have been written to by client's writer thread.
-  ACE_Message_Queue<ACE_SYNCH> *future_notification_queue_ {};
+  std::unique_ptr<ACE_Message_Queue<ACE_SYNCH>> owned_future_notification_queue_;
 
-  /// Keeps track of whether we need to delete the message queue.
-  bool delete_queue_;
+  /// Message queue used for notifications; owned if the unique pointer is set.
+  ACE_Message_Queue<ACE_SYNCH> *future_notification_queue_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

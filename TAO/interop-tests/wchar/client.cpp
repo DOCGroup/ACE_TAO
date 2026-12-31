@@ -5,11 +5,10 @@
  */
 
 #include "interop_wcharC.h"
-#include <iterator>
 #include "wchar_reference.h"
 
 #include "ace/Get_Opt.h"
-#include "ace/Argv_Type_Converter.h"
+#include <iterator>
 
 constexpr int WCHAR_TO_SERVER         = 0x00000001;
 constexpr int WSTRING_TO_SERVER       = 0x00000002;
@@ -26,24 +25,6 @@ constexpr int ANY_WSTRING_ECHO        = 0x00000800;
 constexpr int WSTRUCTSEQ_FROM_SERVER  = 0x00001000;
 constexpr int WSTRUCTSEQ_TO_SERVER    = 0x00002000;
 constexpr int NUL_WSTRING_TO_SERVER   = 0x00004000;
-int const TBD_16 = 0x00008000; // update ALL_TESTS if this is defined
-int const TBD_15 = 0x00010000; // update ALL_TESTS if this is defined
-int const TBD_14 = 0x00020000; // update ALL_TESTS if this is defined
-int const TBD_13 = 0x00040000; // update ALL_TESTS if this is defined
-int const TBD_12 = 0x00080000; // update ALL_TESTS if this is defined
-int const TBD_11 = 0x00100000; // update ALL_TESTS if this is defined
-int const TBD_10 = 0x00200000; // update ALL_TESTS if this is defined
-int const TBD_9  = 0x00400000; // update ALL_TESTS if this is defined
-int const TBD_8  = 0x00800000; // update ALL_TESTS if this is defined
-int const TBD_7  = 0x01000000; // update ALL_TESTS if this is defined
-int const TBD_6  = 0x02000000; // update ALL_TESTS if this is defined
-int const TBD_5  = 0x04000000; // update ALL_TESTS if this is defined
-int const TBD_4  = 0x08000000; // update ALL_TESTS if this is defined
-int const TBD_3  = 0x10000000; // update ALL_TESTS if this is defined
-int const TBD_2  = 0x20000000; // update ALL_TESTS if this is defined
-int const TBD_1  = 0x40000000; // update ALL_TESTS if this is defined
-int const TBD_0  = 0x80000000; // update ALL_TESTS if this is defined
-
 constexpr int ALL_TESTS              = 0x00007FFF;
 
 // The length of this array determines which tests are run for "all tests"
@@ -85,8 +66,7 @@ assign_wstruct (short key, interop::wstruct & ws)
   ws.st_any <<= CORBA::wstring_dup (ref.get_wstring (key));
 }
 
-
-CORBA::Boolean
+bool
 run_one_test (interop::WChar_Passer_ptr server,
               int test_num)
 {
@@ -198,17 +178,18 @@ run_one_test (interop::WChar_Passer_ptr server,
   return false;
 }
 
-short
+bool
 run_tests (interop::WChar_Passer_ptr server)
 {
-  short successes {};
-  short numtests {};
+  int successes {};
+  int numtests {};
   ref.set_verbose (verbose);
-  int t = 1;
-  for (int i = 0; i < LAST_TEST; i++, t <<= 1)
-    if ((tests_to_run & t) == t)
+  int t {1};
+  for (int i = 0; i < LAST_TEST; ++i, t <<= 1)
+    {
+      if ((tests_to_run & t) == t)
       {
-        CORBA::Boolean result = run_one_test (server,t);
+        bool const result = run_one_test (server, t);
         ++numtests;
         if (result)
         {
@@ -221,6 +202,7 @@ run_tests (interop::WChar_Passer_ptr server)
                         (result ? "passed" : "failed")));
           }
       }
+    }
   if (verbose)
     {
       ACE_DEBUG ((LM_DEBUG, "Total of %d successes out of %d tests\n",
@@ -236,34 +218,35 @@ parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:t:vx"));
   int c {};
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'k':
-        ior = get_opts.opt_arg ();
-        break;
-      case 't':
+    {
+      switch (c)
         {
-          int const tnum = ACE_OS::atoi (get_opts.opt_arg ());
-          if (tnum >= 0 && tnum < LAST_TEST)
-            {
-              tests_to_run |= (1 << tnum);
-            }
-          else
-            {
-              ACE_ERROR_RETURN ((LM_ERROR, "test %d is out of range\n", tnum), -1);
-            }
+        case 'k':
+          ior = get_opts.opt_arg ();
           break;
-        }
-      case 'v':
-        verbose = 1;
-        break;
-      case 'x':
-        kill_server = 1;
-        break;
-      case '?':
-      default:
-        {
-          ACE_ERROR ((LM_ERROR,
+        case 't':
+          {
+            int const tnum = ACE_OS::atoi (get_opts.opt_arg ());
+            if (tnum >= 0 && tnum < LAST_TEST)
+              {
+                tests_to_run |= (1 << tnum);
+              }
+            else
+              {
+                ACE_ERROR_RETURN ((LM_ERROR, "test %d is out of range\n", tnum), -1);
+              }
+            break;
+          }
+        case 'v':
+          verbose = true;
+          break;
+        case 'x':
+          kill_server = true;
+          break;
+        case '?':
+        default:
+          {
+            ACE_ERROR ((LM_ERROR,
                         "usage:  %s "
                         "-k <ior> "
                         "[-t <0 <= test_num < %d>][ -t ...] "
@@ -271,12 +254,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
                         "[-x] "
                         "\n",
                         argv [0], LAST_TEST));
-          ACE_ERROR ((LM_ERROR, "Available tests:\n"));
-          for (int i = 0; i < LAST_TEST; ++i)
-            ACE_ERROR ((LM_ERROR, " %d - %s\n",i, test_name[i]));
-          return -1;
+            ACE_ERROR ((LM_ERROR, "Available tests:\n"));
+            for (int i = 0; i < LAST_TEST; ++i)
+              {
+                ACE_ERROR ((LM_ERROR, " %d - %s\n",i, test_name[i]));
+              }
+            return -1;
+          }
         }
-      }
+    }
 
   if (tests_to_run == 0)
     {
@@ -295,47 +281,43 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_ERROR_RETURN ((LM_ERROR,ACE_TEXT ("This test requires wchar support\n")),0);
 #else
   try
-  {
-    // Initialize orb
-    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-    if (parse_args (argc, argv) == -1)
-      {
-        return 0;
-      }
+    {
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      if (parse_args (argc, argv) == -1)
+        {
+          return 0;
+        }
 
-    // Destringify ior
-    CORBA::Object_var const obj = orb->string_to_object (ior);
-    if (CORBA::is_nil (obj.in ()))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "arg is not a valid ior sting"),
-                        -1);
+      CORBA::Object_var const obj = orb->string_to_object (ior);
+      if (CORBA::is_nil (obj.in ()))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "arg is not a valid IOR string"), -1);
+        }
 
-    // Narrow
-    interop::WChar_Passer_var const server = interop::WChar_Passer::_narrow (obj.in ());
+      interop::WChar_Passer_var const server = interop::WChar_Passer::_narrow (obj.in ());
+      if (CORBA::is_nil (server.in ()))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "arg is not an interop::WChar_Passer reference\n"),
+                            -1);
+        }
 
-    if (CORBA::is_nil (server.in ()))
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "arg is not a interop::WChar_Passer reference\n"),
-                          -1);
-      }
-
-    short result = run_tests (server.in());
-    CORBA::String_var const server_orb = server->orb_name ();
-    ACE_ERROR ((LM_ERROR,
+      bool const result = run_tests (server.in ());
+      CORBA::String_var const server_orb = server->orb_name ();
+      ACE_ERROR ((LM_ERROR,
                   "wchar_interop test (TAO client, %C server) %C\n",
                   server_orb.in (),
                   (result ? "passed" : "failed")));
-    if (kill_server)
-    {
-      server->shutdown ();
+      if (kill_server)
+        {
+          server->shutdown ();
+        }
     }
-  }
-  catch (CORBA::Exception const& ex)
-  {
-    ex._tao_print_exception ("Uncaught CORBA exception: ");
-    return 1;
-  }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Uncaught CORBA exception: ");
+      return 1;
+    }
   return 0;
 #endif
 }

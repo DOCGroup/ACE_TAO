@@ -33,7 +33,8 @@ public:
   TAO_Notify_EventType ();
   TAO_Notify_EventType (TAO_Notify_EventType const &event_type);
   TAO_Notify_EventType (char const *domain_name, char const *type_name);
-  TAO_Notify_EventType (CosNotification::EventType const& event_type);
+  explicit TAO_Notify_EventType (CosNotification::EventType const& event_type);
+  TAO_Notify_EventType (TAO_Notify_EventType const& event_type);
   virtual ~TAO_Notify_EventType ();
 
   /// hash value

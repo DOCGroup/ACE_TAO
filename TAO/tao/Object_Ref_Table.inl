@@ -3,7 +3,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_INLINE
 TAO_Object_Ref_Table::TAO_Object_Ref_Table ()
   : table_ (TAO_DEFAULT_OBJECT_REF_TABLE_SIZE)
-  , lock_ ()
 {
 }
 
@@ -26,9 +25,7 @@ TAO_Object_Ref_Table::destroy ()
 {
   Table tmp;
 
-  ACE_GUARD (TAO_SYNCH_MUTEX,
-             guard,
-             this->lock_);
+  ACE_GUARD_CONST (TAO_SYNCH_MUTEX, guard, this->lock_);
 
   this->table_.swap (tmp);  // Force release of memory held by our table.
 }

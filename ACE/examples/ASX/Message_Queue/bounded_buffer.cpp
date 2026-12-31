@@ -7,8 +7,8 @@
 #include "ace/Truncate.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
-#include <memory>
 
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -24,14 +24,15 @@ producer (void *arg)
   ACE_Message_Queue<ACE_MT_SYNCH> * const msg_queue = static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (arg);
   // Keep reading stdin, until we reach EOF.
 
-  for (int n; ; )
+  for (;;)
     {
       // Allocate a new message.
       ACE_Message_Block *mb {};
 
-      ACE_NEW_RETURN (mb, ACE_Message_Block (BUFSIZ), 0);
+      ACE_NEW_RETURN (mb, ACE_Message_Block (BUFSIZ), ACE_THR_FUNC_RETURN_NULL);
+      ACE_Message_Block_Unique_Ptr message {mb};
 
-      n = ACE_OS::read (ACE_STDIN, mb->wr_ptr (), mb->size ());
+      int const n = ACE_OS::read (ACE_STDIN, mb->wr_ptr (), mb->size ());
 
       if (n <= 0)
         {
@@ -42,6 +43,10 @@ producer (void *arg)
               ACE_ERROR ((LM_ERROR,
                           "(%t) %p\n",
                           "put_next"));
+            }
+          else
+            {
+              message.release ();
             }
           break;
         }
@@ -55,6 +60,10 @@ producer (void *arg)
               ACE_ERROR ((LM_ERROR,
                           "(%t) %p\n",
                           "put_next"));
+            }
+          else
+            {
+              message.release ();
             }
         }
     }
@@ -89,14 +98,13 @@ consumer (void *arg)
         break;
       }
 
+      ACE_Message_Block_Unique_Ptr message {mb};
       int const length = ACE_Utils::truncate_cast<int> (mb->length ());
 
       if (length > 0)
       {
         ACE_OS::write (ACE_STDOUT, mb->rd_ptr (), length);
       }
-
-      mb->release ();
 
       if (length == 0)
       {

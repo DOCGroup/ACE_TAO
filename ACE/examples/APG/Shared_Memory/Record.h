@@ -6,9 +6,8 @@
 #ifndef __RECORD_H_
 #define __RECORD_H_
 
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include <memory>
+#include <cstring>
 #include <limits>
 #include "ace/Based_Pointer_T.h"
 
@@ -37,7 +36,7 @@ public:
       }
     return *this;
   }
-  Record (size_t id1, size_t id2, char *name)
+  Record (size_t id1, size_t id2, char const *name)
     : id1_(id1), id2_(id2)
   {
     std::strcpy (recName_, name);

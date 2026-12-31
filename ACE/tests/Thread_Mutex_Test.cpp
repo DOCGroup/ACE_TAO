@@ -239,10 +239,7 @@ spawn ()
 
   u_int const n_threads = ACE_MAX_THREADS;
 
-  if (ACE_Thread_Manager::instance ()->spawn_n (n_threads,
-                                                ACE_THR_FUNC (test),
-                                                &mutex,
-                                                THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn_n (n_threads, test, &mutex, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%p\n%a"),

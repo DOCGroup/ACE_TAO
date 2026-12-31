@@ -4,10 +4,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-ACE_SOCK_SEQPACK_Association::ACE_SOCK_SEQPACK_Association ()
-{
-  // ACE_TRACE ("ACE_SOCK_SEQPACK_Association::ACE_SOCK_SEQPACK_Association");
-}
+ACE_SOCK_SEQPACK_Association::ACE_SOCK_SEQPACK_Association () = default;
 
 ACE_INLINE
 ACE_SOCK_SEQPACK_Association::ACE_SOCK_SEQPACK_Association (ACE_HANDLE h)
@@ -17,10 +14,7 @@ ACE_SOCK_SEQPACK_Association::ACE_SOCK_SEQPACK_Association (ACE_HANDLE h)
 }
 
 ACE_INLINE
-ACE_SOCK_SEQPACK_Association::~ACE_SOCK_SEQPACK_Association ()
-{
-  // ACE_TRACE ("ACE_SOCK_SEQPACK_Association::~ACE_SOCK_SEQPACK_Association");
-}
+ACE_SOCK_SEQPACK_Association::~ACE_SOCK_SEQPACK_Association () = default;
 
 ACE_INLINE int
 ACE_SOCK_SEQPACK_Association::close_reader ()

@@ -27,7 +27,7 @@ class Notifier_Handler;
 class Supplier_Input_Handler : public ACE_Event_Handler
 {
 public:
-  Supplier_Input_Handler ();
+  Supplier_Input_Handler () = default;
   ~Supplier_Input_Handler () override;
   Supplier_Input_Handler (Supplier_Input_Handler const &) = delete;
   Supplier_Input_Handler &operator= (Supplier_Input_Handler const &) = delete;

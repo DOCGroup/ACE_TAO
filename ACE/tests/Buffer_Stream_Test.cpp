@@ -17,8 +17,8 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_time.h"
-#include <memory>
 
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -121,7 +121,7 @@ Supplier::svc ()
 
   // Send one message for each letter of the alphabet, then send an empty
   // message to mark the end.
-  for (char const *c = ACE_ALPHABET; *c != '\0'; c++)
+  for (char const *c = ACE_ALPHABET; *c != '\0'; ++c)
     {
       // Allocate a new message.
       char d[2];

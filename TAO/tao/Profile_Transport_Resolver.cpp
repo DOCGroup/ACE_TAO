@@ -14,6 +14,7 @@
 #include "tao/Endpoint.h"
 #include "tao/SystemException.h"
 #include "tao/Client_Strategy_Factory.h"
+#include "tao/Policy_ForwardC.h"
 
 #include "tao/ORB_Time_Policy.h"
 #include "ace/CORBA_macros.h"
@@ -27,6 +28,25 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
+  void
+  Policy_List_Deleter::operator() (CORBA::PolicyList *policies) const
+  {
+    delete policies;
+  }
+
+  Profile_Transport_Resolver::Profile_Transport_Resolver (
+    CORBA::Object *p,
+    TAO_Stub *stub,
+    bool block)
+    : obj_ (p),
+      stub_ (stub),
+      transport_ { nullptr },
+      profile_ {},
+      is_released_ {},
+      blocked_ (block)
+  {
+  }
+
   Profile_Transport_Resolver::~Profile_Transport_Resolver ()
   {
     if (this->profile_)
@@ -36,15 +56,13 @@ namespace TAO
 
     if (this->transport_.get ())
       {
-        if (this->is_released_ == false)
+        if (!this->is_released_)
           {
             this->transport_->make_idle ();
           }
 
         this->transport_->remove_reference ();
       }
-
-    delete this->inconsistent_policies_;
   }
 
   void
@@ -175,7 +193,7 @@ namespace TAO
     // exception.  Otherwise, just fall through and return false to
     // look at the next endpoint.
     if (this->transport_.get () == nullptr &&
-        has_con_timeout == false &&
+        !has_con_timeout &&
         errno == ETIME)
       {
         throw ::CORBA::TIMEOUT (
@@ -232,13 +250,15 @@ namespace TAO
   void
   Profile_Transport_Resolver::init_inconsistent_policies ()
   {
-    ACE_NEW_THROW_EX (this->inconsistent_policies_,
+    CORBA::PolicyList *policies {};
+    ACE_NEW_THROW_EX (policies,
                       CORBA::PolicyList (0),
                       CORBA::NO_MEMORY (
                       CORBA::SystemException::_tao_minor_code (
                         0,
                         ENOMEM),
                       CORBA::COMPLETED_NO));
+    this->inconsistent_policies_.reset (policies);
   }
 
   int

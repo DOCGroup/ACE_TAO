@@ -13,6 +13,8 @@
 #include "tao/ORB.h"
 #include "orbsvcs/CosNamingC.h"
 
+#include <memory>
+
 int
 ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
 {
@@ -22,7 +24,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
       Catior_i catior_impl;
       orb_var =  CORBA::ORB_init (argcw, argvw);
       CORBA::Boolean b {};
-      CORBA::Boolean have_argument = false;
+      bool have_argument {};
       int opt {};
 
       ACE_Get_Opt get_opt (argcw, argvw, ACE_TEXT ("f:n:x"));
@@ -60,13 +62,12 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                                       -1);
                     }
 
-                    CosNaming::Name *name =
-                      naming_context->to_name (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()));
+                    CosNaming::Name_var name = naming_context->to_name (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()));
 
                     try
                       {
-                        server_object = naming_context->resolve (*name);
-                          if (CORBA::is_nil (server_object.in ()))
+                        server_object = naming_context->resolve (name.in ());
+                        if (CORBA::is_nil (server_object.in ()))
                           {
                             ACE_ERROR_RETURN ((LM_ERROR,
                                                "name is not resolved to a valid object\n"),
@@ -132,7 +133,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
 
                     ACE_DEBUG ((LM_DEBUG,
                                 "\nhere is the IOR\n%C\n\n",
-                                aString.rep ()));
+                                aString.c_str ()));
 
                     ACE_CString str;
                     b = catior_impl.decode(aString, str);
@@ -148,7 +149,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                                       -1);
                   }
 
-                if (b == 1)
+                if (b)
                 {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned true\n"));
@@ -205,14 +206,12 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                         have_some_input = true;
                       }
 #else
-                FILE* ifstr = ACE_OS::fopen (get_opt.opt_arg (), ACE_TEXT ("r"));
+                std::unique_ptr<FILE, int (*) (FILE *)> ifstr (
+                  ACE_OS::fopen (get_opt.opt_arg (), ACE_TEXT ("r")),
+                  ACE_OS::fclose);
 
-                if (!ifstr || ferror (ifstr))
+                if (!ifstr || ferror (ifstr.get ()))
                   {
-                    if (ifstr)
-                      {
-                      ACE_OS::fclose (ifstr);
-                      }
                       ACE_ERROR_RETURN ((LM_ERROR,
                                         "%s "
                                         "-f %s "
@@ -224,25 +223,24 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                                         -1);
                   }
 
-                while (!feof (ifstr))
+                while (!feof (ifstr.get ()))
                   {
-                    char ch;
                     ACE_CString aString;
 
                     have_some_input = false;
 
-                    while (!feof (ifstr))
+                    while (!feof (ifstr.get ()))
                       {
-                        ch = ACE_OS::fgetc (ifstr);
+                        int const ch = ACE_OS::fgetc (ifstr.get ());
                         if (ch == EOF || ch == '\n' || ch == '\r')
                           {
                             break;
                           }
-                        aString += ch;
+                        aString += static_cast<char> (ch);
                         have_some_input = true;
                       }
 #endif /* !defined (ACE_LACKS_IOSTREAM_TOTALLY) */
-                    if (have_some_input == 0 || !aString.length())
+                    if (!have_some_input || !aString.length ())
                       {
                         if (!decode_pass_count)
                           {
@@ -268,7 +266,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
 
                     ACE_DEBUG ((LM_DEBUG,
                                 "IOR %d: here is the IOR\n%C\n\n",
-                                decode_pass_count, aString.rep ()));
+                                decode_pass_count, aString.c_str ()));
 
                     ACE_CString str;
                     Catior_i fcatior_impl;
@@ -276,7 +274,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                     b = fcatior_impl.decode(aString, str);
                     ACE_DEBUG ((LM_DEBUG, "%C", str.c_str()));
                   }
-                if (b == 1)
+                if (b)
                 {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned true\n"));
@@ -288,8 +286,6 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                 }
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
                 ifstr.close ();
-#else
-                ACE_OS::fclose (ifstr);
 #endif /* !defined (ACE_LACKS_IOSTREAM_TOTALLY) */
               }
               break;
@@ -353,24 +349,23 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
 
                 while (!feof (ifstr))
                   {
-                    char ch;
                     ACE_CString aString;
 
                     have_some_input = false;
 
                     while (!feof (ifstr))
                       {
-                        ch = ACE_OS::fgetc (ifstr);
+                        int const ch = ACE_OS::fgetc (ifstr);
                         if (ch == EOF || ch == '\n' || ch == '\r')
                           {
                             break;
                           }
-                        aString += ch;
+                        aString += static_cast<char> (ch);
                         have_some_input = true;
                       }
 #endif /* !defined (ACE_LACKS_IOSTREAM_TOTALLY) */
 
-                    if (have_some_input == 0)
+                    if (!have_some_input)
                       {
                         if (!decode_pass_count)
                           {
@@ -393,13 +388,13 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
 
                     ACE_DEBUG ((LM_DEBUG,
                                 "IOR: %d\nhere is the IOR\n%C\n\n",
-                                decode_pass_count, aString.rep ()));
+                                decode_pass_count, aString.c_str ()));
 
                     ACE_CString str;
                     b = catior_impl.decode(aString, str);
                     ACE_DEBUG ((LM_DEBUG, "%C", str.c_str()));
                   }
-                if (b == 1)
+                if (b)
                 {
                   ACE_DEBUG ((LM_DEBUG,
                               "catior returned true\n"));
@@ -428,7 +423,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
         }
 
         // check that some relevant arguments have been supplied
-        if (have_argument == 0)
+        if (!have_argument)
         {
               ACE_ERROR_RETURN ((LM_ERROR,
                                 "Usage: %s "

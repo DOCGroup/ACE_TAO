@@ -9,6 +9,8 @@
 #ifndef _ICP_H
 #define _ICP_H
 
+#include <cstddef>
+
 extern "C" {
     /// Adds a device.
     int ICP_online(unsigned long id);

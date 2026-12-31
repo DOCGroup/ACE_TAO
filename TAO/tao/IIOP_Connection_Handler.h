@@ -60,7 +60,7 @@ public:
 
   TAO_IIOP_Connection_Handler (ACE_Thread_Manager * = nullptr);
 
-  TAO_IIOP_Connection_Handler (TAO_ORB_Core *orb_core);
+  explicit TAO_IIOP_Connection_Handler (TAO_ORB_Core *orb_core);
   ~TAO_IIOP_Connection_Handler () override;
 
   /// Called by the @c Strategy_Acceptor when the handler is completely

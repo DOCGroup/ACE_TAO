@@ -26,14 +26,11 @@ Control::Control (size_t peers_expected,
   , orb_ (CORBA::ORB::_duplicate (orb))
   , poa_ (PortableServer::POA::_duplicate (poa))
   , peers_count_ (0)
-  , peers_ (new Federated_Test::Peer_var[this->peers_expected_])
+  , peers_ (std::make_unique<Federated_Test::Peer_var[]> (this->peers_expected_))
 {
 }
 
-Control::~Control ()
-{
-  delete[] this->peers_;
-}
+Control::~Control () = default;
 
 void
 Control::join (Federated_Test::Peer_ptr peer)
@@ -86,13 +83,14 @@ Control::join (Federated_Test::Peer_ptr peer)
   for (i = 0; i != this->peers_count_; ++i)
     {
       /// ... automatically release the object references ...
-      std::unique_ptr<Federated_Test::Loopback_var[]> loopbacks (
-          new Federated_Test::Loopback_var[2*this->peers_count_]);
+      std::unique_ptr<Federated_Test::Loopback_var[]> loopbacks = std::make_unique<Federated_Test::Loopback_var[]> (
+        2 * this->peers_count_);
 
       /// ... and automatically disconnect the loopbacks ...
       using Loopback_Disconnect = Auto_Disconnect<Federated_Test::Loopback>;
-      std::unique_ptr<std::unique_ptr<Loopback_Disconnect>[] > disconnects (
-          new std::unique_ptr<Loopback_Disconnect>[2*this->peers_count_]);
+      std::unique_ptr<std::unique_ptr<Loopback_Disconnect>[]> disconnects =
+        std::make_unique<std::unique_ptr<Loopback_Disconnect>[]> (
+        2 * this->peers_count_);
 
       ACE_DEBUG ((LM_DEBUG,
                   "Control (%P|%t) Running test for peer %B\n",
@@ -111,14 +109,14 @@ Control::join (Federated_Test::Peer_ptr peer)
                 this->peers_[j]->setup_loopback (experiment_id,
                                                  base_event_type);
 
-              disconnects[lcount].reset (new Loopback_Disconnect (loopbacks[lcount].in ()));
+              disconnects[lcount] = std::make_unique<Loopback_Disconnect> (loopbacks[lcount].in ());
               ++lcount;
 
               loopbacks[lcount] =
                 this->peers_[j]->setup_loopback (experiment_id,
                                                  base_event_type + 2);
 
-              disconnects[lcount].reset (new Loopback_Disconnect (loopbacks[lcount].in ()));
+              disconnects[lcount] = std::make_unique<Loopback_Disconnect> (loopbacks[lcount].in ());
               ++lcount;
             }
         }

@@ -1,5 +1,4 @@
 #include "ace/OS_NS_arpa_inet.h"
-#include <cstring>
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
 # include "ace/OS_NS_arpa_inet.inl"
@@ -11,6 +10,7 @@
 #endif
 
 #include <cstdlib>
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -116,9 +116,8 @@ ACE_OS::inet_aton (char const *host_name, struct in_addr *addr)
   // inet_aton() returns OK (0) on success and ERROR (-1) on failure.
   // Must reset errno first. Refer to WindRiver SPR# 34949, SPR# 36026
   ::errnoSet (0);
-  int result = ERROR;
-  ACE_OSCALL (::inet_aton (const_cast <char*>(host_name), addr), int, result);
-  return (result == ERROR) ? 0 : 1;
+  int const result = ::inet_aton (const_cast<char *> (host_name), addr);
+  return result == ERROR ? 0 : 1;
 #else
   // inet_aton() returns 0 upon failure, not -1 since -1 is a valid
   // address (255.255.255.255).

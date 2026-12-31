@@ -35,8 +35,8 @@ private:
   /// The type of test
   CORBA::ULong session_count_;
 
-  /// Set to falso if any session reported a failure
-  CORBA::Boolean success_;
+  /// Set to false if any session reported a failure
+  bool success_ {true};
 };
 
 #include /**/ "ace/post.h"

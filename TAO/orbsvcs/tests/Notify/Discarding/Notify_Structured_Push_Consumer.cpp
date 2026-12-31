@@ -1,5 +1,5 @@
-#include "ace/OS_NS_unistd.h"
 #include <cstring>
+#include "ace/OS_NS_unistd.h"
 #include "Notify_Structured_Push_Consumer.h"
 #include "Notify_Test_Client.h"
 #include "common.h"
@@ -13,10 +13,7 @@ Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
   : name_ (name),
   discard_policy_ (policy),
   max_events_per_consumer_ (max_events_per_consumer),
-  count_ (0),
-  first_ (0),
-  client_ (client),
-  sent_(40)
+  client_ (client)
 {
   this->client_.consumer_start (this);
 }
@@ -89,22 +86,22 @@ Notify_Structured_Push_Consumer::push_structured_event (
   //CORBA::Long priority = 0;
   //v >>= priority;
   CORBA::Long expected {};
-  if (discard_policy_ == CosNotification::PriorityOrder)
-  {
-    expected = sent_ - max_events_per_consumer_ + count_;
-    if (first_ != sent_ - max_events_per_consumer_ + 1)
+  if (this->discard_policy_ == CosNotification::PriorityOrder)
     {
-      --expected;
+      expected = this->sent_ - this->max_events_per_consumer_ + this->count_;
+      if (this->first_ != this->sent_ - this->max_events_per_consumer_ + 1)
+      {
+        --expected;
+      }
     }
-  }
   else if (discard_policy_ == CosNotification::FifoOrder)
-  {
-    expected = sent_ - max_events_per_consumer_ + count_;
-    if (first_ != sent_ - max_events_per_consumer_ + 1)
     {
-      --expected;
+      expected = this->sent_ - this->max_events_per_consumer_ + this->count_;
+      if (this->first_ != this->sent_ - this->max_events_per_consumer_ + 1)
+      {
+        --expected;
+      }
     }
-  }
   else if (discard_policy_ == CosNotification::LifoOrder)
     {
       expected = this->count_;

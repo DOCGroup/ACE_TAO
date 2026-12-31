@@ -4,8 +4,9 @@
 #include "ace/RW_Thread_Mutex.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_ctype.h"
+
+#include <cstring>
 
 // The following #include is needed only for the instantiation pragmas.
 #include "orbsvcs/Trader/Trader_Interfaces.h"
@@ -84,7 +85,7 @@ TAO_Trader_Base::is_valid_property_name (char const *ident)
   if (length >= 1 && ACE_OS::ace_isalpha (ident[0]))
     {
       return_value = true;
-      for (size_t i {}; i < length; i++)
+      for (size_t i {}; i < length; ++i)
         {
           if (! (ACE_OS::ace_isalnum (ident[i]) || ident[i] == '_'))
             {
@@ -107,10 +108,10 @@ TAO_Trader_Base::is_valid_identifier_name (char const *ident)
     return false;
   }
 
-  int return_value = 1;
+  bool return_value {true};
 
   // Allow scoped identifiers
-  CORBA::Boolean done = false;
+  bool done {};
   char const * pos = std::strstr (ident, double_colon);
 
   do
@@ -164,9 +165,6 @@ TAO_Lockable::~TAO_Lockable () = default;
 TAO_Support_Attributes_i::
 TAO_Support_Attributes_i (TAO_Lockable &locker)
   : locker_ (locker),
-    supports_modifiable_properties_ (true),
-    supports_dynamic_properties_ (true),
-    supports_proxy_offers_ (false),
     type_repos_ (CosTrading::TypeRepository::_nil ()),
     service_type_repos_ (CosTradingRepos::ServiceTypeRepository::_nil ())
 {
@@ -666,20 +664,6 @@ TAO_Trader_Factory::create_trader (int& argc, ACE_TCHAR** argv)
 }
 
 TAO_Trader_Factory::TAO_Trader_Factory (int& argc, ACE_TCHAR** argv)
-  : conformance_ (TAO_TRADER_LINKED),
-    threadsafe_ (false),
-    supports_dynamic_properties_ (true),
-    supports_modifiable_properties_ (true),
-    def_search_card_ (20),
-    max_search_card_ (50),
-    def_match_card_ (20),
-    max_match_card_ (50),
-    def_return_card_ (20),
-    max_return_card_ (50),
-    def_hop_count_ (5),
-    max_hop_count_ (10),
-    def_follow_policy_ (CosTrading::if_no_local),
-    max_follow_policy_ (CosTrading::always)
 {
   this->parse_args (argc, argv);
 }

@@ -189,10 +189,10 @@ TAO_PG_PropertyManager::set_properties_dynamically (
   factories[0].id =
     CORBA::string_dup ("org.omg.PortableGroup.InitialNumberMembers");
 
-  CORBA::ULong const len = props.length ();
+  CORBA::ULong len = props.length ();
   for (CORBA::ULong i {}; i < len; ++i)
     {
-      PortableGroup::Property const property = props[i];
+      PortableGroup::Property property = props[i];
 
       if (property.nam == factories)
         {

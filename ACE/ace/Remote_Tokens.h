@@ -268,7 +268,7 @@ class ACE_Export ACE_TSS_Connection : public ACE_TSS<ACE_SOCK_Stream>
 {
 public:
   ACE_TSS_Connection (ACE_TSS_Connection const &) = delete;
-  void operator= (ACE_TSS_Connection const &) = delete;
+  ACE_TSS_Connection &operator= (ACE_TSS_Connection const &) = delete;
   // Necessary to make some compilers work...
   ACE_TSS_Connection ();
   ~ACE_TSS_Connection ();

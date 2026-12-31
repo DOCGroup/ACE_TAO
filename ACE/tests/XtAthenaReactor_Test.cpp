@@ -94,24 +94,25 @@ client (void *)
                                         ACE_DEFAULT_SERVER_HOST)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P) %p\n"),
+                  "(%P) %p\n",
                   ACE_TEXT ("Socket open")));
     }
 
   if (stream.send (4,
-                   (void *) &mes_len,
-                   sizeof (size_t),
+                   reinterpret_cast<char *> (&mes_len),
+                   static_cast<int> (sizeof mes_len),
                    buf,
-                   ACE_OS::strlen (buf) + 1) == -1)
-
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P) %p\n"),
-                ACE_TEXT ("Socket send")));
+                   static_cast<int> (ACE_OS::strlen (buf) + 1)) == -1)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P) %p\n",
+                  ACE_TEXT ("Socket send")));
+    }
 
   if (stream.close () == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P) %p\n"),
+                  "(%P) %p\n",
                   ACE_TEXT ("Socket close")));
     }
 
@@ -183,7 +184,7 @@ public:
     if (ret != sizeof (int))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P) %p\n"),
+                           "(%P) %p\n",
                            ACE_TEXT ("read header")),
                           -1);
       }
@@ -194,7 +195,7 @@ public:
     if (ret != (int) ntohl (head))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P) %p\n"),
+                           "(%P) %p\n",
                            ACE_TEXT ("read message")),
                           -1);
       }
@@ -292,7 +293,7 @@ run_main (int argc, ACE_TCHAR *argv[])
                      std::addressof (r)) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
+                         "%p\n",
                          ACE_TEXT ("open")),
                         -1);
     }

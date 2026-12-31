@@ -16,8 +16,9 @@
 
 #include "ace/INet/INet_Export.h"
 #include "ace/INet/BufferedStreamBuffer.h"
-#include <ostream>
 #include <istream>
+#include <memory>
+#include <ostream>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -35,7 +36,7 @@ namespace ACE
           : public ACE::IOS::BufferedStreamBuffer
           {
             public:
-              StreamBuffer (std::iostream * stream);
+              explicit StreamBuffer (std::iostream * stream);
               ~StreamBuffer () override;
 
               int sync () override;
@@ -66,7 +67,7 @@ namespace ACE
           : public virtual std::ios
           {
             public:
-              IOS (std::iostream* stream);
+              explicit IOS (std::iostream* stream);
               ~IOS ();
 
               StreamBuffer* rdbuf ();

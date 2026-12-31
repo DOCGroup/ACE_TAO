@@ -3,7 +3,6 @@
 
 #include "EventS.h"
 
-#include <iostream>
 #include "tao/Valuetype/ValueFactory.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -15,10 +14,10 @@ class MyEvent_i
   , public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  MyEvent_i (char const * n, CORBA::Long k)
+  MyEvent_i (char const *name, CORBA::Long kind)
   {
-    name(n);
-    kind(k);
+    this->name (name);
+    this->kind (kind);
   }
   MyEvent_i (MyEvent_i const &) = delete;
   MyEvent_i (MyEvent_i &&) = delete;
@@ -36,10 +35,8 @@ public:
   {
     CORBA::LongSeq &pl = this->payload ();
     ACE_DEBUG ((LM_DEBUG, "\nPayload contents.\n"));
-    for (CORBA::ULong i {}; i < pl.length(); ++i)
-    {
+    for (CORBA::ULong i {}; i < pl.length (); ++i)
       ACE_DEBUG ((LM_DEBUG, "%d = %d\n", i, pl[i]));
-    }
     ACE_DEBUG ((LM_DEBUG, "\n"));
   }
 
@@ -61,6 +58,9 @@ class MyEventFactory
   : public virtual CORBA::ValueFactoryBase
 {
 public:
+  MyEventFactory () = default;
+  MyEventFactory (MyEventFactory const &) = delete;
+  MyEventFactory (MyEventFactory &&) = delete;
   MyEventFactory &operator= (MyEventFactory const &) = delete;
   MyEventFactory &operator= (MyEventFactory &&) = delete;
   CORBA::ValueBase * create_for_unmarshal () override

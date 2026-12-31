@@ -26,14 +26,14 @@
 class Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  Consumer () = default;
   Consumer (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;
   Consumer &operator= (Consumer &&) = delete;
+  Consumer () = default;
 
+  /// Run the test.
   int run (int argc, ACE_TCHAR *argv[]);
-  // Run the test
 
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
@@ -41,7 +41,6 @@ public:
 private:
   /// Number of events received.
   CORBA::ULong event_count_ {};
-  // Keep track of the number of events received.
 
   /// The orb, just a pointer because the ORB does not outlive the run() method.
   CORBA::ORB_ptr orb_ {};
@@ -54,7 +53,6 @@ private:
 
   /// The proxy to which this consumer is connected.
   RtecEventChannelAdmin::ProxyPushSupplier_var supplier_;
-  // The proxy that we are connected to.
 };
 
 #endif /* RTEVENT_CONSUMER_H */

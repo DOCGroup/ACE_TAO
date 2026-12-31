@@ -39,8 +39,6 @@ class ACE_Metrics_Timeprobe :
   public ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>
   {
 public:
-  ACE_Metrics_Timeprobe &operator= (ACE_Metrics_Timeprobe const &) = delete;
-  ACE_Metrics_Timeprobe &operator= (ACE_Metrics_Timeprobe &&) = delete;
   using ACE_METRICS_TIMEPROBE_TYPE = ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>;
 
   using ACE_METRICS_TIMEPROBE_DATA_TYPE = ACE_timeprobe_t;
@@ -66,6 +64,10 @@ public:
                          u_int id = 0,
                          char const *name = nullptr,
                          u_long size = METRICS_DEFAULT_TIMEPROBE_TABLE_SIZE);
+  ACE_Metrics_Timeprobe (ACE_Metrics_Timeprobe const &) = delete;
+  ACE_Metrics_Timeprobe &operator= (ACE_Metrics_Timeprobe const &) = delete;
+  ACE_Metrics_Timeprobe (ACE_Metrics_Timeprobe &&) = delete;
+  ACE_Metrics_Timeprobe &operator= (ACE_Metrics_Timeprobe &&) = delete;
   virtual ~ACE_Metrics_Timeprobe ();
 
   /// Returns true if a timeprobe event matches the passed id.
@@ -91,10 +93,6 @@ protected:
 
   /// Name of the timeprobe.
   char* name_ {};
-
-private:
-  // Declare but do not define.
-  ACE_Metrics_Timeprobe (ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR> const &);
 };
 
 /**
@@ -109,7 +107,6 @@ template <class ACE_LOCK, class ALLOCATOR>
 class ACE_Metrics_Cache
 {
 public:
-  ACE_Metrics_Cache &operator= (ACE_Metrics_Cache const &) = delete;
   using ACE_METRICS_CACHE_TYPE = ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>;
 
   ACE_Metrics_Cache (u_long table_size
@@ -120,8 +117,11 @@ public:
   ~ACE_Metrics_Cache () = default;
   ACE_Metrics_Cache (ACE_Metrics_Cache &&) = delete;
   ACE_Metrics_Cache &operator= (ACE_Metrics_Cache &&) = delete;
+  ACE_Metrics_Cache (ACE_Metrics_Cache const &) = delete;
+  ACE_Metrics_Cache &operator= (ACE_Metrics_Cache const &) = delete;
 
-  // = Dispatching metrics.
+  /// @name Dispatch metrics
+  /// @{
 
   /// Report start, stop, suspend, and resume times of a dispatch
   /// enqueue: stores data metrics on the supplier side.
@@ -145,6 +145,7 @@ public:
 
   /// Flush the ACE metrics cache into shared memory.
   void flush_ACE_Metrics_Cache ();
+  /// @}
 
   /// Set the enable state for metrics collection.
   void metrics_enabled (bool enabled);
@@ -183,7 +184,7 @@ protected:
 
   /// Index to which probe events are being supplied.
   /// for WSOA, it's the data being recorded from the probes
-  int supplier_index_;
+  int supplier_index_ {1};
 
   /// Size of the timestamp table in each probe.
   u_long table_size_;
@@ -199,14 +200,11 @@ protected:
   bool interval_initialized_ {};
 
   /// Indicator of whether metrics is enabled.
-  int metrics_enabled_;
+  bool metrics_enabled_ {true};
 
 private:
   /// Allocation strategy object.
   ALLOCATOR* allocator_;
-
-  // Declare but do not define.
-  ACE_Metrics_Cache (ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR> const &);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -56,7 +56,7 @@ addtime(struct timeval *OrigTime, struct timeval *NewTime)
 
 
 void
-compdifftime(struct timeval *EndTime, struct timeval *StartTime, struct timeval *DiffTime)
+compdifftime(const struct timeval *EndTime, const struct timeval *StartTime, struct timeval *DiffTime)
 {
     struct timeval endtime = *EndTime;
 
@@ -162,11 +162,11 @@ thruputpersec(const double n, struct timeval *t)
 
     tv = timevaldouble(t);
     if (tv != 0)
-      {
-        return n / timevaldouble(t);
-      }
+        {
+            return n / timevaldouble(t);
+        }
     else
-      {
-        return 0;
-      }
+        {
+            return 0;
+        }
 }

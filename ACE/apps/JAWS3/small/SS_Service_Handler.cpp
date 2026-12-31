@@ -11,7 +11,7 @@
 
 TeraSS_Service_Handler::TeraSS_Service_Handler ()
   : JAWS_Protocol_Handler (TeraSS_State_READ::instance (), std::addressof (this->data_))
-  , data_ (this)
+  , data_ (*this)
 {
 }
 
@@ -39,14 +39,14 @@ TeraSS_Acceptor::init (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt opt (argc, argv, ACE_TEXT("p:"));
 
-  unsigned short p {};
+  u_short p {};
 
   int c;
   while ((c = opt ()) != -1)
     switch (c)
       {
       case 'p':
-        p = (unsigned short) ACE_OS::atoi (opt.optarg);
+        p = static_cast<u_short> (ACE_OS::atoi (opt.optarg));
         break;
       default:
         break;

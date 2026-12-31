@@ -29,7 +29,7 @@ TAO_DiffServ_Service_Context_Handler::generate_service_context (
   TAO_Target_Specification &,
   TAO_OutputCDR &)
 {
-  if (stub)
+  if (stub != nullptr)
     {
       CORBA::Policy_var const cnpp = stub->get_cached_policy (TAO_CACHED_POLICY_CLIENT_NETWORK_PRIORITY);
 

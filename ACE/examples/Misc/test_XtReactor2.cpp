@@ -14,8 +14,6 @@
 class Stdin : public ACE_Event_Handler
 {
 public:
-  Stdin &operator= (Stdin const &) = delete;
-  Stdin &operator= (Stdin &&) = delete;
   ACE_HANDLE get_handle () const override { return ACE_STDIN; }
 
   int handle_input (ACE_HANDLE) override
@@ -38,6 +36,10 @@ public:
                 static_cast<double> (tv.msec () / 1000.)));
     return 0;
   }
+  Stdin (Stdin const &) = delete;
+  Stdin (Stdin &&) = delete;
+  Stdin &operator= (Stdin const &) = delete;
+  Stdin &operator= (Stdin &&) = delete;
 };
 
 static void
@@ -73,17 +75,11 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
   ACE_Reactor reactor (std::addressof (xreactor));
 
   // Print a message when data is recv'd on stdin...
-  ACE_Event_Handler * stdin_;
-  ACE_NEW_RETURN (stdin_,
-                  Stdin,
-                  -1);
-  reactor.register_handler (stdin_,
-                            ACE_Event_Handler::READ_MASK);
+  Stdin stdin_handler;
+  reactor.register_handler (std::addressof (stdin_handler), ACE_Event_Handler::READ_MASK);
 
   // Print a message every 10 seconds
-  if (reactor.schedule_timer (stdin_, nullptr,
-                              ACE_Time_Value (10),
-                              ACE_Time_Value (10)) == -1)
+  if (reactor.schedule_timer (std::addressof (stdin_handler), nullptr, ACE_Time_Value (10), ACE_Time_Value (10)) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
@@ -95,4 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
 
   // Demonstrate Reactor/Xt event loop unification:
   XtAppMainLoop (XtWidgetToApplicationContext (top_level));
+
+  reactor.cancel_timer (std::addressof (stdin_handler));
+  reactor.remove_handler (std::addressof (stdin_handler), ACE_Event_Handler::READ_MASK);
 }

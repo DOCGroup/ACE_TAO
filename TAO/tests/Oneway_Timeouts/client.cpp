@@ -16,7 +16,7 @@ using namespace PortableServer;
 namespace
 {
   ACE_TCHAR const *non_existent_ior = ACE_TEXT("corbaloc:iiop:1.2@63.246.9.65:12345/test");
-  int const TIME_THRESHOLD = 100; //ms
+  constexpr int TIME_THRESHOLD = 100; //ms
 
   int request_timeout {};
   Messaging::SyncScope sync_scope;

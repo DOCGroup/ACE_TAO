@@ -1,13 +1,11 @@
 #include "timer.h"
 
-Timer_imp::Timer_imp (XtAppContext &app,
+Timer_imp::Timer_imp (XtAppContext app,
                       CORBA::Long interval,
                       Stopwatch_display *stopwatch)
   : stopwatch_ (stopwatch),
-   counter_ (0),
-   interval_ (interval),
-   id_ (0),
-   app_ (app)
+    interval_ (interval),
+    app_ (app)
 {
 }
 
@@ -43,7 +41,7 @@ Timer_imp::stop ()
 CORBA::Float
 Timer_imp::elapsed_time () const
 {
-    return (static_cast<CORBA::Float> (counter_) * interval_ / 1000.0);
+  return static_cast<CORBA::Float> (this->counter_) * this->interval_ / 1000.0;
 }
 
 void
@@ -59,7 +57,7 @@ void
 Timer_imp::tick ()
 {
   // Increment a counter for each tick
-  counter_++;
+  ++this->counter_;
 
   // Call derived class function to report time
   this->report_time (this->elapsed_time ());

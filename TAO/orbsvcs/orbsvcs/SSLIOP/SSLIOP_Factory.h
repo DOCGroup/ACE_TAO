@@ -9,7 +9,6 @@
 #define TAO_SSLIOP_FACTORY_H
 
 #include /**/ "ace/pre.h"
-#include <string>
 
 #include "orbsvcs/SSLIOP/SSLIOP_Export.h"
 
@@ -46,7 +45,7 @@ namespace TAO
     {
     public:
       Protocol_Factory ();
-      ~Protocol_Factory () override;
+      ~Protocol_Factory () override = default;
 
       /// @name Service Configurator hooks
       /// @{

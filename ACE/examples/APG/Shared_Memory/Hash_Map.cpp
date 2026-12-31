@@ -1,3 +1,4 @@
+#include "ace/Assert.h"
 #include "ace/OS_NS_stdio.h"
 
 // Listing 1 code/ch17
@@ -57,7 +58,7 @@ int processRecords (HASH_MAP *map, ALLOCATOR *shmem_allocator)
               ACE_TEXT ("(%P|%t) Found %B records\n\n"),
               mapLength));
 
-  size_t *todelete = new size_t[mapLength];
+  std::unique_ptr<size_t[]> const todelete = std::make_unique<size_t[]> (mapLength);
   size_t i {};
 
   for (HASH_MAP::iterator iter = map->begin ();
@@ -108,8 +109,6 @@ int processRecords (HASH_MAP *map, ALLOCATOR *shmem_allocator)
         }
     }
 
-  delete [] todelete;
-
   return 0;
 }
 // Listing 6
@@ -152,18 +151,15 @@ int handle_child ()
 
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, coordMutex, -1);
 
-  ALLOCATOR * shmem_allocator = nullptr;
+  ALLOCATOR *allocator {};
   ACE_MMAP_Memory_Pool_Options const options
     (ACE_DEFAULT_BASE_ADDR,
      ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);
 
-  ACE_NEW_RETURN (shmem_allocator,
-                  ALLOCATOR (BACKING_STORE,
-                             BACKING_STORE,
-                             &options),
-                  -1);
+  ACE_NEW_RETURN (allocator, ALLOCATOR (BACKING_STORE, BACKING_STORE, &options), -1);
+  std::unique_ptr<ALLOCATOR> shmem_allocator (allocator);
 
-  HASH_MAP *map = smap (shmem_allocator);
+  HASH_MAP *map = smap (shmem_allocator.get ());
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) Map has %B entries\n"),
@@ -172,9 +168,8 @@ int handle_child ()
               ACE_TEXT ("In child, map is located at %@\n"),
               map));
 
-  processRecords (map, shmem_allocator);
+  processRecords (map, shmem_allocator.get ());
   shmem_allocator->sync ();
-  delete shmem_allocator;
 
   return 0;
 }
@@ -184,17 +179,18 @@ int handle_parent (ACE_TCHAR *cmdLine)
 {
   ACE_TRACE ("handle_parent");
 
-  ALLOCATOR * shmem_allocator = nullptr;
+  ALLOCATOR *allocator {};
   ACE_MMAP_Memory_Pool_Options const options
     (ACE_DEFAULT_BASE_ADDR,
      ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);
 
   ACE_NEW_RETURN
-    (shmem_allocator,
+    (allocator,
      ALLOCATOR (BACKING_STORE, BACKING_STORE, &options),
      -1);
+  std::unique_ptr<ALLOCATOR> shmem_allocator (allocator);
 
-  HASH_MAP *map = smap (shmem_allocator);
+  HASH_MAP *map = smap (shmem_allocator.get ());
 
   ACE_Process processa, processb;
   ACE_Process_Options poptions;
@@ -216,14 +212,14 @@ int handle_parent (ACE_TCHAR *cmdLine)
     processa.spawn (poptions);
 
     // First append a few records.
-    addRecords (map, shmem_allocator);
+    addRecords (map, shmem_allocator.get ());
   }
 
   {
     ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, coordMutex, -1);
 
     // Add a few more records..
-    addRecords (map, shmem_allocator);
+    addRecords (map, shmem_allocator.get ());
 
     // Let's see what's left.
     ACE_DEBUG ((LM_DEBUG,
@@ -242,16 +238,21 @@ int handle_parent (ACE_TCHAR *cmdLine)
   // around anymore; it's now safe to remove it.
   // !!This will remove the backing store.!!
   shmem_allocator->remove ();
-  delete shmem_allocator;
   return 0;
 }
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc == 1) // parent
-    ACE_ASSERT (handle_parent (argv[0]) == 0);
+    {
+      int const parent_result = handle_parent (argv[0]);
+      ACE_TEST_ASSERT (parent_result == 0);
+    }
   else
-    ACE_ASSERT (handle_child () == 0);
+  {
+    int const child_result = handle_child ();
+    ACE_TEST_ASSERT (child_result == 0);
+  }
 
   ACE_UNUSED_ARG (argv);
   return 0;

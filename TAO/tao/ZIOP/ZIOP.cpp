@@ -505,7 +505,7 @@ TAO_ZIOP_Loader::complete_compression (Compression::Compressor_ptr compressor,
                                        CORBA::ULong original_data_length,
                                        Compression::CompressorId compressor_id)
 {
-   static CORBA::ULong const
+   static constexpr CORBA::ULong
       Compression_Overhead = sizeof (compressor_id)
                            + sizeof (original_data_length)
                            + sizeof (CORBA::ULong); // Compressed data Sequence length
@@ -598,7 +598,7 @@ TAO_ZIOP_Loader::compress_data (TAO_OutputCDR &cdr,
                ::Compression::CompressorId compressor_id,
                ::Compression::CompressionLevel compression_level)
 {
-  bool compressed = true;
+  bool compressed {true};
 
   cdr.consolidate ();
 

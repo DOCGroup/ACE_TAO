@@ -1,5 +1,4 @@
-#include "ace/Get_Opt.h"
-#include "ace/OS_NS_stdio.h"
+#include "ace/Log_Msg.h"
 #include "tao/ORB.h"
 #include "tao/Compression/Compression.h"
 #include "tao/Compression/zlib/ZlibCompressor_Factory.h"
@@ -88,8 +87,33 @@ test_register_nil_compression_factory (Compression::CompressionManager_ptr const
 }
 
 bool
-test_compression (CORBA::ULong nelements,
-              Compression::CompressionManager_ptr cm)
+test_compressor_factories (Compression::CompressionManager_ptr const cm, CORBA::ULong const expected_count)
+{
+  Compression::CompressorFactorySeq_var const factories = cm->get_factories ();
+  if (factories->length () != expected_count)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%t) ERROR, unexpected compressor factory count\n")));
+      return false;
+    }
+
+  if (expected_count == 1)
+    {
+      Compression::CompressorFactory_ptr const factory = factories.in ()[0];
+      if (CORBA::is_nil (factory)
+          || factory->compressor_id () != Compression::COMPRESSORID_ZLIB)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%t) ERROR, registered compressor factory is incorrect\n")));
+          return false;
+        }
+    }
+
+  return true;
+}
+
+bool
+test_compression (CORBA::ULong const nelements, Compression::CompressionManager_ptr const cm)
 {
   bool succeed {};
 
@@ -119,9 +143,9 @@ test_compression (CORBA::ULong nelements,
   else
     {
       succeed = true;
-      ACE_DEBUG ((LM_DEBUG, "Compression worked with zlib, original "
-                            "size %d, compressed size %d\n",
-                            mytest.length (), myout.length ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Compression worked with zlib, original "
+                                      "size %u, compressed size %u\n"),
+                  mytest.length (), myout.length ()));
     }
   return succeed;
 }
@@ -146,14 +170,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      Compression::CompressorFactory_ptr compressor_factory;
+      if (!test_compressor_factories (manager.in (), 0))
+      {
+        retval = 1;
+      }
 
-      ACE_NEW_RETURN (compressor_factory, TAO::Zlib_CompressorFactory (), 1);
-
-      Compression::CompressorFactory_var const compr_fact = compressor_factory;
+      Compression::CompressorFactory_var const compr_fact = new TAO::Zlib_CompressorFactory ();
       manager->register_factory (compr_fact.in ());
 
       if (!test_duplicate_compression_factory (manager.in (), compr_fact.in ()))
+      {
+        retval = 1;
+      }
+
+      if (!test_compressor_factories (manager.in (), 1))
       {
         retval = 1;
       }

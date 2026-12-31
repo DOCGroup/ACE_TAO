@@ -2,11 +2,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <typename T>
 ACE_INLINE
-TAO_Intrusive_Ref_Count_Handle<T>::TAO_Intrusive_Ref_Count_Handle () = default;
-
-
-template <typename T>
-ACE_INLINE
 TAO_Intrusive_Ref_Count_Handle<T>::TAO_Intrusive_Ref_Count_Handle (
   T*   p,
   bool take_ownership)

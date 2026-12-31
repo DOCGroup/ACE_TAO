@@ -4,7 +4,7 @@
  */
 
 #include "Load_Balancer_i.h"
-#include <string>
+#include <cstdlib>
 #include <memory>
 #include "ace/OS_NS_time.h"
 
@@ -69,7 +69,7 @@ Object_Group_Factory_i::make_group (bool random,
                           CORBA::NO_MEMORY ());
       }
 
-      // Temporarily put the servant into the auto_ptr.
+      // Temporarily keep ownership of the servant in a unique_ptr.
       std::unique_ptr<Object_Group_i> temp (group_servant);
 
       // Register with the poa, begin using ref. counting.
@@ -128,38 +128,35 @@ Object_Group_Factory_i::list_groups (bool random)
   Load_Balancer::Group_List *list {};
 
   // Figure out the length of the list.
-  CORBA::ULong len;
-  if (random)
-    len = random_groups_.current_size ();
-  else
-    len = rr_groups_.current_size ();
+  CORBA::ULong const len = random
+    ? random_groups_.current_size ()
+    : rr_groups_.current_size ();
 
   // Allocate the list of <len> length.
   ACE_NEW_THROW_EX (list,
                     Load_Balancer::Group_List (len),
                     CORBA::NO_MEMORY ());
+  std::unique_ptr<Load_Balancer::Group_List> list_guard (list);
   list->length (len);
 
   // Create an iterator for group structure to populate the list.
-  Object_Group_Factory_i::HASH_MAP::ITERATOR *group_iter;
   Object_Group_Factory_i::HASH_MAP::ITERATOR random_iter (random_groups_);
   Object_Group_Factory_i::HASH_MAP::ITERATOR rr_iter (rr_groups_);
-  if (random)
-    group_iter = &random_iter;
-  else
-    group_iter = &rr_iter;
+  Object_Group_Factory_i::HASH_MAP::ITERATOR &group_iter = random
+    ? random_iter
+    : rr_iter;
 
   // Iterate over groups and populate the list.
   Object_Group_Factory_i::HASH_MAP::ENTRY *hash_entry {};
-  for (CORBA::ULong i {}; i < len; i++)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
-      group_iter->next (hash_entry);
-      group_iter->advance ();
+      group_iter.next (hash_entry);
+      group_iter.advance ();
 
       (*list)[i] = hash_entry->ext_id_.c_str ();
     }
 
-  return list;
+  return list_guard.release ();
 }
 
 Load_Balancer::Group_List *
@@ -189,7 +186,7 @@ Object_Group_i::~Object_Group_i ()
 
   do
     {
-      delete (iter.next ());
+      std::unique_ptr<std::string> const member_id (iter.next ());
     } while (iter.advance ());
 }
 
@@ -219,10 +216,12 @@ Object_Group_i::bind (Load_Balancer::Member const & member)
   // Insert new member's id into <member_id_list_>.
   std::string *new_id {};
   ACE_NEW_THROW_EX (new_id, std::string (member.id), CORBA::NO_MEMORY ());
+  std::unique_ptr<std::string> new_id_guard (new_id);
   if (member_id_list_.insert_tail (new_id) == nullptr)
   {
     throw CORBA::NO_MEMORY ();
   }
+  new_id_guard.release ();
 
   // Theoretically, we should deal with memory failures more
   // thoroughly.  But, practically, the whole system is going to be
@@ -257,7 +256,7 @@ Object_Group_i::unbind (char const * id)
   {
     iter.advance ();
   }
-  delete (iter.next ());
+  std::unique_ptr<std::string> const removed_id (iter.next ());
   iter.remove ();
 
   ACE_DEBUG ((LM_DEBUG,
@@ -285,23 +284,24 @@ Object_Group_i::members ()
   Load_Balancer::Member_ID_List *list {};
 
   // Figure out the length of the list.
-  CORBA::ULong len = this->members_.current_size ();
+  CORBA::ULong const len = this->members_.current_size ();
 
   // Allocate the list of <len> length.
   ACE_NEW_THROW_EX (list, Load_Balancer::Member_ID_List (len), CORBA::NO_MEMORY ());
+  std::unique_ptr<Load_Balancer::Member_ID_List> list_guard (list);
   list->length (len);
 
   // Create an iterator for <member_id_list_> to populate the list.
   Object_Group_i::ITERATOR id_iter (member_id_list_);
 
   // Iterate over groups and populate the list.
-  for (CORBA::ULong i {}; i < len; i++)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       (*list)[i] = id_iter.next ()->c_str ();
       id_iter.advance ();
     }
 
-  return list;
+  return list_guard.release ();
 }
 
 void
@@ -311,10 +311,9 @@ Object_Group_i::destroy ()
   PortableServer::POA_var poa =
     this->_default_POA ();
 
-  PortableServer::ObjectId_var id =
-    poa->servant_to_id (this);
+  PortableServer::ObjectId_var object_id = poa->servant_to_id (this);
 
-  poa->deactivate_object (id.in ());
+  poa->deactivate_object (object_id.in ());
 
   ACE_DEBUG ((LM_DEBUG,
               "Load_Balancer: Destroyed object group"
@@ -326,7 +325,7 @@ Random_Object_Group::Random_Object_Group (char const *id,
   : Object_Group_i (id, my_factory)
 {
   // Seed the random number generator.
-  ACE_OS::srand (static_cast<u_int> (ACE_OS::time ()));
+  std::srand (static_cast<unsigned int> (ACE_OS::time ()));
 }
 
 void
@@ -368,8 +367,7 @@ Random_Object_Group::resolve ()
 
 RR_Object_Group::RR_Object_Group (char const *id,
                                   Object_Group_Factory_i *my_factory)
-  : Object_Group_i (id, my_factory),
-    next_ (0)
+  : Object_Group_i (id, my_factory)
 {
 }
 
@@ -437,7 +435,7 @@ RR_Object_Group::unbind (char const *id)
       iter.advance ();
       ++position;
     }
-  delete (iter.next ());
+  std::unique_ptr<std::string> const removed_id (iter.next ());
   iter.remove ();
 
   // Update <next_> if necessary to reflect the deletion.

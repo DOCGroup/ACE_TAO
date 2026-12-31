@@ -43,14 +43,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer (destroy_called),
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer (temp_initializer);
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 #endif /* TAO_HAS_INTERCEPTORS == 1 */
 
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Server ORB");
+      CORBA::ORB_var const orb (CORBA::ORB_init (argc, argv, "Server ORB"));
 
-      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object (orb->resolve_initial_references ("RootPOA"));
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -59,9 +59,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa (PortableServer::POA::_narrow (poa_object.in ()));
 
-      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager (root_poa->the_POAManager ());
 
       poa_manager->activate ();
 
@@ -72,13 +72,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       test_i servant (orb.in ());
 
-      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (servant));
+      PortableServer::ObjectId_var const id (root_poa->activate_object (std::addressof (servant)));
 
-      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object (root_poa->id_to_reference (id.in ()));
 
-      CORBA::Object_var const obj = CORBA::Object::_narrow (object.in ());
+      CORBA::Object_var const obj (CORBA::Object::_narrow (object.in ()));
 
-      CORBA::String_var const ior = orb->object_to_string (obj.in ());
+      CORBA::String_var const ior (orb->object_to_string (obj.in ()));
 
       ACE_DEBUG ((LM_DEBUG,
                   "test servant: <%C>\n",
@@ -86,8 +86,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Write IOR to a file.
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (ior_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -108,7 +107,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       orb->destroy ();
 
 #if TAO_HAS_INTERCEPTORS == 1
-      ACE_TEST_ASSERT (destroy_called == true);
+      ACE_TEST_ASSERT (destroy_called);
 #endif
 
       ACE_DEBUG ((LM_DEBUG, "Event loop finished.\n"));

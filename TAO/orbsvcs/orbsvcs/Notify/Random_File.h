@@ -77,7 +77,7 @@ private:
   bool sync () const;
 
 private:
-  size_t block_size_;
+  size_t block_size_ = 512;
   mutable TAO_SYNCH_MUTEX lock_;
 };
 } /* namespace TAO_Notify */

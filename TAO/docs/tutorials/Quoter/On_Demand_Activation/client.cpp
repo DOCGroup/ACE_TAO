@@ -43,7 +43,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
     // Send all the requests, careful with error handling
     int request_count {};
-    for (int i = 2; i != argc; ++i) {
+    for (int i {2}; i != argc; ++i) {
       try {
         // Get the stock object
         Quoter::Stock_var tmp =
@@ -64,8 +64,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       }
     }
 
-    while (response_count < request_count
-           && orb->work_pending ()) {
+    while (response_count < request_count) {
       orb->perform_work ();
     }
 

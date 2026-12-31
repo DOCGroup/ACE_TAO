@@ -7,7 +7,6 @@
 #define TAO_DYNAMIC_TP_POA_STRATEGY_H
 
 #include /**/ "ace/pre.h"
-#include <string>
 
 #include "tao/orbconf.h"
 
@@ -27,6 +26,7 @@
 #include "tao/CSD_Framework/CSD_Strategy_Base.h"
 #include "tao/Intrusive_Ref_Count_Handle_T.h"
 #include "ace/OS_NS_strings.h"
+#include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -60,13 +60,13 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   /// of a thread pool for POAs is initiated from a svc.conf file.
   /// A configuration name is passed in such that the object can
   /// lookup a configuration in a pre-populated repository.
-  TAO_DTP_POA_Strategy(std::string tp_config_name, bool     serialize_servants = true);
+  explicit TAO_DTP_POA_Strategy(std::string tp_config_name, bool     serialize_servants = true);
 
   /// This constructor supports situations where explicit instantiation
   /// of a thread pool for POAs is initiated from an application, such as
   /// the use of the apply_to() method.
-  TAO_DTP_POA_Strategy(TAO_DTP_Definition * tp_config, bool     serialize_servants = true);
-  ~TAO_DTP_POA_Strategy () override;
+  explicit TAO_DTP_POA_Strategy(TAO_DTP_Definition * tp_config, bool     serialize_servants = true);
+  ~TAO_DTP_POA_Strategy () override = default;
 
   /// Turn on/off serialization of servants.
   void set_servant_serialization(bool serialize_servants);

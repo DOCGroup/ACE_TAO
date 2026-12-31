@@ -40,7 +40,7 @@ class TAO_Notify_MC_Ext_Export TAO_MonitorConsumerAdmin
 {
 public:
   /// Construct a monitor supplier admin.
-  TAO_MonitorConsumerAdmin ();
+  TAO_MonitorConsumerAdmin () = default;
   /// Remove the statistics for this event channel.
   ~TAO_MonitorConsumerAdmin () override;
   TAO_MonitorConsumerAdmin (TAO_MonitorConsumerAdmin const&) = delete;

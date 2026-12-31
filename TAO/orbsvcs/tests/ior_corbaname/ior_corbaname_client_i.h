@@ -13,6 +13,7 @@
 
 #include "corbanameC.h"
 #include "orbsvcs/CosNamingC.h"
+#include "ace/SString.h"
 
 /**
  * @class IOR_corbaname_Client_i
@@ -23,7 +24,6 @@ class IOR_corbaname_Client_i
 {
 public:
   IOR_corbaname_Client_i () = default;
-  ~IOR_corbaname_Client_i ();
   IOR_corbaname_Client_i (IOR_corbaname_Client_i const &) = delete;
   IOR_corbaname_Client_i (IOR_corbaname_Client_i &&) = delete;
   IOR_corbaname_Client_i &operator= (IOR_corbaname_Client_i const &) = delete;
@@ -35,18 +35,9 @@ public:
   /// Initialize the client communication endpoint with the server.
   int init (int argc, ACE_TCHAR **argv);
 
- private:
-  /// # of arguments on the command line.
-  int argc_;
-
-  /// arguments from command line.
-  ACE_TCHAR **argv_;
-
-  /// ORB
+private:
   CORBA::ORB_var orb_ {};
-
-  /// Naming context
-  CosNaming::NamingContextExt_var naming_context_;
+  ACE_TString name_service_address_ {};
 };
 
 #endif /* IOR_CORBANAME_CLIENT_I_H */

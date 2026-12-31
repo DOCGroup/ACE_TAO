@@ -4,8 +4,8 @@
  */
 
 #include "orbsvcs/Naming/Hash_Naming_Context.h"
-#include <cstring>
 #include "orbsvcs/Naming/nsconf.h"
+#include <cstring>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -541,7 +541,7 @@ TAO_Hash_Naming_Context::bind_new_context (CosNaming::Name const &n)
   }
 
   // Get the length of the name.
-  CORBA::ULong const name_len = n.length ();
+  CORBA::ULong name_len = n.length ();
 
   // Check for invalid name.
   if (name_len == 0)

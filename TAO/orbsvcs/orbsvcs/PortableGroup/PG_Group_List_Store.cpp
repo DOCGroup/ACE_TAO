@@ -57,13 +57,28 @@ TAO::PG_Group_List_Store_File_Guard::PG_Group_List_Store_File_Guard (
     }
   catch (TAO::Storable_Exception const &)
     {
+      list_store_.lock_.release ();
       throw CORBA::INTERNAL ();
+    }
+  catch (...)
+    {
+      list_store_.lock_.release ();
+      throw;
     }
 }
 
 TAO::PG_Group_List_Store_File_Guard::~PG_Group_List_Store_File_Guard () noexcept(false)
 {
-  this->release ();
+  try
+    {
+      this->release ();
+    }
+  catch (...)
+    {
+      list_store_.lock_.release ();
+      throw;
+    }
+
   if (list_store_.lock_.release() == -1)
     {
       throw CORBA::INTERNAL ();
@@ -125,11 +140,7 @@ using SFG = TAO::Storable_File_Guard;
 
 TAO::PG_Group_List_Store::PG_Group_List_Store (
   Storable_Factory & storable_factory)
-  : next_group_id_ (0)
-  , storable_factory_ (storable_factory)
-  , loaded_from_stream_ (false)
-  , last_changed_ (0)
-  , stale_ (false)
+  : storable_factory_ (storable_factory)
 {
   // Create a temporary stream simply to check if a readable
   // version already exists.
@@ -246,8 +257,7 @@ TAO::PG_Group_List_Store::create_stream (char const *mode)
 {
   std::string const file_name ("ObjectGroup_global");
 
-  return this->storable_factory_.create_stream (
-    file_name.c_str (), mode);
+  return this->storable_factory_.create_stream (file_name, mode);
 }
 
 bool

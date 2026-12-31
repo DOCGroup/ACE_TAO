@@ -15,11 +15,11 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_FIFO_Recv_Msg server (ACE_DEFAULT_RENDEZVOUS);
   char buf[BUFSIZ] {};
   ACE_Str_Buf msg (buf, 0, sizeof buf);
-  int flags = MSG_ANY;
+  int flags {MSG_ANY};
   int band {};
   int n {};
 
-  while ((n = server.recv (&band, &msg, (ACE_Str_Buf *) 0, &flags)) >= 0)
+  while ((n = server.recv (&band, &msg, nullptr, &flags)) >= 0)
     {
       if (msg.len == 0)
         {
@@ -35,7 +35,10 @@ ACE_TMAIN (int, ACE_TCHAR *[])
     }
 
   if (n == -1)
-    ACE_OS::perror ("recv"), ACE_OS::exit (1);
+    {
+      ACE_OS::perror ("recv");
+      ACE_OS::exit (1);
+    }
 
   return 0;
 }

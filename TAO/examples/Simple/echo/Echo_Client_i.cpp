@@ -38,7 +38,7 @@ Echo_Client_i::run (char const *name,
                       s.in ()));
         }
 
-      if (client_.do_shutdown () == 1)
+      if (client_.do_shutdown ())
       {
         client_->shutdown ();
       }

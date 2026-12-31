@@ -6,7 +6,6 @@
 #include "../check_supported_priorities.cpp"
 #include <memory>
 
-// Default IOR files.
 struct Client_Options
 {
   ACE_TCHAR const *client_propagated_ior {ACE_TEXT("file://test1.ior")};
@@ -97,14 +96,15 @@ invocation_exception_test (Test_ptr obj,
 class Task : public ACE_Task_Base
 {
 public:
+  Task (Task const &) = delete;
   Task &operator= (Task const &) = delete;
+  Task (Task &&) = delete;
   Task &operator= (Task &&) = delete;
   Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
 
   int svc () override;
 
   CORBA::ORB_var orb_;
-private:
   Client_Options const options_;
 };
 
@@ -229,15 +229,14 @@ Task::svc ()
            ++i)
         {
           // Select a priority in the middle of the band.
-          CORBA::Short client_priority =
-            (bands[i].low + bands[i].high) / 2;
+          CORBA::Short const band_priority = (bands[i].low + bands[i].high) / 2;
 
           // Reset the current thread's priority.
-          current->the_priority (client_priority);
+          current->the_priority (band_priority);
 
           // Invoke test method on server.
-          client_propagated_obj->test_method (1, // CLIENT_PROPAGATED
-                                              client_priority);
+          client_propagated_obj->test_method (true, // CLIENT_PROPAGATED
+                                              band_priority);
         }
 
       // Test: Attempt invocation with the same thread priority, but
@@ -268,13 +267,13 @@ Task::svc ()
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       // Initialize ORB.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
+      Client_Options options;
       int result = parse_args (argc, argv, options);
       if (result != 0)
       {

@@ -10,7 +10,7 @@
 class HA_CommandHandler : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  HA_CommandHandler (char const *name) : name_ (name)
+  explicit HA_CommandHandler (char const *name) : name_ (name)
   { }
   HA_CommandHandler (HA_CommandHandler const &) = delete;
   HA_CommandHandler (HA_CommandHandler &&) = delete;
@@ -78,16 +78,18 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Message_Block const mb;
   for (int i = 0; i < 100; ++i)
     {
-      ACE_Message_Block *mb_hp, *mb_lp;
-      mb_hp = mb.clone ();
-      mb_lp = mb.clone ();
+      // putq takes ownership of each clone; the handlers release them after dequeue.
+      ACE_Message_Block *const mb_hp = mb.clone ();
+      ACE_Message_Block *const mb_lp = mb.clone ();
       hp_handler.putq (mb_hp);
       lp_handler.putq (mb_lp);
     }
 
-  ACE_Message_Block const stop (0, ACE_Message_Block::MB_BREAK);
-  hp_handler.putq (stop.clone ());
-  lp_handler.putq (stop.clone ());
+  ACE_Message_Block const stop {0, ACE_Message_Block::MB_BREAK};
+  ACE_Message_Block *const hp_stop = stop.clone ();
+  ACE_Message_Block *const lp_stop = stop.clone ();
+  hp_handler.putq (hp_stop);
+  lp_handler.putq (lp_stop);
   hp_handler.wait ();
   lp_handler.wait ();
 

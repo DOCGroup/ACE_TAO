@@ -5,8 +5,8 @@
 #include "orbsvcs/FT_NamingManagerC.h"
 #include "orbsvcs/Naming/FaultTolerant/nsgroup_svc.h"
 #include "ace/Task.h"
-#include <memory>
 
+#include <memory>
 
 ACE_TCHAR const *group_names[] =
   {ACE_TEXT("C++ Group"), ACE_TEXT("FORTRAN Group"), ACE_TEXT("Groovy Group"), ACE_TEXT("Basic Group"),

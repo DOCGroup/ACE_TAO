@@ -71,15 +71,6 @@ private:
 using OPTIONS = ACE_Singleton<Options, ACE_Mutex>;
 
 Options::Options ()
-  : opt_setargs (0),
-    opt_args (0),
-    opt_install (0),
-    opt_remove (0),
-    opt_start (0),
-    opt_kill (0),
-    opt_type (0),
-    opt_debug (0),
-    opt_startup (0)
 {
   ACE_OS::strcpy (progname,
                   ACE_TEXT("service"));

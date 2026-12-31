@@ -6,6 +6,9 @@
 #ifndef _COMMAND_PROCESSOR_H
 #define _COMMAND_PROCESSOR_H
 
+#include <memory>
+#include <utility>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -43,7 +46,8 @@ public:
 class URL_Command : public Command
 {
 public:
-  URL_Command (URL *);
+  explicit URL_Command (std::unique_ptr<URL>);
+  ~URL_Command () override;
   URL_Command (URL_Command const &) = delete;
   URL_Command &operator= (URL_Command const &) = delete;
   URL_Command (URL_Command &&) = delete;
@@ -55,8 +59,8 @@ public:
   /// Commit suicide.
   int destroy () override;
 private:
-  /// Pointer to the URL.
-  URL *url_;
+  /// URL whose command is being executed.
+  std::unique_ptr<URL> url_;
 };
 
 /**
@@ -71,7 +75,8 @@ class Command_Processor
 public:
   Command_Processor ();
 
-  /// Insert a new <Command> into the <Command_Processor>'s queue.
+  /// Insert a new @c Command into the queue. On success, ownership transfers
+  /// to this Command_Processor; on failure, the caller retains ownership.
   int insert (Command *);
 
   /// Execute all the @c Commands in the queue.

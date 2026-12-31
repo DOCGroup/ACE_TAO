@@ -18,6 +18,7 @@
 #include "ace/INet/AuthenticationBase.h"
 #include "ace/INet/ClientRequestHandler.h"
 #include <iosfwd>
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -51,13 +52,12 @@ namespace ACE
             private:
               friend class URL_Base;
 
-              URLStream (ClientRequestHandler& rh);
-              URLStream (ClientRequestHandler* rh);
+              explicit URLStream (ClientRequestHandler& rh);
+              explicit URLStream (ClientRequestHandler* rh);
 
-              typedef ACE_Refcounted_Auto_Ptr<ClientRequestHandler,
-                                              ACE_Null_Mutex> TRequestHandlerRef;
-
-              TRequestHandlerRef request_handler_ref_;
+              /// Owns handlers created by open().
+              std::shared_ptr<ClientRequestHandler> request_handler_ref_;
+              /// May observe a caller-owned handler.
               ClientRequestHandler* request_handler_;
           };
 
@@ -155,7 +155,7 @@ namespace ACE
           : public URL_Base
           {
             public:
-              URL_INetBase(u_short port);
+              explicit URL_INetBase(u_short port);
               virtual ~URL_INetBase ();
 
               void set_host (ACE_CString const& host);
@@ -200,7 +200,7 @@ namespace ACE
           : public URL_INetBase
           {
             public:
-              URL_INetAuthBase(u_short port);
+              explicit URL_INetAuthBase(u_short port);
               virtual ~URL_INetAuthBase ();
 
               ACE_CString const& get_user_info () const;

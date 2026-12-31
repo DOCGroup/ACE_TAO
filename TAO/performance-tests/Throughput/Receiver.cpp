@@ -1,15 +1,6 @@
 #include "Receiver.h"
 #include "ace/High_Res_Timer.h"
 
-Receiver::Receiver ()
-  : start_time_ (0)
-  , message_count_ (0)
-  , byte_count_ (0)
-  , last_message_time_ (0)
-  , last_message_id_ (0)
-{
-}
-
 void
 Receiver::receive_data (Test::Message const &the_message)
 {

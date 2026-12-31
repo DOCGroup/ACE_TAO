@@ -1,14 +1,12 @@
 #include "RT_Test_Filter.h"
-#include <cstring>
 
 #include "tao/debug.h"
 #include "tao/ORB_Core.h"
 #include "tao/RTCORBA/Thread_Pool.h"
 #include "tao/PortableServer/Root_POA.h"
 
-TAO_Notify_Tests_RT_Test_Filter::TAO_Notify_Tests_RT_Test_Filter () = default;
-
-TAO_Notify_Tests_RT_Test_Filter::~TAO_Notify_Tests_RT_Test_Filter () = default;
+#include <cstdlib>
+#include <cstring>
 
 char*
 TAO_Notify_Tests_RT_Test_Filter::constraint_grammar ()
@@ -19,11 +17,11 @@ TAO_Notify_Tests_RT_Test_Filter::constraint_grammar ()
 CosNotifyFilter::ConstraintInfoSeq*
 TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExpSeq const& constraint_list)
 {
-  char const* PoolId_prefix = "PoolId = ";
-  size_t poolId_index = std::strlen (PoolId_prefix);
+  char const* const pool_id_prefix = "PoolId = ";
+  size_t const pool_id_index = std::strlen (pool_id_prefix);
 
-  char const* LaneId_prefix = "LaneId = ";
-  size_t laneId_index = std::strlen (LaneId_prefix);
+  char const* const lane_id_prefix = "LaneId = ";
+  size_t const lane_id_index = std::strlen (lane_id_prefix);
 
   for (CORBA::ULong i {}; i < constraint_list.length (); ++i)
     {
@@ -32,12 +30,12 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExp
         ACE_DEBUG ((LM_DEBUG, "(%t) received  = %C\n", constraint_list[i].constraint_expr.in ()));
       }
 
-      // Check Poolid
-      if (ACE_OS::strncmp (constraint_list[i].constraint_expr.in (), PoolId_prefix, poolId_index) == 0)
+      // Check pool id.
+      if (std::strncmp (constraint_list[i].constraint_expr.in (), pool_id_prefix, pool_id_index) == 0)
         {
-          if (std::strlen (constraint_list[i].constraint_expr) > poolId_index)
+          if (std::strlen (constraint_list[i].constraint_expr) > pool_id_index)
             {
-              this->expected_pool_id_ = ACE_OS::atoi (&constraint_list[i].constraint_expr[poolId_index]);
+              this->expected_pool_id_ = std::atoi (&constraint_list[i].constraint_expr[pool_id_index]);
 
               if (TAO_debug_level > 0)
               {
@@ -45,12 +43,12 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExp
               }
             }
         }
-      // Check Poolid
-      else if (ACE_OS::strncmp (constraint_list[i].constraint_expr.in (), LaneId_prefix, laneId_index) == 0)
+      // Check lane id.
+      else if (std::strncmp (constraint_list[i].constraint_expr.in (), lane_id_prefix, lane_id_index) == 0)
         {
-          if (std::strlen (constraint_list[i].constraint_expr) > laneId_index)
+          if (std::strlen (constraint_list[i].constraint_expr) > lane_id_index)
             {
-              this->expected_lane_id_ = ACE_OS::atoi (&constraint_list[i].constraint_expr[laneId_index]);
+              this->expected_lane_id_ = std::atoi (&constraint_list[i].constraint_expr[lane_id_index]);
 
               if (TAO_debug_level > 0)
               {
@@ -100,16 +98,15 @@ TAO_Notify_Tests_RT_Test_Filter::destroy ()
   ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->lock_,
                       CORBA::INTERNAL ());
 
-  PortableServer::POA_var my_POA = _default_POA ();
+  PortableServer::POA_var const my_poa = _default_POA ();
 
-  PortableServer::ObjectId_var refTemp = my_POA->servant_to_id (this);
+  PortableServer::ObjectId_var const object_id = my_poa->servant_to_id (this);
 
-  my_POA->deactivate_object (refTemp.in ());
+  my_poa->deactivate_object (object_id.in ());
 }
 
 CORBA::Boolean
-TAO_Notify_Tests_RT_Test_Filter::match (CORBA::Any const & /*filterable_data */
-                          )
+TAO_Notify_Tests_RT_Test_Filter::match (CORBA::Any const& /*filterable_data*/)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -214,23 +211,21 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
 
 CORBA::Boolean
 TAO_Notify_Tests_RT_Test_Filter::match_typed (
-                            CosNotification::PropertySeq const & /* filterable_data */)
+  CosNotification::PropertySeq const& /*filterable_data*/)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
 CosNotifyFilter::CallbackID
 TAO_Notify_Tests_RT_Test_Filter::attach_callback (
-                                CosNotifyComm::NotifySubscribe_ptr /* callback */
-                                )
+  CosNotifyComm::NotifySubscribe_ptr /*callback*/)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
 void
 TAO_Notify_Tests_RT_Test_Filter::detach_callback (
-                                CosNotifyFilter::CallbackID /* callback */
-                                )
+  CosNotifyFilter::CallbackID /*callback*/)
 {
   throw CORBA::NO_IMPLEMENT ();
 }

@@ -3,12 +3,13 @@
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Get_Opt.h"
 #include "ace/INET_Addr.h"
+#include "ace/svc_export.h"
 #include "ace/TLI_Acceptor.h"
 #include "Handle_Thr_Stream.h"
+#include <cstring>
 #include <memory>
 
 #if defined (ACE_HAS_THREADS)
@@ -24,12 +25,6 @@
 
 template <class SVH, PR_AC_1>
 Handle_Thr_Acceptor<SVH, PR_AC_2>::~Handle_Thr_Acceptor () = default;
-
-template <class SVH, PR_AC_1>
-Handle_Thr_Acceptor<SVH, PR_AC_2>::Handle_Thr_Acceptor ()
-  : thr_flags_ (THR_DETACHED | THR_NEW_LWP)
-{
-}
 
 template <class SVH, PR_AC_1> int
 Handle_Thr_Acceptor<SVH, PR_AC_2>::info (ACE_TCHAR **strp,
@@ -52,7 +47,7 @@ Handle_Thr_Acceptor<SVH, PR_AC_2>::info (ACE_TCHAR **strp,
     }
   else
     {
-      ACE_OS::strncpy (*strp, buf, length);
+      ACE_OS::strsncpy (*strp, buf, length);
     }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (buf));
@@ -62,7 +57,7 @@ template <class SVH, PR_AC_1> int
 Handle_Thr_Acceptor<SVH, PR_AC_2>::init (int argc, ACE_TCHAR *argv[])
 {
   ACE_INET_Addr local_addr (ACE_DEFAULT_THR_PORT);
-  int n_threads = ACE_DEFAULT_THREADS;
+  int n_threads { ACE_DEFAULT_THREADS };
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("p:t:"), 0);
 
@@ -211,7 +206,10 @@ using CLI_STREAM = CLI_Stream<THR_STREAM>;
 using HANDLE_THR_ACCEPTOR = Handle_Thr_Acceptor<CLI_STREAM, THR_ACCEPTOR>;
 
 // Service object.
-HANDLE_THR_ACCEPTOR remote_thr_stream;
+extern "C"
+{
+  ACE_Svc_Export HANDLE_THR_ACCEPTOR remote_thr_stream;
+}
 ACE_Service_Object_Type rts (&remote_thr_stream, ACE_TEXT("Remote_Thr_Stream"));
 
 #endif /* ACE_HAS_THREADS */

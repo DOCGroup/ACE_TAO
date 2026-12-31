@@ -2,10 +2,12 @@
 #include "tao/ORB_Core.h"
 #include "tao/Refcounted_ObjectKey.h"
 
-#include <memory>
 #if !defined (__ACE_INLINE__)
 # include "tao/ObjectKey_Table.inl"
 #endif /* ! __ACE_INLINE__ */
+
+#include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -21,17 +23,19 @@ TAO::Less_Than_ObjectKey::operator () (TAO::ObjectKey const &lhs,
     }
   else if (llen > rlen)
     {
-      return 0;
+      return false;
+    }
+  else if (rlen == 0)
+    {
+      return false;
     }
 
   CORBA::Octet const * const rhs_buff = rhs.get_buffer ();
   CORBA::Octet const * const lhs_buff = lhs.get_buffer ();
-  bool const result = (ACE_OS::memcmp (lhs_buff, rhs_buff, rlen) < 0);
+  bool const result = (std::memcmp (lhs_buff, rhs_buff, rlen) < 0);
 
   return result;
 }
-
-TAO::ObjectKey_Table::ObjectKey_Table () = default;
 
 TAO::ObjectKey_Table::~ObjectKey_Table ()
 {
@@ -43,20 +47,18 @@ TAO::ObjectKey_Table::destroy ()
 {
   if (this->table_.current_size ())
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                        ace_mon,
-                        this->lock_,
-                        0);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, 0);
 
       TABLE::ITERATOR const end_iter = this->table_.end ();
-      TABLE::ITERATOR start;
+      TABLE::ITERATOR start = this->table_.begin ();
 
-      while ((start = this->table_.begin ()) != end_iter)
+      while (start != end_iter)
         {
           TABLE::ENTRY &ent = (*start);
 
           ent.item ()->decr_refcount ();
           this->table_.unbind (std::addressof (ent));
+          start = this->table_.begin ();
         }
     }
 

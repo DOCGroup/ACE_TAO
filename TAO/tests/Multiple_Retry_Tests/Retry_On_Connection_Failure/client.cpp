@@ -3,11 +3,11 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
   bool oneway_call {};
 };
 
-bool
+static bool
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o:"));
@@ -41,17 +41,17 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      Client_Options options;
 
       if (!parse_args (argc, argv, options))
       {
         return 1;
       }
 
-      CORBA::Object_var const tmp = orb->string_to_object(options.ior);
+      CORBA::Object_var const tmp = orb->string_to_object (options.ior.c_str ());
 
       Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
@@ -59,7 +59,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::Hello reference <%s>\n",
-                             options.ior),
+                             options.ior.c_str ()),
                             1);
         }
 

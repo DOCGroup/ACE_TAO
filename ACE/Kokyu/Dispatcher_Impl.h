@@ -32,8 +32,7 @@ namespace Kokyu
   class Kokyu_Export Dispatcher_Impl
   {
   public:
-    Dispatcher_Impl &operator= (Dispatcher_Impl const &) = delete;
-    Dispatcher_Impl &operator= (Dispatcher_Impl &&) = delete;
+    Dispatcher_Impl () = default;
     /// Configure the dispatcher.
     int init (Dispatcher_Attributes const &);
 
@@ -46,6 +45,10 @@ namespace Kokyu
     int shutdown ();
 
     virtual ~Dispatcher_Impl();
+    Dispatcher_Impl (Dispatcher_Impl const &) = delete;
+    Dispatcher_Impl (Dispatcher_Impl &&) = delete;
+    Dispatcher_Impl &operator= (Dispatcher_Impl const &) = delete;
+    Dispatcher_Impl &operator= (Dispatcher_Impl &&) = delete;
 
   private:
     /// Following an idiom to avoid public virtual functions.

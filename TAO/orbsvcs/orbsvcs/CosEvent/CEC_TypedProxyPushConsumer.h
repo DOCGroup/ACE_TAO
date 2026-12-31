@@ -18,6 +18,8 @@
 #include "orbsvcs/ESF/ESF_Worker.h"
 #include "orbsvcs/CosEvent/event_serv_export.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_CEC_TypedEvent;
@@ -109,7 +111,7 @@ private:
   ACE_Lock* lock_ {};
 
   /// The reference count.
-  CORBA::ULong refcount_;
+  CORBA::ULong refcount_ { 1 };
 
   /// The typed supplier -- use apply_policy() instead of assigning directly to
   /// typed_supplier_.  This will keep typed_supplier_ and
@@ -120,14 +122,13 @@ private:
   CosEventComm::PushSupplier_var nopolicy_typed_supplier_;
 
   /// The DSI impl
-  TAO_CEC_DynamicImplementationServer* dsi_impl_;
+  std::unique_ptr<TAO_CEC_DynamicImplementationServer> dsi_impl_;
 
   /// The DSI Portable Server OID
   PortableServer::ObjectId_var oid_;
 
-  /// If the flag is not zero then we are connected, notice that the
-  /// supplier can be nil.
-  int connected_;
+  /// Whether the proxy is connected. The supplier can be nil.
+  bool connected_ {};
 
   /// Store the default POA.
   PortableServer::POA_var default_POA_;
@@ -175,9 +176,8 @@ private:
   /// The proxy whose lifetime is controlled by the reference count
   TAO_CEC_TypedProxyPushConsumer *proxy_;
 
-  /// This flag is set to 1 if the reference count was successfully
-  /// acquired.
-  int locked_;
+  /// Whether the reference count was successfully acquired.
+  bool locked_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

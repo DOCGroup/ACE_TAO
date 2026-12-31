@@ -11,7 +11,7 @@ public:
   CallerId () : id_ (ACE_TEXT ("UNKNOWN"))
   { }
 
-  CallerId (ACE_TString id) : id_(id)
+  explicit CallerId (ACE_TString id) : id_ (id)
   { }
 
   ACE_TCHAR const *string () const

@@ -12,19 +12,11 @@ CORBA::ULong const MAX_ARRAYSEQ_LEN = 1;
 //               Test_Bounded_Array_Sequence
 
 Test_Bounded_Array_Sequence::Test_Bounded_Array_Sequence ()
-  : opname_ (CORBA::string_dup ("test_bounded_array_sequence")),
+  : opname_ ("test_bounded_array_sequence"),
     inout_ (new Param_Test::Bounded_ArraySeq),
     out_ (new Param_Test::Bounded_ArraySeq),
     ret_ (new Param_Test::Bounded_ArraySeq)
 {
-}
-
-Test_Bounded_Array_Sequence::~Test_Bounded_Array_Sequence ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
-  // the other data members will be freed as they are "_var"s and objects
-  // (rather than pointers to objects)
 }
 
 char const *
@@ -71,9 +63,9 @@ Test_Bounded_Array_Sequence::init_parameters (Param_Test_ptr)
   // now set each individual element
   Param_Test::Fixed_Array tmp;
 
-  for (CORBA::ULong j = 0; j < Param_Test::DIM1; j++)
+  for (CORBA::Long& value : tmp)
     {
-      tmp[j] = gen->gen_long ();
+      value = gen->gen_long ();
     }
 
   Param_Test::Fixed_Array_copy (this->inout_[0], tmp);
@@ -82,9 +74,9 @@ Test_Bounded_Array_Sequence::init_parameters (Param_Test_ptr)
     {
       // Generate some arbitrary array to be filled into the ith
       // location in the sequence.
-      for (CORBA::ULong j = 0; j < Param_Test::DIM1; j++)
+      for (CORBA::Long& value : tmp)
         {
-          tmp[j] = gen->gen_long ();
+          value = gen->gen_long ();
         }
 
       Param_Test::Fixed_Array_copy (this->in_[i], tmp);

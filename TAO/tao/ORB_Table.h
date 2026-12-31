@@ -144,12 +144,12 @@ namespace TAO
   {
   public:
     ORB_Core_Ref_Counter () = default;
+    explicit ORB_Core_Ref_Counter (::TAO_ORB_Core *core);
 
-    ORB_Core_Ref_Counter (::TAO_ORB_Core *core);
     ~ORB_Core_Ref_Counter ();
     ORB_Core_Ref_Counter (ORB_Core_Ref_Counter const & rhs);
 
-    void operator= (ORB_Core_Ref_Counter const & rhs);
+    ORB_Core_Ref_Counter &operator= (ORB_Core_Ref_Counter const &rhs);
 
     /// ORB_Core pointer accessor.
     ::TAO_ORB_Core * core () const { return this->core_; }

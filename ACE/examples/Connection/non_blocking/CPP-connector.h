@@ -19,7 +19,8 @@ template <typename PEER_STREAM>
 class Peer_Handler : public ACE_Svc_Handler<PEER_STREAM, ACE_SYNCH>
 {
 public:
-  Peer_Handler (ACE_Reactor *r = nullptr);
+  explicit Peer_Handler (ACE_Reactor *r = nullptr);
+  ~Peer_Handler () override = default;
   Peer_Handler (Peer_Handler const &) = delete;
   Peer_Handler (Peer_Handler &&) = delete;
   Peer_Handler &operator= (Peer_Handler const &) = delete;
@@ -54,26 +55,24 @@ protected:
 
   /// Tracks the current state handler.
   int (Peer_Handler<PEER_STREAM>::*action_) ();
-  // Keeps track of which state we are in.
 };
 
 /// Illustrates the ACE_Connector interface.
 template <typename SVC_HANDLER, typename PEER_CONNECTOR>
 class IPC_Client : public ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>
 {
-  // = TITLE
-  //   This class illustrates how the <ACE_Connector> works.
 public:
   IPC_Client ();
-  ~IPC_Client () override;
   IPC_Client (IPC_Client const &) = delete;
   IPC_Client (IPC_Client &&) = delete;
   IPC_Client &operator= (IPC_Client const &) = delete;
   IPC_Client &operator= (IPC_Client &&) = delete;
 
-  // = Dynamic linking hooks.
+  ~IPC_Client () override = default;
+  /// @name Dynamic linking hooks
+  /// @{
+  /// Initializes the IPC client.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Initialize the IPC client.
 
   /// Destroys the IPC client.
   int fini () override;
@@ -89,8 +88,6 @@ private:
 
   /// Tracks shutdown after receipt of SIGINT.
   ACE_Sig_Adapter done_handler_;
-  // Keeps track of when we shut down due to receipt of the SIGINT
-  // signal.
 };
 
 #include "CPP-connector.cpp"

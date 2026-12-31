@@ -15,7 +15,11 @@ using SVC_HANDLER = ACE_Svc_Handler<ACE_UPIPE_STREAM, ACE_NULL_SYNCH>;
 class Server_Service : public SVC_HANDLER
 {
 public:
-  Server_Service (ACE_Thread_Manager * = 0) {}
+  explicit Server_Service (ACE_Thread_Manager *thr_mgr = nullptr)
+    : SVC_HANDLER (thr_mgr)
+  {
+  }
+  ~Server_Service () override = default;
   Server_Service (Server_Service const &) = delete;
   Server_Service (Server_Service &&) = delete;
   Server_Service &operator= (Server_Service const &) = delete;
@@ -32,10 +36,16 @@ public:
       ACE_TRACE ("Server_Service::svc");
 
       char buf[BUFSIZ] {};
-      ssize_t n;
+      while (true)
+        {
+          ssize_t const n = this->peer ().recv (buf, sizeof buf);
+          if (n <= 0)
+            {
+              break;
+            }
 
-      while ((n = this->peer ().recv (buf, sizeof buf)) > 0)
-        ACE_OS::write (ACE_STDOUT, buf, n);
+          ACE_OS::write (ACE_STDOUT, buf, n);
+        }
 
       return 0;
     }
@@ -48,7 +58,7 @@ public:
 class Client_Service : public SVC_HANDLER
 {
 public:
-  Client_Service (ACE_Thread_Manager *thr_mgr = nullptr)
+  explicit Client_Service (ACE_Thread_Manager *thr_mgr = nullptr)
     : SVC_HANDLER (thr_mgr)
     {
       ACE_TRACE ("Client_Service::Client_Service");
@@ -57,6 +67,7 @@ public:
   Client_Service (Client_Service &&) = delete;
   Client_Service &operator= (Client_Service const &) = delete;
   Client_Service &operator= (Client_Service &&) = delete;
+  ~Client_Service () override = default;
 
   int open (void *) override
     {
@@ -68,10 +79,16 @@ public:
     {
       ACE_TRACE ("Client_Service::svc");
       char buf[BUFSIZ] {};
-      ssize_t n;
+      while (true)
+        {
+          ssize_t const n = ACE_OS::read (ACE_STDIN, buf, sizeof buf);
+          if (n <= 0)
+            {
+              break;
+            }
 
-      while ((n = ACE_OS::read (ACE_STDIN, buf, sizeof buf)) > 0)
-        this->peer ().send (buf, n);
+          this->peer ().send (buf, n);
+        }
 
       this->peer ().close ();
       return 0;

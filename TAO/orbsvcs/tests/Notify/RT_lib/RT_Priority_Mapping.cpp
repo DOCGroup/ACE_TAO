@@ -2,8 +2,6 @@
 
 #include "../lib/LookupManager.h"
 
-TAO_Notify_Tests_RT_Priority_Mapping::~TAO_Notify_Tests_RT_Priority_Mapping () = default;
-
 void
 TAO_Notify_Tests_RT_Priority_Mapping::init (CORBA::ORB_ptr orb)
 {
@@ -15,15 +13,13 @@ TAO_Notify_Tests_RT_Priority_Mapping::init (CORBA::ORB_ptr orb)
 }
 
 CORBA::Boolean
-TAO_Notify_Tests_RT_Priority_Mapping::to_native (RTCORBA::Priority corba_priority,
-                                    RTCORBA::NativePriority &native_priority)
+TAO_Notify_Tests_RT_Priority_Mapping::to_native (CORBA::Short corba_priority, CORBA::Short& native_priority)
 {
   return this->priority_mapping_->to_native (corba_priority, native_priority);
 }
 
 CORBA::Boolean
-TAO_Notify_Tests_RT_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
-                                RTCORBA::Priority &corba_priority)
+TAO_Notify_Tests_RT_Priority_Mapping::to_CORBA (CORBA::Short native_priority, CORBA::Short& corba_priority)
 {
   return this->priority_mapping_->to_CORBA (native_priority, corba_priority);
 }

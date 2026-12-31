@@ -53,8 +53,6 @@ template <class ACE_LOCK, class ALLOCATOR>
 class ACE_Timeprobe_Ex
 {
 public:
-  ACE_Timeprobe_Ex &operator= (ACE_Timeprobe_Ex const &) = delete;
-  ACE_Timeprobe_Ex &operator= (ACE_Timeprobe_Ex &&) = delete;
   /// Self
   using SELF = ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>;
 
@@ -73,6 +71,10 @@ public:
   ACE_Timeprobe_Ex (ALLOCATOR *allocator,
                  u_long size = ACE_DEFAULT_TIMEPROBE_TABLE_SIZE);
   ~ACE_Timeprobe_Ex ();
+  ACE_Timeprobe_Ex (ACE_Timeprobe_Ex const &) = delete;
+  ACE_Timeprobe_Ex &operator= (ACE_Timeprobe_Ex const &) = delete;
+  ACE_Timeprobe_Ex (ACE_Timeprobe_Ex &&) = delete;
+  ACE_Timeprobe_Ex &operator= (ACE_Timeprobe_Ex &&) = delete;
 
   /// Record a time. @a event is used to describe this time probe.
   void timeprobe (u_long event);
@@ -94,9 +96,6 @@ public:
   void reset ();
 
   void increase_size (u_long size);
-
-  /// Not implemented (stupid MSVC won't let it be protected).
-  ACE_Timeprobe_Ex (ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR> const &);
 
   /// @name Internal accessors
   /// @{

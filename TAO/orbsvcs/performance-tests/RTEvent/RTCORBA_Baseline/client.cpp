@@ -107,7 +107,6 @@ public:
                      int period_in_usecs,
                      int workload)
     : Roundtrip_Task (roundtrip, the_barrier)
-    , stopped_ (0)
     , period_in_usecs_ (period_in_usecs)
     , workload_ (workload)
   {

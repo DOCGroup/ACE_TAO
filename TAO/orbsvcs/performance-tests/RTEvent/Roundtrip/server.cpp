@@ -129,7 +129,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       do {
         ACE_Time_Value tv (1, 0);
         orb->run (tv);
-      } while (ec_impl->destroyed () == 0);
+      } while (!ec_impl->destroyed ());
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
     }

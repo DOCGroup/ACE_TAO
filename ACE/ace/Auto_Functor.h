@@ -13,6 +13,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ace/Global_Macros.h"
+#include <utility>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -58,22 +59,31 @@ public:
       Functor functor = Functor());
 
   Auto_Functor (Auto_Functor & rhs);
+  Auto_Functor (Auto_Functor && rhs);
 
   Auto_Functor<X,Functor>& operator= (Auto_Functor & rhs);
+  Auto_Functor<X,Functor>& operator= (Auto_Functor && rhs);
 
   template<typename Y>
   Auto_Functor(Auto_Functor<Y,Functor>& rhs);
 
   template<typename Y>
-  Auto_Functor<X,Functor>& operator= (Auto_Functor<Y,Functor>& rhs); // noexcept
+  Auto_Functor(Auto_Functor<Y,Functor>&& rhs);
 
-  ~Auto_Functor(); // noexcept
+  template<typename Y>
+  Auto_Functor<X,Functor>& operator= (Auto_Functor<Y,Functor>& rhs);
+
+  template<typename Y>
+  Auto_Functor<X,Functor>& operator= (Auto_Functor<Y,Functor>&& rhs);
+
+  ~Auto_Functor();
 
   X & operator*() const;
 
   X * operator->() const;
 
   X * get();
+  X * get() const;
 
   X * release();
 

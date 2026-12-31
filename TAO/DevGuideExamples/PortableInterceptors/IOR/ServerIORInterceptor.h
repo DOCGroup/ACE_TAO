@@ -7,6 +7,9 @@ public virtual PortableInterceptor::IORInterceptor_3_0,
 public virtual ::CORBA::LocalObject
 {
  public:
+  ServerIORInterceptor () = default;
+  ServerIORInterceptor (ServerIORInterceptor const &) = delete;
+  ServerIORInterceptor (ServerIORInterceptor &&) = delete;
   ServerIORInterceptor &operator= (ServerIORInterceptor const &) = delete;
   ServerIORInterceptor &operator= (ServerIORInterceptor &&) = delete;
   char * name () override;

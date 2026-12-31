@@ -16,6 +16,9 @@
 #include "Bound_Ptr_Test.h"
 #include "ace/Task.h"
 
+#include <memory>
+#include <type_traits>
+
 // The following Parent and Child classes illustrate how you might use the
 // ACE_Strong_Bound_Ptr and ACE_Weak_Bound_Ptr together in cyclic
 // relationships.
@@ -63,6 +66,58 @@ struct Child : public Child_Base
   void do_something () override;
 
   static size_t instance_count_;
+};
+
+using Child_Ptr = ACE_Strong_Bound_Ptr<Child, ACE_Null_Mutex>;
+using Child_Base_Ptr = ACE_Strong_Bound_Ptr<Child_Base, ACE_Null_Mutex>;
+static_assert (std::is_constructible_v<Child_Base_Ptr, Child_Ptr const &>);
+static_assert (std::is_assignable_v<Child_Base_Ptr &, Child_Ptr const &>);
+static_assert (!std::is_constructible_v<Child_Ptr, Child_Base_Ptr const &>);
+static_assert (!std::is_assignable_v<Child_Ptr &, Child_Base_Ptr const &>);
+
+struct Cast_Base
+{
+  virtual ~Cast_Base () = default;
+};
+
+struct Cast_Derived : virtual Cast_Base
+{
+  explicit Cast_Derived (int &destroyed) : destroyed_ (destroyed)
+  {
+  }
+  ~Cast_Derived () override
+  {
+    ++this->destroyed_;
+  }
+  int &destroyed_;
+};
+
+struct Cast_Other : virtual Cast_Base
+{
+};
+
+class Throwing_Lock : public ACE_Null_Mutex
+{
+public:
+  Throwing_Lock ()
+  {
+    if (fail_)
+      {
+        throw std::bad_alloc ();
+      }
+  }
+  static bool fail_;
+};
+
+bool Throwing_Lock::fail_ {true};
+
+class Construction_Probe
+{
+public:
+  explicit Construction_Probe (int &destroyed) : destroyed_ (destroyed) {}
+  ~Construction_Probe () { ++this->destroyed_; }
+private:
+  int &destroyed_;
 };
 
 Child_Base::~Child_Base () = default;
@@ -332,6 +387,44 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bound_Ptr_Test"));
+  {
+    int destroyed {};
+    bool caught {};
+    try
+      {
+        ACE_Strong_Bound_Ptr<Construction_Probe, Throwing_Lock> ptr (new Construction_Probe (destroyed));
+      }
+    catch (std::bad_alloc const &)
+      {
+        caught = true;
+      }
+    if (!caught || destroyed != 1)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Bound pointer construction leaked its object\n")), -1);
+      }
+  }
+  {
+    int destroyed {};
+    Throwing_Lock::fail_ = false;
+    ACE_Strong_Bound_Ptr<Construction_Probe, Throwing_Lock> ptr (new Construction_Probe (destroyed));
+    Construction_Probe * const original = ptr.get ();
+    ptr.reset (original);
+    Throwing_Lock::fail_ = true;
+    bool caught {};
+    try
+      {
+        ptr.reset (new Construction_Probe (destroyed));
+      }
+    catch (std::bad_alloc const &)
+      {
+        caught = true;
+      }
+    Throwing_Lock::fail_ = false;
+    if (!caught || destroyed != 1 || ptr.get () != original)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Bound pointer reset lost ownership on failure\n")), -1);
+      }
+  }
 
   // The following test uses the ACE_Strong_Bound_Ptr in a single
   // thread of control, hence we use the ACE_Null_Mutex
@@ -343,6 +436,44 @@ run_main (int, ACE_TCHAR *[])
   ACE_NEW_RETURN (parent1,
                   Parent,
                   -1);
+  size_t const children_before = Child::instance_count_;
+  {
+    ACE_Strong_Bound_Ptr<Child_Base, ACE_Null_Mutex> base;
+    Child_Ptr const empty_downcast = Child_Ptr::static_pointer_cast (base);
+    ACE_TEST_ASSERT (empty_downcast == nullptr);
+    Child_Ptr downcast;
+    {
+      ACE_Strong_Bound_Ptr<Child, ACE_Null_Mutex> const derived (new Child (parent1->weak_self_));
+      ACE_Strong_Bound_Ptr<Child_Base, ACE_Null_Mutex> const converted (derived);
+      ACE_Strong_Bound_Ptr<Child_Base, ACE_Null_Mutex> &result = (base = derived);
+      ACE_TEST_ASSERT (std::addressof (result) == std::addressof (base));
+      ACE_TEST_ASSERT (base.get () == derived.get ());
+      ACE_TEST_ASSERT (converted.get () == derived.get ());
+      downcast = Child_Ptr::static_pointer_cast (base);
+      ACE_TEST_ASSERT (downcast.get () == derived.get ());
+    }
+    ACE_TEST_ASSERT (Child::instance_count_ == children_before + 1);
+    base.reset ();
+    ACE_TEST_ASSERT (Child::instance_count_ == children_before + 1);
+    downcast.reset ();
+    ACE_TEST_ASSERT (Child::instance_count_ == children_before);
+  }
+  ACE_TEST_ASSERT (Child::instance_count_ == children_before);
+  {
+    int destroyed {};
+    using Base_Ptr = ACE_Strong_Bound_Ptr<Cast_Base, ACE_Null_Mutex>;
+    using Derived_Ptr = ACE_Strong_Bound_Ptr<Cast_Derived, ACE_Null_Mutex>;
+    using Other_Ptr = ACE_Strong_Bound_Ptr<Cast_Other, ACE_Null_Mutex>;
+    Base_Ptr base (new Cast_Derived (destroyed));
+    Derived_Ptr derived = Derived_Ptr::dynamic_pointer_cast (base);
+    Other_Ptr const other = Other_Ptr::dynamic_pointer_cast (base);
+    ACE_TEST_ASSERT (derived != nullptr);
+    ACE_TEST_ASSERT (other == nullptr);
+    base.reset ();
+    ACE_TEST_ASSERT (destroyed == 0);
+    derived.reset ();
+    ACE_TEST_ASSERT (destroyed == 1);
+  }
   ACE_Weak_Bound_Ptr<Parent, ACE_Null_Mutex> p8;
   {
     // Must get the pointer from the parent object's weak_self_ member.

@@ -1,6 +1,4 @@
 #include "ace/Get_Opt.h"
-#include <memory>
-#include "ace/SString.h"
 #include "ace/OS_NS_stdio.h"
 #include "orbsvcs/FtRtEvent/Utils/FTEC_Gateway.h"
 #include "orbsvcs/FtRtEvent/Utils/resolve_init.h"
@@ -10,13 +8,21 @@
 /// include this file to statically linked with Transaction Depth
 #include "orbsvcs/FtRtEvent/ClientORB/FTRT_ClientORB_Loader.h"
 
-namespace {
-  CORBA::ORB_var orb;
-  FtRtecEventChannelAdmin::EventChannel_var ftec;
-  ACE_TString ior_file_name;
-}
+#include <memory>
+#include <string>
 
-int parse_args (int argc, ACE_TCHAR *argv[])
+struct Options
+{
+  std::string name { "FT_EventService" };
+  std::basic_string<ACE_TCHAR> ior_file_name;
+};
+
+int parse_args (
+  int argc,
+  ACE_TCHAR * argv[],
+  CORBA::ORB_ptr orb,
+  Options & options,
+  FtRtecEventChannelAdmin::EventChannel_var & ftec)
 {
   try
   {
@@ -26,7 +32,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
     name.length (1);
     name[0].id = CORBA::string_dup ("FT_EventService");
 
-    while ((opt = get_opt ()) != EOF)
+    while ((opt = get_opt ()) != -1)
     {
       switch (opt)
       {
@@ -37,10 +43,10 @@ int parse_args (int argc, ACE_TCHAR *argv[])
         }
         break;
       case 'n':
-        name[0].id = CORBA::string_dup(ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()));
+        options.name = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
         break;
       case 'o':
-        ior_file_name = get_opt.opt_arg ();
+        options.ior_file_name = get_opt.opt_arg ();
         break;
       }
     }
@@ -48,20 +54,21 @@ int parse_args (int argc, ACE_TCHAR *argv[])
     if (CORBA::is_nil (ftec.in ()))
     {
       /// we should get the ftec from Naming Service
+      name[0].id = CORBA::string_dup (options.name.c_str ());
 
-      CosNaming::NamingContext_var naming_context =
-        resolve_init<CosNaming::NamingContext>(orb.in(), "NameService");
+      CosNaming::NamingContext_var naming_context = resolve_init<CosNaming::NamingContext> (orb, "NameService");
 
       ftec = resolve<FtRtecEventChannelAdmin::EventChannel> (naming_context.in (), name);
 
       if (CORBA::is_nil (ftec.in ()))
       {
-        ORBSVCS_ERROR_RETURN((LM_ERROR, "Cannot Find FT_EventService\n"), -1);
+        ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot Find FT_EventService\n")), -1);
       }
     }
   }
-  catch (CORBA::Exception const&){
-    ORBSVCS_ERROR_RETURN((LM_ERROR, "Cannot Find FT_EventService\n"), -1);
+  catch (CORBA::Exception const &)
+  {
+    ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot Find FT_EventService\n")), -1);
   }
   return 0;
 }
@@ -70,9 +77,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   try
   {
-    orb = CORBA::ORB_init (argc, argv);
+    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+    FtRtecEventChannelAdmin::EventChannel_var ftec;
+    Options options {};
 
-    if (parse_args (argc, argv) == -1)
+    if (parse_args (argc, argv, orb.in (), options, ftec) != 0)
     {
       return 1;
     }
@@ -90,18 +99,29 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     RtecEventChannelAdmin::EventChannel_var gateway =
       gateway_servant.activate (root_poa.in ());
 
-    if (ior_file_name.length())
+    if (!options.ior_file_name.empty ())
     {
       CORBA::String_var const str = orb->object_to_string (gateway.in ());
 
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-        ACE_OS::fopen (ior_file_name.c_str(), "w"), &ACE_OS::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+        ACE_OS::fopen (options.ior_file_name.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
       if (!output_file)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-        "Cannot open output file for writing IOR: %s",
-        ior_file_name.c_str()),
-        1);
-      ACE_OS::fprintf (output_file.get (), "%s", str.in ());
+        {
+          orb->shutdown (true);
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+            ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+            options.ior_file_name.c_str ()),
+            1);
+        }
+      int const write_result = ACE_OS::fprintf (output_file.get (), "%s", str.in ());
+      int const close_result = ACE_OS::fclose (output_file.release ());
+      if (write_result < 0 || close_result != 0)
+        {
+          orb->shutdown (true);
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot write IOR file: %s\n"),
+                                 options.ior_file_name.c_str ()), 1);
+        }
     }
 
     orb->run ();

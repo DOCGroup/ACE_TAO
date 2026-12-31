@@ -5,6 +5,8 @@
 #include "Command_Factory.h"
 #include "Name.h"
 
+#include <utility>
+#include <memory>
 
 TAO_Notify_Tests_Command_Builder::TAO_Notify_Tests_Command_Builder () = default;
 
@@ -31,9 +33,11 @@ TAO_Notify_Tests_Command_Builder::init (int argc, ACE_TCHAR *argv[])
           }
       else
         {
-          TAO_Notify_Tests_Command* new_command = factory->create ();
+          std::unique_ptr<TAO_Notify_Tests_Command> new_command_owner (factory->create ());
+          TAO_Notify_Tests_Command* new_command = new_command_owner.get ();
 
           new_command->init (arg_shifter);
+          this->commands_.push_back (std::move (new_command_owner));
 
           if (this->start_command_ == nullptr)
             {

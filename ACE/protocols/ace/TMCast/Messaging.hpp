@@ -13,7 +13,10 @@ namespace ACE_TMCast
   class Message
   {
   public:
+    Message () = default;
+    Message (Message const&) = delete;
     Message& operator= (Message const&) = delete;
+    Message (Message&&) = delete;
     Message& operator= (Message&&) = delete;
     virtual ~Message () = default;
   };
@@ -24,7 +27,7 @@ namespace ACE_TMCast
 
   struct MessageQueueAutoLock
   {
-    MessageQueueAutoLock (MessageQueue& q)
+    explicit MessageQueueAutoLock (MessageQueue& q)
         : q_ (q)
     {
       q_.lock ();
@@ -33,12 +36,16 @@ namespace ACE_TMCast
     void
     unlock ()
     {
-      q_.unlock ();
+      if (locked_)
+        {
+          q_.unlock ();
+          locked_ = false;
+        }
     }
 
     ~MessageQueueAutoLock ()
     {
-    q_.unlock ();
+      this->unlock ();
     }
     MessageQueueAutoLock (MessageQueueAutoLock const&) = delete;
     MessageQueueAutoLock (MessageQueueAutoLock&&) = delete;
@@ -47,6 +54,7 @@ namespace ACE_TMCast
 
   private:
     MessageQueue& q_;
+    bool locked_ {true};
   };
 }
 

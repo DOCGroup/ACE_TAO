@@ -11,6 +11,7 @@
 #include "ace/SString.h"
 #include "orbsvcs/Notify/MonitorControlExt/NotifyMonitoringExtS.h"
 #include "orbsvcs/Notify/Buffering_Strategy.h"
+#include "orbsvcs/Notify/ProxySupplier.h"
 #include "orbsvcs/Notify/SupplierAdmin.h"
 
 #if defined (TAO_HAS_MONITOR_FRAMEWORK) && (TAO_HAS_MONITOR_FRAMEWORK == 1)
@@ -41,7 +42,7 @@ class TAO_MonitorProxySupplier_T
 {
 public:
   /// Construct a monitor supplier admin
-  TAO_MonitorProxySupplier_T ();
+  TAO_MonitorProxySupplier_T () = default;
   /// Remove the statistics for this event channel
   ~TAO_MonitorProxySupplier_T () override;
   TAO_MonitorProxySupplier_T (TAO_MonitorProxySupplier_T const&) = delete;

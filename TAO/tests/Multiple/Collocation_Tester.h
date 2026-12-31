@@ -14,17 +14,17 @@
 
 struct Quote
 {
-  static char const *top;
-  static char const *left;
-  static char const *right;
-  static char const *bottom;
+  inline static constexpr char top[] = "Ciao";
+  inline static constexpr char left[] = "Hola";
+  inline static constexpr char right[] = "Hello";
+  inline static constexpr char bottom[] = "Previet";
 };
 
 class Collocation_Tester
 {
 public:
-  Collocation_Tester (CORBA::Object_ptr const object);
-  ~Collocation_Tester ();
+  // -- Constructor/Destructors --
+  explicit Collocation_Tester (CORBA::Object_ptr const object);
   Collocation_Tester (Collocation_Tester const &) = delete;
   Collocation_Tester (Collocation_Tester &&) = delete;
   Collocation_Tester &operator= (Collocation_Tester const &) = delete;
@@ -60,9 +60,9 @@ private:
    * is no match (actually 1 is returned if there is
    * no match.
    */
-  int match_answer (char const *actual_answer, char const *right_answer, char const *method_name) const;
+  static int match_answer (char const *actual_answer, char const *right_answer, char const *method_name);
 
   void shutdown () const;
 private:
-  CORBA::Object_var object_ {};
+  CORBA::Object_var const object_;
 };

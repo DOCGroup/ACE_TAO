@@ -17,10 +17,15 @@ Simple_Server_i::test_method (CORBA::Long exec_duration)
   ACE_hthread_t thr_handle;
   ACE_Thread::self (thr_handle);
   int prio {};
-  int guid;
+  size_t guid {};
   RTScheduling::Current::IdType_var id = this->current_->id ();
 
-  std::memcpy (&guid, id->get_buffer (), sizeof (id->length ()));
+  size_t const length = id->length () < sizeof (guid)
+    ? id->length () : sizeof (guid);
+  if (length != 0)
+    {
+      std::memcpy (&guid, id->get_buffer (), length);
+    }
 
   ACE_High_Res_Timer timer;
   ACE_Time_Value elapsed_time {};
@@ -91,12 +96,8 @@ Simple_Server_i::test_method (CORBA::Long exec_duration)
               CORBA::Policy_var sched_param_policy =
                 current_->scheduling_parameter();
 
-              char const * name = 0;
-
               CORBA::Policy_ptr implicit_sched_param {};
-              current_->update_scheduling_segment (name,
-                                                   sched_param_policy.in (),
-                                                   implicit_sched_param);
+              current_->update_scheduling_segment (nullptr, sched_param_policy.in (), implicit_sched_param);
               yield_count_down_time = yield_interval;
               yield_count_down.start ();
             }

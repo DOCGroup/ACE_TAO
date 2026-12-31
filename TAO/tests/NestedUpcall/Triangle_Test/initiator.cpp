@@ -10,25 +10,13 @@
 #include "tao/debug.h"
 #include "ace/Read_Buffer.h"
 #include "ace/OS_NS_fcntl.h"
-#include "ace/OS_NS_unistd.h"
 
-Initiator_Server::Initiator_Server ()
-  : object_A_key_ (0),
-    object_B_key_ (0),
-    object_A_var_ (0),
-    object_B_var_ (0),
-    initiator_i_ptr_ (0),
-    argc_ (0),
-    argv_ (0)
-{
-}
+#include <new>
 
-// Reads the Object A/B IOR from a file
-// A_B == 0, means read Object A's IOR
-// A_B == 1, means read Object B's IOR
+// Read one object's IOR from a file.
 
 int
-Initiator_Server::read_ior (ACE_TCHAR *filename, unsigned int A_B)
+Initiator_Server::read_ior (ACE_TCHAR const *filename, std::string &ior_key)
 {
   // Open the file for reading.
   ACE_HANDLE const f_handle = ACE_OS::open (filename, 0);
@@ -40,26 +28,18 @@ Initiator_Server::read_ior (ACE_TCHAR *filename, unsigned int A_B)
                          filename),
                         -1);
     }
-  ACE_Read_Buffer ior_buffer (f_handle);
+  ACE_Read_Buffer ior_buffer (f_handle, true);
+  ACE_Read_Buffer_Unique_Ptr const buffer (
+    ior_buffer.read (), {ior_buffer.alloc ()});
 
-  if (A_B == 0)
-  {
-    this->object_A_key_ = ior_buffer.read ();
-    if (this->object_A_key_ == 0)
+  if (!buffer)
+    {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Unable to allocate memory to read ior: %p\n"),
-                        -1);
-  }
-  else
-  {
-    this->object_B_key_ = ior_buffer.read ();
-    if (this->object_B_key_ == 0)
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "Unable to allocate memory to read ior: %p\n"),
+                         "Unable to allocate memory to read ior\n"),
                         -1);
     }
 
-  ACE_OS::close (f_handle);
+  ior_key = buffer.get ();
   return 0;
 }
 
@@ -67,7 +47,7 @@ int
 Initiator_Server::parse_args ()
 {
   ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("df:g:"));
-  int c, result;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     {
@@ -77,9 +57,7 @@ Initiator_Server::parse_args ()
         ++TAO_debug_level;
         break;
       case 'f': // read the IOR from the file.
-        result = this->read_ior (get_opts.opt_arg (),0);
-        // read IOR for Object A
-        if (result < 0)
+        if (this->read_ior (get_opts.opt_arg (), this->object_A_key_) < 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Unable to read ior from %s : %p\n",
@@ -88,9 +66,7 @@ Initiator_Server::parse_args ()
           }
         break;
       case 'g': // read the IOR from the file.
-        result = this->read_ior (get_opts.opt_arg (),1);
-        // read IOR for Object A
-        if (result < 0)
+        if (this->read_ior (get_opts.opt_arg (), this->object_B_key_) < 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Unable to read ior from %s : %p\n",
@@ -128,10 +104,12 @@ Initiator_Server::init (int argc,
   this->argc_ = argc;
   this->argv_ = argv;
 
-  this->parse_args ();
-  // ~~ check for the return value here
+  if (this->parse_args () != 0)
+  {
+    return -1;
+  }
 
-  if (this->object_A_key_ == 0 || this->object_B_key_ == 0)
+  if (this->object_A_key_.empty () || this->object_B_key_.empty ())
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%s: The two objects A and B are missing\n",
@@ -144,7 +122,7 @@ Initiator_Server::init (int argc,
       CORBA::ORB_var const orb = this->orb_manager_.orb ();
       // Get Object A
 
-      CORBA::Object_var const object_A_obj_var = orb->string_to_object (this->object_A_key_);
+      CORBA::Object_var const object_A_obj_var = orb->string_to_object (this->object_A_key_.c_str ());
 
       this->object_A_var_ = Object_A::_narrow (object_A_obj_var.in ());
 
@@ -152,21 +130,21 @@ Initiator_Server::init (int argc,
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "invalid object A key <%s>\n",
-                             object_A_key_),
+                             this->object_A_key_.c_str ()),
                             -1);
         }
 
 #if 0
       ACE_DEBUG ((LM_DEBUG,
                   "Object A IOR: %s\n",
-                  this->object_A_key_));
+                  this->object_A_key_.c_str ()));
 #endif /*if 0*/
 
       ACE_DEBUG ((LM_DEBUG, "Object A received OK\n"));
 
       // Get Object B
 
-      CORBA::Object_var const object_B_obj_var = orb->string_to_object (this->object_B_key_);
+      CORBA::Object_var const object_B_obj_var = orb->string_to_object (this->object_B_key_.c_str ());
 
       this->object_B_var_ = Object_B::_narrow (object_B_obj_var.in ());
 
@@ -174,14 +152,14 @@ Initiator_Server::init (int argc,
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "invalid object b key <%s>\n",
-                             object_B_key_),
+                             this->object_B_key_.c_str ()),
                             -1);
         }
 
 #if 0
       ACE_DEBUG ((LM_DEBUG,
                   "Object B IOR: %s\n",
-                  this->object_A_key_));
+                  this->object_B_key_.c_str ()));
 #endif /*if 0*/
 
       ACE_DEBUG ((LM_DEBUG, "Object B received OK\n"));
@@ -199,13 +177,13 @@ Initiator_Server::init (int argc,
       return -1;
     }
 
-  ACE_NEW_RETURN (this->initiator_i_ptr_,
-                  Initiator_i(this->object_A_var_.in(),
-                              this->object_B_var_.in()),
-                  -1);
+  this->initiator_i_ptr_.reset (new (std::nothrow) Initiator_i (this->object_A_var_.in (), this->object_B_var_.in ()));
+  if (!this->initiator_i_ptr_)
+  {
+    return -1;
+  }
 
-  this->str_ =
-    this->orb_manager_.activate (this->initiator_i_ptr_);
+  this->str_ = this->orb_manager_.activate (this->initiator_i_ptr_.get ());
 
 #if 0
   ACE_DEBUG ((LM_DEBUG,
@@ -248,25 +226,26 @@ Initiator_Server::run ()
 
 Initiator_Server::~Initiator_Server ()
 {
-  if (this->object_A_key_ != 0)
-    ACE_Allocator::instance ()->free (this->object_A_key_);
-  if (this->object_B_key_ != 0)
-    ACE_Allocator::instance ()->free (this->object_B_key_);
+  if (!CORBA::is_nil (this->object_A_var_.in ()))
+  {
+    this->object_A_var_->shutdown ();
+  }
+  if (!CORBA::is_nil (this->object_B_var_.in ()))
+  {
+    this->object_B_var_->shutdown ();
+  }
 
-  this->object_A_var_->shutdown ();
-  this->object_B_var_->shutdown ();
-
-  try
+  if (this->initiator_i_ptr_ != nullptr)
     {
-      this->orb_manager_.deactivate (this->str_.in ());
+      try
+        {
+          this->orb_manager_.deactivate (this->str_.in ());
+        }
+      catch (CORBA::Exception const &ex)
+        {
+          ex._tao_print_exception ("Initiator_Server::~Initiator_Server");
+        }
     }
-  catch (CORBA::Exception const& ex)
-    {
-      ex._tao_print_exception (
-        "Initiator_Server::~Initiator_Server");
-    }
-
-  delete this->initiator_i_ptr_;
 }
 
 int
@@ -285,10 +264,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         return 1;
       }
-      else
-        {
-          initiator_Server.run ();
-        }
+      return initiator_Server.run () == 0 ? 0 : 1;
     }
   catch (CORBA::SystemException const &sysex)
     {

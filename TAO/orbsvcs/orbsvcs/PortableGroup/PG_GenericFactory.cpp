@@ -5,9 +5,9 @@
 #include "orbsvcs/PortableGroup/PG_Property_Utils.h"
 #include "orbsvcs/PortableGroup/PG_conf.h"
 
-#include "ace/OS_NS_stdio.h"
-
 #include "tao/ORB_Constants.h"
+
+#include <cstdio>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -18,7 +18,6 @@ TAO_PG_GenericFactory::TAO_PG_GenericFactory (
     object_group_manager_ (object_group_manager),
     property_manager_ (property_manager),
     factory_map_ (TAO_PG_MAX_OBJECT_GROUPS),
-    next_fcid_ (0),
     lock_ ()
 {
   this->object_group_manager_.generic_factory (this);
@@ -31,10 +30,9 @@ TAO_PG_GenericFactory::~TAO_PG_GenericFactory ()
        i != end;
        ++i)
     {
-      TAO_PG_Factory_Set & factory_set = (*i).int_id_;
-
       try
         {
+          TAO_PG_Factory_Set &factory_set = (*i).int_id_;
           this->delete_object_i (factory_set,
                                  true /* Ignore exceptions */);
         }
@@ -264,7 +262,7 @@ TAO_PG_GenericFactory::delete_object_i (TAO_PG_Factory_Set &factory_set, CORBA::
       // some object group members may not have been destroyed yet.
       // Note that this size reduction is fast since no memory is
       // actually deallocated.
-      factory_set.size (ilen);
+      factory_set.resize (ilen);
     }
 }
 
@@ -321,13 +319,13 @@ TAO_PG_GenericFactory::delete_member (CORBA::ULong group_id, PortableGroup::Loca
                   // one.
                   size_t const new_len = len - 1;
                   node = factory_set[new_len]; // Memberwise copy
-                  factory_set.size (new_len);
+                  factory_set.resize (new_len);
                 }
               else
                 {
                   // A copy isn't necessary if the last member was
                   // deleted.
-                  factory_set.size (0);
+                  factory_set.clear ();
                 }
 
               return;
@@ -354,7 +352,7 @@ TAO_PG_GenericFactory::populate_object_group (
   TAO_PG_Factory_Set & factory_set)
 {
   CORBA::ULong const factory_infos_count = factory_infos.length ();
-  factory_set.size (factory_infos_count);
+  factory_set.resize (factory_infos_count);
 
   for (CORBA::ULong j {}; j < factory_infos_count; ++j)
     {
@@ -415,7 +413,7 @@ TAO_PG_GenericFactory::get_ObjectId (CORBA::ULong const fcid, PortableServer::Ob
   constexpr size_t MAX_OID_LEN = 14;
 
   char oid_str[MAX_OID_LEN] {};
-  ACE_OS::sprintf (oid_str, "%ul", fcid);
+  std::sprintf (oid_str, "%ul", fcid);
 
   oid = PortableServer::string_to_ObjectId (oid_str);
 }
@@ -564,8 +562,6 @@ TAO_PG_GenericFactory::check_minimum_number_members (
     return;
   }
 
-  TAO_PG_Factory_Set & factory_set = entry->int_id_;
-
   PortableGroup::Properties_var props =
     this->property_manager_.get_properties (object_group);
 
@@ -582,6 +578,7 @@ TAO_PG_GenericFactory::check_minimum_number_members (
 
   if (TAO_PG::get_property_value (name, props.in (), value))
     {
+      TAO_PG_Factory_Set & factory_set = entry->int_id_;
       if (!(value >>= minimum_number_members))
         {
           // This only occurs if extraction of the actual value from

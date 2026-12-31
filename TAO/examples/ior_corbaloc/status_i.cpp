@@ -1,10 +1,5 @@
 #include "status_i.h"
 
-corbaloc_Status_i::corbaloc_Status_i ()
-  : server_name_()
-{
-}
-
 CORBA::Boolean
 corbaloc_Status_i::print_status ()
 {

@@ -25,7 +25,7 @@ public:
   Client_i& operator= (Client_i&&) = delete;
 
   /// Initialize the ORB etc.
-  void init ();
+  int init (ACE_TCHAR const* ior_file);
 
 private:
   CORBA::ORB_var orb_ {};

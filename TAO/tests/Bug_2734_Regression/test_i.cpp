@@ -16,7 +16,7 @@ Simple_Server_i::echo (CORBA::Long x,
 {
   ACE_Time_Value const tv (msecs / 1000, (msecs % 1000) * 1000);
 
-  ACE_DEBUG ((LM_DEBUG, "server (%P) will request sleep for %d sec and %d msecs.\n",
+  ACE_DEBUG ((LM_DEBUG, "server (%P) will request sleep for %: sec and %Lu msecs.\n",
               tv.sec (), tv.msec ()));
 
   sleep_duration.reset ();

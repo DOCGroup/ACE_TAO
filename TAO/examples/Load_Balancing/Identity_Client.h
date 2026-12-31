@@ -35,7 +35,7 @@
 class Identity_Client
 {
 public:
-  Identity_Client ();
+  Identity_Client () = default;
   ~Identity_Client () = default;
   Identity_Client (Identity_Client const &) = delete;
   Identity_Client (Identity_Client &&) = delete;
@@ -60,7 +60,7 @@ private:
 
   /// Number of times to invoke @c get_name method on @c Identity
   /// objects.  The default value is 5.
-  size_t number_of_invocations_;
+  size_t number_of_invocations_ {5};
 
   /**
    * Flag indicating which @c Object_Group to use to obtain references

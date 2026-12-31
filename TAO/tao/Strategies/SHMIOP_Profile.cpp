@@ -1,5 +1,4 @@
 #include "tao/Strategies/SHMIOP_Profile.h"
-#include <cstdlib>
 
 #if defined (TAO_HAS_SHMIOP) && (TAO_HAS_SHMIOP != 0)
 
@@ -10,10 +9,10 @@
 #include "tao/debug.h"
 #include "tao/IIOP_EndpointsC.h"
 
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
 #include "ace/os_include/os_netdb.h"
 #include "ace/Truncate.h"
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 
@@ -160,7 +159,7 @@ TAO_SHMIOP_Profile::parse_string_i (char const *string)
 
   CORBA::String_var tmp = CORBA::string_alloc (length);
 
-  ACE_OS::strncpy (tmp.inout (), cp + 1, length);
+  std::memcpy (tmp.inout (), cp + 1, length);
   tmp[length] = '\0';
 
   if (std::strspn (tmp.in (), "1234567890") == length)
@@ -188,7 +187,7 @@ TAO_SHMIOP_Profile::parse_string_i (char const *string)
 
   tmp = CORBA::string_alloc (length);
 
-  ACE_OS::strncpy (tmp.inout (), start, length);
+  std::memcpy (tmp.inout (), start, length);
   tmp[length] = '\0';
 
   this->endpoint_.host_ = tmp._retn ();
@@ -352,7 +351,7 @@ TAO_SHMIOP_Profile::to_string () const
 
   static char const digits [] = "0123456789";
 
-  ACE_OS::sprintf (buf,
+  std::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s:%d%c%s",
                    ::prefix_,
                    digits [this->version_.major],

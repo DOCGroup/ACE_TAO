@@ -20,6 +20,9 @@
 #include "ace/Task.h"
 #include "ace/Log_Msg.h"
 
+#include <string>
+#include <vector>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_ORB_Manager;
 TAO_END_VERSIONED_NAMESPACE_DECL
@@ -34,16 +37,15 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 class MT_Server
 {
 public:
-  MT_Server &operator= (MT_Server const &) = delete;
-  MT_Server &operator= (MT_Server &&) = delete;
-  MT_Server ();
+  MT_Server () = default;
   ~MT_Server ();
 
+  MT_Server (MT_Server const &) = delete;
+  MT_Server (MT_Server &&) = delete;
+  MT_Server &operator= (MT_Server const &) = delete;
+  MT_Server &operator= (MT_Server &&) = delete;
   /// Initialize the MT_Server state - parsing arguments and ...
   int init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr);
-
-  /// Run the orb
-  int run ();
 
   /// Just run it briefly
   int run_ORB_briefly ();
@@ -56,12 +58,9 @@ private:
   int parse_args ();
 
   /// Key of the object
-  char *object_key_;
+  std::string object_key_;
 
-  /// File to output the IOR of the object A.
-  FILE* ior_output_file_;
-
-  /// The ORB manager
+  /// ORB manager borrowed from the client main thread while this task runs.
   TAO_ORB_Manager *orb_manager_ptr_ {};
 
   /// Implementation object
@@ -73,11 +72,11 @@ private:
   /// Number of commandline arguments.
   int argc_ {};
 
-  /// commandline arguments.
-  ACE_TCHAR **argv_;
+  /// Command-line arguments.
+  std::vector<ACE_TCHAR *> argv_;
 
   /// number of times the server should call to the disted MT OBject
-  unsigned int iterations_;
+  unsigned int iterations_ {1};
 
   /// IOR of our servant.
   CORBA::String_var str_;
@@ -107,6 +106,7 @@ public:
 private:
   MT_Server mT_Server_;
   int argc_ {};
+  /// argv_ and orb_manager_ptr_ are borrowed until svc() completes.
   ACE_TCHAR **argv_;
   TAO_ORB_Manager *orb_manager_ptr_ {};
 };

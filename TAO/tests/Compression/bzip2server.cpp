@@ -1,5 +1,4 @@
-#include "ace/Get_Opt.h"
-#include "ace/OS_NS_stdio.h"
+#include "ace/Log_Msg.h"
 #include "tao/ORB.h"
 #include "tao/Compression/Compression.h"
 #include "tao/Compression/bzip2/Bzip2Compressor_Factory.h"
@@ -118,9 +117,9 @@ test_compression (CORBA::ULong const nelements, Compression::CompressionManager_
   else
     {
       succeed = true;
-      ACE_DEBUG ((LM_DEBUG, "Compression worked with bzip2, original "
-                            "size %d, compressed size %d\n",
-                            mytest.length (), myout.length ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Compression worked with bzip2, original "
+                            "size %u, compressed size %u\n"),
+                  mytest.length (), myout.length ()));
     }
   return succeed;
 }
@@ -145,11 +144,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      Compression::CompressorFactory_ptr compressor_factory;
-
-      ACE_NEW_RETURN (compressor_factory, TAO::Bzip2_CompressorFactory (), 1);
-
-      Compression::CompressorFactory_var const compr_fact = compressor_factory;
+      Compression::CompressorFactory_var const compr_fact = new TAO::Bzip2_CompressorFactory ();
       manager->register_factory (compr_fact.in ());
 
       if (!test_duplicate_compression_factory (manager.in (), compr_fact.in ()))

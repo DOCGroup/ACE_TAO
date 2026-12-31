@@ -18,9 +18,9 @@
 #include "ace/Select_Reactor.h"
 #include "ace/TP_Reactor.h"
 #include <memory>
-#include "ace/Numeric_Limits.h"
+#include <limits>
 #include "ace/Signal.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Thread_Mutex.h"
 
 #if defined (ACE_HAS_THREADS)
@@ -40,7 +40,7 @@ namespace {
   // Extra debug messages
   int opt_debug = 0;
 
-  ACE_Atomic_Op<ACE_Thread_Mutex, int> reactor_thread_nr = 0;
+  std::atomic<int> reactor_thread_nr {0};
 
   // Class to collect and report on data handling for each test pass.
   struct Result_Set {
@@ -67,18 +67,20 @@ namespace {
                   ACE_TEXT ("Results (%B entries):\n"),
                   reports.size()));
       unsigned int max_chunks = 0;
-      unsigned int min_chunks = ACE_Numeric_Limits<unsigned int>::max();
-      for (report_map::iterator iter = reports.begin();
-           iter != reports.end ();
-           ++iter)
+      unsigned int min_chunks = (std::numeric_limits<unsigned int>::max) ();
+      for (report_map::value_type const &report : reports)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("   handle %H: %u\n"),
-                      (*iter).first, (*iter).second));
-          if ((*iter).second > max_chunks)
-            max_chunks = (*iter).second;
-          if ((*iter).second < min_chunks)
-            min_chunks = (*iter).second;
+                      report.first, report.second));
+          if (report.second > max_chunks)
+          {
+              max_chunks = report.second;
+          }
+          if (report.second < min_chunks)
+          {
+              min_chunks = report.second;
+          }
         }
       if ((max_chunks - min_chunks) > max_chunks / 10)
         {
@@ -128,7 +130,7 @@ Read_Handler::handle_input (ACE_HANDLE h)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("handle_input: h %H: %p (errno: %d)\n"),
-                      h, ACE_TEXT ("recv"), ACE_ERRNO_GET));
+                      h, ACE_TEXT ("recv failed"), ACE_ERRNO_GET));
 
           // This will cause handle_close to get called.
           return -1;

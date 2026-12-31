@@ -8,24 +8,11 @@
 #include "orbsvcs/Notify/ThreadPool_Task.h"
 #include "ace/Monitor_Base.h"
 
+#include <string>
+
 #if defined (TAO_HAS_MONITOR_FRAMEWORK) && (TAO_HAS_MONITOR_FRAMEWORK == 1)
 
-#if !defined (ACE_LACKS_PRAGMA_ONCE)
-#pragma once
-#endif /* ACE_LACKS_PRAGMA_ONCE */
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-template <typename ProxyPushSupplier>
-TAO_MonitorProxySupplier_T<ProxyPushSupplier>::TAO_MonitorProxySupplier_T ()
-  : queue_item_stat_name_ ()
-  , overflow_stat_name_ ()
-  , queue_item_count_ (0)
-  , overflows_ (0)
-  , event_channel_ (0)
-  , admin_ (0)
-{
-}
 
 template <typename ProxyPushSupplier>
 TAO_MonitorProxySupplier_T<ProxyPushSupplier>::~TAO_MonitorProxySupplier_T ()
@@ -109,9 +96,8 @@ TAO_MonitorProxySupplier_T<ProxyPushSupplier>::configure(
     }
 
   this->base_stat_name_ = admin_->stat_name ();
-  char name[64];
-  ACE_OS::sprintf(name, "%d", proxy_id);
-  this->base_stat_name_ += name;
+  std::string const proxy_name = std::to_string (proxy_id);
+  this->base_stat_name_ += proxy_name.c_str ();
   this->base_stat_name_ += "/";
 
   this->queue_item_stat_name_ = base_stat_name_;
@@ -122,7 +108,7 @@ TAO_MonitorProxySupplier_T<ProxyPushSupplier>::configure(
                     CORBA::NO_MEMORY ());
   if (!event_channel_->register_statistic (this->queue_item_stat_name_, this->queue_item_count_))
     {
-      delete this->queue_item_count_;
+      this->queue_item_count_->remove_ref ();
       this->queue_item_count_ = nullptr;
       throw NotifyMonitoringExt::NameAlreadyUsed ();
     }
@@ -135,7 +121,7 @@ TAO_MonitorProxySupplier_T<ProxyPushSupplier>::configure(
                     CORBA::NO_MEMORY ());
   if (!event_channel_->register_statistic (this->overflow_stat_name_, this->overflows_))
     {
-      delete this->overflows_;
+      this->overflows_->remove_ref ();
       this->overflows_ = nullptr;
       throw NotifyMonitoringExt::NameAlreadyUsed ();
     }

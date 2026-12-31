@@ -21,7 +21,7 @@ TAO_RT_Endpoint_Utils::policy (TAO_Cached_Policy_Type type,
   TAO_RT_Stub * const rt_stub =
     dynamic_cast<TAO_RT_Stub *> (r.stub ());
 
-  if (!rt_stub)
+  if (rt_stub == nullptr)
   {
     throw CORBA::INTERNAL ();
   }

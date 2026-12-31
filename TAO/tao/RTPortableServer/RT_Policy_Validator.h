@@ -37,7 +37,7 @@ public:
   TAO_POA_RT_Policy_Validator &operator= (TAO_POA_RT_Policy_Validator const &) = delete;
   TAO_POA_RT_Policy_Validator (TAO_POA_RT_Policy_Validator &&) = delete;
   TAO_POA_RT_Policy_Validator &operator= (TAO_POA_RT_Policy_Validator &&) = delete;
-  TAO_POA_RT_Policy_Validator (TAO_ORB_Core &orb_core);
+  explicit TAO_POA_RT_Policy_Validator (TAO_ORB_Core &orb_core);
   ~TAO_POA_RT_Policy_Validator () override = default;
 
   static RTCORBA::ServerProtocolPolicy_ptr server_protocol_policy_from_thread_pool (TAO_Thread_Pool *thread_pool,
@@ -76,6 +76,7 @@ private:
 
   void validate_thread_pool (TAO_Policy_Set &policies);
 
+  /// Borrowed from the RTORB's thread-pool manager.
   TAO_Thread_Pool *thread_pool_;
 };
 

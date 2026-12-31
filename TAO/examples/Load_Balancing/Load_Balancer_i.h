@@ -8,12 +8,13 @@
 #define LOAD_BALANCER_I_H_
 
 #include "Load_BalancerS.h"
-#include <string>
 #include "ace/Hash_Map_Manager.h"
-#include "ace/SString.h"
 #include "ace/Synch.h"
 #include "ace/Containers.h"
+#include "ace/Functor_String.h"
 #include "ace/Null_Mutex.h"
+
+#include <string>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
@@ -78,8 +79,8 @@ public:
    */
   Load_Balancer::Group_List * random_groups () override;
 
-  // = Implementation detail methods.
-
+  /// @name Implementation details
+  /// @{
   /**
    * This method is invoked by an @c Object_Group with group id @c id when it
    * is being destroyed.  The method removes entry corresponding to
@@ -90,10 +91,11 @@ public:
    * and @c round_robin_groups methods.
    */
   void remove_group (std::string const &id, bool random);
+  /// @}
 
 private:
-  // = Helper methods.
-
+  /// @name Helper methods
+  /// @{
   /**
    * This function factors out common code in @c make_round_robin and
    * @c make_random.  Creates a random @c Object_Group if @c random parameter is
@@ -109,9 +111,10 @@ private:
    * round robin groups if it is false.
    */
   Load_Balancer::Group_List * list_groups (bool random);
+  /// @}
 
   /// Typedef for ease of use: hash map associating group ids to
-  /// <Object_Group> references.
+  /// @c Object_Group references.
   using HASH_MAP = ACE_Hash_Map_Manager<std::string, Load_Balancer::Object_Group_var, ACE_Null_Mutex>;
 
   /// Map containing all random @c Object_Group instances created by this factory.
@@ -190,7 +193,7 @@ protected:
   using ITERATOR = ACE_DLList_Iterator<std::string>;
   using HASH_MAP = ACE_Hash_Map_Manager<std::string, CORBA::Object_var, ACE_Null_Mutex>;
 
-  /// List of ids of all the members of this group.
+  /// ACE_DLList stores pointers; this class owns and deletes each member id.
   LIST member_id_list_;
 
   /// Mapping of member_id to obj for all the members of this group.

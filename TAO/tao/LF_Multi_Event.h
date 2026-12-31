@@ -10,6 +10,8 @@
 
 #include "tao/LF_Event.h"
 
+#include <memory>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -74,11 +76,13 @@ protected:
 
 private:
   struct Event_Node {
+    /// The connection handler is borrowed; only the list link is owned.
     TAO_Connection_Handler *ptr_ {};
-    Event_Node *next_;
+    std::unique_ptr<Event_Node> next_ {};
   };
 
-  struct Event_Node *events_;
+  /// The event-node chain is owned by this multi-event.
+  std::unique_ptr<Event_Node> events_ {};
 
   mutable TAO_Connection_Handler *winner_ {};
 };

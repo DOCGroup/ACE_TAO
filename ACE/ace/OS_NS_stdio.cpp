@@ -1,7 +1,5 @@
 #include "ace/OS_NS_stdio.h"
 #include <cstdlib>
-#include <iterator>
-#include <cstring>
 #include "ace/OS_NS_Thread.h"
 #include "ace/ace_wchar.h"
 
@@ -18,6 +16,9 @@
 #include <cctype>
 #include <clocale>
 #include <cmath>
+#include <cstring>
+#include <iterator>
+#include <limits>
 
 #ifndef ACE_LACKS_WCHAR_H
 # include <cwchar>
@@ -220,7 +221,7 @@ ACE_OS::fopen (wchar_t const *filename,
   for (ACE_TCHAR const *mode_ptr = mode; *mode_ptr != 0; ++mode_ptr)
     fopen_mode_to_open_mode_converter (*mode_ptr, hmode);
 
-  ACE_HANDLE const handle = ACE_OS::open (filename, hmode);
+  ACE_HANDLE handle = ACE_OS::open (filename, hmode);
   if (handle != ACE_INVALID_HANDLE)
     {
       hmode &= _O_TEXT | _O_RDONLY | _O_APPEND;
@@ -580,7 +581,7 @@ ACE_OS::vaswprintf_emulation(wchar_t **bufp, wchar_t const *format, va_list argp
 #if defined (ACE_HAS_VSNPRINTF_EMULATION)
 
 #ifdef ACE_LACKS_WCHAR_H
-  typedef int wint_t;
+  using wint_t = int;
 #elif !defined ACE_LACKS_WCHAR_STD_NAMESPACE
   using std::wint_t;
 # ifndef ACE_LACKS_WCSRTOMBS
@@ -604,12 +605,9 @@ namespace { // helpers for vsnprintf_emulation
 
   struct Snprintf_Flags
   {
-    Snprintf_Flags ()
-      : val_ (SNPRINTF_NONE)
-    {}
+    Snprintf_Flags () = default;
 
     explicit Snprintf_Flags (char const *&fmt)
-      : val_ (SNPRINTF_NONE)
     {
       this->parse_flags (fmt);
       if (this->has (SNPRINTF_LEFT))
@@ -725,7 +723,7 @@ namespace { // helpers for vsnprintf_emulation
     void remove (Flag f) { this->val_ &= ~f; }
     bool has (Flag f) const { return (this->val_ & f) == f; }
     bool has_some (Flag f) const { return this->val_ & f; }
-    int val_;
+    int val_ {SNPRINTF_NONE};
   };
 
   struct Snprintf_Digit_Grouping
@@ -794,7 +792,6 @@ namespace { // helpers for vsnprintf_emulation
     Snprintf_Buffer (char *buf, size_t max)
       : buf_ (buf)
       , avail_ (max - 1) // last byte is not available for writes, must be null
-      , written_ (0)
     {}
 
     void out (char const *s, size_t n)
@@ -1200,7 +1197,8 @@ namespace { // helpers for vsnprintf_emulation
     }
 
     char *buf_;
-    size_t avail_, written_;
+    size_t avail_;
+    size_t written_ {};
   };
 
 #ifdef EOVERFLOW
@@ -1238,7 +1236,6 @@ namespace { // helpers for vsnprintf_emulation
   {
     Snprintf_Positional_Args ()
       : pos_arg_ (this->pos_storage_)
-      , scanned_ (false)
     {}
 
     ~Snprintf_Positional_Args ()
@@ -1251,10 +1248,6 @@ namespace { // helpers for vsnprintf_emulation
 
     struct Positional_Arg
     {
-      Positional_Arg ()
-        : type_ (PA_UNUSED)
-      {}
-
       enum {
         PA_UNUSED,
         PA_INT, PA_LONG, PA_LONGLONG, PA_INTMAX, PA_PTRDIFF, PA_SSIZE,
@@ -1263,7 +1256,7 @@ namespace { // helpers for vsnprintf_emulation
         PA_PCHAR, PA_PWCHAR, PA_PVOID,
         PA_PINT, PA_PINTMAX, PA_PLONG, PA_PLONGLONG, PA_PPTRDIFF, PA_PSHORT,
         PA_PSCHAR, PA_PSSIZE
-      } type_;
+      } type_ {PA_UNUSED};
 
       union
       {
@@ -1277,8 +1270,14 @@ namespace { // helpers for vsnprintf_emulation
 
     static void conv_storage_needed (char const *fmt, int &storage_needed)
     {
-      while (char const *f = ACE_OS::strpbrk (fmt, "*%"))
+      while (true)
         {
+          char const *f = std::strpbrk (fmt, "*%");
+          if (f == nullptr)
+            {
+              break;
+            }
+
           if (!*f || *f == '%')
             {
               break;
@@ -1297,20 +1296,28 @@ namespace { // helpers for vsnprintf_emulation
       int storage_needed = n;
       char const *f = fmt;
       conv_storage_needed (f, storage_needed);
-      while (char const *const pct = ACE_OS::strchr (f, '%'))
-        if (pct[1] == '%')
-          {
-            f = pct + 2;
-          }
-        else
-          {
-            int const p = snprintf_positional (++f);
-            if (p > storage_needed)
-              {
-                storage_needed = p;
-              }
-            conv_storage_needed (f, storage_needed);
-          }
+      while (true)
+        {
+          char const *const pct = std::strchr (f, '%');
+          if (pct == nullptr)
+            {
+              break;
+            }
+
+          if (pct[1] == '%')
+            {
+              f = pct + 2;
+            }
+          else
+            {
+              const int p = snprintf_positional (++f);
+              if (p > storage_needed)
+                {
+                  storage_needed = p;
+                }
+              conv_storage_needed (f, storage_needed);
+            }
+        }
 
       if (size_t (storage_needed) > std::size (this->pos_storage_))
         {
@@ -1597,8 +1604,14 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
   Snprintf_Buffer sb (buf, max);
   Snprintf_Positional_Args pos_arg;
 
-  while (char const *const pct = ACE_OS::strchr (fmt, '%'))
+  while (true)
     {
+      char const *const pct = std::strchr (fmt, '%');
+      if (pct == nullptr)
+        {
+          break;
+        }
+
       // Output up to next % in format string
       bool const escaped = pct[1] == '%';
       size_t const non_conv = pct - fmt + escaped;
@@ -1668,34 +1681,47 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
 #else
 # define GET_UNSIGNED_INTMAX                                    \
       else if (flags.has (SNPRINTF_INTMAX))                     \
-        val = va_arg (ap, uintmax_t);
+        {                                                         \
+          val = va_arg (ap, uintmax_t);                          \
+        }
 #endif
 #define GET_UNSIGNED_VA                                         \
       if (posn)                                                 \
-        val = pos_arg[posn].ui64;                               \
+        {                                                       \
+          val = pos_arg[posn].ui64;                             \
+        }                                                       \
       else if (flags.has (SNPRINTF_LONGLONG))                   \
-        val = va_arg (ap, unsigned long long);                  \
+        {                                                       \
+          val = va_arg (ap, unsigned long long);                \
+        }                                                       \
       else if (flags.has (SNPRINTF_LONG))                       \
-        val = va_arg (ap, unsigned long);                       \
+        {                                                       \
+          val = va_arg (ap, unsigned long);                     \
+        }                                                       \
       GET_UNSIGNED_INTMAX                                       \
       else if (flags.has (SNPRINTF_SIZET))                      \
-        val = va_arg (ap, size_t);                              \
+        {                                                       \
+          val = va_arg (ap, size_t);                            \
+        }                                                       \
       else if (flags.has (SNPRINTF_PTRDIFF))                    \
-        val = static_cast<uintptr_t> (va_arg (ap, ptrdiff_t));  \
+        {                                                       \
+          val = static_cast<uintptr_t> (va_arg (ap, ptrdiff_t));\
+        }                                                       \
       else                                                      \
-        val = va_arg (ap, unsigned int);                        \
+        {                                                       \
+          val = va_arg (ap, unsigned int);                      \
+        }                                                       \
       if (flags.has (SNPRINTF_SHORT))                           \
-        val = static_cast<unsigned short> (val);                \
+        {                                                       \
+          val = static_cast<unsigned short> (val);              \
+        }                                                       \
       else if (flags.has (SNPRINTF_CHAR))                       \
-        val = static_cast<unsigned char> (val)
+        {                                                       \
+          val = static_cast<unsigned char> (val);               \
+        }
 
 #define GET_ARG(MEMBER, TYPE) \
       (posn ? static_cast<TYPE> (pos_arg[posn].MEMBER) : va_arg (ap, TYPE))
-
-      ACE_UINT64 val;
-      ACE_INT64 sval;
-      long double fval;
-      wchar_t tmp_wstr[2] = {};
 
       // Parse conversion specifier (diouxXfFeEgGaAcCsSpn) and convert arg
       char spec = *fmt++;
@@ -1703,19 +1729,21 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
       switch (spec)
         {
         case 'd': case 'i':
-          if (posn)
-            {
-              sval = flags.has_some (SNPRINTF_LARGE_INT)
-                ? pos_arg[posn].i64 : pos_arg[posn].i;
-            }
-          else if (flags.has (SNPRINTF_LONGLONG))
-            {
-              sval = va_arg (ap, long long);
-            }
-          else if (flags.has (SNPRINTF_LONG))
-            {
-              sval = va_arg (ap, long);
-            }
+          {
+            ACE_INT64 sval;
+            if (posn)
+              {
+                sval = flags.has_some (SNPRINTF_LARGE_INT)
+                  ? pos_arg[posn].i64 : pos_arg[posn].i;
+              }
+            else if (flags.has (SNPRINTF_LONGLONG))
+              {
+                sval = va_arg (ap, long long);
+              }
+            else if (flags.has (SNPRINTF_LONG))
+              {
+                sval = va_arg (ap, long);
+              }
 #ifndef ACE_LACKS_STDINT_H
             else if (flags.has (SNPRINTF_INTMAX))
               {
@@ -1744,56 +1772,51 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
                 sval = static_cast<signed char> (sval);
               }
 
-          flags.value (sval);
-          sb.conv_int (sval, flags, width, precision);
-          break;
+            flags.value (sval);
+            sb.conv_int (sval, flags, width, precision);
+            break;
+          }
 
         case 'o':
-          GET_UNSIGNED_VA;
-          sb.conv_int (val, flags, width, precision, 8);
-          break;
+          {
+            ACE_UINT64 val;
+            GET_UNSIGNED_VA;
+            sb.conv_int (val, flags, width, precision, 8);
+            break;
+          }
 
         case 'u':
-          GET_UNSIGNED_VA;
-          sb.conv_int (val, flags, width, precision);
-          break;
+          {
+            ACE_UINT64 val;
+            GET_UNSIGNED_VA;
+            sb.conv_int (val, flags, width, precision);
+            break;
+          }
 
         case 'x':
-          GET_UNSIGNED_VA;
-          sb.conv_int (val, flags, width, precision, 16);
-          break;
+          {
+            ACE_UINT64 val;
+            GET_UNSIGNED_VA;
+            sb.conv_int (val, flags, width, precision, 16);
+            break;
+          }
 
         case 'f':
-          fval = posn ? pos_arg[posn].f :
-            (flags.has (SNPRINTF_LONGDOUBLE) ? va_arg (ap, long double)
-             : va_arg (ap, double));
-          sb.conv_float (fval, flags, width, precision);
-          break;
-
         case 'e':
-          fval = posn ? pos_arg[posn].f :
-            (flags.has (SNPRINTF_LONGDOUBLE) ? va_arg (ap, long double)
-             : va_arg (ap, double));
-          sb.conv_float (fval, flags, width, precision);
-          break;
-
         case 'g':
-          fval = posn ? pos_arg[posn].f :
-            (flags.has (SNPRINTF_LONGDOUBLE) ? va_arg (ap, long double)
-             : va_arg (ap, double));
-          sb.conv_float (fval, flags, width, precision);
-          break;
-
         case 'a':
-          fval = posn ? pos_arg[posn].f :
-            (flags.has (SNPRINTF_LONGDOUBLE) ? va_arg (ap, long double)
-             : va_arg (ap, double));
-          sb.conv_float (fval, flags, width, precision);
-          break;
+          {
+            long double fval = posn ? pos_arg[posn].f :
+              (flags.has (SNPRINTF_LONGDOUBLE) ? va_arg (ap, long double)
+               : va_arg (ap, double));
+            sb.conv_float (fval, flags, width, precision);
+            break;
+          }
 
         case 'c':
           if (flags.has (SNPRINTF_LONG))
             {
+              wchar_t tmp_wstr[2] {};
               *tmp_wstr = static_cast<wchar_t> (
                 posn ? pos_arg[posn].ui64 : va_arg (ap, ACE_WINT_T_VA_ARG));
               sb.conv_str (tmp_wstr, flags, width, precision);
@@ -1817,9 +1840,11 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
           break;
 
         case 'p':
-          val = reinterpret_cast<ACE_UINT64> (GET_ARG (p, void *));
-          sb.conv_int (val, flags, width, precision, 16);
-          break;
+          {
+            ACE_UINT64 val = reinterpret_cast<ACE_UINT64> (GET_ARG (p, void *));
+            sb.conv_int (val, flags, width, precision, 16);
+            break;
+          }
 
         case 'n':
           if (flags.has (SNPRINTF_LONGLONG))

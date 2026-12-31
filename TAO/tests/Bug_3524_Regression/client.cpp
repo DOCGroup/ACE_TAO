@@ -2,17 +2,16 @@
 #include <iterator>
 #include "ace/Synch.h"
 #include "testC.h"
-
-ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+#include <iterator>
 
 int
-parse_args (int argc, ACE_TCHAR * argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
         ior = get_opts.opt_arg ();
@@ -21,7 +20,7 @@ parse_args (int argc, ACE_TCHAR * argv[])
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("usage:  %s ")
-                           ACE_TEXT ("-v ")
+                           ACE_TEXT ("-k <iorfile> ")
                            ACE_TEXT ("\n"),
                            argv [0]),
                           -1);
@@ -1348,6 +1347,12 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
+      ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+      if (parse_args (argc, argv, ior) != 0)
+      {
+        return 1;
+      }
+
       ::Test::vtp_init *vtp_factory {};
       ACE_NEW_THROW_EX (vtp_factory,
                         ::Test::vtp_init,
@@ -1357,9 +1362,6 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       orb->register_value_factory (vtp_factory->tao_repository_id (),
                                    vtp_factory);
-
-      if (parse_args (argc, argv) != 0)
-        return 1;
 
       CORBA::Object_var const object = orb->string_to_object (ior);
 

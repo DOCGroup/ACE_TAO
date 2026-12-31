@@ -9,11 +9,10 @@
 #define TAO_STORABLE_BASE_H
 
 #include "tao/TAO_Export.h"
-#include <string>
 #include "tao/orbconf.h"
 #include "tao/CDR.h"
 
-#include "ace/SString.h"
+#include <string>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
@@ -123,7 +122,7 @@ namespace TAO
     bool retry_on_ebadf_;
 
   private:
-    Storable_State state_;
+    Storable_State state_ {goodbit};
   };
 
   /// Base class for exceptions thrown when encountering
@@ -132,7 +131,7 @@ namespace TAO
   {
   public:
     Storable_Exception () = delete;
-    Storable_Exception (std::string const &file_name);
+    explicit Storable_Exception (std::string const &file_name);
     virtual ~Storable_Exception ();
 
     std::string const & get_file_name () const;

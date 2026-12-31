@@ -25,7 +25,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_GIOP_Locate_Request_Header
 {
 public:
+  TAO_GIOP_Locate_Request_Header (TAO_GIOP_Locate_Request_Header const &) = delete;
   TAO_GIOP_Locate_Request_Header &operator= (TAO_GIOP_Locate_Request_Header const &) = delete;
+  TAO_GIOP_Locate_Request_Header (TAO_GIOP_Locate_Request_Header &&) = delete;
   TAO_GIOP_Locate_Request_Header &operator= (TAO_GIOP_Locate_Request_Header &&) = delete;
   TAO_GIOP_Locate_Request_Header () = delete;
   TAO_GIOP_Locate_Request_Header (TAO_InputCDR &msg,
@@ -56,11 +58,8 @@ private:
   /// Profile info.
   TAO_Tagged_Profile profile_;
 
-  /// Object Key
-  TAO::ObjectKey object_key_;
-
-  /// Incoming CDR stream
-  TAO_InputCDR *incoming_;
+  /// Borrowed incoming CDR stream.
+  TAO_InputCDR * const incoming_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

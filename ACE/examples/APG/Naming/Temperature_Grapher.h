@@ -1,9 +1,8 @@
 #ifndef TEMPERATURE_GRAPHER_H
 #define TEMPERATURE_GRAPHER_H
 
-#include "Thermometer.h"
-#include "Temperature_Grapher_Options.h"
 #include "Naming_Context.h"
+#include "Temperature_Grapher_Options.h"
 
 class Temperature_Grapher
 {
@@ -20,10 +19,9 @@ public: Temperature_Grapher (Temperature_Grapher_Options const &opt, Naming_Cont
 protected:
   void update_graph ();
 
-  private:
-    Thermometer * thermometer_;
-    Temperature_Grapher_Options const &opt_;
-    Naming_Context &naming_context_;
-  };
+private:
+  Temperature_Grapher_Options const &opt_;
+  Naming_Context &naming_context_;
+};
 
 #endif /* TEMPERATURE_GRAPHER_H */

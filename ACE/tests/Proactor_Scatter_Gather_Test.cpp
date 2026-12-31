@@ -23,7 +23,6 @@
  *  @author Edan Ayal <edanayal@yahoo.com> */
 
 #include "test_config.h"
-#include <cstring>
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO)
   // This currently only works on Win32 platforms (NT SP2 and above).
@@ -36,11 +35,13 @@
 #include "ace/Asynch_Connector.h"
 #include "ace/Mem_Map.h"
 #include "ace/OS_NS_math.h"
+#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/SOCK_Connector.h"
 #include <algorithm>
+#include <cstring>
 #include <memory>
 
 // For the Acceptor/Connector handlers maintenance lists

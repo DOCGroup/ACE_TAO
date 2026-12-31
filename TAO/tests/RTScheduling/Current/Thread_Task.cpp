@@ -2,6 +2,7 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
 #include <cstring>
+#include <new>
 
 Thread_Task::Thread_Task (CORBA::ORB_ptr orb)
  : orb_ (CORBA::ORB::_duplicate (orb))
@@ -13,13 +14,19 @@ Thread_Task::activate_task (int thr_count)
 {
   try
     {
-      ACE_NEW_RETURN (shutdown_lock_,
-                      TAO_SYNCH_MUTEX,
-                      -1);
+      this->shutdown_lock_.reset (new (std::nothrow) TAO_SYNCH_MUTEX);
+      if (!this->shutdown_lock_)
+        {
+          errno = ENOMEM;
+          return -1;
+        }
 
-      ACE_NEW_RETURN (lock_,
-                      TAO_SYNCH_MUTEX,
-                      -1);
+      this->lock_.reset (new (std::nothrow) TAO_SYNCH_MUTEX);
+      if (!this->lock_)
+        {
+          errno = ENOMEM;
+          return -1;
+        }
 
       active_thread_count_ = thr_count;
 
@@ -125,7 +132,7 @@ Thread_Task::svc ()
                     "Segment Names for DT %B :\n",
                     count));
 
-        for (unsigned int i = 0; i < segment_name_list->length (); i ++)
+        for (CORBA::ULong i {}; i < segment_name_list->length (); ++i)
           {
             ACE_DEBUG ((LM_DEBUG,
                         "%C\n",
@@ -165,10 +172,4 @@ Thread_Task::svc ()
     }
 
   return 0;
-}
-
-Thread_Task::~Thread_Task ()
-{
-  delete shutdown_lock_;
-  delete lock_;
 }

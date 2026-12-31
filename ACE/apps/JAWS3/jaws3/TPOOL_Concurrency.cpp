@@ -1,6 +1,5 @@
-#include "ace/OS_NS_stdlib.h"
-#include <cstdlib>
 #include "ace/Message_Block.h"
+#include <cstdlib>
 
 #ifndef JAWS_BUILD_DLL
 #define JAWS_BUILD_DLL
@@ -30,8 +29,7 @@ JAWS_TPOOL_Concurrency::JAWS_TPOOL_Concurrency ()
     this->number_of_threads_ = 5;
   }
 
-  int r;
-  r = this->activate ( THR_BOUND | THR_JOINABLE, this->number_of_threads_);
+  int const r = this->activate ( THR_BOUND | THR_JOINABLE, this->number_of_threads_);
 
   if (r < 0)
     {

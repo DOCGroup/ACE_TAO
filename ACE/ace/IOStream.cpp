@@ -503,9 +503,7 @@ ACE_Streambuf::fillbuf ()
 }
 
 ACE_Streambuf::ACE_Streambuf (u_int streambuf_size, int io_mode)
-  : eback_saved_ (0),  // to avoid Purify UMR
-    pbase_saved_ (0),  // to avoid Purify UMR
-    get_mode_ (1),
+  : get_mode_ (1),
     put_mode_ (2),
     mode_ (io_mode),
     streambuf_size_ (streambuf_size),
@@ -582,7 +580,7 @@ ACE_Streambuf::reset_get_buffer (char *newBuffer,
   // the variables below.  Initially, they all point to the beginning
   // of our read-dedicated buffer.
   //
-  if (newBuffer)
+  if (newBuffer != nullptr)
     {
       if (streambuf_size_ != _streambuf_size)
         {
@@ -635,7 +633,7 @@ ACE_Streambuf::reset_put_buffer (char *newBuffer,
   // Again to switch quickly between modes, we keep copies of
   // these three pointers.
   //
-  if (newBuffer)
+  if (newBuffer != nullptr)
     {
       if (streambuf_size_ != _streambuf_size)
         {

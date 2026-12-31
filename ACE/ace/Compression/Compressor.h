@@ -15,7 +15,6 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-#include "ace/Guard_T.h"
 #include "ace/Thread_Mutex.h"
 #include "ace/Synch_Traits.h"
 
@@ -99,7 +98,8 @@ public:
   ACE_Compressor &operator= (ACE_Compressor &&) = delete;
 
 protected:
-  ACE_Compressor(ACE_CompressorId compressor_id, ACE_UINT32 compression_level = 0); // Must be inherited.
+  /// Must be inherited.
+  explicit ACE_Compressor (ACE_CompressorId compressor_id, ACE_UINT32 compression_level = 0);
 
   virtual void update_stats (ACE_UINT64 uncompressed_bytes, ACE_UINT64 compressed_bytes);
 

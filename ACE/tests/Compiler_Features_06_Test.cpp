@@ -51,7 +51,7 @@ run_main (int, ACE_TCHAR *[])
     }
 
   // ... and the booleans says that it is already in the set ...
-  if (r.second == true)
+  if (r.second)
     {
       status = 1;
       ACE_ERROR ((LM_ERROR, ACE_TEXT("Expected duplicate insert to fail")));
@@ -66,11 +66,9 @@ run_main (int, ACE_TCHAR *[])
 
   // ... add all the numbers to validate that they are there ...
   int sum {};
-  for(collection::iterator i = c.begin(), end = c.end();
-      i != end;
-      ++i)
+  for (int value : c)
     {
-      sum += *i;
+      sum += value;
     }
 
   // ... remember Euler ...

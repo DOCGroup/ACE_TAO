@@ -5,7 +5,6 @@
 #include "orbsvcs/Notify/notify_serv_export.h"
 #include "orbsvcs/Notify/Topology_Object.h"
 #include "orbsvcs/Notify/Event.h"
-#include <ace/Vector_T.h>
 #include <ace/Bound_Ptr.h>
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -25,8 +24,6 @@ class Delivery_Request;
 /// A reference-counted smart pointer to a Delivery_Request.
 using Delivery_Request_Ptr = ACE_Strong_Bound_Ptr<Delivery_Request, TAO_SYNCH_MUTEX>;
 
-using Delivery_Request_Queue = ACE_Unbounded_Queue<Delivery_Request_Ptr>;
-
 // Forward declarations of TAO_Notify classes/pointers/collections referenced
 // in this header
 
@@ -43,7 +40,6 @@ using Routing_Slip_Ptr = ACE_Strong_Bound_Ptr<Routing_Slip, TAO_SYNCH_MUTEX>;
 class TAO_Notify_Serv_Export Delivery_Request
 {
 public:
-  Delivery_Request& operator= (Delivery_Request const&) = delete;
   /// Normal constructor
   /// \param routing_slip the routing slip that owns this Delivery Request.
   /// \param request_id an id that identifies this Delivery Request to the Routing Slip.
@@ -66,6 +62,8 @@ public:
   ~Delivery_Request ();
   Delivery_Request (Delivery_Request&&) = delete;
   Delivery_Request& operator= (Delivery_Request&&) = delete;
+  Delivery_Request (Delivery_Request const&) = delete;
+  Delivery_Request& operator= (Delivery_Request const&) = delete;
 
   /// \brief A method to indicate the delivery is complete.
   ///
@@ -102,17 +100,9 @@ public:
   /// expose routing slip method
   void dispatch (TAO_Notify_ProxySupplier * proxy_supplier, bool filter);
 
-  // Meaningless, but needed by ACE_Vector on some platforms (gcc2.x LynxOS)
-  bool operator == (Delivery_Request const & rhs) const;
-  // Meaningless, but needed by ACE_Vector on some platforms
-  bool  operator != (Delivery_Request const & rhs) const;
-
 private:
   /// No null constructor.
   Delivery_Request ();
-  /// No copy constructor.
-  Delivery_Request (Delivery_Request const & rhs);
-  /// no assignment operator
 
 private:
   Routing_Slip_Ptr routing_slip_;

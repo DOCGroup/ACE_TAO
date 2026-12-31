@@ -101,7 +101,7 @@ FT::ObjectGroupRefVersion get_ft_group_version(IOP::ServiceContext_var service_c
 
   CORBA::Boolean byte_order;
 
-  if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+  if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
   {
     throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
   }
@@ -110,7 +110,7 @@ FT::ObjectGroupRefVersion get_ft_group_version(IOP::ServiceContext_var service_c
 
   FT::FTGroupVersionServiceContext fgvsc;
 
-  if ((cdr >> fgvsc) == 0)
+  if (!(cdr >> fgvsc))
   {
     throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
   }
@@ -160,7 +160,7 @@ void ForwardCtrlServerInterceptor::send_reply (PortableInterceptor::ServerReques
       //if (!(cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)))
       //ACE_THROW (CORBA::MARSHAL ());
 
-      if ((cdr << forward.in() ) == 0 )
+      if (!(cdr << forward.in ()))
       {
         throw CORBA::MARSHAL ();
       }
@@ -177,7 +177,7 @@ void ForwardCtrlServerInterceptor::send_reply (PortableInterceptor::ServerReques
 
       // Now copy over each byte.
       char* base = mb.data_block ()->base ();
-      for(CORBA::ULong i {}; i < length; i++)
+      for(CORBA::ULong i {}; i < length; ++i)
         {
           sc.context_data[i] = base[i];
         }

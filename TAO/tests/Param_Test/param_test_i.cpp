@@ -5,8 +5,8 @@
 
 #include "param_test_i.h"
 
+#include <string>
 #include "tao/debug.h"
-#include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_wchar.h"
 #include "ace/OS_NS_string.h"
 
@@ -23,9 +23,9 @@ Coffee_i::~Coffee_i () = default;
 Coffee::Desc *
 Coffee_i::description ()
 {
-  Coffee::Desc *desc = new Coffee::Desc;
+  Coffee::Desc_var desc (new Coffee::Desc);
   desc->name = CORBA::string_dup (this->name_.in ());
-  return desc;
+  return desc._retn ();
 }
 
 // set attribute
@@ -83,13 +83,14 @@ Param_Test_i::test_unbounded_string (char const *s1,
                                      char *&s2,
                                      CORBA::String_out s3)
 {
-  char *retstr = CORBA::string_dup (s1);
+  CORBA::String_var retstr (CORBA::string_dup (s1));
   s3 = CORBA::string_dup (s1);
-  char *tmp = CORBA::string_alloc (2*ACE_OS::strlen (s2));
-  ACE_OS::sprintf (tmp, "%s%s", s2, s2);
+  std::string doubled (s2);
+  doubled += s2;
+  CORBA::String_var tmp (CORBA::string_dup (doubled.c_str ()));
   CORBA::string_free (s2);
-  s2 = tmp;
-  return retstr;
+  s2 = tmp._retn ();
+  return retstr._retn ();
 }
 
 // test bounded strings. For return and out types, we return duplicates of
@@ -100,13 +101,14 @@ Param_Test_i::test_bounded_string (char const *s1,
                                    char *&s2,
                                    CORBA::String_out s3)
 {
-  char *retstr = CORBA::string_dup (s1);
+  CORBA::String_var retstr (CORBA::string_dup (s1));
   s3 = CORBA::string_dup (s1);
-  char *tmp = CORBA::string_alloc (2*ACE_OS::strlen (s2));
-  ACE_OS::sprintf (tmp, "%s%s", s2, s2);
+  std::string doubled (s2);
+  doubled += s2;
+  CORBA::String_var tmp (CORBA::string_dup (doubled.c_str ()));
   CORBA::string_free (s2);
-  s2 = tmp;
-  return retstr;
+  s2 = tmp._retn ();
+  return retstr._retn ();
 }
 
 // test unbounded strings. For return and out types, we return duplicates of
@@ -117,10 +119,10 @@ Param_Test_i::test_unbounded_wstring (CORBA::WChar const *ws1,
                                       CORBA::WChar *&ws2,
                                       CORBA::WString_out ws3)
 {
-  CORBA::WChar *retwstr = CORBA::wstring_dup (ws1);
+  CORBA::WString_var retwstr (CORBA::wstring_dup (ws1));
   ws3 = CORBA::wstring_dup (ws1);
   CORBA::ULong const len = ACE_OS::wslen (ws2);
-  CORBA::WChar *tmp = CORBA::wstring_alloc (2*len);
+  CORBA::WString_var tmp (CORBA::wstring_alloc (2*len));
   for (CORBA::ULong i {}; i < 2; ++i)
     {
       for (CORBA::ULong j {}; j < len; ++j)
@@ -130,8 +132,8 @@ Param_Test_i::test_unbounded_wstring (CORBA::WChar const *ws1,
     }
   tmp[2*len] = 0;
   CORBA::wstring_free (ws2);
-  ws2 = tmp;
-  return retwstr;
+  ws2 = tmp._retn ();
+  return retwstr._retn ();
 }
 
 // test bounded strings. For return and out types, we return duplicates of
@@ -142,10 +144,10 @@ Param_Test_i::test_bounded_wstring (CORBA::WChar const *ws1,
                                     CORBA::WChar *&ws2,
                                     CORBA::WString_out ws3)
 {
-  CORBA::WChar *retwstr = CORBA::wstring_dup (ws1);
+  CORBA::WString_var retwstr (CORBA::wstring_dup (ws1));
   ws3 = CORBA::wstring_dup (ws1);
   CORBA::ULong const len = ACE_OS::wslen (ws2);
-  CORBA::WChar *tmp = CORBA::wstring_alloc (2*len);
+  CORBA::WString_var tmp (CORBA::wstring_alloc (2*len));
   for (CORBA::ULong i {}; i < 2; ++i)
     {
       for (CORBA::ULong j {}; j < len; ++j)
@@ -155,8 +157,8 @@ Param_Test_i::test_bounded_wstring (CORBA::WChar const *ws1,
     }
   tmp[2*len] = 0;
   CORBA::wstring_free (ws2);
-  ws2 = tmp;
-  return retwstr;
+  ws2 = tmp._retn ();
+  return retwstr._retn ();
 }
 
 // test for fixed structures. Just copy the in parameter into all the others

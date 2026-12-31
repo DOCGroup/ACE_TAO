@@ -3,10 +3,6 @@
 #include "tao/CodecFactory/CodecFactory.h"
 #include <iostream>
 
-// Implementation skeleton constructor
-
-// Implementation skeleton destructor
-
 void Messenger_i::send_message (CORBA::OctetSeq const& user_name)
 {
   try

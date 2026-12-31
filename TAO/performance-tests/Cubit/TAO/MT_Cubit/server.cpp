@@ -138,9 +138,10 @@ Server::write_iors ()
 
   FILE *ior_f {};
 
-  if (GLOBALS::instance ()->ior_file != 0)
-    ior_f = ACE_OS::fopen (GLOBALS::instance ()->ior_file,
-                           "w");
+  if (GLOBALS::instance ()->ior_file)
+    {
+      ior_f = ACE_OS::fopen (GLOBALS::instance ()->ior_file.get (), "w");
+    }
 
   for (j = 0;
        j < GLOBALS::instance ()->num_of_objs;

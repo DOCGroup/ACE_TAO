@@ -59,7 +59,7 @@ private:
   ACE_CString ior_;
 
   /// The filename that stores the ior of the server
-  ACE_TCHAR const* ior_file_name_;
+  ACE_TCHAR const *ior_file_name_ { ACE_TEXT ("chat.ior") };
 
   /// Nickname of the user chatting.
   ACE_CString nickname_;

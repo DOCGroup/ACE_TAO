@@ -15,7 +15,7 @@ namespace ACE_RMCast
   class Retransmit : public Element
   {
   public:
-    Retransmit (Parameters const& params);
+    explicit Retransmit (Parameters const& params);
 
     void out_start (Out_Element* out) override;
 
@@ -36,7 +36,7 @@ namespace ACE_RMCast
       {
       }
 
-      Descr (Message_ptr msg)
+      explicit Descr (Message_ptr msg)
           : msg_ (msg), count_ (0)
       {
       }

@@ -1,7 +1,9 @@
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 
+#ifndef TMCAST_LINK_LISTENER_HPP
+#define TMCAST_LINK_LISTENER_HPP
+
 // OS primitives
-#include <ace/OS_NS_string.h>
 #include <ace/OS_NS_stdlib.h>
 #include <ace/Synch.h>
 #include <ace/SOCK_Dgram_Mcast.h>
@@ -19,10 +21,7 @@ namespace ACE_TMCast
   class LinkData : public virtual Message
   {
   public:
-    LinkData (Protocol::MessageHeader const* header,
-              void* payload,
-              size_t size)
-        : size_ (size)
+    LinkData (void const* header, void const* payload, size_t size) : size_ (size)
     {
       std::memcpy (std::addressof (header_), header, sizeof (Protocol::MessageHeader));
       std::memcpy (payload_, payload, size_);
@@ -44,6 +43,13 @@ namespace ACE_TMCast
     size () const
     {
       return size_;
+    }
+
+    bool
+    valid () const
+    {
+      return header_.length == sizeof header_ + size_
+        && std::memchr (header_.member_id.id, '\0', sizeof header_.member_id.id) != nullptr;
     }
 
   private:
@@ -96,7 +102,7 @@ namespace ACE_TMCast
     static ACE_THR_FUNC_RETURN
     thread_thunk (void* arg)
     {
-      LinkListener* obj = reinterpret_cast<LinkListener*> (arg);
+      LinkListener* obj = static_cast<LinkListener*> (arg);
 
       obj->execute ();
       return ACE_THR_FUNC_RETURN_NULL;
@@ -105,8 +111,6 @@ namespace ACE_TMCast
     void
     execute ()
     {
-      char msg[Protocol::MAX_MESSAGE_SIZE];
-
       ssize_t header_size = sizeof (Protocol::MessageHeader);
 
       // OS::Time timeout (1000000); // one millisecond
@@ -117,6 +121,8 @@ namespace ACE_TMCast
       {
         while (true)
         {
+          char msg[Protocol::MAX_MESSAGE_SIZE];
+
           // Check control message queue
 
           {
@@ -137,16 +143,14 @@ namespace ACE_TMCast
 
           if (n != -1)
           {
-            if (n < header_size) throw false;
-
-            Protocol::MessageHeader* header =
-              reinterpret_cast<Protocol::MessageHeader*> (msg);
+            if (n < header_size)
+              {
+                continue;
+              }
 
             MessageQueueAutoLock lock (out_);
 
-            out_.push (MessagePtr (new LinkData (header,
-                                                 msg + header_size,
-                                                 n - header_size)));
+            out_.push (MessagePtr (new LinkData (msg, msg + header_size, n - header_size)));
           }
         }
       }
@@ -169,3 +173,5 @@ namespace ACE_TMCast
     MessageQueue  control_;
   };
 }
+
+#endif // TMCAST_LINK_LISTENER_HPP

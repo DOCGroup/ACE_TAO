@@ -27,8 +27,7 @@ TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const &attr, TAO
     consumer_reconnect_ (attr.consumer_reconnect),
     supplier_reconnect_ (attr.supplier_reconnect),
     disconnect_callbacks_ (attr.disconnect_callbacks),
-    destroy_on_shutdown_ (attr.destroy_on_shutdown),
-    destroyed_ (0)
+    destroy_on_shutdown_ (attr.destroy_on_shutdown)
 {
   if (this->factory_ == nullptr)
     {
@@ -81,7 +80,7 @@ namespace
 {
   struct ShutdownHandler : ACE_Event_Handler
   {
-    ShutdownHandler (CORBA::ORB_ptr orb)
+    explicit ShutdownHandler (CORBA::ORB_ptr orb)
       : orb_ (CORBA::ORB::_duplicate (orb)) {}
     CORBA::ORB_var orb_;
 
@@ -272,7 +271,7 @@ TAO_CEC_TypedEventChannel::cache_interface_description (char const *interface_)
           this->base_interfaces_ = fid->base_interfaces;
           if (TAO_debug_level >= 10)
             {
-              for (CORBA::ULong base {}; base<fid->base_interfaces.length(); base++)
+              for (CORBA::ULong base {}; base < fid->base_interfaces.length (); ++base)
                 {
                   ORBSVCS_DEBUG ((LM_DEBUG,
                               ACE_TEXT ("***** Base interface %C found on interface %C *****\n"),
@@ -282,12 +281,12 @@ TAO_CEC_TypedEventChannel::cache_interface_description (char const *interface_)
             }
 
           // Obtain the operations
-          for (CORBA::ULong oper {}; oper<fid->operations.length(); oper++)
+          for (CORBA::ULong oper {}; oper < fid->operations.length (); ++oper)
             {
               if (TAO_debug_level >= 10)
                 {
                   ORBSVCS_DEBUG ((LM_DEBUG,
-                              ACE_TEXT ("***** Operation %C found on interface %C, num params %d *****\n"),
+                              ACE_TEXT ("***** Operation %C found on interface %C, num params %u *****\n"),
                               fid->operations[oper].name.in(),
                               interface_,
                               fid->operations[oper].parameters.length() ));
@@ -297,7 +296,7 @@ TAO_CEC_TypedEventChannel::cache_interface_description (char const *interface_)
               CORBA::ULong const num_params = fid->operations[oper].parameters.length();
               TAO_CEC_Operation_Params *oper_params = new TAO_CEC_Operation_Params (num_params);
 
-              for (CORBA::ULong param {}; param<num_params; param++)
+              for (CORBA::ULong param {}; param < num_params; ++param)
                 {
                   oper_params->parameters_[param].name_ = fid->operations[oper].parameters[param].name.in();
                   oper_params->parameters_[param].type_ = fid->operations[oper].parameters[param].type;
@@ -495,7 +494,7 @@ TAO_CEC_TypedEventChannel::create_operation_list (TAO_CEC_Operation_Params *oper
 {
   this->orb_->create_list (0, new_list);
 
-  for (CORBA::ULong param {}; param<oper_params->num_params_; param++)
+  for (CORBA::ULong param {}; param < oper_params->num_params_; ++param)
     {
       CORBA::Any any_1;
       any_1._tao_set_typecode(oper_params->parameters_[param].type_.in ());

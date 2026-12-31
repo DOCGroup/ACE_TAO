@@ -1,7 +1,6 @@
 #include "ace/Message_Block.h"
 #include "ace/SOCK_Stream.h"
 #include "ace/Filecache.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_uio.h"
 #include "ace/OS_NS_sys_socket.h"
@@ -20,38 +19,11 @@
 JAWS_IO::JAWS_IO ()
   : handle_ (ACE_INVALID_HANDLE),
     handler_ (nullptr),
-    inet_addr_ (0),
     acceptor_ (nullptr)
 {
 }
 
 JAWS_IO::~JAWS_IO () = default;
-
-#if 0
-ACE_HANDLE
-JAWS_IO::handle ()
-{
-  return this->handle_;
-}
-
-void
-JAWS_IO::handle (ACE_HANDLE handle)
-{
-  this->handle_ = handle;
-}
-
-void
-JAWS_IO::handler (JAWS_IO_Handler *handler)
-{
-  this->handler_ = handler;
-}
-
-void
-JAWS_IO::acceptor (JAWS_IO_Acceptor *acceptor)
-{
-  this->acceptor_ = acceptor;
-}
-#endif /* 0 */
 
 JAWS_Synch_IO::JAWS_Synch_IO ()
 {

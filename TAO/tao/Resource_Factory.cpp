@@ -1,5 +1,4 @@
 #include "tao/Resource_Factory.h"
-#include <string>
 #include "tao/Protocol_Factory.h"
 #include "tao/orbconf.h"
 #include "ace/ACE.h"
@@ -7,17 +6,11 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Protocol_Item::TAO_Protocol_Item (std::string const &name)
-  : name_ (name),
-    factory_ (nullptr),
-    factory_owner_ (0)
+  : name_ (name)
 {
 }
 
-TAO_Protocol_Item::~TAO_Protocol_Item ()
-{
-  if (this->factory_owner_ == 1)
-    delete this->factory_;
-}
+TAO_Protocol_Item::~TAO_Protocol_Item () = default;
 
 std::string const &
 TAO_Protocol_Item::protocol_name () const
@@ -35,8 +28,23 @@ void
 TAO_Protocol_Item::factory (TAO_Protocol_Factory *factory,
                             int owner)
 {
+  if (owner == 1)
+    {
+      if (this->owned_factory_.get () != factory)
+      {
+        this->owned_factory_.reset (factory);
+      }
+    }
+  else if (this->owned_factory_.get () == factory)
+    {
+      this->owned_factory_.release ();
+    }
+  else
+    {
+      this->owned_factory_.reset ();
+    }
+
   this->factory_ = factory;
-  this->factory_owner_ = owner;
 }
 
 TAO_Resource_Factory::TAO_Resource_Factory () = default;

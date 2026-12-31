@@ -7,7 +7,6 @@
 #define TAO_STRING_MANAGER_T
 
 #include /**/ "ace/pre.h"
-#include <cstring>
 
 #include /**/ "tao/TAO_Export.h"
 
@@ -20,6 +19,7 @@
 #include "tao/String_Traits_Base_T.h"
 
 #include <algorithm>
+#include <cstring>
 #include <functional>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

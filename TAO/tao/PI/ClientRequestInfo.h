@@ -72,7 +72,7 @@ public:
   TAO_ClientRequestInfo &operator= (TAO_ClientRequestInfo const &) = delete;
   TAO_ClientRequestInfo (TAO_ClientRequestInfo &&) = delete;
   TAO_ClientRequestInfo &operator= (TAO_ClientRequestInfo &&) = delete;
-  TAO_ClientRequestInfo (TAO::Invocation_Base *invocation);
+  explicit TAO_ClientRequestInfo (TAO::Invocation_Base *invocation);
 
   /// Return an ID unique to the current request.  This request ID may
   /// or may not be the same as the GIOP request ID.
@@ -188,6 +188,7 @@ public:
   */
 
 private:
+private:
   bool parameter_list (Dynamic::ParameterList &param_list);
 
   bool exception_list (Dynamic::ExceptionList &exception_list);
@@ -208,7 +209,7 @@ private:
       IOP::ServiceId id);
 
 private:
-  /// Pointer to the invocation object.
+  /// Non-owning pointer to the invocation currently being intercepted.
   TAO::Invocation_Base *invocation_;
 
   /// The "Request Scope Current" (RSC) object, as required by

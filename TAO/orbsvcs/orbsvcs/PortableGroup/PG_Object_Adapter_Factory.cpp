@@ -6,8 +6,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_PG_Object_Adapter_Factory::TAO_PG_Object_Adapter_Factory () = default;
-
 TAO_Adapter *
 TAO_PG_Object_Adapter_Factory::create (TAO_ORB_Core * orb_core)
 {

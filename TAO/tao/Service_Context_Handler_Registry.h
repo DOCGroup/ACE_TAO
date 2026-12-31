@@ -35,9 +35,8 @@ class TAO_Export TAO_Service_Context_Registry
     TAO_Service_Context_Registry () = default;
     ~TAO_Service_Context_Registry ();
 
-    /**
-     * Bind a new entry in the registry
-     */
+    /// Bind a new entry, taking ownership of the handler.
+    /// The handler is destroyed if the ID is already registered.
     int bind (IOP::ServiceId id, TAO_Service_Context_Handler *handler);
 
     /**
@@ -63,7 +62,6 @@ class TAO_Export TAO_Service_Context_Registry
     using key_type = Table::key_type;
     using data_type = Table::data_type;
     using value_type = Table::value_type;
-    using size_type = Table::size_type;
     using iterator = value_type *;
 
     Table registry_;

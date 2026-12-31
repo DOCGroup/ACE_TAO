@@ -8,7 +8,6 @@
 #define TAO_ROOT_POA_H
 
 #include /**/ "ace/pre.h"
-#include <string>
 
 #include "tao/PortableServer/portableserver_export.h"
 
@@ -44,6 +43,7 @@
 
 #include "ace/SString.h"
 
+#include <string>
 #include <utility>
 #include <vector>
 #include "ace/Hash_Map_Manager_T.h"
@@ -534,6 +534,9 @@ protected:
                                    char const *type_id,
                                    CORBA::Short priority);
 
+  /// Encode endpoints after successful profile creation and require at least one profile.
+  static void encode_profile_endpoints (TAO_MProfile &mprofile, TAO_Acceptor_Filter &filter, int creation_result);
+
   TAO_Stub *create_stub_object (TAO::ObjectKey const &object_key,
                                 char const *type_id,
                                 CORBA::PolicyList *policy_list,
@@ -691,7 +694,7 @@ protected:
   /// Adapter created and released through ort_adapter_factory_.
   TAO::ORT_Adapter *ort_adapter_ {};
 
-  /// Pointer to the object reference template adapter factory.
+  /// Borrowed from the ORB configuration; the configuration owns the factory.
   TAO::ORT_Adapter_Factory *ort_adapter_factory_ {};
 
   /// Adapter can be accepting, rejecting etc.
@@ -699,6 +702,7 @@ protected:
 
   TAO::Portable_Server::Cached_Policies cached_policies_;
 
+  /// Borrowed from the ACE dynamic service repository.
   TAO_Network_Priority_Hook *network_priority_hook_ {};
 
   TAO::Portable_Server::Active_Policy_Strategies active_policy_strategies_;
@@ -722,7 +726,7 @@ protected:
 
   TAO_ORB_Core &orb_core_;
 
-  /// The object adapter we belong to
+  /// Borrowed from the object adapter that owns this POA.
   TAO_Object_Adapter *object_adapter_;
 
   CORBA::Boolean cleanup_in_progress_ {};
@@ -738,6 +742,7 @@ protected:
   TAO_SYNCH_CONDITION servant_deactivation_condition_;
 
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
+  /// Borrowed from the ACE dynamic service repository.
   TAO_Acceptor_Filter_Factory * filter_factory_ {};
 #endif
 
@@ -749,6 +754,8 @@ public:
 
   struct Key_To_Object_Params
   {
+    /// Borrowed arguments for the synchronous invoke_key_to_object path.
+    /// The caller-owned values must remain valid until that call returns.
     PortableServer::ObjectId_var *system_id_ {};
     char const *type_id_ {};
     TAO_ServantBase *servant_ {};
@@ -816,9 +823,7 @@ private:
   /// Lazily created singleton, explicitly deleted by fini().
   static TAO_POA_Static_Resources* instance_;
 
-  /// Mostly unused variable whose sole purpose is to enforce
-  /// the instantiation of a TAO_POA_Static_Resources instance
-  /// at initialization time.
+  /// Non-owning reference that forces singleton initialization at load time.
   static TAO_POA_Static_Resources* initialization_reference_;
 };
 

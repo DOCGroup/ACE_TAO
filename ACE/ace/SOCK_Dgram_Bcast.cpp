@@ -2,9 +2,9 @@
 
 #include "ace/Log_Category.h"
 #include "ace/ACE.h"
-#include "ace/OS_NS_string.h"
 #include "ace/os_include/net/os_if.h"
 #include "ace/OS_NS_netdb.h"
+#include "ace/OS_NS_stropts.h"
 #include "ace/OS_Memory.h"
 #include <cstring>
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -63,7 +63,6 @@ ACE_SOCK_Dgram_Bcast::close ()
 // Here's the simple-minded constructor.
 
 ACE_SOCK_Dgram_Bcast::ACE_SOCK_Dgram_Bcast ()
-  : if_list_ (nullptr)
 {
   ACE_TRACE ("ACE_SOCK_Dgram_Bcast::ACE_SOCK_Dgram_Bcast");
 }
@@ -76,8 +75,7 @@ ACE_SOCK_Dgram_Bcast::ACE_SOCK_Dgram_Bcast (ACE_Addr const &local,
                                             int protocol,
                                             int reuse_addr,
                                             ACE_TCHAR const *host_name)
-  : ACE_SOCK_Dgram (local, protocol_family, protocol, reuse_addr),
-    if_list_ (nullptr)
+  : ACE_SOCK_Dgram (local, protocol_family, protocol, reuse_addr)
 {
   ACE_TRACE ("ACE_SOCK_Dgram_Bcast::ACE_SOCK_Dgram_Bcast");
 
@@ -176,7 +174,7 @@ ACE_SOCK_Dgram_Bcast::mk_broadcast (ACE_TCHAR const *host_name)
 
 #if !defined (__QNX__) && !defined (__FreeBSD__) && !defined(__NetBSD__) && !defined (ACE_VXWORKS) && !defined(__APPLE__)
   for (int n = ifc.ifc_len / sizeof (struct ifreq) ; n > 0;
-       n--, ifr++)
+       --n, ++ifr)
 #else
   /*
      There are addresses longer than sizeof (struct sockaddr) eg. IPv6
@@ -191,7 +189,7 @@ ACE_SOCK_Dgram_Bcast::mk_broadcast (ACE_TCHAR const *host_name)
           (nbytes -= sizeof (ifr->ifr_name) + ifr->ifr_addr.sa_len,
             ifr = (struct ifreq *)
               ((caddr_t) &ifr->ifr_addr + ifr->ifr_addr.sa_len)) :
-          (nbytes -= sizeof (struct ifreq), ifr++)))
+          (nbytes -= sizeof (struct ifreq), ++ifr)))
 #endif /* !defined (__QNX__) && !defined (__FreeBSD__) && !defined(__NetBSD__) && !defined (ACE_VXWORKS) && !defined(__APPLE__) */
     {
 #if defined (__QNX__) || defined (ACE_VXWORKS)
@@ -286,8 +284,9 @@ ACE_SOCK_Dgram_Bcast::mk_broadcast (ACE_TCHAR const *host_name)
           if (host_name != nullptr)
             {
               ACELIB_ERROR ((LM_ERROR, ACE_TEXT("%p [%C]\n"),
-                          ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: Broadcast is not enabled for this interface."),
-                          flags.ifr_name));
+                             ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: Broadcast is not enabled for this "
+                                      "interface."),
+                             flags.ifr_name));
             }
         }
     }

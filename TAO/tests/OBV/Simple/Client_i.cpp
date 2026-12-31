@@ -43,14 +43,3 @@ Checkpoint_Client_i::run (char const *name,
 
   return 0;
 }
-
-Checkpoint_Client_i::Checkpoint_Client_i ()
-{
-  //no-op
-}
-
-Checkpoint_Client_i::~Checkpoint_Client_i ()
-{
-  //no-op
-}
-

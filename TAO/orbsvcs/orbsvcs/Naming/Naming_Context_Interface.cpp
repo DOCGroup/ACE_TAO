@@ -4,11 +4,12 @@
  */
 
 #include "orbsvcs/Naming/Naming_Context_Interface.h"
-#include <iterator>
 #include "ace/ACE.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_ctype.h"
+
+#include <cstring>
+#include <iterator>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -17,10 +18,7 @@ TAO_Naming_Context::TAO_Naming_Context (TAO_Naming_Context_Impl *impl)
 {
 }
 
-TAO_Naming_Context::~TAO_Naming_Context ()
-{
-  delete impl_;
-}
+TAO_Naming_Context::~TAO_Naming_Context () = default;
 
 PortableServer::POA_ptr
 TAO_Naming_Context::_default_POA (/*env*/)

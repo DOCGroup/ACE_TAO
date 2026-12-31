@@ -6,8 +6,8 @@
  */
 
 #include "ami_test_i.h"
-#include <cstring>
 #include "tao/debug.h"
+#include <cstring>
 
 AMI_Test_i::AMI_Test_i (CORBA::ORB_ptr orb, CORBA::Long in_l, char const *in_str, bool check_params)
   : orb_ (CORBA::ORB::_duplicate (orb)),
@@ -60,7 +60,7 @@ AMI_Test_i::yadda ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("%N:%l:(%P:%t):AMI_Test_i::(get_)yadda\n")));
-  return yadda_;
+  return this->yadda_;
 }
 
 void
@@ -68,7 +68,7 @@ AMI_Test_i::yadda (CORBA::Long yadda)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("%N:%l:(%P:%t):AMI_Test_i::(set_)yadda\n")));
-  yadda_ = yadda;
+  this->yadda_ = yadda;
 }
 
 void

@@ -6,22 +6,6 @@
 
 // This is the interface program that accesses the remote object
 
-Grid_Client_i::Grid_Client_i ()
-  : height_ (0),
-    width_ (0),
-    setx_ (0),
-    sety_ (0),
-    value_ (0)
-
-{
-  //no-op
-}
-
-Grid_Client_i::~Grid_Client_i ()
-{
-  //no-op
-}
-
 int
 Grid_Client_i::parse_args (int argc,
                            ACE_TCHAR *argv[])
@@ -145,7 +129,7 @@ Grid_Client_i::run (char const *name,
           // It's ok.
         }
 
-      if (client_.do_shutdown () == 1)
+      if (client_.do_shutdown ())
       {
         client_->shutdown ();
       }

@@ -1,6 +1,5 @@
-
-#ifndef HELLO_H
-#define HELLO_H
+#ifndef TAO_ORBSVCS_TESTS_BUG_3673_REGRESSION_HELLO_H
+#define TAO_ORBSVCS_TESTS_BUG_3673_REGRESSION_HELLO_H
 #include /**/ "ace/pre.h"
 
 #include "TestS.h"
@@ -28,4 +27,4 @@ private:
 };
 
 #include /**/ "ace/post.h"
-#endif /* HELLO_H */
+#endif /* TAO_ORBSVCS_TESTS_BUG_3673_REGRESSION_HELLO_H */

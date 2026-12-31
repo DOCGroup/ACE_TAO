@@ -12,6 +12,8 @@
 #include "tao/debug.h"
 #include "ace/High_Res_Timer.h"
 
+#include <memory>
+
 /**
  * @class Base_Time
  *
@@ -34,8 +36,8 @@ using BASE_TIME = ACE_Singleton<Base_Time, TAO_SYNCH_MUTEX>;
 class Task_Stats
 {
  public:
-  Task_Stats (size_t max_samples);
-  ~Task_Stats ();
+  explicit Task_Stats (size_t max_samples);
+  ~Task_Stats () = default;
   Task_Stats (Task_Stats const &) = delete;
   Task_Stats (Task_Stats &&) = delete;
   Task_Stats &operator= (Task_Stats const &) = delete;
@@ -70,8 +72,8 @@ class Task_Stats
   ACE_UINT32 samples_count_;
 
   /// The samples : the time of invocation. and the recorded exec. time .
-  ACE_UINT64 *time_inv_;
-  ACE_UINT64 *time_exec_;
+  std::unique_ptr<ACE_UINT64[]> time_inv_;
+  std::unique_ptr<ACE_UINT64[]> time_exec_;
 
   /// The minimum value
   ACE_UINT64 exec_time_min_;

@@ -1,5 +1,4 @@
 #include "test_i.h"
-#include <memory>
 
 A_i::A_i (CORBA::ORB_ptr orb,
           CORBA::ValueFactoryBase *vtp_factory)
@@ -70,6 +69,7 @@ A_i::seq_method (::Test::A::FailOn where,
   ACE_NEW_THROW_EX (arg2_val,
                     ::Test::seq_bd_str,
                     CORBA::NO_MEMORY ());
+  // The out wrapper owns this pointer; use the raw alias below to populate it.
   arg2 = arg2_val;
 
   ::Test::seq_bd_str *res_val {};
@@ -109,6 +109,7 @@ A_i::seq_method_s (::Test::A::FailOn where,
   ACE_NEW_THROW_EX (arg2_val,
                     ::Test::seq_bds_str,
                     CORBA::NO_MEMORY ());
+  // The out wrapper owns this pointer; use the raw alias below to populate it.
   arg2 = arg2_val;
 
   ::Test::seq_bds_str *res_val {};
@@ -146,9 +147,8 @@ A_i::arr_method (::Test::A::FailOn where,
 {
   arg2 = ::Test::arr_bd_str_alloc ();
 
-  ::Test::arr_bd_str_slice *res =
-    ::Test::arr_bd_str_alloc ();
-  std::unique_ptr< ::Test::arr_bd_str_slice> safe (res);
+  ::Test::arr_bd_str_var safe (::Test::arr_bd_str_alloc ());
+  ::Test::arr_bd_str_slice * const res = safe.inout ();
 
   switch (where)
     {
@@ -169,8 +169,7 @@ A_i::arr_method (::Test::A::FailOn where,
       break;
     }
 
-  safe.release ();
-  return res;
+  return safe._retn ();
 }
 
 ::Test::arr_bds_str_slice *
@@ -181,9 +180,8 @@ A_i::arr_method_s (::Test::A::FailOn where,
 {
   arg2 = ::Test::arr_bds_str_alloc ();
 
-  ::Test::arr_bds_str_slice *res =
-    ::Test::arr_bds_str_alloc ();
-  std::unique_ptr< ::Test::arr_bds_str_slice > safe (res);
+  ::Test::arr_bds_str_var safe (::Test::arr_bds_str_alloc ());
+  ::Test::arr_bds_str_slice * const res = safe.inout ();
 
   switch (where)
     {
@@ -204,8 +202,7 @@ A_i::arr_method_s (::Test::A::FailOn where,
       break;
     }
 
-  safe.release ();
-  return res;
+  return safe._retn ();
 }
 
 ::Test::sct *
@@ -218,6 +215,7 @@ A_i::sct_method (::Test::A::FailOn where,
   ACE_NEW_THROW_EX (arg2_val,
                     ::Test::sct,
                     CORBA::NO_MEMORY ());
+  // The out wrapper owns this pointer; use the raw alias below to populate it.
   arg2 = arg2_val;
 
   ::Test::sct *res_val {};
@@ -257,6 +255,7 @@ A_i::unn_method (::Test::A::FailOn where,
   ACE_NEW_THROW_EX (arg2_val,
                     ::Test::unn,
                     CORBA::NO_MEMORY ());
+  // The out wrapper owns this pointer; use the raw alias below to populate it.
   arg2 = arg2_val;
 
   ::Test::unn *res_val {};
@@ -327,6 +326,7 @@ A_i::vbx_method (::Test::A::FailOn where,
         ACE_NEW_THROW_EX (res_val,
                           ::Test::val_bd_str,
                           CORBA::NO_MEMORY ());
+        // The return _var owns the raw allocation until _retn transfers it.
         res = res_val;
         *res_val = CORBA::string_dup (::Test::FailStr);
       }
@@ -376,6 +376,7 @@ A_i::vbx_method_s (::Test::A::FailOn where,
         ACE_NEW_THROW_EX (res_val,
                           ::Test::val_bds_str,
                           CORBA::NO_MEMORY ());
+        // The return _var owns the raw allocation until _retn transfers it.
         res = res_val;
         *res_val = CORBA::string_dup (::Test::FailStr);
       }
@@ -423,6 +424,7 @@ A_i::vtp_method (::Test::A::FailOn where,
       {
         CORBA::ValueBase_var res_base =
           this->vtp_factory_->create_for_unmarshal ();
+        // Transfer ownership through the raw return required by the generated API.
         res = ::Test::vtp::_downcast (res_base.in ());
         res->b (CORBA::string_dup (::Test::FailStr));
         res->c (CORBA::string_dup (::Test::FailStr));

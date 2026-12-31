@@ -1,8 +1,8 @@
 #include "ace/TLI_Acceptor.h"
 #include "ace/ATM_Addr.h"
 #include "ace/Log_Msg.h"
-#include <memory>
 
+#include <memory>
 
 #if defined (ACE_HAS_FORE_ATM_XTI)
 // ACE_TLI Server
@@ -17,18 +17,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int opt;
   while ((opt = ACE_OS::getopt (argc, argv, "s:?h")) != EOF)
     {
-    switch (opt)
-      {
-      case 's':
-        selector = ACE_OS::atoi (optarg);
-        selector_specified = 1;
-        break;
-      case '?':
-      case 'h':
-        ACE_ERROR_RETURN ((LM_ERROR,
+      switch (opt)
+        {
+        case 's':
+          selector = ACE_OS::atoi (optarg);
+          selector_specified = 1;
+          break;
+        case '?':
+        case 'h':
+          ACE_ERROR_RETURN ((LM_ERROR,
                              "Usage: %s [-s selector]\n", argv[0]),
                             1);
-      } // switch
+        }
     } // while getopt
 
   // Create a server address.

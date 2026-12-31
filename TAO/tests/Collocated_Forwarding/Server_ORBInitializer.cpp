@@ -7,7 +7,6 @@
 
 Server_ORBInitializer::Server_ORBInitializer (CORBA::ULong request_pass_count)
   : request_pass_count_ (request_pass_count)
-  , server_interceptor_ ()
 {
 }
 

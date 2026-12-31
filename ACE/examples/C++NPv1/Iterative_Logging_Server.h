@@ -23,9 +23,11 @@ protected:
   Logging_Handler logging_handler_;
 
 public:
+  Iterative_Logging_Server () : logging_handler_ (log_file_) {}
+  Iterative_Logging_Server (Iterative_Logging_Server const &) = delete;
+  Iterative_Logging_Server (Iterative_Logging_Server &&) = delete;
   Iterative_Logging_Server &operator= (Iterative_Logging_Server const &) = delete;
   Iterative_Logging_Server &operator= (Iterative_Logging_Server &&) = delete;
-  Iterative_Logging_Server () : logging_handler_ (log_file_) {}
 
   ~Iterative_Logging_Server () override { log_file_.close (); }
 
@@ -36,7 +38,7 @@ protected:
   int open (u_short port) override {
     if (make_log_file (log_file_) == -1)
       {
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("make_log_file()")), -1);
+        ACE_ERROR_RETURN ((LM_ERROR, "%p\n", ACE_TEXT ("make_log_file()")), -1);
       }
     return Logging_Server::open (port);
   }
@@ -47,7 +49,7 @@ protected:
     if (acceptor ().accept (logging_handler_.peer (),
                             &logging_peer_addr) == -1)
       {
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("acceptor.accept()")), -1);
+        ACE_ERROR_RETURN ((LM_ERROR, "%p\n", ACE_TEXT ("acceptor.accept()")), -1);
       }
 
     ACE_DEBUG ((LM_DEBUG, "Accepted connection from %C\n",
@@ -57,7 +59,8 @@ protected:
 
   int handle_data (ACE_SOCK_Stream *) override {
     while (logging_handler_.log_record () != -1)
-      continue;
+      {
+      }
 
     logging_handler_.close (); // Close the socket handle.
     return 0;

@@ -1,17 +1,18 @@
 #include "FT_TestReplicaC.h"
-#include <cstdlib>
-#include <cstring>
-#include <ace/Vector_T.h>
 #include <ace/SString.h>
 #include <ace/Get_Opt.h>
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdio.h"
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <vector>
 
 class FTClientMain
 {
-  using StringVec = ACE_Vector<ACE_CString>;
+  using StringVec = std::vector<ACE_CString>;
 public:
   ///////////////////////////
   // construction/destruction
@@ -193,7 +194,7 @@ FTClientMain::parse_args (int argc, ACE_TCHAR *argv[])
       }
       case 'f':
       {
-        replica_iors_.push_back(ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
+        replica_iors_.emplace_back (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         break;
       }
 

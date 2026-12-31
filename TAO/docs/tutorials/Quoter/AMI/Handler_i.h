@@ -6,7 +6,7 @@
 class Single_Query_Stock_Handler_i : public POA_Quoter::AMI_Single_Query_StockHandler
 {
 public:
-  Single_Query_Stock_Handler_i (int *response_count);
+  explicit Single_Query_Stock_Handler_i (int &response_count);
   Single_Query_Stock_Handler_i (Single_Query_Stock_Handler_i const &) = delete;
   Single_Query_Stock_Handler_i (Single_Query_Stock_Handler_i &&) = delete;
   Single_Query_Stock_Handler_i &operator= (Single_Query_Stock_Handler_i const &) = delete;
@@ -26,7 +26,7 @@ public:
   void price_excep (::Messaging::ExceptionHolder *) override;
 
 private:
-  int *response_count_;
+  int &response_count_;
 };
 
 #endif /* TAO_TUTORIALS_QUOTER_AMI_CLIENT_HANDLER_I_H */

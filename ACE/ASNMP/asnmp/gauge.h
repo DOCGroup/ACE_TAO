@@ -38,12 +38,10 @@
 class ASNMP_Export Gauge32: public SnmpUInt32
 {
 public:
-  /// constructor with a value
-  explicit Gauge32(unsigned long i = 0);
+  explicit Gauge32 (unsigned long i = 0);
   Gauge32 (Gauge32 const &g);
 
-  /// destructor for a Gauge32 (ensure that Value::~Value() is overridden)
-  ~Gauge32() override;
+  ~Gauge32 () override = default;
 
   /// syntax type
   SmiUINT32 get_syntax() override;

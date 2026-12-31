@@ -1,8 +1,9 @@
 // Implements a PushConsumer.
 
 #include "Consumer_i.h"
-#include "tao/PortableServer/PS_CurrentC.h"
 #include <iostream>
+
+#include "tao/PortableServer/PS_CurrentC.h"
 
 Consumer_i::Consumer_i (CORBA::ORB_ptr orb,
                         CORBA::Object_ptr obj)

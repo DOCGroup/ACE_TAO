@@ -2,9 +2,7 @@
 #define IOR_MCAST_CLIENT_I_H
 
 #include "MCastC.h"
-#include "ace/SString.h"
-
-/// Obtains the server reference through a multicast IOR.
+/// Helper class for the client that uses the multicast IOR type to obtain a reference to the server.
 class ior_mcast_Client_i
 {
 public:
@@ -15,15 +13,8 @@ public:
   ior_mcast_Client_i& operator= (ior_mcast_Client_i const&) = delete;
   ior_mcast_Client_i& operator= (ior_mcast_Client_i&&) = delete;
 
-  int run ();
-  // Execute the client example code.
-
+  /// Initializes the client communication endpoint with the server.
   int init (int &argc, ACE_TCHAR *argv[]);
-  // Initialize the client communication endpoint with the server.
-
- private:
-  // mcast_ior
-  ACE_CString mcast_url_;
 };
 
 #endif /* IOR_MCAST_CLIENT_I_H */

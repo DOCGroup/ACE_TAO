@@ -1218,7 +1218,7 @@ class ACE_Export ACE_WIN32_Asynch_Connect :
   public ACE_Event_Handler
 {
 public:
-  ACE_WIN32_Asynch_Connect (ACE_WIN32_Proactor * win32_proactor);
+  explicit ACE_WIN32_Asynch_Connect (ACE_WIN32_Proactor * win32_proactor);
 
   virtual ~ACE_WIN32_Asynch_Connect ();
 
@@ -1311,8 +1311,7 @@ private:
   /// false - Accept is deregisted in ACE_Asynch_Pseudo_Task
   bool flg_open_ ;
 
-  typedef ACE_Map_Manager<ACE_HANDLE, ACE_WIN32_Asynch_Connect_Result *, ACE_SYNCH_NULL_MUTEX>
-          MAP_MANAGER;
+  using MAP_MANAGER = ACE_Map_Manager<ACE_HANDLE, ACE_WIN32_Asynch_Connect_Result *, ACE_SYNCH_NULL_MUTEX>;
 
   /// Map of Result pointers that correspond to all the accepts
   /// pending.
@@ -1712,7 +1711,6 @@ public:
   ACE_Proactor* proactor () const;
 
 protected:
-  /// Do-nothing constructor.
   ACE_WIN32_Asynch_Read_Dgram ();
 };
 
@@ -1897,7 +1895,6 @@ public:
   /// @}
 
 protected:
-  /// Do-nothing constructor.
   ACE_WIN32_Asynch_Write_Dgram ();
 };
 

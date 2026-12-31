@@ -32,9 +32,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   for (int i = 0; i < iterations; ++i)
     {
-      size_t priority = ACE_OS::rand () % int (LM_MAX);
+      int priority = ACE_OS::rand () % static_cast<int> (LM_MAX);
       ACE_POW (priority);
-      ACE_Log_Priority const log_priority = ACE_Log_Priority (priority);
+      ACE_Log_Priority const log_priority = static_cast<ACE_Log_Priority> (priority);
       ACE_DEBUG ((log_priority,
                   "random message %s (%d)...\n",
                   ACE_Log_Record::priority_name (log_priority),

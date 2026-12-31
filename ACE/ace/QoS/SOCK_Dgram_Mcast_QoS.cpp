@@ -27,6 +27,8 @@ ACE_SOCK_Dgram_Mcast_QoS::ACE_SOCK_Dgram_Mcast_QoS (options opts)
   ACE_TRACE ("ACE_SOCK_Dgram_Mcast_QoS::ACE_SOCK_Dgram_Mcast_QoS");
 }
 
+ACE_SOCK_Dgram_Mcast_QoS::~ACE_SOCK_Dgram_Mcast_QoS () = default;
+
 int
 ACE_SOCK_Dgram_Mcast_QoS::open (ACE_INET_Addr const &addr,
                                 ACE_QoS_Params const &qos_params,
@@ -97,10 +99,12 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
 
   if (net_if == nullptr)
     {
-      ACE_INET_Addr *if_addrs = nullptr;
+      ACE_INET_Addr *if_addrs_raw {};
       size_t if_cnt {};
 
-      if (ACE::get_ip_interfaces (if_cnt, if_addrs) != 0)
+      int const result = ACE::get_ip_interfaces (if_cnt, if_addrs_raw);
+      std::unique_ptr<ACE_INET_Addr[]> if_addrs (if_addrs_raw);
+      if (result != 0)
         {
           return -1;
         }
@@ -119,31 +123,31 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
             ++nr_subscribed;
         }
       else
-        // Iterate through all the interfaces, figure out which ones
-        // offer multicast service, and subscribe to them.
-        while (if_cnt > 0)
-          {
-            --if_cnt;
+        {
+          // Iterate through all the interfaces, figure out which ones
+          // offer multicast service, and subscribe to them.
+          while (if_cnt > 0)
+            {
+              --if_cnt;
 
-            // Convert to 0-based for indexing, next loop check.
-            if (if_addrs[if_cnt].is_loopback())
-              {
-                continue;
-              }
-            if (this->subscribe (mcast_addr,
-                                 qos_params,
-                                 reuse_addr,
-                                 ACE_TEXT_CHAR_TO_TCHAR
-                                   (if_addrs[if_cnt].get_host_addr()),
-                                 protocol_family,
-                                 protocol,
-                                 protocolinfo) == 0)
-              {
-                ++nr_subscribed;
-              }
-          }
-
-      delete [] if_addrs;
+              // Convert to 0-based for indexing, next loop check.
+              if (if_addrs[if_cnt].is_loopback())
+                {
+                  continue;
+                }
+              if (this->subscribe (mcast_addr,
+                                   qos_params,
+                                   reuse_addr,
+                                   ACE_TEXT_CHAR_TO_TCHAR
+                                     (if_addrs[if_cnt].get_host_addr()),
+                                   protocol_family,
+                                   protocol,
+                                   protocolinfo) == 0)
+                {
+                  ++nr_subscribed;
+                }
+            }
+        }
 
       if (nr_subscribed == 0)
         {

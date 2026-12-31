@@ -2,11 +2,6 @@
 
 Drwho_Node::Drwho_Node (char const *h_name, Drwho_Node *n)
      : key_name1_ (h_name),
-       key_name2_ (0),
-       tty_name_ (0),
-       idle_time_ (0),
-       active_count_ (0),
-       inactive_count_ (0),
        next_ (n)
 {}
 

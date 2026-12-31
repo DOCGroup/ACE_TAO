@@ -13,12 +13,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::UserException const &ue)
     {
-      ue._tao_print_exception ("TLS_Client user error: ");
+      ue._tao_print_exception ("Subscribe user error: ");
       return 1;
     }
   catch (CORBA::SystemException const &se)
     {
-      se._tao_print_exception ("Filter system error: ");
+      se._tao_print_exception ("Subscribe system error: ");
       return 1;
     }
 

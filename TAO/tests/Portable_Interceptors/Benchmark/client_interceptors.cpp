@@ -1,18 +1,11 @@
 #include "client_interceptors.h"
-#include <cstring>
 
 #include "tao/AnyTypeCode/DynamicC.h"
 #include "tao/AnyTypeCode/TypeCode.h"
-#include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
+#include <cstring>
 
-CORBA::ULong const request_ctx_id = 0xdead;
-//const CORBA::ULong reply_ctx_id = 0xbeef;   // Never used.
-
-Vault_Client_Request_Interceptor::Vault_Client_Request_Interceptor ()
-  : myname_ ("Vault_Client_Interceptor")
-{
-}
+constexpr CORBA::ULong request_ctx_id { 0xdead };
 
 char *
 Vault_Client_Request_Interceptor::name ()
@@ -45,11 +38,10 @@ Vault_Client_Request_Interceptor::send_request (
       sc.context_id = request_ctx_id;
 
       char const passwd[] = "root123";
-      CORBA::ULong string_len = sizeof (passwd) + 1;
-      CORBA::Octet *buf = 0;
-      ACE_NEW (buf,
-               CORBA::Octet [string_len]);
-      ACE_OS::strcpy (reinterpret_cast<char *> (buf), passwd);
+      CORBA::ULong const string_len = sizeof (passwd);
+      // context_data.replace takes ownership of the allocated buffer.
+      CORBA::Octet *const buf = CORBA::OctetSeq::allocbuf (string_len);
+      std::strcpy (reinterpret_cast<char *> (buf), passwd);
 
       sc.context_data.replace (string_len, string_len, buf, true);
 
@@ -117,11 +109,6 @@ Vault_Client_Request_Interceptor::receive_exception (
 
 //////////////////////////////////  Context /////////////////////////
 
-Vault_Client_Request_Context_Interceptor::Vault_Client_Request_Context_Interceptor ()
-  : myname_ ("Vault_Client_Context_Interceptor")
-{
-}
-
 char *
 Vault_Client_Request_Context_Interceptor::name ()
 {
@@ -149,11 +136,9 @@ Vault_Client_Request_Context_Interceptor::send_request (
   sc.context_id = request_ctx_id;
 
   char const passwd[] = "root123";
-  CORBA::ULong string_len = sizeof (passwd) + 1;
-  CORBA::Octet *buf = 0;
-  ACE_NEW_THROW_EX (buf,
-                    CORBA::Octet [string_len],
-                    CORBA::NO_MEMORY ());
+  CORBA::ULong const string_len = sizeof (passwd);
+  // context_data.replace takes ownership of the allocated buffer.
+  CORBA::Octet *const buf = CORBA::OctetSeq::allocbuf (string_len);
 
   std::strcpy (reinterpret_cast<char *> (buf), passwd);
 
@@ -199,11 +184,6 @@ Vault_Client_Request_Context_Interceptor::receive_exception (
 }
 
 ///////////////////////////////////Dynamic ////////////////////////////////////
-
-Vault_Client_Request_Dynamic_Interceptor::Vault_Client_Request_Dynamic_Interceptor ()
-  : myname_ ("Vault_Client_Dynamic_Interceptor")
-{
-}
 
 char *
 Vault_Client_Request_Dynamic_Interceptor::name ()
@@ -309,11 +289,6 @@ Vault_Client_Request_Dynamic_Interceptor::receive_exception (
 }
 
 //////////////////////////////NOOP///////////////////////////////////////
-
-Vault_Client_Request_NOOP_Interceptor::Vault_Client_Request_NOOP_Interceptor ()
-  : myname_ ("Vault_Client_NOOP_Interceptor")
-{
-}
 
 char *
 Vault_Client_Request_NOOP_Interceptor::name ()

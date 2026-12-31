@@ -37,7 +37,8 @@ TAO::SSLIOP::Server_Invocation_Interceptor::Server_Invocation_Interceptor (
         {
           if (TAO_debug_level > 3)
           {
-            ORBSVCS_DEBUG ((LM_DEBUG, "TAO (%P|%t) SSLIOP_Invocation_Interceptor::CTOR--setting up SSLIOP Current with slot %d\n", tss_slot));
+            ORBSVCS_DEBUG ((LM_DEBUG, "TAO (%P|%t) SSLIOP_Invocation_Interceptor::CTOR--"
+                                     "setting up SSLIOP Current with slot %B\n", tss_slot));
           }
           tao_current->tss_slot (tss_slot);
         }

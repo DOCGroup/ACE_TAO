@@ -9,7 +9,6 @@
 #include <memory>
 #include <new>
 #include <utility>
-#include "ace/Truncate.h"
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
@@ -35,20 +34,27 @@ extern "C" {
 // class that manages setting of options
 #include "Options_Manager.h"
 
+template <typename STREAM>
 struct Stream_Deleter
 {
-  void operator() (ACE_SOCK_Stream *stream) const
+  void operator() (STREAM * stream) const
   {
-    stream->close ();
-    delete stream;
+    if (stream != nullptr)
+      {
+        stream->close ();
+        delete stream;
+      }
   }
 };
 
-using Stream_Ptr = std::unique_ptr<ACE_SOCK_Stream, Stream_Deleter>;
+using Stream_Ptr = std::unique_ptr<ACE_SOCK_Stream, Stream_Deleter<ACE_SOCK_Stream>>;
 
-// Own the connection until setup fails or the worker finishes.
+// structure to bundle arguments for thread functions
 struct ArgStruct
 {
+  ArgStruct () = default;
+  ArgStruct (ArgStruct const &) = delete;
+  ArgStruct (ArgStruct &&) = delete;
   ArgStruct &operator= (ArgStruct const &) = delete;
   ArgStruct &operator= (ArgStruct &&) = delete;
 
@@ -177,8 +183,8 @@ static void run_server (ACE_HANDLE handle)
     // tcp case
     if (-1 == dataModeStream->set_option(IPPROTO_TCP, TCP_NODELAY, &nagle, sizeof nagle)){
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("set_option")));
+                  "%p\n",
+                  "set_option"));
       return;
     }
   }
@@ -212,6 +218,14 @@ static void run_server (ACE_HANDLE handle)
 
   // extract the data
   hdrCDR >> ACE_InputCDR::to_boolean (byteOrder);
+  if (!hdrCDR.good_bit()){
+    ACE_ERROR((LM_ERROR,
+               ACE_TEXT ("%p\n"),
+               ACE_TEXT ("hdrCDR")));
+
+    return;
+  }
+
   hdrCDR.reset_byte_order(byteOrder);
   hdrCDR >> numIterations;
 
@@ -307,12 +321,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("open")),
                         1);
-    }
 
-  // this function checks that the port that was actually bound was
-  // the port we asked for. Apparently some operating systems will
-  // automatically select new ports if the specified port is currently
-  // used.
+    // this function checks that the port that was actually bound was
+    // the port we asked for. Apparently some operating systems will
+    // automatically select new ports if the specified port is currently
+    // used.
+    }
   else if (acceptor_socket.get_local_addr(serverAddr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -333,7 +347,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   // a file decriptor set
   ACE_Handle_Set handle_set;
   // add the acceptor socket to the file descriptor set.
-  handle_set.set_bit(acceptor_socket.get_handle());
+  ACE_HANDLE const acceptor_handle = acceptor_socket.get_handle ();
+  if (handle_set.set_bit_checked (acceptor_handle) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "set_bit_checked"), 1);
+    }
 
   for (;;){
     ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
@@ -344,11 +362,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
     // services. So select was needed to wait on both sockets
     // simultaneously. In this test we could just call accept on the
     // one socket.
-    int const result = ACE_OS::select(ACE_Utils::truncate_cast<int> ((intptr_t)acceptor_socket.get_handle()) +1,
-                                      (fd_set *) temp,
-                                      0,
-                                      0,
-                                      timeout);
+    int const select_width = temp.select_width ();
+    int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
 
     // check that select did not end with an error.
     if (result == -1)
@@ -356,14 +371,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n"),
                     ACE_TEXT ("select")));
+      // check to see if select timed out.
       }
-    // check to see if select timed out.
     else if (result == 0){
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) select timed out\n")));
     }
     else { // case where a file descriptor was actually set
-      if (!(temp.is_set(acceptor_socket.get_handle()))){
+      if (temp.is_set_checked (acceptor_socket.get_handle ()) != 1){
         // CANNOT BE REACHED
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n"),

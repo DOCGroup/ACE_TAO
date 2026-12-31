@@ -31,6 +31,8 @@
 
 #define MAX_VBS 25
 #include "asnmp/vb.h"         // include Vb class definition
+#include <array>
+#include <memory>
 
 /**
  * @class Pdu
@@ -43,15 +45,15 @@ class ASNMP_Export Pdu
 public:
   Pdu();
 
-  /// constructor with vbs and count
-  Pdu(Vb *pvbs, int pvb_count);
+  Pdu (Vb *pvbs, int pvb_count);
+  Pdu (Pdu const &pdu);
+  Pdu (Pdu &&pdu);
 
-  /// constructor with another Pdu instance
-  Pdu(Pdu const &pdu);
   ~Pdu();
 
   /// assignment to another Pdu object overloaded
   Pdu &operator= (Pdu const &pdu);
+  Pdu &operator= (Pdu &&pdu);
 
   /// append a vb to the pdu
   Pdu &operator+= (Vb &vb);
@@ -143,7 +145,7 @@ public:
 
 protected:
   /// pointer to array of Vbs
-  Vb *vbs_[MAX_VBS];
+  std::array<std::unique_ptr<Vb>, MAX_VBS> vbs_ {};
 
   /// count of Vbs
   int vb_count_ {};
@@ -176,7 +178,7 @@ protected:
 
 private:
   /// buffer for to_string()
-  char *output_;
+  std::unique_ptr<char[]> output_ {};
 };
 
 /**
@@ -187,7 +189,8 @@ private:
 class ASNMP_Export VbIter
 {
 public:
-  VbIter(Pdu &pdu);
+  explicit VbIter (Pdu &pdu);
+  VbIter (VbIter const &) = delete;
   VbIter &operator= (VbIter const &) = delete;
   VbIter (VbIter &&) = delete;
   VbIter &operator= (VbIter &&) = delete;
@@ -196,11 +199,8 @@ public:
   int next(Vb& vb);
 
 private:
-  /// disallow copy constructor use
-  VbIter(VbIter const&);
-
   /// current object in list
-  int idx_;
+  int idx_ {-1};
 
   /// ptr to pdu being interated over
   Pdu *pdu_ {};

@@ -30,6 +30,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/Asynch_IO.h" // for ACE_INFINITE
+#include "ace/Time_Value.h"
 #include <memory>
 
 static ACE_HANDLE file_handle = ACE_INVALID_HANDLE;
@@ -172,7 +173,7 @@ issue_aio_calls ()
   aiocb3.aio_sigevent.sigev_signo = SIGRTMIN;
   aiocb3.aio_sigevent.sigev_value.sival_ptr = &aiocb3;
   sigval value;
-  value.sival_ptr = reinterpret_cast<void *> (&aiocb3);
+  value.sival_ptr = &aiocb3;
   // Queue this one for completion right now.
   if (sigqueue (ACE_OS::getpid (), SIGRTMIN, value) == -1)
     {
@@ -190,13 +191,9 @@ query_aio_completions ()
 {
   for (size_t number_of_compleions = 0;
        number_of_compleions < 3;
-       number_of_compleions ++)
+       ++number_of_compleions)
     {
-      // Wait for <milli_seconds> amount of time.  @@ Assigning
-      // <milli_seconds> to tv_sec.
-      timespec timeout;
-      timeout.tv_sec = ACE_INFINITE;
-      timeout.tv_nsec = 0;
+      ACE_Time_Value const timeout (ACE_INFINITE);
 
       // To get back the signal info.
       siginfo_t sig_info;

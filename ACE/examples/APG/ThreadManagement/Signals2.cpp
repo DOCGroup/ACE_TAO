@@ -12,6 +12,9 @@
 class SignalableTask : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  SignalableTask () = default;
+  SignalableTask (SignalableTask const &) = delete;
+  SignalableTask (SignalableTask &&) = delete;
   SignalableTask &operator= (SignalableTask const &) = delete;
   SignalableTask &operator= (SignalableTask &&) = delete;
 
@@ -35,7 +38,7 @@ public:
     while (true)
       {
         ACE_Message_Block *mb {};
-        ACE_Time_Value tv (0, 1000);
+        ACE_Time_Value tv {0, 1000};
         tv += ACE_OS::time (nullptr);
 
         int const result = this->getq (mb, std::addressof (tv));
@@ -54,7 +57,7 @@ public:
   }
 
   void handle_alert ();
-  void process_message (ACE_Message_Block *mb);
+  void process_message (ACE_Message_Block *);
 };
 
 void

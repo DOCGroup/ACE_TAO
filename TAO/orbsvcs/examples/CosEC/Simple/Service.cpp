@@ -1,13 +1,11 @@
 #include "orbsvcs/CosEvent/CEC_EventChannel.h"
-#include <memory>
 #include "orbsvcs/CosEvent/CEC_Default_Factory.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
-
-ACE_TCHAR const *ior_output_file = ACE_TEXT("ec.ior");
+#include <memory>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c {};
@@ -39,10 +37,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      // ORB initialization boiler plate...
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) == -1)
+      ACE_TCHAR const *ior_output_file = ACE_TEXT ("ec.ior");
+      if (parse_args (argc, argv, ior_output_file) == -1)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Usage: Service [-o IOR_file_name]\n")));
@@ -67,18 +65,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Activated as <%C>\n"), ior.in ()));
 
-      // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
-        {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
-          if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
-                               ior_output_file),
-                              1);
-          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-        }
+      std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+        ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
+      if (!output_file)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), ior_output_file), 1);
+      }
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
 
       // Wait for events, using work_pending()/perform_work() may help
       // or using another thread, this example is too simple for that.
@@ -93,7 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception ("Service");
+      ex._tao_print_exception (ACE_TEXT ("Service"));
       return 1;
     }
   return 0;

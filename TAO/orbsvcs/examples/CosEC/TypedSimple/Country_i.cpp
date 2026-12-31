@@ -1,21 +1,12 @@
 #include "Country_i.h"
 
-// Implementation skeleton constructor
-Country_i::Country_i (CORBA::ORB_ptr orb) :
-  orb_ (CORBA::ORB::_duplicate (orb))
+Country_i::Country_i (CORBA::ORB_ptr orb)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
-// Implementation skeleton destructor
-Country_i::~Country_i ()
+void Country_i::update_population (char const *country, CORBA::Long population)
 {
-}
-
-void Country_i::update_population (char const * country,
-                                   CORBA::Long population)
-
-{
-  //Add your implementation here
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Country %C has population %d\n"),
               country, population));
 }
@@ -23,7 +14,6 @@ void Country_i::update_population (char const * country,
 CORBA::Object_ptr
 Country_i::get_typed_consumer ()
 {
-  //Add your implementation here
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Country_i::get_typed_consumer called...\n")));
 
   Country_var const ret = this->_this ();
@@ -41,7 +31,6 @@ Country_i::push (CORBA::Any const & /* data */)
 void
 Country_i::disconnect_push_consumer ()
 {
-  //Add your implementation here
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Country_i::disconnect_push_consumer called...\n")));
 
   // Deactivate the impl

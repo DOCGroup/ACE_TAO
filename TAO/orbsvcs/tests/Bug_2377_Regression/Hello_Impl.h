@@ -1,11 +1,11 @@
 #include "HelloS.h"
 #include "ace/Mutex.h"
+#include <vector>
 
 class MessageLog
 {
 public:
-  MessageLog (int num, bool sprs = false);
-  ~MessageLog ();
+  explicit MessageLog (int expected);
 
   MessageLog (MessageLog const &) = delete;
   MessageLog (MessageLog &&) = delete;
@@ -17,12 +17,11 @@ public:
   int report_statistics () const;
 
 private:
-  int *sent_;
-  int *rcvd_;
-  int expected_;
-  int overdoseS_;
-  int overdoseR_;
-  bool supress_;
+  std::vector<int> sent_;
+  std::vector<int> rcvd_;
+  int const expected_;
+  int overdose_sent_;
+  int overdose_received_;
   ACE_Mutex mutex_;
 };
 
@@ -30,7 +29,7 @@ class Hello_Impl
   : public virtual POA_Test::Hello
 {
 public:
-  Hello_Impl (CORBA::ORB_ptr orb, MessageLog *log);
+  Hello_Impl (CORBA::ORB_ptr orb, MessageLog &log);
 
   Hello_Impl (Hello_Impl const &) = delete;
   Hello_Impl (Hello_Impl &&) = delete;
@@ -42,7 +41,7 @@ public:
   void shutdown () override;
 
 private:
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_;
 
-  MessageLog *logger_;
+  MessageLog &logger_;
 };

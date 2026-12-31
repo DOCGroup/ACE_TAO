@@ -82,7 +82,7 @@ class ACE_Cached_Allocator : public ACE_New_Allocator
 public:
   /// Create a cached memory pool with @a n_chunks chunks
   /// each with sizeof (TYPE) size.
-  ACE_Cached_Allocator (size_t n_chunks);
+  explicit ACE_Cached_Allocator (size_t n_chunks);
 
   /// Clear things up.
   ~ACE_Cached_Allocator () override;
@@ -234,7 +234,7 @@ public:
    * @note @a pool_name should be located in
    * a directory with the appropriate visibility and protection so
    * that all processes that need to access it can do so. */
-  ACE_Allocator_Adapter (wchar_t const *pool_name);
+  explicit ACE_Allocator_Adapter (wchar_t const *pool_name);
 
   /**
    * @note @a pool_name should be located in

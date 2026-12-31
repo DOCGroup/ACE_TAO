@@ -75,7 +75,7 @@ public:
 class JAWS_Export JAWS_Datagram
 {
 public:
-  JAWS_Datagram (JAWS_Datagram_Impl *impl = nullptr);
+  explicit JAWS_Datagram (JAWS_Datagram_Impl *impl = nullptr);
 
   static JAWS_Datagram * instance ()
   {

@@ -5,6 +5,9 @@
 class ExitHandler : public ACE_At_Thread_Exit
 {
 public:
+  ExitHandler () = default;
+  ExitHandler (ExitHandler const &) = delete;
+  ExitHandler (ExitHandler &&) = delete;
   ExitHandler &operator= (ExitHandler const &) = delete;
   ExitHandler &operator= (ExitHandler &&) = delete;
 
@@ -20,7 +23,7 @@ public:
 class HA_CommandHandler : public ACE_Task_Base
 {
 public:
-  HA_CommandHandler(ExitHandler& eh) : eh_(eh)
+  explicit HA_CommandHandler (ExitHandler &eh) : eh_ (eh)
   { }
   HA_CommandHandler (HA_CommandHandler const &) = delete;
   HA_CommandHandler (HA_CommandHandler &&) = delete;

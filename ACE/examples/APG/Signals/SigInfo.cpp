@@ -12,8 +12,7 @@
 class MySignalHandler : public ACE_Event_Handler
 {
 public:
-  MySignalHandler () : ACE_Event_Handler()
-  { }
+  MySignalHandler () = default;
   MySignalHandler (MySignalHandler const &) = delete;
   MySignalHandler (MySignalHandler &&) = delete;
   MySignalHandler &operator= (MySignalHandler const &) = delete;

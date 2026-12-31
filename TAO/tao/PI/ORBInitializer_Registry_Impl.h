@@ -20,9 +20,9 @@
 #include "tao/Objref_VarOut_T.h"
 #include "tao/ORBInitializer_Registry_Adapter.h"
 
-#include "ace/Array_Base.h"
 #include "ace/Service_Config.h"
 #include "ace/Recursive_Thread_Mutex.h"
+#include "ace/Array_Base.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

@@ -18,19 +18,18 @@
 
 // Data Section
 
-static TAO_Notify_Tests_SequencePushSupplier* supplier_1 = 0;
-
-static CORBA::Boolean use_deadline_ordering {};
-
-// Must be a multiple of the consumers batch size.
-static int num_events = 40;
+struct Supplier_Options
+{
+  bool use_deadline_ordering {};
+  // Must be a multiple of the consumers batch size.
+  int num_events { 40 };
+  ACE_TCHAR const* ior_output_file { ACE_TEXT ("supplier.ior") };
+};
 
 // Must match the consumers batch size so that we send
 // the correct number of each type of event per batch, which
 // allows us to validate the discard policy.
-static CORBA::Long const BATCH_SIZE = 4;
-
-static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
+constexpr CORBA::Long BATCH_SIZE { 4 };
 
 // Subroutine Section
 
@@ -41,7 +40,6 @@ class sig_i : public POA_sig
 public:
   explicit sig_i (CORBA::ORB_ptr orb)
     : orb_ (orb)
-    , started_(false)
   {
   }
   sig_i (sig_i const&) = delete;
@@ -85,12 +83,21 @@ private:
 class Supplier_Client : public Notify_Test_Client
 {
 public:
+  Supplier_Client () = default;
+  Supplier_Client (Supplier_Client const&) = delete;
+  Supplier_Client (Supplier_Client&&) = delete;
   Supplier_Client& operator= (Supplier_Client const&) = delete;
   Supplier_Client& operator= (Supplier_Client&&) = delete;
 
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
-};
+  Supplier_Options const& options () const
+  {
+    return this->options_;
+  }
 
+private:
+  Supplier_Options options_;
+};
 
 int
 Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
@@ -102,7 +109,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
   {
     case 'd':
-      use_deadline_ordering = 1;
+      this->options_.use_deadline_ordering = true;
 #if !defined (ACE_HAS_TIMED_MESSAGE_BLOCKS)
       ACE_ERROR_RETURN ((LM_ERROR,
         "This order policy requires timed message "
@@ -112,12 +119,12 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 #endif /* ACE_HAS_TIMED_MESSAGE_BLOCKS */
       break;
     case 'e':
-      num_events = ACE_OS::atoi (get_opts.optarg);
-      num_events -= num_events % BATCH_SIZE; // round down
+      this->options_.num_events = ACE_OS::atoi (get_opts.optarg);
+      this->options_.num_events -= this->options_.num_events % BATCH_SIZE;
       break;
 
     case 'o':
-      ior_output_file = get_opts.optarg;
+      this->options_.ior_output_file = get_opts.optarg;
       break;
 
     default:
@@ -145,7 +152,7 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 }
 
 static void
-SendBatch (int batch_id)
+SendBatch (TAO_Notify_Tests_SequencePushSupplier* supplier, int batch_id)
 {
   CosNotification::EventBatch events {};
   events.length (BATCH_SIZE);
@@ -169,23 +176,23 @@ SendBatch (int batch_id)
       event.header.variable_header[2].name = CORBA::string_dup (CosNotification::Timeout);
       event.header.variable_header[2].value <<= static_cast<TimeBase::TimeT> (id * 10000);
 
-    events[i] = event;
-  }
-  supplier_1->send_events (events);
+      events[i] = event;
+    }
+  supplier->send_events (events);
 }
 
-static void
-create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
-                  PortableServer::POA_ptr poa)
+static TAO_Notify_Tests_SequencePushSupplier*
+create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin, PortableServer::POA_ptr poa)
 {
-  // start up the supplier
-  ACE_NEW_THROW_EX (supplier_1,
-    TAO_Notify_Tests_SequencePushSupplier (),
-    CORBA::NO_MEMORY ());
+  TAO_Notify_Tests_SequencePushSupplier* supplier {};
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_SequencePushSupplier (), CORBA::NO_MEMORY ());
 
-  supplier_1->init (poa);
+  supplier->init (poa);
 
-  supplier_1->connect (admin);
+  supplier->connect (admin);
+
+  // The Root POA owns the servant; this is a borrowed pointer.
+  return supplier;
 }
 
 
@@ -194,68 +201,66 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status {};
-  std::unique_ptr<sig_i> sig_impl;
   try
-  {
-    Supplier_Client client;
-    status = client.init (argc, argv);
-
-    if (status == 0)
     {
-      CosNotifyChannelAdmin::EventChannel_var ec =
-        client.create_event_channel ("MyEventChannel", 0);
+      Supplier_Client client;
+      status = client.init (argc, argv);
 
-      if (use_deadline_ordering)
-      {
-        CosNotification::QoSProperties qos (1);
-        qos.length (1);
-        qos[0].name = CORBA::string_dup (CosNotification::OrderPolicy);
-        qos[0].value <<= static_cast<CORBA::Short> (CosNotification::DeadlineOrder);
-        ec->set_qos (qos);
-      }
+      if (status == 0)
+        {
+          CosNotifyChannelAdmin::EventChannel_var ec = client.create_event_channel ("MyEventChannel", false);
 
-      sig_impl.reset( new sig_i(client.orb()));
-      sig_var sig = sig_impl->_this ();
+          if (client.options ().use_deadline_ordering)
+            {
+              CosNotification::QoSProperties qos (1);
+              qos.length (1);
+              qos[0].name = CORBA::string_dup (CosNotification::OrderPolicy);
+              qos[0].value <<= static_cast<CORBA::Short> (CosNotification::DeadlineOrder);
+              ec->set_qos (qos);
+            }
 
-      CORBA::String_var ior =
-        client.orb()->object_to_string (sig.in ());
+          sig_i* sig_impl {};
+          ACE_NEW_THROW_EX (sig_impl, sig_i (client.orb ()), CORBA::NO_MEMORY ());
+          PortableServer::ServantBase_var owner_transfer (sig_impl);
+          sig_var sig = sig_impl->_this ();
 
-      // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
-      {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
-        if (!output_file)
+          CORBA::String_var ior = client.orb ()->object_to_string (sig.in ());
+
           {
-            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), 1);
+            std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+              ACE_OS::fopen (client.options ().ior_output_file, ACE_TEXT ("w")),
+              ACE_OS::fclose);
+            ACE_ASSERT (output_file != nullptr);
+            ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
           }
-        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-      }
 
-      CosNotifyChannelAdmin::SupplierAdmin_var admin =
-        create_supplieradmin (ec.in ());
-      ACE_ASSERT (!CORBA::is_nil (admin.in ()));
-      create_suppliers (admin.in (), client.root_poa ());
+          CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
+          ACE_ASSERT (!CORBA::is_nil (admin.in ()));
+          TAO_Notify_Tests_SequencePushSupplier* const supplier = create_suppliers (admin.in (), client.root_poa ());
 
           sig_impl->wait_for_startup ();
 
-      ACE_DEBUG((LM_DEBUG, "1 supplier sending %d events...\n", num_events));
-      for (int i {}; i < num_events / BATCH_SIZE; ++i)
-      {
-        ACE_DEBUG ((LM_DEBUG, "+"));
-        SendBatch (i);
-      }
-      ACE_DEBUG((LM_DEBUG, "\nSupplier sent %d events.\n", num_events));
+          ACE_DEBUG ((LM_DEBUG,
+                      "1 supplier sending %d events...\n",
+                      client.options ().num_events));
+          for (int i {}; i < client.options ().num_events / BATCH_SIZE; ++i)
+            {
+              ACE_DEBUG ((LM_DEBUG, "+"));
+              SendBatch (supplier, i);
+            }
+          ACE_DEBUG ((LM_DEBUG,
+                      "\nSupplier sent %d events.\n",
+                      client.options ().num_events));
 
           sig_impl->wait_for_completion ();
 
-      ACE_OS::unlink (ior_output_file);
+          ACE_OS::unlink (client.options ().ior_output_file);
 
-      supplier_1->disconnect();
+          supplier->disconnect ();
 
-      ec->destroy ();
+          ec->destroy ();
+        }
     }
-  }
   catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Error: ");

@@ -18,8 +18,7 @@ TAO_CEC_ProxyPullConsumer::
 TAO_CEC_ProxyPullConsumer (TAO_CEC_EventChannel* ec,
                            ACE_Time_Value const &timeout)
   : event_channel_ (ec),
-    timeout_ (timeout),
-    refcount_ (1)
+    timeout_ (timeout)
 {
   this->lock_ =
     this->event_channel_->create_consumer_lock ();
@@ -270,7 +269,7 @@ TAO_CEC_ProxyPullConsumer::connect_pull_supplier (
 
     if (this->is_connected_i ())
       {
-        if (this->event_channel_->supplier_reconnect () == 0)
+        if (!this->event_channel_->supplier_reconnect ())
         {
           throw CosEventChannelAdmin::AlreadyConnected ();
         }

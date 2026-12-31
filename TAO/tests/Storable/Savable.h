@@ -1,12 +1,13 @@
 #include "tao/Storable_Base.h"
-#include <string>
 #include "tao/Storable_Factory.h"
 
 #include "tao/orbconf.h"
 #include /**/ "tao/Version.h"
 #include /**/ "tao/Versioned_Namespace.h"
 
-#include "ace/SString.h"
+#include <array>
+#include <memory>
+#include <string>
 
 class Savable_Exception
 {
@@ -51,9 +52,9 @@ class Savable
   int i_[2];
   unsigned int ui_[2];
 
-  static int const bytes_size_max;
+  static constexpr int bytes_size_max = 128;
   int bytes_size_[2];
-  char * bytes_[2];
+  std::array<std::unique_ptr<char[]>, 2> bytes_;
 
   friend class Savable_File_Guard;
 };

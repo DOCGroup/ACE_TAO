@@ -65,7 +65,7 @@ private:
   int fewest_collisions {};
 
   /// Number of keywords processed without a collision.
-  int num_done;
+  int num_done {1};
 
   /// Disjoint union.
   std::unique_ptr<char[]> union_set {};

@@ -1,6 +1,7 @@
 #include "Foo_B_Statistics.h"
-#include <cstring>
 #include "Foo_B_ClientEngine.h"
+
+#include <cstring>
 
 extern char const *ONEWAY_ARG_TEST_STR;
 extern CORBA::Boolean special_value;
@@ -8,16 +9,8 @@ extern CORBA::Boolean special_value;
 Foo_B_Statistics::Foo_B_Statistics(unsigned num_remote_clients,
                                    unsigned num_collcated_clients)
 : num_clients_ (num_remote_clients + num_collcated_clients),
-  num_collcated_clients_ (num_collcated_clients),
-  expected_callbacks_ (0),
-  actual_callbacks_ (0),
-  servant_error_count_ (0)
+  num_collcated_clients_ (num_collcated_clients)
 {
-  for (unsigned i = 0; i < 16; i++)
-    {
-      this->expected_op_count_[i] = 0;
-      this->actual_op_count_[i] = 0;
-    }
 }
 
 void
@@ -124,9 +117,9 @@ Foo_B_Statistics::actual_vs_expected()
       {
         case FOO_B_STAT_LONG:
           {
-            unsigned const actual_size
+            const unsigned actual_size
               = this->actual_in_long_[i].size ();
-            unsigned const expected_size
+            const unsigned expected_size
               = this->num_clients_ * stats.expected_op_count_[i];
             if (actual_size != expected_size)
               {
@@ -157,9 +150,9 @@ Foo_B_Statistics::actual_vs_expected()
 
         case FOO_B_STAT_STRING:
           {
-            unsigned const actual_size
+            const unsigned actual_size
               = this->actual_in_string_[i].size ();
-            unsigned const expected_size
+            const unsigned expected_size
               = this->num_clients_ * stats.expected_op_count_[i];
             if (actual_size != expected_size)
               {

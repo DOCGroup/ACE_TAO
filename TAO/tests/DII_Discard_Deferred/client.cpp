@@ -3,10 +3,11 @@
 #include "TestC.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
+#include "ace/SString.h"
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
 };
 
 int
@@ -25,20 +26,17 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "\n",
+                           ACE_TEXT ("usage: %s -k <ior>\n"),
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
+  Client_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -48,8 +46,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const obj = orb->string_to_object(options.ior);
+      CORBA::Object_var const obj = orb->string_to_object (options.ior.c_str ());
 
+      // The string is borrowed from the request's return Any, which owns it.
       char const *the_string {};
 
       ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Deferred twoway DII (using get_response())\n"));
@@ -60,7 +59,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       req->send_deferred ();
       ACE_DEBUG ((LM_INFO, "(%P|%t) - Get response...\n"));
       req->get_response ();
-      req->return_value () >>= the_string;
+      if (!(req->return_value () >>= the_string))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) - Could not extract the string return value\n"),
+                            1);
+        }
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                   the_string));
@@ -70,11 +74,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       req->set_return_type (CORBA::_tc_string);
 
       req->send_deferred ();
-      do {
-        ACE_OS::sleep (1);
-        ACE_DEBUG ((LM_INFO, "(%P|%t) - Polling...\n"));
-      } while (!req->poll_response ());
-      req->return_value () >>= the_string;
+      do
+        {
+          ACE_OS::sleep (1);
+          ACE_DEBUG ((LM_INFO, "(%P|%t) - Polling...\n"));
+        }
+      while (!req->poll_response ());
+      if (!(req->return_value () >>= the_string))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) - Could not extract the polled string result\n"),
+                            1);
+        }
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                   the_string));
@@ -90,12 +101,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Simulate other activity that exercises dynamic memory management.
       req = CORBA::Request::_nil ();
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - discarded\n"));
-      for (int i {}; i<50 ;++i)
-      {
-        ACE_Time_Value tv(0, 100000);
-        orb->perform_work (tv);
-        ACE_OS::sleep (tv); // sleep the rest if any
-      }
+      constexpr int iterations {50};
+      for (int i {}; i < iterations; ++i)
+        {
+          ACE_Time_Value timeout (0, 100000);
+          orb->perform_work (timeout);
+          ACE_OS::sleep (timeout); // Sleep the rest of the interval, if any.
+        }
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - continue\n"));
 
       ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Oneway shutdown DII\n"));

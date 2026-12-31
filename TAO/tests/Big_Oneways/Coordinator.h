@@ -2,6 +2,7 @@
 #define BIG_ONEWAYS_COORDINATOR_H
 #include /**/ "ace/pre.h"
 
+#include <vector>
 #include "TestS.h"
 
 /// Implement the Test::Coordinator interface
@@ -35,14 +36,11 @@ public:
 
 protected:
   /// Protected Destructor, call _remove_ref() instead
-  ~Coordinator () override;
+  ~Coordinator () override = default;
 
 private:
   /// Store a reference to each peer
-  Test::Peer_var *peers_;
-
-  /// Current number of elements in the array
-  size_t peer_count_;
+  std::vector<Test::Peer_var> peers_;
 
   /// Array's capacity
   size_t const peer_max_;

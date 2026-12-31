@@ -35,11 +35,11 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY = ACE_
 class ACE_Timer_Heap_Iterator_T : public ACE_Timer_Queue_Iterator_T<TYPE>
 {
 public:
-  ACE_Timer_Heap_Iterator_T &operator= (ACE_Timer_Heap_Iterator_T const &) = delete;
-  ACE_Timer_Heap_Iterator_T (ACE_Timer_Heap_Iterator_T const &) = default;
-  ACE_Timer_Heap_Iterator_T &operator= (ACE_Timer_Heap_Iterator_T &&) = delete;
   using Heap = ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>;
-  ACE_Timer_Heap_Iterator_T (Heap &);
+  explicit ACE_Timer_Heap_Iterator_T (Heap &);
+  ACE_Timer_Heap_Iterator_T (ACE_Timer_Heap_Iterator_T const &) = default;
+  ACE_Timer_Heap_Iterator_T &operator= (ACE_Timer_Heap_Iterator_T const &) = delete;
+  ACE_Timer_Heap_Iterator_T &operator= (ACE_Timer_Heap_Iterator_T &&) = delete;
   ~ACE_Timer_Heap_Iterator_T () override = default;
 
   /// Positions the iterator at the earliest node in the Timer Queue
@@ -103,7 +103,7 @@ public:
    * @param upcall_functor If nullptr Timer Heap will create a default FUNCTOR.
    * @param time_policy The time policy used by this timer queue.
    */
-  ACE_Timer_Heap_T (size_t size,
+  explicit ACE_Timer_Heap_T (size_t size,
                              bool preallocated = false,
                              FUNCTOR *upcall_functor = {},
                              ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist = {},

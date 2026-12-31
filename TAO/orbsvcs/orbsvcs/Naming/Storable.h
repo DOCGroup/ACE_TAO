@@ -8,14 +8,13 @@
 #define TAO_NAMING_STORABLE_H
 
 #include "ace/config-all.h"
-#include <string>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "tao/Storable_Base.h"
-#include "ace/SString.h"
+#include <string>
 #include "orbsvcs/Naming/naming_serv_export.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -43,18 +42,18 @@ class TAO_NS_Persistence_Record
  public:
   enum Record_Type {UNDEFINED, LOCAL_NCONTEXT, OBJREF, REMOTE_NCONTEXT};
 
-  TAO_NS_Persistence_Record (Record_Type type = TAO_NS_Persistence_Record::UNDEFINED);
+  explicit TAO_NS_Persistence_Record (Record_Type type = TAO_NS_Persistence_Record::UNDEFINED);
 
   Record_Type type () const;
   void type (Record_Type type);
 
-  std::string id () const;
+  std::string const & id () const;
   void id (std::string const &id);
 
-  std::string kind () const;
+  std::string const & kind () const;
   void kind (std::string const &kind);
 
-  std::string ref () const;
+  std::string const & ref () const;
   void ref (std::string const &ior);
 
  private:

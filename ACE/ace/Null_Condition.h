@@ -31,11 +31,11 @@ template <>
 class ACE_Condition<ACE_Null_Mutex>
 {
 public:
-  ACE_Condition (ACE_Condition const &) = delete;
   ACE_Condition (ACE_Condition &&) = delete;
-  ACE_Condition &operator= (ACE_Condition const &) = delete;
   ACE_Condition &operator= (ACE_Condition &&) = delete;
   ACE_Condition () = delete;
+  ACE_Condition &operator= (ACE_Condition const &) = delete;
+  ACE_Condition (ACE_Condition const &) = delete;
   ACE_Condition (ACE_Null_Mutex const &m,
                  ACE_TCHAR const * = nullptr,
                  void * = nullptr)
@@ -67,9 +67,6 @@ public:
 
   /// Dump the state of an object.
   void dump () const {}
-
-  // ACE_ALLOC_HOOK_DECLARE;
-  // Declare the dynamic allocation hooks.
 
 protected:
   ACE_Null_Mutex &mutex_;

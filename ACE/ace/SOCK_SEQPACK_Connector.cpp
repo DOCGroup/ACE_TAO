@@ -4,9 +4,9 @@
 #include "ace/Log_Category.h"
 #include "ace/Time_Value.h"
 #include "ace/OS_Memory.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/os_include/os_fcntl.h"
+#include <cstring>
 
 #if defined (ACE_WIN32)
 #include "ace/OS_NS_unistd.h"
@@ -196,7 +196,7 @@ ACE_SOCK_SEQPACK_Connector::shared_connect_start (ACE_SOCK_SEQPACK_Association &
         // copy all of the secondary addrs into a sockaddr structure
         for (size_t i {}; i < num_addresses - 1; ++i)
         {
-          ACE_OS::memcpy(&(local_sockaddr[i]), &(local_inet_addrs[i + 1]), sizeof(sockaddr_in));
+          std::memcpy (&local_sockaddr[i], &local_inet_addrs[i + 1], sizeof (sockaddr_in));
         }
 
         // bind other ifaces

@@ -8,7 +8,6 @@
  */
 
 #include "tao/ORB.h"
-#include <cstring>
 #include "tao/debug.h"
 #include "tao/CDR.h"
 #include "tao/AnyTypeCode/Any.h"
@@ -17,6 +16,8 @@
 
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
+
+#include <cstring>
 
 static int
 test_std_string_bounds ()
@@ -53,7 +54,7 @@ test_std_string_bounds ()
     }
 #endif
 
-  std::size_t const max_length = (std::numeric_limits<ACE_CDR::ULong>::max) ();
+  size_t const max_length = (std::numeric_limits<ACE_CDR::ULong>::max) ();
   if (!TAO_VERSIONED_NAMESPACE_NAME::tao_valid_std_string_length (max_length - 1, 0) ||
       TAO_VERSIONED_NAMESPACE_NAME::tao_valid_std_string_length (max_length, 0) ||
       TAO_VERSIONED_NAMESPACE_NAME::tao_valid_std_string_length (5, 4) ||
@@ -61,7 +62,7 @@ test_std_string_bounds ()
   {
     ACE_ERROR_RETURN ((LM_ERROR, "Incorrect std::string length validation\n"), 1);
   }
-  if (sizeof (std::size_t) > sizeof (ACE_CDR::ULong) &&
+  if (sizeof (size_t) > sizeof (ACE_CDR::ULong) &&
       TAO_VERSIONED_NAMESPACE_NAME::tao_valid_std_string_length (max_length + 1, 0))
   {
     ACE_ERROR_RETURN ((LM_ERROR, "Unrepresentable CDR length accepted\n"), 1);
@@ -69,9 +70,6 @@ test_std_string_bounds ()
 
   return 0;
 }
-
-static int n = 4096;
-static int nloops = 100;
 
 template<typename Holder>
 static int
@@ -160,7 +158,7 @@ CDR_Test_Types::CDR_Test_Types ()
 }
 
 static int
-test_put (TAO_OutputCDR &cdr, CDR_Test_Types &test_types)
+test_put (TAO_OutputCDR &cdr, CDR_Test_Types const &test_types, int const n)
 {
   for (int i {}; i < n; ++i)
     {
@@ -219,7 +217,7 @@ test_put (TAO_OutputCDR &cdr, CDR_Test_Types &test_types)
 }
 
 static int
-test_get (TAO_InputCDR &cdr, CDR_Test_Types const &test_types)
+test_get (TAO_InputCDR &cdr, CDR_Test_Types const &test_types, int const n)
 {
   CORBA::Octet xo {};
   CORBA::Short xs {};
@@ -351,7 +349,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv)};
 
       if (test_std_string_bounds () != 0)
       {
@@ -363,6 +361,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
+      int n {4096};
+      int nloops {100};
       ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("dn:l:"));
       int opt {};
 
@@ -393,28 +393,28 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       for (int i {}; i < nloops; ++i)
-              {
-                TAO_OutputCDR output;
-                CDR_Test_Types test_types;
+        {
+          TAO_OutputCDR output;
+          CDR_Test_Types test_types;
 
-                if (test_put (output, test_types) != 0)
-                  {
-                    return 1;
-                  }
-                TAO_InputCDR input (output);
-                if (TAO_debug_level > 0)
-                  {
-                    ACE_DEBUG ((LM_DEBUG, "Output CDR:\n"));
-                    ACE_HEX_DUMP ((LM_DEBUG, input.rd_ptr (), 64));
-                    ACE_DEBUG ((LM_DEBUG, "Input CDR:\n"));
-                    ACE_HEX_DUMP ((LM_DEBUG, input.rd_ptr (), 64));
-                  }
+          if (test_put (output, test_types, n) != 0)
+          {
+            return 1;
+          }
+          TAO_InputCDR input (output);
+          if (TAO_debug_level > 0)
+            {
+              ACE_DEBUG ((LM_DEBUG, "Output CDR:\n"));
+              ACE_HEX_DUMP ((LM_DEBUG, input.rd_ptr (), 64));
+              ACE_DEBUG ((LM_DEBUG, "Input CDR:\n"));
+              ACE_HEX_DUMP ((LM_DEBUG, input.rd_ptr (), 64));
+            }
 
-                if (test_get (input, test_types) != 0)
-                  {
-                    return 1;
-                  }
-              }
+          if (test_get (input, test_types, n) != 0)
+          {
+            return 1;
+          }
+        }
     }
   catch (CORBA::Exception const &ex)
     {

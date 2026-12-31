@@ -1,10 +1,11 @@
 #include "orbsvcs/LoadBalancing/LB_RoundRobin.h"
-#include <cstring>
 
 #include "orbsvcs/PortableGroup/PG_conf.h"
 
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
+
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -176,7 +177,7 @@ void
 TAO_LB_RoundRobin::copy_locations (PortableGroup::Locations_var & locations)
 {
   this->last_locations_.clear ();
-  CORBA::ULong const len = locations->length ();
+  CORBA::ULong len = locations->length ();
   for (CORBA::ULong j {}; j < len; ++j)
     this->last_locations_.push_back (locations[j]);
 }

@@ -23,10 +23,8 @@
 class Test_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  Test_Consumer (ECT_Driver* driver,
-                 void* cookie,
-                 int n_suppliers,
-                 int stall_length = 0);
+  /// Create a consumer associated with its coordinating driver.
+  explicit Test_Consumer (ECT_Driver& driver, int n_suppliers, int stall_length = 0);
   Test_Consumer (Test_Consumer const&) = delete;
   Test_Consumer (Test_Consumer&&) = delete;
   Test_Consumer& operator= (Test_Consumer const&) = delete;
@@ -54,21 +52,14 @@ public:
   void disconnect_push_consumer () override;
 
 private:
-  ECT_Driver* driver_;
-  // The main driver for the test.
-
-  void* cookie_;
-  // A magic cookie passed by the driver that we pass back in our
-  // callbacks.
+  /// Driver notified after all suppliers send shutdown events.
+  ECT_Driver& driver_;
 
   /// Number of suppliers whose shutdown events are expected.
   int n_suppliers_;
-  // The number of suppliers that are feeding this consumer, we
-  // terminate once we receive a shutdown event from each supplier.
 
   /// Proxy used to receive events from the event channel.
   RtecEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;
-  // We talk to the EC using this proxy.
 
   TAO_SYNCH_MUTEX lock_;
   /// Number of events received.
@@ -81,12 +72,9 @@ private:
 
   /// Number of shutdown events received so far.
   int shutdown_count_ {};
-  // How many shutdown events we have received.
 
   /// Seconds to wait after receiving the first event.
   int stall_length_;
-  // How long (in seconds) we wait to continue processing
-  // after receiving the first push.
 };
 
 #endif /* ECT_CONSUMER_H */

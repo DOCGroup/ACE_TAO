@@ -23,6 +23,7 @@
 #include "orbsvcs/Log/RTEventLogConsumer.h"
 
 #include "orbsvcs/Log/rteventlog_serv_export.h"
+#include <memory>
 
 #if defined(_MSC_VER)
 #pragma warning(push)
@@ -86,7 +87,7 @@ public:
 
  private:
   /// The EventChannel used.
-  TAO_EC_Event_Channel * event_channel_;
+  std::unique_ptr<TAO_EC_Event_Channel> event_channel_;
 
   /// The LogConsumer which logs the events the EventChannel above
   /// receives.

@@ -19,8 +19,7 @@
 class Callback_i : public POA_Callback
 {
 public:
-  /// ctor
-  Callback_i (CORBA::ORB_ptr orb);
+  explicit Callback_i (CORBA::ORB_ptr orb);
 
   /// Safe way to shutdown
   void shutdown () override;

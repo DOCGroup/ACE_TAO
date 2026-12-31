@@ -222,7 +222,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::remove (EXT_ID &ext_id,
       return -1;
     }
 
-  Cache_Heap_Item * item = this->heap_[0];
+  Cache_Heap_Item * const item = this->heap_[0];
   item->int_id_->heap_item (nullptr);
 
   this->remove_i ();
@@ -234,7 +234,6 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::remove (EXT_ID &ext_id,
                          JAWS_Cache_Heap_Item,
                          EXT_ID, FACT, H_FN, E_FN);
 
-  item = 0;
   return 0;
 }
 
@@ -260,8 +259,6 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::remove (void *item)
   ACE_DES_FREE_TEMPLATE4(real_item, this->allocator_->free,
                          JAWS_Cache_Heap_Item,
                          EXT_ID, FACT, H_FN, E_FN);
-
-  real_item = 0;
 
   return 0;
 }

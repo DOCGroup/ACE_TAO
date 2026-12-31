@@ -39,14 +39,14 @@ ACE_INLINE ssize_t
 ACE_SPIPE_Stream::send (void const *buf, size_t n) const
 {
   ACE_TRACE ("ACE_SPIPE_Stream::send");
-  return ACE_OS::write (this->get_handle (), static_cast<char const *> (buf), n);
+  return ACE_OS::write (this->get_handle (), buf, n);
 }
 
 ACE_INLINE ssize_t
 ACE_SPIPE_Stream::recv (void *buf, size_t n) const
 {
   ACE_TRACE ("ACE_SPIPE_Stream::recv");
-  return ACE_OS::read (this->get_handle (), (char *) buf, n);
+  return ACE_OS::read (this->get_handle (), buf, n);
 }
 
 ACE_INLINE ssize_t
@@ -226,9 +226,7 @@ ACE_SPIPE_Stream::send (void const *buf, size_t n,
                         ACE_OVERLAPPED *overlapped) const
 {
   ACE_TRACE ("ACE_SPIPE_Stream::send");
-  return ACE_OS::write (this->get_handle (),
-                        static_cast<char const *> (buf), n,
-                        overlapped);
+  return ACE_OS::write (this->get_handle (), buf, n, overlapped);
 }
 
 ACE_INLINE ssize_t
@@ -236,9 +234,7 @@ ACE_SPIPE_Stream::recv (void *buf, size_t n,
                         ACE_OVERLAPPED *overlapped) const
 {
   ACE_TRACE ("ACE_SPIPE_Stream::recv");
-  return ACE_OS::read (this->get_handle (),
-                       (char *) buf, n,
-                       overlapped);
+  return ACE_OS::read (this->get_handle (), buf, n, overlapped);
 }
 
 ACE_INLINE ssize_t

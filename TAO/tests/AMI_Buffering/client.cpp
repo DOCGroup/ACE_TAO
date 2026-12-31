@@ -104,8 +104,9 @@ run_timeout (CORBA::ORB_ptr orb,
 int
 run_timeout_reactive (CORBA::ORB_ptr orb,
                       PortableServer::POA_ptr root_poa,
-                      Test::AMI_Buffering_ptr oneway_buffering,
-                      Test::AMI_Buffering_Admin_ptr oneway_buffering_admin, Options const &options);
+                      Test::AMI_Buffering_ptr ami_buffering,
+                      Test::AMI_Buffering_Admin_ptr ami_buffering_admin,
+                      Options const &options);
 
 int
 run_buffer_size (CORBA::ORB_ptr orb,
@@ -117,7 +118,6 @@ run_buffer_size (CORBA::ORB_ptr orb,
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   int test_failed {};
   try
     {
@@ -138,15 +138,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.server_ior);
+      CORBA::Object_var const server_object = orb->string_to_object (options.server_ior);
 
-      Test::AMI_Buffering_var const ami_buffering = Test::AMI_Buffering::_narrow(tmp.in ());
+      Test::AMI_Buffering_var const ami_buffering = Test::AMI_Buffering::_narrow (server_object.in ());
 
       if (CORBA::is_nil (ami_buffering.in ()))
         {
@@ -156,10 +156,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      tmp =
-        orb->string_to_object (options.admin_ior);
+      CORBA::Object_var const admin_object = orb->string_to_object (options.admin_ior);
 
-      Test::AMI_Buffering_Admin_var const ami_buffering_admin = Test::AMI_Buffering_Admin::_narrow(tmp.in ());
+      Test::AMI_Buffering_Admin_var const ami_buffering_admin = Test::AMI_Buffering_Admin::_narrow (admin_object.in ());
 
       if (CORBA::is_nil (ami_buffering_admin.in ()))
         {
@@ -333,14 +332,14 @@ run_liveness_test (CORBA::ORB_ptr orb,
   CORBA::ULong send_count =
     ami_buffering_admin->request_count ();
 
-  int const liveness_test_iterations = int(send_count);
+  int const liveness_test_iterations = static_cast<int> (send_count);
   ACE_DEBUG ((LM_DEBUG, " liveness_test_iterations = %d\n",
               liveness_test_iterations));
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
   for (int j {}; j != PAYLOAD_LENGTH; ++j)
-    payload[j] = CORBA::Octet(j % 256);
+    payload[j] = static_cast<CORBA::Octet> (j % 256);
 
   int depth {};
   for (int i {}; i != liveness_test_iterations; ++i)
@@ -356,7 +355,7 @@ run_liveness_test (CORBA::ORB_ptr orb,
       // Once the system has sent enough messages we don't
       // expect it to fall too far behind, i.e. at least 90% of the
       // messages should be delivered....
-      CORBA::ULong const expected = CORBA::ULong (LIVENESS_TOLERANCE * send_count);
+      CORBA::ULong const expected = static_cast<CORBA::ULong> (LIVENESS_TOLERANCE * send_count);
 
       if (receive_count < expected)
         {
@@ -395,17 +394,19 @@ run_message_count (CORBA::ORB_ptr orb,
   buffering_constraint.timeout = 0;
 
   Test::AMI_Buffering_var flusher;
-  int test_failed =
-    configure_policies (orb, buffering_constraint,
-                        ami_buffering, flusher.out ());
+  int const policy_setup_failed = configure_policies (orb, buffering_constraint, ami_buffering, flusher.out ());
 
-  if (test_failed != 0)
-    return test_failed;
+  if (policy_setup_failed != 0)
+  {
+    return policy_setup_failed;
+  }
+
+  int test_failed {};
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
   for (int j {}; j != PAYLOAD_LENGTH; ++j)
-    payload[j] = CORBA::Octet(j % 256);
+    payload[j] = static_cast<CORBA::Octet> (j % 256);
 
   // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
@@ -447,7 +448,7 @@ run_message_count (CORBA::ORB_ptr orb,
           CORBA::ULong const iteration_count = send_count - initial_receive_count;
           if (receive_count != initial_receive_count)
             {
-              if (iteration_count < CORBA::ULong(BUFFERED_MESSAGES_COUNT))
+              if (iteration_count < static_cast<CORBA::ULong> (BUFFERED_MESSAGES_COUNT))
                 {
                   test_failed = 1;
                   ACE_DEBUG ((LM_DEBUG,
@@ -503,17 +504,19 @@ run_timeout (CORBA::ORB_ptr orb,
   buffering_constraint.timeout = TIMEOUT_MILLISECONDS * 10000;
 
   Test::AMI_Buffering_var flusher;
-  int test_failed =
-    configure_policies (orb, buffering_constraint,
-                        ami_buffering, flusher.out ());
+  int const policy_setup_failed = configure_policies (orb, buffering_constraint, ami_buffering, flusher.out ());
 
-  if (test_failed != 0)
-    return test_failed;
+  if (policy_setup_failed != 0)
+  {
+    return policy_setup_failed;
+  }
+
+  int test_failed {};
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
   for (int j {}; j != PAYLOAD_LENGTH; ++j)
-    payload[j] = CORBA::Octet(j % 256);
+    payload[j] = static_cast<CORBA::Octet> (j % 256);
 
   // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
@@ -622,17 +625,19 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
   buffering_constraint.timeout = TIMEOUT_MILLISECONDS * 10000;
 
   Test::AMI_Buffering_var flusher;
-  int test_failed =
-    configure_policies (orb, buffering_constraint,
-                        ami_buffering, flusher.out ());
+  int const policy_setup_failed = configure_policies (orb, buffering_constraint, ami_buffering, flusher.out ());
 
-  if (test_failed != 0)
-    return test_failed;
+  if (policy_setup_failed != 0)
+  {
+    return policy_setup_failed;
+  }
+
+  int test_failed {};
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
   for (int j {}; j != PAYLOAD_LENGTH; ++j)
-    payload[j] = CORBA::Octet(j % 256);
+    payload[j] = static_cast<CORBA::Octet> (j % 256);
 
   // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
@@ -741,12 +746,14 @@ run_buffer_size (CORBA::ORB_ptr orb,
   buffering_constraint.timeout = 0;
 
   Test::AMI_Buffering_var flusher;
-  int test_failed =
-    configure_policies (orb, buffering_constraint,
-                        ami_buffering, flusher.out ());
+  int const policy_setup_failed = configure_policies (orb, buffering_constraint, ami_buffering, flusher.out ());
 
-  if (test_failed != 0)
-    return test_failed;
+  if (policy_setup_failed != 0)
+  {
+    return policy_setup_failed;
+  }
+
+  int test_failed {};
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
@@ -796,7 +803,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
               // the ORB counts the GIOP message overhead, in this
               // test we assume the overhead to be less than 10%
 
-              if (payload_delta < CORBA::ULong (GIOP_OVERHEAD * BUFFER_SIZE))
+              if (payload_delta < static_cast<CORBA::ULong> (GIOP_OVERHEAD * BUFFER_SIZE))
                 {
                   test_failed = 1;
                   ACE_DEBUG ((LM_DEBUG,

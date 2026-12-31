@@ -40,7 +40,6 @@ namespace TAO
     : public PG_Object_Group
   {
   public:
-    PG_Object_Group_Storable &operator= (PG_Object_Group_Storable const &) = delete;
     PG_Object_Group_Storable () = delete;
     /**
      * This constructor is suitable for creating an object group from
@@ -125,11 +124,10 @@ namespace TAO
 
     PortableGroup::ObjectGroupId get_object_group_id () const override;
 
-  private:
-    /////////////////////////
-    // Forbidden methods
-    PG_Object_Group_Storable (PG_Object_Group_Storable const & rhs);
+    PG_Object_Group_Storable (PG_Object_Group_Storable const &) = delete;
+    PG_Object_Group_Storable &operator= (PG_Object_Group_Storable const &) = delete;
 
+  private:
     /// Indicate if instance of object group has been restored from store
     bool group_previously_stored_ {};
     PortableGroup::ObjectGroupId group_id_previously_stored_ {};

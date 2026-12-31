@@ -1,9 +1,10 @@
 #ifndef TEMPERATURE_MONITOR_H
 #define TEMPERATURE_MONITOR_H
 
-#include "Thermometer.h"
-#include "Temperature_Monitor_Options.h"
+#include <memory>
 #include "Naming_Context.h"
+#include "Temperature_Monitor_Options.h"
+#include "Thermometer.h"
 
 class Temperature_Monitor
 {
@@ -21,10 +22,10 @@ protected:
   void record_failure ();
   void reset_device (Name_Binding_Ptr const &resetCount);
 
-  private:
-    Thermometer * thermometer_;
-    Temperature_Monitor_Options const &opt_;
-    Naming_Context &naming_context_;
-  };
+private:
+  std::unique_ptr<Thermometer> thermometer_ {};
+  Temperature_Monitor_Options const &opt_;
+  Naming_Context &naming_context_;
+};
 
 #endif /* TEMPERATURE_MONITOR_H */

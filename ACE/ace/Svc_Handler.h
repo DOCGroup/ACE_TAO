@@ -267,6 +267,8 @@ template <typename PEER_STREAM, typename SYNCH_TRAITS>
 class ACE_Buffered_Svc_Handler : public ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>
 {
 public:
+  using ACE_Task<SYNCH_TRAITS>::flush;
+
   /**
    * Constructor initializes the @a thr_mgr and @a mq by passing them
    * down to the ACE_Task base class.  The @a reactor is passed to
@@ -298,6 +300,8 @@ public:
   /// Flush the ACE_Message_Queue, which writes all the queued
   /// ACE_Message_Blocks to the @c PEER_STREAM.
   virtual int flush ();
+
+  int flush (u_long flag) override;
 
   /// This method is not currently implemented -- this is where the
   /// integration with the @c Reactor would occur.

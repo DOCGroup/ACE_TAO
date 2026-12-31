@@ -8,12 +8,13 @@
  */
 
 #include "testS.h"
-#include <cstring>
-#include <memory>
 #include "ace/Task.h"
 #include "ace/Auto_Event.h"
 #include "tao/PortableServer/ServantLocatorC.h"
 #include "tao/CDR.h"
+
+#include <cstring>
+#include <memory>
 
 class test_i :
   public virtual POA_test
@@ -43,6 +44,9 @@ test_i::method ()
 class Task : public ACE_Task_Base
 {
 public:
+  Task () = default;
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
   Task &operator= (Task &&) = delete;
 
@@ -249,19 +253,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       CORBA::PolicyList policies;
-      CORBA::ULong current_length = 0;
-
-      policies.length (current_length + 1);
-      policies[current_length++] =
-        root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
-
-      policies.length (current_length + 1);
-      policies[current_length++] =
-        root_poa->create_servant_retention_policy (PortableServer::NON_RETAIN);
-
-      policies.length (current_length + 1);
-      policies[current_length++] =
-        root_poa->create_id_assignment_policy (PortableServer::USER_ID);
+      policies.length (3);
+      policies[0] = root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
+      policies[1] = root_poa->create_servant_retention_policy (PortableServer::NON_RETAIN);
+      policies[2] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
       PortableServer::POA_var child_poa = root_poa->create_POA ("child", poa_manager.in (), policies);
 

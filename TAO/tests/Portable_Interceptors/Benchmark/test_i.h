@@ -16,8 +16,7 @@
 class Secure_Vault_i : public POA_Test_Interceptors::Secure_Vault
 {
 public:
-  /// ctor
-  Secure_Vault_i (CORBA::ORB_ptr orb);
+  explicit Secure_Vault_i (CORBA::ORB_ptr orb);
   Secure_Vault_i (Secure_Vault_i const &) = delete;
   Secure_Vault_i (Secure_Vault_i &&) = delete;
   Secure_Vault_i &operator= (Secure_Vault_i const &) = delete;

@@ -69,8 +69,7 @@ DT_Test::check_supported_priorities ()
     }
   else if (thr_sched_policy_ == THR_SCHED_FIFO)
     {
-      // if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG, "Sched policy = THR_SCHED_FIFO\n"));
+      ACE_DEBUG ((LM_DEBUG, "Sched policy = THR_SCHED_FIFO\n"));
 
       sched_policy_ = ACE_SCHED_FIFO;
     }

@@ -1,6 +1,5 @@
 #include "test_i.h"
 #include <cstring>
-#include "ace/OS_NS_string.h"
 
 char *
 foo_i::foo_op (char const *inarg)
@@ -51,15 +50,13 @@ passer_i::shutdown ()
 void
 passer_i::pass_ops (base_out outarg)
 {
-  foo_i *servant = 0;
-  ACE_NEW (servant,
-           foo_i);
+  PortableServer::ServantBase_var servant;
+  ACE_NEW (servant.inout (), foo_i);
 
-  PortableServer::ObjectId_var const id = this->poa_->activate_object (servant);
+  PortableServer::ObjectId_var const id = this->poa_->activate_object (servant.in ());
 
   CORBA::Object_var const object = this->poa_->id_to_reference (id.in ());
 
-  PortableServer::ServantBase_var safety (servant);
   outarg = foo::_narrow (object.in ());
 }
 

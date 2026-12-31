@@ -1,6 +1,6 @@
 #include "StructuredEventConsumer_i.h"
-#include "tao/PortableServer/PS_CurrentC.h"
 #include <iostream>
+#include "tao/PortableServer/PS_CurrentC.h"
 
 StructuredEventConsumer_i::StructuredEventConsumer_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
@@ -13,11 +13,12 @@ StructuredEventConsumer_i::push_structured_event (CosNotification::StructuredEve
   std::cout << "event received " << std::endl;
 
   char const *value {};
-
-  for (unsigned int i {}; i<event.filterable_data.length(); i++) {
-    event.filterable_data[i].value >>= value;
-    std::cout << event.filterable_data[i].name.in () << "\t" << value << std::endl;
-  }
+  CORBA::ULong const length = event.filterable_data.length ();
+  for (CORBA::ULong i {}; i < length; ++i)
+    {
+      event.filterable_data[i].value >>= value;
+      std::cout << event.filterable_data[i].name.in () << "\t" << value << std::endl;
+    }
 }
 
 void

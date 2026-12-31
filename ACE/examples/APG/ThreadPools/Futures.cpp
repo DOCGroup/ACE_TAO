@@ -1,7 +1,6 @@
 #include "ace/config-lite.h"
 #if defined (ACE_HAS_THREADS)
 
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_time.h"
 #include "ace/Task.h"
 #include "ace/Unbounded_Queue.h"
@@ -11,14 +10,20 @@
 #include "ace/Future.h"
 #include "ace/Activation_Queue.h"
 #include "ace/Condition_T.h"
+#include <array>
+#include <chrono>
 #include <memory>
+#include <thread>
 
-#define OUTSTANDING_REQUESTS 20
+constexpr int OUTSTANDING_REQUESTS = 20;
 
 // Listing 2 code/ch16
 class CompletionCallBack : public ACE_Future_Observer<ACE_CString *>
 {
 public:
+  CompletionCallBack () = default;
+  CompletionCallBack (CompletionCallBack const &) = delete;
+  CompletionCallBack (CompletionCallBack &&) = delete;
   CompletionCallBack &operator= (CompletionCallBack const &) = delete;
   CompletionCallBack &operator= (CompletionCallBack &&) = delete;
 
@@ -28,8 +33,11 @@ public:
 
     // Block for the result.
     future.get (result);
-    ACE_DEBUG ((LM_INFO, ACE_TEXT("%C\n"), result->c_str ()));
-    delete result;
+    std::unique_ptr<ACE_CString> result_owner {result};
+    if (result_owner)
+    {
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("%C\n"), result_owner->c_str ()));
+    }
   }
 };
 // Listing 2
@@ -37,6 +45,9 @@ public:
 class LongWork : public ACE_Method_Request
 {
 public:
+  LongWork () = default;
+  LongWork (LongWork const &) = delete;
+  LongWork (LongWork &&) = delete;
   LongWork &operator= (LongWork const &) = delete;
   LongWork &operator= (LongWork &&) = delete;
 
@@ -45,21 +56,17 @@ public:
     ACE_TRACE ("LongWork::call");
     ACE_DEBUG
       ((LM_INFO, ACE_TEXT ("(%t) Attempting long work task\n")));
-    ACE_OS::sleep (1);
+    std::this_thread::sleep_for (std::chrono::seconds (1));
 
-    char buf[1024];
-    ACE_OS::strcpy (buf, "Completed assigned task\n");
     ACE_CString *msg {};
-    ACE_NEW_RETURN
-      (msg, ACE_CString (buf, ACE_OS::strlen (buf) + 1), -1);
-    result_.set (msg);
+    ACE_NEW_RETURN (msg, ACE_CString ("Completed assigned task\n"), -1);
+    std::unique_ptr<ACE_CString> msg_owner {msg};
+    if (result_.set (msg_owner.get ()) == -1)
+    {
+      return -1;
+    }
+    msg_owner.release ();
     return 0;
-  }
-
-  ACE_Future<ACE_CString*> &future ()
-  {
-    ACE_TRACE ("LongWork::future");
-    return result_;
   }
 
   void attach (CompletionCallBack *cb)
@@ -75,6 +82,9 @@ private:
 class Exit : public ACE_Method_Request
 {
 public:
+  Exit () = default;
+  Exit (Exit const &) = delete;
+  Exit (Exit &&) = delete;
   Exit &operator= (Exit const &) = delete;
   Exit &operator= (Exit &&) = delete;
 
@@ -90,18 +100,21 @@ class Worker;
 class IManager
 {
 public:
+  IManager () = default;
+  IManager (IManager const &) = delete;
+  IManager (IManager &&) = delete;
   IManager &operator= (IManager const &) = delete;
   IManager &operator= (IManager &&) = delete;
   virtual ~IManager () = default;
 
-  virtual int return_to_work (Worker *worker) = 0;
+  virtual int return_to_work (Worker &worker) = 0;
 };
 
 // Listing 3 code/ch16
 class Worker : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  Worker (IManager *manager)
+  explicit Worker (IManager &manager)
     : manager_ (manager), queue_ (msg_queue ())
   { }
   Worker (Worker const &) = delete;
@@ -112,13 +125,13 @@ public:
   int perform (ACE_Method_Request *req)
   {
     ACE_TRACE ("Worker::perform");
+    // The caller retains ownership of the request until it has been processed.
     return this->queue_.enqueue (req);
   }
 
   int svc () override
   {
-    thread_id_ = ACE_Thread::self ();
-    while (1)
+    while (true)
       {
         ACE_Method_Request *request = this->queue_.dequeue ();
         if (request == nullptr)
@@ -126,7 +139,7 @@ public:
           return -1;
         }
 
-        // Invoke the request
+        // Requests are borrowed; the caller keeps them alive until processing finishes.
         int const result = request->call ();
         if (result == -1)
         {
@@ -134,25 +147,17 @@ public:
         }
 
         // Return to work.
-        this->manager_->return_to_work (this);
+        this->manager_.return_to_work (*this);
       }
 
     return 0;
   }
 
-  ACE_thread_t thread_id ();
-
 private:
-  IManager *manager_;
-  ACE_thread_t thread_id_;
+  IManager &manager_; // Manager owns the pool and outlives its workers.
   ACE_Activation_Queue queue_;
 };
 // Listing 3
-
-ACE_thread_t Worker::thread_id ()
-{
-  return thread_id_;
-}
 
 // Listing 4 code/ch16
 class Manager : public ACE_Task_Base, private IManager
@@ -162,7 +167,7 @@ public:
   static constexpr int MAX_TIMEOUT = 5;
 
   Manager ()
-    : shutdown_(0), workers_lock_(), workers_cond_(workers_lock_)
+    : workers_cond_ (workers_lock_)
   {
     ACE_TRACE ("Manager");
   }
@@ -174,6 +179,7 @@ public:
   int perform (ACE_Method_Request *req)
   {
     ACE_TRACE ("perform");
+    // Requests remain caller-owned while they pass through both queues.
     return this->queue_.enqueue (req);
   }
 
@@ -188,7 +194,7 @@ public:
 
     while (!done ())
       {
-        ACE_Time_Value tv (static_cast<long> (MAX_TIMEOUT));
+        ACE_Time_Value tv {static_cast<long> (MAX_TIMEOUT)};
         tv += ACE_OS::time (nullptr);
 
         // Get the next message
@@ -211,13 +217,13 @@ public:
 
   int shut_down ();
 
-  int return_to_work (Worker *worker) override
+  int return_to_work (Worker &worker) override
   {
     ACE_GUARD_RETURN
       (ACE_Thread_Mutex, worker_mon, this->workers_lock_, -1);
     ACE_DEBUG
       ((LM_DEBUG, ACE_TEXT ("(%t) Worker returning to work.\n")));
-    this->workers_.enqueue_tail (worker);
+        this->workers_.enqueue_tail (std::addressof (worker));
     this->workers_cond_.signal ();
 
     return 0;
@@ -245,10 +251,15 @@ private:
       (ACE_Thread_Mutex, worker_mon, this->workers_lock_, -1);
     for (int i = 0; i < POOL_SIZE; ++i)
       {
-        Worker *worker;
-        ACE_NEW_RETURN (worker, Worker (this), -1);
-        this->workers_.enqueue_tail (worker);
-        worker->activate ();
+        Worker *worker_raw {};
+        ACE_NEW_RETURN (worker_raw, Worker (*this), -1);
+        std::unique_ptr<Worker> worker {worker_raw};
+        if (this->workers_.enqueue_tail (worker.get ()) == -1)
+        {
+          return -1;
+        }
+        worker.release ();
+        worker_raw->activate ();
       }
 
     return 0;
@@ -256,19 +267,14 @@ private:
 
   bool done () const
   {
-    return (shutdown_ == 1);
-  }
-
-  ACE_thread_t thread_id (Worker *worker)
-  {
-    return worker->thread_id ();
+    return shutdown_;
   }
 
 private:
   bool shutdown_ {};
   ACE_Thread_Mutex workers_lock_;
   ACE_Condition<ACE_Thread_Mutex> workers_cond_;
-  ACE_Unbounded_Queue<Worker* > workers_;
+  ACE_Unbounded_Queue<Worker *> workers_; // Manager owns workers until their threads stop.
   ACE_Activation_Queue queue_;
 };
 // Listing 4
@@ -282,25 +288,22 @@ Manager::shut_down ()
   do
     {
       iter.next (worker_ptr);
-      Worker * const worker = (*worker_ptr);
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Attempting shutdown of %d\n"),
-                  thread_id (worker)));
+      Worker *const worker = *worker_ptr;
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Attempting shutdown of a worker\n")));
 
       Exit *req {};
       ACE_NEW_RETURN (req, Exit (), -1);
+      std::unique_ptr<Exit> const request {req};
 
       // Send the hangup message
-      worker->perform (req);
+      worker->perform (request.get ());
 
       // Wait for the exit.
       worker->wait ();
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Worker %d shut down.\n"),
-                  thread_id (worker)));
-
-      delete req;
-      delete worker;
+                  ACE_TEXT ("(%t) Worker shut down.\n")));
+      std::unique_ptr<Worker> const worker_owner {worker};
     }
   while (iter.advance ());
 
@@ -315,17 +318,14 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   Manager tp;
   tp.activate ();
 
-  ACE_Time_Value tv;
-  tv.msec (100);
-
   // Wait for a few seconds every time you send a message.
   CompletionCallBack cb;
-  LongWork workArray[OUTSTANDING_REQUESTS];
+  std::array<LongWork, OUTSTANDING_REQUESTS> work_array {};
   for (int i = 0; i < OUTSTANDING_REQUESTS; ++i)
     {
-      workArray[i].attach (std::addressof (cb));
-      ACE_OS::sleep (tv);
-      tp.perform (&workArray[i]);
+      work_array[i].attach (std::addressof (cb));
+      std::this_thread::sleep_for (std::chrono::milliseconds (100));
+      tp.perform (&work_array[i]);
     }
 
   ACE_Thread_Manager::instance ()->wait ();

@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Time/TAO_UTO.h"
 #include "orbsvcs/Time/TAO_TIO.h"
 #include "orbsvcs/Time/TAO_Time_Service_Server.h"
@@ -10,14 +9,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Time_Service_Server::TAO_Time_Service_Server () = default;
-
-TAO_Time_Service_Server::~TAO_Time_Service_Server ()
-= default;
-
-// This method returns the current system time and an estimate of
-// inaccuracy in a UTO.
-
+/// Returns the current system time and an estimate of inaccuracy in a UTO.
 CosTime::UTO_ptr
 TAO_Time_Service_Server::universal_time ()
 {

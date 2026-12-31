@@ -7,11 +7,11 @@
 #include "orbsvcs/Notify/Structured/StructuredPushConsumer.h"
 #include "orbsvcs/Notify/Properties.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_StructuredProxyPushSupplier::TAO_Notify_StructuredProxyPushSupplier () = default;
-
-TAO_Notify_StructuredProxyPushSupplier::~TAO_Notify_StructuredProxyPushSupplier () = default;
 
 void
 TAO_Notify_StructuredProxyPushSupplier::release ()
@@ -35,9 +35,10 @@ TAO_Notify_StructuredProxyPushSupplier::connect_structured_push_consumer (CosNot
                     TAO_Notify_StructuredPushConsumer (this),
                     CORBA::NO_MEMORY ());
 
-  consumer->init (push_consumer);
+  std::unique_ptr<TAO_Notify_StructuredPushConsumer> consumer_guard (consumer);
+  consumer_guard->init (push_consumer);
 
-  this->connect (consumer);
+  this->connect (consumer_guard.release ());
   this->self_change ();
 }
 

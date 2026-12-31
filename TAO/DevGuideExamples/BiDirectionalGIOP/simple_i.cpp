@@ -9,10 +9,9 @@
 #include <iostream>
 
 Simple_i::Simple_i (CORBA::ORB_ptr orb, int callback_count)
-: orb_(CORBA::ORB::_duplicate(orb))
-, ready_for_callback_(0)
-, callback_count_(callback_count)
-, callback_(0)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    callback_count_ (callback_count),
+    callback_ {}
 {
 }
 
@@ -39,25 +38,25 @@ void Simple_i::shutdown ()
 bool
 Simple_i::call_client ()
 {
-  if (ready_for_callback_) {
-    ready_for_callback_ = 0;
-
-    for (int times = 0; times < callback_count_; ++times) {
-      callback_->callback_method();
-
-      if (orb_->orb_core()->lane_resources().transport_cache().current_size() > 1)
-      {
-        std::cerr << "The connection cache has grown.  "
-          << "BiDirection did not work. aborting..." << std::endl;
-        ACE_OS::abort(); // Should probably define and throw a UserException
-      }
-    }
-
-    callback_->shutdown();
-
-    return true;
+  if (!this->ready_for_callback_)
+  {
+    return false;
   }
 
-  return false;
+  this->ready_for_callback_ = false;
+  for (int iteration = 0; iteration < this->callback_count_; ++iteration)
+    {
+      this->callback_->callback_method ();
+      if (this->orb_->orb_core ()->lane_resources ().transport_cache ()
+          .current_size () > 1)
+        {
+          std::cerr << "The connection cache has grown. "
+                    << "Bidirectional GIOP did not work; aborting." << std::endl;
+          ACE_OS::abort ();
+        }
+    }
+
+  this->callback_->shutdown ();
+  return true;
 }
 

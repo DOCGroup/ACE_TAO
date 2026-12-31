@@ -1,7 +1,6 @@
 #include "Control.h"
 
-
-Control::Control (Widget &parent)
+Control::Control (Widget parent)
 {
   // Instantiate the  sub-components of the Control
   this->frame_ = XmCreateFrame (parent,
@@ -28,13 +27,13 @@ Control::manage ()
   XtManageChild (stopwidget_);
 }
 
-Widget &
+Widget
 Control::startwidget () const
 {
   return this->startwidget_;
 }
 
-Widget &
+Widget
 Control::stopwidget () const
 {
   return this->stopwidget_;

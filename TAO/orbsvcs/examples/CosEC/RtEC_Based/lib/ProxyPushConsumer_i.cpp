@@ -4,6 +4,7 @@
 #include "orbsvcs/RtecEventCommS.h"
 #include "orbsvcs/CosEventCommS.h"
 #include "ProxyPushConsumer_i.h"
+#include <array>
 #include <memory>
 
 #if defined(_MSC_VER)
@@ -19,7 +20,8 @@ class TAO_CosEC_PushSupplierWrapper :
   public virtual POA_RtecEventComm::PushSupplier
 {
 public:
-  TAO_CosEC_PushSupplierWrapper (CosEventComm::PushSupplier_ptr supplier);
+  explicit TAO_CosEC_PushSupplierWrapper (CosEventComm::PushSupplier_ptr supplier);
+
   ~TAO_CosEC_PushSupplierWrapper () override = default;
   TAO_CosEC_PushSupplierWrapper (TAO_CosEC_PushSupplierWrapper const &) = delete;
   TAO_CosEC_PushSupplierWrapper (TAO_CosEC_PushSupplierWrapper &&) = delete;
@@ -27,7 +29,6 @@ public:
   TAO_CosEC_PushSupplierWrapper &operator= (TAO_CosEC_PushSupplierWrapper &&) = delete;
 
   void disconnect_push_supplier () override;
-  // Disconnects the push supplier.
 
 private:
   // @@ Pradeep: are you sure you want to go through the CORBA
@@ -38,7 +39,6 @@ private:
   // suspect the answers are "not" for both]
   /// The Cos PushSupplier being proxied.
   CosEventComm::PushSupplier_var supplier_;
-  // The Cos PushSupplier that we're proxying for.
 };
 
 #if defined(_MSC_VER)
@@ -57,10 +57,10 @@ TAO_CosEC_PushSupplierWrapper::disconnect_push_supplier ()
   this->supplier_->disconnect_push_supplier ();
 
   // Deactivate the supplier proxy
-  PortableServer::POA_var const poa =
+  PortableServer::POA_var poa =
     this->_default_POA ();
 
-  PortableServer::ObjectId_var const id =
+  PortableServer::ObjectId_var id =
     poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
@@ -73,19 +73,16 @@ TAO_CosEC_ProxyPushConsumer_i::TAO_CosEC_ProxyPushConsumer_i
   (RtecEventChannelAdmin::SupplierQOS const &qos,
    RtecEventChannelAdmin::ProxyPushConsumer_ptr proxypushconsumer)
   : qos_ (qos),
-    proxypushconsumer_ (RtecEventChannelAdmin::ProxyPushConsumer::_duplicate (proxypushconsumer)),
-    wrapper_ (0)
+    proxypushconsumer_ (RtecEventChannelAdmin::ProxyPushConsumer::_duplicate (proxypushconsumer))
 {
 }
-
-TAO_CosEC_ProxyPushConsumer_i::~TAO_CosEC_ProxyPushConsumer_i () = default;
 
 void
 TAO_CosEC_ProxyPushConsumer_i::push (CORBA::Any const &data)
 {
-  RtecEventComm::Event buffer[1];
+  std::array<RtecEventComm::Event, 1> buffer {};
   // Create an event set that does not own the buffer....
-  RtecEventComm::EventSet events (1, 1, buffer, 0);
+  RtecEventComm::EventSet events (1, 1, buffer.data (), false);
   events.length (1);
 
   RtecEventComm::Event &e = events[0];
@@ -160,6 +157,6 @@ TAO_CosEC_ProxyPushConsumer_i::connect_push_supplier (CosEventComm::PushSupplier
 bool
 TAO_CosEC_ProxyPushConsumer_i::connected () const
 {
-  return this->wrapper_ == 0 ? 0 : 1;
+  return this->wrapper_ != nullptr;
 }
 

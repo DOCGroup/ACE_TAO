@@ -32,7 +32,7 @@ public:
   /// Data structure used by TAO_Persistent_Context_Index.
   using HASH_MAP = TAO_Storable_Naming_Context_Factory::HASH_MAP;
 
-  TAO_FT_Storable_Naming_Context_Factory (
+  explicit TAO_FT_Storable_Naming_Context_Factory (
     size_t hash_table_size = ACE_DEFAULT_MAP_SIZE,
     TAO_FT_Naming_Replication_Manager *rep = nullptr);
   /// Destructor.  Does not deallocate the hash map: if an instance of
@@ -51,6 +51,7 @@ public:
     char const *poa_id,
     TAO::Storable_Factory *factory) override;
 
+  /// Borrowed from the Naming server; the factory does not own it.
   TAO_FT_Naming_Replication_Manager *replicator_;
 };
 

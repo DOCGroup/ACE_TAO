@@ -46,7 +46,7 @@ Time_Date_Client_i::run (char const *name,
                   ACE_TEXT ("(%P|%t) String time_date = %C\n"),
                   str_var.in()));
 
-      if (client_.do_shutdown () == 1)
+      if (client_.do_shutdown ())
       {
         client_->shutdown ();
       }

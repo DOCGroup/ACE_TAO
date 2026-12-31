@@ -1,14 +1,14 @@
 #include "orbsvcs/Log/EventLogFactory_i.h"
 #include "orbsvcs/Log/LogNotification.h"
 #include "orbsvcs/Log/EventLogNotification.h"
-#include <memory>
 #include "ace/OS_NS_stdio.h"
+
+#include <memory>
+#include <utility>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EventLogFactory_i::TAO_EventLogFactory_i () :
-  impl (nullptr),
-  notifier_ (nullptr)
+TAO_EventLogFactory_i::TAO_EventLogFactory_i ()
 {
   TAO_CEC_Default_Factory::init_svcs ();
 
@@ -18,9 +18,11 @@ TAO_EventLogFactory_i::TAO_EventLogFactory_i () :
 
       TAO_CEC_EventChannel_Attributes const attr (defPOA.in (), defPOA.in ());
 
+      TAO_CEC_EventChannel *impl {};
       ACE_NEW_THROW_EX (impl,
                         TAO_CEC_EventChannel (attr),
                         CORBA::NO_MEMORY ());
+      this->impl.reset (impl);
 
       this->impl->activate ();
     }
@@ -32,10 +34,7 @@ TAO_EventLogFactory_i::TAO_EventLogFactory_i () :
     }
 }
 
-TAO_EventLogFactory_i::~TAO_EventLogFactory_i ()
-{
-  // No-Op.
-}
+TAO_EventLogFactory_i::~TAO_EventLogFactory_i () = default;
 
 CosEventChannelAdmin::EventChannel_ptr
 TAO_EventLogFactory_i::init (PortableServer::POA_ptr /* poa */)
@@ -44,7 +43,7 @@ TAO_EventLogFactory_i::init (PortableServer::POA_ptr /* poa */)
 
   CosEventChannelAdmin::EventChannel_var ec_return;
 
-  std::unique_ptr <TAO_CEC_EventChannel> ec (impl);
+  std::unique_ptr <TAO_CEC_EventChannel> ec (std::move (this->impl));
 
   PortableServer::ObjectId_var const oid = this->poa_->activate_object (ec.get ());
 
@@ -69,9 +68,9 @@ TAO_EventLogFactory_i::activate (CORBA::ORB_ptr orb,
   this->consumer_admin_ =
     this->event_channel_->for_consumers ();
 
-  ACE_NEW_THROW_EX (this->notifier_,
-                    TAO_EventLogNotification(this->event_channel_.in ()),
-                    CORBA::NO_MEMORY ());
+  TAO_EventLogNotification *notifier {};
+  ACE_NEW_THROW_EX (notifier, TAO_EventLogNotification(this->event_channel_.in ()), CORBA::NO_MEMORY ());
+  this->notifier_.reset (notifier);
 
   PortableServer::ObjectId_var const oid = this->factory_poa_->activate_object (this);
 
@@ -130,10 +129,10 @@ TAO_EventLogFactory_i::create_with_id (
                           & thresholds);
 
 #if (TAO_HAS_MINIMUM_POA == 0)
-  DsLogAdmin::Log_var const log =
+  DsLogAdmin::Log_var log =
     this->create_log_reference (id);
 #else
-  DsLogAdmin::Log_var const log =
+  DsLogAdmin::Log_var log =
     this->create_log_object (id);
 #endif
 
@@ -164,7 +163,7 @@ TAO_EventLogFactory_i::create_log_servant (DsLogAdmin::LogId id)
                                     this->log_poa_.in (),
                                     *this,
                                     this->log_mgr_.in (),
-                                    this->notifier_,
+                                    this->notifier_.get (),
                                     id
                                     ),
                     CORBA::NO_MEMORY ());

@@ -16,8 +16,8 @@ class Logging_Acceptor_Ex : public Logging_Acceptor
 public:
   using PEER_ADDR = ACE_INET_Addr;
 
-  // Simple constructor to pass ACE_Reactor to base class.
-  Logging_Acceptor_Ex (ACE_Reactor *r = ACE_Reactor::instance ())
+  /// Simple constructor to pass ACE_Reactor to base class.
+  explicit Logging_Acceptor_Ex (ACE_Reactor *r = ACE_Reactor::instance ())
     : Logging_Acceptor (r) {}
 
   int handle_input (ACE_HANDLE) override {

@@ -1,7 +1,5 @@
 // We need this to get the status of ACE_NTRACE...
 #include "ace/config-all.h"
-#include <iterator>
-#include <cstring>
 
 // Turn off tracing for the duration of this file.
 #if defined (ACE_NTRACE)
@@ -42,9 +40,10 @@
 #include "ace/Log_Record.h"
 #include "ace/Recursive_Thread_Mutex.h"
 #include "ace/Stack_Trace.h"
-#include "ace/Atomic_Op.h"
 
 #include <algorithm>
+#include <cstring>
+#include <iterator>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/Log_Msg.inl"
@@ -99,8 +98,15 @@ public:
 // would be in an unnamed namespace, but it's a macro instead.
 // count is a size_t, len is an int and assumed to be non-negative.
 #define ACE_UPDATE_COUNT(COUNT, LEN) \
-   do { if (static_cast<size_t> (LEN) > COUNT) COUNT = 0; \
-     else COUNT -= static_cast<size_t> (LEN); \
+   do { \
+     if (static_cast<size_t> (LEN) > COUNT) \
+       { \
+         COUNT = 0; \
+       } \
+     else \
+       { \
+         COUNT -= static_cast<size_t> (LEN); \
+       } \
    } while (0)
 
 /// Instance count for Log_Msg - used to know when dynamically
@@ -522,8 +528,7 @@ ACE_Log_Msg::close ()
              ACE_Log_Msg *tss_log_msg = static_cast <ACE_Log_Msg *> (temp);
              // we haven't been cleaned up
              ACE_TSS_CLEANUP_NAME(tss_log_msg);
-             if (ACE_Thread::setspecific(*(log_msg_tss_key()),
-                                         reinterpret_cast <void *>(0)) != 0)
+             if (ACE_Thread::setspecific(*(log_msg_tss_key()), nullptr) != 0)
                {
                  ACE_OS::printf ("ACE_Log_Msg::close failed to ACE_Thread::setspecific to 0\n");
                }
@@ -583,8 +588,7 @@ ACE_Log_Msg::flags ()
 {
   ACE_TRACE ("ACE_Log_Msg::flags");
   u_long result;
-  ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                            *ACE_Log_Msg_Manager::get_lock (), 0));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Log_Msg_Manager::get_lock (), 0));
 
   result = ACE_Log_Msg::flags_;
   return result;
@@ -594,8 +598,7 @@ void
 ACE_Log_Msg::set_flags (u_long flgs)
 {
   ACE_TRACE ("ACE_Log_Msg::set_flags");
-  ACE_MT (ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon,
-                     *ACE_Log_Msg_Manager::get_lock ()));
+  ACE_MT (ACE_GUARD_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Log_Msg_Manager::get_lock ()));
 
   ACE_SET_BITS (ACE_Log_Msg::flags_, flgs);
 }
@@ -604,8 +607,7 @@ void
 ACE_Log_Msg::clr_flags (u_long flgs)
 {
   ACE_TRACE ("ACE_Log_Msg::clr_flags");
-  ACE_MT (ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon,
-                     *ACE_Log_Msg_Manager::get_lock ()));
+  ACE_MT (ACE_GUARD_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Log_Msg_Manager::get_lock ()));
 
   ACE_CLR_BITS (ACE_Log_Msg::flags_, flgs);
 }
@@ -653,25 +655,10 @@ ACE_Log_Msg::release ()
 }
 
 ACE_Log_Msg::ACE_Log_Msg ()
-  : status_ (0),
-    errnum_ (0),
-    linenum_ (0),
-    msg_ (nullptr),
-    restart_ (1),  // Restart by default...
-    ostream_ (nullptr),
-    ostream_refcount_ (nullptr),
-    msg_callback_ (nullptr),
-    trace_depth_ (0),
-    trace_active_ (false),
-    tracing_enabled_ (true), // On by default?
-    thr_desc_ (nullptr),
-    priority_mask_ (default_priority_mask_),
-    timestamp_ (0)
 {
   // ACE_TRACE ("ACE_Log_Msg::ACE_Log_Msg");
 
-  ACE_MT (ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon,
-                     *ACE_Log_Msg_Manager::get_lock ()));
+  ACE_MT (ACE_GUARD_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Log_Msg_Manager::get_lock ()));
   ++instance_count_;
 
   if (this->instance_count_ == 1)
@@ -716,8 +703,7 @@ ACE_Log_Msg::~ACE_Log_Msg ()
   // If ACE_Log_Msg_Manager::close () is called, the lock will
   // be deleted.
   {
-    ACE_MT (ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon,
-                       *ACE_Log_Msg_Manager::get_lock ()));
+    ACE_MT (ACE_GUARD_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Log_Msg_Manager::get_lock ()));
     instance_count = --instance_count_;
   }
   // Release the guard.
@@ -784,10 +770,10 @@ ACE_Log_Msg::cleanup_ostream ()
 {
   if (this->ostream_refcount_)
     {
-      if (--*this->ostream_refcount_ == 0)
+      if (this->ostream_refcount_->fetch_sub (1) == 1)
         {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-          this->ostream_refcount_->~Atomic_ULong();
+          this->ostream_refcount_->~Ostream_Refcount();
           ACE_Allocator::instance()->free(this->ostream_refcount_);
 #else
           delete this->ostream_refcount_;
@@ -810,8 +796,7 @@ ACE_Log_Msg::open (ACE_TCHAR const *prog_name,
                    ACE_TCHAR const *logger_key)
 {
   ACE_TRACE ("ACE_Log_Msg::open");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                            *ACE_Log_Msg_Manager::get_lock (), -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Log_Msg_Manager::get_lock (), -1));
 
   if (prog_name)
     {
@@ -1202,18 +1187,16 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
           ACE_TCHAR const *abort_str = ACE_TEXT ("Aborting...");
           ACE_TCHAR const *start_format = format_str;
           size_t fspace = 128;
-          ACE_TCHAR format[128]; // Converted format string
-          ACE_OS::memset (format, '\0', 128); // Set this string to known values.
+          ACE_TCHAR format[128] {}; // Converted format string
           ACE_TCHAR *fp {};         // Current format pointer
           int       wp {};      // Width/precision extracted from args
           bool      done = false;
           bool      skip_nul_locate = false;
-          unsigned int long_modifiers {};
-          int       this_len {};    // How many chars s[n]printf wrote
+  unsigned int long_modifiers {};
+  int       this_len {};     // How many chars s[n]printf wrote
 
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
-          char strerror_buf[128]; // always narrow chars
-          ACE_OS::strcpy (strerror_buf, "strerror_r failed");
+          char strerror_buf[128] = "strerror_r failed"; // always narrow chars
 #endif
 
           fp = format;
@@ -2189,7 +2172,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                 case 'Q':
                   {
                     ACE_TCHAR const *fmt = ACE_UINT64_FORMAT_SPECIFIER;
-                    ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
+                    ACE_OS::strcpy (fp, fmt + 1);    // Skip leading %
                     if (can_check)
                       {
                         this_len = ACE_OS::snprintf (bp, bspace,
@@ -2209,7 +2192,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                 case 'q':
                    {
                      ACE_TCHAR const *fmt = ACE_INT64_FORMAT_SPECIFIER;
-                     ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
+                     ACE_OS::strcpy (fp, fmt + 1);    // Skip leading %
                      if (can_check)
                        {
                          this_len = ACE_OS::snprintf (bp, bspace,
@@ -2229,7 +2212,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                 case 'b':
                   {
                     ACE_TCHAR const *fmt = ACE_SSIZE_T_FORMAT_SPECIFIER;
-                    ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
+                    ACE_OS::strcpy (fp, fmt + 1);    // Skip leading %
                   }
                   if (can_check)
                     {
@@ -2249,7 +2232,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                 case 'B':
                   {
                     ACE_TCHAR const *fmt = ACE_SIZE_T_FORMAT_SPECIFIER;
-                    ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
+                    ACE_OS::strcpy (fp, fmt + 1);    // Skip leading %
                   }
                   if (can_check)
                     {
@@ -2296,7 +2279,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                         fmt = ACE_INT64_FORMAT_SPECIFIER;
                       }
 
-                    ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
+                    ACE_OS::strcpy (fp, fmt + 1);    // Skip leading %
                   }
                   if (can_check)
                     {
@@ -2511,10 +2494,8 @@ void ACE_Log_Formatter::prepare_format ()
         // continuation of the '%p' format after the user's message
         int const mapped = ACE::map_errno (this->logger_->errnum ());
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
-        char strerror_buf[128]; // always narrow chars
-        ACE_OS::strcpy (strerror_buf, "strerror_r failed");
-        char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf,
-                                                    sizeof strerror_buf);
+        char strerror_buf[128] = "strerror_r failed"; // always narrow chars
+        char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf, sizeof strerror_buf);
 #else
         char const *const msg = ACE_OS::strerror (mapped);
 #endif
@@ -2537,8 +2518,14 @@ void ACE_Log_Formatter::prepare_format ()
 
   *this->fmt_out_ = 0;
 
-  while (char const *const pct = ACE_OS::strchr (this->format_, '%'))
+  while (true)
     {
+      char const *const pct = std::strchr (this->format_, '%');
+      if (pct == nullptr)
+        {
+          break;
+        }
+
       bool const escaped = pct[1] == '%';
       this->format_ += 1 + this->copy_trunc (this->format_, pct - this->format_ + escaped);
       if (!this->bspace_)
@@ -2620,10 +2607,8 @@ bool ACE_Log_Formatter::process_conversion ()
       {
         int const mapped = ACE::map_errno (this->logger_->errnum ());
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
-        char strerror_buf[128]; // always narrow chars
-        ACE_OS::strcpy (strerror_buf, "strerror_r failed");
-        char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf,
-                                                    sizeof strerror_buf);
+        char strerror_buf[128] = "strerror_r failed"; // always narrow chars
+        char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf, sizeof strerror_buf);
 #else
         char const *const msg = ACE_OS::strerror (mapped);
 #endif
@@ -2696,8 +2681,10 @@ bool ACE_Log_Formatter::process_conversion ()
     // %D and %T with # in the conversion spec do take an arg (ACE_Time_Value*)
     case 'D': case 'T':
       std::strcpy (this->fp_, "s");
-      if (ACE_OS::memchr (this->fmt_out_, '#', this->fp_ - this->fmt_out_))
-        return false;
+      if (std::memchr (this->fmt_out_, '#', this->fp_ - this->fmt_out_))
+        {
+          return false;
+        }
       {
         char day_and_time[27];
         char const *const time = ACE::timestamp (day_and_time, sizeof day_and_time, true);
@@ -3139,9 +3126,7 @@ ACE_Log_Msg::log (ACE_Log_Record &log_record,
         }
 
       // Make sure that the lock is held during all this.
-      ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                                *ACE_Log_Msg_Manager::get_lock (),
-                                -1));
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Log_Msg_Manager::get_lock (), -1));
 
 #if !defined ACE_LACKS_STDERR || defined ACE_FACE_DEV
       if (ACE_BIT_ENABLED (flags,
@@ -3226,13 +3211,13 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
   size_t const total_buffer_size = ACE_Log_Record::MAXLOGMSGLEN - ACE_Log_Record::VERBOSE_LEN + text_sz;
 
   ACE_Array<ACE_TCHAR> msg_buf(total_buffer_size);
-  if (msg_buf.size() == 0)
+  if (msg_buf.empty ())
     {
       return -1;
     }
 
-  ACE_TCHAR* end_ptr = &msg_buf[0] + total_buffer_size;
-  ACE_TCHAR* wr_ptr = &msg_buf[0];
+  ACE_TCHAR* end_ptr = msg_buf.end ();
+  ACE_TCHAR* wr_ptr = msg_buf.begin ();
   msg_buf[0] = 0; // in case size = 0
 
   if (text)
@@ -3272,7 +3257,7 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
                              this->getpid ());
 
   log_record.category(category);
-  log_record.msg_data(&msg_buf[0]);
+  log_record.msg_data (msg_buf.begin ());
 
   this->log (log_record, false);
   return 0;
@@ -3373,8 +3358,7 @@ ACE_Log_Msg_Backend *
 ACE_Log_Msg::msg_backend (ACE_Log_Msg_Backend *b)
 {
   ACE_TRACE ("ACE_Log_Msg::msg_backend");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                            *ACE_Log_Msg_Manager::get_lock (), nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Log_Msg_Manager::get_lock (), nullptr));
 
   ACE_Log_Msg_Backend *tmp  = ACE_Log_Msg_Manager::custom_backend_;
   ACE_Log_Msg_Manager::custom_backend_ = b;
@@ -3385,8 +3369,7 @@ ACE_Log_Msg_Backend *
 ACE_Log_Msg::msg_backend ()
 {
   ACE_TRACE ("ACE_Log_Msg::msg_backend");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                            *ACE_Log_Msg_Manager::get_lock (), nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Log_Msg_Manager::get_lock (), nullptr));
 
   return ACE_Log_Msg_Manager::custom_backend_;
 }
@@ -3400,17 +3383,21 @@ ACE_Log_Msg::msg_ostream (ACE_OSTREAM_TYPE *m, bool delete_ostream)
       if (delete_ostream && !this->ostream_refcount_)
         {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-          ACE_NEW_MALLOC (this->ostream_refcount_, static_cast<Atomic_ULong*>(ACE_Allocator::instance()->malloc(sizeof(Atomic_ULong))), Atomic_ULong (1));
+          ACE_NEW_MALLOC (
+            this->ostream_refcount_,
+            static_cast<Ostream_Refcount *> (
+              ACE_Allocator::instance ()->malloc (sizeof (Ostream_Refcount))),
+            Ostream_Refcount (1));
 #else
-          ACE_NEW (this->ostream_refcount_, Atomic_ULong (1));
+          ACE_NEW (this->ostream_refcount_, Ostream_Refcount (1));
 #endif /* ACE_HAS_ALLOC_HOOKS */
         }
       else if (!delete_ostream && this->ostream_refcount_)
         {
-          if (--*this->ostream_refcount_ == 0)
+          if (this->ostream_refcount_->fetch_sub (1) == 1)
             {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-              this->ostream_refcount_->~Atomic_ULong();
+              this->ostream_refcount_->~Ostream_Refcount();
               ACE_Allocator::instance()->free(this->ostream_refcount_);
 #else
               delete this->ostream_refcount_;
@@ -3428,9 +3415,13 @@ ACE_Log_Msg::msg_ostream (ACE_OSTREAM_TYPE *m, bool delete_ostream)
   if (delete_ostream)
     {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_NEW_MALLOC (this->ostream_refcount_, static_cast<Atomic_ULong*>(ACE_Allocator::instance()->malloc(sizeof(Atomic_ULong))), Atomic_ULong (1));
+      ACE_NEW_MALLOC (
+        this->ostream_refcount_,
+        static_cast<Ostream_Refcount *> (
+          ACE_Allocator::instance ()->malloc (sizeof (Ostream_Refcount))),
+        Ostream_Refcount (1));
 #else
-      ACE_NEW (this->ostream_refcount_, Atomic_ULong (1));
+      ACE_NEW (this->ostream_refcount_, Ostream_Refcount (1));
 #endif /* ACE_HAS_ALLOC_HOOKS */
     }
 
@@ -3491,7 +3482,7 @@ ACE_Log_Msg::init_hook (ACE_OS_Log_Msg_Attributes &attributes
       attributes.ostream_ = inherit_log->msg_ostream ();
       if (attributes.ostream_ && inherit_log->ostream_refcount_)
         {
-          ++*inherit_log->ostream_refcount_;
+          inherit_log->ostream_refcount_->fetch_add (1);
           attributes.ostream_refcount_ = inherit_log->ostream_refcount_;
         }
       else
@@ -3523,8 +3514,7 @@ ACE_Log_Msg::inherit_hook (ACE_OS_Thread_Descriptor *thr_desc,
   if (attributes.ostream_)
     {
       new_log->ostream_ = attributes.ostream_;
-      new_log->ostream_refcount_ =
-        static_cast<Atomic_ULong *> (attributes.ostream_refcount_);
+      new_log->ostream_refcount_ = static_cast<Ostream_Refcount *> (attributes.ostream_refcount_);
 
       new_log->priority_mask (attributes.priority_mask_);
 

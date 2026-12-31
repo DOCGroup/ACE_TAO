@@ -152,7 +152,7 @@ Repeat_Timer_Handler::handle_time_out (ACE_Time_Value const &, void const *)
   if (this->expirations_ == 2)
     {
       ACE_OS::sleep (this->repeat_secs_ + 1);
-      int const canceled = this->proactor ()->cancel_timer (*this);
+      const int canceled = this->proactor ()->cancel_timer (*this);
       if (canceled != 1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -181,7 +181,7 @@ test_registering_all_handlers ()
   size_t which[ACE_MAX_TIMERS];
   long secs {};
   size_t i {};
-  for ( ; i < ACE_MAX_TIMERS; i++, secs++)
+  for ( ; i < ACE_MAX_TIMERS; ++i, ++secs)
     {
       which[i] = i;
       t_id[i] =
@@ -214,7 +214,7 @@ test_registering_one_handler ()
   counter = 0;
   long secs {};
   size_t i {};
-  for ( ; i < ACE_MAX_TIMERS; i++, secs++)
+  for ( ; i < ACE_MAX_TIMERS; ++i, ++secs)
     {
       which[i] = i;
       t_id[i] =
@@ -247,7 +247,7 @@ test_canceling_odd_timers ()
   odd = 1;
   size_t i {};
   long secs {};
-  for ( ; i < ACE_MAX_TIMERS; i++, secs++)
+  for ( ; i < ACE_MAX_TIMERS; ++i, ++secs)
     {
       which[i] = i;
       t_id[i] = ACE_Proactor::instance ()->schedule_timer
@@ -282,7 +282,7 @@ test_cancel_repeat_timer ()
 {
   Repeat_Timer_Handler *handler = new Repeat_Timer_Handler;
   ACE_Time_Value const timeout (Repeat_Timer_Handler::REPEAT_INTERVAL);
-  long const t_id = ACE_Proactor::instance ()->schedule_repeating_timer (*handler, nullptr, timeout);
+  const long t_id = ACE_Proactor::instance ()->schedule_repeating_timer (*handler, nullptr, timeout);
   if (t_id == -1)
     {
       ACE_ERROR ((LM_ERROR,
@@ -327,7 +327,8 @@ run_main (int argc, ACE_TCHAR *[])
       std::unique_ptr<Timer_Queue> tq = std::make_unique<Timer_Queue> ();
       // ... notice how the policy is in the derived timer queue type.
       // The abstract timer queue does not have a time policy ...
-      tq->set_time_policy(&ACE_High_Res_Timer::gettimeofday_hr);
+      ACE_FPointer_Time_Policy const time_policy (&ACE_High_Res_Timer::gettimeofday_hr);
+      tq->set_time_policy (time_policy);
       // ... and then the timer queue is replaced.  Strangely, the
       // Proactor does *not* copy the timers, it just deletes the
       // existing timer queue ....

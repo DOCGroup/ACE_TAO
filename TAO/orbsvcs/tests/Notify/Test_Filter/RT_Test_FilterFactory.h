@@ -31,17 +31,18 @@ class TAO_RT_Test_Filter_Export TAO_Notify_Tests_RT_Test_FilterFactory
   , public virtual TAO_Notify_FilterFactory
 {
 public:
-  TAO_Notify_Tests_RT_Test_FilterFactory ();
-  ~TAO_Notify_Tests_RT_Test_FilterFactory () override;
   TAO_Notify_Tests_RT_Test_FilterFactory (TAO_Notify_Tests_RT_Test_FilterFactory const&) = delete;
   TAO_Notify_Tests_RT_Test_FilterFactory (TAO_Notify_Tests_RT_Test_FilterFactory&&) = delete;
   TAO_Notify_Tests_RT_Test_FilterFactory& operator= (TAO_Notify_Tests_RT_Test_FilterFactory const&) = delete;
   TAO_Notify_Tests_RT_Test_FilterFactory& operator= (TAO_Notify_Tests_RT_Test_FilterFactory&&) = delete;
+  TAO_Notify_Tests_RT_Test_FilterFactory () = default;
+  ~TAO_Notify_Tests_RT_Test_FilterFactory () override = default;
 
-  ///= TAO_Notify_Tests_FilterFactory methods.
-
+  /// @name TAO_Notify_Tests_FilterFactory methods
+  /// @{
   CosNotifyFilter::FilterFactory_ptr create (PortableServer::POA_ptr filter_poa) override;
   void destroy () override;
+  /// @}
 
   /// @name CosNotifyFilter::FilterFactory methods
   /// @{

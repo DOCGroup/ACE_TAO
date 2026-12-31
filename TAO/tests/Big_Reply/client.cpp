@@ -7,7 +7,7 @@ struct Client_Options
   bool server_shutdown {};
 };
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:x"));
@@ -25,10 +25,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior>"
-                           "-x shutdown"
-                           "\n",
+                           ACE_TEXT ("usage: %s -k <ior> [-x]\n"),
                            argv [0]),
                           -1);
       }
@@ -39,19 +36,19 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb (CORBA::ORB_init (argc, argv));
+      Client_Options options;
 
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const tmp = orb->string_to_object (options.ior);
+      CORBA::Object_var const tmp (orb->string_to_object (options.ior));
 
-      Test::Big_Reply_var const reply_gen = Test::Big_Reply::_narrow (tmp.in ());
+      Test::Big_Reply_var const reply_gen (Test::Big_Reply::_narrow (tmp.in ()));
 
       if (CORBA::is_nil (reply_gen.in ()))
         {

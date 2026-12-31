@@ -9,21 +9,10 @@
 
 //               Test_Unbounded_String
 
-Test_Unbounded_String::Test_Unbounded_String ()
-  : opname_ (CORBA::string_dup ("test_unbounded_string"))
-{
-}
-
-Test_Unbounded_String::~Test_Unbounded_String ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
-}
-
 char const *
 Test_Unbounded_String::opname () const
 {
-  return this->opname_;
+  return this->opname_.c_str ();
 }
 
 int
@@ -66,10 +55,10 @@ Test_Unbounded_String::run_sii_test (Alt_Mapping_ptr objref)
   return -1;
 }
 
-CORBA::Boolean
+bool
 Test_Unbounded_String::check_validity () const
 {
-  CORBA::ULong const len = this->in_.length ();
+  CORBA::ULong const len = static_cast<CORBA::ULong> (this->in_.length ());
 
   std::string const first_half = this->inout_.substr (0, len);
   std::string const second_half = this->inout_.substr (len, len);
@@ -81,7 +70,7 @@ Test_Unbounded_String::check_validity () const
           && this->in_ == second_half);
 }
 
-CORBA::Boolean
+bool
 Test_Unbounded_String::check_validity (CORBA::Request_ptr ) const
 {
   // No need to retrieve anything because, for all the args and

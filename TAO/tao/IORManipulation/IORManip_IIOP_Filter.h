@@ -6,7 +6,6 @@
 #ifndef TAO_IORMANIP_IIOP_FILTER_H
 #define TAO_IORMANIP_IIOP_FILTER_H
 #include /**/ "ace/pre.h"
-#include <string>
 
 #include "IORManip_Filter.h"
 
@@ -17,7 +16,7 @@
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
 
 #include "tao/IIOP_EndpointsC.h"
-#include "ace/SString.h"
+#include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -60,10 +59,10 @@ protected:
 
 private:
   /// Fill in the Profile_Info with information from the profile.
-  int fill_profile_info (TAO_Profile *profile, TAO_IORManip_IIOP_Filter::Profile_Info &pinfo);
+  void fill_profile_info (TAO_Profile *profile, TAO_IORManip_IIOP_Filter::Profile_Info &pinfo);
 
   /// Get the endpoint sequence from the profile.
-  int get_endpoints (TAO_Profile *profile, TAO::IIOPEndpointSequence &endpoints);
+  void get_endpoints (TAO_Profile *profile, TAO::IIOPEndpointSequence &endpoints);
 
   /// Allocate a new IIOP Profile based on the profile passed in.
   /// The caller holds its initial reference and must decrement it when done.

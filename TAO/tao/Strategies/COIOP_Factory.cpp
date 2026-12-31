@@ -1,5 +1,4 @@
 #include "tao/Strategies/COIOP_Factory.h"
-#include <string>
 
 #if defined (TAO_HAS_COIOP) && (TAO_HAS_COIOP != 0)
 

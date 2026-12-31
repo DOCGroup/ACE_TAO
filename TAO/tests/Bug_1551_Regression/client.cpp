@@ -2,10 +2,8 @@
 #include "Client_Task.h"
 #include "ace/Get_Opt.h"
 #include "tao/AnyTypeCode/Any.h"
-
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-
-int nthreads = 1;
+  ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+  int nthreads {1};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -83,7 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      ACE_Time_Value thread_deadline = ACE_OS::gettimeofday ();
+      ACE_Time_Value thread_deadline (ACE_OS::gettimeofday ());
       thread_deadline += 30;
 
       if (client.thr_mgr ()->wait (&thread_deadline) == -1)

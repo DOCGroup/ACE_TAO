@@ -32,8 +32,8 @@
 
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_netdb.h"
-#include <memory>
 
+#include <memory>
 
 using SVC_HANDLER = ACE_Svc_Handler<ACE_SOCK_Stream, ACE_NULL_SYNCH>;
 
@@ -181,7 +181,7 @@ Client::handle_close (ACE_HANDLE handle,
 {
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("(%t) Client Svc_Handler closed ")
-              ACE_TEXT ("handle <%H> with reactor mask <0x%x>.\n"),
+              ACE_TEXT ("handle <%H> with reactor mask <%Lu>.\n"),
               handle,
               mask));
 
@@ -312,7 +312,7 @@ Server::handle_close (ACE_HANDLE handle,
     {
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT ("(%t) Server Svc_Handler closing ")
-                  ACE_TEXT ("handle <%H,%H> with reactor mask <0x%x>.\n"),
+                  ACE_TEXT ("handle <%H,%H> with reactor mask <%Lu>.\n"),
                   handle,
                   this->get_handle (),
                   mask));

@@ -11,6 +11,9 @@
 class CanceledTask : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  CanceledTask () = default;
+  CanceledTask (CanceledTask const &) = delete;
+  CanceledTask (CanceledTask &&) = delete;
   CanceledTask &operator= (CanceledTask const &) = delete;
   CanceledTask &operator= (CanceledTask &&) = delete;
 
@@ -28,7 +31,7 @@ public:
         }
 
         ACE_Message_Block *mb {};
-        ACE_Time_Value tv (0, 1000);
+        ACE_Time_Value tv {0, 1000};
         tv += ACE_OS::time (nullptr);
         int const result = this->getq (mb, std::addressof (tv));
         if (result == -1 && errno == EWOULDBLOCK)

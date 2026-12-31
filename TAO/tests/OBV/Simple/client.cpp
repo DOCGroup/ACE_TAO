@@ -16,6 +16,5 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     return -1;
   }
-  else
-    return 0;
+  return 0;
 }

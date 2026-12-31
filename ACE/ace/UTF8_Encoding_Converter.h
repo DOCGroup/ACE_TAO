@@ -14,6 +14,8 @@
 
 #include "ace/Encoding_Converter.h"
 
+#include <memory>
+
 #if defined (ACE_USES_WCHAR)
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -23,14 +25,16 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_UTF8_Encoding_Converter: public ACE_Encoding_Converter
 {
 public:
-  ACE_UTF8_Encoding_Converter &operator= (ACE_UTF8_Encoding_Converter const &) = delete;
-  ACE_UTF8_Encoding_Converter &operator= (ACE_UTF8_Encoding_Converter &&) = delete;
   /// Allocate the converter to be used by the from_utf8() method based
   /// on the size of the native wide character.
   ACE_UTF8_Encoding_Converter ();
 
   /// De-allocate the native converter.
   ~ACE_UTF8_Encoding_Converter () override;
+  ACE_UTF8_Encoding_Converter (ACE_UTF8_Encoding_Converter const &) = delete;
+  ACE_UTF8_Encoding_Converter (ACE_UTF8_Encoding_Converter &&) = delete;
+  ACE_UTF8_Encoding_Converter &operator= (ACE_UTF8_Encoding_Converter const &) = delete;
+  ACE_UTF8_Encoding_Converter &operator= (ACE_UTF8_Encoding_Converter &&) = delete;
 
   /// Since the source *must be* UTF-8, there is no conversion required.
   /// This method just copies the source to the target given that there
@@ -55,7 +59,7 @@ public:
   static ACE_UTF8_Encoding_Converter *encoded (ACE_Byte const *source, size_t source_size);
 
 private:
-  ACE_Encoding_Converter* native_;
+  std::unique_ptr<ACE_Encoding_Converter> native_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

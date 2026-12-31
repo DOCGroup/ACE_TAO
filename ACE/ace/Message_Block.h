@@ -15,11 +15,11 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-#include <memory>
-
 #include "ace/Default_Constants.h"
 #include "ace/Global_Macros.h"
 #include "ace/Time_Value.h"
+
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -113,6 +113,8 @@ public:
   using ACE_Message_Type = int;
   using Message_Flags = unsigned long;
 
+  ACE_Message_Block (ACE_Message_Block const &) = delete;
+  ACE_Message_Block &operator= (ACE_Message_Block const &) = delete;
   enum
   {
     /// Don't delete the data on exit since we don't own it.
@@ -131,7 +133,7 @@ public:
    * responsibility to take care of the memory allocated for the
    * data_block
    */
-  ACE_Message_Block (ACE_Data_Block *data_block,
+  explicit ACE_Message_Block (ACE_Data_Block *data_block,
                               Message_Flags flags = 0,
                               ACE_Allocator *message_block_allocator = {});
 
@@ -142,7 +144,7 @@ public:
    * @note The @c size of the new ACE_Message_Block will be @a size, but
    * the @c length will be 0 until the write pointer is changed.
    */
-  ACE_Message_Block (char const *data,
+  explicit ACE_Message_Block (char const *data,
                               size_t size = 0,
                               unsigned long priority = ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY);
 
@@ -163,11 +165,14 @@ public:
    * @a message_block_allocator is given, this ACE_Message_Block and
    * future ACE_Message_Block objects created by duplicate() will be
    * freed using this allocator when they are released.
+   *
+   * @note The @c size of the ACE_Message_Block will be @a size, but its
+   * @c length will be 0 until the write pointer is set.
    * @note If you use this allocator, the ACE_Message_Block you created
    * should have been created using this allocator because it will be
    * released to the same allocator.
    */
-  ACE_Message_Block (size_t size,
+  explicit ACE_Message_Block (size_t size,
                               ACE_Message_Type type = MB_DATA,
                               ACE_Message_Block *cont = {},
                               char const *data = {},
@@ -257,8 +262,10 @@ public:
   /// Find out what class of message this is (there are two classes,
   /// @c normal messages and @c high-priority messages).
   ACE_Message_Type msg_class () const;
+  /// @}
 
-  // = Message flag accessors and mutators.
+  /// @name Message flag accessors and mutators
+  /// @{
   /// Bitwise-or the @a more_flags into the existing message flags and
   /// return the new value.
   Message_Flags set_flags (Message_Flags more_flags);
@@ -673,11 +680,6 @@ protected:
   /// The allocator used to destroy ourselves when release is called
   /// and create new message blocks on duplicate.
   ACE_Allocator *message_block_allocator_ {};
-
-private:
-  // = Disallow these operations for now (use <clone> instead).
-  ACE_Message_Block &operator= (ACE_Message_Block const &);
-  ACE_Message_Block (ACE_Message_Block const &);
 };
 
 /**
@@ -712,6 +714,7 @@ using ACE_Message_Block_Unique_Ptr =
 class ACE_Export ACE_Data_Block
 {
 public:
+  ACE_Data_Block (ACE_Data_Block const &) = delete;
   ACE_Data_Block &operator= (ACE_Data_Block const &) = delete;
   /// Default "do-nothing" constructor.
   ACE_Data_Block ();
@@ -889,17 +892,15 @@ protected:
 
   /**
    * Reference count for this ACE_Data_Block, which is used to avoid
-   * deep copies (i.e., clone()).  Note that this pointer value is
-   * shared by all owners of the <Data_Block>'s data, i.e., all the
+   * deep copies (i.e., clone()).
+   *
+   * @note This count is shared by all owners of the @c Data_Block's data, i.e., all the
    * ACE_Message_Blocks.
    */
-  int reference_count_;
+  int reference_count_ {1};
 
   /// The allocator use to destroy ourselves.
   ACE_Allocator *data_block_allocator_;
-
-private:
-  ACE_Data_Block (ACE_Data_Block const &);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

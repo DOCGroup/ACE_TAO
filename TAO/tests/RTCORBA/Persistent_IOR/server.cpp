@@ -1,10 +1,9 @@
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "testS.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
 #include <cstring>
+#include <memory>
 
 #include "../check_supported_priorities.cpp"
 
@@ -18,6 +17,8 @@ public:
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
   test_i &operator= (test_i &&) = delete;
+
+  ~test_i () override = default;
 
   void method () override;
 
@@ -71,13 +72,12 @@ struct Server_Options
   CORBA::ULong static_threads {2};
   CORBA::ULong dynamic_threads {};
   RTCORBA::Priority default_thread_priority {};
-  CORBA::Boolean allow_request_buffering {};
+  bool allow_request_buffering {};
   CORBA::ULong max_buffered_requests {};
   CORBA::ULong max_request_buffer_size {};
 };
 
-
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("a:p:t:d:"));
@@ -99,7 +99,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
         break;
 
       case 'd':
-        options.debug = ACE_OS::atoi (get_opts.opt_arg ());
+        options.debug = ACE_OS::atoi (get_opts.opt_arg ()) != 0;
         break;
 
       case '?':
@@ -120,20 +120,14 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 }
 
 static void
-write_iors_to_file (CORBA::Object_ptr object,
-                    CORBA::ORB_ptr orb,
-                    ACE_TCHAR const *filename, Server_Options const &options)
+write_iors_to_file (CORBA::Object_ptr object, CORBA::ORB_ptr orb, ACE_TCHAR const *filename, bool debug)
 {
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
-  if (!ior_file)
-    {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")));
-      throw CORBA::INTERNAL ();
-    }
+  std::unique_ptr<FILE, int (*) (FILE *)> file (ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
+  ACE_ASSERT (file != nullptr);
 
   CORBA::String_var ior = orb->object_to_string (object);
 
-  if (options.debug)
+  if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "%s: %C\n",
@@ -141,15 +135,13 @@ write_iors_to_file (CORBA::Object_ptr object,
                   ior.in ()));
     }
 
-  u_int result = 0;
-  result =
-    ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
+  int const result = ACE_OS::fprintf (file.get (), "%s", ior.in ());
 
-  ACE_ASSERT (result == std::strlen (ior.in ()));
+  ACE_ASSERT (result >= 0 && static_cast<size_t> (result) == std::strlen (ior.in ()));
   ACE_UNUSED_ARG (result);
 }
 
-void
+static void
 create_poa_and_servant_with_persistent_policy (CORBA::ORB_ptr orb,
                                                PortableServer::POA_ptr root_poa,
                                                PortableServer::POAManager_ptr poa_manager,
@@ -186,12 +178,10 @@ create_poa_and_servant_with_persistent_policy (CORBA::ORB_ptr orb,
   test_var test =
     servant->_this ();
 
-  write_iors_to_file (test.in (),
-                      orb,
-                      options.persistent_ior, options);
+  write_iors_to_file (test.in (), orb, options.persistent_ior, options.debug);
 }
 
-void
+static void
 create_poa_and_servant_with_tp_policy (CORBA::ORB_ptr orb,
                                        RTCORBA::RTORB_ptr rt_orb,
                                        PortableServer::POA_ptr root_poa,
@@ -237,12 +227,10 @@ create_poa_and_servant_with_tp_policy (CORBA::ORB_ptr orb,
   test_var test =
     servant->_this ();
 
-  write_iors_to_file (test.in (),
-                      orb,
-                      options.transient_ior, options);
+  write_iors_to_file (test.in (), orb, options.transient_ior, options.debug);
 }
 
-void
+static void
 create_poa_with_tp_and_persistent_policy (CORBA::ORB_ptr orb,
                                           RTCORBA::RTORB_ptr rt_orb,
                                           PortableServer::POA_ptr root_poa,
@@ -293,20 +281,18 @@ create_poa_with_tp_and_persistent_policy (CORBA::ORB_ptr orb,
   test_var test =
     servant->_this ();
 
-  write_iors_to_file (test.in (),
-                      orb,
-                      options.tp_persistent_ior, options);
+  write_iors_to_file (test.in (), orb, options.tp_persistent_ior, options.debug);
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
+      Server_Options options;
       int const result = parse_args (argc, argv, options);
       if (result != 0)
       {

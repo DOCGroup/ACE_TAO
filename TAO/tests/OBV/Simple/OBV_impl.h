@@ -9,7 +9,7 @@ class Event_impl : public virtual OBV_Event,
 {
  public:
   Event_impl () = default;
-  Event_impl (CORBA::Long value);
+  explicit Event_impl (CORBA::Long value);
   ~Event_impl () override = default;
   Event_impl (Event_impl const&) = delete;
   Event_impl (Event_impl&&) = delete;
@@ -22,6 +22,9 @@ class Event_impl : public virtual OBV_Event,
 class Event_factory : public CORBA::ValueFactoryBase
 {
 public:
+  Event_factory () = default;
+  Event_factory (Event_factory const&) = delete;
+  Event_factory (Event_factory&&) = delete;
   Event_factory& operator= (Event_factory const&) = delete;
   Event_factory& operator= (Event_factory&&) = delete;
   // create (...) would go here

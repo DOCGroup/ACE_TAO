@@ -15,10 +15,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
 {
-Random_File::Random_File()
-  : block_size_(512)
-{
-}
+Random_File::Random_File () = default;
 
 Random_File::~Random_File ()
 {
@@ -148,16 +145,13 @@ bool
 Random_File::seek (size_t const block_number)
 {
   ssize_t const destloc = block_number * this->block_size_;
-  bool result = (destloc == this->ACE_FILE::seek(destloc, SEEK_SET));
-  return result;
+  return destloc == this->ACE_FILE::seek (destloc, SEEK_SET);
 }
 
 bool
 Random_File::sync () const
 {
-  bool result = false;
-  result = (0 == ACE_OS::fsync(this->get_handle()));
-  return result;
+  return ACE_OS::fsync (this->get_handle ()) == 0;
 }
 } /* namespace TAO_Notify */
 

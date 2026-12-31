@@ -2,20 +2,17 @@
 // using the config run generated C++ header file.
 
 #include "ace/Sched_Params.h"
-#include <cstring>
 #include "ace/Get_Opt.h"
-#include "ace/OS_NS_string.h"
 #include "tao/corba.h"
 
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Scheduler_Factory.h"
 #include "orbsvcs/Naming/Naming_Server.h"
 
+#include <cstring>
+#include <memory>
+
 #include "Sched_Conf_Runtime.h"
-
-
-
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -46,7 +43,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_Scheduler_Factory::server ();
 
       // Some useful variables for retrieving values from the scheduler.
-      RtecScheduler::RT_Info* rt_info = nullptr;
       RtecScheduler::OS_Priority priority {};
       RtecScheduler::Preemption_Subpriority_t subpriority {};
       RtecScheduler::Preemption_Priority_t p_priority {};
@@ -63,8 +59,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       runtime_scheduler->lookup (infos [i].entry_point));
 
           // Make sure the values in the RT_Info returned by get are OK.
-          delete rt_info;
-          rt_info = runtime_scheduler->get (infos [i].handle);
+          std::unique_ptr<RtecScheduler::RT_Info> rt_info (runtime_scheduler->get (infos [i].handle));
 
           ACE_ASSERT (rt_info != nullptr);
           ACE_ASSERT (std::strcmp (rt_info->entry_point, infos [i].entry_point) == 0);

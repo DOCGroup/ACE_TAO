@@ -10,8 +10,62 @@
 #include "ace/Malloc_Base.h"
 #include "ace/Service_Config.h"
 #include "ace/OS_NS_stdio.h"
+#include "ace/OS_NS_unistd.h"
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
+
+namespace
+{
+  // Takes ownership of handle, including when creating the stream fails.
+  FILE *open_read_stream (ACE_HANDLE handle)
+  {
+    if (handle == ACE_INVALID_HANDLE)
+      {
+        return nullptr;
+      }
+#if defined (ACE_WIN32)
+    int const crt_handle = ::_open_osfhandle (reinterpret_cast<intptr_t> (handle), 0);
+    if (crt_handle == -1)
+      {
+        int const saved_errno = errno;
+        ACE_OS::close (handle);
+        errno = saved_errno;
+        return nullptr;
+      }
+# if defined (ACE_USES_WCHAR)
+    FILE * const stream = ::_wfdopen (crt_handle, L"r");
+# else
+    FILE * const stream = ::_fdopen (crt_handle, "r");
+# endif
+    if (stream == nullptr)
+      {
+        int const saved_errno = errno;
+        ::_close (crt_handle);
+        errno = saved_errno;
+      }
+#else
+    FILE * const stream = ACE_OS::fdopen (handle, ACE_TEXT ("r"));
+    if (stream == nullptr)
+      {
+        int const saved_errno = errno;
+        ACE_OS::close (handle);
+        errno = saved_errno;
+      }
+#endif
+    return stream;
+  }
+}
+
+void
+ACE_Read_Buffer_Unique_Ptr_Deleter::operator() (char *buffer) const
+{
+  if (buffer != nullptr)
+    {
+      ACE_Allocator * const allocator = this->allocator != nullptr ? this->allocator : ACE_Allocator::instance ();
+      allocator->free (buffer);
+    }
+}
 
 void
 ACE_Read_Buffer::dump () const
@@ -30,9 +84,7 @@ ACE_Read_Buffer::dump () const
 ACE_Read_Buffer::ACE_Read_Buffer (FILE *fp,
                                   bool close_on_delete,
                                   ACE_Allocator *alloc)
-  : size_ (0),
-    occurrences_ (0),
-    stream_ (fp),
+  : stream_ (fp),
     close_on_delete_ (close_on_delete),
     allocator_ (alloc)
 {
@@ -46,10 +98,14 @@ ACE_Read_Buffer::ACE_Read_Buffer (FILE *fp,
 ACE_Read_Buffer::ACE_Read_Buffer (ACE_HANDLE handle,
                                   bool close_on_delete,
                                   ACE_Allocator *alloc)
-  : size_ (0),
-    occurrences_ (0),
-    stream_ (ACE_OS::fdopen (handle, ACE_TEXT ("r"))),
+#if defined (ACE_LACKS_DUP)
+  : stream_ (close_on_delete ? open_read_stream (handle)
+                             : ACE_OS::fdopen (handle, ACE_TEXT ("r"))),
     close_on_delete_ (close_on_delete),
+#else
+  : stream_ (open_read_stream (close_on_delete ? handle : ACE_OS::dup (handle))),
+    close_on_delete_ (true),
+#endif
     allocator_ (alloc)
 {
   ACE_TRACE ("ACE_Read_Buffer::ACE_Read_Buffer");
@@ -64,7 +120,7 @@ ACE_Read_Buffer::~ACE_Read_Buffer ()
 {
   ACE_TRACE ("ACE_Read_Buffer::~ACE_Read_Buffer");
 
-  if (this->close_on_delete_)
+  if (this->close_on_delete_ && this->stream_ != nullptr)
     {
       ACE_OS::fclose (this->stream_);
     }
@@ -80,6 +136,10 @@ ACE_Read_Buffer::read (int term, int search, int replace)
   ACE_TRACE ("ACE_Read_Buffer::read");
   this->occurrences_ = 0;
   this->size_ = 0;
+  if (this->stream_ == nullptr)
+    {
+      return nullptr;
+    }
   return this->rec_read (term, search, replace);
 }
 
@@ -96,7 +156,7 @@ ACE_Read_Buffer::rec_read (int term, int search, int replace)
   // This is our temporary workspace.
   char buf[BUFSIZ];
 
-  int c = EOF;
+  int c {EOF};
   size_t slot {};
   bool done {};
 
@@ -165,14 +225,20 @@ ACE_Read_Buffer::rec_read (int term, int search, int replace)
       // Null terminate the buffer.
       *result = '\0';
     }
-  else if ((result = this->rec_read (term, search, replace)) == nullptr)
-    return nullptr;
+  else
+    {
+      result = this->rec_read (term, search, replace);
+      if (result == nullptr)
+        {
+          return nullptr;
+        }
+    }
 
-  // Copy buf into the appropriate location starting from end of
-  // buffer.  Peter says this is confusing and that we should use
-  // memcpy() ;-)
-  for (size_t j = slot; j > 0; j--)
-    *--result = buf[j - 1];
+  if (slot != 0)
+    {
+      result -= slot;
+      std::memcpy (result, buf, slot);
+    }
 
   return result;
 }

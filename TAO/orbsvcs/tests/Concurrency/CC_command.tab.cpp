@@ -558,7 +558,9 @@ ace_cc_yynewstate:
   }
       ace_cc_yystacksize *= 2;
       if (ace_cc_yystacksize > ACE_CC_YYMAXDEPTH)
-  ace_cc_yystacksize = ACE_CC_YYMAXDEPTH;
+      {
+        ace_cc_yystacksize = ACE_CC_YYMAXDEPTH;
+      }
 #ifndef ACE_CC_YYSTACK_USE_ALLOCA
       ace_cc_yyfree_stacks = 1;
 #endif
@@ -587,7 +589,9 @@ ace_cc_yynewstate:
 #endif
 
       if (ace_cc_yyssp >= ace_cc_yyss + ace_cc_yystacksize - 1)
-  ACE_CC_YYABORT;
+      {
+        ACE_CC_YYABORT;
+      }
     }
 
 #if ACE_CC_YYDEBUG != 0
@@ -672,7 +676,9 @@ ace_cc_yynewstate:
   if (ace_cc_yyn < 0)
     {
       if (ace_cc_yyn == ACE_CC_YYFLAG)
-  goto ace_cc_yyerrlab;
+      {
+        goto ace_cc_yyerrlab;
+      }
       ace_cc_yyn = -ace_cc_yyn;
       goto ace_cc_yyreduce;
     }
@@ -726,7 +732,9 @@ ace_cc_yydefault:
 ace_cc_yyreduce:
   ace_cc_yylen = ace_cc_yyr2[ace_cc_yyn];
   if (ace_cc_yylen > 0)
+  {
     ace_cc_yyval = ace_cc_yyvsp[1-ace_cc_yylen]; /* implement default value of the action */
+  }
 
 #if ACE_CC_YYDEBUG != 0
   if (ace_cc_yydebug)
@@ -957,7 +965,9 @@ ace_cc_yyerrlab1:   /* here on error raised explicitly by an action */
 
       /* return failure if at end of input */
       if (ace_cc_yychar == ACE_CC_YYEOF)
-  ACE_CC_YYABORT;
+      {
+        ACE_CC_YYABORT;
+      }
 
 #if ACE_CC_YYDEBUG != 0
       if (ace_cc_yydebug)
@@ -1024,7 +1034,9 @@ ace_cc_yyerrhandle:
   if (ace_cc_yyn < 0)
     {
       if (ace_cc_yyn == ACE_CC_YYFLAG)
-  goto ace_cc_yyerrpop;
+      {
+        goto ace_cc_yyerrpop;
+      }
       ace_cc_yyn = -ace_cc_yyn;
       goto ace_cc_yyreduce;
     }

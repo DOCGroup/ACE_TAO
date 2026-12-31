@@ -24,26 +24,18 @@
 =====================================================================*/
 
 #include "asnmp/snmp.h"
-#include <memory>
 #include "asnmp/pdu.h"       // include Pdu class definition
-#include "ace/OS_NS_string.h"
+#include <cerrno>
+#include <cstdio>
 #include <cstring>
-#include "ace/OS_NS_stdio.h"
+#include <new>
+#include <utility>
+#include <memory>
 
-//=====================[ constructor no args ]=========================
-Pdu::Pdu(): vb_count_(0), error_status_(0), error_index_(0),
-validity_(0), request_id_(0), pdu_type_(0), notify_timestamp_(0),
-output_(0)
+Pdu::Pdu() = default;
+
+Pdu::Pdu (Vb *pvbs, int pvb_count)
 {
-}
-
-//=====================[ constructor with vbs_ and count ]==============
-Pdu::Pdu( Vb* pvbs, int const pvb_count): vb_count_(0), error_index_(0),
-validity_(0), request_id_(0), pdu_type_(0), notify_timestamp_(0),
-output_(0)
-{
-   int z = 0;  // looping variable
-
    // zero is ok
    if (pvb_count == 0)
      {
@@ -52,50 +44,49 @@ output_(0)
      }
 
    // check for over then max
-   if ( pvb_count > MAX_VBS) {
+   if (pvb_count < 0 || pvb_count > MAX_VBS)
+     {
        validity_ = 0;
        return;
      }
 
    // loop through and assign internal vbs_
-   for (z = 0;z < pvb_count; z++) {
-     validity_ = 0;
-     ACE_NEW(vbs_[z], Vb( pvbs[z]));
-     validity_ = 1;
-   }
-
-   // assign the vb count
-   vb_count_ = pvb_count;
+   for (int z = 0; z < pvb_count; ++z)
+     {
+       validity_ = 0;
+       std::unique_ptr<Vb> value {new (std::nothrow) Vb (pvbs[z])};
+       if (!value)
+         {
+           errno = ENOMEM;
+           return;
+         }
+       vbs_[z] = std::move (value);
+       ++vb_count_;
+       validity_ = 1;
+     }
 
    validity_ = 1;
 }
 
-//=====================[ constructor with another Pdu instance ]========
-Pdu::Pdu( Pdu const &pdu): vb_count_(0),
-error_index_(0), validity_(0), request_id_(0), pdu_type_(0),
-notify_timestamp_(0), output_(0)
+Pdu::Pdu (Pdu const &pdu)
 {
    *this = pdu;
-   return;
 }
 
-//=====================[ destructor ]====================================
-Pdu::~Pdu()
+Pdu::Pdu (Pdu &&pdu)
+  : Pdu ()
 {
-  delete_all_vbs();
-  delete [] output_;
+  *this = std::move (pdu);
 }
 
+Pdu::~Pdu() = default;
 
-//=====================[ assignment to another Pdu object overloaded ]===
 Pdu &Pdu::operator= (Pdu const &pdu)
 {
    if (this == std::addressof (pdu))
    {
      return *this;
    }
-
-   int z;   // looping variable
 
    // Initialize all mv's
    error_status_ = pdu.error_status_;
@@ -107,10 +98,7 @@ Pdu &Pdu::operator= (Pdu const &pdu)
    notify_enterprise_ = pdu.notify_enterprise_;
    validity_ = 1;
 
-   // free up old vbs_
-   for ( z = 0;z < vb_count_; z++)
-     delete vbs_[z];
-   vb_count_ = 0;
+   delete_all_vbs ();
 
    // check for zero case
    if ( pdu.vb_count_ == 0) {
@@ -118,14 +106,40 @@ Pdu &Pdu::operator= (Pdu const &pdu)
    }
 
    // loop through and fill em up
-   for (z = 0; z < pdu.vb_count_; z++) {
-     validity_ = 0;
-     ACE_NEW_RETURN(vbs_[z], Vb ( *(pdu.vbs_[z])), *this);
-     validity_ = 1;
-   }
+   for (int z = 0; z < pdu.vb_count_; ++z)
+     {
+       validity_ = 0;
+       std::unique_ptr<Vb> value {new (std::nothrow) Vb (*pdu.vbs_[z])};
+       if (!value)
+         {
+           errno = ENOMEM;
+           return *this;
+         }
+       vbs_[z] = std::move (value);
+       ++vb_count_;
+       validity_ = 1;
+     }
 
-   vb_count_ = pdu.vb_count_;
    return *this;
+}
+
+Pdu &Pdu::operator= (Pdu &&pdu)
+{
+  if (this != std::addressof (pdu))
+    {
+      this->vbs_ = std::move (pdu.vbs_);
+      this->vb_count_ = std::exchange (pdu.vb_count_, 0);
+      this->error_status_ = std::exchange (pdu.error_status_, 0);
+      this->error_index_ = std::exchange (pdu.error_index_, 0);
+      this->validity_ = std::exchange (pdu.validity_, 0);
+      this->request_id_ = std::exchange (pdu.request_id_, 0UL);
+      this->pdu_type_ = std::exchange (pdu.pdu_type_, 0);
+      this->notify_timestamp_ = pdu.notify_timestamp_;
+      this->notify_id_ = std::move (pdu.notify_id_);
+      this->notify_enterprise_ = std::move (pdu.notify_enterprise_);
+      this->output_ = std::move (pdu.output_);
+    }
+  return *this;
 }
 
 // append operator, appends a string
@@ -139,7 +153,13 @@ Pdu &Pdu::operator+= (Vb &vb)
 
   // add the new one
   validity_ = 0;
-  ACE_NEW_RETURN(vbs_[vb_count_], Vb (vb), *this);
+  std::unique_ptr<Vb> value {new (std::nothrow) Vb (vb)};
+  if (!value)
+    {
+      errno = ENOMEM;
+      return *this;
+    }
+  vbs_[vb_count_] = std::move (value);
   // set up validity_
   validity_ = 1;
 
@@ -154,35 +174,42 @@ Pdu &Pdu::operator+= (Vb &vb)
 char const *Pdu::to_string ()
 {
   // determine how big a buffer and allocate it
-  int const HEADER_STR = 100;
-  unsigned size = HEADER_STR; // header takes up this much room
-  int z;
+  constexpr size_t HEADER_STR = 100;
+  size_t size = HEADER_STR; // header takes up this much room
 
-   for ( z = 0; z < vb_count_; z++)
-       size += std::strlen(vbs_[z]->to_string());
+   for (int z = 0; z < vb_count_; ++z)
+     {
+       size += std::strlen (vbs_[z]->to_string ()) + 2;
+     }
 
-  ACE_NEW_RETURN(output_, char[size], "");
+  std::unique_ptr<char[]> buffer {new (std::nothrow) char[size]};
+  if (!buffer)
+    {
+      errno = ENOMEM;
+      return "";
+    }
+  output_ = std::move (buffer);
 
   // print pdu header info
-  ACE_OS::sprintf(output_, "pdu: valid: %d type:%d, req:%d, cnt: %d, err stat: %d \
+  std::sprintf (output_.get (), "pdu: valid: %d type:%d, req:%d, cnt: %d, err stat: %d \
                   err idx: %d\n",     validity_, pdu_type_, static_cast<int> (request_id_),
                   vb_count_, error_status_, error_index_ );
 
   // now append vb pairs in this object
-   for ( z = 0; z < vb_count_; z++) {
-     ACE_OS::strcat(output_, vbs_[z]->to_string());
-     ACE_OS::strcat(output_, "\n\t");
+   for (int z = 0; z < vb_count_; ++z) {
+     std::strcat (output_.get (), vbs_[z]->to_string ());
+     std::strcat (output_.get (), "\n\t");
    }
 
-  return output_;
+  return output_.get ();
 }
 
 // how do you know that the caler has enough memory???
 // should I self allocate this in here and require the
 // caller then to free it up at soem later time
-int Pdu::get_vblist( Vb* pvbs, const int pvb_count)
+int Pdu::get_vblist (Vb *pvbs, int pvb_count)
 {
-   if ((!pvbs) || ( pvb_count < 0) || ( pvb_count > vb_count_))
+   if (pvbs == nullptr || pvb_count < 0 || pvb_count > vb_count_)
    {
      return 0;
    }
@@ -197,23 +224,17 @@ int Pdu::get_vblist( Vb* pvbs, const int pvb_count)
    return 1;
 }
 
-//=====================[ deposit Vbs ]===================================
-int Pdu::set_vblist( Vb* pvbs, const int pvb_count)
+int Pdu::set_vblist (Vb *pvbs, int pvb_count)
 {
    // if invalid then don't destroy
-   if ((!pvbs) || ( pvb_count < 0) || ( pvb_count > MAX_VBS))
+   if (pvbs == nullptr || pvb_count < 0 || pvb_count > MAX_VBS)
    {
      return 0;
    }
 
-   // free up current vbs_
-   int z;
-   for ( z = 0; z < vb_count_; z++)
-     delete vbs_[z];
-   vb_count_ = 0;
-
    // check for zero case
    if ( pvb_count == 0) {
+      delete_all_vbs ();
       validity_ = 1;
       error_status_ = 0;
       error_index_ = 0;
@@ -221,14 +242,20 @@ int Pdu::set_vblist( Vb* pvbs, const int pvb_count)
       return 0;
    }
 
+   // Build the replacement list first so allocation failure leaves this PDU intact.
+   std::array<std::unique_ptr<Vb>, MAX_VBS> new_vbs {};
+   for (int z = 0; z < pvb_count; ++z)
+     {
+       std::unique_ptr<Vb> value {new (std::nothrow) Vb (pvbs[z])};
+       if (!value)
+         {
+           errno = ENOMEM;
+           return 0;
+         }
+       new_vbs[z] = std::move (value);
+     }
 
-   // loop through all vbs_ and reassign them
-   for ( z = 0; z < pvb_count; z++) {
-     validity_ = 0;
-     ACE_NEW_RETURN(vbs_[z], Vb (pvbs[z]), 0);
-     validity_ = 1;
-   }
-
+   vbs_ = std::move (new_vbs);
    vb_count_ = pvb_count;
 
    // clear error status and index since no longer valid
@@ -242,7 +269,7 @@ int Pdu::set_vblist( Vb* pvbs, const int pvb_count)
 
 // here the caller has already instantiated a vb object
 // index is zero based
-int Pdu::get_vb( Vb &vb, const int index) const
+int Pdu::get_vb (Vb &vb, int index) const
 {
    // can't have an index less than 0
    if ( index < 0)
@@ -262,8 +289,7 @@ int Pdu::get_vb( Vb &vb, const int index) const
    return 1;
 }
 
-//===================[ set a particular vb ]=============================
-int Pdu::set_vb( Vb &vb, const int index)
+int Pdu::set_vb (Vb &vb, int index)
 {
    // can't set a vb at index less than 0
    if ( index < 0)
@@ -277,18 +303,18 @@ int Pdu::set_vb( Vb &vb, const int index)
      return 0;
    }
 
-   // delete what is there
-   delete vbs_[index];
-
-   // assign it
-   validity_ = 0;
-   ACE_NEW_RETURN(vbs_[index], Vb (vb), 0);
+   std::unique_ptr<Vb> value {new (std::nothrow) Vb (vb)};
+   if (!value)
+     {
+       errno = ENOMEM;
+       return 0;
+     }
+   vbs_[index] = std::move (value);
    validity_ = 1;
 
    return 1;
 }
 
-//=====================[ return number of vbs_ ]==========================
 int Pdu::get_vb_count () const
 {
    return vb_count_;
@@ -313,33 +339,35 @@ char const *Pdu::agent_error_reason ()
     char const * const pmsg = Snmp::error_string (get_error_status ());
     char const * const id = bad.to_string_oid ();
     char const * const val = bad.to_string_value ();
-    const int HDR_SZ = 100;
+    constexpr size_t HDR_SZ = 100;
 
-    if (!output_) {
-      int size = ACE_OS::strlen(pmsg) + ACE_OS::strlen(id) +
-           ACE_OS::strlen(val);
-      ACE_NEW_RETURN(output_, char[size + HDR_SZ], "");
-    }
+    size_t const size = std::strlen (pmsg) + std::strlen (id) + std::strlen (val);
+    std::unique_ptr<char[]> buffer {new (std::nothrow) char[size + HDR_SZ]};
+    if (!buffer)
+      {
+        errno = ENOMEM;
+        return "";
+      }
+    output_ = std::move (buffer);
 
-    ACE_OS::sprintf(output_,
+    std::sprintf (output_.get (),
                     "FAIL PDU REPORT: pdu id: %lu vb cnt: %d vb idx: %d\n"
                     "                 msg: %s vb oid: %s value: %s\n",
                     get_request_id(), n_vbs, get_error_index(),
                     pmsg, id, val);
 
-    return output_;
+    return output_.get ();
 }
 
 // friend
 void set_error_status( Pdu *pdu, int const status)
 {
-   if (pdu)
+   if (pdu != nullptr)
    {
      pdu->error_status_ = status;
    }
 }
 
-//=====================[ return the error index ]========================
 int Pdu::get_error_index () const
 {
    return error_index_;
@@ -348,31 +376,28 @@ int Pdu::get_error_index () const
 // friend
 void set_error_index( Pdu *pdu, int const index)
 {
-   if (pdu)
+   if (pdu != nullptr)
    {
      pdu->error_index_ = index;
    }
 }
 
-//=====================[ clear error status ]=============================
 void clear_error_status (Pdu *pdu)
 {
-   if (pdu)
+   if (pdu != nullptr)
    {
      pdu->error_status_ = 0;
    }
 }
 
-//=====================[ clear error index ]==============================
 void clear_error_index (Pdu *pdu)
 {
-   if (pdu)
+   if (pdu != nullptr)
    {
      pdu->error_index_ = 0;
    }
 }
 
-//=====================[ return the request id ]==========================
 unsigned long Pdu::get_request_id () const
 {
    return request_id_;
@@ -381,13 +406,12 @@ unsigned long Pdu::get_request_id () const
 // friend function
 void set_request_id( Pdu *pdu, unsigned long const rid)
 {
-   if (pdu)
+   if (pdu != nullptr)
    {
      pdu->request_id_ = rid;
    }
 }
 
-//=====================[ returns validity_ of Pdu instance ]===============
 int Pdu::valid () const
 {
    return validity_;
@@ -417,7 +441,7 @@ int Pdu::trim(int const p)
 
    while ( lp != 0)   {
      if ( vb_count_ > 0) {
-         delete vbs_[vb_count_ - 1];
+         vbs_[vb_count_ - 1].reset ();
          --vb_count_;
      }
      --lp;
@@ -435,11 +459,10 @@ int Pdu::delete_vb( int const p)
    }
 
    // safe to remove it
-   delete vbs_[ p];
-
-   for ( int z=p;z < (vb_count_-1);++z) {
-      vbs_[z] = vbs_[z+1];
+   for (int z = p; z < (vb_count_ - 1); ++z) {
+      vbs_[z] = std::move (vbs_[z + 1]);
    }
+   vbs_[vb_count_ - 1].reset ();
    --vb_count_;
 
    return 1;
@@ -447,8 +470,10 @@ int Pdu::delete_vb( int const p)
 
 void Pdu::delete_all_vbs ()
 {
-  for ( int z = 0; z < vb_count_; ++z)
-     delete vbs_[z];
+  for (int z = 0; z < vb_count_; ++z)
+    {
+      vbs_[z].reset ();
+    }
    vb_count_ = 0;
 }
 
@@ -467,7 +492,7 @@ void Pdu::get_notify_timestamp (TimeTicks &timestamp) const
 // set the notify id
 void Pdu::set_notify_id( Oid const id)
 {
-    notify_id_ = id;
+  this->notify_id_ = std::move (id);
 }
 
 // get the notify id
@@ -489,7 +514,7 @@ void Pdu::get_notify_enterprise (Oid &enterprise) const
 }
 
 // ------   class VbIter -------------------
-VbIter::VbIter(Pdu& pdu): idx_(-1), pdu_(&pdu)
+VbIter::VbIter (Pdu &pdu) : pdu_ (&pdu)
 {
 }
 

@@ -6,14 +6,14 @@
 #include "orbsvcs/Notify/Structured/StructuredEvent.h"
 #include "orbsvcs/Notify/Properties.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_SequenceProxyPushConsumer::TAO_Notify_SequenceProxyPushConsumer ()
 :pacing_interval_ (CosNotification::PacingInterval)
 {
 }
-
-TAO_Notify_SequenceProxyPushConsumer::~TAO_Notify_SequenceProxyPushConsumer () = default;
 
 void
 TAO_Notify_SequenceProxyPushConsumer::release ()
@@ -37,9 +37,10 @@ TAO_Notify_SequenceProxyPushConsumer::connect_sequence_push_supplier (CosNotifyC
                     TAO_Notify_SequencePushSupplier (this),
                     CORBA::NO_MEMORY ());
 
-  supplier->init (push_supplier);
+  std::unique_ptr<TAO_Notify_SequencePushSupplier> supplier_guard (supplier);
+  supplier_guard->init (push_supplier);
 
-  this->connect (supplier);
+  this->connect (supplier_guard.release ());
   this->self_change ();
 }
 
@@ -52,7 +53,7 @@ TAO_Notify_SequenceProxyPushConsumer::push_structured_events (CosNotification::E
     throw CORBA::IMP_LIMIT ();
   }
 
-  if (this->is_connected () == 0)
+  if (!this->is_connected ())
     {
       throw CosEventComm::Disconnected ();
     }

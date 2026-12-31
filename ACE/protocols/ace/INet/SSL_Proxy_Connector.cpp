@@ -7,9 +7,6 @@
 #include "ace/Countdown_Time.h"
 #include "ace/Truncate.h"
 #include <memory>
-
-#include <algorithm>
-
 #include <openssl/err.h>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -44,6 +41,13 @@ namespace ACE
         }
 
         ACE_HANDLE const handle = new_stream.get_handle ();
+#if !defined (ACE_WIN32)
+        if (handle < 0 || handle >= ACE_FD_SETSIZE)
+          {
+            errno = EINVAL;
+            return -1;
+          }
+#endif /* ! ACE_WIN32 */
 
         // We're going to call SSL_connect, optionally doing ACE::select and
         // retrying the SSL_connect, until the SSL handshake is done or
@@ -56,8 +60,7 @@ namespace ACE
         bool reset_blocking_mode {};
         if (timeout != nullptr)
           {
-            reset_blocking_mode = ACE_BIT_DISABLED (ACE::get_flags (handle),
-                                                    ACE_NONBLOCK);
+            reset_blocking_mode = ACE_BIT_DISABLED (ACE::get_flags (handle), ACE_NONBLOCK) != 0;
             // Set the handle into non-blocking mode if it's not already
             // in it.
             if (reset_blocking_mode
@@ -96,13 +99,11 @@ namespace ACE
                 break;                    // Done
 
               case SSL_ERROR_WANT_WRITE:
-                wr_handle.set_bit (handle);
-                status = 1;               // Wait for more activity
+                status = wr_handle.set_bit_checked (handle) == 0 ? 1 : -1;
                 break;
 
               case SSL_ERROR_WANT_READ:
-                rd_handle.set_bit (handle);
-                status = 1;               // Wait for more activity
+                status = rd_handle.set_bit_checked (handle) == 0 ? 1 : -1;
                 break;
 
               case SSL_ERROR_ZERO_RETURN:
@@ -130,11 +131,13 @@ namespace ACE
                     status = 1;               // Wait for more activity
                     if (SSL_want_write (ssl))
                       {
-                        wr_handle.set_bit (handle);
+                        if (wr_handle.set_bit_checked (handle) == -1)
+                          status = -1;
                       }
                     else if (SSL_want_read (ssl))
                       {
-                        rd_handle.set_bit (handle);
+                        if (rd_handle.set_bit_checked (handle) == -1)
+                          status = -1;
                       }
                     else
                       {
@@ -159,8 +162,13 @@ namespace ACE
                 ACE_ASSERT (rd_handle.num_set () == 1 || wr_handle.num_set () == 1);
 
                 // Block indefinitely if timeout pointer is zero.
-                status = ACE::select ((std::max) (rd_handle.select_width (),
-                                                  wr_handle.select_width ()),
+                int select_width = rd_handle.select_width ();
+                int const write_width = wr_handle.select_width ();
+                if (select_width < write_width)
+                  {
+                    select_width = write_width;
+                  }
+                status = ACE::select (select_width,
                                       std::addressof (rd_handle),
                                       std::addressof (wr_handle),
                                       nullptr,

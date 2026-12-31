@@ -1,27 +1,18 @@
 #include "Log.h"
-#include <cstdlib>
-#include <cstring>
 #include "Invocation.h"
 #include "PeerProcess.h"
 #include "HostProcess.h"
 #include "Session.h"
 #include "Thread.h"
-#include "ace/OS_NS_stdio.h"
-
 #include "ace/Mem_Map.h"
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <memory>
 
 Log::Log (Session &session)
   : session_ (session),
-    dump_target_ (0),
-    history_ (),
-    timestamp_ (),
-    time_ (0,0),
-    line_ (0),
-    info_ (0),
-    offset_ (0),
-    hostproc_ (0),
-    thr_ (0)
+    time_ (0, 0)
 {
 }
 
@@ -49,24 +40,21 @@ Log::process_file (ACE_TCHAR const *filename, char const *alias)
     }
 
   size_t remainder = mapsize;
-  size_t linelen = 0;
   char *text;
   size_t maxline = 1000;
-  char *buffer = new char[maxline];
+  std::unique_ptr<char[]> buffer = std::make_unique<char[]> (maxline);
   this->offset_ = 1;
   while ((text = std::strchr (base, '\n')) != nullptr)
     {
-      linelen = text - base;
+      size_t const linelen = text - base;
       if (linelen >= maxline)
         {
-          delete [] buffer;
-          buffer = 0;
           maxline = linelen + 100;
-          buffer = new char[maxline];
+          buffer = std::make_unique<char[]> (maxline);
         }
-      ACE_OS::strncpy(buffer,base,linelen);
-      buffer[linelen] = 0;
-      this->line_ = buffer;
+      std::memcpy (buffer.get (), base, linelen);
+      buffer[linelen] = '\0';
+      this->line_ = buffer.get ();
       if (linelen > 0)
       {
         this->parse_line ();
@@ -79,8 +67,6 @@ Log::process_file (ACE_TCHAR const *filename, char const *alias)
         break;
       }
     }
-
-  delete [] buffer;
 
   mapped_file.close();
 
@@ -174,7 +160,7 @@ Log::get_preamble ()
         default:
           {
             char ext[10];
-            ACE_OS::sprintf(ext, "_" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII, numprocs + 1);
+            std::sprintf (ext, "_" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII, numprocs + 1);
             ACE_CString a2 = procname + ext;
             this->hostproc_->proc_name(a2);
           }
@@ -240,9 +226,6 @@ Log::handle_msg_octets ()
 void
 Log::parse_HEXDUMP_i ()
 {
-  char *pos = ACE_OS::strstr (this->line_,"HEXDUMP");
-  pos += 8;
-
   if (this->dump_target_ != nullptr)
     {
       ACE_ERROR ((LM_ERROR,
@@ -263,7 +246,7 @@ Log::parse_dump_giop_msg_i ()
   int type =  std::strstr (this->info_, "Request") != nullptr ? 0 : 1;
   int mode = sending + type * 2;
 
-  char *pos = strrchr (this->info_,'[');
+  char *pos = std::strrchr (this->info_, '[');
   long rid = std::strtol(pos + 1, nullptr, 10);
   PeerProcess *pp = this->thr_->incoming();
   if (pp == nullptr)
@@ -342,7 +325,7 @@ Log::parse_dump_giop_msg_i ()
     }
 
   this->thr_->set_giop_target (target);
-  if (this->giop_waiters_.size() > 0)
+  if (!this->giop_waiters_.is_empty ())
     {
       Thread *other_thr {};
       for (ACE_DLList_Iterator<Thread> t_iter(this->giop_waiters_);
@@ -474,7 +457,7 @@ void
 Log::parse_wait_for_event_i ()
 {
 //   char *pos = ACE_OS::strchr (this->info_,'[');
-//   long rid = ACE_OS::strtol(pos+1, 0, 10);
+//   long rid = std::strtol(pos+1, 0, 10);
 
   bool done = (std::strstr (this->info_, "done (follower)") != nullptr) ||
     (std::strstr (this->info_, "(leader) exit") != nullptr);
@@ -596,9 +579,10 @@ Log::parse_complete_connection_i ()
   char *addr = std::strrchr (this->info_, '<') + 1;
   char *c = std::strchr (addr, '>');
   *c = '\0';
+  Endpoint const endpoint (addr);
   //  ACE_DEBUG ((LM_DEBUG, "%d, complete_connection, failed for addr %s\n", this->offset_, addr));
 
-  if (this->conn_waiters_.size() > 0)
+  if (!this->conn_waiters_.is_empty ())
     {
       // ACE_DEBUG ((LM_DEBUG,"%d: complete_connection: conn_waiters_.size() = %d, addr = %s\n",
       //             this->offset_, this->conn_waiters_.size(), addr));
@@ -608,7 +592,7 @@ Log::parse_complete_connection_i ()
         {
           PeerProcess *waiter {};
           c_iter.next(waiter);
-          if (waiter != nullptr && waiter->match_server_addr (addr))
+          if (waiter != nullptr && waiter->match_server_addr (endpoint))
             {
               c_iter.remove();
               // ACE_DEBUG ((LM_DEBUG,"%d: complete_connection: purging waiter\n",this->offset_));
@@ -649,9 +633,10 @@ Log::parse_handler_open_i (bool is_ssl)
   {
     ++c;
   }
+  Endpoint const endpoint (addr);
   long handle = std::strtol (c, nullptr, 10);
   PeerProcess *pp = this->thr_->peek_new_connection();
-  if (this->conn_waiters_.size() > 0)
+  if (!this->conn_waiters_.is_empty ())
     {
       // ACE_DEBUG ((LM_DEBUG,"%d: handler_open: conn_waiters_.size() = %d, addr = %s\n",
       //             this->offset_, this->conn_waiters_.size(), addr));
@@ -661,7 +646,7 @@ Log::parse_handler_open_i (bool is_ssl)
         {
           PeerProcess *waiter {};
           c_iter.next(waiter);
-          if (waiter != nullptr && waiter->match_server_addr (addr))
+          if (waiter != nullptr && waiter->match_server_addr (endpoint))
             {
               if (pp != nullptr && waiter != pp)
                 {
@@ -768,7 +753,7 @@ void
 Log::parse_connection_handler_ctor_i ()
 {
   // char *c = ACE_OS::strchr (this->info_, '[') + 1;
-  // size_t handle = ACE_OS::strtol (c, 0, 10);
+  // size_t handle = std::strtol (c, 0, 10);
   // ACE_DEBUG ((LM_DEBUG,"%d: constructed new handler for %B\n", offset_, handle));
 }
 
@@ -866,7 +851,7 @@ Log::parse_wait_for_connection_i ()
       //             "purging handle = %d\n",
       //             this->offset_, result, handle));
 
-      if (this->conn_waiters_.size() > 0)
+      if (!this->conn_waiters_.is_empty ())
         {
           for (ACE_DLList_Iterator<PeerProcess> c_iter (this->conn_waiters_);
                !c_iter.done();
@@ -931,7 +916,7 @@ Log::parse_notify_poa_helper_i ()
   long poaid = std::strtol (idpos + 10, nullptr, 10);
 
   char buffer[100];
-  ACE_OS::sprintf (buffer, "Notify object %s, object id %ld, POA %ld on line %zu",
+  std::sprintf (buffer, "Notify object %s, object id %ld, POA %ld on line %zu",
                    (activate ? "activation" : "deactivation"), objid, poaid,
                    this->offset_);
   ACE_CString text (buffer);
@@ -951,10 +936,10 @@ Log::parse_notify_object_i ()
   char *ptr = std::strstr (this->info_, "object:") + 7;
   u_long objid = std::strtol (ptr, &ptr, 16);
   char note[100];
-  note[0] = 0;
-  if (ACE_OS::strstr (ptr, "created") != nullptr)
+  note[0] = '\0';
+  if (std::strstr (ptr, "created") != nullptr)
     {
-      ::sprintf (note, "Created notify object %lx", objid);
+      std::sprintf (note, "Created notify object %lx", objid);
 #if 0
       NotifyObject notobj = new NotifyObject (objid, this->offset_, this->timestamp_);
       this->hostproc_->add_notify_obj (notobj);
@@ -962,7 +947,7 @@ Log::parse_notify_object_i ()
     }
   else if (std::strstr (ptr, "destroyed") != nullptr)
     {
-      ::sprintf (note, "Destroyed notify object %lx", objid);
+      std::sprintf (note, "Destroyed notify object %lx", objid);
 #if 0
       NotifyObject notobj = this->hostproc_->find_notify_obj (objid);
       if (notobj == nullptr)
@@ -977,9 +962,9 @@ Log::parse_notify_object_i ()
     }
   else if (std::strstr (ptr, "incr ") != nullptr)
     {
-      ptr = ACE_OS::strchr (ptr, '=');
+      ptr = std::strchr (ptr, '=');
       int count = std::strtol (ptr + 2, nullptr, 10);
-      ::sprintf (note, "increment reference notify object %lx, count now %d", objid, count);
+      std::sprintf (note, "increment reference notify object %lx, count now %d", objid, count);
 #if 0
       NotifyObject notobj = this->hostproc_->find_notify_obj (objid);
       if (notobj == nullptr)
@@ -992,9 +977,9 @@ Log::parse_notify_object_i ()
     }
   else if (std::strstr (ptr, "decr ") != nullptr)
     {
-      ptr = ACE_OS::strchr (ptr, '=');
+      ptr = std::strchr (ptr, '=');
       int count = std::strtol (ptr + 2, nullptr, 10);
-      ::sprintf (note, "decrement reference notify object %lx, count now %d", objid, count);
+      std::sprintf (note, "decrement reference notify object %lx, count now %d", objid, count);
 #if 0
       NotifyObject notobj = this->hostproc_->find_notify_obj (objid);
       if (notobj == nullptr)
@@ -1018,10 +1003,19 @@ Log::parse_notify_object_i ()
 void
 Log::get_timestamp ()
 {
-  char const *time_tok = ACE_OS::strchr (this->line_, '@');
-  size_t len = static_cast<size_t> (time_tok - this->line_);
+  const char *time_tok = std::strchr (this->line_, '@');
+  if (time_tok == nullptr)
+    {
+      return;
+    }
 
-  if (time_tok != 0 && len < 28 )
+  size_t len = static_cast<size_t> (time_tok - this->line_);
+  if (len < 11)
+    {
+      return;
+    }
+
+  if (len < 28)
     {
       if (this->line_[4] != '-' ||
           this->line_[7] != '-' ||

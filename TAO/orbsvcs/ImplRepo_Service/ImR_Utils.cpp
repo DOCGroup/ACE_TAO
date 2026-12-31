@@ -70,7 +70,6 @@ ImR_Utils::stringToEnvList(ACE_CString const& s,
   ACE_CString const ENDTAG = "\"";
 
   size_t pos {};
-  size_t start = 0;
 
   CORBA::ULong idx {};
   for (pos = s.find ('\n'); pos != ACE_CString::npos; pos = s.find ('\n',pos + 1))
@@ -84,15 +83,16 @@ ImR_Utils::stringToEnvList(ACE_CString const& s,
     }
 
   ACE_CString source = s;
-  for (idx = 0; idx < ret.length () ;idx++)
+  for (CORBA::ULong i {}; i < ret.length (); ++i)
     {
       pos = source.find ("\n");
       ACE_CString entry = source.substr (0,pos);
       source = source.substr (pos + 1);
-      ret[idx].name = "";
-      ret[idx].value = "";
+      ret[i].name = "";
+      ret[i].value = "";
 
-      if ((start = entry.find (NAMETAG)) == ACE_CString::npos)
+      size_t start = entry.find (NAMETAG);
+      if (start == ACE_CString::npos)
       {
         continue;
       }
@@ -101,10 +101,10 @@ ImR_Utils::stringToEnvList(ACE_CString const& s,
       {
         continue;
       }
-      ret[idx].name = entry.substr (start, pos - start).c_str();
+      ret[i].name = entry.substr (start, pos - start).c_str();
 
-
-      if ((start = entry.find (VALTAG, pos)) == ACE_CString::npos)
+      start = entry.find (VALTAG, pos);
+      if (start == ACE_CString::npos)
       {
         continue;
       }
@@ -113,7 +113,7 @@ ImR_Utils::stringToEnvList(ACE_CString const& s,
       {
         continue;
       }
-      ret[idx].value = entry.substr (start, pos - start).c_str();
+      ret[i].value = entry.substr (start, pos - start).c_str();
     }
 }
 
@@ -138,7 +138,6 @@ ImR_Utils::stringToPeerList (ACE_CString const& s, CORBA::StringSeq& ret)
   ACE_CString const ENDTAG = "\"";
 
   size_t pos {};
-  size_t start = 0;
 
   CORBA::ULong idx {};
   for (pos = s.find ('\n'); pos != ACE_CString::npos; pos = s.find ('\n',pos + 1))
@@ -152,14 +151,15 @@ ImR_Utils::stringToPeerList (ACE_CString const& s, CORBA::StringSeq& ret)
     }
 
   ACE_CString source = s;
-  for (idx = 0; idx < ret.length () ;idx++)
+  for (CORBA::ULong i {}; i < ret.length (); ++i)
     {
       pos = source.find ("\n");
       ACE_CString entry = source.substr (0,pos);
       source = source.substr (pos + 1);
-      ret[idx] = "";
+      ret[i] = "";
 
-      if ((start = entry.find (NAMETAG)) == ACE_CString::npos)
+      size_t start = entry.find (NAMETAG);
+      if (start == ACE_CString::npos)
       {
         continue;
       }
@@ -168,6 +168,6 @@ ImR_Utils::stringToPeerList (ACE_CString const& s, CORBA::StringSeq& ret)
       {
         continue;
       }
-      ret[idx] = entry.substr (start, pos - start).c_str();
+      ret[i] = entry.substr (start, pos - start).c_str();
     }
 }

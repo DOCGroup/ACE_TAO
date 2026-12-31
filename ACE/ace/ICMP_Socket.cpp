@@ -164,7 +164,7 @@ ACE_ICMP_Socket::calculate_checksum (unsigned short * paddress,
 
   if (nleft == 1)
     {
-      *((unsigned char *) &answer) = *((unsigned char *) w);
+      *reinterpret_cast<unsigned char *> (&answer) = *reinterpret_cast<unsigned char const *> (w);
       sum += answer;
     }
 

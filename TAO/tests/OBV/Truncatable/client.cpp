@@ -1,8 +1,9 @@
 #include "TruncatableC.h"
-#include <cstring>
-#include <memory>
 #include "ExtraC.h"
 #include "ace/Get_Opt.h"
+
+#include <cstring>
+#include <memory>
 
 ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
@@ -16,9 +17,9 @@ bool verbose = false;
 
 #define VERIFY(Condition) \
 { \
-    if ((Condition)==0) \
+    if (!(Condition)) \
     { \
-        fail++; \
+        ++fail; \
         if (!verbose) \
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) client - Failure at line %l\n"))); \
     } \

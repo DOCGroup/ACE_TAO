@@ -11,14 +11,6 @@
 #include "ace/High_Res_Timer.h"
 #include "ace/Stats.h"
 
-Identity_Client::Identity_Client ()
-  : group_factory_ior_ (0),
-    number_of_invocations_ (5),
-    use_random_ (false),
-    iterations_ (0)
-{
-}
-
 int
 Identity_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {

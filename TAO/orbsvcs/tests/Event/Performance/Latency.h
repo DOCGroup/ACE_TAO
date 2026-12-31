@@ -22,11 +22,13 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class EC_Latency_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  EC_Latency_Consumer& operator= (EC_Latency_Consumer const &) = delete;
-  EC_Latency_Consumer& operator= (EC_Latency_Consumer&&) = delete;
   EC_Latency_Consumer (ACE_Sample_History *history,
                        TAO_SYNCH_MUTEX *mutex,
                        int message_count);
+  EC_Latency_Consumer (EC_Latency_Consumer const &) = delete;
+  EC_Latency_Consumer (EC_Latency_Consumer&&) = delete;
+  EC_Latency_Consumer& operator= (EC_Latency_Consumer const &) = delete;
+  EC_Latency_Consumer& operator= (EC_Latency_Consumer&&) = delete;
 
   /// Return 1 when all the messages have been received
   int done () const;
@@ -36,9 +38,11 @@ public:
 
 private:
   /// Roundtrip delays are recorded here
+  /// Non-owning; the history outlives this servant.
   ACE_Sample_History *history_;
 
   /// Use this mutex to synchronize access to history_
+  /// Non-owning; the mutex outlives this servant.
   TAO_SYNCH_MUTEX *mutex_;
 
   /// Number of messages yet to be received

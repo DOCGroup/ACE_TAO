@@ -117,7 +117,7 @@ for ($i = 0; $i < $num_servants; $i++) {
 $server_fname = $server->LocalFile ($iorfname_prefix);
 
 $SV = $server->CreateProcess ("server_main",
-                              "-p $server_fname "           .
+                              "-ORBdebuglevel 1 -p $server_fname "           .
                               "-s $num_servants "           .
                               "-n $num_csd_threads "        .
                               "-t $num_orb_threads "        .

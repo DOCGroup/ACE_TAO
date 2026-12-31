@@ -13,6 +13,7 @@
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Truncate.h"
+#include <iterator>
 
 #if (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
 #include "ace/Based_Pointer_T.h"
@@ -41,8 +42,7 @@ ACE_Pagefile_Memory_Pool::release (int)
 
 ACE_Pagefile_Memory_Pool::ACE_Pagefile_Memory_Pool (ACE_TCHAR const *backing_store_name,
                                                     OPTIONS const *options)
-  : shared_cb_ (0),
-    object_handle_ (0),
+  : object_handle_ (0),
     page_size_ (ACE_Pagefile_Memory_Pool::round_to_page_size (1))
 {
   // Initialize local copy of pool statistics.
@@ -74,7 +74,7 @@ ACE_Pagefile_Memory_Pool::ACE_Pagefile_Memory_Pool (ACE_TCHAR const *backing_sto
       backing_store_name = ACE_DEFAULT_PAGEFILE_POOL_NAME;
     }
 
-  ACE_OS::strsncpy (this->backing_store_name_, backing_store_name, (std::size (this->backing_store_name_)));
+  ACE_OS::strsncpy (this->backing_store_name_, backing_store_name, std::size (this->backing_store_name_));
 
   if (update_backing_store_name
       && ACE_OS::strlen (this->backing_store_name_) < sizeof this->backing_store_name_)
@@ -90,7 +90,6 @@ ACE_Pagefile_Memory_Pool::acquire (size_t nbytes,
 {
   rounded_bytes = round_to_page_size (nbytes);
   void *result {};
-  int first_time = 0;
 
   // Check local_cb_ for consistency.  Remap, if extra space is too
   // small and/or we didn't map the whole shared memory section
@@ -104,6 +103,7 @@ ACE_Pagefile_Memory_Pool::acquire (size_t nbytes,
           append = rounded_bytes - this->shared_cb_->sh_.free_size_;
         }
 
+      int first_time {};
       if (this->map (first_time, append) < 0)
         {
           return result;
@@ -117,8 +117,8 @@ ACE_Pagefile_Memory_Pool::acquire (size_t nbytes,
       return result;
     }
 
-  result = (void *)(static_cast<char *> (this->local_cb_.mapped_base_)
-                    + this->shared_cb_->sh_.free_offset_);
+  result = static_cast<char *> (this->local_cb_.mapped_base_)
+    + this->shared_cb_->sh_.free_offset_;
   this->shared_cb_->sh_.free_offset_ += rounded_bytes;
   this->shared_cb_->sh_.free_size_ -= rounded_bytes;
   this->local_cb_.sh_ = this->shared_cb_->sh_;
@@ -145,20 +145,23 @@ ACE_Pagefile_Memory_Pool::init_acquire (size_t nbytes,
       return this->acquire (nbytes, rounded_bytes);
     }
   else
-    // We just mapped the memory and return the base address
-    return (void *)(static_cast<char *> (this->local_cb_.mapped_base_)
-                    + ACE_Pagefile_Memory_Pool::round_to_page_size
-                    (static_cast<int> (sizeof (Control_Block))));
+    {
+      // We just mapped the memory and return the base address
+      return static_cast<char *> (this->local_cb_.mapped_base_)
+        + ACE_Pagefile_Memory_Pool::round_to_page_size
+          (static_cast<int> (sizeof (Control_Block)));
+    }
 }
 
 int
 ACE_Pagefile_Memory_Pool::seh_selector (void *ep)
 {
-  DWORD ecode = (static_cast<EXCEPTION_POINTERS *> (ep))->ExceptionRecord->ExceptionCode;
+  DWORD ecode = static_cast<EXCEPTION_POINTERS *> (ep)->ExceptionRecord->ExceptionCode;
 
   if (ecode == EXCEPTION_ACCESS_VIOLATION)
     {
-      void * fault_addr = reinterpret_cast<void *> ((static_cast<EXCEPTION_POINTERS *> (ep))->ExceptionRecord->ExceptionInformation[1]);
+      void * fault_addr =
+        reinterpret_cast<void *> (static_cast<EXCEPTION_POINTERS *> (ep)->ExceptionRecord->ExceptionInformation[1]);
 
       if (this->remap (fault_addr) == 0)
         {
@@ -356,8 +359,8 @@ ACE_Pagefile_Memory_Pool::map (int &first_time,
         + ACE_Pagefile_Memory_Pool::round_to_chunk_size
         (append_bytes);
 
-      map_addr = (void *)(reinterpret_cast<char *> (this->shared_cb_) +
-                          this->local_cb_.sh_.mapped_size_);
+      map_addr = reinterpret_cast<char *> (this->shared_cb_)
+        + this->local_cb_.sh_.mapped_size_;
 
       if (::VirtualAlloc (map_addr, map_size, MEM_COMMIT, PAGE_READWRITE) == 0)
         {

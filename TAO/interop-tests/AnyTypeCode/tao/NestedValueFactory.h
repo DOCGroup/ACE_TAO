@@ -5,6 +5,7 @@
 
 class Demo_NestedValueFactory : public virtual CORBA::ValueFactoryBase
 {
+public:
   CORBA::ValueBase *create_for_unmarshal () override;
 };
 

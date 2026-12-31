@@ -1,48 +1,29 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/RTCP_Channel.h"
 #include "orbsvcs/AV/RTP.h"
 #include "tao/debug.h"
+#include <cerrno>
 #include <memory>
+#include <new>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-RTCP_Channel_In::RTCP_Channel_In (ACE_UINT32 ssrc,
-                                  ACE_Addr const *peer_addr)
- : remote_ssrc_ (ssrc),
-   cname_ (""),
-   transit_ (0),
-   jitter_ (0.0),
-   first_data_packet_ (1),
-   ntp_ts_msw_ (0),
-   ntp_ts_lsw_ (0),
-   last_sr_time_ (0),
-   active_ (0),
-   no_data_counter_ (0),
-   data_since_last_report_ (0)
+RTCP_Channel_In::RTCP_Channel_In (ACE_UINT32 ssrc, ACE_Addr const *peer_addr) : remote_ssrc_ (ssrc), cname_ ("")
 {
   ACE_INET_Addr const *const_inet_addr = dynamic_cast<ACE_INET_Addr const *> (peer_addr);
 
   ACE_INET_Addr *inet_addr {};
   ACE_NEW (inet_addr,
            ACE_INET_Addr (*const_inet_addr));
-
-  this->peer_address_ = inet_addr;
+  this->peer_address_.reset (inet_addr);
 }
 
-RTCP_Channel_In::~RTCP_Channel_In()
-{
-  delete this->peer_address_;
-}
+RTCP_Channel_In::~RTCP_Channel_In() = default;
 
 void
 RTCP_Channel_In::updateStatistics(RTP_Packet* dataPkt)
 {
-  ACE_Time_Value current_time;
-  ACE_UINT32 arrival;
-  int transit, d;
-
-  this->active_ = 0;
+  this->active_ = false;
 
   // determine if the source has been declared valid
   if (update_seq(dataPkt->sn ()) == 0)
@@ -60,11 +41,9 @@ RTCP_Channel_In::updateStatistics(RTP_Packet* dataPkt)
     }
 
   // Get the current time.
-  current_time = ACE_OS::gettimeofday ();
+  ACE_Time_Value const current_time = ACE_OS::gettimeofday ();
 
   unsigned int samples_per_sec {};
-  double samples_per_usec;
-
 
   switch (dataPkt->pt())
   {
@@ -86,18 +65,18 @@ RTCP_Channel_In::updateStatistics(RTP_Packet* dataPkt)
       samples_per_sec = 1000000;
   };
 
-  samples_per_usec = samples_per_sec/1000000.0;
+  double const samples_per_usec = samples_per_sec / 1000000.0;
 
   // Calculate the current timestamp.
-  arrival = static_cast<ACE_UINT32> ((current_time.sec () -
+  ACE_UINT32 const arrival = static_cast<ACE_UINT32> ((current_time.sec () -
                 this->init_local_time_.sec ()) * samples_per_sec +
             ((double)(current_time.usec () -
                 (double)this->init_local_time_.usec ()) * samples_per_usec)  +
             this->init_time_stamp_);
 
   // jitter calc from RFC 1889 app a.8
-  transit = arrival - dataPkt->ts ();
-  d = transit - this->transit_;
+  int const transit = arrival - dataPkt->ts ();
+  int d = transit - this->transit_;
   this->transit_ = transit;
   if (d < 0)
   {
@@ -162,7 +141,7 @@ RTCP_Channel_In::update_seq(ACE_UINT16 seq)
       // packet is in sequence
       if (seq == this->max_seq_ + (ACE_UINT16)1)
         {
-          this->probation_ --;
+          --this->probation_;
           this->max_seq_ = seq;
           if (this->probation_ == 0)
             {
@@ -240,8 +219,7 @@ RTCP_Channel_In::recv_rtp_packet(ACE_Message_Block *mb,
     }
 }
 
-
-RR_Block *
+std::unique_ptr<RR_Block>
 RTCP_Channel_In::getRRBlock()
 {
   // If no data has been received since the last report, don't create a block.
@@ -255,38 +233,31 @@ RTCP_Channel_In::getRRBlock()
         this->active_ = false;
       }
 
-      return 0;
+      return {};
     }
 
   this->no_data_counter_ = 0;
 
-  RR_Block *local_block_ptr = nullptr;
-
-  ACE_NEW_RETURN (local_block_ptr,
-                  RR_Block,
-                  0);
-
-  ACE_OS::memset(local_block_ptr, 0, sizeof(RR_Block));
+  std::unique_ptr<RR_Block> local_block_ptr (new (std::nothrow) RR_Block {});
+  if (local_block_ptr == nullptr)
+    {
+      errno = ENOMEM;
+      return {};
+    }
 
   // Set the ssrc of the source this report is for.
   local_block_ptr->ssrc_ = this->remote_ssrc_;
 
   // Calculate packets expected/lost (from RFC 1889 Appendix A.3)
-  ACE_UINT32 extended_max;
-  ACE_UINT32 expected;
-  ACE_UINT32 expected_interval;
-  ACE_UINT32 received_interval;
-  int lost_interval;
-
-  extended_max = this->cycles_ + this->max_seq_;
-  expected = extended_max - this->base_seq_ + 1;
+  ACE_UINT32 const extended_max = this->cycles_ + this->max_seq_;
+  ACE_UINT32 const expected = extended_max - this->base_seq_ + 1;
 
   local_block_ptr->lost_ = expected - this->received_;
-  expected_interval = expected - this->expected_prior_;
+  ACE_UINT32 const expected_interval = expected - this->expected_prior_;
   this->expected_prior_ = expected;
-  received_interval = this->received_ - this->received_prior_;
+  ACE_UINT32 const received_interval = this->received_ - this->received_prior_;
   this->received_prior_ = this->received_;
-  lost_interval = expected_interval - received_interval;
+  int const lost_interval = expected_interval - received_interval;
 
   if ((expected_interval == 0) || (lost_interval <= 0))
     {
@@ -319,11 +290,7 @@ RTCP_Channel_In::getRRBlock()
 }
 
 RTCP_Channel_Out::RTCP_Channel_Out()
-  :cname_ ("cname"),
-   active_ (0),
-   timestamp_ (0),
-   packets_sent_ (0),
-   octets_sent_ (0)
+  :cname_ ("cname")
 {
 }
 
@@ -337,7 +304,7 @@ RTCP_Channel_Out::updateStatistics (RTP_Packet *data_packet)
 
   // Update various counters.
   this->octets_sent_ += data_packet->payload_size();
-  this->packets_sent_ ++;
+  ++this->packets_sent_;
   this->seq_num_ = data_packet->sn ();
   this->timestamp_ = data_packet->ts ();
 }

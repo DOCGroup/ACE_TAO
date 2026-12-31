@@ -31,14 +31,16 @@ template <class PROXY, class ACE_LOCK>
 class TAO_Notify_Event_Map_T
 {
 public:
-  TAO_Notify_Event_Map_T &operator= (TAO_Notify_Event_Map_T const &) = delete;
-  TAO_Notify_Event_Map_T &operator= (TAO_Notify_Event_Map_T &&) = delete;
   using ENTRY = TAO_Notify_Event_Map_Entry_T<PROXY>;
 
   TAO_Notify_Event_Map_T ();
 
   ~TAO_Notify_Event_Map_T ();
 
+  TAO_Notify_Event_Map_T (TAO_Notify_Event_Map_T const &) = delete;
+  TAO_Notify_Event_Map_T (TAO_Notify_Event_Map_T &&) = delete;
+  TAO_Notify_Event_Map_T &operator= (TAO_Notify_Event_Map_T const &) = delete;
+  TAO_Notify_Event_Map_T &operator= (TAO_Notify_Event_Map_T &&) = delete;
   /// Init
   void init ();
 

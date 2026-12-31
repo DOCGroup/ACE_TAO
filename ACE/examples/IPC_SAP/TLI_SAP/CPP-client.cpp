@@ -4,8 +4,8 @@
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Time_Value.h"
-#include <memory>
 
+#include <memory>
 
 #if defined (ACE_HAS_TLI)
 

@@ -8,7 +8,6 @@
 #define TAO_ORB_CORE_H
 
 #include /**/ "ace/pre.h"
-#include <string>
 
 #include "tao/Resource_Factory.h"
 
@@ -38,6 +37,7 @@
 #include "ace/TSS_T.h"
 #include "ace/Service_Config.h"
 #include <atomic>
+#include <string>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Data_Block;
@@ -157,11 +157,12 @@ class TAO_Export TAO_ORB_Core
                                          ACE_TCHAR *argv[],
                                          char const *);
 public:
-  TAO_ORB_Core &operator= (TAO_ORB_Core const &) = delete;
   TAO_ORB_Core () = delete;
   TAO_ORB_Core (char const* id, ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> g);
   TAO_ORB_Core (TAO_ORB_Core &&) = delete;
   TAO_ORB_Core &operator= (TAO_ORB_Core &&) = delete;
+  TAO_ORB_Core (TAO_ORB_Core const &) = delete;
+  TAO_ORB_Core &operator= (TAO_ORB_Core const &) = delete;
 
   /// Accessor for the ORB parameters.
   TAO_ORB_Parameters *orb_params ();
@@ -242,8 +243,8 @@ public:
 
   /// Set/get the collocation flags
   /// @{
-  void optimize_collocation_objects (CORBA::Boolean opt);
-  CORBA::Boolean optimize_collocation_objects () const;
+  void optimize_collocation_objects (bool opt);
+  bool optimize_collocation_objects () const;
 
   void use_global_collocation (CORBA::Boolean opt);
   CORBA::Boolean use_global_collocation () const;
@@ -991,11 +992,6 @@ protected:
                                    TAO_MProfile const& mprofile);
 
 private:
-  /// The ORB Core should not be copied.
-  /// @{
-  TAO_ORB_Core(TAO_ORB_Core const&);
-  /// @}
-
   /// Obtain and cache the ior table object reference.
   void resolve_ior_table_i ();
 
@@ -1093,7 +1089,7 @@ protected:
   TAO::ObjectKey_Table object_key_table_;
 
   /// The ORBid for this ORB.
-  char *orbid_;
+  std::string orbid_;
 
   /// Handle to the factory for resource information..
   TAO_Resource_Factory *resource_factory_ {};
@@ -1123,7 +1119,7 @@ protected:
 
   /// TRUE if we want to take advantage of collocation optimization in
   /// this ORB.
-  CORBA::Boolean opt_for_collocation_;
+  bool opt_for_collocation_;
 
   /// TRUE if we want to consider all ORBs in this address space
   /// collocated.
@@ -1222,10 +1218,10 @@ protected:
    */
   CORBA::Object_ptr pi_current_;
 
-  /// The adapter for handling client request interceptors
+  /// Owned client interceptor adapter created by its configured factory.
   TAO::ClientRequestInterceptor_Adapter *client_request_interceptor_adapter_ {};
 
-  /// The adapter for handling server request interceptors
+  /// Owned server interceptor adapter created by its configured factory.
   TAO::ServerRequestInterceptor_Adapter *server_request_interceptor_adapter_ {};
 
 #endif /* TAO_HAS_INTERCEPTORS */

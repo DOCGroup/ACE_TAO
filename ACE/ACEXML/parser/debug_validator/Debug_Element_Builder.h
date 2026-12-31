@@ -14,6 +14,7 @@
 
 #include "ACEXML/common/Element_Def_Builder.h"
 #include "ACEXML/parser/debug_validator/Element_Tree.h"
+#include <memory>
 
 /**
  * @class ACEXML_Debug_Element_Builder Debug_Element_Builder.h "parser/debug_validator/Debug_Element_Builder.h"
@@ -26,7 +27,7 @@ class ACEXML_DEBUG_DTD_MANAGER_Export ACEXML_Debug_Element_Builder
   : public ACEXML_Element_Def_Builder
 {
 public:
-  ACEXML_Debug_Element_Builder ();
+  ACEXML_Debug_Element_Builder () = default;
   ~ACEXML_Debug_Element_Builder () override;
   ACEXML_Debug_Element_Builder (ACEXML_Debug_Element_Builder const &) = delete;
   ACEXML_Debug_Element_Builder (ACEXML_Debug_Element_Builder &&) = delete;
@@ -98,12 +99,13 @@ public:
    */
   void dump () override;
 private:
-  CONTENT_TYPE type_;
+  CONTENT_TYPE type_ {CONTENT_TYPE::UNDEFINED};
 
   ACEXML_String element_;
 
-  ACEXML_Element_Tree_List_Node *root_;
+  std::unique_ptr<ACEXML_Element_Tree_List_Node> root_ {};
 
+  /// Non-owning stack of list nodes owned by root_.
   ACEXML_Element_Tree_List_Stack active_list_;
 };
 

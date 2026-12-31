@@ -1,7 +1,7 @@
-#include "ace/OS_NS_sys_time.h"
 #include "PushConsumer.h"
 #include "orbsvcs/FtRtEvent/Utils/resolve_init.h"
 #include "ace/OS_NS_stdio.h"
+#include "ace/OS_NS_sys_time.h"
 
 PushConsumer_impl::PushConsumer_impl (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))

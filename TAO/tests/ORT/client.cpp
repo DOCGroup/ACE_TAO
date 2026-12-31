@@ -56,7 +56,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Boolean const result = server->request_server ();
 
-      if (result == 0)
+      if (!result)
       {
         ACE_DEBUG ((LM_DEBUG, "Successful invocation\n"));
       }

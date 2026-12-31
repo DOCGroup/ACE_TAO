@@ -5,6 +5,8 @@
 #include "utils.h"
 #include "ace/OS_NS_unistd.h"
 
+#include <memory>
+
 static ACE_TCHAR const *STARTUP_COMMAND = ACE_TEXT("StartupCommand");
 static ACE_TCHAR const *WORKING_DIR = ACE_TEXT("WorkingDir");
 static ACE_TCHAR const *ENVIRONMENT = ACE_TEXT("Environment");
@@ -154,8 +156,9 @@ Config_Backing_Store::loadServers ()
                 {
                   Server_Info *base_si {};
                   ACE_NEW (base_si, Server_Info);
+                  std::unique_ptr<Server_Info> base_si_owner (base_si);
                   base_si->key_name_ = tmp;
-                  si->alt_info_.reset (base_si);
+                  si->alt_info_.reset (base_si_owner.release ());
                   this->servers ().bind (tmp, si->alt_info_);
                 }
             }

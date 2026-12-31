@@ -14,7 +14,6 @@ Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
                                             Notify_Test_Client& client)
  : name_ (name),
    expected_ (expected),
-   count_ (0),
    client_ (client)
 {
   this->client_.consumer_start (this);

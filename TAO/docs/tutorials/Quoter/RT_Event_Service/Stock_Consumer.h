@@ -18,7 +18,6 @@ public:
 
   /// Disconnects from the event channel.
   void disconnect ();
-  // Disconnect from the event channel.
 
   void push (RtecEventComm::EventSet const &data) override;
   void disconnect_push_consumer () override;
@@ -26,7 +25,6 @@ public:
 private:
   /// Proxy supplier used to receive events.
   RtecEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_ {};
-  // The supplier proxy.
 };
 
 #endif /* TAO_TUTORIALS_QUOTER_RT_EVENT_SERVICE_STOCK_CONSUMER_H */

@@ -7,7 +7,6 @@
 #ifndef TAO_DYNAMIC_TP_CONFIG_H
 #define TAO_DYNAMIC_TP_CONFIG_H
 #include /**/ "ace/pre.h"
-#include <string>
 
 #include "tao/orbconf.h"
 
@@ -18,6 +17,7 @@
 #include "ace/Service_Config.h"
 #include "ace/RB_Tree.h"
 #include "ace/Synch.h"
+#include <string>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -37,9 +37,6 @@ struct TAO_Dynamic_TP_Export TAO_DTP_Definition
   /// Default timeout is 60 seconds.
   ACE_Time_Value timeout_ {60, 0};
   int queue_depth_ {};
-
-  // Create explicit constructor to eliminate issues with non-initialized struct values.
-  TAO_DTP_Definition () = default;
 };
 
 class TAO_Dynamic_TP_Export TAO_DTP_Config_Registry_Installer
@@ -61,8 +58,8 @@ public:
   TAO_DTP_Config_Registry &operator= (TAO_DTP_Config_Registry const &) = delete;
   TAO_DTP_Config_Registry (TAO_DTP_Config_Registry &&) = delete;
   TAO_DTP_Config_Registry &operator= (TAO_DTP_Config_Registry &&) = delete;
-  TAO_DTP_Config_Registry ();
-  ~TAO_DTP_Config_Registry () override;
+  TAO_DTP_Config_Registry () = default;
+  ~TAO_DTP_Config_Registry () override = default;
 
   int init (int argc, ACE_TCHAR* []) override;
 
@@ -84,8 +81,8 @@ public:
   TAO_DTP_Config &operator= (TAO_DTP_Config const &) = delete;
   TAO_DTP_Config (TAO_DTP_Config &&) = delete;
   TAO_DTP_Config &operator= (TAO_DTP_Config &&) = delete;
-  TAO_DTP_Config ();
-  ~TAO_DTP_Config () override;
+  TAO_DTP_Config () = default;
+  ~TAO_DTP_Config () override = default;
 
   /// Read a definition parameter set from the supplied args.
   /// A repeated -TPName is ignored unless -TPOverwrite is also set.

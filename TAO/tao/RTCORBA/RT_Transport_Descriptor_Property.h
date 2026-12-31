@@ -59,8 +59,12 @@ class TAO_RTCORBA_Export TAO_RT_Transport_Descriptor_Private_Connection_Property
   : public TAO_RT_Transport_Descriptor_Property
 {
 public:
+  TAO_RT_Transport_Descriptor_Private_Connection_Property (
+    TAO_RT_Transport_Descriptor_Private_Connection_Property const &) = delete;
   TAO_RT_Transport_Descriptor_Private_Connection_Property &operator= (
     TAO_RT_Transport_Descriptor_Private_Connection_Property const &) = delete;
+  TAO_RT_Transport_Descriptor_Private_Connection_Property (
+    TAO_RT_Transport_Descriptor_Private_Connection_Property &&) = delete;
   TAO_RT_Transport_Descriptor_Private_Connection_Property &operator= (
     TAO_RT_Transport_Descriptor_Private_Connection_Property &&) = delete;
   TAO_RT_Transport_Descriptor_Private_Connection_Property () = default;
@@ -94,8 +98,12 @@ class TAO_RTCORBA_Export TAO_RT_Transport_Descriptor_Banded_Connection_Property
   : public TAO_RT_Transport_Descriptor_Property
 {
 public:
+  TAO_RT_Transport_Descriptor_Banded_Connection_Property (
+    TAO_RT_Transport_Descriptor_Banded_Connection_Property const &) = delete;
   TAO_RT_Transport_Descriptor_Banded_Connection_Property &operator= (
     TAO_RT_Transport_Descriptor_Banded_Connection_Property const &) = delete;
+  TAO_RT_Transport_Descriptor_Banded_Connection_Property (
+    TAO_RT_Transport_Descriptor_Banded_Connection_Property &&) = delete;
   TAO_RT_Transport_Descriptor_Banded_Connection_Property &operator= (
     TAO_RT_Transport_Descriptor_Banded_Connection_Property &&) = delete;
   TAO_RT_Transport_Descriptor_Banded_Connection_Property () = default;

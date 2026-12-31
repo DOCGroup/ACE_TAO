@@ -4,10 +4,8 @@
 
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
   int c;
@@ -46,17 +44,17 @@ dump_node (BaseNode *const bn, int const indent)
 
   StringNode *sn = StringNode::_downcast (bn);
   if (sn != nullptr)
-  {
-    ACE_DEBUG ((LM_DEBUG, "%@ <StringNode> %C\n",
+    {
+      ACE_DEBUG ((LM_DEBUG, "%@ <StringNode> %C\n",
                   bn,
                   sn->name ()));
-  }
+    }
   else
-  {
-    ACE_DEBUG ((LM_DEBUG,
+    {
+      ACE_DEBUG ((LM_DEBUG,
                   "%@ <BaseNode>\n",
                   bn));
-  }
+    }
 
   dump_node (bn->left (), indent + 1);
   dump_node (bn->right (), indent + 1);
@@ -81,10 +79,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
@@ -151,7 +151,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_NEW_RETURN (sn.inout (),
                         OBV_StringNode,
                         1);
-        sn->name ((char const*)("RootNode"));
+        sn->name ("RootNode");
         tc->root (sn);
 
         // Create the left leaf.
@@ -160,7 +160,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_NEW_RETURN (dummy.inout (),
                           OBV_StringNode,
                           1);
-          dummy->name ((char const*)("LeftNode"));
+          dummy->name ("LeftNode");
           sn->left (dummy);
         }
 
@@ -170,7 +170,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_NEW_RETURN (dummy.inout (),
                           OBV_StringNode,
                           1);
-          dummy->name ((char const*)("RightNode"));
+          dummy->name ("RightNode");
           sn->right (dummy);
 
           // dummy->right (sn); // ;-)

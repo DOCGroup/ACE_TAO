@@ -32,10 +32,7 @@ namespace TAO
     FT_FaultAnalyzer (FT_FaultAnalyzer &&) = delete;
     FT_FaultAnalyzer & operator= (FT_FaultAnalyzer const &) = delete;
     FT_FaultAnalyzer & operator= (FT_FaultAnalyzer &&) = delete;
-    /**
-    * Default constructor.
-    */
-    FT_FaultAnalyzer ();
+    FT_FaultAnalyzer () = default;
     virtual ~FT_FaultAnalyzer ();
 
   public:
@@ -55,8 +52,6 @@ namespace TAO
     virtual int analyze_fault_event (
       CosNotification::StructuredEvent const & event) = 0;
 
-    ///////////////
-    // Data Members
   private:
     /// @name Disabled operations
     /// @{

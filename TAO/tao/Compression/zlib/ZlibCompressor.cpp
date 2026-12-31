@@ -30,10 +30,7 @@ ZlibCompressor::compress (::Compression::Buffer const &source, ::Compression::Bu
     {
       throw ::Compression::CompressionException (retval, ::zError (retval));
     }
-  else
-    {
-      target.length (static_cast<CORBA::ULong> (max_length));
-    }
+  target.length (static_cast<CORBA::ULong> (max_length));
 
   // Update statistics for this compressor
   this->update_stats (source.length (), target.length ());
@@ -43,19 +40,16 @@ void
 ZlibCompressor::decompress (::Compression::Buffer const &source, ::Compression::Buffer &target)
 {
   uLongf max_length = static_cast<uLongf> (target.maximum ());
-  int const retval = uncompress (reinterpret_cast <Bytef*>(target.get_buffer ()),
-                                 &max_length,
-                                 reinterpret_cast<Bytef const *> (source.get_buffer ()),
-                                 source.length ());
+  int const retval = ::uncompress (reinterpret_cast<Bytef *> (target.get_buffer ()),
+                                   &max_length,
+                                   reinterpret_cast<Bytef const *> (source.get_buffer ()),
+                                   source.length ());
 
   if (retval != Z_OK)
     {
       throw ::Compression::CompressionException (retval, "");
     }
-  else
-    {
-      target.length (static_cast<CORBA::ULong> (max_length));
-    }
+  target.length (static_cast<CORBA::ULong> (max_length));
 }
 }
 

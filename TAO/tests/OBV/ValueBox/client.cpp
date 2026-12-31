@@ -18,7 +18,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
     switch (c)
       {
       case 'k':
-        options.ior = get_opts.optarg;
+        options.ior = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -38,7 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 { \
     if ((Condition)==0) \
     { \
-        fail++; \
+        ++fail; \
         ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Failure at line %l\n")); \
     } \
 }
@@ -342,8 +342,7 @@ int test_basic_invocations (Test * test_object)
         p1->_value(67);
         p2->_value(93);
 
-        long lresult =
-          test_object->basic_op3(p1->_boxed_in(), p2->_boxed_inout(), p3->_boxed_out());
+        CORBA::Long const lresult = test_object->basic_op3(p1->_boxed_in(), p2->_boxed_inout(), p3->_boxed_out());
 
         OBV_VERITY (p2->_value () == (93*3));
         OBV_VERITY (p3->_value () == (93*5));
@@ -420,7 +419,7 @@ int test_boxed_string()
   ACE_NEW_RETURN (carray1,
                   char[15],
                   1);
-  ACE_OS::memcpy(carray1, string2, ACE_OS::strlen(string2));
+  std::strcpy (carray1, string2);
   *vbstring2 = carray1;              // char * (adopted by box)
   OBV_VERITY ((*vbstring2)[0] == 'S');
   *vbstring2 = string1;
@@ -434,7 +433,7 @@ int test_boxed_string()
   ACE_NEW_RETURN (carray2,
                   char[15],
                   1);
-  ACE_OS::memcpy(carray2, string1, ACE_OS::strlen(string1));
+  std::strcpy (carray2, string1);
   vbstring2->_value(carray2);        // char * (adopted by box)
   OBV_VERITY ((*vbstring2)[0] == 'F');
   vbstring2->_value(string2);       // const char *
@@ -464,7 +463,7 @@ int test_boxed_string()
   ACE_NEW_RETURN (carray3,
                   char[15],
                   1);
-  ACE_OS::memcpy(carray3, string1, ACE_OS::strlen(string1));
+  std::strcpy (carray3, string1);
   VBstring *vbstring4 {};
   ACE_NEW_RETURN (vbstring4, VBstring(carray3), 1);
   OBV_VERITY ((*vbstring4)[0] == 'F');
@@ -737,10 +736,9 @@ int test_boxed_struct ()
 {
   int fail {};
 
-  Fixed_Struct1 *fixed_struct_a = 0;
-  ACE_NEW_RETURN (fixed_struct_a,
-                  Fixed_Struct1,
-                  1);
+  Fixed_Struct1 *fixed_struct_a_ptr {};
+  ACE_NEW_RETURN (fixed_struct_a_ptr, Fixed_Struct1, 1);
+  std::unique_ptr<Fixed_Struct1> const fixed_struct_a (fixed_struct_a_ptr);
   fixed_struct_a->l = 3233;
   fixed_struct_a->abstruct.s1 = 73;
   fixed_struct_a->abstruct.s2 = 37;
@@ -768,10 +766,9 @@ int test_boxed_struct ()
   (valuebox2->abstruct ()).s2 = 1667;
   OBV_VERITY ((valuebox1->abstruct ()).s2 != (valuebox2->abstruct ()).s2);
 
-  Fixed_Struct1 *fixed_struct_b = 0;
-  ACE_NEW_RETURN (fixed_struct_b,
-                  Fixed_Struct1,
-                  1);
+  Fixed_Struct1 *fixed_struct_b_ptr {};
+  ACE_NEW_RETURN (fixed_struct_b_ptr, Fixed_Struct1, 1);
+  std::unique_ptr<Fixed_Struct1> const fixed_struct_b (fixed_struct_b_ptr);
   fixed_struct_b->l = 7372;
   fixed_struct_b->abstruct.s1 = 11;
   fixed_struct_b->abstruct.s2 = 51;
@@ -814,10 +811,6 @@ int test_boxed_struct ()
   CORBA::remove_ref (valuebox3);
 
   //
-  // as well as the structs we new'ed.
-  delete fixed_struct_a;
-  delete fixed_struct_b;
-
   //
   // Other types are _var so their dtors will clean up remaining
   // allocations.
@@ -1159,10 +1152,10 @@ int test_boxed_array_invocations (Test * test_object)
                               an_out);
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) after array_op4\n"));
-      ACE_DEBUG ((LM_DEBUG, "(%P|%t) p5[0]=%s\n", (char const *)((*p5)[0])));
-      ACE_DEBUG ((LM_DEBUG, "(%P|%t) p5[1]=%s\n", (char const *)((*p5)[1])));
-      ACE_DEBUG ((LM_DEBUG, "(%P|%t) p6[0]=%s\n", (char const *)((*p6)[0])));
-      ACE_DEBUG ((LM_DEBUG, "(%P|%t) p6[1]=%s\n", (char const *)((*p6)[1])));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) p5[0]=%C\n", (*p5)[0].in ()));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) p5[1]=%C\n", (*p5)[1].in ()));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) p6[0]=%C\n", (*p6)[0].in ()));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) p6[1]=%C\n", (*p6)[1].in ()));
       OBV_VERITY (std::strcmp ((*p5)[0], "g1inout strin") == 0);
       OBV_VERITY (std::strcmp ((*p5)[1], "g2inout strin") == 0);
       OBV_VERITY (std::strcmp ((*p6)[0],  sa[0]) == 0);
@@ -1424,10 +1417,9 @@ int test_boxed_union_invocations (Test * test_object)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   Test_var test_object;
   CORBA::ORB_var orb;
-
+  Client_Options options;
 
   try
     {

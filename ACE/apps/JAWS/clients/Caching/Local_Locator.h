@@ -9,6 +9,8 @@
 #include "URL_Locator.h"
 #include "ace/Containers.h"
 
+#include <memory>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -36,8 +38,7 @@ class ACE_Svc_Export ACE_URL_Record
   friend class ACE_URL_Local_Locator;
   friend class ACE_Node<ACE_URL_Record>;
 public:
-  /// ctor.
-  ACE_URL_Record (ACE_URL_Offer *offer);
+  explicit ACE_URL_Record (ACE_URL_Offer *offer);
 
   ~ACE_URL_Record ();
 

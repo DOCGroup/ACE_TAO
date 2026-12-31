@@ -2,7 +2,6 @@
 // Main program for a PushSupplier of Echo events.
 
 #include "EchoEventSupplier_i.h"
-#include <cstring>
 #include "SimpleAddressServer.h"
 
 #include "orbsvcs/RtecEventCommC.h"
@@ -21,11 +20,14 @@
 #include "tao/ORB_Core.h"
 #include "ace/OS_NS_strings.h"
 
-#include <memory>
+#include <cstddef>
+#include <cstring>
 #include <fstream>
+#include <memory>
+#include <utility>
 
-const RtecEventComm::EventSourceID MY_SOURCE_ID  = ACE_ES_EVENT_SOURCE_ANY + 1;
-RtecEventComm::EventType const     MY_EVENT_TYPE = ACE_ES_EVENT_UNDEFINED + 1;
+constexpr RtecEventComm::EventSourceID MY_SOURCE_ID {ACE_ES_EVENT_SOURCE_ANY + 1};
+constexpr RtecEventComm::EventType MY_EVENT_TYPE {ACE_ES_EVENT_UNDEFINED + 1};
 
 // Initialize the ORB.
 
@@ -42,12 +44,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_TCHAR const *ecname = ACE_TEXT ("EventService");
     ACE_TCHAR const *address = ACE_TEXT ("localhost");
     ACE_TCHAR const *iorfile {};
-    u_short port = 12345;
-    u_short listenport = 12345;
+    u_short port {12345};
+    u_short listenport {12345};
 
-    int mcast = 1;
+    bool mcast {true};
 
-    for (int i {}; argv[i] != nullptr; i++)
+    for (int i {}; argv[i] != nullptr; ++i)
       {
         if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-ecname")) == 0)
           {
@@ -220,7 +222,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::unique_ptr<TAO_ECG_Mcast_EH> mcast_eh = std::make_unique<TAO_ECG_Mcast_EH> (receiver.in ());
       mcast_eh->reactor (orb->orb_core ()->reactor ());
       mcast_eh->open (ec.in ());
-      eh.reset (mcast_eh.release());
+      eh = std::move (mcast_eh);
     } else {
       std::unique_ptr<TAO_ECG_UDP_EH> udp_eh = std::make_unique<TAO_ECG_UDP_EH> (receiver.in ());
       udp_eh->reactor (orb->orb_core ()->reactor ());
@@ -230,7 +232,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_ERROR ((LM_ERROR,"Cannot open EH\n"));
       }
 
-      eh.reset(udp_eh.release());
+      eh = std::move (udp_eh);
     }
 
     // Create an event (just a string in this case).
@@ -246,10 +248,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 #if !defined (TAO_LACKS_EVENT_CHANNEL_ANY)
     // Initialize data fields in event.
-    CORBA::String_var const eventData =
-      CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (ecname));
+    CORBA::String_var const event_data = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (ecname));
 
-    event[0].data.any_value <<= eventData;
+    event[0].data.any_value <<= event_data;
 #else
     // Use the octet sequence payload instead
     char * const tmpstr = const_cast<char *> (ACE_TEXT_ALWAYS_CHAR (ecname));

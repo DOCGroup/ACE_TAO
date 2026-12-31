@@ -15,23 +15,14 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 // before it is destroyed.
 
 ACE_DLL::ACE_DLL (bool close_handle_on_destruction)
-  : open_mode_ (0),
-    dll_name_ (nullptr),
-    close_handle_on_destruction_ (close_handle_on_destruction),
-    dll_handle_ (nullptr),
-    error_ (0)
+  : close_handle_on_destruction_ (close_handle_on_destruction)
 {
   ACE_TRACE ("ACE_DLL::ACE_DLL (int)");
 }
 
 ACE_DLL::ACE_DLL (ACE_DLL const &rhs)
-  : open_mode_ (0),
-    dll_name_ (nullptr),
-    close_handle_on_destruction_ (false),
-    dll_handle_ (nullptr),
-    error_ (0)
 {
-  ACE_TRACE ("ACE_DLL::ACE_DLL (const ACE_DLL &)");
+  ACE_TRACE ("ACE_DLL::ACE_DLL (ACE_DLL const &)");
 
   if (rhs.dll_name_
       // This will automatically up the refcount.
@@ -49,7 +40,7 @@ ACE_DLL::ACE_DLL (ACE_DLL const &rhs)
 ACE_DLL &
 ACE_DLL::operator= (ACE_DLL const &rhs)
 {
-  ACE_TRACE ("ACE_DLL::operator= (const ACE_DLL &)");
+  ACE_TRACE ("ACE_DLL::operator= (ACE_DLL const &)");
 
   ACE_DLL tmp (rhs);
 
@@ -59,6 +50,7 @@ ACE_DLL::operator= (ACE_DLL const &rhs)
              tmp.close_handle_on_destruction_);
   std::swap (this->dll_handle_, tmp.dll_handle_);
   std::swap (this->error_, tmp.error_);
+  std::swap (this->errmsg_, tmp.errmsg_);
 
   return *this;
 }
@@ -70,10 +62,7 @@ ACE_DLL::ACE_DLL (ACE_TCHAR const *dll_name,
                   int open_mode,
                   bool close_handle_on_destruction)
   : open_mode_ (open_mode),
-    dll_name_ (nullptr),
-    close_handle_on_destruction_ (close_handle_on_destruction),
-    dll_handle_ (nullptr),
-    error_ (0)
+    close_handle_on_destruction_ (close_handle_on_destruction)
 {
   ACE_TRACE ("ACE_DLL::ACE_DLL");
 

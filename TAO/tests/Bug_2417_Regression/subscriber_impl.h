@@ -1,6 +1,7 @@
 #ifndef EXPLOIT_PUBLISHER_IMPL_H
 #define EXPLOIT_PUBLISHER_IMPL_H
 
+#include <atomic>
 #include "subscriberS.h"
 
 class Subscriber_impl : public POA_Subscriber
@@ -21,8 +22,8 @@ public:
   void shutdown ();
 
 private:
-  CORBA::ORB_var orb_;
-  unsigned int count;
+  CORBA::ORB_var const orb_;
+  std::atomic<unsigned int> count_ {};
 };
 
 #endif

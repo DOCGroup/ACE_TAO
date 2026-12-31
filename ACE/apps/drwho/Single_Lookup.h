@@ -8,6 +8,7 @@
 
 #include "Options.h"
 #include "Search_Struct.h"
+#include <memory>
 
 /**
  * @class Single_Lookup
@@ -17,7 +18,7 @@
 class Single_Lookup : public Search_Struct
 {
 public:
-  Single_Lookup (char const *usr_name);
+  explicit Single_Lookup (char const *usr_name);
   ~Single_Lookup () override;
   Single_Lookup (Single_Lookup const &) = delete;
   Single_Lookup (Single_Lookup &&) = delete;
@@ -29,7 +30,7 @@ public:
   Protocol_Record *get_each_entry () override;
 
 protected:
-  Protocol_Record *prp_;
+  std::unique_ptr<Protocol_Record> prp_;
 };
 
 #endif /* _SINGLE_LOOKUP_H */

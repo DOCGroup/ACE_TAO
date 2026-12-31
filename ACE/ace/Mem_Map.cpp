@@ -1,7 +1,6 @@
 // Defines the member functions for the memory mapping facility.
 
 #include "ace/Mem_Map.h"
-#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/Mem_Map.inl"
@@ -12,6 +11,9 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Category.h"
 #include "ace/Truncate.h"
+#include <cstring>
+#include <limits>
+
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -124,7 +126,7 @@ ACE_Mem_Map::map_it (ACE_HANDLE handle,
           // Make sure that we have not been asked to do the impossible.
           if (static_cast<ACE_UINT64> (length_request)
               + static_cast<ACE_UINT64> (offset)
-              > static_cast<ACE_UINT64> (ACE_Numeric_Limits<ACE_OFF_T>::max ()))
+              > static_cast<ACE_UINT64> ((std::numeric_limits<ACE_OFF_T>::max) ()))
             {
               return -1;
             }
@@ -168,12 +170,12 @@ ACE_Mem_Map::map_it (ACE_HANDLE handle,
               return -1;
             }
         }
-      }
-    else
+    }
+  else
+    {
       // Unmappable file type.
-      {
-        return -1;
-      }
+      return -1;
+    }
 
   this->base_addr_ = ACE_OS::mmap (this->base_addr_,
                                      this->length_,
@@ -205,13 +207,11 @@ ACE_Mem_Map::open (ACE_TCHAR const *file_name,
     {
       return -1;
     }
-  else
-    {
-      ACE_OS::strsncpy (this->filename_, file_name, MAXPATHLEN);
 
-      this->close_handle_ = true;
-      return 0;
-    }
+  ACE_OS::strsncpy (this->filename_, file_name, MAXPATHLEN);
+
+  this->close_handle_ = true;
+  return 0;
 }
 
 int
@@ -235,16 +235,14 @@ ACE_Mem_Map::map (ACE_TCHAR const *file_name,
     {
       return -1;
     }
-  else
-    return this->map_it (this->handle (), len, prot, share, addr, offset, sa);
+
+  return this->map_it (this->handle (), len, prot, share, addr, offset, sa);
 }
 
 ACE_Mem_Map::ACE_Mem_Map ()
   : base_addr_ (MAP_FAILED),
-    length_ (0),
     handle_ (ACE_INVALID_HANDLE),
-    file_mapping_ (ACE_INVALID_HANDLE),
-    close_handle_ (false)
+    file_mapping_ (ACE_INVALID_HANDLE)
 {
   ACE_TRACE ("ACE_Mem_Map::ACE_Mem_Map");
   std::memset (this->filename_, 0, sizeof this->filename_);
@@ -261,10 +259,8 @@ ACE_Mem_Map::ACE_Mem_Map (ACE_TCHAR const *file_name,
                           ACE_OFF_T offset,
                           LPSECURITY_ATTRIBUTES sa)
   : base_addr_ (MAP_FAILED),
-    length_ (0),
     handle_ (ACE_INVALID_HANDLE),
-    file_mapping_ (ACE_INVALID_HANDLE),
-    close_handle_ (false)
+    file_mapping_ (ACE_INVALID_HANDLE)
 {
   ACE_TRACE ("ACE_Mem_Map::ACE_Mem_Map");
   if (this->map (file_name, len, flags, mode, prot, share, addr, offset, sa) < 0)
@@ -285,10 +281,8 @@ ACE_Mem_Map::ACE_Mem_Map (ACE_HANDLE handle,
                           ACE_OFF_T offset,
                           LPSECURITY_ATTRIBUTES sa)
   : base_addr_ (MAP_FAILED),
-    length_ (0),
     handle_ (ACE_INVALID_HANDLE),
-    file_mapping_ (ACE_INVALID_HANDLE),
-    close_handle_ (false)
+    file_mapping_ (ACE_INVALID_HANDLE)
 {
   ACE_TRACE ("ACE_Mem_Map::ACE_Mem_Map");
 
@@ -312,14 +306,15 @@ ACE_Mem_Map::remove ()
   this->close ();
 
   if (this->filename_[0] != '\0')
+    {
 #if defined (ACE_INTEGRITY) || defined (__QNXNTO__) || defined (ACE_VXWORKS)
       return ACE_OS::shm_unlink (this->filename_);
 #else
       return ACE_OS::unlink (this->filename_);
 #endif /* __QNXNTO__ */
+    }
 
-  else
-    return 0;
+  return 0;
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

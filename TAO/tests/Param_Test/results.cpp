@@ -8,24 +8,18 @@
 #include "tao/debug.h"
 #include "ace/Log_Msg.h"
 
-Results::~Results ()
-{
-  delete [] this->elapsed_time_;
-}
-
 void
 Results::print_stats ()
 {
-  double
-    avg_real_time = 0,
-    avg_user_time = 0,
-    avg_system_time = 0,
-    cps; // calls per sec
-
   CORBA::ULong i {};
 
   if (TAO_debug_level > 0 && this->error_count_ == 0)
     {
+      double avg_real_time {};
+      double avg_user_time {};
+      double avg_system_time {};
+      double cps {};
+
       //FUZZ: disable check_for_lack_ACE_OS
       ACE_DEBUG ((LM_DEBUG,
                   "Iteration\tReal time (msec)\tUser time (msec)"
@@ -132,5 +126,5 @@ Results::error_count (CORBA::ULong c)
 void
 Results::iterations (CORBA::ULong iters)
 {
-  this->elapsed_time_ = new ACE_Profile_Timer::ACE_Elapsed_Time [iters];
+  this->elapsed_time_.resize (iters);
 }

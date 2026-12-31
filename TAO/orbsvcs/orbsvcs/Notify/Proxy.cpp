@@ -58,7 +58,7 @@ TAO_Notify_Proxy::types_changed (TAO_Notify_EventTypeSeq const& added, TAO_Notif
 {
   // return if the updates for this proxy are turned off or
   // if all the updates in the channel are switched off.
-  if (this->updates_off_ == 1 || TAO_Notify_PROPERTIES::instance()->updates () == 0)
+  if (this->updates_off_ || !TAO_Notify_PROPERTIES::instance()->updates ())
   {
     return;
   }
@@ -170,7 +170,7 @@ TAO_Notify_Proxy::load_child (ACE_CString const &type, CORBA::Long id,
   {
     // since we initialized our subscribed types to everything
     // in the constructor. we have to clear it out first.
-    this->subscribed_types_.reset();
+    this->subscribed_types_.clear ();
     result = std::addressof (this->subscribed_types_);
   }
   else if (type == "filter_admin")

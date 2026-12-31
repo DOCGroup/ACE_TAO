@@ -11,7 +11,6 @@
 //=============================================================================
 
 #include "test_config.h"
-#include <iterator>
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Profile_Timer.h"
 #include "ace/Handle_Set.h"
@@ -21,6 +20,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <utility>
+#include <iterator>
 
 static ACE_HANDLE
 make_handle (int value)

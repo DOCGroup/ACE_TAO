@@ -3,13 +3,10 @@
 #include "ace/Log_Msg.h"
 
 Foo_A_Statistics::Foo_A_Statistics(unsigned num_clients)
-: num_clients_ (num_clients)
+: num_clients_ (num_clients),
+  expected_ {},
+  actual_ {}
 {
-  for (unsigned i = 0; i < 5; i++)
-    {
-      this->expected_[i] = 0;
-      this->actual_[i] = 0;
-    }
 }
 
 void
@@ -57,9 +54,9 @@ Foo_A_Statistics::actual_vs_expected()
           continue;
         }
 
-      unsigned const actual_size
+      const unsigned actual_size
         = this->actual_in_values_[i].size ();
-      unsigned const expected_size
+      const unsigned expected_size
         = this->num_clients_ * stats.expected_[i];
       if (actual_size != expected_size)
         {

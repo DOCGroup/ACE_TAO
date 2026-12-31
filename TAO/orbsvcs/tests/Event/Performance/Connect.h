@@ -32,7 +32,7 @@
 class EC_Connect : public EC_Driver
 {
 public:
-  EC_Connect ();
+  EC_Connect () = default;
   EC_Connect (EC_Connect const &) = delete;
   EC_Connect (EC_Connect&&) = delete;
   EC_Connect& operator= (EC_Connect const &) = delete;
@@ -70,7 +70,14 @@ private:
   ACE_Throughput_Stats supplier_disconnect_;
 
   /// What is connected first?
-  int order_;
+  enum class Order
+  {
+    consumers,
+    suppliers,
+    interleaved
+  };
+
+  Order order_ {Order::consumers};
 };
 
 class ECC_Consumer : public EC_Consumer

@@ -9,15 +9,22 @@
 
 #include "Notify_StructuredPushConsumer.h"
 
+#include <atomic>
+
 class Notify_Test_Client;
 
-enum NS_FilterType {None, AndOp, OrOp};
+enum class NS_FilterType
+{
+  none,
+  and_op,
+  or_op
+};
 
 class Notify_Push_Consumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-  Notify_Push_Consumer (char const* name, int sent, NS_FilterType consumerFilter,
-    NS_FilterType supplierFilter, Notify_Test_Client& client);
+  Notify_Push_Consumer (int sent, NS_FilterType consumer_filter,
+                        NS_FilterType supplier_filter, Notify_Test_Client& client);
   Notify_Push_Consumer (Notify_Push_Consumer const&) = delete;
   Notify_Push_Consumer (Notify_Push_Consumer&&) = delete;
   Notify_Push_Consumer& operator= (Notify_Push_Consumer const&) = delete;
@@ -25,17 +32,14 @@ public:
 
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin, CosNotifyChannelAdmin::EventChannel_ptr ec);
 
-private:
   void push_structured_event (CosNotification::StructuredEvent const&) override;
 
 private:
-  ACE_CString name_;
-  CORBA::Long sent_;
-  CORBA::Long received_;
-  CORBA::Long expected_;
+  std::atomic<CORBA::Long> received_ {};
+  CORBA::Long const expected_;
   Notify_Test_Client& client_;
-  NS_FilterType consumerFilter_;
-  NS_FilterType supplierFilter_;
+  NS_FilterType const consumer_filter_;
+  NS_FilterType const supplier_filter_;
 };
 
 #endif /* NOTIFY_PUSH_SUPPLIER_H */

@@ -1,3 +1,5 @@
+#include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace ACE
@@ -10,7 +12,6 @@ namespace ACE
 
     ACE_INLINE
     SSL_X509Cert::SSL_X509Cert (::X509* ssl_cert)
-      : ssl_cert_ (0)
       {
         *this = ssl_cert;
       }
@@ -24,13 +25,24 @@ namespace ACE
     ACE_INLINE
     SSL_X509Cert::~SSL_X509Cert ()
       {
+        if (this->ssl_cert_ != nullptr)
+          {
+            ::X509_free (this->ssl_cert_);
+          }
       }
 
     ACE_INLINE
     SSL_X509Cert& SSL_X509Cert::operator= (::X509* ssl_cert)
       {
-        if (this->ssl_cert_ != 0)
-          ::X509_free (this->ssl_cert_);
+        if (this->ssl_cert_ == ssl_cert)
+          {
+            return *this;
+          }
+
+        if (this->ssl_cert_ != nullptr)
+          {
+            ::X509_free (this->ssl_cert_);
+          }
 
         if (ssl_cert != nullptr)
           {
@@ -49,7 +61,12 @@ namespace ACE
     ACE_INLINE
     SSL_X509Cert& SSL_X509Cert::operator= (SSL_X509Cert const& ssl_cert)
       {
-        return (*this = &(const_cast<SSL_X509Cert&> (ssl_cert)));
+        if (this != std::addressof (ssl_cert))
+          {
+            *this = ssl_cert.ssl_cert_;
+          }
+
+        return *this;
       }
 
     ACE_INLINE

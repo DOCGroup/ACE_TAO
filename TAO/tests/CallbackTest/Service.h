@@ -21,8 +21,10 @@ public:
    */
   void dump_results () const;
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void run_test (Test::Callback_ptr callback) override;
+  /// @}
 
 private:
   /// Call the are_you_there callback multiple times.
@@ -37,7 +39,6 @@ private:
    */
   int call_test_oneway (Test::Callback_ptr callback);
 
-private:
   /// Count the number of tests executed
   int test_count_ {};
 

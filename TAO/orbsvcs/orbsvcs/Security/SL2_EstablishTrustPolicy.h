@@ -47,7 +47,7 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      EstablishTrustPolicy (::Security::EstablishTrust const & trust);
+      explicit EstablishTrustPolicy (::Security::EstablishTrust const & trust);
       EstablishTrustPolicy (EstablishTrustPolicy const &) = delete;
       EstablishTrustPolicy (EstablishTrustPolicy &&) = delete;
       EstablishTrustPolicy &operator= (EstablishTrustPolicy const &) = delete;

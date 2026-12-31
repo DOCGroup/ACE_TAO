@@ -1,18 +1,19 @@
 #include "server_i.h"
-#include <cstring>
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "tao/Messaging/Messaging.h"
+#include <cstring>
 #include <memory>
+#include <string>
 
 static bool quiet {};
 // The test is quiet...
 
-static ACE_TCHAR const *ior_file = ACE_TEXT ("test.ior");
+static std::basic_string<ACE_TCHAR> ior_file {ACE_TEXT ("test.ior")};
 // File of file to which the ior is written
 
-static int number_of_threads = 1;
+static int number_of_threads {1};
 // Number of server threads.
 
 class Server_Task : public ACE_Task_Base
@@ -71,20 +72,24 @@ Server_Task::svc ()
 static int
 write_ior_to_file (char const *const ior)
 {
-  {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-      ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (ior_file.c_str (), "w"), ACE_OS::fclose);
 
-    if (!output_file)
-      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n", ior_file), -1);
+  if (!output_file)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",
+                         ior_file.c_str ()),
+                        -1);
+    }
 
-    int result = 0;
-
-    result = ACE_OS::fprintf (output_file.get (), "%s", ior);
-    if (result < 0 ||
-        static_cast<size_t> (result) != std::strlen (ior))
-      ACE_ERROR_RETURN ((LM_ERROR, "ACE_OS::fprintf failed while writing %C to %s\n", ior, ior_file), -1);
-  }
+  int const result = ACE_OS::fprintf (output_file.get (), "%s", ior);
+  if (result < 0 || static_cast<size_t> (result) != std::strlen (ior))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ACE_OS::fprintf failed while writing %C to %s\n",
+                         ior,
+                         ior_file.c_str ()),
+                        -1);
+    }
 
   return 0;
 }
@@ -94,10 +99,10 @@ parse_args (int argc,
             ACE_TCHAR **argv)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("q:f:t:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'q':
         quiet = true;
@@ -132,7 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
   int result {};
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv)};
 
       result = parse_args (argc, argv);
       if (result != 0)
@@ -140,7 +145,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
         return result;
       }
 
-      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const object {orb->resolve_initial_references ("RootPOA")};
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 

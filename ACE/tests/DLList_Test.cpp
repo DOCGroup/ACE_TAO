@@ -36,7 +36,7 @@ run_iterate (STRLIST &list)
 
   for (STRLIST_ITERATOR iter (list);
        (entry = iter.next ()) != nullptr;
-       iter.advance (), i++)
+       iter.advance (), ++i)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("iterating (%B): [%s]\n"),
                   i,
@@ -52,7 +52,7 @@ run_reverse_iterate (STRLIST &list)
 
   for (STRLIST_REVERSE_ITERATOR iter (list);
        iter.next (entry) != 0;
-       iter.advance (), i++)
+       iter.advance (), ++i)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("iterating (%B): [%s]\n"),
                   i,

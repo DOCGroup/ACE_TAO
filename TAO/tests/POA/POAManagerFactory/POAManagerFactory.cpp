@@ -8,32 +8,31 @@
  *  @author  Yan Dai
  */
 
-#include "tao/ORB.h"
 #include <cstring>
+#include "tao/ORB.h"
 #include "tao/AnyTypeCode/Any.h"
 #include "tao/PortableServer/PortableServer.h"
+#include "tao/PortableServer/POAManagerFactory.h"
 #include "tao/PI_Server/PI_Server.h"
 
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
 #include "ace/Get_Opt.h"
 
-int fail {};
-int pretest {};
-int verbose {};
+static int fail {};
+static int pretest {};
+static bool verbose {};
 
 #define VERIFY_CONDITION(Condition) \
 { \
     if (!(Condition)) \
     { \
-        fail++; \
+        ++fail; \
         if (!verbose) \
           ACE_ERROR ((LM_ERROR, ACE_TEXT("(%P|%t) - Failure at line %l\n"))); \
     } \
 }
 
-
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("v"));
@@ -101,8 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::PolicyList policies (0);
-      policies.length (0);
+      CORBA::PolicyList const policies;
 
       if (verbose)
         {
@@ -126,6 +124,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         return 1;
       }
+
+      TAO_POAManager_Factory * const factory = dynamic_cast<TAO_POAManager_Factory *> (poa_manager_factory.in ());
+      if (factory == nullptr)
+        {
+          return 1;
+        }
+      CORBA::ULong const refs = poa_manager_1->_refcount_value ();
+      VERIFY_CONDITION (factory->register_poamanager (poa_manager_1.in ()) == 1);
+      VERIFY_CONDITION (poa_manager_1->_refcount_value () == refs);
 
       // Creating a POAManager with an exiting POAManager name raises exception.
       if (verbose)
@@ -241,17 +248,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 {
                   ACE_DEBUG ((LM_DEBUG, ACE_TEXT("passed\n")));
                 }
-              continue;
-            }
-          else
+                continue;
+              }
+
+            if (verbose)
             {
-              if (verbose)
-                {
-                  ACE_DEBUG ((LM_DEBUG, ACE_TEXT("failed\n")));
-                }
-              ++fail;
+              ACE_DEBUG ((LM_DEBUG, ACE_TEXT("failed\n")));
             }
-        }
+            ++fail;
+          }
       }
 
       {
@@ -310,7 +315,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT("POAManagerFactory %s\n"),
-              (pretest == fail) ? ACE_TEXT ("succeeded") : ACE_TEXT ("failed")));
+              (fail == 0) ? ACE_TEXT ("succeeded") : ACE_TEXT ("failed")));
 
-  return 0;
+  return fail == 0 ? 0 : 1;
 }

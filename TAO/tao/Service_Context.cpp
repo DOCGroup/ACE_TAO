@@ -1,13 +1,12 @@
 #include "tao/Service_Context.h"
 #include "tao/CDR.h"
 
-#include <memory>
-#include <cstring>
 #if !defined (__ACE_INLINE__)
 # include "tao/Service_Context.inl"
 #endif /* ! __ACE_INLINE__ */
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

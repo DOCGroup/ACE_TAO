@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Log/Log_i.h"
 #include "orbsvcs/Log/LogMgr_i.h"
 #include "orbsvcs/Time_Utilities.h"
@@ -570,7 +569,7 @@ TAO_Log_i::get_availability_status_i ()
 
   if (this->op_state_ == DsLogAdmin::enabled
       && admin_state == DsLogAdmin::unlocked
-      && s == 1)
+      && s)
     {
       this->avail_status_.off_duty = false; // "on duty"
     }
@@ -862,14 +861,14 @@ TAO_Log_i::write_recordlist (DsLogAdmin::RecordList const &reclist)
     {
       throw DsLogAdmin::LogDisabled ();
     }
-  else if (avail_stat.off_duty == 1)
+  else if (avail_stat.off_duty)
     {
       throw DsLogAdmin::LogOffDuty ();
     }
 
   CORBA::Short num_written {};
 
-  for (CORBA::ULong i {}; i < reclist.length (); i++)
+  for (CORBA::ULong i {}; i < reclist.length (); ++i)
     {
       // retval == 1 => log store reached max size.
 
@@ -1176,7 +1175,7 @@ CORBA::Boolean
 TAO_Log_i::validate_capacity_alarm_thresholds (
     DsLogAdmin::CapacityAlarmThresholdList const & threshs)
 {
-  for (CORBA::ULong i {}; i < threshs.length (); i++)
+  for (CORBA::ULong i {}; i < threshs.length (); ++i)
     if (threshs[i] > 100)
     {
       return false;
@@ -1189,11 +1188,13 @@ TAO_Log_i::validate_capacity_alarm_thresholds (
   // normalizing the sequence.
 
   if (threshs.length () > 1)
-    for (CORBA::ULong i {}; i < threshs.length () - 1; i++)
-      if (threshs[i] >= threshs[i + 1])
-        {
-          return false;
-        }
+    {
+      for (CORBA::ULong i {}; i < threshs.length () - 1; ++i)
+        if (threshs[i] >= threshs[i + 1])
+          {
+            return false;
+          }
+    }
 
   return true;
 }

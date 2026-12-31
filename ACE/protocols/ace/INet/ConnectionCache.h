@@ -14,6 +14,7 @@
 #include "ace/Null_Mutex.h"
 #include "ace/Hash_Map_Manager_T.h"
 #include "ace/INet/INet_Export.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -50,14 +51,13 @@ namespace ACE
         *
         * @brief Holder class for connection keys.
         *
-        * Implements non-copying holder object used as ext_id in
-        * connection cache map.
+        * Borrows an input key and duplicates it when copied into the cache map.
         */
         class ConnectionCacheKey
           {
             public:
               ConnectionCacheKey ();
-              ConnectionCacheKey (ConnectionKey const& key);
+              explicit ConnectionCacheKey (ConnectionKey const& key);
               ConnectionCacheKey (ConnectionCacheKey const& cachekey);
               virtual ~ConnectionCacheKey ();
 
@@ -72,8 +72,11 @@ namespace ACE
               ConnectionKey const& key () const;
 
             private:
-              ConnectionKey* key_ {};
-              bool delete_key_;
+              /// Owns a duplicate when this key was copied into the map.
+              std::unique_ptr<ConnectionKey> owned_key_ {};
+
+              /// Views the borrowed key or the owned duplicate.
+              ConnectionKey const* key_ {};
           };
 
         /**
@@ -105,6 +108,8 @@ namespace ACE
               ConnectionFactory ();
               virtual ~ConnectionFactory ();
 
+              /// Returns a newly allocated connection whose ownership is
+              /// transferred to the ConnectionCache on successful insertion.
               virtual ConnectionHolder* create_connection (
                   ConnectionKey const& key) const = 0;
           };
@@ -114,9 +119,7 @@ namespace ACE
         *
         * @brief Holder class for connections.
         *
-        * Implements non-copying holder object maintaining
-        * connection state used as int_id in connection
-        * cache map.
+        * Implements a non-owning holder for connection state in the cache map.
         */
         class ConnectionCacheValue
           {
@@ -134,9 +137,11 @@ namespace ACE
 
               ConnectionCacheValue ();
               explicit ConnectionCacheValue (connection_type* connection);
-              ConnectionCacheValue (ConnectionCacheValue const& cacheval);
+              ConnectionCacheValue (ConnectionCacheValue const&) = default;
+              ConnectionCacheValue (ConnectionCacheValue&&) = default;
 
-              ConnectionCacheValue& operator =(ConnectionCacheValue const& cacheval);
+              ConnectionCacheValue& operator = (ConnectionCacheValue const&) = default;
+              ConnectionCacheValue& operator = (ConnectionCacheValue&&) = default;
 
               bool operator == (ConnectionCacheValue const& cacheval) const;
 
@@ -154,6 +159,7 @@ namespace ACE
 
             private:
               State state_;
+              /// Borrowed while the cache owns and manages the connection.
               connection_type* connection_ {};
           };
 
@@ -180,7 +186,7 @@ namespace ACE
 
               using map_entry_type = ACE_Hash_Map_Entry<ConnectionCacheKey, ConnectionCacheValue>;
 
-              ConnectionCache(size_t size = ACE_DEFAULT_MAP_SIZE);
+              explicit ConnectionCache (size_t size = ACE_DEFAULT_MAP_SIZE);
               ~ConnectionCache ();
               ConnectionCache (ConnectionCache const&) = delete;
               ConnectionCache& operator = (ConnectionCache const&) = delete;
@@ -243,6 +249,7 @@ namespace ACE
               bool find_connection (ConnectionKey const& key,
                                     ConnectionCacheValue& cacheval);
 
+              void discard_pending_connection (ConnectionKey const& key);
 
               mutable ACE_SYNCH_MUTEX lock_;
               ACE_SYNCH_CONDITION condition_;

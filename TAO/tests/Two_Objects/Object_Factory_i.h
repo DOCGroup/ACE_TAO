@@ -25,7 +25,7 @@ public:
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_;
   CORBA::ULong const length_;
   ACE_Auto_Event two_way_done_;
 };

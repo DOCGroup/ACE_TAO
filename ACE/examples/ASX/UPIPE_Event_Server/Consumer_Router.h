@@ -1,6 +1,3 @@
-// The interface between one or more consumers and an Event Server
-// ACE_Stream.
-
 #ifndef _CONSUMER_ROUTER_H
 #define _CONSUMER_ROUTER_H
 
@@ -27,7 +24,7 @@ class Consumer_Handler
   : public Peer_Handler<CONSUMER_ROUTER, CONSUMER_KEY>
 {
 public:
-  Consumer_Handler (ACE_Thread_Manager *tm = nullptr);
+  explicit Consumer_Handler (ACE_Thread_Manager *tm = nullptr);
   Consumer_Handler (Consumer_Handler const &) = delete;
   Consumer_Handler (Consumer_Handler &&) = delete;
   Consumer_Handler &operator= (Consumer_Handler const &) = delete;
@@ -39,7 +36,7 @@ public:
 class Consumer_Router : public CONSUMER_ROUTER
 {
 public:
-  Consumer_Router (ACE_Thread_Manager *thr_manager);
+  explicit Consumer_Router (ACE_Thread_Manager *thr_manager);
   Consumer_Router (Consumer_Router const &) = delete;
   Consumer_Router (Consumer_Router &&) = delete;
   Consumer_Router &operator= (Consumer_Router const &) = delete;

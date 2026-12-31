@@ -3,9 +3,8 @@
 #include "tao/corba.h"
 
 #include "orbsvcs/CosNotificationC.h"
+#include "orbsvcs/CosNotifyFilterC.h"
 #include "orbsvcs/CosNotifyChannelAdminC.h"
-#include "orbsvcs/CosNotifyCommC.h"
-#include "orbsvcs/CosNotifyCommS.h"
 
 // For in-process Notification Service.
 #include "orbsvcs/Notify/Service.h"
@@ -13,14 +12,7 @@
 
 #include "Gate/Gate.h"
 
-#include <iostream>
-#include <sstream>
-
-using std::cerr;
-using std::endl;
-
 using namespace CORBA;
-using namespace CosNotifyComm;
 using namespace CosNotifyFilter;
 using namespace CosNotification;
 using namespace CosNotifyChannelAdmin;

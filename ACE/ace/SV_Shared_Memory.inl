@@ -46,7 +46,7 @@ ACE_SV_Shared_Memory::attach (void *virtual_addr, int flags)
   ACE_NOTSUP_RETURN (-1);
 #else
   this->segment_ptr_ = ACE_OS::shmat (this->internal_id_, virtual_addr, flags);
-  return this->segment_ptr_ == (void *) -1 ? -1 : 0;
+  return this->segment_ptr_ == reinterpret_cast<void *> (-1) ? -1 : 0;
 #endif /* ACE_WIN32 */
 }
 

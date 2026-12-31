@@ -23,6 +23,9 @@
 class Supplier : public POA_CosEventComm::PushSupplier
 {
 public:
+  Supplier () = default;
+  Supplier (Supplier const &) = delete;
+  Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;
   Supplier &operator= (Supplier &&) = delete;
   /// This method connects the supplier to the EC.

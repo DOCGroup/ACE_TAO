@@ -1,11 +1,9 @@
-#include "source_i.h"
+#include <cstdio>
 #include <memory>
+#include <string>
+#include "source_i.h"
 
 // A ThreeTier client that calls tick and/or tock
-
-ACE_TCHAR const *ior_input_file {};
-
-char input_ior[5000];
 
 void eat_args (int &argc, ACE_TCHAR *argv[], int argp, int how_many)
 {
@@ -16,9 +14,9 @@ void eat_args (int &argc, ACE_TCHAR *argv[], int argp, int how_many)
   argc -= how_many;
 }
 
-bool parse_args (int &argc, ACE_TCHAR *argv[])
+bool parse_args (int &argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_input_file)
 {
-  int argp = 1;
+  int argp {1};
   while (argp < argc)
     {
       ACE_TCHAR const *arg = argv[argp];
@@ -50,6 +48,22 @@ bool parse_args (int &argc, ACE_TCHAR *argv[])
   return true;
 }
 
+bool
+read_ior (ACE_TCHAR const *file_name, std::string &ior)
+{
+  std::unique_ptr<FILE, int (*) (FILE *)> input_file (ACE_OS::fopen (file_name, "r"), ACE_OS::fclose);
+  if (!input_file)
+  {
+    return false;
+  }
+
+  char buffer[512];
+  size_t bytes_read {};
+  while ((bytes_read = std::fread (buffer, 1, sizeof (buffer), input_file.get ())) != 0)
+    ior.append (buffer, bytes_read);
+
+  return std::ferror (input_file.get ()) == 0 && !ior.empty ();
+}
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -63,23 +77,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
-      if (!parse_args (argc, argv))
+      ACE_TCHAR const *ior_input_file {};
+      if (!parse_args (argc, argv, ior_input_file))
         {
           return -1;
         }
 
-      {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const input_file (
-          ACE_OS::fopen (ior_input_file, "r"), &ACE_OS::fclose);
-        if (!input_file)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open input IOR file: %s", ior_input_file), -1);
-          }
-        ACE_OS::fread (input_ior, 1, sizeof(input_ior), input_file.get ());
-      }
+      std::string input_ior;
+      if (!read_ior (ior_input_file, input_ior))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot read input IOR file: %s", ior_input_file), -1);
+        }
 
       // Convert the IOR to an object reference.
-      CORBA::Object_var const object = orb->string_to_object (input_ior);
+      CORBA::Object_var const object = orb->string_to_object (input_ior.c_str ());
 
       // narrow the object reference to a ThreeTier reference
       ThreeTier_var const server = ThreeTier::_narrow (object.in ());

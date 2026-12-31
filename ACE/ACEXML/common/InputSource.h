@@ -14,6 +14,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ACEXML/common/CharStream.h"
+#include <memory>
 
 /**
  * @class ACEXML_InputSource
@@ -63,7 +64,7 @@ public:
   /**
    * Create a new input source with a system identifier.
    */
-  ACEXML_InputSource (ACEXML_Char const *systemId);
+  explicit ACEXML_InputSource (ACEXML_Char const *systemId);
 
   virtual ~ACEXML_InputSource ();
 
@@ -110,10 +111,10 @@ public:
   virtual void setSystemId (ACEXML_Char const *systemId);
 
 private:
-  ACEXML_CharStream *charStream_;
-  ACEXML_Char *encoding_;
-  ACEXML_Char *publicId_;
-  ACEXML_Char *systemId_;
+  std::unique_ptr<ACEXML_CharStream> charStream_ {};
+  std::unique_ptr<ACEXML_Char[]> encoding_ {};
+  std::unique_ptr<ACEXML_Char[]> publicId_ {};
+  std::unique_ptr<ACEXML_Char[]> systemId_ {};
 };
 
 #include /**/ "ace/post.h"

@@ -2,8 +2,8 @@
 #include "ace/ATM_QoS.h"
 #include "ace/ATM_Addr.h"
 #include "ace/Log_Msg.h"
-#include <memory>
 
+#include <memory>
 
 #if defined (ACE_HAS_FORE_ATM_XTI)
 
@@ -25,19 +25,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int opt;
   while ((opt = ACE_OS::getopt (argc, argv, "s:?h")) != EOF)
     {
-    switch (opt)
-      {
-      case 's':
-        selector = ACE_OS::atoi (optarg);
-        selector_specified = 1;
-        break;
-      case '?':
-      case 'h':
-        ACE_ERROR_RETURN ((LM_ERROR,
+      switch (opt)
+        {
+        case 's':
+          selector = ACE_OS::atoi (optarg);
+          selector_specified = 1;
+          break;
+        case '?':
+        case 'h':
+          ACE_ERROR_RETURN ((LM_ERROR,
                              "Usage: %s hostname [-s selector] [QoS in KB/s]\n",
                              argv[0]),
                             1);
-      } // switch
+        }
     } // while getopt
 
   char const *host = argv[optind];

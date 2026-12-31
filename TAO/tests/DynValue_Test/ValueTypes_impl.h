@@ -8,6 +8,9 @@
 class factory_id : public virtual CORBA::ValueFactoryBase
 {
 public:
+  factory_id () = default;
+  factory_id (factory_id const &) = delete;
+  factory_id (factory_id &&) = delete;
   factory_id &operator= (factory_id const &) = delete;
   factory_id &operator= (factory_id &&) = delete;
   virtual char const * id () const = 0;
@@ -21,7 +24,7 @@ class BaseValue_impl : public virtual OBV_DynValue_Test::BaseValue,
 public:
   BaseValue_impl () = default;
   BaseValue_impl (CORBA::UShort us1, CORBA::UShort us2)
-  : OBV_DynValue_Test::BaseValue (us1, us2) {}
+    : OBV_DynValue_Test::BaseValue (us1, us2) {}
   ~BaseValue_impl () override = default;
   BaseValue_impl (BaseValue_impl const &) = delete;
   BaseValue_impl (BaseValue_impl &&) = delete;
@@ -34,6 +37,9 @@ public:
 class BaseValue_Factory : public factory_id
 {
 public:
+  BaseValue_Factory () = default;
+  BaseValue_Factory (BaseValue_Factory const &) = delete;
+  BaseValue_Factory (BaseValue_Factory &&) = delete;
   BaseValue_Factory &operator= (BaseValue_Factory const &) = delete;
   BaseValue_Factory &operator= (BaseValue_Factory &&) = delete;
   char const * id () const override;
@@ -48,7 +54,7 @@ class NestedValue_impl : public virtual OBV_DynValue_Test::NestedValue,
 public:
   NestedValue_impl () = default;
   NestedValue_impl (CORBA::Short s1, CORBA::Short s2)
-  : OBV_DynValue_Test::NestedValue (s1, s2) {}
+    : OBV_DynValue_Test::NestedValue (s1, s2) {}
   ~NestedValue_impl () override = default;
   NestedValue_impl (NestedValue_impl const &) = delete;
   NestedValue_impl (NestedValue_impl &&) = delete;
@@ -60,6 +66,9 @@ public:
 class NestedValue_Factory : public factory_id
 {
 public:
+  NestedValue_Factory () = default;
+  NestedValue_Factory (NestedValue_Factory const &) = delete;
+  NestedValue_Factory (NestedValue_Factory &&) = delete;
   NestedValue_Factory &operator= (NestedValue_Factory const &) = delete;
   NestedValue_Factory &operator= (NestedValue_Factory &&) = delete;
   char const * id () const override;
@@ -84,6 +93,9 @@ public:
 class NullValue_Factory : public factory_id
 {
 public:
+  NullValue_Factory () = default;
+  NullValue_Factory (NullValue_Factory const &) = delete;
+  NullValue_Factory (NullValue_Factory &&) = delete;
   NullValue_Factory &operator= (NullValue_Factory const &) = delete;
   NullValue_Factory &operator= (NullValue_Factory &&) = delete;
   char const * id () const override;
@@ -126,6 +138,9 @@ public:
 class Trunc_Factory : public factory_id
 {
 public:
+  Trunc_Factory () = default;
+  Trunc_Factory (Trunc_Factory const &) = delete;
+  Trunc_Factory (Trunc_Factory &&) = delete;
   Trunc_Factory &operator= (Trunc_Factory const &) = delete;
   Trunc_Factory &operator= (Trunc_Factory &&) = delete;
   char const * id () const override;

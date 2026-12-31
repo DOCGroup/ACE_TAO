@@ -6,15 +6,15 @@
 
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
-#include <iostream>
+#include "ace/SString.h"
 
 struct Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior { ACE_TEXT ("file://test.ior") };
 };
 
 static int exit_status {};
-unsigned long const ITERATIONS = 100;
+constexpr unsigned long ITERATIONS { 100 };
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
@@ -52,7 +52,6 @@ static void test_ami (CORBA::ORB_ptr orb,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       {
@@ -63,6 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
@@ -84,8 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var tmp = orb->string_to_object (options.ior.c_str ());
 
       Test::Echo_var echo = Test::Echo::_narrow (tmp.in ());
 
@@ -95,7 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::Echo reference <%s>\n",
-                             options.ior),
+                             options.ior.c_str ()),
                             1);
         }
 
@@ -155,7 +154,7 @@ test_synchronous (Test::Echo_ptr echo)
     }
 
   unsigned long const total_request_count = Echo_Client_Request_Interceptor::request_count - initial_request_count;
-  unsigned long total_reply_count = Echo_Client_Request_Interceptor::reply_count - initial_reply_count;
+  unsigned long const total_reply_count = Echo_Client_Request_Interceptor::reply_count - initial_reply_count;
 
   if (total_request_count != ITERATIONS || total_reply_count != ITERATIONS)
     {
@@ -184,6 +183,7 @@ test_ami (CORBA::ORB_ptr orb,
           Test::Echo_ptr echo)
 {
   Test::AMI_EchoHandler_var echo_handler;
+  // Keep the servant pointer for _this and replies while the var owns it.
   Echo_Handler *const echo_handler_impl = new Echo_Handler;
 
   PortableServer::ServantBase_var safe_echo_handler = echo_handler_impl;

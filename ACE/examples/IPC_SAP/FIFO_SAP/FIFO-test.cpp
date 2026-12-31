@@ -28,9 +28,8 @@ do_child (ACE_FIFO_Recv &fifo_reader)
     return -1;
   }
 
-  char *argv[2];
-  argv[0] = const_cast<char *> (EXEC_COMMAND_ARG);
-  argv[1] = nullptr;
+  char command[] = EXEC_COMMAND_ARG;
+  char *argv[] {command, nullptr};
 
   if (ACE_OS::execvp (EXEC_NAME, argv) == -1)
   {
@@ -61,13 +60,27 @@ do_parent (ACE_TCHAR const fifo_name[], ACE_TCHAR const input_filename[])
   // Read from input file and write into input end of the fifo.
 
   while ((len = ACE_OS::read (inputfd, buf, sizeof buf)) > 0)
+  {
     if (fifo_sender.send (buf, len) != len)
+    {
+      ACE_OS::close (inputfd);
       return -1;
+    }
+  }
 
   if (len == -1)
+  {
+    ACE_OS::close (inputfd);
     return -1;
+  }
 
   if (fifo_sender.remove () == -1)
+  {
+    ACE_OS::close (inputfd);
+    return -1;
+  }
+
+  if (ACE_OS::close (inputfd) == -1)
   {
     return -1;
   }

@@ -14,9 +14,7 @@
 // function needs to be changed if this assumption does not hold!)
 
 RWho_DB_Manager::RWho_DB_Manager ()
-  : number_of_users (0),
-    current_user (0),
-    WHOD_HEADER_SIZE (sizeof host_data - sizeof host_data.wd_we),
+  : WHOD_HEADER_SIZE (sizeof host_data - sizeof host_data.wd_we),
     rwho_dir_name (RWHODIR)
 {
   if (ACE_OS::getcwd (this->original_pathname, MAXPATHLEN + 1) == nullptr)
@@ -72,9 +70,11 @@ RWho_DB_Manager::~RWho_DB_Manager ()
 int
 RWho_DB_Manager::get_next_host ()
 {
-  time_t current_time;
-
-  ACE_OS::time (&current_time);
+  time_t const current_time = ACE_OS::time ();
+  if (current_time == static_cast<time_t> (-1))
+    {
+      return -1;
+    }
 
   // Go through each file in the directory looking for valid entries.
 

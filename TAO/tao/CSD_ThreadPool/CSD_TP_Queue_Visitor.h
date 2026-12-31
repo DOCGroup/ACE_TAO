@@ -38,7 +38,11 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Queue_Visitor
     {
     public:
-      virtual ~TP_Queue_Visitor();
+      virtual ~TP_Queue_Visitor() = default;
+      TP_Queue_Visitor (TP_Queue_Visitor const &) = default;
+      TP_Queue_Visitor (TP_Queue_Visitor &&) = default;
+      TP_Queue_Visitor &operator= (TP_Queue_Visitor const &) = default;
+      TP_Queue_Visitor &operator= (TP_Queue_Visitor &&) = default;
 
       /// Returns true to continue visitation.  Return false to stop
       /// visitation.  Sets the remove_flag to true if the request should

@@ -1,6 +1,5 @@
 #include "ace/OS_NS_fcntl.h"
 #include <cstring>
-#include "ace/OS_NS_string.h"
 #include "ace/Mem_Map.h"
 #include "ace/Log_Msg.h"
 

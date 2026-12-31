@@ -4,8 +4,8 @@
 /// @author Steve Huston  <shuston@riverace.com>
 
 #include "ace/Arg_Shifter.h"
-#include <iterator>
 #include "test_config.h"
+#include <iterator>
 
 int
 run_main (int, ACE_TCHAR *[])
@@ -28,7 +28,19 @@ run_main (int, ACE_TCHAR *[])
     ACE_ERROR ((LM_ERROR, "is_anything_left() returned 0 at start.\n"));
   }
 
-  int const test_argc_size2 = 4;
+  int supplied_argc = 1;
+  ACE_TCHAR const * const supplied_arg = ACE_TEXT ("-supplied");
+  ACE_TCHAR const *supplied_args[] = {supplied_arg};
+  ACE_TCHAR const *supplied_temp[1] {};
+  {
+    ACE_Arg_Shifter supplied_shifter (supplied_argc, supplied_args, supplied_temp);
+    if (supplied_temp[0] != supplied_arg)
+    {
+      ACE_ERROR ((LM_ERROR, "caller-provided temporary array was not populated\n"));
+    }
+  }
+
+  const int test_argc_size2 = 4;
   int arg2 = test_argc_size2;
   ACE_TCHAR const *args2[test_argc_size2] = {
     ACE_TEXT ("-ORBDebugLevel"),

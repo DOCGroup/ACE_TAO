@@ -7,9 +7,12 @@
 
 #include "ace/Handle_Set.h"
 #include "ace/Log_Record.h"
+#include "ace/Message_Block.h"
 #include "ace/SOCK_Stream.h"
 #include "ace/Svc_Handler.h"
 #include "ace/Synch_Traits.h"
+
+#include <array>
 
 class AC_CLD_Connector;
 
@@ -18,7 +21,8 @@ class AC_Output_Handler
 public:
   enum { QUEUE_MAX = sizeof (ACE_Log_Record) * ACE_IOV_MAX };
 
-  int open (void *) override; // Initialization hook method.
+  /// Initialization hook method.
+  int open (void *) override;
 
   /// Entry point into the @c AC_Output_Handler.
   int put (ACE_Message_Block *, ACE_Time_Value * = nullptr) override;
@@ -32,17 +36,19 @@ protected:
   /// Hook method forwards log records to server logging daemon.
   int svc () override;
 
-  // Send the buffered log records using a gather-write operation.
-  virtual int send (ACE_Message_Block *chunk[], size_t &count);
+  /// Send the buffered log records using a gather-write operation.
+  virtual int send (std::array<ACE_Message_Block_Unique_Ptr, ACE_IOV_MAX> &chunk, size_t &count);
 };
 
 class AC_Input_Handler
   : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH> {
 public:
-  AC_Input_Handler (AC_Output_Handler *handler = nullptr)
+  explicit AC_Input_Handler (AC_Output_Handler *handler = nullptr)
     : output_handler_ (handler) {}
-  int open (void *) override; // Initialization hook method.
-  int close (u_long = 0) override; // Shutdown hook method.
+  /// Initialization hook method.
+  int open (void *) override;
+  /// Shutdown hook method.
+  int close (u_long = 0) override;
 
 protected:
   /// Reactor hook methods.

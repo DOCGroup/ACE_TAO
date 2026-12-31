@@ -84,7 +84,7 @@ ACE_Singleton<TYPE, ACE_LOCK>::instance ()
               return nullptr;
             }
 
-          ACE_GUARD_RETURN (ACE_LOCK, ace_mon, *lock, nullptr);
+          ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, *lock, nullptr);
 
           if (singleton == nullptr)
             {
@@ -115,7 +115,7 @@ ACE_Singleton<TYPE, ACE_LOCK>::cleanup (void *param)
 #if !defined ACE_MT_SAFE || ACE_MT_SAFE == 0 || defined ACE_FACE_SAFETY_BASE
   ACE_UNUSED_ARG (param);
 #else
-  if (param)
+  if (param != nullptr)
     {
       ACE_LOCK **lock = static_cast<ACE_LOCK **> (param);
       *lock = nullptr;
@@ -129,7 +129,7 @@ ACE_Singleton<TYPE, ACE_LOCK>::close ()
   ACE_Singleton<TYPE, ACE_LOCK> *&singleton =
     ACE_Singleton<TYPE, ACE_LOCK>::instance_i ();
 
-  if (singleton)
+  if (singleton != nullptr)
     {
       singleton->cleanup ();
       ACE_Singleton<TYPE, ACE_LOCK>::instance_i () = nullptr;
@@ -202,7 +202,7 @@ ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>::instance ()
               return nullptr;
             }
 
-          ACE_GUARD_RETURN (ACE_LOCK, ace_mon, *lock, nullptr);
+          ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, *lock, nullptr);
 #endif /* ACE_MT_SAFE */
 
           if (singleton == nullptr)
@@ -223,7 +223,7 @@ ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>::close ()
   ACE_Unmanaged_Singleton<TYPE, ACE_LOCK> *&singleton =
     ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>::instance_i ();
 
-  if (singleton)
+  if (singleton != nullptr)
     {
       singleton->cleanup ();
       ACE_Unmanaged_Singleton<TYPE, ACE_LOCK>::instance_i () = nullptr;
@@ -287,7 +287,7 @@ ACE_TSS_Singleton<TYPE, ACE_LOCK>::instance ()
               return nullptr;
             }
 
-          ACE_GUARD_RETURN (ACE_LOCK, ace_mon, *lock, nullptr);
+          ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, *lock, nullptr);
 
           if (singleton == nullptr)
             {
@@ -373,7 +373,7 @@ ACE_Unmanaged_TSS_Singleton<TYPE, ACE_LOCK>::instance ()
               return nullptr;
             }
 
-          ACE_GUARD_RETURN (ACE_LOCK, ace_mon, *lock, nullptr);
+          ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, *lock, nullptr);
 #endif /* ACE_MT_SAFE */
 
           if (singleton == nullptr)
@@ -473,7 +473,7 @@ ACE_DLL_Singleton_T<TYPE, ACE_LOCK>::instance ()
               return nullptr;
             }
 
-          ACE_GUARD_RETURN (ACE_LOCK, ace_mon, *lock, nullptr);
+          ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, *lock, nullptr);
 #endif /* ACE_MT_SAFE */
 
           if (singleton == nullptr)

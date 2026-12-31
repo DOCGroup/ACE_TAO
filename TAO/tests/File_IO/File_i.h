@@ -27,7 +27,7 @@ public:
   class Descriptor : public POA_File::Descriptor
   {
   public:
-    Descriptor (PortableServer::POA_ptr poa);
+    explicit Descriptor (PortableServer::POA_ptr poa);
     ~Descriptor () override = default;
     Descriptor (Descriptor const &) = delete;
     Descriptor (Descriptor &&) = delete;
@@ -66,7 +66,7 @@ public:
   public:
     /// Constructor, Creates a single File Descriptor Servant and
     /// registers it with the POA as the Default Servant
-    System (PortableServer::POA_ptr poa);
+    explicit System (PortableServer::POA_ptr poa);
     ~System () override = default;
     System (System const &) = delete;
     System (System &&) = delete;

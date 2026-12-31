@@ -5,21 +5,18 @@
 struct Client_Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
-  bool server_shutdown {true};
   int task_count {45};
+  bool server_shutdown {true};
 };
-
-test_var global_client;
-int iterations = 100;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:c:x"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
         options.ior = get_opts.opt_arg ();
@@ -55,7 +52,7 @@ public:
   int svc () override;
 
   /// The server.
-  test_var server_ {};
+  test_var const server_;
 };
 
 Client::Client (test_ptr server)
@@ -80,7 +77,7 @@ Client::svc ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
+  Client_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);

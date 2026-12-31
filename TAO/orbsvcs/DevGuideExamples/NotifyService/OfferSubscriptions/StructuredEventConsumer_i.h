@@ -6,7 +6,7 @@
 class StructuredEventConsumer_i : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-    StructuredEventConsumer_i(CORBA::ORB_ptr orb);
+    explicit StructuredEventConsumer_i (CORBA::ORB_ptr orb);
 
     StructuredEventConsumer_i (StructuredEventConsumer_i const &) = delete;
     StructuredEventConsumer_i (StructuredEventConsumer_i &&) = delete;

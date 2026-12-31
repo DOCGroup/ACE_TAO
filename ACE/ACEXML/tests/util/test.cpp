@@ -6,12 +6,18 @@
 #include "ace/Time_Value.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Log_Msg.h"
+#include <array>
+#include <cstddef>
 
-int const MAX_ITERATIONS = 100 * 1000;
-int const NUM_TEST_STRS = 6;
+constexpr size_t MAX_ITERATIONS = 100 * 1000;
+constexpr size_t NUM_TEST_STRS = 6;
 
 static bool is_escaped (ACEXML_String const &s)
 {
+  if (s.length () == 0)
+  {
+    return false;
+  }
   if (s[0] != ACE_TEXT('&'))
   {
     return false;
@@ -23,12 +29,11 @@ static bool is_escaped (ACEXML_String const &s)
   return true;
 }
 
-static int run_tests(ACEXML_String test_strings[NUM_TEST_STRS], int iterations)
+static int run_tests (std::array<ACEXML_String, NUM_TEST_STRS> const& test_strings, size_t const iterations)
 {
   // Test 1 - Escape the strings using a new temporary string each iteration.
-  ACE_Time_Value start = ACE_OS::gettimeofday();
-  int i {};
-  for (i = 0; i < iterations; ++i)
+  ACE_Time_Value start (ACE_OS::gettimeofday ());
+  for (size_t i {}; i < iterations; ++i)
   {
     ACEXML_String const tmp = ACEXML_escape_string (test_strings[i % NUM_TEST_STRS]);
     if (! is_escaped(tmp))
@@ -43,7 +48,7 @@ static int run_tests(ACEXML_String test_strings[NUM_TEST_STRS], int iterations)
   // be any faster than Test 1 as long as the compiler has return value optimization.
   ACEXML_String tmp;
   start = ACE_OS::gettimeofday ();
-  for (i = 0; i < iterations; ++i)
+  for (size_t i {}; i < iterations; ++i)
   {
     tmp = ACEXML_escape_string (test_strings[i % NUM_TEST_STRS]);
     if (! is_escaped(tmp))
@@ -58,7 +63,7 @@ static int run_tests(ACEXML_String test_strings[NUM_TEST_STRS], int iterations)
   // the alternate form of ACEXML_escape_string() so that our temporary buffer is reused.
   tmp.clear (true);
   start = ACE_OS::gettimeofday ();
-  for (i = 0; i < iterations; ++i)
+  for (size_t i {}; i < iterations; ++i)
   {
     ACEXML_escape_string (test_strings[i % NUM_TEST_STRS], tmp);
     if (! is_escaped(tmp))
@@ -71,7 +76,7 @@ static int run_tests(ACEXML_String test_strings[NUM_TEST_STRS], int iterations)
 
   // Test 4 - Same as Test 3, except that the tmp buffer shouldn't have to resize.
   start = ACE_OS::gettimeofday ();
-  for (i = 0; i < iterations; ++i)
+  for (size_t i {}; i < iterations; ++i)
   {
     ACEXML_escape_string (test_strings[i % NUM_TEST_STRS], tmp);
     if (! is_escaped(tmp))
@@ -86,7 +91,21 @@ static int run_tests(ACEXML_String test_strings[NUM_TEST_STRS], int iterations)
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACEXML_String test_strings[NUM_TEST_STRS] = {
+  ACEXML_String const input (ACE_TEXT ("begin<&>middle'\"end"));
+  ACEXML_String const expected (ACE_TEXT ("begin&lt;&amp;&gt;middle&apos;&quot;end"));
+  ACEXML_String in_place (input);
+  ACEXML_escape_string (in_place, in_place);
+  if (in_place != expected || ACEXML_escape_string (input) != expected)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incorrect XML escape sequence\n")), 1);
+    }
+  ACEXML_escape_string (ACEXML_String (), in_place);
+  if (in_place.length () != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Empty input should clear the output\n")), 1);
+    }
+
+  std::array<ACEXML_String, NUM_TEST_STRS> test_strings {
     ACE_TEXT("\"xxxxx\"xxxxxxxx xx\"xxxxxx xxxxxx\"xxxxxxxxxx xxxxxxxx\"xxxxxx\""),
     ACE_TEXT("'xxxxx\'xxxxxxxx' xxxxxxxx xx'xxxxxxxx'xxxxxx xxxxxxx'xxxxxxx'"),
     ACE_TEXT("&xxxx&xxxxxxxxx &xxxxxxxx xxxxx&xxxxxxxxxxx xxxx&xxxxxxxxxx&"),
@@ -101,9 +120,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   }
 
   ACE_DEBUG ((LM_DEBUG, "Rerun tests with larger strings\n"));
-  for (int i {}; i < NUM_TEST_STRS; ++i)
+  for (size_t i {}; i < NUM_TEST_STRS; ++i)
   {
-    for (int j {}; j < 5; ++j)
+    for (size_t j {}; j < 5; ++j)
     {
       test_strings[i] += test_strings[i];
     }

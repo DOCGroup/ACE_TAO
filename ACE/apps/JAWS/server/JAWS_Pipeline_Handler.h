@@ -10,12 +10,10 @@ class JAWS_Pipeline_Handler : public JAWS_Pipeline_Task
 public:
   JAWS_Pipeline_Handler ();
 
-  virtual int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr);
-  // inherited from ACE_Task
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
 
   /// Callback hook for specialized data processing.
   virtual int handle_put (TYPE *data, ACE_Time_Value *tv) = 0;
-  // Callback hook for specialized data processing
 };
 
 #include "JAWS_Pipeline_Handler.cpp"

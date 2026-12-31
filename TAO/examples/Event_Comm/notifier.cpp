@@ -42,7 +42,7 @@ Notifier::Notifier (int argc, ACE_TCHAR *argv[])
   if (ns_.reactor ()->register_handler (SIGINT, this) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
+                  "%p\n",
                   ACE_TEXT ("register_handler")));
     }
 }

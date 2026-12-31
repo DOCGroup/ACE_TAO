@@ -9,6 +9,7 @@
 #include "ace/Configuration_Import_Export.h"
 #include "ace/Get_Opt.h"
 #include "HA_Status_Dynamic.h"
+#include <iterator>
 
 // Listing 1 code/ch19
 int
@@ -22,30 +23,30 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
     return -1;
   }
   int option {};
-  ACE_TCHAR config_file[MAXPATHLEN];
+  ACE_TCHAR config_file[MAXPATHLEN] {};
   ACE_OS::strcpy (config_file, ACE_TEXT ("HAStatus.conf"));
   while ((option = cmd_opts ()) != EOF)
-    switch (option)
-      {
-      case 'f':
-        ACE_OS::strncpy (config_file,
-                         cmd_opts.opt_arg (),
-                         MAXPATHLEN);
-        break;
-      case ':':
-        ACE_ERROR_RETURN ((LM_ERROR,
+    {
+      switch (option)
+        {
+        case 'f':
+          ACE_OS::strsncpy (config_file, cmd_opts.opt_arg (), std::size (config_file));
+          break;
+        case ':':
+          ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("-%c requires an argument\n"),
                              cmd_opts.opt_opt ()),
                             -1);
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("Parse error.\n")),
                             -1);
-      }
+        }
+    }
 
   ACE_Configuration_Heap config {};
   config.open ();
-  ACE_Registry_ImpExp config_importer (config);
+  ACE_Registry_ImpExp config_importer {config};
   if (config_importer.import_config (config_file) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -102,17 +103,21 @@ HA_Status::fini ()
 // Listing 3 code/ch19
 int
 HA_Status::info (ACE_TCHAR **str, size_t len) const
+{
+  ACE_TCHAR buffer[BUFSIZ] {};
+  ACE_OS::sprintf (buffer,
+                   ACE_TEXT ("HAStatus listening on port %hu\n"),
+                   this->listen_addr_.get_port_number ());
+  if (*str == nullptr)
+    {
+      *str = ACE::strnew (buffer);
+    }
+  else
   {
-    ACE_TCHAR buf[BUFSIZ];
-    ACE_OS::sprintf (buf,
-                     ACE_TEXT ("HAStatus listening on port %hu\n"),
-                     this->listen_addr_.get_port_number ());
-    if (*str == nullptr)
-      *str = ACE::strnew (buf);
-    else
-      ACE_OS::strncpy (*str, buf, len);
-    return static_cast<int> (ACE_OS::strlen (*str));
+    ACE_OS::strsncpy (*str, buffer, len);
   }
+  return static_cast<int> (ACE_OS::strlen (*str));
+}
 // Listing 3
 
 // Listing 4 code/ch19

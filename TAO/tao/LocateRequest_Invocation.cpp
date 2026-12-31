@@ -36,7 +36,7 @@ namespace TAO
     First_Request_Guard &operator= (First_Request_Guard const &) = delete;
     First_Request_Guard (First_Request_Guard &&) = delete;
     First_Request_Guard &operator= (First_Request_Guard &&) = delete;
-    First_Request_Guard (TAO_Transport &transport);
+    explicit First_Request_Guard (TAO_Transport &transport);
     ~First_Request_Guard ();
 
   private:
@@ -74,15 +74,14 @@ namespace TAO
   {
     TAO::ORB_Countdown_Time countdown (max_wait_time);
 
-    TAO_Synch_Reply_Dispatcher *rd_p =
+    ACE_Intrusive_Auto_Ptr<TAO_Synch_Reply_Dispatcher> rd (
       new (std::nothrow) TAO_Synch_Reply_Dispatcher (this->resolver_.stub ()->orb_core (),
-                                                     this->details_.reply_service_info ());
-    if (!rd_p)
+                                                     this->details_.reply_service_info ()),
+      false);
+    if (!rd)
       {
         throw ::CORBA::NO_MEMORY ();
       }
-
-    ACE_Intrusive_Auto_Ptr<TAO_Synch_Reply_Dispatcher> rd(rd_p, false);
 
     // Register a reply dispatcher for this invocation. Use the
     // preallocated reply dispatcher.
@@ -103,8 +102,7 @@ namespace TAO
 
     Invocation_Status s = TAO_INVOKE_FAILURE;
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon,
-                        transport->output_cdr_lock (), TAO_INVOKE_FAILURE);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, transport->output_cdr_lock (), TAO_INVOKE_FAILURE);
       TAO_OutputCDR &cdr = transport->out_stream ();
 
       // This must restore first_request flag after message is sent.
@@ -139,6 +137,11 @@ namespace TAO
     }
 
     s = this->wait_for_reply (max_wait_time, *rd.get (), dispatch_guard);
+
+    if (s != TAO_INVOKE_SUCCESS)
+      {
+        return s;
+      }
 
     s = this->check_reply (*rd.get ());
 

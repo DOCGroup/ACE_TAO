@@ -14,8 +14,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 int
 TAO_CSD_ThreadPool::init ()
 {
-  static int initialized {};
-  if (initialized == 1)
+  static bool initialized {};
+  if (initialized)
   {
     return 0;
   }

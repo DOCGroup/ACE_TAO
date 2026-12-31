@@ -125,7 +125,7 @@ get_if_index (char const *const interface, int &if_index)
   struct ifreq if_req;
   ACE_OS::memset (std::addressof (if_req), 0, sizeof (struct ifreq));
 
-  ACE_OS::strncpy (if_req.ifr_name, static_cast<char const *> (interface), std::size (if_req.ifr_name));
+  ACE_OS::strsncpy (if_req.ifr_name, static_cast<char const *> (interface), std::size (if_req.ifr_name));
 
   ACE_HANDLE const s = ACE_OS::socket (AF_INET,SOCK_DGRAM,0);
 
@@ -398,9 +398,9 @@ Secondary_Ipaddr_Handler::open (ACE_Reactor *const reactor,
 
   this->seq_ = ACE_OS::time (nullptr);
 
-  ACE_OS::strncpy (this->ip_buff_, ip_slash_mask, std::size (this->ip_buff_));
+  ACE_OS::strsncpy (this->ip_buff_, ip_slash_mask, std::size (this->ip_buff_));
 
-  ACE_OS::strncpy (this->if_buff_, if_name, std::size (this->if_buff_));
+  ACE_OS::strsncpy (this->if_buff_, if_name, std::size (this->if_buff_));
 
   return 0;
 }
@@ -642,7 +642,7 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
   inet_prefix.bitlen = -1;
 
   char ip_buff[32];
-  ACE_OS::strncpy (ip_buff, ip_slash_netmask, std::size (ip_buff));
+  ACE_OS::strsncpy (ip_buff, ip_slash_netmask, std::size (ip_buff));
 
   char* to_search = ip_buff, *dot {};
 
@@ -667,7 +667,7 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
         }
       else
       {
-        (reinterpret_cast<u_char *> (&inet_prefix.data))[i] = static_cast<u_char> (num);
+        reinterpret_cast<u_char *> (std::addressof (inet_prefix.data[0]))[i] = static_cast<u_char> (num);
       }
 
       if (i < 3)
@@ -699,7 +699,8 @@ Secondary_Ipaddr_Handler::fill_rtnetlink_request (
                                                   int data_length)
 {
   // points to the end of the aligned header
-  struct rtattr *rta = reinterpret_cast <struct rtattr*> (((reinterpret_cast <char*>(std::addressof (hdr))) + NLMSG_ALIGN (hdr.nlmsg_len)));
+  struct rtattr *rta = reinterpret_cast<struct rtattr *> (
+    reinterpret_cast<char *> (std::addressof (hdr)) + NLMSG_ALIGN (hdr.nlmsg_len));
 
   rta->rta_type = type;
   rta->rta_len = RTA_LENGTH (data_length);
@@ -729,7 +730,7 @@ Secondary_Ipaddr_Handler::dispatch_ip_operation (
 
   iovec iov_send =
     {
-      static_cast <void*> (std::addressof (this->netlink_request_.nhdr_)),
+      std::addressof (this->netlink_request_.nhdr_),
       this->netlink_request_.nhdr_.nlmsg_len
     };
 

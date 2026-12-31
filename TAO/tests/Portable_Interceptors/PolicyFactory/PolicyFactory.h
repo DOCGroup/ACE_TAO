@@ -34,6 +34,9 @@ class PolicyFactory
     public virtual ::CORBA::LocalObject
 {
 public:
+  PolicyFactory () = default;
+  PolicyFactory (PolicyFactory const &) = delete;
+  PolicyFactory (PolicyFactory &&) = delete;
   PolicyFactory &operator= (PolicyFactory const &) = delete;
   PolicyFactory &operator= (PolicyFactory &&) = delete;
   /**

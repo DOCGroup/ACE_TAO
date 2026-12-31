@@ -15,6 +15,30 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
+namespace
+{
+  struct Result_Deleter
+  {
+    void operator() (ACE_POSIX_Asynch_Result *result) const
+    {
+      delete result;
+    }
+  };
+
+  struct Connect_Result_Deleter
+  {
+    void operator() (ACE_POSIX_Asynch_Connect_Result *result) const
+    {
+      ACE_HANDLE const handle = result->connect_handle ();
+      if (handle != ACE_INVALID_HANDLE)
+        {
+          ACE_OS::closesocket (handle);
+        }
+      Result_Deleter {} (result);
+    }
+  };
+}
+
 size_t
 ACE_POSIX_Asynch_Result::bytes_transferred () const
 {
@@ -110,16 +134,7 @@ ACE_POSIX_Asynch_Result::ACE_POSIX_Asynch_Result
   (ACE_Handler::Proxy_Ptr const &handler_proxy,
    void const * act,
    ACE_HANDLE /* event */,      // Event is not used on POSIX.
-   u_long offset,
-   u_long offset_high,
-   int priority,
-   int signal_number)
-  : handler_proxy_ (handler_proxy),
-    act_ (act),
-    bytes_transferred_ (0),
-    success_ (0),
-    completion_key_ (nullptr),
-    error_ (0)
+   u_long offset, u_long offset_high, int priority, int signal_number) : handler_proxy_ (handler_proxy), act_ (act)
 {
   aio_offset = offset;
   aio_reqprio = priority;
@@ -311,9 +326,12 @@ ACE_POSIX_Asynch_Read_Stream::read (ACE_Message_Block &message_block,
                                                        signal_number),
                   -1);
 
-  int const return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_READ);
-  if (return_val == -1)
-    delete result;
+  std::unique_ptr<ACE_POSIX_Asynch_Result> result_owner (result);
+  int const return_val = proactor->start_aio (result_owner.get (), ACE_POSIX_Proactor::ACE_OPCODE_READ);
+  if (return_val != -1)
+    {
+      result_owner.release ();
+    }
 
   return return_val;
 }
@@ -427,9 +445,12 @@ ACE_POSIX_Asynch_Write_Stream::write (ACE_Message_Block &message_block,
                                                         signal_number),
                   -1);
 
-  int const return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_WRITE);
-  if (return_val == -1)
-    delete result;
+  std::unique_ptr<ACE_POSIX_Asynch_Result> result_owner (result);
+  int const return_val = proactor->start_aio (result_owner.get (), ACE_POSIX_Proactor::ACE_OPCODE_WRITE);
+  if (return_val != -1)
+    {
+      result_owner.release ();
+    }
 
   return return_val;
 }
@@ -538,9 +559,12 @@ ACE_POSIX_Asynch_Read_File::read (ACE_Message_Block &message_block,
                                                      signal_number),
                   -1);
 
-  int const return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_READ);
-  if (return_val == -1)
-    delete result;
+  std::unique_ptr<ACE_POSIX_Asynch_Result> result_owner (result);
+  int const return_val = proactor->start_aio (result_owner.get (), ACE_POSIX_Proactor::ACE_OPCODE_READ);
+  if (return_val != -1)
+    {
+      result_owner.release ();
+    }
 
   return return_val;
 }
@@ -663,9 +687,12 @@ ACE_POSIX_Asynch_Write_File::write (ACE_Message_Block &message_block,
                                                       signal_number),
                   -1);
 
-  int const return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_WRITE);
-  if (return_val == -1)
-    delete result;
+  std::unique_ptr<ACE_POSIX_Asynch_Result> result_owner (result);
+  int const return_val = proactor->start_aio (result_owner.get (), ACE_POSIX_Proactor::ACE_OPCODE_WRITE);
+  if (return_val != -1)
+    {
+      result_owner.release ();
+    }
 
   return return_val;
 }
@@ -759,8 +786,7 @@ ACE_POSIX_Asynch_Accept_Result::complete (size_t bytes_transferred,
 ACE_POSIX_Asynch_Accept_Result::~ACE_POSIX_Asynch_Accept_Result () = default;
 
 ACE_POSIX_Asynch_Accept::ACE_POSIX_Asynch_Accept (ACE_POSIX_Proactor * posix_proactor)
-  : ACE_POSIX_Asynch_Operation (posix_proactor),
-    flg_open_ (false)
+  : ACE_POSIX_Asynch_Operation (posix_proactor)
 {
 }
 
@@ -879,18 +905,19 @@ ACE_POSIX_Asynch_Accept::accept (ACE_Message_Block &message_block,
                                                   priority,
                                                   signal_number),
                   -1);
+  std::unique_ptr<ACE_POSIX_Asynch_Result> result_owner (result);
 
   // Enqueue result
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
     if (this->result_queue_.enqueue_tail (result) == -1)
       {
         ACELIB_ERROR ((LM_ERROR,
                     ACE_TEXT ("ACE_POSIX_Asynch_Accept::accept: %p\n")
                     ACE_TEXT ("enqueue_tail")));
-        delete result;  // to avoid memory  leak
         return -1;
       }
+    result_owner.release ();
 
     if (this->result_queue_.size () > 1)
       {
@@ -937,22 +964,28 @@ ACE_POSIX_Asynch_Accept::cancel_uncompleted (int flg_notify)
           break;
         }
 
-      if (this->flg_open_ == 0 || flg_notify == 0) //if we should not notify
-        delete result ;                            // we have to delete result
-      else                                 //else notify as any cancelled AIO
-        {
-          // Store the new handle.
-          result->aio_fildes = ACE_INVALID_HANDLE;
-          result->set_bytes_transferred (0);
-          result->set_error (ECANCELED);
+      std::unique_ptr<ACE_POSIX_Asynch_Accept_Result, Result_Deleter> result_owner (result);
 
-          if (this->posix_proactor ()->post_completion (result) == -1)
-            {
-              ACELIB_ERROR ((LM_ERROR,
+      if (this->flg_open_ == 0 || flg_notify == 0)
+        {
+          continue;
+        }
+
+      // Store the new handle.
+      result->aio_fildes = ACE_INVALID_HANDLE;
+      result->set_bytes_transferred (0);
+      result->set_error (ECANCELED);
+
+      if (this->posix_proactor ()->post_completion (result_owner.get ()) == -1)
+        {
+          ACELIB_ERROR ((LM_ERROR,
                          ACE_TEXT("(%P | %t):%p\n"),
                          ACE_TEXT("ACE_POSIX_Asynch_Accept::")
                          ACE_TEXT("cancel_uncompleted")));
-            }
+        }
+      else
+        {
+          result_owner.release ();
         }
     }
   return retval;
@@ -970,7 +1003,7 @@ ACE_POSIX_Asynch_Accept::cancel ()
   int rc = -1 ;  // ERRORS
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
     int const num_cancelled = cancel_uncompleted (flg_open_);
 
@@ -1015,7 +1048,7 @@ ACE_POSIX_Asynch_Accept::close ()
   //                -1 - Errors
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
     this->cancel_uncompleted (flg_open_);
   }
 
@@ -1054,7 +1087,7 @@ ACE_POSIX_Asynch_Accept::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
   ACE_TRACE ("ACE_POSIX_Asynch_Accept::handle_close");
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
 
   // handle_close is called in two cases:
   //  1. Pseudo task is closing (i.e. proactor destructor)
@@ -1079,7 +1112,7 @@ ACE_POSIX_Asynch_Accept::handle_input (ACE_HANDLE /* fd */)
   ACE_POSIX_Asynch_Accept_Result* result {};
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
 
     // Deregister this info pertaining to this accept call.
     if (this->result_queue_.dequeue_head (result) != 0)
@@ -1099,6 +1132,8 @@ ACE_POSIX_Asynch_Accept::handle_input (ACE_HANDLE /* fd */)
         task.suspend_io_handler (this->get_handle());
       }
   }
+
+  std::unique_ptr<ACE_POSIX_Asynch_Accept_Result, Result_Deleter> result_owner (result);
 
   // Issue <accept> now.
   // @@ We shouldnt block here since we have already done poll/select
@@ -1128,11 +1163,21 @@ ACE_POSIX_Asynch_Accept::handle_input (ACE_HANDLE /* fd */)
 
   // Notify the main process about this completion
   // Send the Result through the notification pipe.
-  if (this->posix_proactor ()->post_completion (result) == -1)
-    ACELIB_ERROR ((LM_ERROR,
+  if (this->posix_proactor ()->post_completion (result_owner.get ()) == -1)
+    {
+      if (new_handle != ACE_INVALID_HANDLE)
+        {
+          ACE_OS::closesocket (new_handle);
+        }
+      ACELIB_ERROR ((LM_ERROR,
                   ACE_TEXT("Error:(%P | %t):%p\n"),
                   ACE_TEXT("ACE_POSIX_Asynch_Accept::handle_input: ")
                   ACE_TEXT(" <post_completion> failed")));
+    }
+  else
+    {
+      result_owner.release ();
+    }
 
   return 0;
 }
@@ -1188,8 +1233,7 @@ ACE_POSIX_Asynch_Connect_Result::complete (size_t bytes_transferred,
 ACE_POSIX_Asynch_Connect_Result::~ACE_POSIX_Asynch_Connect_Result () = default;
 
 ACE_POSIX_Asynch_Connect::ACE_POSIX_Asynch_Connect (ACE_POSIX_Proactor * posix_proactor)
-  : ACE_POSIX_Asynch_Operation (posix_proactor),
-    flg_open_ (false)
+  : ACE_POSIX_Asynch_Operation (posix_proactor)
 {
 }
 
@@ -1270,6 +1314,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
                                                    priority,
                                                    signal_number),
                   -1);
+  std::unique_ptr<ACE_POSIX_Asynch_Connect_Result, Connect_Result_Deleter> result_owner (result);
 
   int rc = connect_i (result, remote_sap, local_sap, reuse_addr);
 
@@ -1278,12 +1323,12 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
 
   if (rc != 0)
     {
-      return post_result (result, true);
+      return post_result (result_owner.release (), true);
     }
 
   //  Enqueue result we will wait for completion
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
     if (this->result_map_.bind (connect_handle, result) == -1)
       {
@@ -1293,9 +1338,10 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
                      ACE_TEXT ("bind")));
 
         result->set_error (EFAULT);
-        return post_result (result, true);
+        return post_result (result_owner.release (), true);
       }
   }
+  result_owner.release ();
 
   ACE_Asynch_Pseudo_Task & task = this->posix_proactor ()->get_asynch_pseudo_task ();
 
@@ -1306,7 +1352,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
   if (rc < 0)
     {
       {
-        ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+        ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
         this->result_map_.unbind (connect_handle, result);
       }
@@ -1328,10 +1374,14 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
 int ACE_POSIX_Asynch_Connect::post_result (ACE_POSIX_Asynch_Connect_Result * result,
                                            bool post_enable)
 {
-  if (this->flg_open_ && post_enable != 0)
+  std::unique_ptr<ACE_POSIX_Asynch_Connect_Result, Result_Deleter> result_owner (result);
+  if (this->flg_open_ && post_enable)
     {
-      if (this->posix_proactor ()->post_completion (result) == 0)
-        return 0;
+      if (this->posix_proactor ()->post_completion (result_owner.get ()) == 0)
+        {
+          result_owner.release ();
+          return 0;
+        }
 
       ACELIB_ERROR ((LM_ERROR,
                   ACE_TEXT("Error:(%P | %t):%p\n"),
@@ -1339,14 +1389,12 @@ int ACE_POSIX_Asynch_Connect::post_result (ACE_POSIX_Asynch_Connect_Result * res
                   ACE_TEXT(" <post_completion> failed")));
     }
 
-  ACE_HANDLE handle = result->connect_handle ();
+  ACE_HANDLE const handle = result->connect_handle ();
 
   if (handle != ACE_INVALID_HANDLE)
     {
       ACE_OS::closesocket (handle);
     }
-
-   delete result;
 
   return -1;
 }
@@ -1484,12 +1532,19 @@ ACE_POSIX_Asynch_Connect::cancel_uncompleted (bool flg_notify,
 
   set.reset ();
 
-  for (; iter.next (me) != 0;  retval++ , iter.advance ())
+  int const saved_error = ACE_OS::last_error ();
+  MAP_MANAGER::ITERATOR handle_iter (result_map_);
+  for (; handle_iter.next (me) != 0; handle_iter.advance ())
     {
-       ACE_HANDLE handle = me->ext_id_;
-       ACE_POSIX_Asynch_Connect_Result* result = me->int_id_ ;
+      // An unrepresentable handle must not prevent the remaining
+      // results from being cancelled and posted.
+      (void) set.set_bit_checked (me->ext_id_);
+    }
+  ACE_OS::last_error (saved_error);
 
-       set.set_bit (handle);
+  for (; iter.next (me) != 0; ++retval, iter.advance ())
+    {
+       ACE_POSIX_Asynch_Connect_Result* result = me->int_id_ ;
 
        result->set_bytes_transferred (0);
        result->set_error (ECANCELED);
@@ -1515,7 +1570,7 @@ ACE_POSIX_Asynch_Connect::cancel ()
   ACE_Handle_Set set;
   int num_cancelled {};
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
     num_cancelled = cancel_uncompleted (flg_open_, set);
   }
   if (num_cancelled == 0)
@@ -1547,7 +1602,7 @@ ACE_POSIX_Asynch_Connect::close ()
   ACE_Handle_Set set ;
   int num_cancelled {};
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
     num_cancelled = cancel_uncompleted (flg_open_, set);
   }
 
@@ -1574,7 +1629,7 @@ ACE_POSIX_Asynch_Connect::handle_output (ACE_HANDLE fd)
   ACE_POSIX_Asynch_Connect_Result* result {};
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
     if (this->result_map_.unbind (fd, result) != 0) // not found
       {
         return -1;
@@ -1612,7 +1667,7 @@ ACE_POSIX_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
   ACE_POSIX_Asynch_Connect_Result* result {};
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
     if (this->result_map_.unbind (fd, result) != 0) // not found
       {
         return -1;
@@ -1758,8 +1813,8 @@ protected:
   /// restricts deletion to this friend handler.
   ACE_POSIX_Asynch_Transmit_File_Result *result_;
 
-  /// Message bloack used to do the transmission.
-  ACE_Message_Block *mb_;
+  /// Message block used to do the transmission.
+  ACE_Message_Block_Unique_Ptr mb_;
 
   enum ACT
   {
@@ -1792,6 +1847,8 @@ protected:
   /// This is called when asynchronous reads from the file complete.
   void handle_read_file (ACE_Asynch_Read_File::Result const &result) override;
 
+  void complete_failure (u_long error);
+
   /// Issue asynch read from  the file.
   int initiate_read_file ();
 
@@ -1806,30 +1863,38 @@ ACE_POSIX_Asynch_Transmit_Handler::ACE_POSIX_Asynch_Transmit_Handler
       (ACE_POSIX_Proactor *posix_proactor,
        ACE_POSIX_Asynch_Transmit_File_Result *result)
   : result_ (result),
-    mb_ (nullptr),
     header_act_ (this->HEADER_ACT),
     data_act_ (this->DATA_ACT),
     trailer_act_ (this->TRAILER_ACT),
     file_offset_ (result->offset ()),
-    file_size_ (0),
-    bytes_transferred_ (0),
     rf_ (posix_proactor),
     ws_ (posix_proactor)
 {
   // Allocate memory for the message block.
-  ACE_NEW (this->mb_,
-           ACE_Message_Block (this->result_->bytes_per_send ()
-                              + 1));
+  ACE_Message_Block *message_block {};
+  ACE_NEW (message_block, ACE_Message_Block (this->result_->bytes_per_send () + 1));
+  this->mb_.reset (message_block);
   // Init the file size.
   file_size_ = ACE_OS::filesize (this->result_->file ());
 }
 
 ACE_POSIX_Asynch_Transmit_Handler::~ACE_POSIX_Asynch_Transmit_Handler ()
 {
-  delete result_;
-  mb_->release ();
+  delete this->result_;
 }
 
+void
+ACE_POSIX_Asynch_Transmit_Handler::complete_failure (u_long error)
+{
+  ACE_SEH_TRY
+    {
+      this->result_->complete (this->bytes_transferred_, 0, nullptr, error);
+    }
+  ACE_SEH_FINALLY
+    {
+      delete this;
+    }
+}
 
 // Do the transmission.
 // Initiate transmitting the header. When that completes
@@ -1884,20 +1949,8 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_write_stream (ACE_Asynch_Write_Stream:
 
       ACELIB_ERROR ((LM_ERROR,
                   "Asynch_Transmit_File failed.\n"));
-
-      ACE_SEH_TRY
-        {
-          this->result_->complete (this->bytes_transferred_,
-                                   0,      // Failure.
-                                   nullptr,      // @@ Completion key.
-                                   0);     // @@ Error no.
-        }
-      ACE_SEH_FINALLY
-        {
-          // This is crucial to prevent memory leaks. This deletes
-          // the result pointer also.
-          delete this;
-        }
+      this->complete_failure (result.error ());
+      return;
     }
 
   // Write stream successful.
@@ -1909,8 +1962,8 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_write_stream (ACE_Asynch_Write_Stream:
       ACELIB_DEBUG ((LM_DEBUG,
                   "%N:%l:Partial write to socket: Asynch_write called again\n"));
 
-      // Duplicate the message block and retry remaining data
-      if (this->ws_.write (*result.message_block ().duplicate (),
+      // Retry the remaining data from the current read pointer.
+      if (this->ws_.write (result.message_block (),
                            unsent_data,
                            result.act (),
                            this->result_->priority (),
@@ -1918,6 +1971,7 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_write_stream (ACE_Asynch_Write_Stream:
         {
           ACELIB_ERROR ((LM_ERROR,
                       "Asynch_Transmit_Handler:write_stream failed\n"));
+          this->complete_failure (errno);
           return;
         }
 
@@ -1957,14 +2011,19 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_write_stream (ACE_Asynch_Write_Stream:
     case DATA_ACT:
       // If header/data was sent, initiate the file data transmission.
       if (this->initiate_read_file () == -1)
-        // @@ Handle this error.
-        ACELIB_ERROR ((LM_ERROR,
+        {
+          ACELIB_ERROR ((LM_ERROR,
                       "Error:Asynch_Transmit_Handler:read_file couldnt be initiated\n"));
+          this->complete_failure (errno);
+          return;
+        }
       break;
 
     default:
       ACELIB_ERROR ((LM_ERROR,
                   "Error:ACE_Asynch_Transmit_Handler::handle_write_stream::Unexpected act\n"));
+      this->complete_failure (EINVAL);
+      return;
     }
 }
 
@@ -1974,23 +2033,16 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_read_file (ACE_Asynch_Read_File::Resul
   // Failure.
   if (result.success () == 0)
     {
-      ACE_SEH_TRY
-        {
-          this->result_->complete (this->bytes_transferred_,
-                                   0,      // Failure.
-                                   nullptr,      // @@ Completion key.
-                                   errno); // Error no.
-        }
-      ACE_SEH_FINALLY
-        {
-          delete this;
-        }
+      this->complete_failure (result.error ());
       return;
     }
 
   // Read successful.
   if (result.bytes_transferred () == 0)
+  {
+    this->complete_failure (EIO);
     return;
+  }
 
   // Increment offset.
   this->file_offset_ += result.bytes_transferred ();
@@ -2004,6 +2056,7 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_read_file (ACE_Asynch_Read_File::Resul
     {
       ACELIB_ERROR ((LM_ERROR,
                   "Error:ACE_Asynch_Transmit_File : write to the stream failed\n"));
+      this->complete_failure (errno);
       return;
     }
 }
@@ -2085,7 +2138,7 @@ ACE_POSIX_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
       bytes_to_write = file_size;
     }
 
-  if (offset > (size_t) file_size)
+  if (offset > static_cast<size_t> (file_size))
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
                             ACE_TEXT("Error:%p\n"),
@@ -2121,20 +2174,25 @@ ACE_POSIX_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
                                                          priority,
                                                          signal_number),
                   -1);
+  std::unique_ptr<ACE_POSIX_Asynch_Transmit_File_Result, Result_Deleter> result_owner (result);
 
   // Make the auxillary handler and initiate transmit.
   ACE_POSIX_Asynch_Transmit_Handler *transmit_handler {};
 
   ACE_NEW_RETURN (transmit_handler,
                   ACE_POSIX_Asynch_Transmit_Handler (this->posix_proactor (),
-                                                     result),
+                                                     result_owner.get ()),
                   -1);
+  result_owner.release ();
+  std::unique_ptr<ACE_POSIX_Asynch_Transmit_Handler> transmit_handler_owner (transmit_handler);
 
-  ssize_t return_val = transmit_handler->transmit ();
+  int const return_val = transmit_handler_owner->transmit ();
 
   if (return_val == -1)
-    // This deletes the <result> in it too.
-    delete transmit_handler;
+    {
+      return -1;
+    }
+  transmit_handler_owner.release ();
 
   return 0;
 }
@@ -2201,8 +2259,6 @@ ACE_POSIX_Asynch_Read_Dgram_Result::ACE_POSIX_Asynch_Read_Dgram_Result
       (handler_proxy, act, event, 0, 0, priority, signal_number),
     bytes_to_read_ (bytes_to_read),
     message_block_ (message_block),
-    remote_address_ (nullptr),
-    addr_len_ (0),
     flags_ (flags),
     handle_ (handle)
 {
@@ -2210,7 +2266,9 @@ ACE_POSIX_Asynch_Read_Dgram_Result::ACE_POSIX_Asynch_Read_Dgram_Result
   this->aio_fildes = handle;
   this->aio_buf = message_block->wr_ptr ();
   this->aio_nbytes = bytes_to_read;
-  ACE_NEW (this->remote_address_, ACE_INET_Addr);
+  ACE_INET_Addr *remote_address {};
+  ACE_NEW (remote_address, ACE_INET_Addr);
+  this->remote_address_.reset (remote_address);
 }
 
 void
@@ -2244,10 +2302,7 @@ ACE_POSIX_Asynch_Read_Dgram_Result::complete (size_t bytes_transferred,
     }
 }
 
-ACE_POSIX_Asynch_Read_Dgram_Result::~ACE_POSIX_Asynch_Read_Dgram_Result ()
-{
-  delete this->remote_address_;
-}
+ACE_POSIX_Asynch_Read_Dgram_Result::~ACE_POSIX_Asynch_Read_Dgram_Result () = default;
 
 size_t
 ACE_POSIX_Asynch_Write_Dgram_Result::bytes_to_write () const
@@ -2355,9 +2410,12 @@ ACE_POSIX_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
                                                       signal_number),
                   -1);
 
-  int const return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_READ);
-  if (return_val == -1)
-    delete result;
+  std::unique_ptr<ACE_POSIX_Asynch_Result> result_owner (result);
+  int const return_val = proactor->start_aio (result_owner.get (), ACE_POSIX_Proactor::ACE_OPCODE_READ);
+  if (return_val != -1)
+    {
+      result_owner.release ();
+    }
 
   return return_val;
 }
@@ -2402,9 +2460,12 @@ ACE_POSIX_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
                                                        signal_number),
                   -1);
 
-  int const return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_WRITE);
-  if (return_val == -1)
-    delete result;
+  std::unique_ptr<ACE_POSIX_Asynch_Result> result_owner (result);
+  int const return_val = proactor->start_aio (result_owner.get (), ACE_POSIX_Proactor::ACE_OPCODE_WRITE);
+  if (return_val != -1)
+    {
+      result_owner.release ();
+    }
 
   return return_val;
 }

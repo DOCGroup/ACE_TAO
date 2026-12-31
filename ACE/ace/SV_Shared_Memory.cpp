@@ -67,9 +67,6 @@ ACE_SV_Shared_Memory::ACE_SV_Shared_Memory (key_t external_id,
 // The "do nothing" constructor.
 
 ACE_SV_Shared_Memory::ACE_SV_Shared_Memory ()
-  : internal_id_ (0),
-    size_ (0),
-    segment_ptr_ (nullptr)
 {
   ACE_TRACE ("ACE_SV_Shared_Memory::ACE_SV_Shared_Memory");
 }
@@ -81,10 +78,7 @@ ACE_SV_Shared_Memory::ACE_SV_Shared_Memory ()
 // having to hard-code a key in advance.  Courtesy of Marvin Wolfthal
 // (maw@fsg.com).
 
-ACE_SV_Shared_Memory::ACE_SV_Shared_Memory (ACE_HANDLE int_id,
-                                            int flags)
-  : internal_id_ (int_id),
-    size_ (0)
+ACE_SV_Shared_Memory::ACE_SV_Shared_Memory (ACE_HANDLE int_id, int flags) : internal_id_ (int_id)
 {
   ACE_TRACE ("ACE_SV_Shared_Memory::ACE_SV_Shared_Memory");
   if (this->attach (nullptr, flags) == -1)

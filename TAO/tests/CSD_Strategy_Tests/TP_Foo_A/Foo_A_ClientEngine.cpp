@@ -16,7 +16,7 @@ Foo_A_ClientEngine::execute()
 {
   // Make sure the connection is established before making
   // remote invocations.
-  if (AppHelper::validate_connection (this->obj_.in ()) == false)
+  if (!AppHelper::validate_connection (this->obj_.in ()))
     {
       ACE_ERROR((LM_ERROR, "(%P|%t)Foo_A_ClientEngine::execute  " \
                           "client %d connect failed.\n", this->client_id_));
@@ -39,9 +39,9 @@ Foo_A_ClientEngine::execute()
       check_validity = false;
     }
 
-  for (CORBA::Long j = 1; j <= 5; ++j)
+  for (CORBA::Long j = 1; j <= oneway_count; ++j)
     {
-      this->obj_->op4(495 + (i * 5) + j);
+      this->obj_->op4(495 + (i * oneway_count) + j);
     }
 
   bool caught_exception = false;
@@ -72,6 +72,6 @@ Foo_A_ClientEngine::expected_results(Foo_A_Statistics& stats)
   stats.expected(1, 1);
   stats.expected(2, 1);
   stats.expected(3, 1);
-  stats.expected(4, 5);
+  stats.expected(4, oneway_count);
   stats.expected(5, 1);
 }

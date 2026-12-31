@@ -10,17 +10,14 @@
  *  @author Steve Totten <totten_s@ociweb.com>
  */
 
-#include "orbsvcs/Log_Macros.h"
 #include <string>
+#include "orbsvcs/Log_Macros.h"
 #include "FT_FaultEventDescriptor.h"
-
-#include "ace/SString.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::FT_FaultEventDescriptor::FT_FaultEventDescriptor ()
   : type_id (CORBA::string_dup (""))
-  , object_group_id (PortableGroup::ObjectGroupId (0))
 {
 }
 
@@ -36,7 +33,7 @@ void TAO::FT_FaultEventDescriptor::dump () const
       loc_as_string += "/";
     }
     // Assume only the "id" field of the CosNaming::Name is used.
-    loc_as_string += CORBA::string_dup (this->location[li].id);
+    loc_as_string += this->location[li].id;
   }
 
   if (this->all_at_location_failed)

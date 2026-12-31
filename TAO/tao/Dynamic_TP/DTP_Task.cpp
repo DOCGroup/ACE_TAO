@@ -1,4 +1,5 @@
 #include "tao/Dynamic_TP/DTP_Task.h"
+#include <algorithm>
 #include <memory>
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
@@ -12,8 +13,6 @@
 #endif /* ! __ACE_INLINE__ */
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO_DTP_Task::~TAO_DTP_Task () = default;
 
 TAO_DTP_Task::TAO_DTP_Task ()
   : aw_lock_ (),
@@ -130,12 +129,12 @@ TAO_DTP_Task::open (void * /* args */)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("TAO (%P|%t) - DTP_Task::open() initialized with:\n")
-                    ACE_TEXT ("TAO (%P|%t) - DTP_Task::open() init_threads_ \t\t: [%d]\n")
-                    ACE_TEXT ("TAO (%P|%t) - DTP_Task::open() min_pool_threads_ \t\t: [%d]\n")
-                    ACE_TEXT ("TAO (%P|%t) - DTP_Task::open() max_pool_threads_ \t\t: [%d]\n")
-                    ACE_TEXT ("TAO (%P|%t) - DTP_Task::open() max_request_queue_depth_ \t: [%d]\n")
-                    ACE_TEXT ("TAO (%P|%t) - DTP_Task::open() thread_stack_size_ \t\t: [%d]\n")
-                    ACE_TEXT ("TAO (%P|%t) - DTP_Task::open() thread_idle_time_ \t\t: [%d]\n"),
+                    ACE_TEXT ("TAO (%P|%t) - DTP_Task::open() init_threads_ \t\t: [%B]\n")
+                    ACE_TEXT ("TAO (%P|%t) - DTP_Task::open() min_pool_threads_ \t\t: [%B]\n")
+                    ACE_TEXT ("TAO (%P|%t) - DTP_Task::open() max_pool_threads_ \t\t: [%B]\n")
+                    ACE_TEXT ("TAO (%P|%t) - DTP_Task::open() max_request_queue_depth_ \t: [%B]\n")
+                    ACE_TEXT ("TAO (%P|%t) - DTP_Task::open() thread_stack_size_ \t\t: [%B]\n")
+                    ACE_TEXT ("TAO (%P|%t) - DTP_Task::open() thread_idle_time_ \t\t: [%:]\n"),
                     this->init_pool_threads_,
                     this->min_pool_threads_,
                     this->max_pool_threads_,
@@ -179,11 +178,8 @@ TAO_DTP_Task::open (void * /* args */)
     }
   else
     {
-      size_t * stack_sz_arr = new size_t[num];
-      for (int z = 0; z < num; z++)
-        {
-          stack_sz_arr[z] = this->thread_stack_size_;
-        }
+      std::unique_ptr<size_t[]> const stack_sz_arr {std::make_unique<size_t[]> (num)};
+      std::fill_n (stack_sz_arr.get (), num, this->thread_stack_size_);
 
       if (this->activate (THR_NEW_LWP | THR_DETACHED,
                           num,
@@ -193,7 +189,7 @@ TAO_DTP_Task::open (void * /* args */)
                           nullptr,
                           nullptr,
                           nullptr,
-                          stack_sz_arr) != 0)
+                          stack_sz_arr.get ()) != 0)
         {
           TAOLIB_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("(%P|%t) DTP_Task::open() failed to activate ")
@@ -201,8 +197,6 @@ TAO_DTP_Task::open (void * /* args */)
                              num),
                             -1);
         }
-
-      delete[] stack_sz_arr;
     }
 
   if (TAO_debug_level > 4)
@@ -294,7 +288,7 @@ bool
 TAO_DTP_Task::need_active ()
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, mon, this->aw_lock_, false);
-  return ((this->busy_threads_ == static_cast<unsigned long> (this->active_count_)) &&
+  return ((this->busy_threads_ == this->active_count_) &&
           ((this->max_pool_threads_ < 1) ||
            (this->active_count_ < this->max_pool_threads_)));
 }
@@ -336,9 +330,8 @@ TAO_DTP_Task::svc ()
                               this->busy_threads_.load()));
                 }
 
-              ACE_Time_Value const tmp_sec = this->thread_idle_time_.to_absolute_time ();
-
               {
+                ACE_Time_Value const tmp_sec = this->thread_idle_time_.to_absolute_time ();
                 ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->work_lock_, false);
                 int wait_state {};
                 while (!(this->shutdown_ || this->check_queue_) && wait_state != -1)

@@ -5,7 +5,7 @@
 #include "common.h"
 #include "tao/debug.h"
 
-static int const CONSUMER_DELAY = 1; // seconds.
+constexpr int CONSUMER_DELAY { 1 }; // seconds.
 
 Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
                                             char const* name,
@@ -15,7 +15,6 @@ Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
  : name_ (name),
    blocking_timeout_ (block),
    expected_ (expected),
-   count_ (0),
    client_ (client)
 {
   this->client_.consumer_start (this);

@@ -9,12 +9,14 @@
 #include "ace/Singleton.h"
 #include "ace/Local_Memory_Pool.h"
 #include "ace/Malloc_T.h"
+#include "ace/Null_Mutex.h"
 
+#include <cstddef>
+#include <new>
 
 class DatabaseImpl
 {
 public:
-  //typedef ACE_Malloc<ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex> DATABASE_MALLOC;
   using DATABASE_MALLOC = ACE_Malloc<ACE_LOCAL_MEMORY_POOL, ACE_Null_Mutex>;
 
   class Simpler_Database_Malloc : public DATABASE_MALLOC
@@ -25,9 +27,6 @@ public:
   };
 
   using DATABASE = ACE_Singleton<Simpler_Database_Malloc, ACE_Null_Mutex>;
-  //typedef ACE_Malloc_Iterator<ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex> DATABASE_ITERATOR;
-  typedef ACE_Malloc_Iterator<ACE_LOCAL_MEMORY_POOL, ACE_Null_Mutex> DATABASE_ITERATOR;
-
   class Entry : public TAO_DynamicImplementation
   {
   public:
@@ -39,22 +38,22 @@ public:
     Entry (Entry &&) = delete;
     Entry &operator= (Entry &&) = delete;
 
+    /// The invoke() method receives requests issued to any CORBA
+    /// object incarnated by the DSI servant and performs the
+    /// processing necessary to execute the request.
     void invoke (CORBA::ServerRequest_ptr request) override;
-    // The invoke() method receives requests issued to any CORBA
-    // object incarnated by the DSI servant and performs the
-    // processing necessary to execute the request.
 
+    /// The _primary_interface() method receives an ObjectId value and
+    /// a POA_ptr as input parameters and returns a valid RepositoryId
+    /// representing the most-derived interface for that oid.
     CORBA::RepositoryId _primary_interface (PortableServer::ObjectId const &oid,
                                             PortableServer::POA_ptr poa) override;
-    // The _primary_interface() method receives an ObjectId value and
-    // a POA_ptr as input parameters and returns a valid RepositoryId
-    // representing the most-derived interface for that oid.
 
     /// Returns the default POA for this servant.
     PortableServer::POA_ptr _default_POA () override;
 
-    virtual void is_a (CORBA::ServerRequest_ptr request);
-    // Handles the _is_a call
+    /// Handles the _is_a call
+    void is_a (CORBA::ServerRequest_ptr request);
 
   protected:
     /// ORB (auto) pointer
@@ -119,8 +118,6 @@ public:
     void name (char const* name);
 
     CORBA::Long id () const;
-    void id (CORBA::Long id);
-
     /// Overloaded new operator, nothrow_t variant.
     void *operator new (size_t bytes, std::nothrow_t const &nt);
     void operator delete (void *p, std::nothrow_t const &) noexcept;
@@ -129,9 +126,10 @@ public:
 
   private:
     /// Employee ID.
-    CORBA::Long id_;
+    CORBA::Long const id_;
 
-    // Employee name.
+    /// Employee name. Allocated from the database memory pool, so std::string
+    /// cannot own it.
     char *name_ {};
   };
 };

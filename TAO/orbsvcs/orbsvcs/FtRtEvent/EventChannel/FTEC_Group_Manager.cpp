@@ -5,10 +5,12 @@
 #include "orbsvcs/FtRtEvent/EventChannel/Fault_Detector.h"
 #include "orbsvcs/FtRtEvent/EventChannel/IOGR_Maker.h"
 #include "orbsvcs/FtRtEvent/EventChannel/GroupInfoPublisher.h"
-#include "orbsvcs/FtRtEvent/EventChannel/Replication_Service.h"
 #include "../Utils/Log.h"
 #include "tao/CDR.h"
 #include "orbsvcs/PortableGroup/PG_Operators.h"
+
+#include <utility>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -42,15 +44,12 @@ struct TAO_FTEC_Group_Manager_Impl
 };
 
 TAO_FTEC_Group_Manager::TAO_FTEC_Group_Manager()
-: impl_(new TAO_FTEC_Group_Manager_Impl)
+: impl_ (std::make_unique<TAO_FTEC_Group_Manager_Impl> ())
 {
   Fault_Detector::instance()->set_listener(this);
 }
 
-TAO_FTEC_Group_Manager::~TAO_FTEC_Group_Manager()
-{
-  delete impl_;
-}
+TAO_FTEC_Group_Manager::~TAO_FTEC_Group_Manager() = default;
 
 CORBA::Boolean TAO_FTEC_Group_Manager::start (FTRT::FaultListener_ptr listener, FTRT::Location_out cur)
 {
@@ -183,7 +182,7 @@ void TAO_FTEC_Group_Manager::add_member (
 
       // Now copy over each byte.
       char* base = blk->data_block ()->base ();
-      for(CORBA::ULong i {}; i < length; i++)
+      for(CORBA::ULong i {}; i < length; ++i)
       {
         s[i] = base[i];
       }
@@ -202,7 +201,7 @@ void TAO_FTEC_Group_Manager::add_member (
 
       // Now copy over each byte.
       char* base = cdr.begin()->data_block ()->base ();
-      for(CORBA::ULong i {}; i < length; i++)
+      for(CORBA::ULong i {}; i < length; ++i)
       {
         s[i] = base[i];
       }
@@ -219,8 +218,7 @@ void TAO_FTEC_Group_Manager::add_member (
   // commit the changes
   IOGR_Maker::instance()->set_ref_version( object_group_ref_version );
   publisher->update_info(group_info);
-  delete impl_;
-  impl_ = new_impl.release();
+  impl_.swap (new_impl);
 }
 
 template <class SEQ>

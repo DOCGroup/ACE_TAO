@@ -14,7 +14,7 @@ class Factory
   : public virtual POA_PortableGroup::GenericFactory
 {
 public:
-  Factory (int id);
+  explicit Factory (int id, int pong_delay = 0);
   Factory (Factory const &) = delete;
   Factory &operator= (Factory const &) = delete;
   Factory (Factory &&) = delete;
@@ -39,8 +39,6 @@ public:
       PortableGroup::GenericFactory::FactoryCreationId const&
         factory_creation_id) override;
 
-  CORBA::Object_ptr get_object () const;
-
 private:
   /// The factory creation id.
   CORBA::ULong fcid_ {};
@@ -54,10 +52,10 @@ private:
   /// The POA with which we register the servant.
   PortableServer::POA_var poa_;
 
-  /// Lock used to synchronize access to the factory creation id
   TAO_SYNCH_MUTEX lock_;
 
-  int id_;
+  int const id_;
+  int const pong_delay_;
 
   CORBA::Object_var obj_;
 };

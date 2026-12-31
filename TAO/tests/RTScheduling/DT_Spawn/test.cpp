@@ -4,7 +4,7 @@
 #include "Thread_Action.h"
 #include "ace/Thread_Manager.h"
 #include <cstring>
-#include "ace/SString.h"
+#include <memory>
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
@@ -27,13 +27,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       TAO_RTScheduler_Manager_var manager = TAO_RTScheduler_Manager::_narrow (manager_obj.in ());
 
-      TAO_Scheduler* scheduler;
-      ACE_NEW_RETURN (scheduler,
-                      TAO_Scheduler (orb.in ()),
-                      -1);
-      RTScheduling::Scheduler_var safe_scheduler = scheduler;
+      TAO_Scheduler scheduler (orb.in ());
 
-      manager->rtscheduler (scheduler);
+      manager->rtscheduler (std::addressof (scheduler));
 
       CORBA::Object_var current_obj = orb->resolve_initial_references ("RTScheduler_Current");
 
@@ -44,10 +40,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG,
                       "Invoking DT spawn without calling begin_scheduling_segment...\n"));
 
-          ACE_CString data ("Harry Potter");
           RTScheduling::DistributableThread_var dt =
             current->spawn (&thread_action,
-                            const_cast<char *> (data.c_str ()),
+                            nullptr,
                             name,
                             sched_param,
                             implicit_sched_param,

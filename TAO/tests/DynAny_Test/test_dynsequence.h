@@ -13,7 +13,7 @@ class Test_DynSequence
 {
 public:
   Test_DynSequence (CORBA::ORB_var orb, bool debug);
-  ~Test_DynSequence ();
+  ~Test_DynSequence () = default;
   Test_DynSequence (Test_DynSequence const&) = delete;
   Test_DynSequence (Test_DynSequence&&) = delete;
   Test_DynSequence& operator= (Test_DynSequence const&) = delete;
@@ -25,7 +25,6 @@ public:
 
 private:
   CORBA::ORB_var orb_;
-  char* test_name_;
   CORBA::ULong error_count_ {};
   bool debug_ {};
 };

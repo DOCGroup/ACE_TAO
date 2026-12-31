@@ -308,14 +308,14 @@ private:
   /// Supplier reconnection flags
   bool supplier_reconnect_;
 
-  /// If not zero we send callbacks when a proxy is disconnected
-  int disconnect_callbacks_;
+  /// If enabled, we send callbacks when a proxy is disconnected.
+  bool disconnect_callbacks_;
 
-  /// If not zero the event channel is destroyed on shutdown
-  int destroy_on_shutdown_;
+  /// If enabled, the event channel is destroyed on shutdown.
+  bool destroy_on_shutdown_;
 
-  /// Set if the event channel has been destroyed
-  int destroyed_;
+  /// Set when the event channel has been destroyed.
+  bool destroyed_ {};
 
   /// Strategies to disconnect misbehaving or destroyed consumers and
   /// suppliers
@@ -354,9 +354,6 @@ private:
 
 class TAO_Event_Serv_Export TAO_CEC_Operation_Params
 {
-  TAO_CEC_Operation_Params (CORBA::ULong num_params);
-  ~TAO_CEC_Operation_Params ();
-
 public:
   TAO_CEC_Operation_Params (TAO_CEC_Operation_Params const &) = delete;
   TAO_CEC_Operation_Params (TAO_CEC_Operation_Params &&) = delete;
@@ -364,6 +361,9 @@ public:
   TAO_CEC_Operation_Params &operator= (TAO_CEC_Operation_Params &&) = delete;
 
 private:
+  explicit TAO_CEC_Operation_Params (CORBA::ULong num_params);
+  ~TAO_CEC_Operation_Params ();
+
   /// Only the TypedEventChannel can read the private fields.
   friend class TAO_CEC_TypedEventChannel;
 

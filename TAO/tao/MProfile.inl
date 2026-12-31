@@ -1,32 +1,6 @@
 #include <memory>
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-ACE_INLINE
-TAO_MProfile::TAO_MProfile (CORBA::ULong sz)
-  :  policy_list_ (nullptr),
-     is_policy_list_initialized_ (false),
-     forward_from_(nullptr),
-     pfiles_ (nullptr),
-     current_ (0),
-     size_ (0),
-     last_ (0)
-{
-  this->set (sz);
-}
-
-ACE_INLINE
-TAO_MProfile::TAO_MProfile (TAO_MProfile const &mprofiles)
-  :  policy_list_ (nullptr),
-     is_policy_list_initialized_ (false),
-     forward_from_(nullptr),
-     pfiles_ (nullptr),
-     current_ (0),
-     size_ (0),
-     last_ (0)
-{
-  this->set (mprofiles);
-}
-
 ACE_INLINE TAO_MProfile&
 TAO_MProfile::operator= (TAO_MProfile const& rhs)
 {
@@ -181,8 +155,10 @@ TAO_MProfile::give_profile (TAO_Profile *pfile, int share)
       return this->give_shared_profile(pfile);
     }
   // skip by the used slots
-  if (last_ == size_) // full!
-    return -1;
+  if (last_ == this->pfiles_.size ()) // full!
+    {
+      return -1;
+    }
 
   pfiles_[last_++] = pfile;
 
@@ -212,7 +188,7 @@ TAO_MProfile::profile_count () const
 ACE_INLINE CORBA::ULong
 TAO_MProfile::size () const
 {
-  return this->size_;
+  return static_cast<CORBA::ULong> (this->pfiles_.size ());
 }
 
 ACE_INLINE TAO_Profile const*
@@ -228,13 +204,7 @@ TAO_MProfile::get_profile (CORBA::ULong slot) const
 ACE_INLINE TAO_Profile *const *
 TAO_MProfile::pfiles () const
 {
-  return this->pfiles_;
-}
-
-ACE_INLINE void
-TAO_MProfile::policy_list (CORBA::PolicyList *policy_list)
-{
-  this->policy_list_ = policy_list;
+  return this->pfiles_.empty () ? nullptr : this->pfiles_.data ();
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

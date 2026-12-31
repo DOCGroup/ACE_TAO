@@ -28,12 +28,12 @@ class TAO_Notify_ProxySupplier;
 class TAO_Notify_Serv_Export TAO_Notify_StructuredPushConsumer : public TAO_Notify_Consumer
 {
 public:
-  TAO_Notify_StructuredPushConsumer (TAO_Notify_ProxySupplier* proxy);
+  explicit TAO_Notify_StructuredPushConsumer (TAO_Notify_ProxySupplier* proxy);
 
   /// Init the Consumer
   void init (CosNotifyComm::StructuredPushConsumer_ptr push_consumer);
 
-  ~TAO_Notify_StructuredPushConsumer () override;
+  ~TAO_Notify_StructuredPushConsumer () override = default;
   TAO_Notify_StructuredPushConsumer (TAO_Notify_StructuredPushConsumer const &) = delete;
   TAO_Notify_StructuredPushConsumer (TAO_Notify_StructuredPushConsumer &&) = delete;
   TAO_Notify_StructuredPushConsumer &operator= (TAO_Notify_StructuredPushConsumer const &) = delete;
@@ -66,7 +66,7 @@ private:
   void release () override;
 
   /// Connection valid flag
-  int connection_valid;
+  bool connection_valid_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

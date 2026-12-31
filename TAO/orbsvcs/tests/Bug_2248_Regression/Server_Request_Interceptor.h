@@ -7,6 +7,8 @@
 
 #include "ace/config-all.h"
 
+#include <atomic>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -29,7 +31,7 @@ class Server_Request_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  Server_Request_Interceptor ();
+  Server_Request_Interceptor () = default;
 
   Server_Request_Interceptor (Server_Request_Interceptor const &) = delete;
   Server_Request_Interceptor (Server_Request_Interceptor &&) = delete;
@@ -73,7 +75,8 @@ public:
 private:
   /// IOR of the forwarding target.
   CORBA::String_var iorstr_ {};
-    int request_forwarded_;
+  /// Prevent concurrent requests from forwarding more than once.
+  std::atomic<bool> request_forwarded_ {};
 };
 
 #if defined(_MSC_VER)

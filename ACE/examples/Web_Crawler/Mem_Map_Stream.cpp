@@ -99,7 +99,7 @@ Mem_Map_Stream::peek_str (size_t offset,
         }
     }
 
-  return &this->get_pos_[offset];
+  return this->get_pos_ + offset;
 }
 
 ACE_OFF_T
@@ -158,7 +158,7 @@ Mem_Map_Stream::open (STRAT_CONNECTOR *connector,
                           addr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p %C %d\n"),
+                         "%p %C %d\n",
                          ACE_TEXT ("Connect failed"),
                          addr.get_host_name (),
                          addr.get_port_number ()),
@@ -177,18 +177,8 @@ Mem_Map_Stream::open (STRAT_CONNECTOR *connector,
                          "open"),
                         -1);
     }
-  // Make sure to unlink this right away so that if this process
-  // crashes these files will be removed automatically.
-#if 0
-  else if (ACE_OS::unlink (file.get_path_name ()) == -1)
-  ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "unlink"),
-                      -1);
-  else
-#endif
-    // Initialize all the position pointers to 0.
-    this->rewind ();
+  // Initialize all the position pointers to 0.
+  this->rewind ();
 
   return 0;
 }

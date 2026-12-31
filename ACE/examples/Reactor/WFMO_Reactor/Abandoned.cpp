@@ -13,22 +13,27 @@
 #include "ace/Process_Mutex.h"
 #include "ace/Auto_Event.h"
 #include <memory>
+#include <new>
 
 class Event_Handler : public ACE_Event_Handler
 {
 public:
+  Event_Handler () = default;
+  Event_Handler (Event_Handler const &) = delete;
+  Event_Handler (Event_Handler &&) = delete;
   Event_Handler &operator= (Event_Handler const &) = delete;
   Event_Handler &operator= (Event_Handler &&) = delete;
-  int handle_signal (int signum, siginfo_t * = {}, ucontext_t * = {});
 
-  int handle_timeout (ACE_Time_Value const &tv, void const *arg = {});
+  int handle_signal (int signum, siginfo_t * = {}, ucontext_t * = {}) override;
+
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg = {}) override;
 
   ACE_Auto_Event handle_;
-  ACE_Process_Mutex *mutex_;
+  std::unique_ptr<ACE_Process_Mutex> mutex_;
   int iterations_ {};
 };
 
-static int abandon = 1;
+static constexpr int abandon = 1;
 
 static ACE_THR_FUNC_RETURN
 worker (void *data)
@@ -61,7 +66,7 @@ Event_Handler::handle_signal (int,
     {
       ACE_Reactor::instance ()->remove_handler (this->mutex_->lock ().proc_mutex_,
                                                 ACE_Event_Handler::DONT_CALL);
-      delete this->mutex_;
+      this->mutex_.reset ();
     }
 
   return 0;
@@ -87,9 +92,9 @@ Event_Handler::handle_timeout (ACE_Time_Value const &,
     }
   else
     {
-      ACE_NEW_RETURN (this->mutex_,
-                      ACE_Process_Mutex,
-                      -1);
+      ACE_Process_Mutex *mutex {};
+      ACE_NEW_RETURN (mutex, ACE_Process_Mutex, -1);
+      this->mutex_.reset (mutex);
       int const result = ACE_Thread_Manager::instance ()->spawn (&worker, this);
       ACE_TEST_ASSERT (result != -1);
     }

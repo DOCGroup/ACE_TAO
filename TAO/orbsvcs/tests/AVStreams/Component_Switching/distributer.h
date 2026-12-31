@@ -7,6 +7,11 @@
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
 
+#ifndef TAO_AV_COMPONENT_SWITCHING_DISTRIBUTER_H
+#define TAO_AV_COMPONENT_SWITCHING_DISTRIBUTER_H
+
+#include <cstddef>
+#include <string>
 
 #include "Connection_Manager.h"
 #include "orbsvcs/AV/AVStreams_i.h"
@@ -40,7 +45,7 @@ public:
 class Distributer_Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  Distributer_Receiver_Callback ();
+  Distributer_Receiver_Callback () = default;
   Distributer_Receiver_Callback (Distributer_Receiver_Callback const &) = delete;
   Distributer_Receiver_Callback &operator= (Distributer_Receiver_Callback const &) = delete;
   Distributer_Receiver_Callback (Distributer_Receiver_Callback &&) = delete;
@@ -59,8 +64,8 @@ public:
   void flowname (ACE_CString const &flowname);
 
 private:
-  //// Count of the frames passing through us.
-  int frame_count_;
+  /// Number of frames passed to receivers.
+  size_t frame_count_ {1};
 
   /// Flow name associated with this callback.
   ACE_CString flowname_;
@@ -78,10 +83,12 @@ private:
 class Distributer_Sender_Callback : public TAO_AV_Callback
 {
 public:
+  Distributer_Sender_Callback () = default;
+  Distributer_Sender_Callback (Distributer_Sender_Callback const &) = delete;
   Distributer_Sender_Callback &operator= (Distributer_Sender_Callback const &) = delete;
+  Distributer_Sender_Callback (Distributer_Sender_Callback &&) = delete;
   Distributer_Sender_Callback &operator= (Distributer_Sender_Callback &&) = delete;
-  //// Called when the sender has finished reading the file and wants
-  //// to close down the connection.
+  /// Handle sender-initiated stream shutdown.
   int handle_destroy () override;
 
   /// Accessor methods for the flowname of the callback.
@@ -102,9 +109,12 @@ private:
 class Distributer_Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
+  Distributer_Receiver_StreamEndPoint () = default;
+  Distributer_Receiver_StreamEndPoint (Distributer_Receiver_StreamEndPoint const &) = delete;
   Distributer_Receiver_StreamEndPoint &operator= (Distributer_Receiver_StreamEndPoint const &) = delete;
+  Distributer_Receiver_StreamEndPoint (Distributer_Receiver_StreamEndPoint &&) = delete;
   Distributer_Receiver_StreamEndPoint &operator= (Distributer_Receiver_StreamEndPoint &&) = delete;
-  /// Create a receiver application callback.
+  /// Return the receiver callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -128,10 +138,12 @@ private:
 class Distributer_Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 {
 public:
+  Distributer_Sender_StreamEndPoint () = default;
+  Distributer_Sender_StreamEndPoint (Distributer_Sender_StreamEndPoint const &) = delete;
   Distributer_Sender_StreamEndPoint &operator= (Distributer_Sender_StreamEndPoint const &) = delete;
+  Distributer_Sender_StreamEndPoint (Distributer_Sender_StreamEndPoint &&) = delete;
   Distributer_Sender_StreamEndPoint &operator= (Distributer_Sender_StreamEndPoint &&) = delete;
-  //// Create the application callback and return its handle to
-  //// AVStreams for further application callbacks.
+  /// Return the sender callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -165,8 +177,7 @@ using RECEIVER_ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_B
 class Distributer
 {
 public:
-  Distributer ();
-  ~Distributer ();
+  Distributer () = default;
   Distributer (Distributer const &) = delete;
   Distributer &operator= (Distributer const &) = delete;
   Distributer (Distributer &&) = delete;
@@ -207,17 +218,20 @@ protected:
   /// Receiver endpoint strategy.
   RECEIVER_ENDPOINT_STRATEGY receiver_endpoint_strategy_;
 
-  //// The distributer receiver multimedia device
+  /// Non-owning pointer to the POA-managed receiver MMDevice servant.
   TAO_MMDevice *distributer_receiver_mmdevice_ {};
 
-  //// The distributer receiver multimedia device
+  /// Non-owning pointer to the POA-managed sender MMDevice servant.
   TAO_MMDevice *distributer_sender_mmdevice_ {};
 
-  //// The name of the sender to connect to.
-  ACE_CString sender_name_;
+  /// Sender and distributor names in the Naming Service.
+  struct Options
+  {
+    std::string sender_name {"sender"};
+    std::string distributer_name {"distributer"};
+  };
 
-  //// Our name.
-  ACE_CString distributer_name_;
+  Options options_;
 
   /// Whether to stop after all streams have been destroyed or SIGINT was received.
   bool done_ {};
@@ -228,3 +242,5 @@ protected:
   /// Signal handler registered with the reactor.
   Signal_Handler signal_handler_;
 };
+
+#endif /* TAO_AV_COMPONENT_SWITCHING_DISTRIBUTER_H */

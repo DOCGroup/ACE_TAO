@@ -2,7 +2,7 @@
 #include "orbsvcs/RtecEventChannelAdminS.h"
 #include "orbsvcs/Event_Service_Constants.h"
 
-Supplier::Supplier (bool valuetype) : valuetype_ (valuetype), event_count_ (0)
+Supplier::Supplier (bool valuetype) : valuetype_ (valuetype)
 {
 }
 

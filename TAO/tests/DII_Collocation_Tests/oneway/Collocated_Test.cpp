@@ -2,22 +2,21 @@
 #include "Client_Task.h"
 #include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
-#include "ace/SString.h"
 #include "ace/Manual_Event.h"
+#include <string>
 
 struct Test_Options
 {
-  ACE_TCHAR const *output {ACE_TEXT ("server.ior")};
-  ACE_TCHAR const *input {ACE_TEXT ("file://server.ior")};
-  ACE_TCHAR const *simple_test_output {ACE_TEXT ("simple_test.ior")};
-  ACE_TCHAR const *simple_test_input {ACE_TEXT ("file://simple_test.ior")};
-  ACE_CString server_orb {};
-  ACE_CString client_orb {};
+  ACE_TString output {ACE_TEXT ("server.ior")};
+  ACE_TString input {ACE_TEXT ("file://server.ior")};
+  ACE_TString simple_test_output {ACE_TEXT ("simple_test.ior")};
+  ACE_TString simple_test_input {ACE_TEXT ("file://simple_test.ior")};
+  std::string server_orb;
+  std::string client_orb;
   bool debug {};
 };
-// static int named_orbs = 0;
 
-int
+void
 parse_args (int argc, ACE_TCHAR *argv[], Test_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o:nd"));
@@ -34,28 +33,24 @@ parse_args (int argc, ACE_TCHAR *argv[], Test_Options &options)
         break;
       case 'n':
         // named_orbs = 1;
-        options.server_orb.set ("server_orb");
-        options.client_orb.set ("client_orb");
+        options.server_orb = "server_orb";
+        options.client_orb = "client_orb";
         break;
       case 'd':
         options.debug = true;
         break;
       case '?':
       default:
-        // This is a hack but that is okay!
-        return 0;
+        // Leave arguments not handled here for ORB_init.
+        return;
       }
-  // Indicates successful parsing of the command line
-  return 0;
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Test_Options options {};
-  if (parse_args (argc,
-                  argv, options) == -1)
-    return -1;
+  parse_args (argc, argv, options);
 
   try
     {
@@ -66,8 +61,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          options.server_orb.c_str ());
 
       ACE_Manual_Event me;
-      Server_Task server_task (options.output,
-                               options.simple_test_output,
+      Server_Task server_task (options.output.c_str (),
+                               options.simple_test_output.c_str (),
                                sorb.in (),
                                me,
                                ACE_Thread_Manager::instance (),
@@ -89,8 +84,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          catc.get_TCHAR_argv (),
                          options.client_orb.c_str ());
 
-      Client_Task client_task (options.input,
-                               options.simple_test_input,
+      Client_Task client_task (options.input.c_str (),
+                               options.simple_test_input.c_str (),
                                corb.in (),
                                ACE_Thread_Manager::instance ());
 
@@ -122,9 +117,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &ex)
     {
-      // Ignore exceptions..
+      ex._tao_print_exception ("DII collocation test failed");
+      return 1;
     }
   return 0;
 }

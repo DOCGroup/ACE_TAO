@@ -12,7 +12,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-void
+static void
 deactivate_servant (PortableServer::Servant servant)
 {
   PortableServer::POA_var poa =
@@ -23,9 +23,6 @@ deactivate_servant (PortableServer::Servant servant)
 }
 
 RND_Driver::RND_Driver ()
-  :  nsuppliers_ (4),
-     nconsumers_ (4),
-     max_recursion_ (1)
 {
   TAO_CEC_Default_Factory::init_svcs ();
 }
@@ -145,7 +142,8 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
           CORBA::Object_var const obj = this->suppliers_[j]->_this ();
         }
 
-      for (int event_count {}; event_count != 500; ++event_count)
+      constexpr int event_count_limit {500};
+      for (int event_count {}; event_count != event_count_limit; ++event_count)
         {
           ACE_Time_Value tv (0, 50000);
           orb->run (tv);
@@ -195,11 +193,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 void
 RND_Driver::timer (CORBA::Any const & e)
 {
-  int r = ACE_OS::rand ();
-  if (r < 0)
-    r = -r;
-
-  int n = r% 20;
+  int const n = ACE_OS::rand () % 20;
 
   switch (n)
     {
@@ -208,7 +202,6 @@ RND_Driver::timer (CORBA::Any const & e)
       {
         CORBA::Long recursion {};
         e >>= recursion;
-        // ACE_DEBUG ((LM_DEBUG, "Pushing an event\n"));
         if (recursion < this->max_recursion_)
           {
             CORBA::Any new_event {};
@@ -224,46 +217,37 @@ RND_Driver::timer (CORBA::Any const & e)
     case 3:
     case 4:
     case 5:
-      // ACE_DEBUG ((LM_DEBUG, "Received event\n"));
       break;
 
     case 6:
       {
-        int n = ACE_OS::rand () % this->nsuppliers_;
+        int const supplier_index = ACE_OS::rand () % this->nsuppliers_;
 
-        // ACE_DEBUG ((LM_DEBUG, "Connecting supplier %d\n", n));
-
-        this->suppliers_[n]->connect (this->supplier_admin_.in ());
+        this->suppliers_[supplier_index]->connect (this->supplier_admin_.in ());
       }
       break;
 
     case 7:
       {
-        int n = ACE_OS::rand () % this->nconsumers_;
+        int const consumer_index = ACE_OS::rand () % this->nconsumers_;
 
-        // ACE_DEBUG ((LM_DEBUG, "Connecting consumer %d\n", n));
-
-        this->consumers_[n]->connect (this->consumer_admin_.in ());
+        this->consumers_[consumer_index]->connect (this->consumer_admin_.in ());
       }
       break;
 
     case 8:
       {
-        int n = ACE_OS::rand () % this->nsuppliers_;
+        int const supplier_index = ACE_OS::rand () % this->nsuppliers_;
 
-        // ACE_DEBUG ((LM_DEBUG, "Disconnecting supplier %d\n", n));
-
-        this->suppliers_[n]->disconnect ();
+        this->suppliers_[supplier_index]->disconnect ();
       }
       break;
 
     case 9:
       {
-        int n = ACE_OS::rand () % this->nconsumers_;
+        int const consumer_index = ACE_OS::rand () % this->nconsumers_;
 
-        // ACE_DEBUG ((LM_DEBUG, "Disconnecting consumer %d\n", n));
-
-        this->consumers_[n]->disconnect ();
+        this->consumers_[consumer_index]->disconnect ();
       }
       break;
     }
@@ -396,8 +380,8 @@ int
 RND_Supplier::svc ()
 {
   ACE_DEBUG ((LM_DEBUG, "Thread %t started\n"));
-  int percent = 10;
-  int niterations = 5000;
+  int percent {10};
+  constexpr int niterations {5000};
   for (int i {}; i != niterations; ++i)
     {
       try

@@ -32,7 +32,7 @@ class ACE_Time_Value_T : public ACE_Time_Value
 public:
   using time_policy_t = TIME_POLICY;
 
-  ACE_Time_Value_T () {}
+  ACE_Time_Value_T () = default;
 
   explicit ACE_Time_Value_T (time_t sec, suseconds_t usec = 0)
     : ACE_Time_Value (sec, usec) {}

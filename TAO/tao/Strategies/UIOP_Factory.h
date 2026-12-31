@@ -7,7 +7,6 @@
 #define TAO_UIOP_FACTORY_H
 
 #include /**/ "ace/pre.h"
-#include <string>
 
 #include "tao/orbconf.h"
 
@@ -34,7 +33,7 @@ public:
   TAO_UIOP_Protocol_Factory (TAO_UIOP_Protocol_Factory &&) = delete;
   TAO_UIOP_Protocol_Factory &operator= (TAO_UIOP_Protocol_Factory &&) = delete;
   TAO_UIOP_Protocol_Factory ();
-  ~TAO_UIOP_Protocol_Factory () override;
+  ~TAO_UIOP_Protocol_Factory () override = default;
 
   /// Dynamic linking hook
   int init (int argc, ACE_TCHAR* argv[]) override;

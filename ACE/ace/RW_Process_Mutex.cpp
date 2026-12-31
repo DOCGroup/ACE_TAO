@@ -31,10 +31,7 @@ ACE_RW_Process_Mutex::ACE_RW_Process_Mutex (ACE_TCHAR const *name,
 // ACE_TRACE ("ACE_RW_Process_Mutex::ACE_RW_Process_Mutex");
 }
 
-ACE_RW_Process_Mutex::~ACE_RW_Process_Mutex ()
-{
-// ACE_TRACE ("ACE_RW_Process_Mutex::~ACE_RW_Process_Mutex");
-}
+ACE_RW_Process_Mutex::~ACE_RW_Process_Mutex () = default;
 
 void
 ACE_RW_Process_Mutex::dump () const

@@ -1,11 +1,10 @@
 #include "Test_i.h"
-#include <memory>
 #include "ORB_DLL.h"
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
-#include "ace/Argv_Type_Converter.h"
+#include <memory>
 
 Server_Worker::Server_Worker ()
   : Abstract_Worker (ACE_TEXT ("test.ior"))
@@ -28,12 +27,11 @@ Server_Worker::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"), 0);
 
-  for( int c = 0; ((c = get_opts ()) != -1); )
-    switch (c)
+  int option {};
+  while ((option = get_opts ()) != -1)
+    if (option == 'o')
     {
-    case 'o':
       this->ior_file_ = get_opts.opt_arg ();
-      break;
     }
 
   // Indicates successful parsing of the command line
@@ -89,8 +87,8 @@ Server_Worker::test_main (int argc, ACE_TCHAR *argv[])
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_file_.c_str (), "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (this->ior_file_.c_str (), "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -117,9 +115,9 @@ Server_Worker::test_main (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const ::CORBA::Exception &e)
+  catch (CORBA::Exception const& ex)
     {
-      e._tao_print_exception("Server_Worker::test_main");
+      ex._tao_print_exception ("Server_Worker::test_main");
       return 1;
     }
 

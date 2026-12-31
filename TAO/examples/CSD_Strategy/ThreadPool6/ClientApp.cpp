@@ -25,7 +25,7 @@ ClientApp::run (int argc, ACE_TCHAR* argv[])
   if (CORBA::is_nil (obj.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                 ACE_TEXT ("(%P|%t) Failed to convert IOR string to obj ref.\n")));
+                  ACE_TEXT ("(%P|%t) Failed to convert IOR string to obj ref.\n")));
       throw TestException ();
     }
 
@@ -34,7 +34,7 @@ ClientApp::run (int argc, ACE_TCHAR* argv[])
   if (CORBA::is_nil (foo.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                 ACE_TEXT ("(%P|%t) Failed to narrow obj ref to Foo interface.\n")));
+                  ACE_TEXT ("(%P|%t) Failed to narrow obj ref to Foo interface.\n")));
       throw TestException ();
     }
 
@@ -45,7 +45,7 @@ ClientApp::run (int argc, ACE_TCHAR* argv[])
       CORBA::Long const value = foo->op3 ();
 
       ACE_DEBUG ((LM_DEBUG,
-                 ACE_TEXT ("(%P|%t) ===> Value retrieved from op3() == %d\n"),
+                  ACE_TEXT ("(%P|%t) ===> Value retrieved from op3() == %d\n"),
                  value));
 
       for (CORBA::Long j = 1; j <= 5; ++j)
@@ -58,19 +58,19 @@ ClientApp::run (int argc, ACE_TCHAR* argv[])
           foo->op5 ();
         }
       catch (FooException const &)
-      {
-        ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) ===> Caught FooException - as expected.\n")));
-      }
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%P|%t) ===> Caught FooException - as expected.\n")));
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG,
-             ACE_TEXT ("(%P|%t) ===> Tell server that we are done().\n")));
+              ACE_TEXT ("(%P|%t) ===> Tell server that we are done().\n")));
 
   foo->done ();
 
   ACE_DEBUG ((LM_DEBUG,
-             ACE_TEXT ("(%P|%t) ===> Back from done().\n")));
+              ACE_TEXT ("(%P|%t) ===> Back from done().\n")));
 
   return 0;
 }
@@ -108,10 +108,10 @@ void
 ClientApp::usage_statement () const
 {
   ACE_ERROR ((LM_ERROR,
-             ACE_TEXT ("Usage:  %s [options]\n\n")
-             ACE_TEXT ("OPTIONS:\n\n")
-             ACE_TEXT ("\t[-i <ior>]\n")
-             ACE_TEXT ("\t[-?]\n\n"),
-             this->exe_name_.c_str ()));
+              ACE_TEXT ("Usage:  %s [options]\n\n")
+              ACE_TEXT ("OPTIONS:\n\n")
+              ACE_TEXT ("\t[-i <ior>]\n")
+              ACE_TEXT ("\t[-?]\n\n"),
+              this->exe_name_.c_str ()));
 }
 

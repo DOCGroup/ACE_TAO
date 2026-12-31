@@ -44,7 +44,7 @@ public:
 
 private:
   /// ORB pointer.
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_;
 
   ACE_Hash_Map_Manager_Ex < CORBA::String_var,
                             CORBA::Long,

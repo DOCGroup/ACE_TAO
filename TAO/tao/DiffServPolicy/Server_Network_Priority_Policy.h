@@ -38,8 +38,6 @@ class TAO_DiffServPolicy_Export TAO_Server_Network_Priority_Policy
     public ::CORBA::LocalObject
 {
 public:
-  TAO_Server_Network_Priority_Policy &operator= (TAO_Server_Network_Priority_Policy const &) = delete;
-  TAO_Server_Network_Priority_Policy &operator= (TAO_Server_Network_Priority_Policy &&) = delete;
   TAO_Server_Network_Priority_Policy () = default;
 
   TAO_Server_Network_Priority_Policy (
@@ -84,6 +82,8 @@ public:
   /// This method reads the object state from a CDR representation.
   CORBA::Boolean _tao_decode (TAO_InputCDR &in_cdr) override;
 
+  TAO_Server_Network_Priority_Policy &operator= (TAO_Server_Network_Priority_Policy const &) = delete;
+  TAO_Server_Network_Priority_Policy &operator= (TAO_Server_Network_Priority_Policy &&) = delete;
 protected:
   ~TAO_Server_Network_Priority_Policy () override;
 

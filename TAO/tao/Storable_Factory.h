@@ -7,7 +7,6 @@
 #define TAO_STORABLE_FACTORY_H
 
 #include /**/ "ace/pre.h"
-#include <string>
 #include "ace/config-lite.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -15,8 +14,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "tao/Storable_Base.h"
-
-#include "ace/SString.h"
+#include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

@@ -20,11 +20,6 @@
 #include "orbsvcs/CosConcurrencyControlC.h"
 #include "orbsvcs/Concurrency/concurrency_serv_export.h"
 
-/// This constant defines the number of lock modes. There is really no
-/// way to set this constant dynamically because the nuber of lock
-/// modes are not stated as part of the IDL.
-#define NUMBER_OF_LOCK_MODES 5
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -42,16 +37,17 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Concurrency_Serv_Export CC_Lock
 {
 public:
-  CC_Lock &operator = (CC_Lock const &) = delete;
-  CC_Lock &operator = (CC_Lock &&) = delete;
   /// Creates the lock with mode = intention_read (weakest)
-  CC_Lock ();
+  CC_Lock () = default;
 
   /// Creates the lock with the desired mode
-  CC_Lock (CosConcurrencyControl::lock_mode mode);
+  explicit CC_Lock (CosConcurrencyControl::lock_mode mode);
+  ~CC_Lock () = default;
 
-  /// Deletes the lock
-  ~CC_Lock ();
+  CC_Lock (CC_Lock const &) = delete;
+  CC_Lock &operator = (CC_Lock const &) = delete;
+  CC_Lock (CC_Lock &&) = delete;
+  CC_Lock &operator = (CC_Lock &&) = delete;
 
   /// Acquires this lock. Blocks until lock is obtained
   void lock ();
@@ -89,14 +85,21 @@ public:
 
 protected:
   /// Holds the lock's mode.
-  CosConcurrencyControl::lock_mode mode_;
+  CosConcurrencyControl::lock_mode mode_ {CosConcurrencyControl::intention_read};
 
 private:
   /// If greater than zero the lock is held (that number of times).
   int lock_held_ {};
 
   /// Defines the compatibility of the locks.
-  static CORBA::Boolean compatible_[NUMBER_OF_LOCK_MODES][NUMBER_OF_LOCK_MODES];
+  static constexpr int number_of_lock_modes = 5;
+  inline static constexpr CORBA::Boolean compatible_[number_of_lock_modes][number_of_lock_modes] = {
+    {true, false, true, true, false},
+    {false, false, false, false, false},
+    {true, false, false, true, false},
+    {true, false, true, true, true},
+    {false, false, false, true, true}
+  };
 };
 
 /**
@@ -112,8 +115,8 @@ private:
 class TAO_Concurrency_Serv_Export CC_LockModeIterator
 {
 public:
-  CC_LockModeIterator();
-  ~CC_LockModeIterator();
+  CC_LockModeIterator () = default;
+  ~CC_LockModeIterator () = default;
 
   /// Reset the iterator to the first element
   void First();
@@ -129,7 +132,7 @@ public:
   CosConcurrencyControl::lock_mode GetLockMode () const;
 
 private:
-  CosConcurrencyControl::lock_mode current_;
+  CosConcurrencyControl::lock_mode current_ {CosConcurrencyControl::intention_read};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -24,7 +24,7 @@ public:
   int close (u_long flags) override;
 
 protected:
-  CommandTask (int command);
+  explicit CommandTask (int command);
 
   virtual int process (Command *message);
 

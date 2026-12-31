@@ -1,9 +1,7 @@
 #include "Receiver.h"
 
 Receiver::Receiver (CORBA::ORB_ptr orb)
-  :  message_count_ (0)
-  ,  byte_count_ (0)
-  , orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 

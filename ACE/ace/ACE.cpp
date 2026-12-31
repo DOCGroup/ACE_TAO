@@ -1,5 +1,4 @@
 #include "ace/ACE.h"
-#include <iterator>
 
 #include "ace/Basic_Types.h"
 #include "ace/Handle_Set.h"
@@ -10,7 +9,6 @@
 #include "ace/Flag_Manip.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/OS_NS_stdio.h"
@@ -24,6 +22,10 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_TLI.h"
 #include "ace/Truncate.h"
+
+#include <cstring>
+#include <cwchar>
+#include <iterator>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/ACE.inl"
@@ -379,7 +381,7 @@ ACE::hash_pjw (wchar_t const *str, size_t len)
 u_long
 ACE::hash_pjw (wchar_t const *str)
 {
-  return ACE::hash_pjw (str, ACE_OS::strlen (str));
+  return ACE::hash_pjw (str, std::wcslen (str));
 }
 #endif /* ACE_HAS_WCHAR */
 
@@ -2321,8 +2323,19 @@ ACE::handle_ready (ACE_HANDLE handle,
 
   int const result = ACE_OS::poll (&fds, 1, timeout);
 #else
+#if !defined (ACE_WIN32)
+  if (handle < 0 || handle >= ACE_FD_SETSIZE)
+    {
+      errno = EINVAL;
+      return -1;
+    }
+#endif /* ! ACE_WIN32 */
+
   ACE_Handle_Set handle_set;
-  handle_set.set_bit (handle);
+  if (handle_set.set_bit_checked (handle) == -1)
+    {
+      return -1;
+    }
 
   // Wait for data or for the timeout to elapse.
   int const select_width = handle_set.select_width ();
@@ -2421,9 +2434,9 @@ ACE::format_hexdump (char const *buffer,
 {
   ACE_TRACE ("ACE::format_hexdump");
 
-  size_t const bytes_per_line = 16;
-  size_t const bytes_per_group = bytes_per_line / 2;
-  size_t const output_chars_per_line = 68;
+  constexpr size_t bytes_per_line = 16;
+  constexpr size_t bytes_per_group = bytes_per_line / 2;
+  constexpr size_t output_chars_per_line = 68;
 
   u_char c;
   ACE_TCHAR textver[bytes_per_line + 1];
@@ -2446,7 +2459,7 @@ ACE::format_hexdump (char const *buffer,
 
       for (j = 0 ; j < bytes_per_line; ++j)
         {
-          c = (u_char) buffer[(i * bytes_per_line) + j];
+          c = static_cast<u_char> (buffer[(i * bytes_per_line) + j]);
           ACE_OS::snprintf (obuf, obuf_sz - (obuf - obuf_start),
                            ACE_TEXT ("%02x "),
                            c);
@@ -2474,7 +2487,7 @@ ACE::format_hexdump (char const *buffer,
     {
       for (i = 0 ; i < size % bytes_per_line; ++i)
         {
-          c = (u_char) buffer[size - size % bytes_per_line + i];
+          c = static_cast<u_char> (buffer[size - size % bytes_per_line + i]);
           ACE_OS::snprintf (obuf, obuf_sz - (obuf - obuf_start),
                            ACE_TEXT ("%02x "),
                            c);
@@ -2560,7 +2573,7 @@ ACE::timestamp (ACE_Time_Value const& time_value,
                     tms.tm_sec,
                     static_cast<long> (cur_time.usec()));
   date_and_time[date_and_timelen - 1] = '\0';
-  return &date_and_time[10 + (return_pointer_to_first_digit != 0)];
+  return date_and_time + 10 + return_pointer_to_first_digit;
 }
 
 /// This function rounds the request to a multiple of the page size.
@@ -2606,10 +2619,21 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   fds.revents = 0;
 
 #else
+#if !defined (ACE_WIN32)
+  if (h < 0 || h >= ACE_FD_SETSIZE)
+    {
+      errno = EINVAL;
+      return ACE_INVALID_HANDLE;
+    }
+#endif /* ! ACE_WIN32 */
+
   ACE_Handle_Set rd_handles;
   ACE_Handle_Set wr_handles;
-  rd_handles.set_bit (h);
-  wr_handles.set_bit (h);
+  if (rd_handles.set_bit_checked (h) == -1
+      || wr_handles.set_bit_checked (h) == -1)
+    {
+      return ACE_INVALID_HANDLE;
+    }
 #endif /* !ACE_WIN32 && ACE_HAS_POLL */
 
 #if defined (ACE_WIN32)
@@ -2617,7 +2641,10 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   // unlike other platforms, where the write bit is set for both success
   // and fail.
   ACE_Handle_Set ex_handles;
-  ex_handles.set_bit (h);
+  if (ex_handles.set_bit_checked (h) == -1)
+    {
+      return ACE_INVALID_HANDLE;
+    }
 #endif /* ACE_WIN32 */
 
   bool need_to_check = false;
@@ -2669,7 +2696,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   // On Win32, ex_handle set indicates a failure. We'll do the check
   // to try and get an errno value, but the connect failed regardless of
   // what getsockopt says about the error.
-  if (ex_handles.is_set (h))
+  if (ex_handles.is_set_checked (h) == 1)
     {
       need_to_check = true;
       known_failure = true;
@@ -2680,7 +2707,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 # if defined (ACE_HAS_POLL)
       need_to_check = (fds.revents & POLLIN) && !(fds.revents & POLLOUT);
 # else
-    need_to_check = rd_handles.is_set (h) && !wr_handles.is_set (h);
+      need_to_check = rd_handles.is_set_checked (h) == 1 && wr_handles.is_set_checked (h) == 0;
 # endif /* ACE_HAS_POLL */
     }
 
@@ -2772,8 +2799,19 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
 
 #else
   // Use the select() implementation rather than poll().
+#if !defined (ACE_WIN32)
+  if (listener < 0 || listener >= ACE_FD_SETSIZE)
+    {
+      errno = EINVAL;
+      return -1;
+    }
+#endif /* ! ACE_WIN32 */
+
   ACE_Handle_Set rd_handle;
-  rd_handle.set_bit (listener);
+  if (rd_handle.set_bit_checked (listener) == -1)
+    {
+      return -1;
+    }
 #endif /* ACE_HAS_POLL */
 
   // We need a loop here if <restart> is enabled.
@@ -2916,7 +2954,7 @@ ACE::fork (ACE_TCHAR const *program_name,
       // Another way to avoid zombies is to ignore or catch the
       // SIGCHLD signal; we don't use that approach here.
 
-      pid_t pid = ACE_OS::fork ();
+      pid_t const pid = ACE_OS::fork ();
       if (pid == 0)
         {
           // The child process forks again to create a grandchild.
@@ -3013,7 +3051,7 @@ ACE::set_handle_limit (int new_limit,
 #if !defined (ACE_LACKS_RLIMIT) && defined (RLIMIT_NOFILE)
   struct rlimit rl;
 
-  ACE_OS::memset ((void *) &rl, 0, sizeof rl);
+  std::memset (&rl, 0, sizeof rl);
   int const r = ACE_OS::getrlimit (RLIMIT_NOFILE, &rl);
   if (r == 0)
     {
@@ -3522,7 +3560,7 @@ ACE::strnew (wchar_t const *s)
       return nullptr;
     }
 
-  size_t const n = ACE_OS::strlen (s) + 1;
+  size_t const n = std::wcslen (s) + 1;
   wchar_t *t {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (t,
@@ -3534,7 +3572,7 @@ ACE::strnew (wchar_t const *s)
   ACE_NEW_RETURN (t, wchar_t[n], nullptr);
 #endif  /* ACE_HAS_ALLOC_HOOKS */
 
-  return ACE_OS::strcpy (t, s);
+  return std::wcscpy (t, s);
 }
 #endif /* ACE_HAS_WCHAR */
 

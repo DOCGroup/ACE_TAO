@@ -51,7 +51,7 @@ public:
   /// Pointer to a member function of ACE_Name_Handler returning ACE_Name_Request
   using REQUEST = ACE_Name_Request (ACE_Name_Handler::*) (ACE_NS_WString *);
 
-  ACE_Name_Handler (ACE_Thread_Manager * = nullptr);
+  explicit ACE_Name_Handler (ACE_Thread_Manager * = nullptr);
 
   /// Activate this instance of @c ACE_Name_Handler (called by the
   /// @c ACE_Strategy_Acceptor).

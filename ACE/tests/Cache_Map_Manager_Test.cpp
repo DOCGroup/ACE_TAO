@@ -22,6 +22,9 @@
 #include "ace/Get_Opt.h"
 #include "Cache_Map_Manager_Test.h"     // Hash_Key class defined in here
 
+#include <memory>
+#include <new>
+
 using KEY = size_t;
 using VALUE = size_t;
 using ATTR = int;
@@ -73,6 +76,17 @@ using MAP_NULL_ADAPTER = ACSA<ATTR, MAP_CACHING_UTILITY, MAP_NULL>;
 using HASH_MAP_CACHE = ACE_Hash_Cache_Map_Manager<KEY, VALUE, Hash_Key, ACE_Equal_To<KEY>, HASH_MAP_CACHING_STRATEGY, ATTR>;
 using MAP_CACHE = ACMM<KEY, VALUE, MAP_MANAGER, MAP_ITERATOR, MAP_REVERSE_ITERATOR, MAP_CACHING_STRATEGY, ATTR>;
 
+static int cleanup_strategy_destruction_count = 0;
+
+class Tracking_Cleanup_Strategy : public ACE_Cleanup_Strategy<KEY, CACHE_VALUE, MAP_MANAGER>
+{
+public:
+  ~Tracking_Cleanup_Strategy () override
+  {
+    ++cleanup_strategy_destruction_count;
+  }
+};
+
 enum Caching_Strategy_Type
 {
   ACE_LFU,
@@ -88,7 +102,25 @@ static int randomize_lookups = 1;
 static int purge_percent = 10;
 static int debug = 0;
 static Caching_Strategy_Type caching_strategy_type = ACE_ALL;
-static KEY *lookup_array = nullptr;
+static std::unique_ptr<KEY[]> lookup_array;
+
+static void
+test_caching_utility_ownership ()
+{
+  int const initial_destruction_count = cleanup_strategy_destruction_count;
+  Tracking_Cleanup_Strategy borrowed_strategy;
+  {
+    MAP_CACHING_UTILITY utility (&borrowed_strategy, false);
+  }
+  ACE_TEST_ASSERT (cleanup_strategy_destruction_count == initial_destruction_count);
+
+  Tracking_Cleanup_Strategy *owned_strategy {};
+  ACE_NEW (owned_strategy, Tracking_Cleanup_Strategy);
+  {
+    MAP_CACHING_UTILITY utility (owned_strategy, true);
+  }
+  ACE_TEST_ASSERT (cleanup_strategy_destruction_count == initial_destruction_count + 1);
+}
 
 static void
 run_iterator_cache (MAP_CACHE &cache)
@@ -229,7 +261,7 @@ find_test_hash_cache (HASH_MAP_CACHE &cache)
   for (size_t i = 0; i < no_of_lookups; ++i)
     {
       VALUE j {};
-      int result = cache.find (lookup_array[i], j);
+      int const result = cache.find (lookup_array[i], j);
 
       ACE_TEST_ASSERT (result != -1);
       ACE_TEST_ASSERT (j == lookup_array[i]);
@@ -261,7 +293,7 @@ purge_test_cache (MAP_CACHE &cache)
   cache.caching_strategy ().purge_percent (purge_percent);
 
   // Purge from cache.
-  int result = cache.purge ();
+  int const result = cache.purge ();
   ACE_TEST_ASSERT (result != -1);
   ACE_UNUSED_ARG (result);
 
@@ -293,7 +325,7 @@ purge_test_hash_cache (HASH_MAP_CACHE &cache)
   cache.caching_strategy ().purge_percent (purge_percent);
 
   // Purge from cache.
-  int result = cache.purge ();
+  int const result = cache.purge ();
   ACE_TEST_ASSERT (result != -1);
   ACE_UNUSED_ARG (result);
 
@@ -324,7 +356,7 @@ functionality_test_cache (MAP_CACHING_STRATEGY &caching_strategy)
        i < iterations;
        ++i, ++j)
     {
-      int result = cache.bind (i, j);
+      int const result = cache.bind (i, j);
       ACE_TEST_ASSERT (result == 0);
       ACE_UNUSED_ARG (result);
 
@@ -368,7 +400,7 @@ functionality_test_hash_cache (HASH_MAP_CACHING_STRATEGY &caching_strategy)
        i < iterations;
        ++i, ++j)
     {
-      int result = cache.bind (i, j);
+      int const result = cache.bind (i, j);
       ACE_TEST_ASSERT (result == 0);
       ACE_UNUSED_ARG (result);
 
@@ -520,7 +552,7 @@ int
 run_main (int argc, ACE_TCHAR *argv[])
 {
   // Validate options.
-  int result = parse_args (argc, argv);
+  int const result = parse_args (argc, argv);
   if (result != 0)
   {
     return result;
@@ -529,6 +561,8 @@ run_main (int argc, ACE_TCHAR *argv[])
   // Start the test only if options are valid.
   ACE_START_TEST (ACE_TEXT ("Cache_Map_Manager_Test"));
 
+  test_caching_utility_ownership ();
+
   // Remove the extra debugging attributes from Log_Msg output.
   ACE_LOG_MSG->clr_flags (ACE_Log_Msg::VERBOSE_LITE);
 
@@ -536,9 +570,12 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_OS::srand (static_cast<u_int> (ACE_OS::time (nullptr)));
 
   // Create the lookup array.
-  ACE_NEW_RETURN (lookup_array,
-                  KEY[no_of_lookups],
-                  -1);
+  lookup_array.reset (new (std::nothrow) KEY[no_of_lookups]);
+  if (!lookup_array)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\nLookup sequence: ")));
@@ -582,8 +619,6 @@ run_main (int argc, ACE_TCHAR *argv[])
     {
       test_caching_strategy_type ();
     }
-
-  delete[] lookup_array;
 
   ACE_LOG_MSG->set_flags (ACE_Log_Msg::VERBOSE_LITE);
   ACE_END_TEST;

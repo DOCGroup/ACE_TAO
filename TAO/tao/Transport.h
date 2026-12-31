@@ -23,9 +23,11 @@
 #include "tao/Incoming_Message_Stack.h"
 #include "tao/Message_Semantics.h"
 #include "ace/Time_Value.h"
+#include "ace/Message_Block.h"
 #include "ace/Basic_Stats.h"
 #include <atomic>
 #include <cstdint>
+#include <memory>
 
 struct iovec;
 
@@ -1063,10 +1065,10 @@ protected:
 
   /// Strategy to decide whether multiple requests can be sent over the
   /// same connection or the connection is exclusive for a request.
-  TAO_Transport_Mux_Strategy *tms_;
+  std::unique_ptr<TAO_Transport_Mux_Strategy> tms_;
 
   /// Strategy for waiting for the reply after sending the request.
-  TAO_Wait_Strategy *ws_;
+  std::unique_ptr<TAO_Wait_Strategy> ws_;
 
   /// Use to check if bidirectional info has been synchronized with
   /// the peer.
@@ -1127,7 +1129,7 @@ protected:
    * a null lock for single-threaded systems, and a real lock for
    * multi-threaded systems.
    */
-  mutable ACE_Lock *handler_lock_;
+  std::unique_ptr<ACE_Lock> handler_lock_;
 
   /// A unique identifier for the transport.
   /**
@@ -1207,7 +1209,7 @@ private:
 
 private:
   /// Our messaging object.
-  TAO_GIOP_Message_Base *messaging_object_;
+  std::unique_ptr<TAO_GIOP_Message_Base> messaging_object_;
 
   /// @@Phil, I think it would be nice if we could think of a way to
   /// do the following.
@@ -1237,7 +1239,7 @@ private:
   bool first_request_;
 
   /// Holds the partial GIOP message (if there is one)
-  ACE_Message_Block* partial_message_;
+  ACE_Message_Block_Unique_Ptr partial_message_;
 
 #if TAO_HAS_SENDFILE == 1
   /// mmap()-based allocator used to allocator output CDR buffers.
@@ -1250,7 +1252,7 @@ private:
 
 #if TAO_HAS_TRANSPORT_CURRENT == 1
   /// Statistics
-  TAO::Transport::Stats* stats_;
+  std::unique_ptr<TAO::Transport::Stats> stats_;
 #endif /* TAO_HAS_TRANSPORT_CURRENT == 1 */
 
   /// Indicate that flushing needs to be done in post_open()
@@ -1259,6 +1261,21 @@ private:
   /// lock for synchronizing Transport OutputCDR access
   mutable TAO_SYNCH_MUTEX output_cdr_mutex_;
 };
+
+/// Decrements a transport's reference count when invoked.
+struct TAO_Export TAO_Transport_Deleter
+{
+  void operator() (TAO_Transport *transport) const noexcept
+  {
+    if (transport != nullptr)
+      {
+        transport->remove_reference ();
+      }
+  }
+};
+
+/// Owning transport pointer that releases its reference on destruction.
+using TAO_Transport_Auto_Ptr = std::unique_ptr<TAO_Transport, TAO_Transport_Deleter>;
 
 #if TAO_HAS_TRANSPORT_CURRENT == 1
 namespace TAO

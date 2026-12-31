@@ -9,7 +9,7 @@
 class CB : public ACE_Event_Handler
 {
 public:
-  CB ();
+  CB () = default;
   CB (CB const &) = delete;
   CB (CB &&) = delete;
   CB &operator= (CB const &) = delete;
@@ -18,7 +18,7 @@ public:
   /// Set the timer id that is being handled by this instance.
   void setID (long timerID);
 
-  // Get the timer id.
+  /// Get the timer id.
   long getID () const;
 
   /// Handle the timeout.

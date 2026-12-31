@@ -15,13 +15,6 @@
 
 #include "AirplaneS.h"
 
-// Forward declarations.
-class Airplane_i;
-
-// Typedefs.
-typedef Airplane_i *Airplane_i_ptr;
-typedef Airplane_i_ptr Airplane_i_ref;
-
 /**
  * @class Airplane_i:
  *
@@ -34,7 +27,7 @@ class Airplane_i: public POA_Paper_Airplane_Server
 {
 public:
   Airplane_i ();
-  ~Airplane_i () override;
+  ~Airplane_i () override = default;
   Airplane_i (Airplane_i const &) = delete;
   Airplane_i &operator= (Airplane_i const &) = delete;
   Airplane_i (Airplane_i &&) = delete;

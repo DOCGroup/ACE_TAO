@@ -15,7 +15,7 @@
 // netstat(1M) to find whether your interface is le0 or ie0
 
 static ACE_TCHAR const *INTERFACE {};
-static char const *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
+static constexpr char MCAST_ADDR[] = ACE_DEFAULT_MULTICAST_ADDR;
 static constexpr u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 
 /// Handles both multicast and stdin events.
@@ -160,9 +160,6 @@ Handler::Handler (u_short const udp_port, char const *ip_addr, ACE_TCHAR const *
     }
 
   // Disable loopbacks.
-  // if (this->mcast_.set_option (IP_MULTICAST_LOOP, 0) == -1 )
-  //   ACE_OS::perror (" can't disable loopbacks " ), ACE_OS::exit (1);
-
   // Register callbacks with the ACE_Reactor.
   else if (reactor.register_handler (this->mcast_.get_handle (),
                                      this,

@@ -14,7 +14,7 @@ template <class CONCURRENCY_IMPL>
 class JAWS_Concurrency_Bridge
 {
 public:
-  JAWS_Concurrency_Bridge (CONCURRENCY_IMPL *impl = nullptr);
+  explicit JAWS_Concurrency_Bridge (CONCURRENCY_IMPL *impl = nullptr);
 
   int putq (JAWS_Protocol_Handler *ph);
   int getq (JAWS_Protocol_Handler *&ph);

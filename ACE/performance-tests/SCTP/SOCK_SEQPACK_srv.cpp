@@ -18,6 +18,8 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_arpa_inet.h"
 
+#include <vector>
+
 // make sure that the code compiles cleanly even if SCTP is not
 // available. If SCTP is not installed, program will exit early in
 // main() with an error message
@@ -37,20 +39,27 @@ extern "C" {
 
 #ifdef ACE_HAS_SCTP
 
+template <typename STREAM>
 struct Stream_Deleter
 {
-  void operator() (ACE_SOCK_SEQPACK_Association *stream) const
+  void operator() (STREAM * stream) const
   {
-    stream->close ();
-    delete stream;
+    if (stream != nullptr)
+      {
+        stream->close ();
+        delete stream;
+      }
   }
 };
 
-using Stream_Ptr = std::unique_ptr<ACE_SOCK_SEQPACK_Association, Stream_Deleter>;
+using Stream_Ptr = std::unique_ptr<ACE_SOCK_SEQPACK_Association, Stream_Deleter<ACE_SOCK_SEQPACK_Association>>;
 
-// Own the connection until setup fails or the worker finishes.
+// structure to bundle arguments for thread functions
 struct ArgStruct
 {
+  ArgStruct () = default;
+  ArgStruct (ArgStruct const &) = delete;
+  ArgStruct (ArgStruct &&) = delete;
   ArgStruct &operator= (ArgStruct const &) = delete;
   ArgStruct &operator= (ArgStruct &&) = delete;
 
@@ -202,6 +211,14 @@ static void run_server (ACE_HANDLE handle)
 
   // extract the data
   hdrCDR >> ACE_InputCDR::to_boolean (byteOrder);
+  if (!hdrCDR.good_bit()){
+    ACE_ERROR((LM_ERROR,
+               ACE_TEXT ("%p\n"),
+               ACE_TEXT ("hdrCDR")));
+
+    return;
+  }
+
   hdrCDR.reset_byte_order(byteOrder);
   hdrCDR >> numIterations;
 
@@ -276,7 +293,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   serverAddr.set(optsMgr.server_port,
                  optsMgr.server_accept_addr,
                  1,
-                 optsMgr.secondary_accept_addrs,
+                 optsMgr.secondary_accept_addrs.data (),
                  optsMgr.num_secondary_accept_addrs);
 
   // this operation creates a socket, binds the specified internet
@@ -302,8 +319,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
                        ACE_TEXT ("get_local_addr")),
                       1);
 
-    sockaddr_in *addresses = new sockaddr_in[ 1 + serverAddr.get_num_secondary_addresses() ];
-    serverAddr.get_addresses( addresses, 1 + serverAddr.get_num_secondary_addresses() ) ;
+    size_t const address_count = 1 + serverAddr.get_num_secondary_addresses ();
+    std::vector<sockaddr_in> addresses (address_count);
+    serverAddr.get_addresses (addresses.data (), addresses.size ());
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%P|%t) Accepting connections, using %C on ")
                 ACE_TEXT ("port %u on interfaces %C"),
@@ -311,13 +329,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
                serverAddr.get_port_number(),
                ACE_OS::inet_ntoa (addresses[0].sin_addr)));
 
-   unsigned int i;
-   for(i=1; i <= serverAddr.get_num_secondary_addresses() ; ++i ) {
+   for (size_t i = 1; i < address_count; ++i) {
      ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" and %C"), ACE_OS::inet_ntoa (addresses[i].sin_addr)));
    }
    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("\n")));
-
-   delete[] addresses;
 
   // this is the stream object that will associated with a completed
   // connection (aka the data mode socket). It will be set when accept
@@ -327,7 +342,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   // a file decriptor set
   ACE_Handle_Set handle_set;
   // add the acceptor socket to the file descriptor set.
-  handle_set.set_bit(acceptor_socket.get_handle());
+  ACE_HANDLE const acceptor_handle = acceptor_socket.get_handle ();
+  if (handle_set.set_bit_checked (acceptor_handle) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "set_bit_checked"), 1);
+    }
 
   for (;;){
     ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
@@ -338,11 +357,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
     // services. So select was needed to wait on both sockets
     // simultaneously. In this test we could just call accept on the
     // one socket.
-    int const result = ACE_OS::select((int) (acceptor_socket.get_handle()) +1,
-                                      (fd_set *) temp,
-                                      nullptr,
-                                      nullptr,
-                                      timeout);
+    int const select_width = temp.select_width ();
+    int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
 
     // check that select did not end with an error.
     if (result == -1)
@@ -355,7 +371,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
                   ACE_TEXT ("(%P|%t) select timed out\n")));
     }
     else { // case where a file descriptor was actually set
-      if (!(temp.is_set(acceptor_socket.get_handle()))){
+      if (temp.is_set_checked (acceptor_socket.get_handle ()) != 1){
         // CANNOT BE REACHED
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n"),

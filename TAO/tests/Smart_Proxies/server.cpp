@@ -113,17 +113,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
 
-      Test_var Test_object =
-        Test::_narrow (object_act.in ());
+      Test_var test_object = Test::_narrow (object_act.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (Test_object.in ());
+      CORBA::String_var ior = orb->object_to_string (test_object.in ());
 
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != nullptr)
         {
-          FILE *output_file =
-            ACE_OS::fopen (ior_output_file, "w");
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file {
+            ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose};
 
           if (output_file == nullptr)
             {
@@ -133,10 +131,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                 1);
             }
 
-          ACE_OS::fprintf (output_file,
-                           "%s",
-                           ior.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
       poa_manager->activate ();

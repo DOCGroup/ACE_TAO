@@ -1,14 +1,13 @@
 #include "Object_Factory_i.h"
-#include <memory>
 #include "Gateway_i.h"
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-ACE_TCHAR const *ior_output_file {};
+#include <memory>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c;
@@ -35,12 +34,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      ACE_TCHAR const *ior_output_file {};
+
       /// Initialize the ORB.
       CORBA::ORB_var orb = CORBA::ORB_init (argc,
                                             argv,
                                             "gateway_server_orb");
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior_output_file) != 0)
       {
         return -1;
       }
@@ -134,13 +135,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       /// If the ior_output_file exists, output the IOR to it.
       if (ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")),
+            ACE_OS::fclose);
           if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("Cannot open output file for writing IOR: %s"),
                                  ior_output_file),
                                 1);
+            }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 

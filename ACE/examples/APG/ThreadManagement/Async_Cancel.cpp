@@ -10,6 +10,9 @@
 class CanceledTask : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  CanceledTask () = default;
+  CanceledTask (CanceledTask const &) = delete;
+  CanceledTask (CanceledTask &&) = delete;
   CanceledTask &operator= (CanceledTask const &) = delete;
   CanceledTask &operator= (CanceledTask &&) = delete;
 

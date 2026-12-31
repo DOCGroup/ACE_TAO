@@ -7,6 +7,7 @@
  */
 
 #include "ace/Task.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -35,7 +36,7 @@ extern "C" STATUS vmeDevCreate (char *);
 class Client_i : public virtual MT_Priority
 {
 public:
-  Client_i ();
+  Client_i () = default;
   ~Client_i () override;
   Client_i (Client_i const &) = delete;
   Client_i (Client_i &&) = delete;
@@ -98,7 +99,7 @@ private:
   void get_context_switches ();
 
   /// Pointer to the high priority client object.
-  Client *high_priority_client_;
+  std::unique_ptr<Client> high_priority_client_ {};
 
   /// Array to hold pointers to the low priority tasks.
   Client **low_priority_client_ {};
@@ -110,7 +111,7 @@ private:
   MT_Priority priority_;
 
   /// Utilization thread.
-  Util_Thread *util_thread_;
+  std::unique_ptr<Util_Thread> util_thread_ {};
 
   /// Utilization thread manager.
   ACE_Thread_Manager util_thread_manager_;
@@ -119,7 +120,7 @@ private:
   ACE_timer_t util_task_duration_ {};
 
   /// Pointer to task state.
-  Task_State *ts_;
+  std::unique_ptr<Task_State> ts_ {};
 
   /// Priority used for the high priority client.
   ACE_Sched_Priority high_priority_ {};
@@ -144,9 +145,9 @@ private:
   /// counter of the number of priorities used within a grain.
   u_int counter_ {};
 
-  // Set a task_name string starting with "@", so we are able to
-  // accurately count the number of context switches.
-  char* task_name_;
+  /// Set a task_name string starting with "@", so we are able to
+  /// accurately count the number of context switches.
+  std::unique_ptr<char[]> task_name_ {};
 
   /// elapsed time for the latency tests.
   ACE_Time_Value delta_ {};

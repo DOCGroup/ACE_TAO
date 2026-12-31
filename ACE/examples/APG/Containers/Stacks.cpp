@@ -2,6 +2,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Containers.h"
 #include "DataElement.h"
+#include <memory>
 
 class StackExample
 {
@@ -34,15 +35,18 @@ int StackExample::run ()
 {
   ACE_TRACE ("StackExample::run");
 
-  ACE_ASSERT(!this->runBoundedStack());
+  int const bounded_stack_result = this->runBoundedStack ();
+  ACE_TEST_ASSERT (bounded_stack_result == 0);
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n# of live objects %d\n"),
               DataElement::numOfActiveObjects()));
 
-  ACE_ASSERT(!this->runFixedStack());
+  int const fixed_stack_result = this->runFixedStack ();
+  ACE_TEST_ASSERT (fixed_stack_result == 0);
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n# of live objects %d\n"),
               DataElement::numOfActiveObjects()));
 
-  ACE_ASSERT(!this->runUnboundedStack());
+  int const unbounded_stack_result = this->runUnboundedStack ();
+  ACE_TEST_ASSERT (unbounded_stack_result == 0);
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n# of live objects %d\n"),
               DataElement::numOfActiveObjects()));
 
@@ -100,8 +104,8 @@ int StackExample::runFixedStack ()
     {
       DataElement *elem {};
       fstack.pop (elem);
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), elem->getData ()));
-      delete elem;
+      std::unique_ptr<DataElement> element_owner {elem};
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), element_owner->getData ()));
     }
 
   return 0;
@@ -117,7 +121,7 @@ int StackExample::runUnboundedStack ()
     {
       DataElement *elem {};
       ACE_NEW_RETURN (elem, DataElement (m), -1);
-      // Push the element on both stacks.
+      // Both ACE stacks hold borrowed raw pointers; this example owns each element.
       ustack.push (elem);
       privateStack_.push (elem);
     }
@@ -133,9 +137,8 @@ int StackExample::runUnboundedStack ()
     {
       DataElement **elem {};
       iter.next (elem);
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"),
-                  (*elem)->getData ()));
-      delete (*elem);
+      std::unique_ptr<DataElement> element_owner {*elem};
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), element_owner->getData ()));
     }
 
   return 0;

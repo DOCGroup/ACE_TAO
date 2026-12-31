@@ -26,7 +26,7 @@ ServerApp::run_i(int argc, ACE_TCHAR* argv[])
   // * Returns -1 if problems are encountered.
   // * Returns 1 if the usage statement was explicitly requested.
   // * Returns 0 otherwise.
-  int const result = this->parse_args(argc, argv);
+  const int result = this->parse_args(argc, argv);
   if (result != 0)
     {
       return result;
@@ -60,7 +60,7 @@ ServerApp::run_i(int argc, ACE_TCHAR* argv[])
                                                  new TAO::CSD::TP_Strategy();
 
   // Tell the strategy to apply itself to the child poa.
-  if (csd_strategy->apply_to(child_poa.in()) == false)
+  if (!csd_strategy->apply_to(child_poa.in()))
     {
       ACE_ERROR((LM_ERROR,
                  "Failed to apply CSD strategy to child poa.\n"));
@@ -136,7 +136,7 @@ ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
 
         case 'n':
           {
-            int const tmp = ACE_OS::atoi(get_opts.opt_arg());
+            const int tmp = ACE_OS::atoi(get_opts.opt_arg());
             if (tmp < 1)
               {
                 ACE_ERROR((LM_ERROR,

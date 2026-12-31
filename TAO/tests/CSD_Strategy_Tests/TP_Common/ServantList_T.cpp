@@ -2,15 +2,6 @@
 #include "AppHelper.h"
 #include "TestAppExceptionC.h"
 
-
-template <typename T>
-ServantList<T>::ServantList() = default;
-
-
-template <typename T>
-ServantList<T>::~ServantList() = default;
-
-
 template <typename T>
 void
 ServantList<T>::create_and_activate(unsigned                num_servants,

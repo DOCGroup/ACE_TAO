@@ -2,7 +2,6 @@
 
 Session_Control::Session_Control (CORBA::ULong session_count)
   : session_count_ (session_count)
-  , success_ (1)
 {
 }
 
@@ -45,8 +44,10 @@ Session_Control::session_finished (CORBA::Boolean success)
                   "ERROR: (%P|%t) Session_Control::session_finished, "
                   "unexpected callback\n"));
     }
-  if (success == 0)
-    this->success_ = 0;
+  if (!success)
+  {
+    this->success_ = false;
+  }
 
   --this->session_count_;
   ACE_DEBUG ((LM_DEBUG,

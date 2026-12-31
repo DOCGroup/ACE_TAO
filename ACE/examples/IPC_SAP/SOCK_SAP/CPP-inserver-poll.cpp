@@ -190,7 +190,8 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       // Wait for client I/O events (handle interrupts).
       while (ACE_OS::poll (poll_array, n_handles) == -1
              && errno == EINTR)
-        continue;
+        {
+        }
 
       handle_data (n_handles);
       handle_connections (peer_acceptor, n_handles);

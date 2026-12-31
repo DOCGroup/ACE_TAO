@@ -2,7 +2,6 @@
 
 #define SPIPE_CONNECTOR_C
 
-#include "ace/OS_NS_string.h"
 #include <cstring>
 #include "ace/SPIPE_Addr.h"
 #include "ace/SPIPE_Connector.h"
@@ -87,22 +86,22 @@ Peer_Handler::handle_input (ACE_HANDLE)
                              ACE_TEXT ("write failed")),
                             -1);
         }
-      else if (n == 0) // Explicitly close the connection.
-        {
-          if (this->peer ().close () == -1)
-            {
-              ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p\n"),
-                             ACE_TEXT ("close")),
-                            1);
-            }
-
-          return -1;
-        }
       else
         {
           this->display_menu ();
         }
+    }
+  else if (n == 0) // Explicitly close the connection.
+    {
+      if (this->peer ().close () == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("close")),
+                            1);
+        }
+
+      return -1;
     }
 
   return 0;
@@ -129,10 +128,8 @@ Peer_Handler::display_menu ()
 }
 
 IPC_Client::IPC_Client ()
-  : iterations_ (0),
-    done_handler_ (end_reactor_event_loop)
+  : done_handler_ (end_reactor_event_loop)
 {
-  ACE_OS::strcpy (rendezvous_, ACE_TEXT ("acepipe"));
 }
 
 // Dynamic linking hooks.
@@ -152,8 +149,9 @@ IPC_Client::init (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Opening %s\n"), rendezvous_));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Opening %s\n"), this->rendezvous_.c_str ()));
 
+  // ACE_Connector owns this handler and may destroy it through close() on failure.
   Peer_Handler *ph {};
 
   ACE_NEW_RETURN (ph,
@@ -162,7 +160,7 @@ IPC_Client::init (int argc, ACE_TCHAR *argv[])
 
   // Connect to the peer, reusing the local addr if necessary.
   if (this->connect (ph,
-                     ACE_SPIPE_Addr (rendezvous_),
+                     ACE_SPIPE_Addr (this->rendezvous_.c_str ()),
                      ACE_Synch_Options::defaults,
                      ACE_sap_any_cast (ACE_SPIPE_Addr &),
                      0,
@@ -210,9 +208,7 @@ IPC_Client::parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'r':
-          ACE_OS::strncpy (rendezvous_,
-                           get_opt.opt_arg (),
-                           sizeof (rendezvous_) / sizeof (ACE_TCHAR));
+          this->rendezvous_ = get_opt.opt_arg ();
           break;
         case 'i':
           this->iterations_ = ACE_OS::atoi (get_opt.opt_arg ());

@@ -75,10 +75,10 @@ namespace ACE
                ACE_UINT32 sid = 0,
                ACE_INET_Addr *proxy = nullptr,
                bool take_proxy = false);
-      Session (Session_Id_t const& id, ACE_INET_Addr *proxy = {}, bool take_proxy = false);
+      explicit Session (Session_Id_t const& id, ACE_INET_Addr *proxy = {}, bool take_proxy = false);
 
-      Session (Session const &other);
-      Session& operator= (Session const &other);
+      Session (Session const& other) = delete;
+      Session& operator= (Session const& other) = delete;
 
       ~Session ();
       Session (Session&& other) = delete;

@@ -14,6 +14,8 @@
 #include "ace/Log_Msg.h"
 #include "ace/CORBA_macros.h"
 
+#include <new>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 int
@@ -26,8 +28,7 @@ TAO::ORBInitializer_Registry::init (int, ACE_TCHAR *[])
   ACE_Service_Config::process_directive
     (ace_svc_desc_TAO_PICurrent_Loader);
 
-  PortableInterceptor::ORBInitializer_ptr temp_orb_initializer =
-    PortableInterceptor::ORBInitializer::_nil ();
+  PortableInterceptor::ORBInitializer_ptr temp_orb_initializer {};
 
   PortableInterceptor::ORBInitializer_var orb_initializer;
 
@@ -95,12 +96,11 @@ TAO::ORBInitializer_Registry::register_orb_initializer (
                  guard,
                  this->lock_);
 
-      // Increase the length of the ORBInitializer array by one.
       size_t const cur_len = this->initializers_.size ();
       size_t const new_len = cur_len + 1;
       if (this->initializers_.size (new_len) != 0)
         {
-          throw ::CORBA::INTERNAL ();
+          throw ::CORBA::NO_MEMORY ();
         }
 
       // Add the given ORBInitializer to the sequence.

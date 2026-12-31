@@ -128,11 +128,13 @@ public:
   friend bool operator== (SnmpTarget const &lhs, SnmpTarget const &rhs);
 
   SnmpTarget &operator= (SnmpTarget const &lhs);
+  SnmpTarget &operator= (SnmpTarget &&) = default;
 
 protected:
   ///     SnmpTarget(const SnmpTarget &);
   SnmpTarget();
   SnmpTarget (SnmpTarget const &) = default;
+  SnmpTarget (SnmpTarget &&) = default;
 
   /// used by derived class instances
   bool validity_ {};
@@ -174,16 +176,17 @@ class ASNMP_Export UdpTarget : public SnmpTarget
 public:
   UdpTarget();
   UdpTarget (UdpTarget const &) = default;
+  UdpTarget (UdpTarget &&) = default;
 
   /**
     * constructor with only address
     * assumes default as public, public
     * can be constructed with IP address object
     */
-  UdpTarget(UdpAddress const &udp);
+  explicit UdpTarget (UdpAddress const &udp);
 
   /// can be constructed with Udp address object TODO: merge addresses
-  UdpTarget(ACE_INET_Addr &ace_inet_addr);
+  explicit UdpTarget (ACE_INET_Addr &ace_inet_addr);
   ~UdpTarget () override;
 
   /// @name Set methods.
@@ -226,6 +229,7 @@ public:
 
   /// overloaded assignment
   UdpTarget &operator= (UdpTarget const &target);
+  UdpTarget &operator= (UdpTarget &&) = default;
 
   /// compare two C targets
   friend bool operator== (UdpTarget const &lhs, UdpTarget const &rhs);
@@ -242,8 +246,6 @@ protected:
   OctetStr read_community_;
   OctetStr write_community_;
   UdpAddress udp_address_;
-  snmp_version version_;
-
   /// to_string() rep of data
   char output_buffer_[MAX_TARGET_STRING_REP] {};
 };

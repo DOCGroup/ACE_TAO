@@ -264,7 +264,7 @@ FileIOHandler::handle_write_file(ACE_Asynch_Write_File::Result const &result)
     if (reader_.read(*mb, mb->space(),
                      (this->block_count_ - 1) * FILE_FRAME_SIZE) != 0)
     {
-      int const errnr = ACE_OS::last_error ();
+      int errnr = ACE_OS::last_error ();
       ACE_DEBUG(
           (LM_INFO, ACE_TEXT("%p [%d]\n"), ACE_TEXT("FileIOHandler read after write failed"), errnr));
       mb->release();
@@ -301,7 +301,7 @@ FileIOHandler::handle_time_out(ACE_Time_Value const & /*tv*/, void const * /*act
                             this->block_count_ * FILE_FRAME_SIZE) == 0)
     {
       ACE_DEBUG((LM_INFO, ACE_TEXT("Successfully queued write of %B bytes\n"), new_mb->length ())); // success
-      this->block_count_ ++; // next block
+      ++this->block_count_; // next block
     }
     else
     {
@@ -330,9 +330,7 @@ run_main(int /*argc*/, ACE_TCHAR * /*argv*/[])
     // start the repeating timer for data transmission
 
     ACE_Time_Value const repeatTime(0, 50000); // 0.05 second time interval
-    ACE_Proactor::instance()->schedule_repeating_timer(fileIOHandler,
-                                                       (void *) (100),
-                                                       repeatTime);
+    ACE_Proactor::instance()->schedule_repeating_timer(fileIOHandler, nullptr, repeatTime);
 
     // Run the Proactor
     ACE_Proactor::instance()->proactor_run_event_loop();

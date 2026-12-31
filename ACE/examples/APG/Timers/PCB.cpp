@@ -1,17 +1,12 @@
-#include "ace/Log_Msg.h"
 #include "PCB.h"
+#include "ace/Log_Msg.h"
 #include "PTimerDispatcher.h"
-
-PCB::PCB() : count_(0)
-{
-  ACE_TRACE ("PCB::PCB");
-}
 
 int PCB::handleEvent (void const *arg)
 {
   ACE_TRACE ("PCB::handleEvent");
 
-  int const *val = static_cast<int const *> (arg);
+  long const *val = static_cast<long const *> (arg);
   ACE_ASSERT ((*val) == timerID_);
 
   ACE_UNUSED_ARG (val);
@@ -22,16 +17,17 @@ int PCB::handleEvent (void const *arg)
   if (count_ == 5)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Reseting interval for timer %d\n"),
+                  ACE_TEXT ("Resetting interval for timer %Ld\n"),
                   timerID_));
 
       // New interval is 10 ms.
-      ACE_Time_Value const interval (0L, 1000L);
-      if (PTimer::instance ()->reset_interval (timerID_, interval) != -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("reset_interval")),
-                          -1);
+      ACE_Time_Value const interval (0, 10000);
+      if (PTimer::instance ()->reset_interval (timerID_, interval) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Cannot reset interval for timer %Ld\n"), timerID_),
+                            -1);
+        }
     }
 
   if (count_++ == 10)

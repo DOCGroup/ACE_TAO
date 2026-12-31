@@ -1,6 +1,5 @@
 #include "test_i.h"
 #include <cstring>
-#include "ace/OS_NS_string.h"
 
 server_i::server_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))

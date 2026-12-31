@@ -59,7 +59,7 @@ class TAO_Intrusive_Ref_Count_Handle
 {
 public:
   /// Default Constructor - enters the "nil" state.
-  TAO_Intrusive_Ref_Count_Handle ();
+  TAO_Intrusive_Ref_Count_Handle () = default;
 
   /// Ctor - By default, takes ownership of passed-in "copy" of reference
   ///        to T.  But the second argument (bool) can be changed from

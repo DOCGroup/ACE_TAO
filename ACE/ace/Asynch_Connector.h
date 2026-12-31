@@ -40,7 +40,7 @@ class ACE_Asynch_Connector : public ACE_Handler
 {
 public:
   /// A do nothing constructor.
-  ACE_Asynch_Connector ();
+  ACE_Asynch_Connector () = default;
 
   /// Virtual destruction
   ~ACE_Asynch_Connector () override = default;

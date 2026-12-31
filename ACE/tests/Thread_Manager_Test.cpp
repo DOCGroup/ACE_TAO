@@ -191,8 +191,8 @@ int
 ThrMgr_Task::svc ()
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Task 0x%x, thread %t waiting to be cancelled\n"),
-              this));
+              ACE_TEXT ("Task %@, thread %t waiting to be cancelled\n"),
+              static_cast<void *> (this)));
   ACE_thread_t const me = ACE_Thread::self ();
   for (int i = 0; i < 30 && !this->thr_mgr ()->testcancel (me); ++i)
     {
@@ -202,14 +202,14 @@ ThrMgr_Task::svc ()
   if (this->thr_mgr ()->testcancel (me))
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Task 0x%x, thread %t cancelled; exiting\n"),
-                  this));
+                  ACE_TEXT ("Task %@, thread %t cancelled; exiting\n"),
+                  static_cast<void *> (this)));
     }
   else
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Task 0x%x, thread %t was not cancelled\n"),
-                  this));
+                  ACE_TEXT ("Task %@, thread %t was not cancelled\n"),
+                  static_cast<void *> (this)));
       ++ThrMgr_Task::errors;
     }
   return 0;
@@ -222,7 +222,8 @@ test_task_record_keeping (ACE_Thread_Manager *mgr)
   int status {};
 
   ThrMgr_Task t1 (mgr), t2 (mgr);
-  int t1_grp (20), t2_grp (30);
+  int const t1_grp (20);
+  int const t2_grp (30);
 
   // Start two tasks, with multiple threads per task. Make sure that
   // task_all_list() works.
@@ -339,7 +340,7 @@ run_main (int, ACE_TCHAR *[])
       if (i < n_threads - 1)
         {
           ACE_NEW_RETURN (thread_name[i], char[32], -1);
-          ACE_OS::snprintf (thread_name[i], 32, ACE_TEXT ("thread%u"), i);
+          ACE_OS::snprintf (thread_name[i], 32, ACE_TEXT ("thread%d"), i);
         }
       else
         {

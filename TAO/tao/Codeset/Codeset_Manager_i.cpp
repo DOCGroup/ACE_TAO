@@ -19,6 +19,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Service_Config.h"
 #include <memory>
+#include <new>
 
 // These numbers are assigned by the OpenGroup, a database is
 // available at
@@ -229,17 +230,15 @@ TAO_Codeset_Manager_i::generate_service_context (TAO_Operation_Details &opd,
 
   // Generating codeset context
   // Assuming the TCS values from Transport will be defaulted
-  TAO_Codeset_Translator_Factory *tf =
+  TAO_Codeset_Translator_Factory * const char_tf =
     dynamic_cast<TAO_Codeset_Translator_Factory*>(trans.char_translator());
 
-  codeset_cntx.char_data =
-    tf ? tf->tcs () : this->codeset_info_.ForCharData.native_code_set;
+  codeset_cntx.char_data = char_tf ? char_tf->tcs () : this->codeset_info_.ForCharData.native_code_set;
 
-  tf =
+  TAO_Codeset_Translator_Factory * const wchar_tf =
     dynamic_cast<TAO_Codeset_Translator_Factory*>(trans.wchar_translator());
 
-  codeset_cntx.wchar_data =
-    tf ? tf->tcs () : this->codeset_info_.ForWcharData.native_code_set;
+  codeset_cntx.wchar_data = wchar_tf ? wchar_tf->tcs () : this->codeset_info_.ForWcharData.native_code_set;
 
   if (TAO_debug_level > 2)
     {
@@ -300,14 +299,6 @@ TAO_Codeset_Manager_i::intersectionOf (CONV_FRAME::CodeSetComponent const &cs_co
   return 0;
 }
 
-int
-TAO_Codeset_Manager_i::isCompatible(CONV_FRAME::CodeSetId cs1,
-                                    CONV_FRAME::CodeSetId cs2 ) const
-{
-  // Call the is_compatible method of ACE_Codeset_Registry
-  return ACE_Codeset_Registry::is_compatible(cs1,cs2);
-}
-
 /// returns the TCS for Char / Wchar
 CONV_FRAME::CodeSetId
 TAO_Codeset_Manager_i::computeTCS (CONV_FRAME::CodeSetComponent const &remote,
@@ -328,11 +319,10 @@ TAO_Codeset_Manager_i::computeTCS (CONV_FRAME::CodeSetComponent const &remote,
       return local.native_code_set;
     }
 
-  CONV_FRAME::CodeSetId tcs;
-
-  if ((tcs = this->intersectionOf (remote, local)) == 0)
+  CONV_FRAME::CodeSetId const tcs = this->intersectionOf (remote, local);
+  if (tcs == 0)
     {
-      if (isCompatible (local.native_code_set, remote.native_code_set))
+      if (ACE_Codeset_Registry::is_compatible (local.native_code_set, remote.native_code_set))
         {
           return remote.native_code_set;
         }
@@ -396,10 +386,15 @@ TAO_Codeset_Manager_i::open(TAO_ORB_Core& core)
     }
 #endif
   //
-  TAO_Codeset_Service_Context_Handler *h = nullptr;
-  ACE_NEW (h,
-           TAO_Codeset_Service_Context_Handler());
-  core.service_context_registry ().bind (IOP::CodeSets, h);
+  std::unique_ptr<TAO_Codeset_Service_Context_Handler> handler {
+    new (std::nothrow) TAO_Codeset_Service_Context_Handler};
+  if (!handler)
+    {
+      errno = ENOMEM;
+      return;
+    }
+  // Transfer ownership to the service-context registry.
+  core.service_context_registry ().bind (IOP::CodeSets, handler.release ());
 
   // add in from the service configurator
   this->codeset_info_.ForCharData.native_code_set = this->char_descriptor_.ncs();
@@ -440,59 +435,54 @@ TAO_Codeset_Manager_i::init_ccs (TAO_Codeset_Descriptor& cd,
   cs_comp.conversion_code_sets.length (static_cast<CORBA::ULong> (cd.num_translators ()));
 
   CORBA::ULong index {};
-  TAO_Codeset_Descriptor::Translator_Node *tlist = cd.translators();
-
-  for (index = 0; tlist; tlist = tlist->next_)
+  for (TAO_Codeset_Descriptor::Translator_Node &tlist : cd.translators ())
     {
-      tlist->translator_factory_ =
-        ACE_Dynamic_Service<TAO_Codeset_Translator_Factory>::instance
-        (tlist->name_);
+      tlist.translator_factory_ = ACE_Dynamic_Service<TAO_Codeset_Translator_Factory>::instance (tlist.name_.c_str ());
 
-      if (tlist->translator_factory_ == nullptr)
+      if (tlist.translator_factory_ == nullptr)
         {
           if (TAO_debug_level)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::")
-                          ACE_TEXT ("init_ccs, Unable to load ")
-                          ACE_TEXT ("code set translator <%s>, %m\n"),
-                          tlist->name_));
+                        ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::")
+                        ACE_TEXT ("init_ccs, Unable to load ")
+                        ACE_TEXT ("code set translator <%s>, %m\n"),
+                        tlist.name_.c_str ()));
             }
           continue;
         }
 
-      if (tlist->translator_factory_->ncs() != cs_comp.native_code_set)
+      if (tlist.translator_factory_->ncs() != cs_comp.native_code_set)
         {
           if (TAO_debug_level)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::")
-                          ACE_TEXT ("init_ccs, codeset translator <%s> ")
-                          ACE_TEXT ("has wrong ncs (%d), %m\n"),
-                          tlist->name_,
-                          tlist->translator_factory_->ncs()));
+                        ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::")
+                        ACE_TEXT ("init_ccs, codeset translator <%s> ")
+                        ACE_TEXT ("has wrong ncs (%d), %m\n"),
+                        tlist.name_.c_str (),
+                        tlist.translator_factory_->ncs()));
             }
-          tlist->translator_factory_ = nullptr;
+          tlist.translator_factory_ = nullptr;
           continue;
         }
 
       // this is a special case for the utf16 bom translator.
-      if (tlist->translator_factory_->tcs() ==  cs_comp.native_code_set)
+      if (tlist.translator_factory_->tcs() ==  cs_comp.native_code_set)
       {
         continue;
       }
 
-      cs_comp.conversion_code_sets[index++] =
-        tlist->translator_factory_->tcs();
+      cs_comp.conversion_code_sets[index++] = tlist.translator_factory_->tcs();
       if (TAO_debug_level > 2)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::")
                       ACE_TEXT ("init_ccs, Loaded Codeset translator ")
                       ACE_TEXT ("<%s>, ncs = %08x tcs = %08x\n"),
-                      tlist->name_,
-                      tlist->translator_factory_->ncs(),
-                      tlist->translator_factory_->tcs()
+                      tlist.name_.c_str (),
+                      tlist.translator_factory_->ncs(),
+                      tlist.translator_factory_->tcs()
                       ));
         }
     }
@@ -526,11 +516,10 @@ TAO_Codeset_Translator_Base *
 TAO_Codeset_Manager_i::get_translator_i (TAO_Codeset_Descriptor const &cd,
                                          CONV_FRAME::CodeSetId tcs) const
 {
-  for (TAO_Codeset_Descriptor::Translator_Node *tlist = cd.translators();
-       tlist; tlist = tlist->next_)
+  for (TAO_Codeset_Descriptor::Translator_Node const &tlist : cd.translators ())
     {
-      TAO_Codeset_Translator_Factory * const fact = tlist->translator_factory_;
-      if (fact && tcs == fact->tcs ())
+      TAO_Codeset_Translator_Factory * const fact = tlist.translator_factory_;
+      if (fact != nullptr && tcs == fact->tcs ())
       {
         return fact;
       }

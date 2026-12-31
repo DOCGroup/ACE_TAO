@@ -123,7 +123,6 @@ Client::test_define_property ()
   anyval <<= l;
   l = 931233;
   anyval >>= l;
-  CORBA::Any newany(anyval);
   propsetdef_->define_property ("long_property",
                                 anyval);
 
@@ -183,10 +182,12 @@ Client::test_get_all_property_names ()
         {
           CORBA::ULong const len = names_var->length ();
 
-          for (CORBA::ULong ni {}; ni < len; ni++)
-            ACE_DEBUG ((LM_DEBUG,
+          for (CORBA::ULong ni {}; ni < len; ++ni)
+        {
+              ACE_DEBUG ((LM_DEBUG,
                           "%C\n",
                           static_cast<char const*> (names_var [ni])));
+        }
         }
 
       // Iterate thru and print out the names in the iterator, if any.
@@ -203,7 +204,7 @@ Client::test_get_all_property_names ()
           // Get the values back on a _var variable.
           CosPropertyService::PropertyName_var name_var = name_out.ptr ();
 
-          while (next_one_result == 1)
+          while (next_one_result)
             {
               ACE_DEBUG ((LM_DEBUG, "%C\n", name_var.in ()));
 
@@ -227,15 +228,8 @@ Client::test_get_properties ()
   // Get float_property, string_property and no_property. If return
   // value is false and type is tc_void then that name is not there in
   // the PropertySet.
-  CosPropertyService::PropertyNames_var names;
-  CosPropertyService::PropertyNames     *names_ptr;
-
-  ACE_NEW_RETURN (names_ptr,
-                  CosPropertyService::PropertyNames,
-                  -1);
-  names = names_ptr;
-
-  names->length (3);
+  CosPropertyService::PropertyNames names;
+  names.length (3);
   names [0u] = CORBA::string_dup ("float_property");
   //names [1] = CORBA::string_dup ("string_property");
   names [1u] = CORBA::string_dup ("long_property");
@@ -246,7 +240,7 @@ Client::test_get_properties ()
   CosPropertyService::Properties_out properties_out (properties_ptr);
 
   // Get the properties.
-  CORBA::Boolean const return_val = propsetdef_->get_properties (names.in (), properties_out);
+  CORBA::Boolean const return_val = propsetdef_->get_properties (names, properties_out);
   ACE_UNUSED_ARG (return_val);
 
   // Get the value to the _var.
@@ -260,7 +254,7 @@ Client::test_get_properties ()
           // _tc_void typed values.
           CORBA::ULong const len = properties->length ();
 
-          for (CORBA::ULong pi {}; pi < len; pi++)
+          for (CORBA::ULong pi {}; pi < len; ++pi)
             {
               // Print the name.
               ACE_DEBUG ((LM_DEBUG, "%C : ", static_cast<char const*> (properties [pi].property_name.in ())));
@@ -288,7 +282,7 @@ Client::test_get_properties ()
                 }
               else if (properties [pi].property_value >>= float_val)
                 {
-                  ACE_DEBUG ((LM_DEBUG, "%f\n", long_val));
+                  ACE_DEBUG ((LM_DEBUG, "%f\n", float_val));
                 }
               else if (properties [pi].property_value >>= double_val)
                 {
@@ -444,7 +438,7 @@ Client::test_get_all_properties ()
         {
           CORBA::ULong const len = properties->length ();
 
-          for (CORBA::ULong pi {}; pi < len; pi++)
+          for (CORBA::ULong pi {}; pi < len; ++pi)
             {
               // Print the property_name.
               ACE_DEBUG ((LM_DEBUG, "%C : ", properties [pi].property_name.in ()));
@@ -491,7 +485,7 @@ Client::test_get_all_properties ()
           // Get the value to the _var variable.
           CosPropertyService::Property_var property = property_out.ptr ();
 
-          while (next_one_result != 0)
+          while (next_one_result)
             {
               ACE_DEBUG ((LM_DEBUG, "%C : ", property->property_name.in ()));
 
@@ -574,7 +568,6 @@ Client::test_define_property_with_mode ()
   anyval <<= l;
   l = 931233;
   anyval >>= l;
-  CORBA::Any newany(anyval);
   propsetdef_->define_property_with_mode ("long_property",
                                           anyval,
                                           CosPropertyService::fixed_normal);

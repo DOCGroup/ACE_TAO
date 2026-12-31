@@ -1,12 +1,12 @@
 #include "TestServer.h"
 
-#include <ace/streams.h>
+#include <iostream>
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
-  {
-    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+    {
+      CORBA::ORB_var orb (CORBA::ORB_init (argc, argv));
 
       TestServer server (orb.in (), argc, argv);
       server.run ();
@@ -15,8 +15,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 0;
     }
   catch (CORBA::Exception const &ex)
-  {
-    cerr << "CORBA error: " << ex << endl;
-  }
+    {
+      std::cerr << "CORBA error: " << ex << std::endl;
+    }
   return 1;
 }

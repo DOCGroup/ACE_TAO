@@ -5,7 +5,6 @@
  */
 
 #include "ace/Get_Opt.h"
-#include "ace/OS_NS_string.h"
 #include "testC.h"
 #include "Smart_Proxy_Impl.h"
 
@@ -16,8 +15,8 @@ struct Options
   bool one_shot_factory {true};
 };
 
-int
-parse_args (int argc, ACE_TCHAR *argv[], Options &options)
+static int
+parse_args (Options &options, int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("i:j:f:"));
   int c;
@@ -31,8 +30,8 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
       case 'j':
         options.ior2 = get_opts.opt_arg ();
         break;
-       case 'f':
-        options.one_shot_factory = ACE_OS::atoi (get_opts.opt_arg ());
+      case 'f':
+        options.one_shot_factory = ACE_OS::atoi (get_opts.opt_arg ()) != 0;
         break;
       case '?':
       default:
@@ -47,23 +46,12 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 }
 
 int
-run_test (CORBA::ORB_ptr orb_ptr,
-          int target, Options const &options)
+run_test (CORBA::ORB_ptr orb_ptr, ACE_TCHAR const *ior)
 {
   CORBA::ORB_var orb = CORBA::ORB::_duplicate (orb_ptr);
-  CORBA::Object_var object;
   try
     {
-      if (target == 1)
-        {
-          object =
-            orb->string_to_object (options.ior1);
-        }
-      else
-        {
-          object =
-            orb->string_to_object (options.ior2);
-        }
+      CORBA::Object_var object = orb->string_to_object (ior);
 
       Test_var server =
         Test::_narrow (object.in ());
@@ -89,13 +77,12 @@ run_test (CORBA::ORB_ptr orb_ptr,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      Options options;
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv, options) != 0)
+      if (parse_args (options, argc, argv) != 0)
       {
         return 1;
       }
@@ -117,8 +104,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_UNUSED_ARG (test_factory);
 
-      run_test (orb.in (), 1, options);
-      run_test (orb.in (), 2, options);
+      run_test (orb.in (), options.ior1);
+      run_test (orb.in (), options.ior2);
 
       orb->destroy ();
     }

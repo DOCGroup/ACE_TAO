@@ -7,13 +7,11 @@
  *  @author  Irfan Pyarali
  */
 #include "testS.h"
+#include "tao/PortableServer/ServantLocatorC.h"
 #include <cstring>
 #include <memory>
-#include "tao/PortableServer/ServantLocatorC.h"
-#include "tao/CDR.h"
 
-int postCount = 0;
-int errorCount {};
+static int errorCount {};
 
 class test_i :
   public virtual POA_test
@@ -123,7 +121,6 @@ Servant_Locator::postinvoke (PortableServer::ObjectId const &oid,
                              PortableServer::ServantLocator::Cookie,
                              PortableServer::Servant)
 {
-  ++postCount;
   CORBA::String_var name =
     PortableServer::ObjectId_to_string (oid);
 

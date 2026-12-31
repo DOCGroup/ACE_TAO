@@ -106,7 +106,7 @@ private:
   TAO_SYNCH_MUTEX lock_;
 
   /// Be verbose about the progress of the test
-  int verbose_;
+  bool verbose_;
 };
 
 inline
@@ -118,10 +118,11 @@ RND_Supplier::RND_Supplier (bool verbose)
 class RND_Driver
 {
 public:
-  RND_Driver &operator= (RND_Driver const &) = delete;
   RND_Driver ();
   RND_Driver (RND_Driver &&) = delete;
   RND_Driver &operator= (RND_Driver &&) = delete;
+  RND_Driver (RND_Driver const &) = delete;
+  RND_Driver &operator= (RND_Driver const &) = delete;
 
   /// Run the test
   int run (int argc, ACE_TCHAR *argv[]);
@@ -131,9 +132,6 @@ public:
 
   /// One of the consumers has received an event
   void event (RtecEventComm::Event const &e);
-
-private:
-  RND_Driver (RND_Driver const &);
 
 private:
   /// The main timer
@@ -146,19 +144,22 @@ private:
   int nsuppliers_;
 
   /// The suppliers
+  // The servants are reference-counted by PortableServer; this array stores
+  // the raw servant pointers until they are deactivated and _remove_ref()'d.
   RND_Supplier **suppliers_ {};
 
   /// Number of consumers
   int nconsumers_;
 
   /// The consumers
+  // See suppliers_: the array does not own the reference-counted servants.
   RND_Consumer **consumers_ {};
 
   /// Maximum recursion
   int max_recursion_;
 
   /// Be verbose about the progress of the test
-  bool verbose_;
+  int verbose_;
 
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin_;
   RtecEventChannelAdmin::SupplierAdmin_var supplier_admin_;

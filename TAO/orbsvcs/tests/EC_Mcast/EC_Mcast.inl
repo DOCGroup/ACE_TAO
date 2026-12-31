@@ -7,7 +7,7 @@ ECM_Federation::sender_local_addr (ACE_INET_Addr& addr)
 ACE_INLINE char const*
 ECM_Federation::name () const
 {
-  return this->name_;
+  return this->name_.c_str ();
 }
 
 ACE_INLINE CORBA::UShort
@@ -16,48 +16,52 @@ ECM_Federation::mcast_port () const
   return this->mcast_port_;
 }
 
-ACE_INLINE int
+ACE_INLINE size_t
 ECM_Federation::supplier_types () const
 {
-  return this->supplier_types_;
+  return this->supplier_names_.size ();
 }
 
 ACE_INLINE char const*
-ECM_Federation::supplier_name (CORBA::ULong i) const
+ECM_Federation::supplier_name (size_t i) const
 {
-  if (i < static_cast<CORBA::ULong> (this->supplier_types_))
-    return this->supplier_names_[i];
+  if (i < this->supplier_names_.size ())
+    {
+      return this->supplier_names_[i].c_str ();
+    }
   return nullptr;
 }
 
 ACE_INLINE CORBA::ULong
-ECM_Federation::supplier_ipaddr (CORBA::ULong i) const
+ECM_Federation::supplier_ipaddr (size_t i) const
 {
-  if (i < static_cast<CORBA::ULong> (this->supplier_types_))
+  if (i < this->supplier_ipaddr_.size ())
     {
       return this->supplier_ipaddr_[i];
     }
   return 0;
 }
 
-ACE_INLINE int
+ACE_INLINE size_t
 ECM_Federation::consumer_types () const
 {
-  return this->consumer_types_;
+  return this->consumer_names_.size ();
 }
 
 ACE_INLINE char const*
-ECM_Federation::consumer_name (CORBA::ULong i) const
+ECM_Federation::consumer_name (size_t i) const
 {
-  if (i < static_cast<CORBA::ULong> (this->consumer_types_))
-    return this->consumer_names_[i];
+  if (i < this->consumer_names_.size ())
+    {
+      return this->consumer_names_[i].c_str ();
+    }
   return nullptr;
 }
 
 ACE_INLINE CORBA::ULong
-ECM_Federation::consumer_ipaddr (CORBA::ULong i) const
+ECM_Federation::consumer_ipaddr (size_t i) const
 {
-  if (i < static_cast<CORBA::ULong> (this->consumer_types_))
+  if (i < this->consumer_ipaddr_.size ())
     {
       return this->consumer_ipaddr_[i];
     }
@@ -82,38 +86,38 @@ ECM_Local_Federation::mcast_port () const
   return this->federation_->mcast_port ();
 }
 
-ACE_INLINE int
+ACE_INLINE size_t
 ECM_Local_Federation::supplier_types () const
 {
   return this->federation_->supplier_types ();
 }
 
 ACE_INLINE char const*
-ECM_Local_Federation::supplier_name (CORBA::ULong i) const
+ECM_Local_Federation::supplier_name (size_t i) const
 {
   return this->federation_->supplier_name (i);
 }
 
 ACE_INLINE CORBA::ULong
-ECM_Local_Federation::supplier_ipaddr (CORBA::ULong i) const
+ECM_Local_Federation::supplier_ipaddr (size_t i) const
 {
   return this->federation_->supplier_ipaddr (i);
 }
 
-ACE_INLINE int
+ACE_INLINE size_t
 ECM_Local_Federation::consumer_types () const
 {
   return this->federation_->consumer_types ();
 }
 
 ACE_INLINE char const*
-ECM_Local_Federation::consumer_name (CORBA::ULong i) const
+ECM_Local_Federation::consumer_name (size_t i) const
 {
   return this->federation_->consumer_name (i);
 }
 
 ACE_INLINE CORBA::ULong
-ECM_Local_Federation::consumer_ipaddr (CORBA::ULong i) const
+ECM_Local_Federation::consumer_ipaddr (size_t i) const
 {
   return this->federation_->consumer_ipaddr (i);
 }

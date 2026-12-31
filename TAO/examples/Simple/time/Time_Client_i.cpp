@@ -3,16 +3,6 @@
 
 // This is the interface program that accesses the remote object
 
-Time_Client_i::Time_Client_i ()
-{
-  //no-op
-}
-
-Time_Client_i::~Time_Client_i ()
-{
-  //no-op
-}
-
 int
 Time_Client_i::run (char const *name,
                     int argc,
@@ -45,7 +35,7 @@ Time_Client_i::run (char const *name,
                   ACE_TEXT ("string time is %s\n"),
                   ascii_timedate));
 
-      if (client_.do_shutdown () == 1)
+      if (client_.do_shutdown ())
       {
         client_->shutdown ();
       }

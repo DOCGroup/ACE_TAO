@@ -1,7 +1,8 @@
 #include "testC.h"
 #include "ace/Get_Opt.h"
+#include <string>
 
-ACE_TCHAR const *ior = ACE_TEXT("file://server.ior");
+static std::basic_string<ACE_TCHAR> ior = ACE_TEXT ("file://server.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -41,7 +42,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const tmp = orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior.c_str ());
 
       SimpleStrings_var const server = SimpleStrings::_narrow (tmp.in ());
 
@@ -49,7 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil SimpleStrings reference <%s>\n",
-                             ior),
+                             ior.c_str ()),
                             1);
         }
 

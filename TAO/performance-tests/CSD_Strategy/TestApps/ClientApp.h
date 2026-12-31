@@ -28,7 +28,6 @@ private:
   int init (int argc, ACE_TCHAR *argv[]);
   void client_setup ();
   int run_engine ();
-  void cleanup();
 
   // Helper methods used by the methods above.
   int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -44,10 +43,10 @@ private:
 
   CORBA::ORB_var orb_;
   ACE_TString exe_name_;
-  ACE_TString         ior_;
+  ACE_TString ior_ {ACE_TEXT("Not Set")};
   ClientEngine_Handle engine_;
   unsigned client_id_ {};
-  unsigned            num_loops_;
+  unsigned num_loops_ {1};
 };
 
 #endif

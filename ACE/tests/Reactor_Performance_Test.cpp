@@ -9,8 +9,8 @@
 #include "test_config.h"
 #include "Reactor_Performance_Test.h"
 
-#include "ace/Acceptor.h"
 #include <memory>
+#include "ace/Acceptor.h"
 #include "ace/Connector.h"
 #include "ace/Get_Opt.h"
 #include "ace/Profile_Timer.h"
@@ -19,7 +19,6 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/Select_Reactor.h"
 #include "ace/WFMO_Reactor.h"
-#include <utility>
 
 #if defined (ACE_HAS_THREADS) && !defined ACE_LACKS_ACCEPT
 
@@ -218,14 +217,16 @@ client (void *arg)
     {
       // Print out the connections that failed...
       for (i = 0; i < opt_nconnections; ++i)
-        if (failed_svc_handlers.get ()[i])
-          {
-            ACE_INET_Addr failed_addr = addresses.get()[i];
-            ACE_ERROR ((LM_ERROR,
+        {
+          if (failed_svc_handlers.get ()[i])
+            {
+              ACE_INET_Addr failed_addr = addresses.get()[i];
+              ACE_ERROR ((LM_ERROR,
                           ACE_TEXT ("(%t) connection failed to %C, %d\n"),
                           failed_addr.get_host_name (),
                           failed_addr.get_port_number ()));
-          }
+            }
+        }
       return ACE_THR_FUNC_RETURN_NULL;
     }
 
@@ -233,12 +234,18 @@ client (void *arg)
   // ACE_Svc_handler pointers in each writers[] position.  Iterate to
   // send data
   for (int j = 0; j < opt_nloops; ++j)
-    for (i = 0; i < opt_nconnections; ++i)
-      if (writers[i]->send_data () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%t) %p\n"),
-                           ACE_TEXT ("writer::send_data")),
-                          0);
+    {
+      for (i = 0; i < opt_nconnections; ++i)
+        {
+          if (writers[i]->send_data () == -1)
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%t) %p\n"),
+                          ACE_TEXT ("writer::send_data")));
+              return ACE_THR_FUNC_RETURN_NULL;
+            }
+        }
+    }
   // Cleanup
   for (i = 0; i < opt_nconnections; ++i)
     {
@@ -352,15 +359,6 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   // Manage memory automagically.
   std::unique_ptr<ACE_Reactor> reactor (ACE_Reactor::instance ());
-  std::unique_ptr<ACE_Reactor_Impl> impl;
-
-  // If we are using other that the default implementation, we must
-  // clean up.
-  if (opt_select_reactor || opt_wfmo_reactor)
-    {
-      std::unique_ptr<ACE_Reactor_Impl> auto_impl (ACE_Reactor::instance ()->implementation ());
-      impl = std::move(auto_impl);
-    }
 
   Read_Handler::set_countdown (opt_nconnections);
 

@@ -50,11 +50,12 @@
 
 #define WSAEVENT                HANDLE
 
-typedef struct _WSANETWORKEVENTS
+struct WSANETWORKEVENTS
 {
   long lNetworkEvents;
   int iErrorCode[FD_MAX_EVENTS];
-} WSANETWORKEVENTS, FAR * LPWSANETWORKEVENTS;
+};
+using LPWSANETWORKEVENTS = WSANETWORKEVENTS *;
 
 int WSAEventSelect (SOCKET s,
                     WSAEVENT hEventObject,

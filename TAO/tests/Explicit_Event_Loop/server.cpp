@@ -12,13 +12,15 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_time.h"
+#include "ace/SString.h"
 #include <memory>
+
+bool done {};
 
 struct Server_Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("server.ior")};
+  ACE_TString ior_output_file {ACE_TEXT ("server.ior")};
 };
-int done {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
@@ -38,9 +40,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
+                           ACE_TEXT ("usage: %s -o <iorfile>\n"),
                            argv [0]),
                           -1);
       }
@@ -53,7 +53,12 @@ Time_impl::
 get_gmt ()
 {
   time_t const time_now = ACE_OS::time (nullptr);
-  struct tm *time_p = ACE_OS::gmtime (&time_now);
+  tm time_parts {};
+  tm const *const time_p = ACE_OS::gmtime_r (&time_now, &time_parts);
+  if (time_p == nullptr)
+    {
+      throw CORBA::INTERNAL ();
+    }
 
   TimeOfDay tod {};
   tod.hour = time_p->tm_hour;
@@ -75,7 +80,7 @@ void do_something_else ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
+  Server_Options options;
   try
     {
       // Initialize orb
@@ -113,18 +118,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "%C\n",
                   str.in ()));
 
-      if (options.ior_output_file != 0)
+      if (!options.ior_output_file.empty ())
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
 
           if (!output_file)
             {
               ACE_ERROR_RETURN ((
                   LM_ERROR,
-                  "Cannot open output file for writing IOR: %s",
-                  options.ior_output_file
-                ),
+                  ACE_TEXT ("Cannot open output file for writing IOR: %s\n"),
+                  options.ior_output_file.c_str ()),
                 1);
             }
 

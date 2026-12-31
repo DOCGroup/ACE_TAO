@@ -71,9 +71,10 @@ Echo_Client_Request_Interceptor::send_request (PortableInterceptor::ClientReques
                       "(%P|%t) All parameters not available\n"));
         }
 
-      CORBA::ULong first {}, second = 1; // If you dont understand
-                                          // why this is  done, then
-                                          // try changing it.
+      CORBA::ULong const first {};
+      CORBA::ULong const second {1}; // If you dont understand
+                                     // why this is  done, then
+                                     // try changing it.
       if (paramlist[first].mode != CORBA::PARAM_IN ||
           paramlist[second].mode != CORBA::PARAM_OUT)
         {
@@ -137,9 +138,10 @@ Echo_Client_Request_Interceptor::receive_reply (PortableInterceptor::ClientReque
                       "(%P|%t) All parameters not available\n"));
         }
 
-      CORBA::ULong first {}, second = 1; // If you dont understand
-                                          // why this is  done, then
-                                          // try changing it.
+      CORBA::ULong const first {};
+      CORBA::ULong const second {1}; // If you dont understand
+                                     // why this is  done, then
+                                     // try changing it.
       if (paramlist[first].mode != CORBA::PARAM_IN ||
           paramlist[second].mode != CORBA::PARAM_OUT)
         {

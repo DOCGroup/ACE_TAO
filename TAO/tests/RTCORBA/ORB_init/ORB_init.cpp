@@ -1,3 +1,4 @@
+#include <vector>
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/ORB.h"
 #include "ace/Get_Opt.h"
@@ -6,11 +7,8 @@
 int
 test_multiple_orbs (char const *test_name, int argc, ACE_TCHAR *argv[], int iterations, bool rt_orb, bool destroy)
 {
-  CORBA::ORB_var *orbs =
-    new CORBA::ORB_var[iterations];
-
-  RTCORBA::RTORB_var *rt_orbs =
-    new RTCORBA::RTORB_var[iterations];
+  std::vector<CORBA::ORB_var> orbs (iterations);
+  std::vector<RTCORBA::RTORB_var> rt_orbs (iterations);
 
   try
     {
@@ -53,9 +51,6 @@ test_multiple_orbs (char const *test_name, int argc, ACE_TCHAR *argv[], int iter
       ex._tao_print_exception ("Unexpected exception caught in ORB_init");
       return -1;
     }
-
-  delete[] rt_orbs;
-  delete[] orbs;
 
   return 0;
 }

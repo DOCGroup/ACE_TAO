@@ -29,17 +29,40 @@ SOFTWARE INCLUDING WITHOUT LIMITATION, DIRECT, INDIRECT OR CONSEQUENTIAL
 DAMAGES.
 -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+#include <cstring>
+#include <memory>
+#include <string>
+#include <type_traits>
 #include "ace/OS_main.h"
 #include "asnmp/integer.h"
+#include "asnmp/counter.h"
+#include "asnmp/ctr64.h"
+#include "asnmp/gauge.h"
+#include "asnmp/timetick.h"
 #include "test_config.h"
 
+static_assert (std::is_move_constructible_v<SnmpUInt32>
+               && std::is_move_assignable_v<SnmpUInt32>
+               && std::is_move_constructible_v<SnmpInt32>
+               && std::is_move_assignable_v<SnmpInt32>
+               && std::is_move_constructible_v<Counter32>
+               && std::is_move_assignable_v<Counter32>
+               && std::is_move_constructible_v<Counter64>
+               && std::is_move_assignable_v<Counter64>
+               && std::is_move_constructible_v<Gauge32>
+               && std::is_move_assignable_v<Gauge32>
+               && std::is_move_constructible_v<TimeTicks>
+               && std::is_move_assignable_v<TimeTicks>,
+               "ASNMP numeric values accept rvalues through their copy operations");
+
 #if !defined (ACE_WIN32)
-static long l = LONG_MAX, nl = LONG_MIN;  // limits.h
-static unsigned long ul = ULONG_MAX, def = 0;
-static int i = INT_MAX, ni = INT_MIN;
-static unsigned int ui = UINT_MAX;
-static unsigned short us = 10;
-static unsigned short si = 32768;
+static constexpr long l = LONG_MAX, nl = LONG_MIN;  // limits.h
+static constexpr unsigned long ul = ULONG_MAX;
+static constexpr unsigned long def {};
+static constexpr int i = INT_MAX, ni = INT_MIN;
+static constexpr unsigned int ui = UINT_MAX;
+static constexpr unsigned short us = 10;
+static constexpr unsigned short si = 32768;
  #endif /*ACE_WIN32*/
 
 /*
@@ -61,23 +84,22 @@ static void TestInteger32()
 {
 #if !defined (ACE_WIN32)
    SnmpInt32 i1;
-   ACE_ASSERT(i1 == static_cast<long> (def));
+   ACE_TEST_ASSERT(i1 == static_cast<long> (def));
    SnmpInt32 i2(l);
-   ACE_ASSERT(i2 == l);
-   SnmpInt32 i3(nl);
-   ACE_ASSERT(i3 == nl);
-   SnmpInt32 i4(ul);
-   ACE_ASSERT(i4 == static_cast<long> (ul));
-   SnmpInt32 i5(i);
-   ACE_ASSERT(i5 == i);
-   SnmpInt32 i6(ni);
-   ACE_ASSERT(i6 == ni);
-   SnmpInt32 i7(ui);
-   ACE_ASSERT(i7 == static_cast<long> (ui));
-   SnmpInt32 *i8 = new SnmpInt32(i5);
-   ACE_ASSERT(i8 != nullptr);
-   delete i8;
-
+   ACE_TEST_ASSERT(i2 == l);
+   ACE_TEST_ASSERT (std::strcmp (i2.to_string (), std::to_string (l).c_str ()) == 0);
+   SnmpInt32 const i3(nl);
+   ACE_TEST_ASSERT(i3 == nl);
+   SnmpInt32 const i4(ul);
+   ACE_TEST_ASSERT(i4 == static_cast<long> (ul));
+   SnmpInt32 const i5(i);
+   ACE_TEST_ASSERT(i5 == i);
+   SnmpInt32 const i6(ni);
+   ACE_TEST_ASSERT(i6 == ni);
+   SnmpInt32 const i7(ui);
+   ACE_TEST_ASSERT(i7 == static_cast<long> (ui));
+   std::unique_ptr<SnmpInt32> const i8 = std::make_unique<SnmpInt32> (i5);
+   ACE_TEST_ASSERT(i8 != nullptr);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) i1(\"\") [%Ld]\n",
     static_cast<long> (i1)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) i2(\"%Ld\") [%Ld]\n",
@@ -95,15 +117,15 @@ static void TestInteger32()
 
   // assignent
   i1 = i2;  // obj
-  ACE_ASSERT(i1 == i2);
+  ACE_TEST_ASSERT(i1 == i2);
   i1 = i1; // self
-  ACE_ASSERT(i1 == i1);
+  ACE_TEST_ASSERT(i1 == i1);
   i1 = def; // unsigned long
-  ACE_ASSERT(i1 == static_cast<long> (def));
+  ACE_TEST_ASSERT(i1 == static_cast<long> (def));
   i1 = us; // unsigned short
-  ACE_ASSERT(i1 == static_cast<long> (us));
+  ACE_TEST_ASSERT(i1 == static_cast<long> (us));
   i1 = si; // unsigned short
-  ACE_ASSERT(i1 == static_cast<long> (si));
+  ACE_TEST_ASSERT(i1 == static_cast<long> (si));
  #endif /*ACE_WIN32*/
 }
 
@@ -125,23 +147,22 @@ static void TestUnsignedInteger32()
 {
 #if !defined (ACE_WIN32)
    SnmpUInt32 u1;
-   ACE_ASSERT(u1 == def);
-   SnmpUInt32 u2(l);
-   ACE_ASSERT(u2 == static_cast<unsigned long> (l));
-   SnmpUInt32 u3(nl);
-   ACE_ASSERT(u3 == static_cast<unsigned long> (nl));
+   ACE_TEST_ASSERT(u1 == def);
+   SnmpUInt32 const u2(l);
+   ACE_TEST_ASSERT(u2 == static_cast<unsigned long> (l));
+   SnmpUInt32 const u3(nl);
+   ACE_TEST_ASSERT(u3 == static_cast<unsigned long> (nl));
    SnmpUInt32 u4(ul);
-   ACE_ASSERT(u4 == ul);
-   SnmpUInt32 u5(i);
-   ACE_ASSERT(u5 == static_cast<unsigned long> (i));
-   SnmpUInt32 u6(ni);
-   ACE_ASSERT(u6 == static_cast<unsigned long> (ni));
-   SnmpUInt32 u7(ui);
-   ACE_ASSERT(u7 == ui);
-   SnmpUInt32 *u8 = new SnmpUInt32(u5);
-   ACE_ASSERT(u8 != nullptr);
-   delete u8;
-
+   ACE_TEST_ASSERT(u4 == ul);
+   ACE_TEST_ASSERT (std::strcmp (u4.to_string (), std::to_string (ul).c_str ()) == 0);
+   SnmpUInt32 const u5(i);
+   ACE_TEST_ASSERT(u5 == static_cast<unsigned long> (i));
+   SnmpUInt32 const u6(ni);
+   ACE_TEST_ASSERT(u6 == static_cast<unsigned long> (ni));
+   SnmpUInt32 const u7(ui);
+   ACE_TEST_ASSERT(u7 == ui);
+   std::unique_ptr<SnmpUInt32> const u8 = std::make_unique<SnmpUInt32> (u5);
+   ACE_TEST_ASSERT(u8 != nullptr);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u1(\"\") [%Lu]\n",
     static_cast<unsigned long> (u1)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u2(\"%Ld\") [%Lu]\n",
@@ -159,15 +180,15 @@ static void TestUnsignedInteger32()
 
  // assignent
   u1 = u2;  // obj
-  ACE_ASSERT(u1 == u2);
+  ACE_TEST_ASSERT(u1 == u2);
   u1 = u1; // self
-  ACE_ASSERT(u1 == u1);
+  ACE_TEST_ASSERT(u1 == u1);
   u1 = def; // unsigned long
-  ACE_ASSERT(u1 == def);
+  ACE_TEST_ASSERT(u1 == def);
   u1 = us; // unsigned short
-  ACE_ASSERT(u1 == static_cast<unsigned long> (us));
+  ACE_TEST_ASSERT(u1 == static_cast<unsigned long> (us));
   u1 = si; // unsigned short
-  ACE_ASSERT(u1 == static_cast<unsigned long> (si));
+  ACE_TEST_ASSERT(u1 == static_cast<unsigned long> (si));
 #endif /*ACE_WIN32 */
 }
 

@@ -63,7 +63,7 @@ public:
 private:
   /// Destructor (private to ensure that Callback_Handler is allocated
   /// on the heap).
-  ~Callback_Handler () override;
+  ~Callback_Handler () override = default;
 
   /// Open the file to be uploaded to the client callback.
   void open_file ();

@@ -35,8 +35,8 @@ public:
   bool idle_timeout_expired_i () const {return false;}
   bool is_idle () const {return true;}
   void cache_map_entry (TCM::HASH_MAP_ENTRY *entry) {this->cache_map_entry_ = entry;}
-  TCM::HASH_MAP_ENTRY *cache_map_entry () {return this->cache_map_entry_;}
-  void close_connection () { purged_count_ = ++global_purged_count;};
+  TCM::HASH_MAP_ENTRY *cache_map_entry () const {return this->cache_map_entry_;}
+  void close_connection () { purged_count_ = ++global_purged_count;}
   TAO::Connection_Role opened_as () const { return TAO::TAO_CLIENT_ROLE; }
   mock_output_cdr &out_stream () { return this->out_stream_; }
   mock_messaging_object *messaging_object ()

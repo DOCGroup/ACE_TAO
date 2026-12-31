@@ -1,7 +1,5 @@
 /* Option manager for ustreams */
 
-#include "ace/Get_Opt.h"
-
 // Since this is only included in the .h file, these should be
 // remain inline, not ACE_INLINE.
 // FUZZ: disable check_for_inline
@@ -85,36 +83,36 @@ Performance_Test_Options::n_lwps () const
 }
 
 inline void
-Performance_Test_Options::pipe_addr (ACE_TCHAR *pipe)
+Performance_Test_Options::pipe_addr (std::basic_string<ACE_TCHAR> const &pipe)
 {
   this->_pipe_addr = pipe;
 }
 
-inline ACE_TCHAR *
+inline std::basic_string<ACE_TCHAR> const &
 Performance_Test_Options::pipe_addr () const
 {
   return this->_pipe_addr;
 }
 
 inline void
-Performance_Test_Options::service_entry (ACE_TCHAR *pipe)
+Performance_Test_Options::service_entry (std::basic_string<ACE_TCHAR> const &service_entry)
 {
-  this->_service_entry = pipe;
+  this->_service_entry = service_entry;
 }
 
-inline ACE_TCHAR *
+inline std::basic_string<ACE_TCHAR> const &
 Performance_Test_Options::service_entry () const
 {
   return this->_service_entry;
 }
 
 inline void
-Performance_Test_Options::mapped_file (ACE_TCHAR *filename)
+Performance_Test_Options::mapped_file (std::basic_string<ACE_TCHAR> const &filename)
 {
   this->_mapped_file = filename;
 }
 
-inline ACE_TCHAR *
+inline std::basic_string<ACE_TCHAR> const &
 Performance_Test_Options::mapped_file () const
 {
   return this->_mapped_file;

@@ -11,6 +11,9 @@
 #include "tao/ZIOP/ZIOP_Policy_i.h"
 #include "tao/Messaging_PolicyValueC.h"
 
+#include <cstring>
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 int
@@ -97,7 +100,7 @@ TAO_ZIOP_Service_Context_Handler::generate_service_context (
   TAO_Target_Specification &,
   TAO_OutputCDR &)
 {
-  if (stub)
+  if (stub != nullptr)
     {
       // Obtain the two policies we are interested in sending to the server.
       CORBA::Policy_var idpolicy =
@@ -115,7 +118,6 @@ TAO_ZIOP_Service_Context_Handler::generate_service_context (
       Messaging::PolicyValueSeq policy_value_seq;
       policy_value_seq.length (0);
       CORBA::ULong i {};
-      size_t length = 0;
 
       // If we do have an COMPRESSION_ID_LEVEL_LIST_POLICY, place it in a slot
       if (!CORBA::is_nil (idpolicyp.in ()))
@@ -134,7 +136,7 @@ TAO_ZIOP_Service_Context_Handler::generate_service_context (
             return 0;
           }
 
-          length = out_CDR.total_length ();
+          size_t const length = out_CDR.total_length ();
           policy_value_seq[i].pvalue.length (static_cast<CORBA::ULong> (length));
           CORBA::Octet *buf = policy_value_seq[i].pvalue.get_buffer ();
 
@@ -166,7 +168,7 @@ TAO_ZIOP_Service_Context_Handler::generate_service_context (
             return 0;
           }
 
-          length = out_CDR.total_length ();
+          size_t const length = out_CDR.total_length ();
           policy_value_seq[i].pvalue.length (static_cast<CORBA::ULong> (length));
           CORBA::Octet *buf = policy_value_seq[i].pvalue.get_buffer ();
 

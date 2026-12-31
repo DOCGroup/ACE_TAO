@@ -10,6 +10,7 @@
 
 #include "test_config.h"
 #include <iterator>
+#include <cstring>
 #include <memory>
 
 #if defined (ACE_HAS_THREADS) && (defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS))
@@ -35,12 +36,11 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/os_include/netinet/os_tcp.h"
 
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Synch_Traits.h"
 
 #if defined (ACE_WIN32)
@@ -367,15 +367,15 @@ private:
   {
     // Track number of sessions that report start, and those that report
     // their end (and stats).
-    ACE_Atomic_Op<ACE_SYNCH_MUTEX, int> sessions_up_;
-    ACE_Atomic_Op<ACE_SYNCH_MUTEX, int> sessions_down_;
+    std::atomic<int> sessions_up_ {};
+    std::atomic<int> sessions_down_ {};
 
     // Total read and write bytes for all sessions.
-    ACE_Atomic_Op<ACE_SYNCH_MUTEX, size_t> w_cnt_;
-    ACE_Atomic_Op<ACE_SYNCH_MUTEX, size_t> r_cnt_;
+    std::atomic<size_t> w_cnt_ {};
+    std::atomic<size_t> r_cnt_ {};
     // Total read and write operations issues for all sessions.
-    ACE_Atomic_Op<ACE_SYNCH_MUTEX, size_t> w_ops_;
-    ACE_Atomic_Op<ACE_SYNCH_MUTEX, size_t> r_ops_;
+    std::atomic<size_t> w_ops_ {};
+    std::atomic<size_t> r_ops_ {};
   } servers_, clients_;
 
   ACE_SYNCH_MUTEX list_lock_;
@@ -399,10 +399,10 @@ TestData::TestData ()
 bool
 TestData::testing_done ()
 {
-  int const svr_up = this->servers_.sessions_up_.value ();
-  int const svr_dn = this->servers_.sessions_down_.value ();
-  int const clt_up = this->clients_.sessions_up_.value ();
-  int const clt_dn = this->clients_.sessions_down_.value ();
+  int const svr_up = this->servers_.sessions_up_.load ();
+  int const svr_dn = this->servers_.sessions_down_.load ();
+  int const clt_up = this->clients_.sessions_up_.load ();
+  int const clt_dn = this->clients_.sessions_down_.load ();
 
   if (svr_up == 0 && clt_up == 0)      // No connections up yet
   {
@@ -426,8 +426,8 @@ TestData::server_up ()
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%t) Server %d up; now %d up, %d down.\n"),
                       i,
-                      this->servers_.sessions_up_.value (),
-                      this->servers_.sessions_down_.value ()));
+                      this->servers_.sessions_up_.load (),
+                      this->servers_.sessions_down_.load ()));
           return this->server_list_[i];
         }
     }
@@ -448,8 +448,8 @@ TestData::client_up ()
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%t) Client %d up; now %d up, %d down.\n"),
                       i,
-                      this->clients_.sessions_up_.value (),
-                      this->clients_.sessions_down_.value ()));
+                      this->clients_.sessions_up_.load (),
+                      this->clients_.sessions_down_.load ()));
           return this->client_list_[i];
         }
     }
@@ -467,8 +467,8 @@ TestData::server_done (Server *s)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Server %d gone; now %d up, %d down\n"),
               s->id (),
-              this->servers_.sessions_up_.value (),
-              this->servers_.sessions_down_.value ()));
+              this->servers_.sessions_up_.load (),
+              this->servers_.sessions_down_.load ()));
 
   ACE_GUARD (ACE_SYNCH_MUTEX, monitor, this->list_lock_);
   int i;
@@ -489,7 +489,7 @@ TestData::server_done (Server *s)
     }
   if (i >= MAX_SERVERS)
   {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Server %@ done but not listed\n"), s));
+    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Server %@ done but not listed\n"), static_cast<void *> (s)));
   }
 
   return;
@@ -506,8 +506,8 @@ TestData::client_done (Client *c)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Client %d gone; now %d up, %d down\n"),
               c->id (),
-              this->clients_.sessions_up_.value (),
-              this->clients_.sessions_down_.value ()));
+              this->clients_.sessions_up_.load (),
+              this->clients_.sessions_down_.load ()));
 
   ACE_GUARD (ACE_SYNCH_MUTEX, monitor, this->list_lock_);
   int i;
@@ -528,7 +528,7 @@ TestData::client_done (Client *c)
     }
   if (i >= MAX_CLIENTS)
   {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Client %@ done but not listed\n"), c));
+    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Client %@ done but not listed\n"), static_cast<void *> (c)));
   }
 
   return;
@@ -589,14 +589,14 @@ TestData::report ()
   ACE_OS::snprintf (bufs, 256,
                    ACE_SIZE_T_FORMAT_SPECIFIER
                    ACE_TEXT ("(") ACE_SIZE_T_FORMAT_SPECIFIER ACE_TEXT (")"),
-                   this->clients_.w_cnt_.value (),
-                   this->clients_.w_ops_.value ());
+                   this->clients_.w_cnt_.load (),
+                   this->clients_.w_ops_.load ());
 
   ACE_OS::snprintf (bufr, 256,
                    ACE_SIZE_T_FORMAT_SPECIFIER
                    ACE_TEXT ("(") ACE_SIZE_T_FORMAT_SPECIFIER ACE_TEXT (")"),
-                   this->clients_.r_cnt_.value (),
-                   this->clients_.r_ops_.value ());
+                   this->clients_.r_cnt_.load (),
+                   this->clients_.r_ops_.load ());
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Clients total bytes (ops): snd=%s rcv=%s\n"),
@@ -606,24 +606,24 @@ TestData::report ()
   ACE_OS::snprintf (bufs, 256,
                    ACE_SIZE_T_FORMAT_SPECIFIER
                    ACE_TEXT ("(") ACE_SIZE_T_FORMAT_SPECIFIER ACE_TEXT (")"),
-                   this->servers_.w_cnt_.value (),
-                   this->servers_.w_ops_.value ());
+                   this->servers_.w_cnt_.load (),
+                   this->servers_.w_ops_.load ());
 
   ACE_OS::snprintf (bufr, 256,
                    ACE_SIZE_T_FORMAT_SPECIFIER
                    ACE_TEXT ("(") ACE_SIZE_T_FORMAT_SPECIFIER ACE_TEXT (")"),
-                   this->servers_.r_cnt_.value (),
-                   this->servers_.r_ops_.value ());
+                   this->servers_.r_cnt_.load (),
+                   this->servers_.r_ops_.load ());
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Servers total bytes (ops): snd=%s rcv=%s\n"),
               bufs,
               bufr));
 
-  if (this->clients_.w_cnt_.value () == 0 ||
-      this->clients_.r_cnt_.value () == 0 ||
-      this->servers_.w_cnt_.value () == 0 ||
-      this->servers_.r_cnt_.value () == 0   )
+  if (this->clients_.w_cnt_.load () == 0 ||
+      this->clients_.r_cnt_.load () == 0 ||
+      this->servers_.w_cnt_.load () == 0 ||
+      this->servers_.r_cnt_.load () == 0   )
   {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("It appears that this test didn't ")
                 ACE_TEXT ("really do anything. Something is very wrong.\n")));
@@ -786,7 +786,7 @@ Server::open (ACE_HANDLE handle, ACE_Message_Block &)
                                         &nodelay,
                                         sizeof (nodelay)))
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("set_option")));
+      ACE_ERROR ((LM_ERROR, "%p\n", ACE_TEXT ("set_option")));
     }
 
     if (this->ws_.open (*this, this->handle_) == -1)
@@ -929,7 +929,7 @@ Server::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("act"),
-                    result.act ()));
+                    const_cast<void *> (result.act ())));
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %d\n"),
                     ACE_TEXT ("success"),
@@ -937,7 +937,7 @@ Server::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("completion_key"),
-                    result.completion_key ()));
+                    const_cast<void *> (result.completion_key ())));
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %Lu\n"),
                     ACE_TEXT ("error"),
@@ -1041,7 +1041,7 @@ Server::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("act"),
-                    result.act ()));
+                    const_cast<void *> (result.act ())));
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %d\n"),
                     ACE_TEXT ("success"),
@@ -1049,7 +1049,7 @@ Server::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("completion_key"),
-                    result.completion_key ()));
+                    const_cast<void *> (result.completion_key ())));
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %Lu\n"),
                     ACE_TEXT ("error"),
@@ -1326,7 +1326,7 @@ Client::open (ACE_HANDLE handle, ACE_Message_Block &)
                                   &nodelay,
                                   sizeof (nodelay)))
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("set_option")));
+      ACE_ERROR ((LM_ERROR, "%p\n", ACE_TEXT ("set_option")));
     }
 
     // Open ACE_Asynch_Write_Stream
@@ -1578,7 +1578,7 @@ Client::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("act"),
-                    result.act ()));
+                    const_cast<void *> (result.act ())));
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %d\n"),
                     ACE_TEXT ("success"),
@@ -1586,7 +1586,7 @@ Client::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("completion_key"),
-                    result.completion_key ()));
+                    const_cast<void *> (result.completion_key ())));
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %Lu\n"),
                     ACE_TEXT ("error"),
@@ -1734,7 +1734,7 @@ Client::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("act"),
-                    result.act ()));
+                    const_cast<void *> (result.act ())));
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %d\n"),
                     ACE_TEXT ("success"),
@@ -1742,7 +1742,7 @@ Client::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("completion_key"),
-                    result.completion_key ()));
+                    const_cast<void *> (result.completion_key ())));
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %Lu\n"),
                     ACE_TEXT ("error"),

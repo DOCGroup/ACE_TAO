@@ -18,33 +18,7 @@ ACE_round (ACE_timer_t t)
 }
 
 Task_State::Task_State ()
-  : barrier_ (0),
-    key_ ("Cubit"),
-    loop_count_ (1000),
-    thread_count_ (2),
-    latency_ (0),
-    ave_latency_ (0),
-    datatype_ (CB_OCTET),
-    thread_per_rate_ (0),
-    global_jitter_array_ (0),
-    count_ (0),
-    shutdown_ (0),
-    oneway_ (0),
-    one_ior_ (0),
-    one_to_n_test_ (0),
-    context_switch_test_ (0),
-    iors_ (0),
-    iors_count_ (0),
-    ior_file_ (0),
-    granularity_ (1),
-    use_utilization_test_ (0),
-    high_priority_loop_count_ (0),
-    semaphore_ (0),
-    use_multiple_priority_ (0),
-    ready_ (0),
-    ready_cnd_ (ready_mtx_),
-    remote_invocations_ (1),
-    util_test_time_ (0)
+  : ready_cnd_ (ready_mtx_)
 {
 }
 
@@ -55,80 +29,81 @@ Task_State::parse_args (int argc,ACE_TCHAR *argv[])
   int c;
 
   while ((c = opts ()) != -1)
-    switch (c) {
-    case 'g':
-      granularity_ = ACE_OS::atoi (opts.opt_arg ());
-      if (granularity_ < 1)
-      {
-        granularity_ = 1;
-      }
-      break;
-    case 'l':
-      remote_invocations_ = 0;
-      break;
-    case 'c':
-      context_switch_test_ = 1;
-      break;
-    case 'm':
-      use_multiple_priority_ = 1;
-      break;
-    case '1':
-      one_to_n_test_ = 1;
-      break;
-    case 'u':
-      use_utilization_test_ = 1;
-      loop_count_ = ACE_OS::atoi (opts.opt_arg ());
-      break;
-    case 'f':
-      ior_file_ = ACE_OS::strdup (opts.opt_arg ());
-      break;
-    case 'o':
-      oneway_ = 1;
-      break;
-    case 'x':
-      shutdown_ = 1;
-      break;
-    case 'r':
-      thread_per_rate_ = 1;
-      break;
-    case 'd':
-      {
-        int datatype = ACE_OS::atoi (opts.opt_arg ());
-        switch (datatype)
-          {
-          case CB_OCTET:
-            ACE_DEBUG ((LM_DEBUG,
+  {
+      switch (c) {
+      case 'g':
+        granularity_ = ACE_OS::atoi (opts.opt_arg ());
+        if (granularity_ < 1)
+        {
+          granularity_ = 1;
+        }
+        break;
+      case 'l':
+        remote_invocations_ = 0;
+        break;
+      case 'c':
+        context_switch_test_ = 1;
+        break;
+      case 'm':
+        use_multiple_priority_ = 1;
+        break;
+      case '1':
+        one_to_n_test_ = 1;
+        break;
+      case 'u':
+        use_utilization_test_ = 1;
+        loop_count_ = ACE_OS::atoi (opts.opt_arg ());
+        break;
+      case 'f':
+        ior_file_ = ACE_OS::strdup (opts.opt_arg ());
+        break;
+      case 'o':
+        oneway_ = 1;
+        break;
+      case 'x':
+        shutdown_ = 1;
+        break;
+      case 'r':
+        thread_per_rate_ = 1;
+        break;
+      case 'd':
+        {
+          int datatype = ACE_OS::atoi (opts.opt_arg ());
+          switch (datatype)
+            {
+            case CB_OCTET:
+              ACE_DEBUG ((LM_DEBUG,
                           "Testing Octets\n"));
-            datatype_ = CB_OCTET;
-            break;
-          case CB_LONG:
-            ACE_DEBUG ((LM_DEBUG,
+              datatype_ = CB_OCTET;
+              break;
+            case CB_LONG:
+              ACE_DEBUG ((LM_DEBUG,
                           "Testing Longs\n"));
-            datatype_ = CB_LONG;
-            break;
-          case CB_STRUCT:
-            ACE_DEBUG ((LM_DEBUG,
+              datatype_ = CB_LONG;
+              break;
+            case CB_STRUCT:
+              ACE_DEBUG ((LM_DEBUG,
                           "Testing Structs\n"));
-            datatype_ = CB_STRUCT;
-            break;
-          case CB_SHORT:
-          default:
-            ACE_DEBUG ((LM_DEBUG,
+              datatype_ = CB_STRUCT;
+              break;
+            case CB_SHORT:
+            default:
+              ACE_DEBUG ((LM_DEBUG,
                           "Testing Shorts\n"));
-            datatype_ = CB_SHORT;
-            break;
-          }
-      }
-      continue;
-    case 'n':                   // loop count
-      loop_count_ = (u_int) ACE_OS::atoi (opts.opt_arg ());
-      continue;
-    case 't':
-      thread_count_ = (u_int) ACE_OS::atoi (opts.opt_arg ());
-      continue;
-    case '?':
-    default:
-      ACE_DEBUG ((LM_DEBUG, "usage:  %s\t"
+              datatype_ = CB_SHORT;
+              break;
+            }
+        }
+        continue;
+      case 'n':                   // loop count
+        loop_count_ = (u_int) ACE_OS::atoi (opts.opt_arg ());
+        continue;
+      case 't':
+        thread_count_ = (u_int) ACE_OS::atoi (opts.opt_arg ());
+        continue;
+      case '?':
+      default:
+        ACE_DEBUG ((LM_DEBUG, "usage:  %s\t"
                     "[<ORB OPTIONS>]        // ORB options, e.g., \"-ORBobjrefstyle url\"                              "
                     " \n\t\t\t"
                     "[-d <datatype>]        // what datatype to use for calls:  Octet=0, Short=1, Long=2, Struct=3     "
@@ -158,8 +133,9 @@ Task_State::parse_args (int argc,ACE_TCHAR *argv[])
                     "[-m]                   // use multiple priorities for the low priority clients.                   "
                     "\n"
                     ,argv [0]));
-      return -1;
-    }
+        return -1;
+      }
+  }
 
   if (thread_per_rate_ == 1)
   {
@@ -289,14 +265,7 @@ Client::Client (ACE_Thread_Manager *thread_manager,
     cubit_impl_ (CORBA::ORB::_nil (),
                  PortableServer::POA::_nil ()),
     ts_ (ts),
-    num_ (0),
     id_ (id),
-    call_count_ (0),
-    error_count_ (0),
-    my_jitter_array_ (0),
-    timer_ (0),
-    frequency_ (0),
-    latency_ (0),
     argc_ (argc),
     argv_ (argv)
 {
@@ -1123,7 +1092,7 @@ Client::do_test ()
           {
             if (this->ts_->semaphore_->tryacquire () != -1)
               {
-                low_priority_client_count --;
+                --low_priority_client_count;
                 // If all clients are done then break out of loop.
                 if (low_priority_client_count <= 0)
                 {

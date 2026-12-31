@@ -1,10 +1,13 @@
 #include "orbsvcs/PortableGroup/PG_Object_Group_Storable.h"
-#include <string>
 #include "orbsvcs/Log_Macros.h"
 
 #include "tao/Storable_File_Guard.h"
 #include "tao/Storable_Factory.h"
 #include "tao/CDR.h"
+
+#include <cstdio>
+#include <string>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -236,13 +239,7 @@ TAO::PG_Object_Group_Storable::PG_Object_Group_Storable (
                     type_id,
                     the_criteria,
                     type_properties)
-  , group_previously_stored_(false)
-  , group_id_previously_stored_(0)
   , storable_factory_ (storable_factory)
-  , last_changed_ (0)
-  , loaded_from_stream_ (false)
-  , destroyed_ (false)
-  , write_occurred_ (false)
 {
   // Create a temporary stream simply to check if a readable
   // version already exists.
@@ -279,10 +276,6 @@ TAO::PG_Object_Group_Storable::PG_Object_Group_Storable (
   , group_previously_stored_(true)
   , group_id_previously_stored_(group_id)
   , storable_factory_ (storable_factory)
-  , last_changed_ (0)
-  , loaded_from_stream_ (false)
-  , destroyed_ (false)
-  , write_occurred_ (false)
 {
   // Create a temporary stream to simply to check if a readable
   // version already exists.
@@ -447,7 +440,7 @@ TAO::PG_Object_Group_Storable::create_stream (char const *mode)
 {
   char file_name[BUFSIZ];
   int const id = static_cast<int> (this->get_object_group_id ());
-  ACE_OS::sprintf (file_name, "ObjectGroup_%d", id);
+  std::sprintf (file_name, "ObjectGroup_%d", id);
   return this->storable_factory_.create_stream (file_name, mode);
 }
 
@@ -463,7 +456,9 @@ TAO::PG_Object_Group_Storable::read (TAO::Storable_Base & stream)
 
   stream >> this->distribute_;
 
-  stream >> this->role_;
+  std::string role;
+  stream >> role;
+  this->role_ = role.c_str ();
 
   ///// primary_location_ /////
   read_cdr (stream, this->primary_location_);
@@ -570,7 +565,8 @@ TAO::PG_Object_Group_Storable::write (TAO::Storable_Base & stream)
   std::string const group_name = PG_Object_Group::get_name ().value_or ("");
   stream << group_name;
   stream << this->distribute_;
-  stream << this->role_;
+  std::string role (this->role_.c_str ());
+  stream << role;
 
   TAO_OutputCDR primary_location_cdr;
   primary_location_cdr << PG_Object_Group::get_primary_location ();

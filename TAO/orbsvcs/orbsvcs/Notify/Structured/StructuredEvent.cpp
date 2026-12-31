@@ -1,11 +1,12 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
-#include <memory>
 #include "orbsvcs/Notify/Structured/StructuredEvent.h"
 #include "orbsvcs/Notify/PropertySeq.h"
 #include "orbsvcs/Notify/Consumer.h"
 #include "tao/debug.h"
 #include "tao/corba.h"
+
+#include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -33,8 +34,6 @@ TAO_Notify_StructuredEvent_No_Copy::type () const
 {
   return this->type_;
 }
-
-TAO_Notify_StructuredEvent_No_Copy::~TAO_Notify_StructuredEvent_No_Copy () = default;
 
 void
 TAO_Notify_StructuredEvent_No_Copy::marshal (TAO_OutputCDR & cdr) const
@@ -136,7 +135,5 @@ TAO_Notify_StructuredEvent::TAO_Notify_StructuredEvent (CosNotification::Structu
 {
   this->notification_ = std::addressof (notification_copy);
 }
-
-TAO_Notify_StructuredEvent::~TAO_Notify_StructuredEvent () = default;
 
 TAO_END_VERSIONED_NAMESPACE_DECL

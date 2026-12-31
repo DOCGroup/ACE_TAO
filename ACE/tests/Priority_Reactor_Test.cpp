@@ -325,7 +325,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   for (i = 0; i < opt_nchildren; ++i)
     {
       if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (client),
+          (client,
            &connection_addr,
            THR_NEW_LWP | THR_DETACHED) == -1)
         {

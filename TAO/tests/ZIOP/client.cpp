@@ -1,5 +1,4 @@
 #include "TestC.h"
-#include <cstring>
 #include "ace/Get_Opt.h"
 #include "tao/ZIOP/ZIOP.h"
 #include "tao/Compression/zlib/ZlibCompressor_Factory.h"
@@ -7,6 +6,8 @@
 #include "TestCompressor/TestCompressor_Factory.h"
 
 #include "common.h"
+#include <cstring>
+
 static ACE_TCHAR const *ior = ACE_TEXT("file://") DEFAULT_IOR_FILENAME;
 static ::Compression::CompressionManager_var compression_manager {};
 CORBA::ULong big_msg_size = 40000;

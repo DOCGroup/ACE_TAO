@@ -136,7 +136,7 @@ namespace FTRTEC
 
     // Now copy over each byte.
     char* base = mb.data_block ()->base ();
-    for(CORBA::ULong i {}; i < length; i++)
+    for(CORBA::ULong i {}; i < length; ++i)
       {
         state[i] = base[i];
       }

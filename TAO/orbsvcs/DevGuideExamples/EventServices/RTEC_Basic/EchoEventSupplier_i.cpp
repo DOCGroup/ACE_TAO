@@ -1,10 +1,9 @@
 // EchoEventSupplier_i.cpp
 // Implements a PushSupplier.
 
-#include "EchoEventSupplier_i.h"
 #include "tao/PortableServer/PS_CurrentC.h"
+#include "EchoEventSupplier_i.h"
 
-// Constructor duplicates the ORB reference.
 EchoEventSupplier_i::EchoEventSupplier_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {

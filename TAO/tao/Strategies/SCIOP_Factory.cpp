@@ -1,5 +1,4 @@
 #include "tao/Strategies/SCIOP_Factory.h"
-#include <string>
 #include "tao/Strategies/SCIOP_Acceptor.h"
 #include "tao/Strategies/SCIOP_Connector.h"
 #include "ace/OS_NS_strings.h"

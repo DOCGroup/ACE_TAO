@@ -43,7 +43,7 @@ class TAO_Notify_Serv_Export TAO_Notify_ProxyPushSupplier
   friend class TAO_Notify_Builder;
 public:
   TAO_Notify_ProxyPushSupplier ();
-  ~TAO_Notify_ProxyPushSupplier () override;
+  ~TAO_Notify_ProxyPushSupplier () override = default;
   TAO_Notify_ProxyPushSupplier (TAO_Notify_ProxyPushSupplier const &) = delete;
   TAO_Notify_ProxyPushSupplier (TAO_Notify_ProxyPushSupplier &&) = delete;
   TAO_Notify_ProxyPushSupplier &operator= (TAO_Notify_ProxyPushSupplier const &) = delete;
@@ -55,12 +55,14 @@ public:
   void validate () override;
   virtual void configure (TAO_Notify_ConsumerAdmin &admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
-  // = Interface methods
+  /// @name Interface methods
+  /// @{
   CosNotifyChannelAdmin::ProxyType MyType () override;
 
   void connect_any_push_consumer (CosEventComm::PushConsumer_ptr push_consumer) override;
 
   void disconnect_push_supplier () override;
+  /// @}
 
 private:
   /// TAO_Notify_Destroy_Callback methods

@@ -15,7 +15,6 @@
 
 #include "ace/Containers_T.h"
 #include "ace/Hash_Map_Manager.h"
-#include "ace/Atomic_Op.h"
 #include "orbsvcs/CosNotifyFilterS.h"
 #include "orbsvcs/Notify/Notify_Constraint_Interpreter.h"
 #include "orbsvcs/Notify/Topology_Object.h"

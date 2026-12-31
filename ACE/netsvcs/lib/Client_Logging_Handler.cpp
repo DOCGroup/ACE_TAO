@@ -9,10 +9,10 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/CDR_Stream.h"
-#include <memory>
 #include "ace/SString.h"
 #include "ace/INET_Addr.h"
 #include "Client_Logging_Handler.h"
+#include <memory>
 
 ACE_Client_Logging_Handler::ACE_Client_Logging_Handler (ACE_HANDLE output_handle)
   : logging_output_ (output_handle)
@@ -121,7 +121,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
                   ACE_Message_Block (ACE_DEFAULT_CDR_BUFSIZE),
                   -1);
 
-  std::unique_ptr <ACE_Message_Block> header (header_p);
+  ACE_Message_Block_Unique_Ptr header {header_p};
 
   // Align the Message Block for a CDR stream
   ACE_CDR::mb_align (header.get ());
@@ -235,7 +235,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
   ACE_NEW_RETURN (payload_p,
                   ACE_Message_Block (length),
                   -1);
-  std::unique_ptr <ACE_Message_Block> payload (payload_p);
+  ACE_Message_Block_Unique_Ptr payload {payload_p};
 
   // Ensure there's sufficient room for log record payload.
   ACE_CDR::grow (payload.get (), 8 + ACE_CDR::MAX_ALIGNMENT + length);
@@ -463,7 +463,6 @@ protected:
   /// @{
   /// Called when service is linked.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Called when service is linked.
 
   /// Called when service is unlinked.
   int fini () override;
@@ -474,7 +473,6 @@ protected:
   /// Factory that always returns the handler_.
   int make_svc_handler (ACE_Client_Logging_Handler *&sh) override;
 
-  // = Scheduling hooks.
   int suspend () override;
   int resume () override;
   /// @}
@@ -544,13 +542,17 @@ ACE_Client_Logging_Acceptor::info (ACE_TCHAR **strp, size_t length) const
                    this->server_addr_.get_port_number (), "tcp",
                    "# client logging daemon\n");
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (buf);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
   {
-    ACE_OS::strncpy (*strp, buf, length);
+    ACE_OS::strsncpy (*strp, buf, length);
   }
   return ACE_OS::strlen (buf);
 }

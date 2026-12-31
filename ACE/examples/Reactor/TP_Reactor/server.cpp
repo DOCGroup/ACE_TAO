@@ -39,8 +39,9 @@ int ACE_TMAIN(int, ACE_TCHAR **) {
     ACE_Reactor reactor (std::addressof (tpReactor));
 
     // create a new accept handler using that reactor
-    AcceptHandler *acceptHandler = nullptr;
-    ACE_NEW_NORETURN (acceptHandler, AcceptHandler(std::addressof (reactor)));
+    AcceptHandler *acceptHandler_raw {};
+    ACE_NEW_NORETURN (acceptHandler_raw, AcceptHandler (std::addressof (reactor)));
+    std::unique_ptr<AcceptHandler> acceptHandler (acceptHandler_raw);
     if (acceptHandler == nullptr)
       {
         ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("%N:%l: Failed to allocate ")
@@ -49,10 +50,11 @@ int ACE_TMAIN(int, ACE_TCHAR **) {
 
     // open the accept handler
     if (acceptHandler->open() == -1) {
-        delete acceptHandler;
         ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("%N:%l: Failed to open accept ")
                           ACE_TEXT ("handler. Exiting.\n")), -1);
     }
+    // The reactor close callback deletes the registered handler.
+    acceptHandler.release ();
 
     // spawn some threads which run the reactor event loop(s)
     ACE_Thread_Manager::instance()->spawn_n (9, threadFunc, std::addressof (reactor));

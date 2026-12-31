@@ -9,9 +9,10 @@ int test_orb (CORBA::ORB_ptr orb)
   POA_TestModule::test *test {};
   ACE_NEW_RETURN (test,
                   test_i, 1);
+  // Transfer ownership of the servant to the CORBA var.
   PortableServer::ServantBase_var const safe (test);
 
-  CORBA::Object_var const object = test->_this ();
+  CORBA::Object_var const object (test->_this ());
 
   orb->register_initial_reference ("ORBMyService",
                                     object.in ());
@@ -98,17 +99,18 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   Server_ORBInitializer,
                   -1);  // No exceptions yet!
 
-  PortableInterceptor::ORBInitializer_var const initializer_var = initializer;
+  // Transfer ownership of the initializer to the CORBA var.
+  PortableInterceptor::ORBInitializer_var const initializer_var (initializer);
 
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb (CORBA::ORB_init (argc, argv));
 
       retval = test_orb (orb.in ());
 
       PortableInterceptor::register_orb_initializer (initializer_var.in ());
 
-      CORBA::ORB_var const second_orb = CORBA::ORB_init (argc, argv, "SecondORB");
+      CORBA::ORB_var const second_orb (CORBA::ORB_init (argc, argv, "SecondORB"));
 
       second_orb->destroy ();
 

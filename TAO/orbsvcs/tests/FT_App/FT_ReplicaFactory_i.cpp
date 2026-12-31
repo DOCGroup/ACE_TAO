@@ -414,7 +414,7 @@ int FT_ReplicaFactory_i::init (CORBA::ORB_ptr orb)
 
   int identified {}; // bool
 
-  if (this->roles_.size() > 0)
+  if (!this->roles_.empty ())
   {
     this->identity_ = ACE_TEXT("Factory");
     if (this->location_.length () != 0)
@@ -513,11 +513,10 @@ int FT_ReplicaFactory_i::fini ()
          location_.c_str ()
          ));
 
-      PortableGroup::Location location(1);
-      location.length(1);
-      location[0].id = CORBA::string_dup(location_.c_str ());
-      this->factory_registry_->unregister_factory_by_location (
-              location);
+      PortableGroup::Location factory_location(1);
+      factory_location.length(1);
+      factory_location[0].id = CORBA::string_dup(location_.c_str ());
+      this->factory_registry_->unregister_factory_by_location (factory_location);
     }
     else
     {
@@ -531,12 +530,10 @@ int FT_ReplicaFactory_i::fini ()
            location_.c_str ()
            ));
 
-        PortableGroup::Location location(1);
-        location.length(1);
-        location[0].id = CORBA::string_dup(location_.c_str ());
-        this->factory_registry_->unregister_factory (
-                roleName,
-                location);
+        PortableGroup::Location factory_location(1);
+        factory_location.length(1);
+        factory_location[0].id = CORBA::string_dup(location_.c_str ());
+        this->factory_registry_->unregister_factory (roleName, factory_location);
       }
     }
   }
@@ -590,7 +587,6 @@ CORBA::Object_ptr FT_ReplicaFactory_i::create_object (
 
   // boolean, becomes true if a required parameter is missing
   int missingParameter {};
-  char const * missingParameterName {};
 
   CORBA::Long initialValue {};
   if (! ::TAO::find (decoder, criterion_initial_value, initialValue) )
@@ -613,6 +609,7 @@ CORBA::Object_ptr FT_ReplicaFactory_i::create_object (
 
   if (missingParameter)
   {
+    char const *missingParameterName {};
     ACE_ERROR ((LM_ERROR,
       "Throwing 'InvalidCriteria' due to missing %s\n",
       missingParameterName

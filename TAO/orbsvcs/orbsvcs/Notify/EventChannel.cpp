@@ -41,11 +41,7 @@ using TAO_Notify_ConsumerAdmin_Seq_Worker = TAO_Notify_Seq_Worker_T<TAO_Notify_C
 using TAO_Notify_SupplierAdmin_Seq_Worker = TAO_Notify_Seq_Worker_T<TAO_Notify_SupplierAdmin>;
 
 TAO_Notify_EventChannel::TAO_Notify_EventChannel ()
-  : ecf_ (nullptr)
-  , ca_container_ (nullptr)
-  , sa_container_ (nullptr)
-  , default_filter_factory_ (CosNotifyFilter::FilterFactory::_nil ())
-  , default_filter_factory_servant_ (nullptr)
+  : default_filter_factory_ (CosNotifyFilter::FilterFactory::_nil ())
 {
 }
 
@@ -56,7 +52,7 @@ TAO_Notify_EventChannel::init (TAO_Notify_EventChannelFactory* ecf
                            , CosNotification::QoSProperties const & initial_qos
                            , CosNotification::AdminProperties const & initial_admin)
 {
-  ACE_ASSERT (this->ca_container_.get() == nullptr);
+  ACE_ASSERT (!this->ca_container_);
 
   this->initialize (ecf);
 
@@ -603,14 +599,14 @@ TAO_Notify_EventChannel::reconnect ()
 TAO_Notify_EventChannel::TAO_Notify_ConsumerAdmin_Container&
 TAO_Notify_EventChannel::ca_container()
 {
-  ACE_ASSERT( this->ca_container_.get() != nullptr );
+  ACE_ASSERT (this->ca_container_);
   return *ca_container_;
 }
 
 TAO_Notify_EventChannel::TAO_Notify_SupplierAdmin_Container&
 TAO_Notify_EventChannel::sa_container()
 {
-  ACE_ASSERT( this->sa_container_.get() != nullptr );
+  ACE_ASSERT (this->sa_container_);
   return *sa_container_;
 }
 

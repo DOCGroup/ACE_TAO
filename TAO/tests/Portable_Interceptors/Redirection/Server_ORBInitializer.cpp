@@ -27,7 +27,7 @@ Server_ORBInitializer::post_init (
   PortableInterceptor::ServerRequestInterceptor_var
     server_interceptor = interceptor;
 
-  info->add_server_request_interceptor (interceptor);
+  info->add_server_request_interceptor (server_interceptor.in ());
 }
 
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */

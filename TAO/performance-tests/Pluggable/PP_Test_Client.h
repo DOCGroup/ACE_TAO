@@ -11,6 +11,7 @@
 #define _PP_TEST_CLIENT_H
 
 #include "ace/Get_Opt.h"
+#include <string>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -32,8 +33,8 @@
 class PP_Test_Client
 {
 public:
-  /// Use <testing_collocation> to control some client's behaviors.
-  PP_Test_Client (bool shutdown = false);
+  /// Use @c testing_collocation to control some client's behaviors.
+  explicit PP_Test_Client (bool shutdown = false);
   ~PP_Test_Client ();
   PP_Test_Client (PP_Test_Client const &) = delete;
   PP_Test_Client (PP_Test_Client &&) = delete;
@@ -44,7 +45,6 @@ public:
   int run ();
 
   /// Initialize the client communication endpoint with server.
-  /// <collocation_test_ior> is used to pass in the ior file name.
   int init (int argc, ACE_TCHAR **argv);
 
 private:
@@ -52,7 +52,7 @@ private:
   int read_ior (ACE_TCHAR const *filename);
 
   /// Parses the arguments passed on the command line.
-  int parse_args ();
+  int parse_args (int argc, ACE_TCHAR **argv);
 
   /// Oneway operation test.
   void send_oneway ();
@@ -66,20 +66,14 @@ private:
   /// This method runs only the send_oneway() test.
   int run_oneway ();
 
-  /// Invoke the method with <do_shutdown> != 0 to shutdown the server.
+  /// Invoke the method with @a do_shutdown set to true to shut down the server.
   int shutdown_server (bool do_shutdown);
-
-  /// # of arguments on the command line.
-  int argc_;
-
-  /// arguments from command line.
-  ACE_TCHAR **argv_;
 
   /// Remember our orb.
   CORBA::ORB_var orb_;
 
   /// Key of factory obj ref.
-  ACE_TCHAR *factory_key_;
+  std::basic_string<ACE_TCHAR> factory_key_;
 
   /// Number of times to do the send operations.
   CORBA::ULong loop_count_;
@@ -93,14 +87,8 @@ private:
   /// Pluggable_Test obj ref.
   Pluggable_Test_var objref_;
 
-  /// # of calls made to functions.
-  CORBA::ULong call_count_;
-
   /// # of errors incurred in the lifetime of the application.
   CORBA::ULong error_count_;
-
-  /// File from which to obtain the IOR.
-  FILE *factory_ior_file_;
 
   /// File handle to read the IOR.
   ACE_HANDLE f_handle_;

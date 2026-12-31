@@ -10,6 +10,7 @@ JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::JAWS_Cache_List (ACE_Allocator *alloc,
   : allocator_ (alloc),
     maxsize_ (maxsize),
     size_ (0),
+    item_ {},
     head_ {},
     tail_ {}
 {
@@ -67,7 +68,8 @@ JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::insert_i (Cache_List_Item *item)
   item->next_ = nullptr;
   item->prev_ = nullptr;
 
-  if (this->size_++ == 0)
+  ++this->size_;
+  if (this->size_ == 1)
     {
       this->head_ = this->tail_ = item;
     }

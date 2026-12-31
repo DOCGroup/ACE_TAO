@@ -1,3 +1,5 @@
+#include <cstring>
+#include <memory>
 #include "ACEXML/parser/parser/Parser.h"
 
 #if !defined (__ACEXML_INLINE__)
@@ -12,7 +14,6 @@
 #include "ACEXML/parser/parser/ParserInternals.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_strings.h"
-#include <memory>
 
 static constexpr ACEXML_Char default_attribute_type[] = ACE_TEXT ("CDATA");
 static constexpr ACEXML_Char empty_string[] = { 0 };
@@ -30,25 +31,7 @@ ACEXML_Char const
 ACEXML_Parser::validation_feature_[] = ACE_TEXT ("http://xml.org/sax/features/validation");
 
 ACEXML_Parser::ACEXML_Parser ()
-  :   dtd_handler_ (0),
-      entity_resolver_ (0),
-      content_handler_ (0),
-      error_handler_ (0),
-      doctype_ (0),
-      current_ (0),
-      alt_stack_ (MAXPATHLEN),
-      nested_namespace_ (0),
-      ref_state_ (ACEXML_ParserInt::INVALID),
-      external_subset_ (0),
-      external_entity_ (0),
-      has_pe_refs_ (0),
-      standalone_ (0),
-      external_dtd_ (0),
-      internal_dtd_ (0),
-      simple_parsing_ (0),
-      validate_ (1),
-      namespaces_(1),
-      namespace_prefixes_ (0)
+  : alt_stack_ (MAXPATHLEN)
 {
 }
 
@@ -131,8 +114,9 @@ ACEXML_Parser::parse (ACEXML_InputSource *input)
     }
   this->content_handler_->startDocument ();
 
-  int doctype_defined {};
-  for (int prolog_done {}; prolog_done == 0; )
+  bool doctype_defined {};
+  bool prolog_done {};
+  while (!prolog_done)
     {
       // Expect a '<' only if we have encountered a XMLDecl, or we are
       // looping through Misc blocks.
@@ -220,7 +204,7 @@ ACEXML_Parser::parse_doctypedecl ()
     {
       this->fatal_error(ACE_TEXT ("Invalid DOCTYPE name"));
     }
-  int count = this->skip_whitespace_count (&nextch);
+  size_t const count = this->skip_whitespace_count (&nextch);
 
   if (nextch == 'S' || nextch == 'P') // ExternalID defined
     {
@@ -316,17 +300,15 @@ ACEXML_Parser::parse_external_dtd ()
     }
   if (this->validate_)
     {
-      ACEXML_Char* uri = this->normalize_systemid (systemId);
-      std::unique_ptr<ACEXML_Char[]> cleanup_uri (uri);
+      std::unique_ptr<ACEXML_Char[]> const uri = this->normalize_systemid (systemId);
       ACEXML_InputSource *ip {};
       if (this->entity_resolver_)
         {
-          ip = this->entity_resolver_->resolveEntity (publicId,
-                                                      (uri ? uri : systemId));
+          ip = this->entity_resolver_->resolveEntity (publicId, (uri ? uri.get () : systemId));
         }
       if (ip)
         {
-          if (this->switch_input (ip, (uri ? uri : systemId), publicId) != 0)
+          if (this->switch_input (ip, (uri ? uri.get () : systemId), publicId) != 0)
             {
               return -1;
             }
@@ -335,10 +317,11 @@ ACEXML_Parser::parse_external_dtd ()
         {
           ACEXML_StreamFactory factory;
           ACEXML_CharStream* cstream = factory.create_stream (uri ?
-                                                              uri: systemId);
-          if (!cstream) {
-            this->fatal_error (ACE_TEXT ("Invalid input source"));
-          }
+                                                              uri.get () : systemId);
+          if (!cstream)
+            {
+              this->fatal_error (ACE_TEXT ("Invalid input source"));
+            }
           if (this->switch_input (cstream, systemId, publicId) != 0)
             {
               return -1;
@@ -476,7 +459,7 @@ int
 ACEXML_Parser::parse_ignoresect ()
 {
   ACEXML_Char nextch = this->skip_whitespace();
-  int count {};
+  size_t count {};
   bool done {};
   do {
     switch (nextch)
@@ -677,13 +660,15 @@ ACEXML_Parser::parse_external_id (ACEXML_Char *&publicId,
   return 0;
 }
 
-ACEXML_Char*
+std::unique_ptr<ACEXML_Char[]>
 ACEXML_Parser::normalize_systemid (ACEXML_Char const *systemId)
 {
   if (ACE_OS::strstr (systemId, ACE_TEXT("ftp://")) != nullptr ||
       ACE_OS::strstr (systemId, ACE_TEXT ("http://")) != nullptr ||
       ACE_OS::strstr (systemId, ACE_TEXT ("file://")) != nullptr)
-    return 0;
+    {
+      return {};
+    }
   else
     {
       ACEXML_Char *normalized_uri {};
@@ -711,12 +696,12 @@ ACEXML_Parser::normalize_systemid (ACEXML_Char const *systemId)
         {
           size_t const pos = temp - baseURI + 1;
           size_t const len = pos + ACE_OS::strlen (systemId) + 1;
-          ACE_NEW_RETURN (normalized_uri, ACEXML_Char[len], 0);
-          ACE_OS::strncpy (normalized_uri, baseURI, pos);
+          ACE_NEW_RETURN (normalized_uri, ACEXML_Char[len], {});
+          std::memcpy (normalized_uri, baseURI, pos * sizeof (*normalized_uri));
           ACE_OS::strcpy (normalized_uri + pos, systemId);
-          return normalized_uri;
+          return std::unique_ptr<ACEXML_Char[]> (normalized_uri);
         }
-      return 0;
+      return {};
     }
 }
 
@@ -743,7 +728,8 @@ ACEXML_Parser::parse_element (bool is_root)
 
   ACEXML_Char const *ns_uri {};
   ACEXML_Char const *ns_lname {}; // namespace URI and localName
-  for (int start_element_done {}; start_element_done == 0;)
+  bool start_element_done {};
+  while (!start_element_done)
     {
       ch = this->skip_whitespace ();
 
@@ -771,7 +757,6 @@ ACEXML_Parser::parse_element (bool is_root)
             if (ns_flag)
               {
                 this->xml_namespace_.popContext ();
-                this->nested_namespace_--;
               }
             return;
           case '>':
@@ -797,21 +782,22 @@ ACEXML_Parser::parse_element (bool is_root)
 
             // Handling new namespace if any. Notice that the order of
             // namespace declaration does matter.
-            if (ACE_OS::strncmp (attname, ACE_TEXT("xmlns"), 5) == 0)
+            if (ACE_OS::strncmp (attname, ACE_TEXT ("xmlns"), 5) == 0 && (attname[5] == 0 || attname[5] == ':'))
               {
                 if (this->namespaces_)
                   {
                     if (!ns_flag)
                       {
-                        this->xml_namespace_.pushContext ();
-                        this->nested_namespace_++;
+                        if (this->xml_namespace_.pushContext () != 0)
+                          {
+                            this->fatal_error (ACE_TEXT ("Unable to save namespace context"));
+                            return;
+                          }
                         ns_flag = true;
                       }
 
-                    ACEXML_Char* name = ACE_OS::strchr (attname, ':');
-                    ACEXML_Char const* const ns_name = (name == nullptr)? empty_string:name+1;
-                    if (this->xml_namespace_.declarePrefix (ns_name,
-                                                            attvalue) == -1)
+                    ACEXML_Char const * const ns_name = attname[5] == ':' ? attname + 6 : empty_string;
+                    if (this->xml_namespace_.declarePrefix (ns_name, attvalue) == -1)
                       {
                         this->fatal_error(ACE_TEXT ("Duplicate definition of ")
                                           ACE_TEXT ("prefix"));
@@ -936,15 +922,10 @@ ACEXML_Parser::parse_content (ACEXML_Char const *startname,
                       }
                     this->content_handler_->endElement (ns_uri, ns_lname,
                                                         endname);
-                    this->prefix_mapping (this->xml_namespace_.getPrefix(ns_uri),
-                                          ns_uri, 0);
-                    if (this->namespaces_ && ns_flag)
+                    this->prefix_mapping (this->xml_namespace_.getPrefix(ns_uri), ns_uri, false);
+                    if (ns_flag)
                       {
-                        if (this->nested_namespace_ >= 1)
-                          {
-                            this->xml_namespace_.popContext ();
-                            this->nested_namespace_--;
-                          }
+                        this->xml_namespace_.popContext ();
                       }
                     return 0;
                   }
@@ -998,7 +979,7 @@ ACEXML_Parser::parse_content (ACEXML_Char const *startname,
 //                   }
 //                 ++cdata_length;
 //                 this->obstack_.grow (ch);
-//                 while (true)
+//                 while (1)
 //                   {
 //                     ch = this->peek();
 //                     if (ch == '\x20' || ch == '\x0D' || ch == '\x0A' ||
@@ -1077,7 +1058,7 @@ ACEXML_Parser::parse_entity_decl ()
                          ACE_TEXT ("space"));
     }
 
-  int is_GEDecl = 1;
+  bool is_GEDecl {true};
   if (nextch == '%')            // This is a PEDecl.
     {
       is_GEDecl = false;
@@ -1140,7 +1121,7 @@ ACEXML_Parser::parse_entity_decl ()
       this->skip_whitespace_count (&nextch);
       if (nextch == 'N')        // NDATA section followed
         {
-          if (is_GEDecl == 0)
+          if (!is_GEDecl)
             {
               this->fatal_error(ACE_TEXT ("Invalid NDataDecl in PEDef"));
             }
@@ -1215,7 +1196,7 @@ ACEXML_Parser::parse_attlist_decl ()
     {
       this->fatal_error(ACE_TEXT ("Expecting keyword 'ATTLIST'"));
     }
-  int count = check_for_PE_reference ();
+  size_t count = this->check_for_PE_reference ();
   if (!count)
     {
       this->fatal_error(ACE_TEXT ("Expecting space between ATTLIST and ")
@@ -1271,12 +1252,12 @@ ACEXML_Parser::parse_attlist_decl ()
   return 0;
 }
 
-int
+size_t
 ACEXML_Parser::check_for_PE_reference ()
 {
   ACEXML_Char fwd = '\xFF';
   // Skip any leading whitespaces and store the number of such chars skipped
-  int count = this->skip_whitespace_count (&fwd);
+  size_t const count = this->skip_whitespace_count (&fwd);
   if (fwd == 0)
     {
       this->get(); // Consume the 0
@@ -1531,7 +1512,7 @@ ACEXML_Parser::parse_atttype ()
               {
                 this->fatal_error(ACE_TEXT ("Expecting keyword `NOTATION'"));
               }
-            int count = this->check_for_PE_reference ();
+            size_t const count = this->check_for_PE_reference ();
             if (!count)
               {
                 this->fatal_error (ACE_TEXT ("Expecting space between keyword ")
@@ -1596,7 +1577,7 @@ ACEXML_Parser::parse_notation_decl ()
     {
       this->fatal_error(ACE_TEXT ("Expecting Keyword 'NOTATION'"));
     }
-  int count = this->check_for_PE_reference ();
+  size_t count = this->check_for_PE_reference ();
   if (!count)
     {
       this->fatal_error (ACE_TEXT ("Expecting a space between keyword NOTATION")
@@ -1660,7 +1641,7 @@ ACEXML_Parser::parse_element_decl ()
     {
       this->fatal_error (ACE_TEXT ("Expecting keyword ELEMENT"));
     }
-  int count = this->check_for_PE_reference ();
+  size_t count = this->check_for_PE_reference ();
   if (!count)
     {
       this->fatal_error (ACE_TEXT ("Expecting a space between keyword ELEMENT")
@@ -1776,7 +1757,7 @@ int
 ACEXML_Parser::parse_child (bool skip_open_paren)
 {
   // Conditionally consume the open paren.
-  if (skip_open_paren == 0 && this->get () != '(')
+  if (!skip_open_paren && this->get () != '(')
     {
       this->fatal_error(ACE_TEXT ("Expecting '(' at beginning of children"));
     }
@@ -2148,29 +2129,30 @@ ACEXML_Parser::parse_entity_reference ()
 
   if (!this->external_entity_)
     {
-      ACEXML_StrCharStream* str = 0;
-      ACE_NEW_RETURN (str, ACEXML_StrCharStream, -1);
-      if (str->open (entity, replace) < 0
-          || this->switch_input (str, replace) != 0)
+      ACEXML_StrCharStream *raw_str {};
+      ACE_NEW_RETURN (raw_str, ACEXML_StrCharStream, -1);
+      std::unique_ptr<ACEXML_StrCharStream> str (raw_str);
+      if (str->open (entity, replace) < 0)
         {
           this->fatal_error (ACE_TEXT ("Unable to create internal input ")
                              ACE_TEXT ("stream"));
         }
+      if (this->switch_input (str.release (), replace) != 0)
+      {
+        this->fatal_error (ACE_TEXT ("Unable to create internal input stream"));
+      }
       return 0;
     }
   else
     {
-      ACEXML_Char* uri = this->normalize_systemid (systemId);
-      std::unique_ptr<ACEXML_Char[]> cleanup_uri (uri);
+      std::unique_ptr<ACEXML_Char[]> const uri = this->normalize_systemid (systemId);
       ACEXML_InputSource *ip {};
       if (this->entity_resolver_)
         {
-          ip = this->entity_resolver_->resolveEntity (publicId,
-                                                      (uri ? uri : systemId));
+          ip = this->entity_resolver_->resolveEntity (publicId, (uri ? uri.get () : systemId));
           if (ip)
             {
-              if (this->switch_input (ip, (uri ? uri : systemId),
-                                      publicId) != 0)
+              if (this->switch_input (ip, (uri ? uri.get () : systemId), publicId) != 0)
                 {
                   this->fatal_error (ACE_TEXT ("Internal Parser Error"));
                 }
@@ -2178,10 +2160,11 @@ ACEXML_Parser::parse_entity_reference ()
             }
         }
       ACEXML_StreamFactory factory;
-      ACEXML_CharStream* cstream = factory.create_stream (uri ? uri: systemId);
-      if (!cstream) {
-        this->fatal_error (ACE_TEXT ("Invalid input source"));
-      }
+      ACEXML_CharStream* cstream = factory.create_stream (uri ? uri.get () : systemId);
+      if (!cstream)
+        {
+          this->fatal_error (ACE_TEXT ("Invalid input source"));
+        }
       if (this->switch_input (cstream, systemId, publicId) != 0)
         {
           this->fatal_error (ACE_TEXT ("Internal Parser Error"));
@@ -2235,37 +2218,36 @@ ACEXML_Parser::parse_PE_reference ()
 
   if (entity && !this->external_entity_)
     {
-      ACEXML_StrCharStream* sstream = 0;
+      ACEXML_StrCharStream *raw_sstream {};
       ACEXML_String str (entity);
       if (this->ref_state_ != ACEXML_ParserInt::IN_ENTITY_VALUE)
         {
           ACEXML_Char const * const ch = ACE_TEXT (" ");
           str = ch + str + ch;
         }
-      //  ACE_DEBUG ((LM_DEBUG,
-      //             ACE_TEXT ("Entity is %s\n Replacement Text is : %s\n"),
-      //             replace, str.c_str()));
-      ACE_NEW_RETURN (sstream, ACEXML_StrCharStream, -1);
-      if (sstream->open (str.c_str(), replace) < 0
-          || this->switch_input (sstream, replace) != 0)
+      ACE_NEW_RETURN (raw_sstream, ACEXML_StrCharStream, -1);
+      std::unique_ptr<ACEXML_StrCharStream> sstream (raw_sstream);
+      if (sstream->open (str.c_str(), replace) < 0)
         {
           this->fatal_error (ACE_TEXT ("Error in switching InputSource"));
         }
+      if (this->switch_input (sstream.release (), replace) != 0)
+      {
+        this->fatal_error (ACE_TEXT ("Error in switching InputSource"));
+      }
       return 0;
     }
   else if (this->external_entity_ && this->validate_)
     {
-      ACEXML_Char* uri = this->normalize_systemid (systemId);
-      std::unique_ptr<ACEXML_Char[]> cleanup_uri (uri);
+      std::unique_ptr<ACEXML_Char[]> const uri = this->normalize_systemid (systemId);
       ACEXML_InputSource *ip {};
       if (this->entity_resolver_)
         {
-          ip = this->entity_resolver_->resolveEntity (publicId,
-                                                      (uri ? uri : systemId));
+          ip = this->entity_resolver_->resolveEntity (publicId, (uri ? uri.get () : systemId));
         }
       if (ip)
         {
-          if (this->switch_input (ip, (uri ? uri : systemId), publicId) != 0)
+          if (this->switch_input (ip, (uri ? uri.get () : systemId), publicId) != 0)
             {
               this->fatal_error (ACE_TEXT ("Error in switching InputSource"));
             }
@@ -2274,10 +2256,11 @@ ACEXML_Parser::parse_PE_reference ()
       else
         {
           ACEXML_StreamFactory factory;
-          ACEXML_CharStream* cstream = factory.create_stream (uri ? uri: systemId);
-          if (!cstream) {
-            this->fatal_error (ACE_TEXT ("Invalid input source"));
-          }
+          ACEXML_CharStream* cstream = factory.create_stream (uri ? uri.get () : systemId);
+          if (!cstream)
+            {
+              this->fatal_error (ACE_TEXT ("Invalid input source"));
+            }
           if (this->switch_input (cstream, systemId, publicId) != 0)
             {
               this->fatal_error (ACE_TEXT ("Error in switching InputSource"));
@@ -2616,29 +2599,35 @@ ACEXML_Parser::prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri
 int
 ACEXML_Parser::switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *systemId, ACEXML_Char const *publicId)
 {
+  std::unique_ptr<ACEXML_CharStream> cstream_owner (cstream);
   ACEXML_InputSource *input {};
   ACE_NEW_RETURN (input, ACEXML_InputSource (cstream), -1);
+  cstream_owner.release ();
   return this->switch_input (input, systemId, publicId);
 }
 
 int
 ACEXML_Parser::switch_input (ACEXML_InputSource* input, ACEXML_Char const *systemId, ACEXML_Char const *publicId)
 {
+  std::unique_ptr<ACEXML_InputSource> input_owner (input);
   ACEXML_LocatorImpl *locator {};
   if (!systemId)
   {
-    systemId = input->getSystemId();
+    systemId = input_owner->getSystemId();
   }
   ACE_NEW_RETURN (locator, ACEXML_LocatorImpl (systemId, publicId), -1);
+  std::unique_ptr<ACEXML_LocatorImpl> locator_owner (locator);
   ACEXML_Parser_Context *new_context {};
-  ACE_NEW_RETURN (new_context, ACEXML_Parser_Context(input, locator), -1);
-  if (this->push_context (new_context) != 0)
+  ACE_NEW_RETURN (new_context, ACEXML_Parser_Context (input_owner.get (), locator_owner.get ()), -1);
+  std::unique_ptr<ACEXML_Parser_Context> context_owner (new_context);
+  input_owner.release ();
+  locator_owner.release ();
+  if (this->push_context (context_owner.get ()) != 0)
     {
       ACE_ERROR ((LM_ERROR, "Unable to switch input streams"));
-      delete new_context;
       return -1;
     }
-  this->current_ = new_context;
+  this->current_ = context_owner.release ();
   this->content_handler_->setDocumentLocator (this->current_->getLocator());
   return 0;
 }
@@ -2657,40 +2646,38 @@ ACEXML_Parser::push_context (ACEXML_Parser_Context* context)
 size_t
 ACEXML_Parser::pop_context (bool GE_ref)
 {
-  size_t nrelems = this->ctx_stack_.size ();
+  size_t const nrelems = this->ctx_stack_.size ();
   if (nrelems <= 1)
     {
       this->fatal_error(ACE_TEXT ("Unexpected end-of-file"));
     }
 
-  ACEXML_Parser_Context* temp = 0;
-  int const retval = this->ctx_stack_.pop (temp);
+  ACEXML_Parser_Context *context {};
+  int const retval = this->ctx_stack_.pop (context);
+  std::unique_ptr<ACEXML_Parser_Context> const context_owner (context);
   if (retval != 0)
     {
       this->fatal_error (ACE_TEXT ("Unable to pop element of the input stack"));
     }
-  delete temp;
   if (this->ctx_stack_.top (this->current_) != 0)
     {
       this->fatal_error (ACE_TEXT ("Unable to read top element of input stack"));
     }
   ACEXML_Char *reference {};
-  if (GE_ref && this->GE_reference_.size() > 0)
+  if (GE_ref && !this->GE_reference_.is_empty ())
     {
       if (this->GE_reference_.pop (reference) < 0)
         {
           this->fatal_error (ACE_TEXT ("Internal Parser Error"));
         }
     }
-  else if (!GE_ref && this->PE_reference_.size() > 0)
+  else if (!GE_ref && !this->PE_reference_.is_empty ())
     {
       if (this->PE_reference_.pop (reference) < 0)
         {
           this->fatal_error (ACE_TEXT ("Internal Parser Error"));
         }
     }
-  nrelems = this->ctx_stack_.size();
-
   if (this->external_entity_)
   {
     --this->external_entity_;
@@ -2698,7 +2685,7 @@ ACEXML_Parser::pop_context (bool GE_ref)
 
   this->content_handler_->setDocumentLocator (this->current_->getLocator());
 
-  return nrelems;
+  return this->ctx_stack_.size ();
 }
 
 int
@@ -2728,22 +2715,22 @@ ACEXML_Parser::setFeature (ACEXML_Char const *name, int boolean_value)
 {
   if (ACE_OS::strcmp (name, ACEXML_Parser::simple_parsing_feature_) == 0)
     {
-      this->simple_parsing_ = (boolean_value == 0 ? 0 : 1);
+      this->simple_parsing_ = (boolean_value != 0);
       return;
     }
   else if (ACE_OS::strcmp (name, ACEXML_Parser::namespaces_feature_) == 0)
     {
-      this->namespaces_ = (boolean_value == 0 ? 0 : 1);
+      this->namespaces_ = (boolean_value != 0);
       return;
     }
   else if (ACE_OS::strcmp (name, ACEXML_Parser::namespace_prefixes_feature_) == 0)
     {
-      this->namespace_prefixes_ = (boolean_value == 0 ? 0 : 1);
+      this->namespace_prefixes_ = (boolean_value != 0);
       return;
     }
   else if (ACE_OS::strcmp (name, ACEXML_Parser::validation_feature_) == 0)
     {
-      this->validate_ = (boolean_value == 0 ? 0 : 1);
+      this->validate_ = (boolean_value != 0);
       return;
     }
 
@@ -2944,7 +2931,7 @@ ACEXML_Parser::parse_comment ()
       if ((fwd == '-' && state < 2) ||
           (fwd == '>' && state == 2))
         {
-          state += 1;
+          ++state;
         }
       else
       {
@@ -3015,9 +3002,9 @@ ACEXML_Parser::reset ()
     }
   if (this->current_)
     {
+      std::unique_ptr<ACEXML_Parser_Context> const context_owner (this->current_);
       this->current_->getInputSource()->getCharStream()->rewind();
       this->current_->setInputSource (nullptr);
-      delete this->current_;
       this->current_ = nullptr;
     }
 
@@ -3033,7 +3020,6 @@ ACEXML_Parser::reset ()
   this->obstack_.release();
   this->alt_stack_.release();
   this->xml_namespace_.reset();
-  this->nested_namespace_ = 0;
   this->internal_GE_.reset();
   this->external_GE_.reset();
   this->unparsed_entities_.reset();

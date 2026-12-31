@@ -2,12 +2,11 @@
 #include "publisherC.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+
 #include <memory>
 
-ACE_TCHAR const *ior = ACE_TEXT ("file://ior.out");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
   int c {};
@@ -45,17 +44,18 @@ public:
 
   int svc () override;
 private:
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_;
 };
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  ACE_TCHAR const *ior = ACE_TEXT ("file://ior.out");
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }

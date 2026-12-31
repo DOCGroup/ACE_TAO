@@ -19,7 +19,8 @@ class RefHolder
 public:
   RefHolder &operator= (RefHolder const &) = delete;
   RefHolder &operator= (RefHolder &&) = delete;
-  RefHolder(T& ref) : ref_(ref) {}
+  explicit RefHolder (T &ref) : ref_ (ref) {}
+  RefHolder (RefHolder const &) = default;
   operator T &() const
   {
     return ref_;
@@ -59,9 +60,7 @@ protected:
 
   mutable bool dismissed_ {};
 public:
-  ScopeGuardImplBase() noexcept : dismissed_(false)
-  {
-  }
+  ScopeGuardImplBase () noexcept = default;
   void Dismiss () const noexcept
   {
     dismissed_ = true;
@@ -87,7 +86,7 @@ public:
     fun_ ();
   }
 protected:
-  ScopeGuardImpl0(F fun) : fun_(fun)
+  explicit ScopeGuardImpl0 (F fun) : fun_ (fun)
   {
   }
   F fun_;

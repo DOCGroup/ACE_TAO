@@ -22,7 +22,6 @@
 class Echo_i : public POA_Echo
 {
 public:
-  Echo_i &operator= (Echo_i const &) = delete;
   Echo_i () = default;
   ~Echo_i () override = default;
   Echo_i (Echo_i const &) = delete;
@@ -38,6 +37,7 @@ public:
   /// Shutdown the server.
   void shutdown () override;
 
+  Echo_i &operator= (Echo_i const &) = delete;
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);
 

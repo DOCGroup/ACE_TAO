@@ -5,31 +5,22 @@
  */
 
 #include "test_dynenum.h"
-#include <cstring>
 #include "da_testsC.h"
 #include "data.h"
 #include "tao/DynamicAny/DynamicAny.h"
 #include "analyzer.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 Test_DynEnum::Test_DynEnum (CORBA::ORB_var orb, bool debug)
   : orb_ (orb),
-    test_name_ (CORBA::string_dup ("test_dynenum")),
-    error_count_ (0),
     debug_ (debug)
 {
-}
-
-Test_DynEnum::~Test_DynEnum ()
-{
-  CORBA::string_free (this->test_name_);
-  this->test_name_ = 0;
 }
 
 char const*
 Test_DynEnum::test_name () const
 {
-  return this->test_name_;
+  return "test_dynenum";
 }
 
 int

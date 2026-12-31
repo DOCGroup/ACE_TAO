@@ -41,10 +41,10 @@ public:
 
   /// Default constructor (creates an invalid object, but needs to be here
   /// so timer queues using this functor can be constructed)
-  ACE_Timer_Hash_Upcall ();
+  ACE_Timer_Hash_Upcall () = default;
 
   /// Constructor that specifies a Timer_Hash to call up to
-  ACE_Timer_Hash_Upcall (ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK> *timer_hash);
+  explicit ACE_Timer_Hash_Upcall (ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK> *timer_hash);
 
   ACE_Timer_Hash_Upcall (ACE_Timer_Hash_Upcall const &) = delete;
   ACE_Timer_Hash_Upcall (ACE_Timer_Hash_Upcall &&) = delete;
@@ -115,11 +115,11 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME
 class ACE_Timer_Hash_Iterator_T : public ACE_Timer_Queue_Iterator_T <TYPE>
 {
 public:
-  ACE_Timer_Hash_Iterator_T &operator= (ACE_Timer_Hash_Iterator_T const &) = delete;
-  ACE_Timer_Hash_Iterator_T (ACE_Timer_Hash_Iterator_T const &) = default;
-  ACE_Timer_Hash_Iterator_T &operator= (ACE_Timer_Hash_Iterator_T &&) = delete;
   using Hash = ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>;
-  ACE_Timer_Hash_Iterator_T (Hash &);
+  explicit ACE_Timer_Hash_Iterator_T (Hash &);
+  ACE_Timer_Hash_Iterator_T (ACE_Timer_Hash_Iterator_T const &) = default;
+  ACE_Timer_Hash_Iterator_T &operator= (ACE_Timer_Hash_Iterator_T const &) = delete;
+  ACE_Timer_Hash_Iterator_T &operator= (ACE_Timer_Hash_Iterator_T &&) = delete;
   ~ACE_Timer_Hash_Iterator_T () override;
 
   /// Positions the iterator at the earliest node in the Timer Queue
@@ -161,8 +161,8 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME
 class ACE_Timer_Hash_T : public ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>
 {
 public:
-  ACE_Timer_Hash_T (ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET> const &) = delete;
-  void operator= (ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET> const &) = delete;
+  ACE_Timer_Hash_T (ACE_Timer_Hash_T const &) = delete;
+  ACE_Timer_Hash_T &operator= (ACE_Timer_Hash_T const &) = delete;
   /// Type of iterator
   using HASH_ITERATOR = ACE_Timer_Hash_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>;
 
@@ -178,7 +178,7 @@ public:
    * to be used by the buckets. If @a upcall_functor is nullptr, a default
    * FUNCTOR will be created.
    */
-  ACE_Timer_Hash_T (size_t table_size,
+  explicit ACE_Timer_Hash_T (size_t table_size,
                              FUNCTOR *upcall_functor = {},
                              ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist = {},
                              TIME_POLICY const &time_policy = TIME_POLICY());

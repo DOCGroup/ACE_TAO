@@ -16,8 +16,7 @@ class Test_Nested_Struct
 public:
   Test_Nested_Struct ();
 
-  /// dtor
-  ~Test_Nested_Struct ();
+  ~Test_Nested_Struct () = default;
 
   /// run the SII test
   int run_sii_test (Param_Test_ptr objref);
@@ -45,7 +44,7 @@ public:
 
 private:
   /// operation name
-  char *opname_;
+  char const *opname_;
 
   /// in parameter
   Param_Test::Nested_Struct in_;

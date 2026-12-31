@@ -66,9 +66,7 @@ ACE_Thread_Manager::dump ()
 {
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_Thread_Manager::dump");
-  // Cast away const-ness of this in order to use its non-const lock_.
-  ACE_MT (ACE_GUARD (ACE_Thread_Mutex, ace_mon,
-                     ((ACE_Thread_Manager *) this)->lock_));
+  ACE_MT (ACE_GUARD_CONST (ACE_Thread_Mutex, ace_mon, this->lock_));
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
@@ -273,10 +271,6 @@ ACE_Thread_Descriptor::dump () const
 }
 
 ACE_Thread_Descriptor::ACE_Thread_Descriptor ()
-  : log_msg_ (nullptr),
-    at_exit_list_ (nullptr),
-    tm_ (nullptr),
-    terminated_ (false)
 {
   ACE_TRACE ("ACE_Thread_Descriptor::ACE_Thread_Descriptor");
   ACE_NEW (this->sync_,
@@ -337,7 +331,7 @@ ACE_Thread_Descriptor *
 ACE_Thread_Manager::thread_descriptor (ACE_thread_t thr_id)
 {
   ACE_TRACE ("ACE_Thread_Manager::thread_descriptor");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
 
   ACE_FIND (this->find_thread (thr_id), ptr);
   return ptr;
@@ -347,7 +341,7 @@ ACE_Thread_Descriptor *
 ACE_Thread_Manager::hthread_descriptor (ACE_hthread_t thr_handle)
 {
   ACE_TRACE ("ACE_Thread_Manager::hthread_descriptor");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
 
   ACE_FIND (this->find_hthread (thr_handle), ptr);
   return ptr;
@@ -381,13 +375,13 @@ ACE_Thread_Manager::ACE_Thread_Manager (size_t prealloc,
                                         size_t lwm,
                                         size_t inc,
                                         size_t hwm)
-  : grp_id_ (1),
-    automatic_wait_ (1)
 #if defined (ACE_HAS_THREADS)
-    , zero_cond_ (lock_)
+  : zero_cond_ (lock_),
+#else
+  :
 #endif /* ACE_HAS_THREADS */
-    , thread_desc_freelist_ (ACE_FREE_LIST_WITH_POOL,
-                             prealloc, lwm, hwm, inc)
+    thread_desc_freelist_ (ACE_FREE_LIST_WITH_POOL,
+                           prealloc, lwm, hwm, inc)
 #if defined (ACE_HAS_THREADS) && defined (ACE_LACKS_PTHREAD_JOIN)
     , join_cond_ (this->lock_)
 #endif
@@ -400,13 +394,13 @@ ACE_Thread_Manager::ACE_Thread_Manager (ACE_Condition_Attributes const &attribut
                                         size_t lwm,
                                         size_t inc,
                                         size_t hwm)
-  : grp_id_ (1),
-    automatic_wait_ (1)
 #if defined (ACE_HAS_THREADS)
-    , zero_cond_ (lock_, attributes)
+  : zero_cond_ (lock_, attributes),
+#else
+  :
 #endif /* ACE_HAS_THREADS */
-    , thread_desc_freelist_ (ACE_FREE_LIST_WITH_POOL,
-                             prealloc, lwm, hwm, inc)
+    thread_desc_freelist_ (ACE_FREE_LIST_WITH_POOL,
+                           prealloc, lwm, hwm, inc)
 #if defined (ACE_HAS_THREADS) && defined (ACE_LACKS_PTHREAD_JOIN)
     , join_cond_ (this->lock_)
 #endif
@@ -426,8 +420,8 @@ ACE_Thread_Manager::instance ()
   if (ACE_Thread_Manager::thr_mgr_ == nullptr)
     {
       // Perform Double-Checked Locking Optimization.
-      ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                                *ACE_Static_Object_Lock::instance (), nullptr));
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
+                                      *ACE_Static_Object_Lock::instance (), nullptr));
 
       if (ACE_Thread_Manager::thr_mgr_ == nullptr)
         {
@@ -445,8 +439,7 @@ ACE_Thread_Manager *
 ACE_Thread_Manager::instance (ACE_Thread_Manager *tm)
 {
   ACE_TRACE ("ACE_Thread_Manager::instance");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                            *ACE_Static_Object_Lock::instance (), nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Static_Object_Lock::instance (), nullptr));
 
   ACE_Thread_Manager *t = ACE_Thread_Manager::thr_mgr_;
   // We can't safely delete it since we don't know who created it!
@@ -461,8 +454,7 @@ ACE_Thread_Manager::close_singleton ()
 {
   ACE_TRACE ("ACE_Thread_Manager::close_singleton");
 
-  ACE_MT (ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon,
-                     *ACE_Static_Object_Lock::instance ()));
+  ACE_MT (ACE_GUARD_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Static_Object_Lock::instance ()));
 
   if (ACE_Thread_Manager::delete_thr_mgr_)
     {
@@ -491,7 +483,7 @@ ACE_Thread_Manager::close ()
     }
   else
     {
-      ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
       this->remove_thr_all ();
     }
@@ -719,7 +711,7 @@ ACE_Thread_Manager::spawn (ACE_THR_FUNC func,
 {
   ACE_TRACE ("ACE_Thread_Manager::spawn");
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   if (grp_id == -1)
     {
@@ -765,7 +757,7 @@ ACE_Thread_Manager::spawn_n (size_t n,
                              char const *thr_name[])
 {
   ACE_TRACE ("ACE_Thread_Manager::spawn_n");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   if (grp_id == -1)
     {
@@ -780,13 +772,13 @@ ACE_Thread_Manager::spawn_n (size_t n,
                          args,
                          flags,
                          nullptr,
-                         thread_handles == nullptr ? nullptr : &thread_handles[i],
+                         thread_handles == nullptr ? nullptr : thread_handles + i,
                          priority,
                          grp_id,
                          stack == nullptr ? nullptr : stack[i],
                          stack_size == nullptr ? ACE_DEFAULT_THREAD_STACKSIZE : stack_size[i],
                          task,
-                         thr_name == nullptr ? nullptr : &thr_name [i]) == -1)
+                         thr_name == nullptr ? nullptr : thr_name + i) == -1)
       {
         return -1;
       }
@@ -812,7 +804,7 @@ ACE_Thread_Manager::spawn_n (ACE_thread_t thread_ids[],
                              char const *thr_name[])
 {
   ACE_TRACE ("ACE_Thread_Manager::spawn_n");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   if (grp_id == -1)
     {
@@ -826,14 +818,14 @@ ACE_Thread_Manager::spawn_n (ACE_thread_t thread_ids[],
       if (this->spawn_i (func,
                          args,
                          flags,
-                         thread_ids == nullptr ? nullptr : &thread_ids[i],
-                         thread_handles == nullptr ? nullptr : &thread_handles[i],
+                         thread_ids == nullptr ? nullptr : thread_ids + i,
+                         thread_handles == nullptr ? nullptr : thread_handles + i,
                          priority,
                          grp_id,
                          stack == nullptr ? nullptr : stack[i],
                          stack_size == nullptr ? ACE_DEFAULT_THREAD_STACKSIZE : stack_size[i],
                          task,
-                         thr_name == nullptr ? nullptr : &thr_name [i]) == -1)
+                         thr_name == nullptr ? nullptr : thr_name + i) == -1)
       {
         return -1;
       }
@@ -931,7 +923,7 @@ ACE_Thread_Manager::insert_thr (ACE_thread_t t_id,
                                 long flags)
 {
   ACE_TRACE ("ACE_Thread_Manager::insert_thr");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   // Check for duplicates and bail out if we're already registered...
   if (this->find_thread (t_id) != nullptr )
@@ -1010,7 +1002,7 @@ ACE_Thread_Manager::remove_thr (ACE_Thread_Descriptor *td,
 
 #if defined (ACE_HAS_THREADS)
   // Tell all waiters when there are no more threads left in the pool.
-  if (this->thr_list_.size () == 0)
+  if (this->thr_list_.is_empty ())
     {
       this->zero_cond_.broadcast ();
     }
@@ -1033,15 +1025,19 @@ ACE_Thread_Manager::remove_thr_all ()
 // Factor out some common behavior to simplify the following methods.
 #define ACE_THR_OP(OP,STATE) \
   int result = OP (td->thr_handle_); \
-  if (result == -1) { \
-    if (errno != ENOTSUP) \
-      this->thr_to_be_removed_.enqueue_tail (td); \
-    return -1; \
-  } \
-  else { \
-    ACE_SET_BITS (td->thr_state_, STATE); \
-    return 0; \
-  }
+  if (result == -1) \
+    { \
+      if (errno != ENOTSUP) \
+        { \
+          this->thr_to_be_removed_.enqueue_tail (td); \
+        } \
+      return -1; \
+    } \
+  else \
+    { \
+      ACE_SET_BITS (td->thr_state_, STATE); \
+      return 0; \
+    }
 
 int
 ACE_Thread_Manager::join_thr (ACE_Thread_Descriptor *td, int)
@@ -1049,7 +1045,7 @@ ACE_Thread_Manager::join_thr (ACE_Thread_Descriptor *td, int)
   ACE_TRACE ("ACE_Thread_Manager::join_thr");
 
 #if defined (ACE_HAS_THREADS) && defined (ACE_LACKS_PTHREAD_JOIN)
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   if (ACE_BIT_DISABLED (td->flags_, THR_DETACHED | THR_DAEMON)
       || ACE_BIT_ENABLED (td->flags_, THR_JOINABLE))
@@ -1189,7 +1185,7 @@ ACE_Thread_Manager::kill_thr (ACE_Thread_Descriptor *td, int signum)
 
 // Factor out some common behavior to simplify the following methods.
 #define ACE_EXECUTE_OP(OP, ARG) \
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1)); \
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1)); \
   ACE_ASSERT (this->thr_to_be_removed_.is_empty ()); \
   ACE_FIND (this->find_thread (t_id), ptr); \
   if (ptr == nullptr) \
@@ -1248,7 +1244,7 @@ ACE_Thread_Manager::check_state (ACE_UINT32 state,
                                  int enable)
 {
   ACE_TRACE ("ACE_Thread_Manager::check_state");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   ACE_UINT32 thr_state;
 
@@ -1325,7 +1321,7 @@ int
 ACE_Thread_Manager::hthread_within (ACE_hthread_t handle)
 {
   ACE_TRACE ("ACE_Thread_Manager::hthread_within");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_monx, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_monx, this->lock_, -1));
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -1344,7 +1340,7 @@ int
 ACE_Thread_Manager::thread_within (ACE_thread_t tid)
 {
   ACE_TRACE ("ACE_Thread_Manager::thread_within");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_monx, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_monx, this->lock_, -1));
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -1365,7 +1361,7 @@ int
 ACE_Thread_Manager::get_grp (ACE_thread_t t_id, int &grp_id)
 {
   ACE_TRACE ("ACE_Thread_Manager::get_grp");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   ACE_FIND (this->find_thread (t_id), ptr);
 
@@ -1386,7 +1382,7 @@ int
 ACE_Thread_Manager::set_grp (ACE_thread_t t_id, int grp_id)
 {
   ACE_TRACE ("ACE_Thread_Manager::set_grp");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   ACE_FIND (this->find_thread (t_id), ptr);
   if (ptr)
@@ -1408,7 +1404,7 @@ ACE_Thread_Manager::apply_grp (int grp_id,
                                int arg)
 {
   ACE_TRACE ("ACE_Thread_Manager::apply_grp");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_monx, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_monx, this->lock_, -1));
   ACE_ASSERT (this->thr_to_be_removed_.is_empty ());
 
   int result {};
@@ -1488,7 +1484,7 @@ int
 ACE_Thread_Manager::apply_all (ACE_THR_MEMBER_FUNC func, int arg)
 {
   ACE_TRACE ("ACE_Thread_Manager::apply_all");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
   ACE_ASSERT (this->thr_to_be_removed_.is_empty ());
 
   int result {};
@@ -1649,24 +1645,24 @@ ACE_Thread_Manager::wait_grp (int grp_id)
   ACE_TRACE ("ACE_Thread_Manager::wait_grp");
 
   int copy_count {};
-  ACE_Thread_Descriptor_Base *copy_table = nullptr;
+  ACE_Thread_Descriptor_Base *copy_table_raw {};
+  std::unique_ptr<ACE_Thread_Descriptor_Base[]> copy_table;
 
   // We have to make sure that while we wait for these threads to
   // exit, we do not have the lock.  Therefore we make a copy of all
   // interesting entries and let go of the lock.
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
 #if !defined (ACE_HAS_VXTHREADS)
-    ACE_NEW_RETURN (copy_table,
+    ACE_NEW_RETURN (copy_table_raw,
                     ACE_Thread_Descriptor_Base [this->thr_list_.size ()
                                                + this->terminated_thr_list_.size ()],
                     -1);
 #else
-    ACE_NEW_RETURN (copy_table,
-                    ACE_Thread_Descriptor_Base [this->thr_list_.size ()],
-                    -1);
+    ACE_NEW_RETURN (copy_table_raw, ACE_Thread_Descriptor_Base [this->thr_list_.size ()], -1);
 #endif /* !ACE_HAS_VXTHREADS */
+    copy_table.reset (copy_table_raw);
 
     using iter_t = ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor>;
     for (iter_t iter (this->thr_list_); !iter.done (); iter.advance ())
@@ -1704,7 +1700,6 @@ ACE_Thread_Manager::wait_grp (int grp_id)
       {
         if (this->join_cond_.wait () == -1)
           {
-            delete[] copy_table;
             return -1;
           }
 
@@ -1733,8 +1728,6 @@ ACE_Thread_Manager::wait_grp (int grp_id)
           result = -1;
         }
     }
-
-  delete [] copy_table;
 
   return result;
 }
@@ -1769,7 +1762,7 @@ ACE_Thread_Manager::exit (ACE_THR_FUNC_RETURN status, bool do_thread_exit)
 
   // Just hold onto the guard while finding this thread's id and
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, ACE_THR_FUNC_RETURN_NULL));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, ACE_THR_FUNC_RETURN_NULL));
 
     // Find the thread id, but don't use the cache.  It might have been
     // deleted already.
@@ -1825,9 +1818,9 @@ ACE_Thread_Manager::wait (ACE_Time_Value const *timeout,
 #if defined (ACE_HAS_THREADS)
   {
     // Just hold onto the guard while waiting.
-    ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
-    if (ACE_Object_Manager::shutting_down () == false)
+    if (!ACE_Object_Manager::shutting_down ())
       {
         // Program is not shutting down.  Perform a normal wait on threads.
         if (abandon_detached_threads != 0)
@@ -1857,11 +1850,13 @@ ACE_Thread_Manager::wait (ACE_Time_Value const *timeout,
               }
           }
 
-        while (this->thr_list_.size () > 0)
-          if (this->zero_cond_.wait (timeout) == -1)
-            {
-              return -1;
-            }
+        while (!this->thr_list_.is_empty ())
+          {
+            if (this->zero_cond_.wait (timeout) == -1)
+              {
+                return -1;
+              }
+          }
       }
     else
       {
@@ -1913,7 +1908,7 @@ ACE_Thread_Manager::apply_task (ACE_Task_Base *task,
                                 int arg)
 {
   ACE_TRACE ("ACE_Thread_Manager::apply_task");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
   ACE_ASSERT (this->thr_to_be_removed_.is_empty ());
 
   int result {};
@@ -1954,24 +1949,24 @@ int
 ACE_Thread_Manager::wait_task (ACE_Task_Base *task)
 {
   int copy_count {};
-  ACE_Thread_Descriptor_Base *copy_table = nullptr;
+  ACE_Thread_Descriptor_Base *copy_table_raw {};
+  std::unique_ptr<ACE_Thread_Descriptor_Base[]> copy_table;
 
   // We have to make sure that while we wait for these threads to
   // exit, we do not have the lock.  Therefore we make a copy of all
   // interesting entries and let go of the lock.
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
 #if !defined (ACE_HAS_VXTHREADS)
-    ACE_NEW_RETURN (copy_table,
+    ACE_NEW_RETURN (copy_table_raw,
                     ACE_Thread_Descriptor_Base [this->thr_list_.size ()
                                                 + this->terminated_thr_list_.size ()],
                     -1);
 #else
-    ACE_NEW_RETURN (copy_table,
-                    ACE_Thread_Descriptor_Base [this->thr_list_.size ()],
-                    -1);
+    ACE_NEW_RETURN (copy_table_raw, ACE_Thread_Descriptor_Base [this->thr_list_.size ()], -1);
 #endif /* !ACE_HAS_VXTHREADS */
+    copy_table.reset (copy_table_raw);
 
     using iter_t = ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor>;
     for (iter_t iter (this->thr_list_); !iter.done (); iter.advance ())
@@ -1988,7 +1983,6 @@ ACE_Thread_Manager::wait_task (ACE_Task_Base *task)
             if (ACE_OS::thr_equal (iter.next ()->thr_id_, ACE_OS::thr_self ()))
               {
                 errno = EDEADLK;
-                delete[] copy_table;
                 return -1;
               }
 # endif
@@ -2021,7 +2015,6 @@ ACE_Thread_Manager::wait_task (ACE_Task_Base *task)
       {
         if (this->join_cond_.wait () == -1)
           {
-            delete[] copy_table;
             return -1;
           }
 
@@ -2050,8 +2043,6 @@ ACE_Thread_Manager::wait_task (ACE_Task_Base *task)
           result = -1;
         }
     }
-
-  delete [] copy_table;
 
   return result;
 }
@@ -2133,7 +2124,7 @@ int
 ACE_Thread_Manager::num_tasks_in_group (int grp_id)
 {
   ACE_TRACE ("ACE_Thread_Manager::num_tasks_in_group");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   int tasks_count {};
   size_t i {};
@@ -2160,7 +2151,7 @@ int
 ACE_Thread_Manager::num_threads_in_task (ACE_Task_Base *task)
 {
   ACE_TRACE ("ACE_Thread_Manager::num_threads_in_task");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   int threads_count {};
 
@@ -2184,7 +2175,7 @@ ACE_Thread_Manager::task_all_list (ACE_Task_Base *task_list[],
                                    size_t n)
 {
   ACE_TRACE ("ACE_Thread_Manager::task_all_list");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   size_t task_list_count {};
 
@@ -2230,7 +2221,7 @@ ACE_Thread_Manager::thread_all_list (ACE_thread_t thread_list[],
                                      size_t n)
 {
   ACE_TRACE ("ACE_Thread_Manager::thread_all_list");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   size_t thread_count {};
 
@@ -2255,7 +2246,7 @@ ACE_Thread_Manager::thr_state (ACE_thread_t id,
                                ACE_UINT32& state)
 {
   ACE_TRACE ("ACE_Thread_Manager::thr_state");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   int const self_check = ACE_OS::thr_equal (id, ACE_OS::thr_self ());
 
@@ -2296,7 +2287,7 @@ ACE_Thread_Manager::task_list (int grp_id,
                                size_t n)
 {
   ACE_TRACE ("ACE_Thread_Manager::task_list");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   ACE_Task_Base **task_list_iterator = task_list;
   size_t task_list_count {};
@@ -2332,7 +2323,7 @@ ACE_Thread_Manager::thread_list (ACE_Task_Base *task,
                                  size_t n)
 {
   ACE_TRACE ("ACE_Thread_Manager::thread_list");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   size_t thread_count {};
 
@@ -2363,7 +2354,7 @@ ACE_Thread_Manager::hthread_list (ACE_Task_Base *task,
                                   size_t n)
 {
   ACE_TRACE ("ACE_Thread_Manager::hthread_list");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   size_t hthread_count {};
 
@@ -2392,7 +2383,7 @@ ACE_Thread_Manager::thread_grp_list (int grp_id,
                                      size_t n)
 {
   ACE_TRACE ("ACE_Thread_Manager::thread_grp_list");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   size_t thread_count {};
 
@@ -2423,7 +2414,7 @@ ACE_Thread_Manager::hthread_grp_list (int grp_id,
                                       size_t n)
 {
   ACE_TRACE ("ACE_Thread_Manager::hthread_grp_list");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   size_t hthread_count {};
 
@@ -2450,7 +2441,7 @@ int
 ACE_Thread_Manager::set_grp (ACE_Task_Base *task, int grp_id)
 {
   ACE_TRACE ("ACE_Thread_Manager::set_grp");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -2469,7 +2460,7 @@ int
 ACE_Thread_Manager::get_grp (ACE_Task_Base *task, int &grp_id)
 {
   ACE_TRACE ("ACE_Thread_Manager::get_grp");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   ACE_FIND (this->find_task (task), ptr);
   grp_id = ptr->grp_id_;

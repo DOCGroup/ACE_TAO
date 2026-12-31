@@ -1,17 +1,11 @@
 #include "Client_Request_Interceptor.h"
-#include <cstring>
 #include "testC.h"
 #include "ace/Log_Msg.h"
+#include <cstring>
 
 extern bool interceptor_invoked;
 
-Client_Request_Interceptor::Client_Request_Interceptor (
-  char const *orb_id,
-  char const *forward_str)
-  : orb_id_ (CORBA::string_dup (orb_id)),
-    orb_ (),
-    request_count_ (0),
-    forward_str_ (CORBA::string_dup (forward_str))
+Client_Request_Interceptor::Client_Request_Interceptor (char const *orb_id) : orb_id_ (CORBA::string_dup (orb_id))
 {
 }
 
@@ -29,7 +23,6 @@ Client_Request_Interceptor::destroy ()
 void
 Client_Request_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr)
 {
-  ++this->request_count_;
 }
 
 void
@@ -55,11 +48,12 @@ Client_Request_Interceptor::receive_exception (
       this->orb_ = CORBA::ORB_init (argc, argv, this->orb_id_.in ());
     }
 
+  CORBA::String_var const exception_id = ri->received_exception_id ();
   ACE_DEBUG ((LM_DEBUG,
-              "Client_Request_Interceptor::receive_exception (%s)\n",
-              ri->received_exception_id ()));
+              "Client_Request_Interceptor::receive_exception (%C)\n",
+              exception_id.in ()));
 
-  if (std::strcmp (ri->received_exception_id (), "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
+  if (std::strcmp (exception_id.in (), "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
     {
       interceptor_invoked = true;
     }

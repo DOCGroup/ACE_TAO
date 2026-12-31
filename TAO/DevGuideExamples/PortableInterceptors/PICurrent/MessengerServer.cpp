@@ -7,7 +7,6 @@
 #include "tao/PI_Server/PI_Server.h"
 #include <iostream>
 #include <fstream>
-#include <fstream>
 #include "ace/Get_Opt.h"
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT ("Messenger.ior");

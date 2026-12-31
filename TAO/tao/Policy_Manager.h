@@ -33,15 +33,13 @@ public:
   TAO_Policy_Manager &operator= (TAO_Policy_Manager const &) = delete;
   TAO_Policy_Manager (TAO_Policy_Manager &&) = delete;
   TAO_Policy_Manager &operator= (TAO_Policy_Manager &&) = delete;
-  TAO_Policy_Manager ();
+  TAO_Policy_Manager () = default;
 
   /// Obtain a single policy.
   CORBA::Policy_ptr get_policy (CORBA::PolicyType policy);
 
   /// Obtain a single cached policy.
   CORBA::Policy_ptr get_cached_policy (TAO_Cached_Policy_Type type);
-
-  // = The CORBA::PolicyManager operations
 
   CORBA::PolicyList *get_policy_overrides (
         CORBA::PolicyTypeSeq const &ts) override;
@@ -53,7 +51,7 @@ private:
   TAO_SYNCH_MUTEX mutex_;
 
   /// The implementation.
-  TAO_Policy_Set impl_;
+  TAO_Policy_Set impl_ {TAO_POLICY_ORB_SCOPE};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

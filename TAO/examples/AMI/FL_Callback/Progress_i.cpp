@@ -32,11 +32,10 @@ Progress_Window::Progress_Window (int n_peers, int n_iterations, int x, int y, i
   : Fl_Box (x, y, w, h, l),
      n_peers_ (n_peers),
      peers_ (n_peers),
-     n_iterations_ (n_iterations)
+     n_iterations_ (n_iterations),
+     request_progress_ (n_peers),
+     reply_progress_ (n_peers)
 {
-  ACE_NEW (this->request_progress_, Fl_Widget*[this->n_peers_]);
-  ACE_NEW (this->reply_progress_, Fl_Widget*[this->n_peers_]);
-
   // @@ leak...
   Fl_Widget *button = new Fl_Button (x + 5, y + 5,
                                      50, h - 10,
@@ -137,7 +136,7 @@ Progress_Window::start_callback (Fl_Widget * /* widget */,
 void
 Progress_Window::start ()
 {
-  if (this->peers_.length () < CORBA::ULong (this->n_peers_))
+  if (this->peers_.length () < static_cast<CORBA::ULong> (this->n_peers_))
     {
       return;
     }
@@ -149,7 +148,7 @@ Progress_Window::start ()
           this->peers_[i]->start (this->peers_,
                                   this->n_iterations_);
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &)
         {
           // Ignore exceptions
         }

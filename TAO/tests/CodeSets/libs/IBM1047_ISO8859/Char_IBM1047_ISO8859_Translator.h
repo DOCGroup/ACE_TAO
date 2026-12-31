@@ -35,9 +35,7 @@ extern IBM1047_ISO8859_Export char from_IBM1047[257];
 class IBM1047_ISO8859_Export IBM1047_ISO8859 : public ACE_Char_Codeset_Translator
 {
 public:
-  /// A do nothing constructor.
-  IBM1047_ISO8859 ();
-  /// Virtual destruction
+  IBM1047_ISO8859 () = default;
   ~IBM1047_ISO8859 () override;
   IBM1047_ISO8859 (IBM1047_ISO8859 const &) = delete;
   IBM1047_ISO8859 (IBM1047_ISO8859 &&) = delete;

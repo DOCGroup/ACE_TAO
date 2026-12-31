@@ -450,7 +450,7 @@ JAWS_Asynch_Handler::handle_write_stream (ACE_Asynch_Write_Stream::Result const
 
   result.message_block ().release ();
 
-  if (result.act () == (void *) JAWS_Asynch_IO::CONFIRMATION)
+  if (result.act () == nullptr)
     {
       this->handler ()->confirmation_message_complete ();
     }

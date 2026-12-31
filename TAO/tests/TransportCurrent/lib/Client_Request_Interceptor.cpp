@@ -1,9 +1,10 @@
 #include "ace/Log_Msg.h"
-#include <cstring>
 
 #include "Current_TestC.h"
 #include "Client_Request_Interceptor.h"
 #include "Client_ORBInitializer.h"
+
+#include <cstring>
 
 namespace Test
 {
@@ -91,7 +92,7 @@ namespace Test
 
     CORBA::ULong const string_len = std::strlen (temp) + 1;
     CORBA::Octet *buf = CORBA::OctetSeq::allocbuf (string_len);
-    ACE_OS::strcpy (reinterpret_cast <char *> (buf), temp);
+    std::memcpy (reinterpret_cast<char *> (buf), temp, string_len);
 
     sc.context_data.replace (string_len, string_len, buf, true);
 

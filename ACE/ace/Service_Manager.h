@@ -45,12 +45,14 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Service_Manager : public ACE_Service_Object
 {
 public:
-  ACE_Service_Manager &operator= (ACE_Service_Manager const &) = delete;
-  ACE_Service_Manager &operator= (ACE_Service_Manager &&) = delete;
   ACE_Service_Manager ();
 
   ~ACE_Service_Manager () override;
 
+  ACE_Service_Manager (ACE_Service_Manager const &) = delete;
+  ACE_Service_Manager &operator= (ACE_Service_Manager const &) = delete;
+  ACE_Service_Manager (ACE_Service_Manager &&) = delete;
+  ACE_Service_Manager &operator= (ACE_Service_Manager &&) = delete;
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
@@ -88,7 +90,6 @@ protected:
   /// Dump the state of an object.
   void dump () const;
 
-protected:
   int open (ACE_INET_Addr const &sia);
 
   /// @name Demultiplexing hooks
@@ -114,11 +115,8 @@ protected:
   /// Keep track whether we debug or not.
   bool debug_ {};
 
-  /// The signal used to trigger reconfiguration.
-  int signum_;
-
   /// Default port for the Acceptor to listen on.
-  static u_short DEFAULT_PORT_;
+  static constexpr u_short DEFAULT_PORT_ {10000};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

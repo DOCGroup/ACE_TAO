@@ -111,13 +111,13 @@ public:
   ACE_Barrier *barrier_ {};
 
   /// All cubit objects will have this as prefix to its key.
-  char const *key_;
+  char const *key_ {"Cubit"};
 
   /// Number of times to loop, making calls.
-  u_int loop_count_;
+  u_int loop_count_ {1000};
 
   /// Number of concurrent clients to create.
-  u_int thread_count_;
+  u_int thread_count_ {2};
 
   /// Array to store the latency for every client, indexed by
   /// thread-id.
@@ -127,7 +127,7 @@ public:
   int *ave_latency_ {};
 
   /// Which datatype to use to make the calls.
-  Cubit_Datatypes datatype_;
+  Cubit_Datatypes datatype_ {CB_OCTET};
 
   /// Lock to protect access to this object.
   TAO_SYNCH_MUTEX lock_;
@@ -176,7 +176,7 @@ public:
    * value of 5 represents that we will take time every 5 requests,
    * instead of the default of every request (1).
    */
-  u_int granularity_;
+  u_int granularity_ {1};
 
   /**
    * flag to indicate we are to use the utilization test.  By default
@@ -223,7 +223,7 @@ public:
 
   /// flag to indicate whether we make remote versus local invocations
   /// to calculate accurately the ORB overhead.
-  u_int remote_invocations_;
+  u_int remote_invocations_ {1};
 
   /// holds the total time for the utilization test to complete.
   ACE_timer_t util_test_time_ {};

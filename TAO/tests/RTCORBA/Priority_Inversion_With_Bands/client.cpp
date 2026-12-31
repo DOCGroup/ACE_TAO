@@ -6,6 +6,8 @@
 #include "../check_supported_priorities.cpp"
 #include <memory>
 
+#include <cstdio>
+
 struct Client_Options
 {
   ACE_TCHAR const *ior {ACE_TEXT("file://ior_1")};
@@ -32,7 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
         break;
 
       case 'b':
-        options.make_banded_invocations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.make_banded_invocations = ACE_OS::atoi (get_opts.opt_arg ()) != 0;
         break;
 
       case 'w':
@@ -72,17 +74,16 @@ public:
 
   int svc () override;
 
-  CORBA::ORB_var orb_;
-private:
   Client_Options const options_;
+  CORBA::ORB_var orb_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb,
             Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    options_ (options),
+    orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -139,22 +140,20 @@ Task::svc ()
 
       test->initialize (this->options_.iterations * 2);
 
-      int i {};
-      char iteration_description[BUFSIZ];
-      for (i = 0; i != this->options_.iterations; ++i)
+      for (int i {}; i != this->options_.iterations; ++i)
         {
-          ACE_OS::sprintf (iteration_description, "L:%02d", i);
-          test->method (this->options_.work,
-                        iteration_description);
+          char iteration_description[BUFSIZ];
+          std::snprintf (iteration_description, sizeof (iteration_description), "L:%02d", i);
+          test->method (this->options_.work, iteration_description);
         }
 
       rt_current->the_priority (high_priority);
 
-      for (i = 0; i != this->options_.iterations; ++i)
+      for (int i {}; i != this->options_.iterations; ++i)
         {
-          ACE_OS::sprintf (iteration_description, "H:%02d", i);
-          test->method (this->options_.work,
-                        iteration_description);
+          char iteration_description[BUFSIZ];
+          std::snprintf (iteration_description, sizeof (iteration_description), "H:%02d", i);
+          test->method (this->options_.work, iteration_description);
         }
     }
   catch (CORBA::Exception const &ex)
@@ -169,14 +168,13 @@ Task::svc ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      int result =
-        parse_args (argc, argv, options);
+      Client_Options options;
+      int result = parse_args (argc, argv, options);
       if (result != 0)
       {
         return result;

@@ -53,13 +53,17 @@ Handle_L_Stream::info (ACE_TCHAR **strp, size_t length) const
   ACE_OS::strcpy (buf, ACE_TEXT_CHAR_TO_TCHAR (sa.get_path_name ()));
   ACE_OS::strcat (buf, ACE_TEXT (" # tests local ACE_Stream\n"));
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (buf);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
     {
-      ACE_OS::strncpy (*strp, buf, length);
+      ACE_OS::strsncpy (*strp, buf, length);
     }
   return ACE_OS::strlen (buf);
 }
@@ -81,7 +85,7 @@ Handle_L_Stream::init (int argc, ACE_TCHAR *argv[])
         break;
       }
 
-  ACE_OS::strncpy (this->rendezvous, r, MAXPATHLEN);
+  ACE_OS::strsncpy (this->rendezvous, r, std::size (this->rendezvous));
   ACE_OS::unlink (this->rendezvous);
   sus.set (this->rendezvous);
 
@@ -149,7 +153,7 @@ Handle_L_Stream::handle_input (ACE_HANDLE)
 
   ACE_OS::puts ("----------------------------------------");
 
-  time_t t = ACE_OS::time (0L);
+  time_t t = ACE_OS::time (nullptr);
   ACE_TCHAR *cs = ACE_OS::ctime (&t);
 
   if (new_local_stream.send (4,

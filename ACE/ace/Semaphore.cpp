@@ -31,7 +31,6 @@ ACE_Semaphore::ACE_Semaphore (unsigned int count,
                               ACE_TCHAR const *name,
                               void *arg,
                               int max)
-  : removed_ (false)
 {
 // ACE_TRACE ("ACE_Semaphore::ACE_Semaphore");
 #if defined(ACE_LACKS_UNNAMED_SEMAPHORE)

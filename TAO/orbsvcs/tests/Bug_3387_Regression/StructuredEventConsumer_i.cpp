@@ -5,7 +5,7 @@
 int consumerStop();
 
 StructuredEventConsumer_i::StructuredEventConsumer_i (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb)), count_ (0)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 

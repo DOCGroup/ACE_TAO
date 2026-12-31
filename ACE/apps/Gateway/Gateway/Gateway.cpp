@@ -1,7 +1,8 @@
 #define ACE_BUILD_SVC_DLL
 
-#include "ace/OS_NS_stdio.h"
 #include <memory>
+#include <utility>
+#include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Service_Config.h"
@@ -169,13 +170,17 @@ Gateway::info (ACE_TCHAR **strp, size_t length) const
   ACE_OS::strcpy
     (buf, ACE_TEXT ("Gateway daemon\t   # Application-level gateway\n"));
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (buf);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
     {
-      ACE_OS::strncpy (*strp, buf, length);
+      ACE_OS::strsncpy (*strp, buf, length);
     }
   return ACE_OS::strlen (buf);
 }
@@ -318,10 +323,9 @@ Gateway::parse_consumer_config_file ()
         }
         }
 
-      Consumer_Dispatch_Set *dispatch_set;
-      ACE_NEW_RETURN (dispatch_set,
-                      Consumer_Dispatch_Set,
-                      -1);
+      Consumer_Dispatch_Set *dispatch_set_raw {};
+      ACE_NEW_RETURN (dispatch_set_raw, Consumer_Dispatch_Set, -1);
+      std::unique_ptr<Consumer_Dispatch_Set> dispatch_set (dispatch_set_raw);
 
       Event_Key const event_addr (cci_entry.connection_id_, cci_entry.type_);
 
@@ -345,7 +349,7 @@ Gateway::parse_consumer_config_file ()
             }
         }
 
-      this->event_channel_.subscribe (event_addr, dispatch_set);
+      this->event_channel_.subscribe (event_addr, std::move (dispatch_set));
     }
 
   if (file_empty)

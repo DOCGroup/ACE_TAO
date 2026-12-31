@@ -14,8 +14,7 @@ Client_ORBInitializer::post_init (
   CORBA::String_var const orb_id =
     info->orb_id ();
 
-  PortableInterceptor::ClientRequestInterceptor_ptr interceptor =
-    PortableInterceptor::ClientRequestInterceptor::_nil ();
+  PortableInterceptor::ClientRequestInterceptor_ptr interceptor {};
 
   // Install the Echo client request interceptor
   ACE_NEW_THROW_EX (interceptor,

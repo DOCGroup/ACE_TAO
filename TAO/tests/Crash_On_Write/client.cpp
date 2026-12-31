@@ -58,11 +58,11 @@ single_iteration (Test::Oneway_Receiver_ptr oneway_receiver)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
+      Options options {};
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
@@ -82,6 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       int normal_count {};
       int exception_count {};
+      int status {};
       for (int i {}; i != options.iterations; ++i)
         {
           int const result = single_iteration (oneway_receiver.in ());
@@ -107,12 +108,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       if (exception_count == 0)
-        ACE_ERROR ((LM_ERROR, "ERROR: no exceptions detected\n"));
+        {
+          ACE_ERROR ((LM_ERROR, "ERROR: no exceptions detected\n"));
+          status = 1;
+        }
 
       if (normal_count == 0)
-        ACE_ERROR ((LM_ERROR, "ERROR: no request was succesful\n"));
+        {
+          ACE_ERROR ((LM_ERROR, "ERROR: no request was successful\n"));
+          status = 1;
+        }
 
       orb->destroy ();
+      return status;
     }
   catch (CORBA::Exception const & ex)
     {

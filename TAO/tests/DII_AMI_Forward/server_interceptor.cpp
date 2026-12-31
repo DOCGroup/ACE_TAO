@@ -1,22 +1,18 @@
 #include "server_interceptor.h"
-#include <cstring>
 #include "tao/OctetSeqC.h"
 #include "ace/Log_Msg.h"
 #include "tao/ORB_Constants.h"
-#include "ace/OS_NS_string.h"
-#include "ace/Thread.h"
+#include <cstring>
 
 ForwardTest_Request_Interceptor::ForwardTest_Request_Interceptor ()
   : myname_ ("ForwardTest_Interceptor"),
-    forward_location_ (CORBA::Object::_nil ()),
-    forward_location_done_ (false)
+    forward_location_ (CORBA::Object::_nil ())
 {
 }
 
 ForwardTest_Request_Interceptor::ForwardTest_Request_Interceptor (CORBA::Object_ptr forward_location)
   : myname_ ("ForwardTest_Interceptor"),
-    forward_location_ (CORBA::Object::_duplicate (forward_location)),
-    forward_location_done_ (false)
+    forward_location_ (CORBA::Object::_duplicate (forward_location))
 {
 }
 
@@ -72,8 +68,7 @@ ForwardTest_Request_Interceptor::receive_request_service_contexts (
       forward_location_done_ = true;
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Sending LOCATION_FORWARD, current thread %i\n",
-                  ACE_Thread::self ()));
+                  "Sending LOCATION_FORWARD, current thread %t\n"));
 
       throw PortableInterceptor::ForwardRequest (
         CORBA::Object::_duplicate (this->forward_location_.in ()));

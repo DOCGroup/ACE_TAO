@@ -29,9 +29,9 @@ public:
   Scheduler_Generic &operator= (Scheduler_Generic const &) = delete;
   Scheduler_Generic &operator= (Scheduler_Generic &&) = delete;
   Scheduler_Generic ();
-  ~Scheduler_Generic () override;
+  ~Scheduler_Generic () override = default;
 
-  // = Initialize the scheduler.
+  /// Initialize the scheduler.
   void init (int minimum_priority,
              int maximum_priority,
              char const *runtime_filename = nullptr,

@@ -59,7 +59,7 @@ private:
 
   /// The number of the current chunk of data being sent.  (Used only
   /// for debugging purposes.)
-  CORBA::ULongLong chunk_index_;
+  CORBA::ULongLong chunk_index_ {1};
 };
 
 #endif  /* CONTENT_ITERATOR_I_H */

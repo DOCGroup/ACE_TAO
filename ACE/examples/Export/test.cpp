@@ -1,5 +1,5 @@
 #include "dll.h"
-#include <ace/streams.h>
+#include "ace/streams.h"
 
 int
 ACE_TMAIN (int, ACE_TCHAR *[])

@@ -8,16 +8,13 @@
 #include "tao/OctetSeqC.h"
 
 #include "ace/Log_Msg.h"
+
 #include <cstring>
-#include "ace/OS_NS_string.h"
 
-unsigned long Echo_Client_Request_Interceptor::request_count = 0;
-unsigned long Echo_Client_Request_Interceptor::reply_count = 0;
-unsigned long Echo_Client_Request_Interceptor::other_count = 0;
-unsigned long Echo_Client_Request_Interceptor::exception_count = 0;
-
-Echo_Client_Request_Interceptor::
-Echo_Client_Request_Interceptor () = default;
+unsigned long Echo_Client_Request_Interceptor::request_count {};
+unsigned long Echo_Client_Request_Interceptor::reply_count {};
+unsigned long Echo_Client_Request_Interceptor::other_count {};
+unsigned long Echo_Client_Request_Interceptor::exception_count {};
 
 char *
 Echo_Client_Request_Interceptor::name ()
@@ -65,7 +62,7 @@ Echo_Client_Request_Interceptor::send_request (
       throw CORBA::BAD_PARAM();
     }
 
-  Echo_Client_Request_Interceptor::request_count++;
+  ++Echo_Client_Request_Interceptor::request_count;
 }
 
 void
@@ -103,12 +100,12 @@ Echo_Client_Request_Interceptor::receive_other (
       throw CORBA::BAD_PARAM ();
     }
 
-  Echo_Client_Request_Interceptor::other_count++;
+  ++Echo_Client_Request_Interceptor::other_count;
 }
 
 void
 Echo_Client_Request_Interceptor::receive_exception (
     PortableInterceptor::ClientRequestInfo_ptr)
 {
-  Echo_Client_Request_Interceptor::exception_count++;
+  ++Echo_Client_Request_Interceptor::exception_count;
 }

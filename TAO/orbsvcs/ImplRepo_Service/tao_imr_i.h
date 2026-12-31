@@ -78,7 +78,7 @@ public:
   };
 
   /// Factory.
-  static TAO_IMR_Op *make_op (ACE_TCHAR const *op_name);
+  static std::unique_ptr<TAO_IMR_Op> make_op (ACE_TCHAR const *op_name);
 
   virtual ~TAO_IMR_Op ();
 
@@ -224,7 +224,7 @@ protected:
 class TAO_IMR_Op_List : public TAO_IMR_Op
 {
 public:
-  TAO_IMR_Op_List ();
+  TAO_IMR_Op_List () = default;
 
   int parse (int argc, ACE_TCHAR **argv) override;
   int run () override;
@@ -322,7 +322,7 @@ protected:
 class TAO_IMR_Op_Register : public TAO_IMR_Op
 {
 public:
-  TAO_IMR_Op_Register(bool is_add);
+  explicit TAO_IMR_Op_Register(bool is_add);
 
   int parse (int argc, ACE_TCHAR **argv) override;
   int run () override;
@@ -332,7 +332,7 @@ protected:
   bool is_add_;
 
   /// Sets one environment variable.
-  void addenv (ACE_TCHAR const *opt);
+  bool addenv (ACE_TCHAR const *opt);
 
   /// Prints a message about the usage.
   void print_usage ();

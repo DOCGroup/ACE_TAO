@@ -284,7 +284,7 @@ dump_typestruct (char const *type_name, CosTradingRepos::ServiceTypeRepository::
   for (i = type_struct.super_types.length () - 1; i >= 0; --i)
     {
       ACE_DEBUG ((LM_DEBUG, "Super Type: %C\n",
-                  (char const *) type_struct.super_types[i]));
+                  type_struct.super_types[i].in ()));
     }
 
   for (i = type_struct.props.length () - 1; i >= 0; --i)

@@ -89,7 +89,7 @@ ACE_Trace::ACE_Trace (ACE_TCHAR const *n,
     {
       ACE_Log_Msg *lm = ACE_LOG_MSG;
       if (lm->tracing_enabled ()
-          && lm->trace_active () == 0)
+          && !lm->trace_active ())
         {
           lm->trace_active (true);
           ACELIB_DEBUG ((LM_TRACE,
@@ -115,7 +115,7 @@ ACE_Trace::~ACE_Trace ()
     {
       ACE_Log_Msg *lm = ACE_LOG_MSG;
       if (lm->tracing_enabled ()
-          && lm->trace_active () == 0)
+          && !lm->trace_active ())
         {
           lm->trace_active (true);
           ACELIB_DEBUG ((LM_TRACE,

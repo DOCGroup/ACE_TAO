@@ -1,11 +1,12 @@
 #include "Counting_Supplier.h"
 #include "Counting_Consumer.h"
 
-#include "orbsvcs/Time_Utilities.h"
 #include "orbsvcs/CosEvent/CEC_EventChannel.h"
 #include "orbsvcs/CosEvent/CEC_Default_Factory.h"
+#include "ace/Log_Msg.h"
 
 static void run_test (PortableServer::POA_ptr poa, bool use_callbacks);
+static void deactivate_servant (PortableServer::Servant servant);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -38,7 +39,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void
+static void
 deactivate_servant (PortableServer::Servant servant)
 {
   PortableServer::POA_var const poa = servant->_default_POA ();
@@ -63,7 +64,7 @@ run_test (PortableServer::POA_ptr poa, bool use_callbacks)
   // and the supplier admin..
   CosEventChannelAdmin::SupplierAdmin_var const supplier_admin = event_channel->for_suppliers ();
 
-  int iterations = 100;
+  constexpr int iterations {100};
 
   CEC_Counting_Supplier supplier_0;
   CEC_Counting_Supplier supplier_1;
@@ -99,7 +100,7 @@ run_test (PortableServer::POA_ptr poa, bool use_callbacks)
 
   deactivate_servant (&ec_impl);
 
-  CORBA::ULong count_0 = 1;
+  CORBA::ULong count_0 {1};
   CORBA::ULong count_1 {};
   if (use_callbacks)
     {

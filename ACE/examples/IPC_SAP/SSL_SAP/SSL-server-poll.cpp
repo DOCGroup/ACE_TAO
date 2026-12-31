@@ -127,10 +127,7 @@ handle_data (size_t &n_handles)
             }
           else if (verbose)
             {
-              ACE_DEBUG ((LM_DEBUG,
-                          "(%P|%t) %*s",
-                          n,
-                          buffer_array[index].buf_));
+              ACE_DEBUG ((LM_DEBUG, "(%P|%t) %*s", static_cast<int> (n), buffer_array[index].buf_));
             }
         }
     }
@@ -194,7 +191,8 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       // Wait for client I/O events (handle interrupts).
       while (ACE_OS::poll (poll_array, n_handles) == -1
              && errno == EINTR)
-        continue;
+        {
+        }
 
       handle_data (n_handles);
       handle_connections (peer_acceptor, n_handles);

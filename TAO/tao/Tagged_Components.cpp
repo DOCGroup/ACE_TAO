@@ -5,7 +5,6 @@
 # include "tao/Tagged_Components.inl"
 #endif /* ! __ACE_INLINE__ */
 
-#include "ace/OS_NS_string.h"
 #include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

@@ -18,6 +18,7 @@
 #include "tao/RTCORBA/rtcorba_export.h"
 #include "tao/RTCORBA/Priority_Mapping.h"
 #include "tao/LocalObject.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -72,7 +73,8 @@ protected:
   ~TAO_Priority_Mapping_Manager () override;
 
 private:
-  TAO_Priority_Mapping *mapping_;
+private:
+  std::unique_ptr<TAO_Priority_Mapping> mapping_;
 };
 
 class TAO_RTCORBA_Export TAO_Priority_Mapping_Manager_var
@@ -83,7 +85,7 @@ public:
   TAO_Priority_Mapping_Manager_var &operator= (TAO_Base_var const &rhs) = delete;
   TAO_Priority_Mapping_Manager_var ();
   TAO_Priority_Mapping_Manager_var (TAO_Priority_Mapping_Manager_ptr);
-  TAO_Priority_Mapping_Manager_var (TAO_Priority_Mapping_Manager_var const &); // copy constructor
+  TAO_Priority_Mapping_Manager_var (TAO_Priority_Mapping_Manager_var const &);
   ~TAO_Priority_Mapping_Manager_var ();
 
   TAO_Priority_Mapping_Manager_var &operator= (TAO_Priority_Mapping_Manager_ptr);

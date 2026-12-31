@@ -39,7 +39,7 @@ public:
   void set_time_policy(TIME_POLICY const & time_policy);
 
   /// Noop. Just here to satisfy backwards compatibility demands.
-  void set_gettimeofday (ACE_Time_Value (*gettimeofday)(void));
+  void set_gettimeofday (ACE_Time_Value (*gettimeofday)());
 protected:
   /// Return the current time according to policy implementation.
   ACE_Time_Value_T<ACE_Delegating_Time_Policy> gettimeofday () const override;

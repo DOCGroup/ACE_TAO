@@ -42,9 +42,9 @@ class ACE_Export ACE_Message_Queue_NT : public ACE_Message_Queue_Base
 {
 public:
   ACE_Message_Queue_NT (ACE_Message_Queue_NT const &) = delete;
-  void operator= (ACE_Message_Queue_NT const &) = delete;
+  ACE_Message_Queue_NT &operator= (ACE_Message_Queue_NT const &) = delete;
   ACE_Message_Queue_NT (ACE_Message_Queue_NT &&) = delete;
-  void operator= (ACE_Message_Queue_NT &&) = delete;
+  ACE_Message_Queue_NT &operator= (ACE_Message_Queue_NT &&) = delete;
   ACE_Message_Queue_NT (DWORD max_threads = ACE_Message_Queue_Base::DEFAULT_HWM);
 
   /**
@@ -60,7 +60,7 @@ public:
   virtual int close ();
 
   /// Close down the message queue and release all resources.
-  virtual ~ACE_Message_Queue_NT ();
+  ~ACE_Message_Queue_NT () override;
 
   /// @name Enqueue and dequeue methods
   /// @{

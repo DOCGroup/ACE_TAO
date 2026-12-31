@@ -265,7 +265,7 @@ protected:
   u_long flags_ {};
 
   /// This maintains the group id of the Task.
-  int grp_id_;
+  int grp_id_ {-1};
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
   /// Protect the state of a Task during concurrent operations, but

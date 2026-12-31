@@ -19,7 +19,7 @@ public:
   Checkpoint_i& operator= (Checkpoint_i const&) = delete;
   Checkpoint_i& operator= (Checkpoint_i&&) = delete;
 
-  void put_event (Event * e) override;
+  void put_event (Event *event) override;
 
   Event_List *get_critical_events () override;
 

@@ -25,9 +25,11 @@ Stock_Consumer::disconnect ()
 void
 Stock_Consumer::push (CORBA::Any const &data)
 {
-  Quoter::Event const *event {};
-  if ((data >>= event) == 0)
+  const Quoter::Event *event {};
+  if (!(data >>= event))
+  {
     return; // Invalid event
+  }
 
   cout << "The new price for one stock in \""
        << event->full_name.in ()

@@ -8,8 +8,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO::CSD::TP_Strategy_Factory::~TP_Strategy_Factory () = default;
-
 int
 TAO::CSD::TP_Strategy_Factory::init (int argc,
                                      ACE_TCHAR* argv[])
@@ -50,14 +48,14 @@ TAO::CSD::TP_Strategy_Factory::init (int argc,
   repo->init (0, nullptr);
 
   // Parse any service configurator parameters.
-  for (int curarg {}; curarg < argc; curarg++)
+  for (int curarg {}; curarg < argc; ++curarg)
     {
       if (ACE_OS::strcasecmp (argv[curarg],
                               ACE_TEXT("-CSDtp")) == 0)
         {
           std::string poa_name;
-          unsigned long num_threads = 1;
-          bool serialize_servants = true;
+          unsigned long num_threads {1};
+          bool serialize_servants {true};
 
           ++curarg;
           if (curarg >= argc)

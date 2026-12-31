@@ -1,7 +1,7 @@
 #include "Hello_Impl.h"
 #include <cstring>
 
-ACE_Atomic_Op< TAO_SYNCH_MUTEX, u_long > Number_of_Problems = 0uL;
+std::atomic<u_long> Number_of_Problems {0};
 
 UIPMC_Object_Impl::UIPMC_Object_Impl (CORBA::ULong payload,
                                       CORBA::ULong clients,
@@ -61,11 +61,8 @@ UIPMC_Object_Impl::process (Test::Octets const &payload)
   Test::Octets seq (this->payload_);
   seq.length (this->payload_);
   CORBA::Octet *buff = seq.get_buffer ();
-  ACE_OS::memset (buff, c, this->payload_);
-  char *one = static_cast<char *> (static_cast<void *> (buff));
-  char const *two = static_cast<char const *> (
-    static_cast<void const *> (payload.get_buffer ()));
-  if (ACE_OS::strncmp (one, two, this->payload_) != 0)
+  std::memset (buff, c, this->payload_);
+  if (std::memcmp (buff, payload.get_buffer (), this->payload_) != 0)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("ERROR: received malformed message from client '%c'\n"),

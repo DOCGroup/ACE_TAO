@@ -54,7 +54,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -93,6 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       policies[0]->destroy ();
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
@@ -130,7 +130,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO::Transport_Cache_Manager::HASH_MAP &cachemap = manager.map ();
       TAO::Transport_Cache_Manager::HASH_MAP_ITER const end_iter = cachemap.end ();
 
-      bool tranportwithqueue = false;
+      bool transport_with_queue = false;
       for (TAO::Transport_Cache_Manager::HASH_MAP_ITER iter = cachemap.begin ();
            iter != end_iter;
            ++iter)
@@ -138,19 +138,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           TAO_Transport * const transport = (*iter).int_id_.transport ();
           if (!transport->queue_is_empty () && !transport->is_connected ())
             {
-              tranportwithqueue = true;
+              transport_with_queue = true;
               break;
             }
         }
 
-        if (!tranportwithqueue)
-          {
-            ACE_ERROR ((LM_ERROR, "(%P|%t) Error: expect a not connected transport with a queue\n"));
-          }
-        else
-          {
-            ACE_DEBUG ((LM_DEBUG, "(%P|%t) Found not connected transport with a queue\n"));
-          }
+      if (!transport_with_queue)
+        {
+          ACE_ERROR ((LM_ERROR, "(%P|%t) Error: expect a not connected transport with a queue\n"));
+        }
+      else
+        {
+          ACE_DEBUG ((LM_DEBUG, "(%P|%t) Found not connected transport with a queue\n"));
+        }
 
       if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 2, true) == -1)
         {
@@ -169,7 +169,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
 
-      if (tranportwithqueue == false)
+      if (!transport_with_queue)
       {
         return 1;
       }

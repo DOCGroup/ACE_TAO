@@ -4,12 +4,7 @@
 
 Logger_i::Logger_i ()
 {
-  log_file.open("Logger.txt");
-}
-
-Logger_i::~Logger_i ()
-{
-  log_file.close();
+  this->log_file_.open ("Logger.txt");
 }
 
 CORBA::Boolean Logger_i::log_message (char const *message)
@@ -18,8 +13,8 @@ CORBA::Boolean Logger_i::log_message (char const *message)
   log_time_string = ACE_OS::ctime(&log_time);
   // Replace carriage return with string delimiter.
   log_time_string[24] = '\0';
-  log_file << ACE_TEXT_ALWAYS_CHAR(log_time_string.c_str()) << " "
-           << message << std::endl;
+  this->log_file_ << ACE_TEXT_ALWAYS_CHAR (log_time_string.c_str ()) << " "
+                  << message << std::endl;
   return true;
 }
 

@@ -8,7 +8,6 @@
 #define TAO_RESOURCE_FACTORY_H
 
 #include /**/ "ace/pre.h"
-#include <string>
 
 #include /**/ "tao/TAO_Export.h"
 
@@ -22,9 +21,9 @@
 #include <memory>
 #include "ace/Service_Object.h"
 #include "ace/Unbounded_Set.h"
-#include "ace/SString.h"
 #include "ace/CDR_Base.h"
 
+#include <string>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Lock;
@@ -48,12 +47,13 @@ class TAO_Export TAO_Protocol_Item
 public:
   TAO_Protocol_Item () = delete;
   TAO_Protocol_Item (TAO_Protocol_Item const &) = delete;
-  void operator= (TAO_Protocol_Item const&) = delete;
+  TAO_Protocol_Item &operator= (TAO_Protocol_Item const &) = delete;
   TAO_Protocol_Item (TAO_Protocol_Item &&) = delete;
-  void operator= (TAO_Protocol_Item&&) = delete;
+  TAO_Protocol_Item &operator= (TAO_Protocol_Item &&) = delete;
   /// Creator method, the protocol name can only be set when the
   /// object is created.
-  TAO_Protocol_Item (std::string const &name);
+  explicit TAO_Protocol_Item (std::string const &name);
+
   /// Destructor that deallocates the factory object if the
   /// Protocol_Item retains ownership.
   ~TAO_Protocol_Item ();
@@ -75,15 +75,15 @@ private:
   /// Pointer to factory object.
   TAO_Protocol_Factory *factory_ {};
 
-  /// Whether we own (and therefore have to delete) the factory object.
-  int factory_owner_;
+  /// Own the factory object when ownership was transferred to this item.
+  std::unique_ptr<TAO_Protocol_Factory> owned_factory_ {};
 };
 
 // typedefs for containers containing the list of loaded protocol
 // factories.
 using TAO_ProtocolFactorySet = ACE_Unbounded_Set<TAO_Protocol_Item*>;
 
-using TAO_ProtocolFactorySetItor = ACE_Unbounded_Set_Iterator<TAO_Protocol_Item*>;
+using TAO_ProtocolFactorySetItor = TAO_ProtocolFactorySet::iterator;
 
 /**
  * @class TAO_Resource_Factory

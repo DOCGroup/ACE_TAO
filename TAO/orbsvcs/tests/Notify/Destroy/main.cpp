@@ -9,7 +9,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       // Initialize the base class.
       Notify_Test_Client client;
-      client.init (argc, argv);
+      int const status = client.init (argc, argv);
+      if (status != 0)
+      {
+        return status;
+      }
 
       CosNotifyChannelAdmin::EventChannelFactory_ptr ecf = client.notify_factory ();
 

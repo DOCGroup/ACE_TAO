@@ -11,6 +11,12 @@
 #include "ace/SStringfwd.h"
 #include "ace/Containers.h"
 
+#if defined (ACE_USES_WCHAR) && defined (__ACE_INLINE__)
+# include "ace/SString.h"
+#endif /* ACE_USES_WCHAR && __ACE_INLINE__ */
+
+#include <memory>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -83,6 +89,12 @@ public:
     /// option character in @a optstring.
     ARG_OPTIONAL = 2
   };
+
+#if defined (ACE_USES_WCHAR)
+private:
+  void ACE_Get_Opt_Init (ACE_TCHAR const *optstring);
+public:
+#endif /* ACE_USES_WCHAR */
 
   /**
    * Constructor initializes the command line to be parsed. All information
@@ -175,9 +187,6 @@ public:
                bool long_only = false);
 
 #else
-private:
-  void ACE_Get_Opt_Init (ACE_TCHAR const *optstring);
-public:
   ACE_Get_Opt (int argc,
                ACE_TCHAR **argv,
                ACE_TCHAR const *optstring = ACE_TEXT (""),
@@ -387,6 +396,7 @@ private:
     bool operator < (ACE_Get_Opt_Long_Option const &rhs);
 
     /// Long option name.
+    /// Owned string allocated with ACE::strnew and released with matching allocator semantics.
     ACE_TCHAR const *name_;
 
     /// Contains value for @c OPTION_ARG_MODE.
@@ -425,7 +435,7 @@ private:
 
 private:
   /// Holds the option string.
-  ACE_TString *optstring_;
+  std::unique_ptr<ACE_TString> optstring_;
 
   /// Treat all options as long options.
   bool long_only_;
@@ -437,7 +447,7 @@ private:
 
   /// This is the last option, short or long, that was processed.  This
   /// is handy to have in cases where the option passed was invalid.
-  ACE_TString *last_option_;
+  std::unique_ptr<ACE_TString> last_option_;
 
   /**
    * The next char to be scanned in the option-element in which the
@@ -466,6 +476,7 @@ private:
   ACE_Get_Opt_Long_Option *long_option_ {};
 
   /// Array of long options.
+  /// Owns each option object; ACE_Array retains raw pointers to preserve its allocation behavior.
   ACE_Array<ACE_Get_Opt_Long_Option*> long_opts_;
 
   /// Declare the dynamic allocation hooks.

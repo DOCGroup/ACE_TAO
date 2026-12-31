@@ -16,9 +16,7 @@
 #include "tao/Object.h"
 #include "tao/SystemException.h"
 
-#include "ace/Service_Config.h"
 #include "ace/Log_Msg.h"
-#include "ace/CORBA_macros.h"
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -35,7 +33,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("Usage: %s <ior>\n"),
                       argv[0]));
 
-          return -1;
+          return 1;
         }
 
       // Use the first argument to create the object reference.
@@ -47,7 +45,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (not_exists)
         {
           // Object reference was not of an existing object
-          ACE_DEBUG ((LM_ERROR,
+          ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("The Object is non existent\n")));
         }
       else
@@ -59,8 +57,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::SystemException const &)
     {
-      ACE_DEBUG ((LM_ERROR,
+      ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("CORBA System Exception Raised!\n")));
+      return 1;
     }
 
   return 0;

@@ -16,13 +16,13 @@
 // ACE_DEFAULT_SEM_KEY).
 static ACE_Malloc<ACE_SHARED_MEMORY_POOL, ACE_SV_Semaphore_Simple> my_alloc;
 
-int const SEM_KEY_1 = ACE_DEFAULT_SEM_KEY + 1;
-int const SEM_KEY_2 = ACE_DEFAULT_SEM_KEY + 2;
+static constexpr int SEM_KEY_1 = ACE_DEFAULT_SEM_KEY + 1;
+static constexpr int SEM_KEY_2 = ACE_DEFAULT_SEM_KEY + 2;
 
 static int
 parent (char * const shm)
 {
-  char *s = shm;
+  char *current = shm;
 
   // Both semaphores are initially created with a count of 0, i.e.,
   // they are "locked."
@@ -31,10 +31,12 @@ parent (char * const shm)
 
   // This is a critical section, which is protected by the mutex
   // semaphore.
-  for (char c = 'a'; c <= 'z'; c++)
-    *s++ = c;
+  for (char c = 'a'; c <= 'z'; ++c)
+  {
+    *current++ = c;
+  }
 
-  *s = '\0';
+  *current = '\0';
 
   if (mutex.release () == -1)
   {
@@ -84,7 +86,7 @@ child (char const * const shm)
     }
   }
 
-  for (char *s = (char *) shm; *s != '\0'; s++)
+  for (char const *s = shm; *s != '\0'; ++s)
   {
     ACE_DEBUG ((LM_DEBUG, "%c", *s));
   }
@@ -101,7 +103,12 @@ child (char const * const shm)
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
+  // The allocator owns the shared segment; shm only borrows its mapping.
   char * const shm = static_cast<char *> (my_alloc.malloc (27));
+  if (shm == nullptr)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR, "%p", "my_alloc.malloc"), -1);
+  }
 
   switch (ACE_OS::fork ())
     {

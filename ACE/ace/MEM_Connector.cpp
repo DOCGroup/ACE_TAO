@@ -37,10 +37,8 @@ ACE_MEM_Connector::ACE_MEM_Connector (ACE_MEM_Stream &new_stream,
                                       int reuse_addr,
                                       int flags,
                                       int perms)
-  : malloc_options_ (ACE_DEFAULT_BASE_ADDR, 0),
-    preferred_strategy_ (ACE_MEM_IO::Reactive)
+  : ACE_MEM_Connector ()
 {
-  ACE_TRACE ("ACE_MEM_Connector::ACE_MEM_Connector");
   // This is necessary due to the weird inheritance relationships of
   // ACE_MEM_Stream.
   this->connect (new_stream,

@@ -1,11 +1,15 @@
 #include "TestS.h"
-#include <string>
 #include "tao/IORManipulation/IORManip_IIOP_Filter.h"
 #include "tao/Stub.h"
+
+#include <string>
 
 class Filter_Localhost : public TAO_IORManip_IIOP_Filter
 {
 public:
+  Filter_Localhost () = default;
+  Filter_Localhost (Filter_Localhost const &) = delete;
+  Filter_Localhost (Filter_Localhost &&) = delete;
   Filter_Localhost &operator= (Filter_Localhost const &) = delete;
   Filter_Localhost &operator= (Filter_Localhost &&) = delete;
 
@@ -23,6 +27,9 @@ Filter_Localhost::profile_info_matches (TAO_IORManip_IIOP_Filter::Profile_Info c
 class Hello : public POA_Test::Hello
 {
 public:
+  Hello () = default;
+  Hello (Hello const &) = delete;
+  Hello (Hello &&) = delete;
   Hello &operator= (Hello const &) = delete;
   Hello &operator= (Hello &&) = delete;
 };
@@ -47,9 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       Hello *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello,
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello (), 1);
       PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);

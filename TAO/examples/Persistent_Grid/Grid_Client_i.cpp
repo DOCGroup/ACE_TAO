@@ -1,24 +1,7 @@
 #include "Grid_Client_i.h"
 #include "ace/Get_Opt.h"
-#include "ace/Read_Buffer.h"
 
 // This is the interface program that accesses the remote object
-
-Grid_Client_i::Grid_Client_i ()
-  : height_ (0),
-    width_ (0),
-    setx_ (0),
-    sety_ (0),
-    value_ (0)
-
-{
-  //no-op
-}
-
-Grid_Client_i::~Grid_Client_i ()
-{
-  //no-op
-}
 
 int
 Grid_Client_i::parse_args (int argc,
@@ -32,13 +15,13 @@ Grid_Client_i::parse_args (int argc,
     switch (c)
       {
       case 'w':
-        this->width_ = (u_int) ACE_OS::atoi (get_opts.opt_arg ());
+        this->width_ = static_cast<CORBA::Short> (ACE_OS::atoi (get_opts.opt_arg ()));
         break;
       case 'h':
-        this->height_ = (u_int) ACE_OS::atoi (get_opts.opt_arg ());
+        this->height_ = static_cast<CORBA::Short> (ACE_OS::atoi (get_opts.opt_arg ()));
         break;
       case 'v':
-        this->value_ = (u_int) ACE_OS::atoi (get_opts.opt_arg ());
+        this->value_ = static_cast<CORBA::Long> (ACE_OS::atoi (get_opts.opt_arg ()));
         break;
       }
 
@@ -80,26 +63,26 @@ Grid_Client_i::run (char const *name,
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Made the grid successfully\n"));
 
-      for (CORBA::Short index_ = 0; index_ < width_; index_++)
+      for (CORBA::Short row {}; row < this->width_; ++row)
         {
-          for (CORBA::Short ctr = 0; ctr < height_; ctr++)
+          for (CORBA::Short column {}; column < this->height_; ++column)
             {
               ACE_DEBUG ((LM_DEBUG,
-                          "Grid value [%d][%d] =  %d\n",index_, ctr,value_+ctr));
+                          "Grid value [%d][%d] = %d\n",
+                          row,
+                          column,
+                          this->value_ + column));
               // Set a value on the grid
-              grid->set (index_,
-                         ctr,
-                         (value_ + ctr));
+              grid->set (row, column, this->value_ + column);
             }
         }
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Setting a value for the grid\n"));
-
-
-      if (client.shutdown () == 1) {
-        client->shutdown ();
-      }
+      if (this->client.shutdown ())
+        {
+          this->client->shutdown ();
+        }
     }
   catch (CORBA::UserException const &range_ex)
     {

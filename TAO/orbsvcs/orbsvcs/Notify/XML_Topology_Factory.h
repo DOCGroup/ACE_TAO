@@ -57,17 +57,17 @@ namespace TAO_Notify
     Topology_Loader* create_loader() override;
     /// @}
 
-    ////////////////////////////////
-    // Override Share_Object methods
-    // documented in ace/Shared_Object.h
+    /// @name ACE_Service_Object operations
+    /// @{
     int init (int argc, ACE_TCHAR *argv[]) override;
     int fini () override;
+    /// @}
 
    private:
-    ACE_TString save_base_path_;
-    ACE_TString load_base_path_;
-    size_t backup_count_;
-    bool timestamp_;
+    ACE_TString save_base_path_ = ACE_TEXT("./Notification_Service_Topology");
+    ACE_TString load_base_path_ = ACE_TEXT("./Notification_Service_Topology");
+    size_t backup_count_ = 2;
+    bool timestamp_ = true;
   };
 } // namespace TAO_Notify
 

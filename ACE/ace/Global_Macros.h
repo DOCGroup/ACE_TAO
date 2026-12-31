@@ -97,9 +97,15 @@
  */
 #if !defined (ACE_GUARD_ACTION)
 #define ACE_GUARD_ACTION(MUTEX, OBJ, LOCK, ACTION, REACTION) \
-   ACE_Guard< MUTEX > OBJ (LOCK); \
-   if (OBJ.locked () != 0) { ACTION; } \
-   else { REACTION; }
+   ACE_Guard<MUTEX> OBJ (LOCK); \
+   if (OBJ.locked () != 0) \
+     { \
+       ACTION; \
+     } \
+   else \
+     { \
+       REACTION; \
+     }
 #endif /* !ACE_GUARD_ACTION */
 #if !defined (ACE_GUARD_REACTION)
 #define ACE_GUARD_REACTION(MUTEX, OBJ, LOCK, REACTION) \
@@ -115,9 +121,15 @@
 #endif /* !ACE_GUARD_RETURN */
 #if !defined (ACE_GUARD_CONST_ACTION)
 #define ACE_GUARD_CONST_ACTION(MUTEX, OBJ, LOCK, ACTION, REACTION) \
-   ACE_Guard< MUTEX > const OBJ (LOCK); \
-   if (OBJ.locked () != 0) { ACTION; } \
-   else { REACTION; }
+   ACE_Guard<MUTEX> const OBJ (LOCK); \
+   if (OBJ.locked () != 0) \
+     { \
+       ACTION; \
+     } \
+   else \
+     { \
+       REACTION; \
+     }
 #endif /* !ACE_GUARD_CONST_ACTION */
 #if !defined (ACE_GUARD_CONST_REACTION)
 #define ACE_GUARD_CONST_REACTION(MUTEX, OBJ, LOCK, REACTION) \
@@ -133,23 +145,35 @@
 #endif /* !ACE_GUARD_RETURN_CONST */
 #if !defined (ACE_WRITE_GUARD)
 # define ACE_WRITE_GUARD(MUTEX,OBJ,LOCK) \
-  ACE_Write_Guard< MUTEX > OBJ (LOCK); \
-    if (OBJ.locked () == 0) return;
+  ACE_Write_Guard<MUTEX> OBJ (LOCK); \
+    if (OBJ.locked () == 0) \
+      { \
+        return; \
+      }
 #endif /* !ACE_WRITE_GUARD */
 #if !defined (ACE_WRITE_GUARD_RETURN)
 # define ACE_WRITE_GUARD_RETURN(MUTEX,OBJ,LOCK,RETURN) \
-  ACE_Write_Guard< MUTEX > OBJ (LOCK); \
-    if (OBJ.locked () == 0) return RETURN;
+  ACE_Write_Guard<MUTEX> OBJ (LOCK); \
+    if (OBJ.locked () == 0) \
+      { \
+        return RETURN; \
+      }
 #endif /* ACE_WRITE_GUARD_RETURN */
 #if !defined (ACE_READ_GUARD)
 # define ACE_READ_GUARD(MUTEX,OBJ,LOCK) \
-  ACE_Read_Guard< MUTEX > OBJ (LOCK); \
-    if (OBJ.locked () == 0) return;
+  ACE_Read_Guard<MUTEX> OBJ (LOCK); \
+    if (OBJ.locked () == 0) \
+      { \
+        return; \
+      }
 #endif /* !ACE_READ_GUARD */
 #if !defined (ACE_READ_GUARD_RETURN)
 # define ACE_READ_GUARD_RETURN(MUTEX,OBJ,LOCK,RETURN) \
-  ACE_Read_Guard< MUTEX > OBJ (LOCK); \
-    if (OBJ.locked () == 0) return RETURN;
+  ACE_Read_Guard<MUTEX> OBJ (LOCK); \
+    if (OBJ.locked () == 0) \
+      { \
+        return RETURN; \
+      }
 #endif /* !ACE_READ_GUARD_RETURN */
 // FUZZ: enable check_for_ACE_Guard
 
