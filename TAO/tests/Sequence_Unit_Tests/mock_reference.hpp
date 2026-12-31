@@ -50,7 +50,8 @@ public:
   mock_reference (mock_reference const &) = default;
   mock_reference &operator= (mock_reference &&) = delete;
   mock_reference () = delete;
-  virtual ~mock_reference();
+  virtual ~mock_reference() = default;
+  mock_reference (mock_reference &&) = delete;
 
   using _var_type = mock_reference_var;
   using _out_type = mock_reference_out;

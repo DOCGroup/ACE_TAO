@@ -7,18 +7,19 @@
  * @author Carlos O'Ryan
  */
 #include "testing_string_traits.hpp"
-#include <cstring>
 #include "tao/String_Sequence_Element_T.h"
 #include "tao/String_Manager_T.h"
 #include "tao/CORBA_String.h"
 #include "tao/SystemException.h"
 
-#include "ace/OS_NS_string.h"
-
 #include "test_macros.h"
 
-using namespace TAO_VERSIONED_NAMESPACE_NAME::TAO::details;
+#include <cstring>
+#if defined(ACE_HAS_WCHAR)
+#  include <cwchar>
+#endif
 
+using namespace TAO_VERSIONED_NAMESPACE_NAME::TAO::details;
 
 template<typename charT>
 struct helper
@@ -92,7 +93,7 @@ struct helper <CORBA::WChar>
   static bool
   equal (CORBA::WChar const *lhs, CORBA::WChar const *rhs)
   {
-    return ACE_OS::strcmp (lhs, rhs) == 0;
+    return std::wcscmp (lhs, rhs) == 0;
   }
 };
 #endif
