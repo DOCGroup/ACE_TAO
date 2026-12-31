@@ -8,6 +8,8 @@
  */
 #include "tao/Basic_Types.h"
 #include "tao/OctetSeqC.h"
+#include "tao/CDR.h"
+#include "tao/Profile.h"
 #include "tao/ObjectKey_Table.h"
 #include "tao/Unbounded_Octet_Sequence_T.h"
 #include "ace/Log_Msg.h"
@@ -20,6 +22,29 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   try
     {
+#if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
+      TAO_opaque decoded;
+      {
+        ACE_Message_Block storage (16);
+        CORBA::ULong const length = 2;
+        if (storage.copy (reinterpret_cast<char const *> (&length), sizeof (length)) != 0
+            || storage.copy ("AB!", 3) != 0)
+          {
+            return 1;
+          }
+        TAO_InputCDR input (storage.data_block (), ACE_Message_Block::DONT_DELETE,
+                            size_t {}, storage.length (), ACE_CDR_BYTE_ORDER);
+        CORBA::Octet trailer {};
+        if (!(input >> decoded) || !input.read_octet (trailer) || trailer != '!')
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Borrowed CDR decode failed\n"), 1);
+          }
+      }
+      if (decoded.length () != 2 || decoded[0] != 'A' || decoded[1] != 'B')
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "Borrowed CDR payload mismatch\n"), 1);
+        }
+#endif
       TAO::Less_Than_ObjectKey less;
       TAO::ObjectKey empty_key;
       TAO::ObjectKey first_key;

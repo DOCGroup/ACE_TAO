@@ -912,7 +912,11 @@ operator>> (TAO_InputCDR &cdr, TAO_opaque &x)
          input_cdr_allocator_type_locked()))
     {
       x.replace (length, cdr.start ());
-      x.mb ()->wr_ptr (x.mb ()->rd_ptr () + length);
+      ACE_Message_Block * const block = x.mb ();
+      if (block != nullptr)
+        {
+          block->wr_ptr (block->rd_ptr () + length);
+        }
       cdr.skip_bytes (length);
     }
   else
