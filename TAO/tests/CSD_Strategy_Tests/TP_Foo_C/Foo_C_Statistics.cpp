@@ -1,6 +1,7 @@
 #include "Foo_C_Statistics.h"
 #include "Foo_C_ClientEngine.h"
 #include "Foo_C_Custom_ClientEngine.h"
+#include "ace/Log_Msg.h"
 
 Foo_C_Statistics::Foo_C_Statistics(unsigned num_remote_clients,
                                    unsigned num_collocated_clients)
@@ -50,11 +51,14 @@ Foo_C_Statistics::actual_vs_expected()
   Foo_C_Statistics collocated_client_stats (0, 1);
   Foo_C_Custom_ClientEngine::expected_results (collocated_client_stats);
 
+  bool valid = true;
   for (unsigned i {}; i < 10; ++i)
     {
       if (this->expected_[i] != this->actual_[i])
         {
-          return false;
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Operation %u: expected %u calls, received %u\n"),
+                      i + 1, this->expected_[i], this->actual_[i]));
+          valid = false;
         }
 
       // Verify the "in" values.
@@ -65,9 +69,8 @@ Foo_C_Statistics::actual_vs_expected()
           continue;
         }
 
-      const unsigned actual_size
-        = this->actual_in_values_[i].size ();
-      const unsigned expected_size
+      size_t const actual_size = this->actual_in_values_[i].size ();
+      unsigned const expected_size
         =  this->num_remote_clients_ * remote_client_stats.expected_[i]
            + this->num_collocated_clients_ * collocated_client_stats.expected_[i];
 
@@ -78,19 +81,36 @@ Foo_C_Statistics::actual_vs_expected()
 
       if (actual_size != expected_size)
         {
-          return false;
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Operation %u: expected %u input values, received %B\n"),
+                      i + 1, expected_size, actual_size));
+          valid = false;
+        }
+
+      if (actual_size == 0)
+        {
+          continue;
         }
 
       sort (this->actual_in_values_[i]);
 
-      for (unsigned j {}; j < actual_size - 1; ++j)
+      if (actual_size != expected_size)
+        {
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Operation %u: input range %d through %d, remote clients %u, ")
+                                ACE_TEXT ("collocated clients %u\n"),
+                      i + 1, this->actual_in_values_[i][0], this->actual_in_values_[i][actual_size - 1],
+                      this->num_remote_clients_, this->num_collocated_clients_));
+        }
+
+      for (size_t j {}; j < actual_size - 1; ++j)
         {
           if (this->actual_in_values_[i][j] != this->actual_in_values_[i][j + 1] - 1)
             {
-              return false;
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("Operation %u: input[%B]=%d followed by input[%B]=%d\n"),
+                          i + 1, j, this->actual_in_values_[i][j], j + 1, this->actual_in_values_[i][j + 1]));
+              valid = false;
             }
         }
     }
-  return true;
+  return valid;
 }
 
