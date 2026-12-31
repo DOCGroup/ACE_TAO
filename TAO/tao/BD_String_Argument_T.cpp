@@ -61,8 +61,8 @@ TAO::Argument*
 TAO::In_BD_String_Clonable_Argument_T<S_var,BOUND,Insert_Policy>::clone ()
 {
   typename S_var::s_traits::char_type * clone_x =
-             new typename S_var::s_traits::char_type [BOUND];
-  ACE_OS::strncpy (clone_x, this->x_, BOUND);
+             new typename S_var::s_traits::char_type [BOUND + 1];
+  ACE_OS::strsncpy (clone_x, this->x_, BOUND + 1);
   In_BD_String_Clonable_Argument_T<S_var,BOUND,Insert_Policy>* clone_arg =
     new In_BD_String_Clonable_Argument_T<S_var,BOUND,Insert_Policy> (clone_x);
   clone_arg->is_clone_ = true;

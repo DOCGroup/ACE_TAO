@@ -7,6 +7,7 @@
  *  @author and Jerry D. Odenwelder Jr. <jerry.o@mindspring.com>
  */
 
+#include <iterator>
 #include "test_config.h"
 #include "Config_Test.h"
 #include "ace/Configuration_Import_Export.h"
@@ -530,7 +531,7 @@ run_tests ()
                   ACE_ERROR ((LM_ERROR,
                               ACE_TEXT ("Expected 1 value; saw %d\n"),
                               index));
-                }
+              }
               }
               else
               {
@@ -607,7 +608,7 @@ run_tests ()
                   ACE_ERROR ((LM_ERROR,
                               ACE_TEXT ("Expected 1 value; saw %d\n"),
                               index));
-                }
+              }
               }
               else
               {
@@ -907,11 +908,11 @@ build_config_object (ACE_Configuration& cfg)
   if (cfg.set_string_value (LoggerSection,
                             nullptr,//string.c_str (),//0, //ACE_TEXT ("x"),
                             ACE_TString (ACE_TEXT ("some string"))))
-  {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("could not set value with null name\n")),
-                      -16);
-  }
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("could not set value with null name\n")),
+                        -16);
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("here\n")));
 
@@ -1732,9 +1733,7 @@ Config_Test::get_section_integer (ACE_Configuration&             config,
 
   if (config.get_string_value (SectionKey, pszName, StringValue) == 0)
     {
-      ACE_OS::strncpy (pszString,
-                       StringValue.c_str (),
-                       30);
+      ACE_OS::strsncpy (pszString, StringValue.c_str (), std::size (pszString));
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%s = %s\n"),
                   pszName,
@@ -1762,9 +1761,7 @@ Config_Test::get_section_boolean (ACE_Configuration&             config,
 
   if (config.get_string_value (SectionKey, pszName, StringValue) == 0)
     {
-      ACE_OS::strncpy (pszString,
-                       StringValue.c_str (),
-                       10);
+      ACE_OS::strsncpy (pszString, StringValue.c_str (), std::size (pszString));
       for (ACE_TCHAR* pSrc = pszString;
            *pSrc != ACE_TEXT ('\0');
            ++pSrc)

@@ -8,6 +8,7 @@
 
 #include "ace/OS_main.h"
 #include <iterator>
+#include <algorithm>
 #include "ace/OS_NS_stdio.h"
 #include <memory>
 #include "ace/OS_NS_string.h"
@@ -275,10 +276,12 @@ Filter::put (ACE_Message_Block *mb,
     }
   else
     {
-      char buf[BUFSIZ];
+      char buf[BUFSIZ + 1];
 
       // Stash a copy of the buffer away.
-      ACE_OS::strncpy (buf, mb->rd_ptr (), std::size (buf));
+      size_t const copied = (std::min) (mb->length (), std::size (buf) - 1);
+      std::memcpy (buf, mb->rd_ptr (), copied);
+      buf[copied] = '\0';
 
       // Increase the size of the buffer large enough that it will be
       // reallocated (in order to test the reallocation mechanisms).

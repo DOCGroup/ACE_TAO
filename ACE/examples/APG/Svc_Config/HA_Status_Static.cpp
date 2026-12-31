@@ -3,6 +3,7 @@
  * Copyright 2003 Addison-Wesley. All Rights Reserved.
  */
 
+#include <iterator>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Configuration.h"
@@ -28,15 +29,13 @@ HA_Status::init (int argc, ACE_TCHAR *argv[])
     switch (option)
       {
       case 'f':
-        ACE_OS::strncpy (config_file,
-                         cmd_opts.opt_arg (),
-                         MAXPATHLEN);
+        ACE_OS::strsncpy (config_file, cmd_opts.opt_arg (), std::size (config_file));
         break;
       case ':':
         ACE_ERROR_RETURN
           ((LM_ERROR, ACE_TEXT ("-%c requires an argument\n"),
-              cmd_opts.opt_opt ()),
-             -1);
+            cmd_opts.opt_opt ()),
+           -1);
       default:
         ACE_ERROR_RETURN
           ((LM_ERROR, ACE_TEXT ("Parse error.\n")), -1);

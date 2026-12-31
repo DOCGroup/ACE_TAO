@@ -2,6 +2,7 @@
 
 #define SPIPE_CONNECTOR_C
 
+#include <iterator>
 #include "ace/OS_NS_string.h"
 #include <cstring>
 #include "ace/SPIPE_Addr.h"
@@ -92,9 +93,9 @@ Peer_Handler::handle_input (ACE_HANDLE)
           if (this->peer ().close () == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p\n"),
-                             ACE_TEXT ("close")),
-                            1);
+                                 ACE_TEXT ("%p\n"),
+                                 ACE_TEXT ("close")),
+                                1);
             }
 
           return -1;
@@ -210,9 +211,7 @@ IPC_Client::parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'r':
-          ACE_OS::strncpy (rendezvous_,
-                           get_opt.opt_arg (),
-                           sizeof (rendezvous_) / sizeof (ACE_TCHAR));
+          ACE_OS::strsncpy (rendezvous_, get_opt.opt_arg (), std::size (rendezvous_));
           break;
         case 'i':
           this->iterations_ = ACE_OS::atoi (get_opt.opt_arg ());

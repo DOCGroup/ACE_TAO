@@ -274,8 +274,8 @@ ACE_TS_Clerk_Handler::recv_reply (ACE_Time_Request &reply)
     }
   else if (reply.decode () == -1)       // Decode the request into host byte order.
     {
-      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("decode failed")), -1);
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                       ACE_TEXT ("decode failed")), -1);
     }
   return 0;
 }
@@ -454,6 +454,7 @@ ACE_TS_Clerk_Processor::fini ()
   if (this->timer_id_ != -1)
   {
     ACE_Reactor::instance ()->cancel_timer (this->timer_id_);
+    this->timer_id_ = -1;
   }
 
   // Destroy all the handlers
@@ -465,16 +466,23 @@ ACE_TS_Clerk_Processor::fini ()
     {
       if ((*handler)->state () != ACE_TS_Clerk_Handler::IDLE)
         {
-          // Mark state as DISCONNECTING so we don't try to reconnect...
-          (*handler)->state (ACE_TS_Clerk_Handler::DISCONNECTING);
+        // Mark state as DISCONNECTING so we don't try to reconnect...
+        (*handler)->state (ACE_TS_Clerk_Handler::DISCONNECTING);
         }
 
       // Deallocate resources.
       (*handler)->destroy (); // Will trigger a delete
     }
 
-  // Remove the backing store
-  this->shmem_->remove ();
+  this->handler_set_.reset ();
+
+  // Remove the backing store if allocation completed.
+  if (this->shmem_ != nullptr)
+    {
+      this->shmem_->remove ();
+      delete this->shmem_;
+      this->shmem_ = nullptr;
+    }
 
   ACE_Connector <ACE_TS_Clerk_Handler, ACE_SOCK_CONNECTOR>::fini ();
 
@@ -494,7 +502,11 @@ ACE_TS_Clerk_Processor::init (int argc, ACE_TCHAR *argv[])
   ACE_TRACE ("ACE_TS_Clerk_Processor::init");
   // Use the options hook to parse the command line arguments and set
   // options.
-  this->parse_args (argc, argv);
+  if (this->parse_args (argc, argv) == -1)
+    {
+      this->fini ();
+      return -1;
+    }
 
   this->alloc ();
 
@@ -622,7 +634,11 @@ ACE_TS_Clerk_Processor::parse_args (int argc, ACE_TCHAR *argv[])
           break;
         case 'p':
           // Get the poolname
-          ACE_OS::strncpy (this->poolname_, get_opt.opt_arg (), std::size (this->poolname_));
+          if (ACE_OS::strlen (get_opt.opt_arg ()) >= std::size (this->poolname_))
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("-p pool name is too long\n")), -1);
+            }
+          ACE_OS::strsncpy (this->poolname_, get_opt.opt_arg (), std::size (this->poolname_));
           break;
         case 'b':
           // Blocking semantics

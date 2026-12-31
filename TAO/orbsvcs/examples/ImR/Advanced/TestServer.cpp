@@ -4,6 +4,7 @@
 #include "ManagerC.h"
 
 #include "tao/Profile.h"
+#include "tao/SystemException.h"
 #include "tao/Stub.h"
 #include "tao/ORB_Core.h"
 #include "tao/PortableServer/Root_POA.h"
@@ -51,7 +52,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
 
   string::size_type i {};
 
-  for (; ACE_OS::ace_isspace (dir[i]); ++i)
+  for (; i < dir.size () && ACE_OS::ace_isspace (dir[i]); ++i)
     {
       // No action.
     }
@@ -62,6 +63,10 @@ string normalizePath (string const &dir, char delim, bool toLower)
 
   for (; i < dir.size (); ++i)
     {
+      if (j >= static_cast<int> (std::size (buffer)) - 1)
+        {
+          return string ();
+        }
       if (dir[i] == '\\' || dir[i] == '/')
         {
           // skip redundant
@@ -82,7 +87,11 @@ string normalizePath (string const &dir, char delim, bool toLower)
               if (i == begin) // relative start
                 {
                   string const curDir = getWorkingPath ();
-                  ACE_OS::strncpy( buffer, curDir.c_str (), std::size (buffer));
+                  if (curDir.length () >= std::size (buffer))
+                    {
+                      return string ();
+                    }
+                  ACE_OS::strsncpy (buffer, curDir.c_str (), std::size (buffer));
                   j = curDir.length();
                 }
               else
@@ -96,20 +105,28 @@ string normalizePath (string const &dir, char delim, bool toLower)
               if (i == begin) // relative start
                 {
                   string const curDir = getWorkingPath ();
-                  ACE_OS::strncpy (buffer, curDir.c_str (), std::size (buffer));
+                  if (curDir.length () >= std::size (buffer))
+                    {
+                      return string ();
+                    }
+                  ACE_OS::strsncpy (buffer, curDir.c_str (), std::size (buffer));
                   j = curDir.length();
                 }
 
+              int const root_delimiter = j >= 3 && buffer[1] == ':' && buffer[2] == delim ? 2 : 0;
               int k = j;
 
-              for (; buffer[k] != delim; k--)
+              for (; k > root_delimiter && buffer[k] != delim; k--)
                 {
                   // No action.
                 }
 
-              --k;
+              if (k > root_delimiter)
+                {
+                  --k;
+                }
 
-              for (; buffer[k] != delim; k--)
+              for (; k > root_delimiter && buffer[k] != delim; k--)
                 {
                   // No action.
                 }
@@ -147,7 +164,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
         }
     }
 
-  if (buffer[j - 1] == delim)
+  if (j > 1 && buffer[j - 1] == delim && !(j == 3 && buffer[1] == ':'))
     {
       --j;
     }
@@ -177,7 +194,10 @@ TestServer::TestServer (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[])
 , root_(PortableServer::POA::_nil())
 , mgr_(PortableServer::POAManager::_nil())
 {
-  parseCommands (argc, argv);
+  if (this->parseCommands (argc, argv) == -1)
+    {
+      throw CORBA::BAD_PARAM ();
+    }
 
   this->verifyEnvironment ();
 
@@ -201,7 +221,11 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
     switch (c)
     {
     case 'w':
-      expectedDir_ = normalizePath(ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg()));
+      expectedDir_ = normalizePath (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
+      if (expectedDir_.empty ())
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Invalid -w directory: %s\n"), get_opts.opt_arg ()), -1);
+        }
       break;
 
     case 'e':
@@ -298,8 +322,8 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
                          ACE_TEXT ("\t-x <number of seconds from last hit till exit>\n")
                          ACE_TEXT ("\t-e <expected_env_var_name>=<value> 'can be repeated'\n")
                          ACE_TEXT ("\t-w <expected_working_directory>\n\n"),
-                         argv[0]),
-                        -1);
+        argv[0]),
+        -1);
     }
   }
   return 0;

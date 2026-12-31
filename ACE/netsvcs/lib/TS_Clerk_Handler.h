@@ -225,7 +225,7 @@ private:
   /// Allocator (used for reading/writing system time from/to shared memory)
   using MALLOC = ACE_Malloc<ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex>;
   using ALLOCATOR = ACE_Allocator_Adapter<MALLOC>;
-  ALLOCATOR *shmem_;
+  ALLOCATOR *shmem_ {};
 
   /// Set of TS_Clerk_Handlers and iterator over the set.
   using HANDLER_SET = ACE_Unbounded_Set<ACE_TS_Clerk_Handler *>;
@@ -244,7 +244,7 @@ private:
   System_Time system_time_;
 
   /// Timer id returned by Reactor
-  long timer_id_;
+  long timer_id_ {-1};
 
   /// Time period for updating system time
   long timeout_;

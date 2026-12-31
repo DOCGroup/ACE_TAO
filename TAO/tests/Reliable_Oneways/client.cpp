@@ -10,6 +10,7 @@ int test_sync_with_server    = 0;
 int test_sync_with_transport = 0;
 int test_sync_none           = 0;
 int iterations = 500;
+bool shutdown_probe {};
 
 int const ALIVE     = 0;
 int const DESTROYED = 1;
@@ -22,7 +23,7 @@ int failed_calls {};
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:i:ntsr"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:i:ntsrp"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -34,6 +35,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
       case 'i':
         iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        break;
+
+      case 'p':
+        shutdown_probe = true;
         break;
 
       case 'n':
@@ -57,7 +62,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR,
                            "usage:  %s "
                            "-k <ior> "
-                           "-n -t -s -r "
+                           "-n -t -s -r [-p] "
                            "\n",
                            argv [0]),
                           -1);
@@ -65,6 +70,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
   // Indicates successful parsing of the command line
   return 0;
 }
+
+static int verify_shutdown (Test::Oneway_Receiver_ptr oneway_receiver, bool sync_with_target);
 
 void run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver);
 void run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver);
@@ -86,7 +93,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const tmp = orb->string_to_object(ior);
 
-      Test::Oneway_Receiver_var const oneway_receiver = Test::Oneway_Receiver::_narrow (tmp.in ());
+      if (shutdown_probe && !test_sync_with_target && !test_sync_with_server)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "Shutdown probes require -r or -s\n"), 1);
+        }
+
+      Test::Oneway_Receiver_var const oneway_receiver = shutdown_probe
+        ? Test::Oneway_Receiver::_unchecked_narrow (tmp.in ())
+        : Test::Oneway_Receiver::_narrow (tmp.in ());
 
       if (CORBA::is_nil (oneway_receiver.in ()))
         {
@@ -94,6 +108,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              "Nil oneway receiver reference <%s>\n",
                              ior),
                             1);
+        }
+
+      if (shutdown_probe)
+        {
+          int const result = verify_shutdown (oneway_receiver.in (), test_sync_with_target);
+          orb->destroy ();
+          return result;
         }
 
       if (test_sync_with_target)
@@ -140,13 +161,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     successful_calls, failed_calls, iterations));
 
       orb->destroy ();
+      return successful_calls == 0 || failed_calls != 0 || failed_calls + successful_calls != iterations ? 1 : 0;
     }
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
     }
-  return 0;
 }
 
 void
@@ -173,6 +194,29 @@ set_sync_scope_policy (Messaging::SyncScope sync_scope)
                         scope_as_any);
   policy_current->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
   policies[0]->destroy ();
+}
+
+static int
+verify_shutdown (Test::Oneway_Receiver_ptr oneway_receiver, bool sync_with_target)
+{
+  // The harness has waited for server exit. Use a fresh process and an
+  // unchecked narrow so the tested invocation makes the first remote call.
+  set_sync_scope_policy (sync_with_target ? Messaging::SYNC_WITH_TARGET : Messaging::SYNC_WITH_SERVER);
+  try
+    {
+      oneway_receiver->raise_no_permission ();
+    }
+  catch (CORBA::TRANSIENT const &)
+    {
+      ACE_DEBUG ((LM_DEBUG, "Confirmed TRANSIENT after server exit\n"));
+      return 0;
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Expected TRANSIENT after server exit");
+      return 1;
+    }
+  ACE_ERROR_RETURN ((LM_ERROR, "Expected TRANSIENT after server exit, but the call succeeded\n"), 1);
 }
 
 void
@@ -219,7 +263,6 @@ run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver)
   Test::Shutdown_Helper_var shutdown_helper =
     oneway_receiver->get_shutdown_helper ();
 
-  int had_comm_failure = 0;
   for (int i = 0; i != iterations; ++i)
     {
       try
@@ -246,13 +289,14 @@ run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver)
         }
       catch (CORBA::COMM_FAILURE const &ex)
         {
-          if (server_status == SHUTDOWN && had_comm_failure == 0)
+          // Connections can close while the server is shutting down. Each
+          // reconnect attempt can fail with COMM_FAILURE before the listener closes.
+          if (server_status == SHUTDOWN)
             successful_calls++;
           else
           {
             call_failed (ex);
           }
-          had_comm_failure = true;
         }
       catch (CORBA::TRANSIENT const &ex)
         {
@@ -278,7 +322,6 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver)
   Test::Shutdown_Helper_var shutdown_helper =
     oneway_receiver->get_shutdown_helper ();
 
-  int had_comm_failure = 0;
   for (int i = 0; i != iterations; ++i)
     {
       try
@@ -308,13 +351,14 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver)
         }
       catch (CORBA::COMM_FAILURE const &ex)
         {
-          if (server_status == SHUTDOWN && had_comm_failure == 0)
+          // Connections can close while the server is shutting down. Each
+          // reconnect attempt can fail with COMM_FAILURE before the listener closes.
+          if (server_status == SHUTDOWN)
             successful_calls++;
           else
           {
             call_failed (ex);
           }
-          had_comm_failure = true;
         }
       catch (CORBA::TRANSIENT const &ex)
         {

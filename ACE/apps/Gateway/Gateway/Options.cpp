@@ -1,5 +1,6 @@
 #define ACE_BUILD_SVC_DLL
 
+#include <iterator>
 #include "Event.h"
 #include "Options.h"
 #include "ace/Get_Opt.h"
@@ -188,24 +189,24 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                  flag != nullptr;
                  flag = ACE_OS::strtok (nullptr, ACE_TEXT("|")))
               {
-                if (ACE_OS::strncasecmp (flag, ACE_TEXT("C"), 1) == 0)
-                  {
+              if (ACE_OS::strncasecmp (flag, ACE_TEXT("C"), 1) == 0)
+                {
                     ACE_SET_BITS (this->options_, Options::CONSUMER_ACCEPTOR);
-                    if (ACE_OS::strlen (flag) > 1)
+                  if (ACE_OS::strlen (flag) > 1)
                       {
-                        // Set the Consumer Acceptor port number.
-                        this->consumer_acceptor_port_ = ACE_OS::atoi (flag + 2);
-                      }
+                    // Set the Consumer Acceptor port number.
+                    this->consumer_acceptor_port_ = ACE_OS::atoi (flag + 2);
+                }
                   }
-                else if (ACE_OS::strncasecmp (flag, ACE_TEXT("S"), 1) == 0)
-                  {
+              else if (ACE_OS::strncasecmp (flag, ACE_TEXT("S"), 1) == 0)
+                {
                     ACE_SET_BITS (this->options_, Options::SUPPLIER_ACCEPTOR);
-                    if (ACE_OS::strlen (flag) > 1)
+                  if (ACE_OS::strlen (flag) > 1)
                       {
-                        // Set the Supplier Acceptor port number.
-                        this->supplier_acceptor_port_ = ACE_OS::atoi (flag + 2);
-                      }
-                  }
+                    // Set the Supplier Acceptor port number.
+                    this->supplier_acceptor_port_ = ACE_OS::atoi (flag + 2);
+                }
+          }
               }
           }
           break;
@@ -214,10 +215,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
           this->blocking_semantics_ = 1;
           break;
         case 'C': // Use a different proxy config filename.
-          ACE_OS::strncpy (this->consumer_config_file_,
-                           get_opt.opt_arg (),
-                           sizeof this->consumer_config_file_
-                             / sizeof (ACE_TCHAR));
+          ACE_OS::strsncpy (this->consumer_config_file_, get_opt.opt_arg (), std::size (consumer_config_file_));
           break;
         case 'c':
           {
@@ -227,24 +225,24 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                  flag != nullptr;
                  flag = ACE_OS::strtok (nullptr, ACE_TEXT("|")))
               {
-                if (ACE_OS::strncasecmp (flag, ACE_TEXT("C"), 1) == 0)
-                  {
+              if (ACE_OS::strncasecmp (flag, ACE_TEXT("C"), 1) == 0)
+                {
                     ACE_SET_BITS (this->options_, Options::CONSUMER_CONNECTOR);
-                    if (ACE_OS::strlen (flag) > 1)
+                  if (ACE_OS::strlen (flag) > 1)
                       {
-                        // Set the Consumer Connector port number.
-                        this->consumer_connector_port_ = ACE_OS::atoi (flag + 2);
-                      }
+                    // Set the Consumer Connector port number.
+                    this->consumer_connector_port_ = ACE_OS::atoi (flag + 2);
+                }
                   }
-                else if (ACE_OS::strncasecmp (flag, ACE_TEXT("S"), 1) == 0)
-                  {
+              else if (ACE_OS::strncasecmp (flag, ACE_TEXT("S"), 1) == 0)
+                {
                     ACE_SET_BITS (this->options_, Options::SUPPLIER_CONNECTOR);
-                    if (ACE_OS::strlen (flag) > 1)
+                  if (ACE_OS::strlen (flag) > 1)
                       {
-                        // Set the Supplier Connector port number.
-                        this->supplier_connector_port_ = ACE_OS::atoi (flag + 2);
-                      }
-                  }
+                    // Set the Supplier Connector port number.
+                    this->supplier_connector_port_ = ACE_OS::atoi (flag + 2);
+                }
+          }
               }
           }
           break;
@@ -254,9 +252,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                         Options::DEBUGGING);
           break;
         case 'P': // Use a different connection config filename.
-          ACE_OS::strncpy (this->connection_config_file_,
-                           get_opt.opt_arg (),
-                           sizeof this->connection_config_file_);
+          ACE_OS::strsncpy (this->connection_config_file_, get_opt.opt_arg (), std::size (connection_config_file_));
           break;
         case 'q': // Use a different socket queue size.
           this->socket_queue_size_ = ACE_OS::atoi (get_opt.opt_arg ());
@@ -267,15 +263,15 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                  flag != nullptr;
                  flag = ACE_OS::strtok (nullptr, ACE_TEXT("|")))
               {
-                if (ACE_OS::strcmp (flag, ACE_TEXT("OUTPUT_MT")) == 0)
-                  {
+              if (ACE_OS::strcmp (flag, ACE_TEXT("OUTPUT_MT")) == 0)
+                {
                     ACE_SET_BITS (this->threading_strategy_, Options::OUTPUT_MT);
-                  }
-                else if (ACE_OS::strcmp (flag, ACE_TEXT("INPUT_MT")) == 0)
-                  {
+                }
+              else if (ACE_OS::strcmp (flag, ACE_TEXT("INPUT_MT")) == 0)
+                {
                     ACE_SET_BITS (this->threading_strategy_, Options::INPUT_MT);
                   }
-              }
+                }
             break;
           }
         case 'v': // Verbose mode.

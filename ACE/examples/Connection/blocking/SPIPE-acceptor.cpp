@@ -1,6 +1,7 @@
 #if !defined (SPIPE_ACCEPTOR_C)
 #define SPIPE_ACCEPTOR_C
 
+#include <iterator>
 #include "ace/OS_NS_string.h"
 #include "ace/SPIPE_Addr.h"
 #include "ace/SPIPE_Acceptor.h"
@@ -127,15 +128,13 @@ IPC_Server::parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'r':
-          ACE_OS::strncpy (rendezvous_,
-                           get_opt.opt_arg (),
-                           sizeof (rendezvous_) / sizeof (ACE_TCHAR));
+          ACE_OS::strsncpy (rendezvous_, get_opt.opt_arg (), std::size (rendezvous_));
           break;
         case 't':
           this->n_threads_ = ACE_OS::atoi (get_opt.opt_arg ());
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("%s == %d.\n"),
-                      get_opt.opt_arg (),
+                                     get_opt.opt_arg (),
                       this->n_threads_));
           ACE_Proactor::instance (2 * this->n_threads_);
           // This is a lame way to tell the proactor how many threads

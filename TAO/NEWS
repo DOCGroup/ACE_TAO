@@ -1,6 +1,9 @@
 USER VISIBLE CHANGES BETWEEN TAO-4.0.8 and TAO-4.0.9
 ====================================================
 
+. Bounded string argument clones now reserve space for the terminating null
+  character, preserving maximum-length narrow and wide string arguments.
+
 . PG_Object_Group::get_name() and its storable override now return
   std::optional<std::string>: std::nullopt indicates an unnamed group, while
   an assigned name is returned as an owned copy, including an empty name.

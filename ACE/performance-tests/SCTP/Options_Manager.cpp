@@ -1,3 +1,4 @@
+#include <iterator>
 #include "ace/Get_Opt.h"
 #include "ace/os_include/netinet/os_in.h"
 #include "ace/os_include/sys/os_types.h"
@@ -161,7 +162,7 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
 
             // Create a writable copy of the options argument
             ACE_TCHAR str[Options_Manager::string_len];
-            ACE_OS::strncpy(str, get_opt->opt_arg(), Options_Manager::string_len);
+            ACE_OS::strsncpy (str, get_opt->opt_arg(), std::size (str));
 
             // Get a pointer to the first comma in the list
             ACE_TCHAR *next_secondary_addr = ACE_OS::strchr(str, ',');
@@ -274,7 +275,7 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
 
             // Create a writable copy of the options argument
             ACE_TCHAR str[Options_Manager::string_len];
-            ACE_OS::strncpy(str, get_opt->opt_arg(), Options_Manager::string_len);
+            ACE_OS::strsncpy (str, get_opt->opt_arg(), std::size (str));
 
             // Get a pointer to the first comma in the list
             ACE_TCHAR *next_secondary_addr = ACE_OS::strchr(str, ',');
