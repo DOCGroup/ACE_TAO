@@ -472,6 +472,39 @@ struct Tester
     return 0;
   }
 
+  int test_empty_equality ()
+  {
+    tested_sequence empty;
+    tested_sequence other_empty;
+    tested_sequence reserved (4);
+    CHECK (empty == other_empty);
+    CHECK (empty == reserved);
+    CHECK (reserved == empty);
+    return 0;
+  }
+
+  int test_copy_message_block_prefix ()
+  {
+#if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
+    ACE_Message_Block_Unique_Ptr const mb {new ACE_Message_Block (4)};
+    CHECK_EQUAL (0, mb->copy ("abcd", 4));
+    mb->cont (new ACE_Message_Block (4));
+    CHECK_EQUAL (0, mb->cont ()->copy ("WXYZ", 4));
+
+    tested_sequence prefix (2, mb.get ());
+    tested_sequence copy (prefix);
+    CHECK_EQUAL (CORBA::ULong (2), copy.length ());
+    CHECK_EQUAL (CORBA::ULong (2), copy.maximum ());
+    CHECK_EQUAL (CORBA::Octet ('a'), copy[0]);
+    CHECK_EQUAL (CORBA::Octet ('b'), copy[1]);
+    CHECK (copy == prefix);
+    copy[0] = 'A';
+    CHECK_EQUAL (CORBA::Octet ('a'), prefix[0]);
+    CHECK_EQUAL ('W', *mb->cont ()->rd_ptr ());
+#endif
+    return 0;
+  }
+
   int test_no_copy_octet()
   {
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
@@ -517,6 +550,8 @@ struct Tester
   int test_all()
   {
     int status {};
+    status += this->test_empty_equality ();
+    status += this->test_copy_message_block_prefix ();
     status += this->test_no_copy_octet();
     status += this->test_ulong_constructor();
     status += this->test_copy_constructor_from_ulong();
