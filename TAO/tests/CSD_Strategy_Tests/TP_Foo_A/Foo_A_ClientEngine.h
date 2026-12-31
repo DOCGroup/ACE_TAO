@@ -22,6 +22,8 @@ public:
   Foo_A_ClientEngine & operator= (Foo_A_ClientEngine const &) = delete;
   Foo_A_ClientEngine & operator= (Foo_A_ClientEngine &&) = delete;
 
+  static constexpr CORBA::Long oneway_count = 5;
+
   bool execute() override;
 
   static void expected_results(Foo_A_Statistics& stats);

@@ -65,6 +65,16 @@ if ($server_status != 0) {
     $status = 1;
 }
 
+# Probe only after the harness has observed a successful server exit.
+if ($client_status == 0 && $server_status == 0) {
+    my $probe = $client->CreateProcess ("client", "-k file://$client_iorfile -s -p");
+    my $probe_status = $probe->SpawnWaitKill ($client->ProcessStartWaitInterval());
+    if ($probe_status != 0) {
+        print STDERR "ERROR: post-shutdown probe returned $probe_status\n";
+        $status = 1;
+    }
+}
+
 $server->DeleteFile($iorbase);
 $client->DeleteFile($iorbase);
 
