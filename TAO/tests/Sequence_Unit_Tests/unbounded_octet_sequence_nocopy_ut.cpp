@@ -526,8 +526,14 @@ struct Tester
 
     CHECK_EQUAL (CORBA::ULong (8), full.length ());
     CHECK_EQUAL (CORBA::ULong (6), prefix.length ());
-    CHECK (full.mb () == nullptr);
-    CHECK (prefix.mb () == nullptr);
+    CHECK (full.mb () != nullptr);
+    CHECK (prefix.mb () != nullptr);
+    CHECK (full.mb ()->cont () == nullptr);
+    CHECK (prefix.mb ()->cont () == nullptr);
+    CHECK_EQUAL (size_t (8), full.mb ()->length ());
+    CHECK_EQUAL (size_t (6), prefix.mb ()->length ());
+    CHECK (std::memcmp (full.mb ()->rd_ptr (), "ABCDEFGH", 8) == 0);
+    CHECK (std::memcmp (prefix.mb ()->rd_ptr (), "ABCDEF", 6) == 0);
     tested_sequence copy (full);
     CHECK (std::memcmp (copy.get_buffer (), "ABCDEFGH", 8) == 0);
     CHECK (std::memcmp (prefix.get_buffer (), "ABCDEF", 6) == 0);

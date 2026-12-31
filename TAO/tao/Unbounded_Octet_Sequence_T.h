@@ -80,7 +80,7 @@ public:
       }
   }
   /// Creates a sequence from the first @a length bytes of a message-block chain.
-  /// If the first block has DONT_DELETE set, the sequence owns a contiguous copy.
+  /// If the first block has DONT_DELETE set, mb() returns an owned block containing a contiguous copy.
   /// Otherwise it shares the chain. On a shared chain only copying and marshaling
   /// follow continuation blocks. Element access, get_buffer(), and length(n)
   /// require contiguous storage in the first block.
@@ -96,9 +96,18 @@ public:
       }
     else
       {
-        this->buffer_ = allocbuf (length);
-        this->release_ = true;
+        ACE_Message_Block_Unique_Ptr block {new ACE_Message_Block (static_cast<size_t> (length))};
+        if (block->data_block () == nullptr || (length != 0 && block->size () < length))
+          {
+            throw CORBA::NO_MEMORY ();
+          }
+        this->buffer_ = reinterpret_cast<value_type *> (block->rd_ptr ());
         copy_chain (this->buffer_, mb, length);
+        if (length != 0)
+          {
+            block->wr_ptr (length);
+          }
+        this->mb_ = block.release ();
       }
   }
   inline CORBA::ULong maximum() const {
@@ -312,6 +321,10 @@ private:
             dest += count;
             remaining -= count;
           }
+      }
+    if (remaining != 0)
+      {
+        throw CORBA::BAD_PARAM ();
       }
   }
 

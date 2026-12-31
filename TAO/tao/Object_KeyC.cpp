@@ -220,11 +220,7 @@ TAO::ObjectKey::demarshal_key (TAO::ObjectKey &key,
       ACE_Message_Block::DONT_DELETE))
       {
         key.replace (_tao_seq_len, strm.start ());
-        ACE_Message_Block * const block = key.mb ();
-        if (block != nullptr)
-          {
-            block->wr_ptr (block->rd_ptr () + _tao_seq_len);
-          }
+        key.mb ()->wr_ptr (key.mb()->rd_ptr () + _tao_seq_len);
         strm.skip_bytes (_tao_seq_len);
         return true;
       }

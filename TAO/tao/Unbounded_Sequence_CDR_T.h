@@ -130,11 +130,7 @@ namespace TAO {
         input_cdr_allocator_type_locked () == 1)
       {
         tmp.replace (new_length, strm.start ());
-        ACE_Message_Block * const block = tmp.mb ();
-        if (block != nullptr)
-          {
-            block->wr_ptr (block->rd_ptr () + new_length);
-          }
+        tmp.mb ()->wr_ptr (tmp.mb()->rd_ptr () + new_length);
         strm.skip_bytes (new_length);
         tmp.swap(target);
         return true;
