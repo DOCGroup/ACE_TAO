@@ -25,7 +25,7 @@ static_assert (!Has_Default<Int8FullCoverage>::value);
 static_assert (!Has_Default<Uint8FullCoverage>::value);
 static_assert (!Has_Default<OctetFullCoverage>::value);
 
-int
+static int
 failure (char const *name, char const *operation)
 {
   ACE_ERROR ((LM_ERROR, ACE_TEXT ("%C: %C failed\n"), name, operation));
@@ -33,7 +33,7 @@ failure (char const *name, char const *operation)
 }
 
 template <typename Union, typename Discriminator_Type>
-int
+static int
 check_discriminator (char const *name, char const *operation,
                      Union const &value, Discriminator_Type expected)
 {
@@ -47,7 +47,7 @@ check_discriminator (char const *name, char const *operation,
 }
 
 template <typename Union>
-bool
+static bool
 round_trip (Union const &value, Union &copy)
 {
   TAO_OutputCDR output;
@@ -60,7 +60,7 @@ round_trip (Union const &value, Union &copy)
 }
 
 template <typename Union, typename Discriminator_Type>
-int
+static int
 check_implicit_default (char const *name, Discriminator_Type expected)
 {
   Union value;
@@ -82,7 +82,7 @@ check_implicit_default (char const *name, Discriminator_Type expected)
 }
 
 template <typename Union, typename Discriminator_Type>
-int
+static int
 check_explicit_default (char const *name, Discriminator_Type expected)
 {
   Union value;
@@ -109,7 +109,7 @@ check_explicit_default (char const *name, Discriminator_Type expected)
 }
 
 template <typename Union, typename Discriminator_Type>
-int
+static int
 check_full_coverage (char const *name, Discriminator_Type discriminator)
 {
   Union value;

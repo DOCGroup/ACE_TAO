@@ -220,8 +220,10 @@ be_union::gen_empty_default_label ()
 
     case AST_PredefinedType::PT_short:
     case AST_PredefinedType::PT_ushort:
-    case AST_PredefinedType::PT_wchar:
       return (n_labels <= ACE_UINT16_MAX);
+
+    case AST_PredefinedType::PT_wchar:
+      return (n_labels <= ACE_WCHAR_MAX);
 
     case AST_PredefinedType::PT_long:
     case AST_PredefinedType::PT_ulong:
