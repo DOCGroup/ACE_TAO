@@ -5,6 +5,7 @@
  */
 
 #include "tao/Asynch_Queued_Message.h"
+#include "ace/OS_NS_stdlib.h"
 #include "tao/ORB_Core.h"
 #include "ace/Log_Msg.h"
 #include "ace/Message_Block.h"
@@ -71,7 +72,7 @@ static void del_message (TAO_Queued_Message *&head, TAO_Queued_Message *&tail, s
       ACE_ERROR ((LM_DEBUG,
                   "ERROR: inconsistent state in Queued_Message\n"));
       current->destroy ();
-      std::exit (1);
+      ACE_OS::exit (1);
     }
   current->destroy ();
 }

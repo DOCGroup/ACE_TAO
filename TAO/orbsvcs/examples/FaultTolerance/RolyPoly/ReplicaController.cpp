@@ -1,6 +1,7 @@
 // file      : RolyPoly/ReplicaController.cpp
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 #include "tao/AnyTypeCode/Any_Impl.h"
+#include "ace/OS_NS_stdlib.h"
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "tao/AnyTypeCode/DynamicC.h"
 #include "tao/PortableServer/Servant_Base.h"
@@ -357,7 +358,7 @@ ReplicaController::send_reply (
     //
     if (crash_point == 1 && ftr->retention_id > 2)
     {
-      std::exit (1);
+      ACE_OS::exit (1);
     }
 
     try
@@ -396,7 +397,7 @@ ReplicaController::send_reply (
   //
   if (crash_point == 2 && ftr->retention_id > 2)
   {
-    std::exit (1);
+    ACE_OS::exit (1);
   }
 }
 

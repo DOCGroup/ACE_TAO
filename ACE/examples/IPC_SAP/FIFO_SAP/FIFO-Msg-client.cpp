@@ -1,4 +1,5 @@
 #include "ace/FIFO_Send_Msg.h"
+#include "ace/OS_NS_stdlib.h"
 #include "ace/OS_main.h"
 
 #include <cstdlib>
@@ -30,7 +31,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   if (client.close () == -1)
     {
       std::perror ("close");
-      std::exit (1);
+      ACE_OS::exit (1);
     }
 
   return 0;

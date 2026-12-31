@@ -10,6 +10,7 @@
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_sys_time.h"
+#include "ace/OS_NS_stdio.h"
 
 #include <cstdio>
 #include <cstring>
@@ -66,7 +67,7 @@ TAO_Hash_LogRecordStore::TAO_Hash_LogRecordStore (
     log_poa->create_id_assignment_policy (PortableServer::SYSTEM_ID);
 
   char buf[32];
-  std::snprintf (buf, sizeof (buf), "Log%d", static_cast<int> (id_));
+  ACE_OS::snprintf (buf, sizeof (buf), "Log%d", static_cast<int> (id_));
 
   PortableServer::POAManager_var const poa_manager = log_poa->the_POAManager ();
 
@@ -448,11 +449,11 @@ TAO_Hash_LogRecordStore::retrieve (DsLogAdmin::TimeT from_time,
 
   if (how_many >= 0)
     {
-      std::snprintf (constraint, sizeof (constraint), "time >= %s", ACE_TEXT_ALWAYS_CHAR (uint64_formating));
+      ACE_OS::snprintf (constraint, sizeof (constraint), "time >= %s", ACE_TEXT_ALWAYS_CHAR (uint64_formating));
     }
   else
     {
-      std::snprintf (constraint, sizeof (constraint), "time < %s", ACE_TEXT_ALWAYS_CHAR (uint64_formating));
+      ACE_OS::snprintf (constraint, sizeof (constraint), "time < %s", ACE_TEXT_ALWAYS_CHAR (uint64_formating));
       how_many = -(how_many);
     }
 
