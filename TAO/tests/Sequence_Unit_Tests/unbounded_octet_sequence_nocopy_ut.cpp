@@ -18,16 +18,17 @@
 #include "tao/Basic_Types.h"
 #include "tao/CDR.h"
 
+#include <cstring>
 #include <type_traits>
 #include <utility>
 
 using namespace TAO_VERSIONED_NAMESPACE_NAME::TAO;
 
 using tested_sequence = unbounded_value_sequence<CORBA::Octet>;
-static_assert (std::is_move_constructible<tested_sequence>::value);
-static_assert (!std::is_nothrow_move_constructible<tested_sequence>::value);
-static_assert (std::is_move_assignable<tested_sequence>::value);
-static_assert (!std::is_nothrow_move_assignable<tested_sequence>::value);
+static_assert (std::is_move_constructible_v<tested_sequence>);
+static_assert (!std::is_nothrow_move_constructible_v<tested_sequence>);
+static_assert (std::is_move_assignable_v<tested_sequence>);
+static_assert (!std::is_nothrow_move_assignable_v<tested_sequence>);
 using tested_element_traits = tested_sequence::element_traits;
 using tested_allocation_traits = tested_sequence::allocation_traits;
 using range = details::range_checking<CORBA::Octet,true>;
@@ -472,6 +473,141 @@ struct Tester
     return 0;
   }
 
+  int test_empty_equality ()
+  {
+    tested_sequence empty;
+    tested_sequence other_empty;
+    tested_sequence reserved (4);
+    CHECK (empty == other_empty);
+    CHECK (empty == reserved);
+    CHECK (reserved == empty);
+    return 0;
+  }
+
+  int test_copy_message_block_prefix ()
+  {
+#if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
+    ACE_Message_Block_Unique_Ptr const mb {new ACE_Message_Block (4)};
+    CHECK_EQUAL (0, mb->copy ("abcd", 4));
+    mb->cont (new ACE_Message_Block (4));
+    CHECK_EQUAL (0, mb->cont ()->copy ("WXYZ", 4));
+
+    tested_sequence prefix (2, mb.get ());
+    tested_sequence copy (prefix);
+    CHECK_EQUAL (CORBA::ULong (2), copy.length ());
+    CHECK_EQUAL (CORBA::ULong (2), copy.maximum ());
+    CHECK_EQUAL (CORBA::Octet ('a'), copy[0]);
+    CHECK_EQUAL (CORBA::Octet ('b'), copy[1]);
+    CHECK (copy == prefix);
+    copy[0] = 'A';
+    CHECK_EQUAL (CORBA::Octet ('a'), prefix[0]);
+    CHECK_EQUAL ('W', *mb->cont ()->rd_ptr ());
+#endif
+    return 0;
+  }
+
+  int test_borrowed_chain ()
+  {
+#if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
+    tested_sequence full;
+    tested_sequence prefix;
+    {
+      ACE_Message_Block storage (5);
+      CHECK_EQUAL (0, storage.copy ("_ABCD", 5));
+      ACE_Message_Block borrowed (storage.data_block (), ACE_Message_Block::DONT_DELETE);
+      borrowed.wr_ptr (5);
+      borrowed.rd_ptr (1);
+      ACE_Message_Block tail (4);
+      CHECK_EQUAL (0, tail.copy ("EFGH", 4));
+      borrowed.cont (&tail);
+      full.replace (8, &borrowed);
+      prefix.replace (6, &borrowed);
+    }
+
+    CHECK_EQUAL (CORBA::ULong (8), full.length ());
+    CHECK_EQUAL (CORBA::ULong (6), prefix.length ());
+    CHECK (full.mb () != nullptr);
+    CHECK (prefix.mb () != nullptr);
+    CHECK (full.mb ()->cont () == nullptr);
+    CHECK (prefix.mb ()->cont () == nullptr);
+    CHECK_EQUAL (size_t (8), full.mb ()->length ());
+    CHECK_EQUAL (size_t (6), prefix.mb ()->length ());
+    CHECK (std::memcmp (full.mb ()->rd_ptr (), "ABCDEFGH", 8) == 0);
+    CHECK (std::memcmp (prefix.mb ()->rd_ptr (), "ABCDEF", 6) == 0);
+    tested_sequence copy (full);
+    CHECK (std::memcmp (copy.get_buffer (), "ABCDEFGH", 8) == 0);
+    CHECK (std::memcmp (prefix.get_buffer (), "ABCDEF", 6) == 0);
+#endif
+    return 0;
+  }
+
+  int test_copy_message_block_chain ()
+  {
+#if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
+    ACE_Message_Block_Unique_Ptr const mb {new ACE_Message_Block (4)};
+    CHECK_EQUAL (0, mb->copy ("abcd", 4));
+    mb->cont (new ACE_Message_Block (size_t {}));
+    mb->cont ()->cont (new ACE_Message_Block (4));
+    CHECK_EQUAL (0, mb->cont ()->cont ()->copy ("WXYZ", 4));
+
+    char const expected[] = "abcdWXYZ";
+    CORBA::ULong const length = static_cast<CORBA::ULong> (mb->total_length ());
+    tested_sequence source;
+    source.replace (length, mb.get ());
+    tested_sequence copy (source);
+    CHECK_EQUAL (length, copy.length ());
+    CHECK_EQUAL (length, copy.maximum ());
+    CHECK (copy.release ());
+    CHECK (copy.mb () == nullptr);
+    for (CORBA::ULong i {}; i < length; ++i)
+      {
+        CHECK_EQUAL (expected[i], copy[i]);
+      }
+
+    tested_sequence prefix (6, mb.get ());
+    tested_sequence prefix_copy (prefix);
+    CHECK_EQUAL (CORBA::ULong (6), prefix_copy.length ());
+    for (CORBA::ULong i {}; i < prefix_copy.length (); ++i)
+      {
+        CHECK_EQUAL (expected[i], prefix_copy[i]);
+      }
+
+    tested_sequence assigned;
+    assigned = source;
+    for (CORBA::ULong i {}; i < length; ++i)
+      {
+        CHECK_EQUAL (expected[i], assigned[i]);
+      }
+    copy[0] = 'A';
+    CHECK_EQUAL ('a', *mb->rd_ptr ());
+#endif
+    return 0;
+  }
+
+  int test_copy_cdr_chain ()
+  {
+#if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
+    constexpr CORBA::ULong length = 2000;
+    TAO_OutputCDR stream (72);
+    for (CORBA::ULong i {}; i < length; ++i)
+      {
+        CHECK (stream.write_octet (static_cast<CORBA::Octet> (i % 251)));
+      }
+    CHECK (stream.begin ()->cont () != nullptr);
+    CHECK_EQUAL (length, stream.total_length ());
+
+    tested_sequence source;
+    source.replace (length, stream.begin ());
+    tested_sequence copy (source);
+    CHECK_EQUAL (length, copy.length ());
+    for (CORBA::ULong i {}; i < length; ++i)
+      {
+        CHECK_EQUAL (static_cast<CORBA::Octet> (i % 251), copy[i]);
+      }
+#endif
+    return 0;
+  }
+
   int test_no_copy_octet()
   {
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
@@ -479,6 +615,23 @@ struct Tester
     tested_sequence a (8, mb.get ());
     CHECK_EQUAL(CORBA::Octet( 't'), a[0]);
     CHECK_EQUAL(CORBA::Octet( 'g'), a[6]);
+    tested_sequence copy (a);
+    CHECK_EQUAL (a.length (), copy.length ());
+    CHECK_EQUAL (a.maximum (), copy.maximum ());
+    CHECK (copy == a);
+    copy[0] = 'T';
+    CHECK_EQUAL (CORBA::Octet ('t'), a[0]);
+
+    ACE_Message_Block borrowed (mb->data_block (), ACE_Message_Block::DONT_DELETE);
+    borrowed.wr_ptr (mb->length ());
+    borrowed.rd_ptr (1);
+    tested_sequence detached (3, &borrowed);
+    CHECK_EQUAL (CORBA::Octet ('e'), detached[0]);
+    detached[0] = 'E';
+    CHECK_EQUAL ('e', *borrowed.rd_ptr ());
+    tested_sequence detached_copy (detached);
+    CHECK (detached_copy == detached);
+
     ACE_Message_Block * const retained_mb = a.mb ();
     tested_sequence moved (std::move (a));
     CHECK_EQUAL (retained_mb, moved.mb ());
@@ -500,6 +653,11 @@ struct Tester
   int test_all()
   {
     int status {};
+    status += this->test_empty_equality ();
+    status += this->test_copy_message_block_prefix ();
+    status += this->test_borrowed_chain ();
+    status += this->test_copy_message_block_chain ();
+    status += this->test_copy_cdr_chain ();
     status += this->test_no_copy_octet();
     status += this->test_ulong_constructor();
     status += this->test_copy_constructor_from_ulong();

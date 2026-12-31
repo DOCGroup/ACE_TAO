@@ -6,12 +6,12 @@
  * @author Johnny Willemsen
  */
 #include "tao/orbconf.h"
+#include <algorithm>
 #include <cstring>
 #include <memory>
 #include <utility>
 
 #include "tao/Unbounded_Value_Sequence_T.h"
-#include "ace/OS_NS_string.h"
 
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
 
@@ -79,45 +79,35 @@ public:
         freebuf(buffer_);
       }
   }
-  /// Create a sequence of octets from a single message block (i.e. it
-  /// ignores any chaining in the message block).
+  /// Creates a sequence from the first @a length bytes of a message-block chain.
+  /// If the first block has DONT_DELETE set, mb() returns an owned block containing a contiguous copy.
+  /// Otherwise it shares the chain. On a shared chain only copying and marshaling
+  /// follow continuation blocks. Element access, get_buffer(), and length(n)
+  /// require contiguous storage in the first block.
   inline unbounded_value_sequence (CORBA::ULong length, ACE_Message_Block const *mb)
     : maximum_ (length)
     , length_ (length)
     , buffer_ (reinterpret_cast <CORBA::Octet *>(mb->rd_ptr ()))
     , release_ (false)
     , mb_(nullptr) {
-    // Get the message block flags.
-    ACE_Message_Block::Message_Flags const flg = mb->self_flags ();
-
-    // If the DONT_DELETE flag is disabled just a duplicate would
-    // help. If the DONT_DELETE flag is enabled a deep copy is needed as
-    // the contents would be on stack. Just incrementing the ref count
-    // on the stack based data block would only crash the program when
-    // the stack unwinds
-    if (ACE_BIT_DISABLED (flg,
-                          ACE_Message_Block::DONT_DELETE))
+    if (ACE_BIT_DISABLED (mb->self_flags (), ACE_Message_Block::DONT_DELETE))
       {
         this->mb_ = ACE_Message_Block::duplicate (mb);
       }
     else
       {
-        // As we are in CORBA mode, all the data blocks would be aligned
-        // on an 8 byte boundary
-        ACE_Message_Block msgb (*mb, ACE_CDR::MAX_ALIGNMENT);
-
-        // Get the base pointer of the incoming message block
-        char *const start = ACE_ptr_align_binary (mb->base (),
-                                                  ACE_CDR::MAX_ALIGNMENT);
-
-        // Get the read and write displacements in the incoming stream
-        size_t const rd_pos = static_cast<size_t> (mb->rd_ptr () - start);
-        size_t const wr_pos = static_cast<size_t> (mb->wr_ptr () - start);
-
-        this->mb_ = ACE_Message_Block::duplicate (&msgb);
-
-        this->mb_->rd_ptr (rd_pos);
-        this->mb_->wr_ptr (wr_pos);
+        ACE_Message_Block_Unique_Ptr block {new ACE_Message_Block (static_cast<size_t> (length))};
+        if (block->data_block () == nullptr || (length != 0 && block->size () < length))
+          {
+            throw CORBA::NO_MEMORY ();
+          }
+        this->buffer_ = reinterpret_cast<value_type *> (block->rd_ptr ());
+        copy_chain (this->buffer_, mb, length);
+        if (length != 0)
+          {
+            block->wr_ptr (length);
+          }
+        this->mb_ = block.release ();
       }
   }
   inline CORBA::ULong maximum() const {
@@ -247,7 +237,7 @@ public:
   }
 
   /// Replaces the current buffer with @a mb, using only @a length bytes.
-  /// It takes a duplicate of @a mb so the user still owns it.
+  /// The caller retains ownership of @a mb.
   inline void replace (CORBA::ULong length, ACE_Message_Block const *mb) {
     unbounded_value_sequence s (length, mb);
     swap (s);
@@ -269,20 +259,15 @@ public:
     }
     unbounded_value_sequence tmp(rhs.maximum_);
     tmp.length_ = rhs.length_;
-    if (rhs.mb_ == nullptr)
+    if (rhs.length_ != 0)
       {
-        ACE_OS::memcpy (tmp.buffer_, rhs.buffer_, rhs.length_);
-      }
-    else
-      {
-        size_t offset = 0;
-        for (ACE_Message_Block const *i = rhs.mb_; i != nullptr; i = i->cont ())
+        if (rhs.mb_ == nullptr)
           {
-            ACE_OS::memcpy (tmp.buffer_ + offset,
-                            i->rd_ptr (),
-                            i->length ());
-
-            offset += i->length ();
+            std::memcpy (tmp.buffer_, rhs.buffer_, rhs.length_);
+          }
+        else
+          {
+            copy_chain (tmp.buffer_, rhs.mb_, rhs.length_);
           }
       }
     swap(tmp);
@@ -305,20 +290,11 @@ public:
   {
     if (rhs.release_ || rhs.mb_ != nullptr)
       {
-        maximum_ = rhs.maximum_;
-        length_ = rhs.length_;
-        buffer_ = rhs.buffer_;
-        release_ = rhs.release_;
-        mb_ = rhs.mb_;
-        rhs.maximum_ = 0;
-        rhs.length_ = 0;
-        rhs.buffer_ = nullptr;
-        rhs.release_ = false;
-        rhs.mb_ = nullptr;
+        this->swap (rhs);
       }
     else
       {
-        unbounded_value_sequence tmp (static_cast<unbounded_value_sequence const &> (rhs));
+        unbounded_value_sequence tmp (rhs);
         this->swap (tmp);
       }
   }
@@ -334,6 +310,24 @@ public:
   }
 
 private:
+  static void copy_chain (value_type *dest, ACE_Message_Block const *block, size_t remaining)
+  {
+    for (; block != nullptr && remaining != 0; block = block->cont ())
+      {
+        size_t const count = (std::min) (block->length (), remaining);
+        if (count != 0)
+          {
+            std::memcpy (dest, block->rd_ptr (), count);
+            dest += count;
+            remaining -= count;
+          }
+      }
+    if (remaining != 0)
+      {
+        throw CORBA::BAD_PARAM ();
+      }
+  }
+
   /// The maximum number of elements the buffer can contain.
   CORBA::ULong maximum_;
 
@@ -371,6 +365,10 @@ operator== (TAO_VERSIONED_NAMESPACE_NAME::TAO::unbounded_value_sequence<CORBA::O
   if (rlen != lhs.length ())
     {
       return false;
+    }
+  if (rlen == 0)
+    {
+      return true;
     }
 
   CORBA::Octet const *rhs_buff = rhs.get_buffer ();

@@ -14,7 +14,7 @@
 
 #include "tao/DynamicAny/DynCommon.h"
 #include "tao/LocalObject.h"
-#include "ace/Containers.h"
+#include "ace/Array_Base.h"
 
 #if defined (_MSC_VER)
 # pragma warning(push)
@@ -34,7 +34,7 @@ class TAO_DynamicAny_Export TAO_DynSequence_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  // = Use copy() or assign() instead of these
+  // Use copy() or assign() instead of these.
   TAO_DynSequence_i (TAO_DynSequence_i const &src) = delete;
   TAO_DynSequence_i &operator= (TAO_DynSequence_i const &src) = delete;
   TAO_DynSequence_i (TAO_DynSequence_i &&) = delete;
@@ -94,7 +94,6 @@ private:
   /// Called by both versions of init().
   void init_common ();
 
-private:
   /// Each component is also a DynAny.
   ACE_Array_Base<DynamicAny::DynAny_var> da_members_;
 };

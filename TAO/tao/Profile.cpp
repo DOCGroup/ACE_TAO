@@ -901,7 +901,10 @@ CORBA::Boolean
 operator>> (TAO_InputCDR &cdr, TAO_opaque &x)
 {
   CORBA::ULong length {};
-  cdr.read_ulong (length);
+  if (!cdr.read_ulong (length) || length > cdr.length ())
+    {
+      return false;
+    }
 
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
   if(ACE_BIT_DISABLED(cdr.start()->flags(),
