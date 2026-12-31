@@ -505,6 +505,73 @@ struct Tester
     return 0;
   }
 
+  int test_copy_message_block_chain ()
+  {
+#if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
+    ACE_Message_Block_Unique_Ptr const mb {new ACE_Message_Block (4)};
+    CHECK_EQUAL (0, mb->copy ("abcd", 4));
+    mb->cont (new ACE_Message_Block (size_t {}));
+    mb->cont ()->cont (new ACE_Message_Block (4));
+    CHECK_EQUAL (0, mb->cont ()->cont ()->copy ("WXYZ", 4));
+
+    char const expected[] = "abcdWXYZ";
+    CORBA::ULong const length = static_cast<CORBA::ULong> (mb->total_length ());
+    tested_sequence source;
+    source.replace (length, mb.get ());
+    tested_sequence copy (source);
+    CHECK_EQUAL (length, copy.length ());
+    CHECK_EQUAL (length, copy.maximum ());
+    CHECK (copy.release ());
+    CHECK (copy.mb () == nullptr);
+    for (CORBA::ULong i {}; i < length; ++i)
+      {
+        CHECK_EQUAL (expected[i], copy[i]);
+      }
+
+    tested_sequence prefix (6, mb.get ());
+    tested_sequence prefix_copy (prefix);
+    CHECK_EQUAL (CORBA::ULong (6), prefix_copy.length ());
+    for (CORBA::ULong i {}; i < prefix_copy.length (); ++i)
+      {
+        CHECK_EQUAL (expected[i], prefix_copy[i]);
+      }
+
+    tested_sequence assigned;
+    assigned = source;
+    for (CORBA::ULong i {}; i < length; ++i)
+      {
+        CHECK_EQUAL (expected[i], assigned[i]);
+      }
+    copy[0] = 'A';
+    CHECK_EQUAL ('a', *mb->rd_ptr ());
+#endif
+    return 0;
+  }
+
+  int test_copy_cdr_chain ()
+  {
+#if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
+    constexpr CORBA::ULong length = 2000;
+    TAO_OutputCDR stream (72);
+    for (CORBA::ULong i {}; i < length; ++i)
+      {
+        CHECK (stream.write_octet (static_cast<CORBA::Octet> (i % 251)));
+      }
+    CHECK (stream.begin ()->cont () != nullptr);
+    CHECK_EQUAL (length, stream.total_length ());
+
+    tested_sequence source;
+    source.replace (length, stream.begin ());
+    tested_sequence copy (source);
+    CHECK_EQUAL (length, copy.length ());
+    for (CORBA::ULong i {}; i < length; ++i)
+      {
+        CHECK_EQUAL (static_cast<CORBA::Octet> (i % 251), copy[i]);
+      }
+#endif
+    return 0;
+  }
+
   int test_no_copy_octet()
   {
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
@@ -552,6 +619,8 @@ struct Tester
     int status {};
     status += this->test_empty_equality ();
     status += this->test_copy_message_block_prefix ();
+    status += this->test_copy_message_block_chain ();
+    status += this->test_copy_cdr_chain ();
     status += this->test_no_copy_octet();
     status += this->test_ulong_constructor();
     status += this->test_copy_constructor_from_ulong();
