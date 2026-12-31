@@ -38,7 +38,6 @@ public:
 
   /// Run the worker thread.
   int svc () override;
-  // The service method
 
 private:
   /// Controller to report worker progress.

@@ -23,14 +23,6 @@ using MT_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
 
 /// Provides a thread-specific value to compensate for POSIX Pthreads.
 class Thr_ID
-  // TITLE
-  //   A simple class that provides a thread-specific value in order
-  //   to compensate for POSIX Pthreads.
-  //
-  // DESCRIPTION
-  //   Pthreads are too lame to have a sensible scalar values for the
-  //   thread id.   Therefore, we have to
-  //   emulate this ourselves with this class (gag).
 {
 public:
   Thr_ID ();
@@ -67,11 +59,11 @@ public:
     PERFORMANCE
   };
 
+  /// Returns the benchmark type.
   int benchmark_type () const;
-  // RTTI information of this module.
 
+  /// Returns the thread identifier.
   int thr_id () const;
-  // Returns our thread id;
 
 protected:
   Benchmark_Base (int const type = BENCHMARK_BASE);
@@ -83,16 +75,12 @@ protected:
 #   if defined (ACE_HAS_PTHREADS) || defined (VXWORKS)
   /// Tracks this thread's virtual benchmark identifier.
   ACE_TSS<Thr_ID> id_;
-  // Keeps track of our "virtual" thread id...
 #   endif /* ACE_HAS_PTHREADS || VXWORKS */
 };
 
 /// Identifies and configures a benchmark method.
 class SYNCHLIB_Export Benchmark_Method_Base : public Benchmark_Base
 {
-  // = TITLE
-  //     This class identifies itself as Benmarking Method class.
-  //     It defines a method as of how the test is setup and measured.
 public:
   Benchmark_Method_Base (Benchmark_Method_Base const &) = delete;
   Benchmark_Method_Base (Benchmark_Method_Base &&) = delete;

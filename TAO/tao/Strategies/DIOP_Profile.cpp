@@ -1,4 +1,5 @@
 #include "tao/Strategies/DIOP_Profile.h"
+#include <cstdio>
 #include <cstdlib>
 #include <memory>
 
@@ -440,7 +441,7 @@ TAO_DIOP_Profile::to_string () const
               tmp = tmp.substr (0, pos + 1);
               tmp[pos] = '\0';
             }
-          ACE_OS::sprintf (buf + std::strlen (buf),
+          std::sprintf (buf + std::strlen (buf),
                   "%s:%c.%c@[%s]:%d",
                   ::the_prefix,
                   digits [this->version_.major],
@@ -458,7 +459,7 @@ TAO_DIOP_Profile::to_string () const
               endp->host (),
               endp->port ());
   }
-  ACE_OS::sprintf (buf + std::strlen (buf), "%c%s", this->object_key_delimiter_, key.in ());
+  std::sprintf (buf + std::strlen (buf), "%c%s", this->object_key_delimiter_, key.in ());
 
   return buf;
 }

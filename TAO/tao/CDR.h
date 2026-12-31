@@ -226,7 +226,6 @@ public:
   ACE_Time_Value * timeout () const;
   //@}
 
-  /// These methods are used by valuetype indirection support.
   /// Accessor to the indirect maps.
   Repo_Id_Map_Handle& get_repo_id_map ();
 #ifdef TAO_HAS_VALUETYPE_CODEBASE

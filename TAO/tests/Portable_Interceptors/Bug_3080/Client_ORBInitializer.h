@@ -34,6 +34,7 @@ public:
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
+  /// Non-owning reference to the interceptor retained by the ORB.
   Client_Request_Interceptor *client_interceptor_ {};
 };
 

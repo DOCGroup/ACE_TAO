@@ -198,6 +198,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // create ids
       PortableServer::ObjectId_var const id = root_poa->create_id_for_reference (miop_ref.in ());
+      // This association lets the client-side group reference dispatch to this ORB.
       PortableServer::ObjectId_var const client_id = root_poa->create_id_for_reference (client_miop_ref.in ());
 
       // activate Hello Object

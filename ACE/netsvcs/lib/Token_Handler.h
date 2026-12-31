@@ -43,7 +43,6 @@ public:
 
   // = Accessor and mutator methods.
 
-  // = Remote operations "exported" to a client.
   /**
    * Try to acquire the token.
    * Precondition: client *may* hold the token already (i.e.,
@@ -128,16 +127,13 @@ private:
   ACE_Token_Reply token_reply_;
 };
 
-// = DESCRIPTION of ACE_TS_* classes:
-//     When Tokens are released, waiting token proxies are notified
-//     when the releasing thread calls token_acquired on the waiting
-//     proxy.  The Token Server specializes ACE_Token_Proxy to
-//     redefine the implementation of token_acquired.  When
-//     token_acquired is called, the Token_Handler can then send the
-//     response back over the socket connection to unblock the
-//     client side.
-//     Since only the Token_Handler uses ACE_TS_Mutex, we've moved
-//     the definition to the .cpp file.
+/**
+ * The token server mutex classes specialize ACE_Token_Proxy so that
+ * releasing a token notifies waiting clients.  When a waiting proxy
+ * acquires the token, the Token_Handler sends a response over the socket
+ * connection to unblock the client.  ACE_TS_Mutex is defined in this file
+ * because only the Token_Handler uses it.
+ */
 
 /**
  * @class ACE_TS_Mutex

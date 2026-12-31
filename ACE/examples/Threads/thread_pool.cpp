@@ -10,6 +10,7 @@
 // more ACE features by Doug Schmidt <d.schmidt@vanderbilt.edu>.
 
 #include "ace/OS_NS_stdio.h"
+#include <cstdio>
 #include "ace/OS_NS_string.h"
 #include <cstring>
 #include "ace/OS_NS_unistd.h"
@@ -33,7 +34,7 @@ public:
   /// Activates n_threads worker threads in the pool.
   Thread_Pool (ACE_Thread_Manager *thr_mgr,
                int n_threads);
-  // Constructor activates <n_threads> in the thread pool.
+
   ~Thread_Pool () override;
   Thread_Pool (Thread_Pool const &) = delete;
   Thread_Pool (Thread_Pool &&) = delete;
@@ -46,7 +47,6 @@ public:
   /// Passes a message to the thread pool.
   int put (ACE_Message_Block *mb,
                    ACE_Time_Value *tv = nullptr) override;
-  // This allows the producer to pass messages to the <Thread_Pool>.
 
 private:
   //FUZZ: disable check_for_lack_ACE_OS
@@ -176,9 +176,7 @@ producer (Thread_Pool &thread_pool)
         {
           static int count = 0;
 
-          ACE_OS::sprintf (mb->rd_ptr (),
-                           "%d\n",
-                           count);
+          std::snprintf (mb->rd_ptr (), mb->size (), "%d\n", count);
           n = ACE_Utils::truncate_cast<int> (std::strlen (mb->rd_ptr ()));
 
           if (count == n_iterations)

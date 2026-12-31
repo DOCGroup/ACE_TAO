@@ -173,6 +173,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int c_depth   = 4;
   int o_breadth = 4;
 
+  // These IOR arguments borrow their storage from argv.
   ACE_TCHAR *ns1ref {};
   ACE_TCHAR *ns2ref {};
 
@@ -254,42 +255,40 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           {
             ACE_ERROR((LM_ERROR,
                          ACE_TEXT ("Invalid depth, must be 2 or more\n")));
-            ACE_OS::exit(RC_ERROR);
-          }
-          c_depth = i;
-          break;
-        case 'o':
-          i = ACE_OS::atoi(get_opts.opt_arg ());
-          if (i<2)
-          {
-            ACE_ERROR((LM_ERROR,
-                       ACE_TEXT ("Invalid breadth, must be 2 or more\n")));
-            ACE_OS::exit(RC_ERROR);
-          }
-          o_breadth = i;
-          break;
-        case 'p':
-          ns1ref = get_opts.opt_arg ();
-          break;
-        case 'q':
-          ns2ref = get_opts.opt_arg ();
-          break;
-        case 'r':
-          nm1ref = get_opts.opt_arg ();
-          break;
-        case 's':
-          nm2ref = get_opts.opt_arg ();
-          break;
-        case 0:   // A long option was found
-          {
-            ACE_TCHAR const *long_option = get_opts.long_option ();
-            if (ACE_OS::strcmp (long_option,
-                                ACE_TEXT ("failover")) == 0)
-              {
-                test_type = TT_FAILOVER;
-              }
-            else if (ACE_OS::strcmp (long_option,
-                                       ACE_TEXT ("persistence")) == 0)
+              ACE_OS::exit(RC_ERROR);
+            }
+            c_depth = i;
+            break;
+          case 'o':
+            i = ACE_OS::atoi(get_opts.opt_arg ());
+            if (i<2)
+            {
+              ACE_ERROR((LM_ERROR,
+                         ACE_TEXT ("Invalid breadth, must be 2 or more\n")));
+              ACE_OS::exit(RC_ERROR);
+            }
+            o_breadth = i;
+            break;
+          case 'p':
+            ns1ref = get_opts.opt_arg ();
+            break;
+          case 'q':
+            ns2ref = get_opts.opt_arg ();
+            break;
+          case 'r':
+            nm1ref = get_opts.opt_arg ();
+            break;
+          case 's':
+            nm2ref = get_opts.opt_arg ();
+            break;
+          case 0:   // A long option was found
+            {
+              ACE_TCHAR const *long_option = get_opts.long_option ();
+              if (ACE_OS::strcmp (long_option, ACE_TEXT ("failover")) == 0)
+                {
+                  test_type = TT_FAILOVER;
+                }
+            else if (ACE_OS::strcmp (long_option, ACE_TEXT ("persistence")) == 0)
                 {
                   test_type = TT_PERSISTENCE;
                 }
@@ -311,8 +310,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             }
             break;
 
-        default:
-          ACE_ERROR_RETURN ((LM_ERROR,
+          default:
+            ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("Argument %c \n usage:  %s")
                                ACE_TEXT (" [-b <breadth of context tree>]")
                                ACE_TEXT (" [-d <depth of context tree>]")
@@ -739,6 +738,7 @@ do_failover_name_test (
         // Not on replica --- as it should be.
         if (retried)
           {
+            // Was found on the retry
             ACE_ERROR (( LM_ERROR,
                          ACE_TEXT ("INFO: Was removed after short wait.\n")));
           }
@@ -818,6 +818,7 @@ do_failover_name_test (
         // Not on replica --- as it should be.
         if (retried)
           {
+            // Was found on the retry
             ACE_ERROR (( LM_ERROR,
                          ACE_TEXT ("INFO: Was removed after short wait.\n")));
           }
@@ -1943,6 +1944,7 @@ do_equivalence_name_test (
         // Not on replica --- as it should be.
         if (retried)
           {
+            // Was found on the retry
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT ("INFO: Was removed after short wait.\n")));
           }
@@ -2018,6 +2020,7 @@ do_equivalence_name_test (
         // Not on replica --- as it should be.
         if (retried)
           {
+            // Was found on the retry
             ACE_ERROR (( LM_ERROR,
                          ACE_TEXT ("INFO: Was removed after short wait.\n")));
           }

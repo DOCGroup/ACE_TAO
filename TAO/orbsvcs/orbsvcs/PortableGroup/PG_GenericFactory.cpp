@@ -1,4 +1,5 @@
 #include "orbsvcs/PortableGroup/PG_GenericFactory.h"
+#include <cstdio>
 #include "orbsvcs/PortableGroup/PG_MemberInfo.h"
 #include "orbsvcs/PortableGroup/PG_ObjectGroupManager.h"
 #include "orbsvcs/PortableGroup/PG_PropertyManager.h"
@@ -415,7 +416,7 @@ TAO_PG_GenericFactory::get_ObjectId (CORBA::ULong const fcid, PortableServer::Ob
   constexpr size_t MAX_OID_LEN = 14;
 
   char oid_str[MAX_OID_LEN] {};
-  ACE_OS::sprintf (oid_str, "%ul", fcid);
+  std::sprintf (oid_str, "%ul", fcid);
 
   oid = PortableServer::string_to_ObjectId (oid_str);
 }

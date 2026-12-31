@@ -13,7 +13,7 @@ class Reactor_Logging_Server_Adapter : public ACE_Service_Object {
 public:
   Reactor_Logging_Server_Adapter &operator= (Reactor_Logging_Server_Adapter const &) = delete;
   Reactor_Logging_Server_Adapter &operator= (Reactor_Logging_Server_Adapter &&) = delete;
-  // Hook methods inherited from <ACE_Service_Object>.
+  /// Hook methods inherited from @c ACE_Service_Object.
   int init (int argc, ACE_TCHAR *argv[]) override;
   int fini () override;
   int info (ACE_TCHAR **, size_t) const override;

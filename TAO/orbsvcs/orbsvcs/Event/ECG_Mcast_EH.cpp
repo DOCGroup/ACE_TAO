@@ -248,7 +248,7 @@ TAO_ECG_Mcast_EH::add_new_subscriptions (Address_Set& multicast_addresses)
         ORBSVCS_ERROR ((LM_ERROR,
                           "Error: %d - Unable to open multicast socket\n",
                           ACE_ERRNO_GET));
-      }
+        }
 
       if (socket->enable (ACE_NONBLOCK) != 0)
         {
@@ -261,7 +261,7 @@ TAO_ECG_Mcast_EH::add_new_subscriptions (Address_Set& multicast_addresses)
         ORBSVCS_ERROR ((LM_ERROR,
                           "Error: %d - Unable to join multicast group\n",
                           ACE_ERRNO_GET));
-      }
+        }
 
       if (this->recvbuf_size_ != 0
           && (((ACE_SOCK_Dgram *)socket)->set_option(SOL_SOCKET,

@@ -28,4 +28,4 @@ private:
   CORBA::String_var ior_ {};
 };
 
-#endif
+#endif /* TAO_ORBSVCS_TESTS_BUG_3673_REGRESSION_NAMING_TASK_H */

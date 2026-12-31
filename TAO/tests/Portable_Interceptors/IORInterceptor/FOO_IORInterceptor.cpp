@@ -100,7 +100,7 @@ FOO_IORInterceptor::components_established (
   // Construct a dummy tagged component.
   IOP::TaggedComponent component;
 
-  component.tag = 0;
+  component.tag = {};
   component.component_data.length (1);
 
   try

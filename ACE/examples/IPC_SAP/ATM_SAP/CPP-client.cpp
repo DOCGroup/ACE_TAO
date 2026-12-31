@@ -116,21 +116,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           // Check if non-blocking connection is in progress, and wait up
           // to timeout seconds for it to complete.
-      ACE_Time_Value tv (timeout);
+          ACE_Time_Value tv (timeout);
 
-      ACE_OS::printf( "ATM_Client: connection completed\n" );
-      if (con.complete (atm_stream,
-                        &hosts[ 0 ],
-                        std::addressof (tv)) == -1)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "%p\n",
-                             "ATM_Client: connection failed"),
-                             1);
-        }
-      else
-        {
-          ACE_DEBUG ((LM_DEBUG,
+          ACE_OS::printf( "ATM_Client: connection completed\n" );
+          if (con.complete (atm_stream, &hosts[ 0 ], std::addressof (tv)) == -1)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "%p\n",
+                                 "ATM_Client: connection failed"),
+                                1);
+            }
+          else
+            {
+              ACE_DEBUG ((LM_DEBUG,
                           "ATM_Client: connected to %s\n",
                           hosts[ 0 ].addr_to_string()));
         }
@@ -174,9 +172,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                  "%p\n",
                                  "send_n"),
                                 1);
-        }
+            }
 
-      total += s_bytes;
+          total += s_bytes;
 
       if ( total >= session * pdu_size )
         {
@@ -190,12 +188,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     xmit += total;
     actual_rate = ( double )xmit * ( double )8 / real_time;
 
-    ACE_DEBUG ((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) bytes = %d, usec = %f, rate = %0.00f Mbps\n"),
                   xmit,
                   real_time,
                   actual_rate < 0 ? 0 : actual_rate ));
-  }
+    }
 
   // Explicitly close the connection.
   ACE_OS::printf( "ATM_Client: close connection\n" );

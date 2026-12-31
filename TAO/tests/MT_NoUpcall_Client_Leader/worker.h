@@ -8,12 +8,6 @@
 /// Runs a server thread using `ACE_Task_Base`.
 class Worker : public ACE_Task_Base
 {
-  // = TITLE
-  //   Run a server thread
-  //
-  // = DESCRIPTION
-  //   Use the ACE_Task_Base class to run server threads
-  //
 public:
   Worker (CORBA::ORB_ptr orb);
   Worker (Worker const&) = delete;
@@ -23,7 +17,6 @@ public:
 
   /// Entry point for the server thread.
   int svc () override;
-  // The thread entry point.
 
 public:
   /// ORB used by this worker.

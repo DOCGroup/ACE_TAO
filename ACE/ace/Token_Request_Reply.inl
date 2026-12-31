@@ -5,8 +5,6 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// = Set/get the length of the encoded/decoded message.
-
 ACE_INLINE ACE_UINT32
 ACE_Token_Request::length () const
 {
@@ -19,7 +17,6 @@ ACE_Token_Request::length (ACE_UINT32 l)
   this->transfer_.length_ = htonl (l);
 }
 
-// = Set/get the type of the message.
 ACE_INLINE int
 ACE_Token_Request::token_type () const
 {
@@ -32,7 +29,6 @@ ACE_Token_Request::token_type (int t)
   this->transfer_.token_type_ = htonl (static_cast<ACE_UINT32> (t));
 }
 
-// = Set/get the type of the message.
 ACE_INLINE int
 ACE_Token_Request::proxy_type () const
 {
@@ -45,7 +41,6 @@ ACE_Token_Request::proxy_type (int t)
   this->transfer_.proxy_type_ = htonl (static_cast<ACE_UINT32> (t));
 }
 
-// = Set/get the type of the message.
 ACE_INLINE ACE_UINT32
 ACE_Token_Request::operation_type () const
 {
@@ -82,7 +77,6 @@ ACE_Token_Request::notify (ACE_UINT32 rq)
   this->transfer_.notify_ = htonl (rq);
 }
 
-// = Set/get the blocking semantics.
 ACE_INLINE ACE_Synch_Options &
 ACE_Token_Request::options () const
 {
@@ -144,7 +138,6 @@ ACE_Token_Request::token_name (ACE_TCHAR const *token_name,
   this->length (ACE_Utils::truncate_cast<ACE_UINT32> (len));
 }
 
-// = Set/get the id of the client.
 ACE_INLINE ACE_TCHAR *
 ACE_Token_Request::client_id () const
 {

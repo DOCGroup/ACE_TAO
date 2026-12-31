@@ -22,7 +22,7 @@ class Event_Handler : public ACE_Event_Handler
 public:
   Event_Handler &operator= (Event_Handler const &) = delete;
   Event_Handler &operator= (Event_Handler &&) = delete;
-  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr);
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
 
   ACE_Auto_Event handle_;
   int iterations_ {};

@@ -86,8 +86,6 @@ public:
 
   /// Traverse the typedef chain to return the most primitive base type.
   AST_Type *primitive_base_type () const;
-  // Return the most primitive base type by traversing the chain of typedefed
-  // base types.
 
   // Data Accessors.
   AST_Type *base_type () const;
@@ -96,9 +94,6 @@ public:
   /// Overridden for valuetypes, structs, sequences, unions, arrays,
   /// typedefs and interfaces.
   bool legal_for_primary_key () const override;
-  // Recursively called on valuetype to check for legal use as
-  // a primary key. Overridden for valuetype, struct, sequence,
-  // union, array, typedef, and interface.
 
   bool is_local () override;
   // Override the base class method.

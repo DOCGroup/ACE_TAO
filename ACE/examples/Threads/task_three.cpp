@@ -48,7 +48,7 @@ public:
 
   int handle_input (ACE_HANDLE fd) override;
 
-  ACE_Reactor *r_ {};
+  ACE_Reactor *r_ {}; // Non-owning; the reactor outlives its task threads.
   size_t handled_ {};
   static size_t current_count_;
   static size_t done_cnt_;

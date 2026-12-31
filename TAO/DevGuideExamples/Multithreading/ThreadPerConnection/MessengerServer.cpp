@@ -60,7 +60,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var messenger_obj = poa->id_to_reference (oid.in ());
     CORBA::String_var const str = orb->object_to_string (messenger_obj.in ());
 
-    // Output the IOR to the <ior_output_file>
     {
       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
         ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);

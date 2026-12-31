@@ -28,7 +28,6 @@ public:
   TAO_FT_Naming_Service & operator= (TAO_FT_Naming_Service &&) = delete;
   TAO_FT_Naming_Service ();
 
-  /// Constructor taking the command-line arguments.
   TAO_FT_Naming_Service (int argc, ACE_TCHAR * argv[]);
 
   /// Initialize the Naming Service with the arguments.

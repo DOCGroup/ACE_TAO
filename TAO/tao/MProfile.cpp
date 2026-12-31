@@ -93,7 +93,6 @@ TAO_MProfile::set (CORBA::ULong sz)
                           -1);
           this->size_ = sz;
         }
-      // else , leave this->size and this->pfiles alone!
     }
   else
     {

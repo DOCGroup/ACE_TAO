@@ -17,6 +17,8 @@
 /// The various config files have the same effect of loading 5
 /// new service objects.
 
+/// Returns the service configuration filename for the current character
+/// encoding. The files all load the same five service objects.
 ACE_TCHAR const *
 file_Service_Config_Test ()
 {
@@ -231,8 +233,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
               "dependent static service (CodecFactory_Loader) ...\n"));
 
   // ... and also one of the dependent static services
-  if (0 == ACE_Dynamic_Service <ACE_Service_Object>::instance
-      (one.get (), "CodecFactory_Loader"))
+  if (ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), "CodecFactory_Loader") == nullptr)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error: Expected to find CodecFactory_Loader locally\n")),
@@ -252,8 +253,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
                                              ""));
 
 
-  if (0 == ACE_Dynamic_Service <ACE_Service_Object>::instance
-      (one.get (), "PolicyFactory_Loader"))
+  if (ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), "PolicyFactory_Loader") == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error: Expected to find PolicyFactory_Loader locally\n")),
                       -1);
@@ -282,8 +282,7 @@ testServiceDependency (int, ACE_TCHAR *[])
     // Start a block to limit the lifespan of a gestalt
     ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> const one (new ACE_Service_Gestalt_Test (10));
 
-    int const result = one->process_directive
-      (
+    int const result = one->process_directive (
       ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("TAO_Codeset",
                                                "TAO_Codeset",
                                                TAO_VERSION,

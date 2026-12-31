@@ -27,7 +27,7 @@ int agent_impl::handle_get (Pdu &pdu, UdpTarget &target)
 {
   ACE_TRACE ("agent_impl::handle_get");
   OctetStr mgr_rd_str {}, agent_rd_str {};
-  target.get_read_community(mgr_rd_str); // requster's read community string
+  target.get_read_community (mgr_rd_str); // requester's read community string
   tgt_.get_read_community (agent_rd_str); // this agent's read community string
 
   //  1. verify we have a valid read string else drop pdu (no response to caller)

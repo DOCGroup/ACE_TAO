@@ -20,7 +20,6 @@ class Echo_Client_Request_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Client-side echo interceptor.  For checking interceptor visually only.
 public:
   Echo_Client_Request_Interceptor (char const *orb_id);
   ~Echo_Client_Request_Interceptor () override = default;
@@ -29,8 +28,8 @@ public:
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor const &) = delete;
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor &&) = delete;
 
+  /// Canonical name of the interceptor.
   char * name () override;
-  // Canonical name of the interceptor.
 
   void destroy () override;
 
@@ -50,8 +49,6 @@ private:
   /// The ID of the ORB where this interceptor was created, usually
   /// obtained from the ORBInitInfo.
   CORBA::String_var orb_id_;
-  // The ID of the ORB where this interceptor was created, usually
-  // obtained from the ORBInitInfo
 
   CORBA::ORB_var orb_;
 };

@@ -18,14 +18,14 @@ class agent_impl;
 class snmp_agent
 {
 public:
-  snmp_agent(); // uses port 161, public, private
+  snmp_agent ();
   ~snmp_agent ();
   snmp_agent (snmp_agent &&) = delete;
   snmp_agent &operator= (snmp_agent const &) = delete;
   snmp_agent &operator= (snmp_agent &&) = delete;
 
-  bool valid() const;
-  // did object construct ok
+  /// Returns whether construction succeeded.
+  bool valid () const;
 
   /// Sets runtime arguments such as the community strings and port.
   int set_args (int argc, char *argv[]);

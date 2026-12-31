@@ -27,7 +27,6 @@ public:
 
   /// Initializes the baseline test.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Standard initializing method for Baseline Test.
 
   /// Parses arguments from the service configuration.
   int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -36,7 +35,6 @@ public:
   virtual int acquire () = 0;
   /// Releases the lock type selected for the test.
   virtual int release () = 0;
-  // These two method are used to test try_acquire performance.
 
   /// Runs the acquire/release performance test.
   virtual int test_acquire_release () = 0;
@@ -46,11 +44,11 @@ public:
   virtual int yield_method () const;
   // Query the yield method used.
 
+  /// Yields execution to another thread.
   virtual void yield () const;
-  // Yield to other thread.
 
+  /// Returns the number of iterations used by the test.
   size_t iteration () const;
-  // Access methods.
 
 protected:
   Baseline_Test_Base ();
@@ -84,13 +82,12 @@ public:
   Baseline_Test_Options &operator= (Baseline_Test_Options &&) = delete;
 
   int parse_args (int argc, ACE_TCHAR *argv[]);
-  // Parse and set the Baseline_Test options and flags.
 
   int reset_params (size_t iteration, int yield);
   // Reset test parameters for next round.
 
+  /// Returns whether the test measures try-lock performance.
   bool test_try_lock () const;
-  // Return test configuration.
 
   /// Starts and stops timing each increment operation.
   void start_inc_timer ();
@@ -118,7 +115,6 @@ private:
 
   /// Number of iterations completed in the current round.
   size_t current_iteration_ {};
-  // Number of iteration.
 
   size_t total_iteration_;
   // Total number of target iteration.

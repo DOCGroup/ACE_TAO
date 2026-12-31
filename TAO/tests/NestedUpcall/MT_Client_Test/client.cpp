@@ -43,9 +43,6 @@ MT_Client::MT_Client ()
 {
 }
 
-
-// Reads the Object A IOR from a file
-
 int
 MT_Client::read_ior (ACE_TCHAR const *filename)
 {
@@ -72,9 +69,6 @@ MT_Client::read_ior (ACE_TCHAR const *filename)
   return 0;
 }
 
-
-// Parses the command line arguments and returns an error status.
-
 int
 MT_Client::parse_args ()
 {
@@ -88,7 +82,6 @@ MT_Client::parse_args ()
       case 'd':  // debug flag
         ++TAO_debug_level;
         break;
-        // Depending on the thread ID we pick the IOR
       case 'f': // read the IOR from the file.
         if ((this->client_number_ % 2) == 0)
         {
@@ -264,9 +257,6 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
 
   return 0;
 }
-
-
-// This function runs the test.
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

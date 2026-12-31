@@ -69,4 +69,4 @@ namespace ACE_SCTP
   double histfloor (double x);
 }
 
-#endif /* ACE_PERFORMANCE_TESTS_SCTP_HIST_H */
+#endif // ACE_PERFORMANCE_TESTS_SCTP_HIST_H

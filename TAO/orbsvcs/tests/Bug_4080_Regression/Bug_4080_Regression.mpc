@@ -1,6 +1,4 @@
-//
-
-project(*IDL): taoidldefaults {
+project (*IDL): taoidldefaults {
   IDL_Files {
     test.idl
   }

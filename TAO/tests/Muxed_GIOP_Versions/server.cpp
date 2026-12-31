@@ -52,7 +52,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -71,7 +70,6 @@ public:
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
 
-  /// The thread entry point.
   int svc () override;
 
 private:
@@ -94,11 +92,9 @@ public:
   SelfClient &operator= (SelfClient &&) = delete;
 
   int svc () override;
-  // The thread entry point.
 
 private:
   void validate_connection ();
-  // Validate the connection
 
 private:
   /// The server.

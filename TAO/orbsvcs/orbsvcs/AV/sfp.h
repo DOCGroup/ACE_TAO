@@ -84,13 +84,11 @@ public:
 
   /// InputCDR used to decode the message.
   TAO_InputCDR cdr;
-  // This is the InputCDR that will be used to decode the message.
   flowProtocol::frameHeader frame_header_;
   flowProtocol::fragment fragment_;
   flowProtocol::frame frame_;
   CORBA::Boolean more_fragments_;
   ACE_Message_Block *frame_block_ {};
-  // boolean flags indicating that there are more fragments.
   ACE_Message_Block static_frame_;
   TAO_SFP_Fragment_Table_Map fragment_table_map_;
 };
@@ -229,9 +227,9 @@ public:
   ~TAO_SFP_Object () override;
 
   int handle_input () override = 0;
-  virtual int send_frame (ACE_Message_Block *frame, TAO_AV_frame_info *frame_info = {}) override;
+  int send_frame (ACE_Message_Block *frame, TAO_AV_frame_info *frame_info = {}) override;
 
-  virtual int send_frame (iovec const *iov, int iovcnt, TAO_AV_frame_info *frame_info = {}) override;
+  int send_frame (iovec const *iov, int iovcnt, TAO_AV_frame_info *frame_info = {}) override;
 
   int send_frame (char const *buf, size_t len) override;
 

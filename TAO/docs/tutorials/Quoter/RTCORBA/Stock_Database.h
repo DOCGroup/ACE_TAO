@@ -104,7 +104,7 @@ public:
 
   /// This method is not intended to be called by clients of this class,
   /// it is public only by necessity.
-  virtual int handle_signal (int signum, siginfo_t * = {}, ucontext_t * = {});
+  int handle_signal (int signum, siginfo_t * = {}, ucontext_t * = {}) override;
 
   using Callback_Map = std::map<Cookie, CALLBACK_TYPE *>;
 
@@ -127,8 +127,5 @@ private:
 };
 
 #include "Stock_Database.tpp"
-
-//typedef ACE_Singleton<Stock_Database, TAO_SYNCH_MUTEX> Stock_Database_Singleton;
-//#define STOCK_DATABASE Stock_Database_Singleton::instance()
 
 #endif  // !defined STOCK_DATABASE_H_

@@ -1,6 +1,3 @@
-// The interface between one or more consumers and an Event Server
-// ACE_Stream.
-
 #ifndef _CONSUMER_ROUTER_H
 #define _CONSUMER_ROUTER_H
 

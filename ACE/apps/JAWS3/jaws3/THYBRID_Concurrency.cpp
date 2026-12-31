@@ -54,8 +54,7 @@ JAWS_THYBRID_Concurrency::JAWS_THYBRID_Concurrency ()
       this->max_number_of_threads_ = this->min_number_of_threads_;
     }
 
-  int r;
-  r = this->activate (THR_BOUND | THR_JOINABLE, this->min_number_of_threads_);
+  int const r = this->activate (THR_BOUND | THR_JOINABLE, this->min_number_of_threads_);
   if (r < 0)
     {
       this->shutdown_task_ = true;
@@ -80,8 +79,7 @@ JAWS_THYBRID_Concurrency::putq (JAWS_Protocol_Handler *ph)
           && (this->max_number_of_threads_ < 0
               || this->thr_count () < (size_t) this->max_number_of_threads_))
         {
-          int r;
-          r = this->activate ( THR_BOUND | THR_JOINABLE
+          int const r = this->activate ( THR_BOUND | THR_JOINABLE
                                        , 1 // number of threads
                                        , 1 // force active
                                        );

@@ -80,7 +80,7 @@ Consumer::push (CORBA::Any const &)
 {
   this->event_count_ ++;
 
-      ACE_DEBUG ((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Consumer (%P|%t): %u log generated events received\n"),
               this->event_count_));
 }

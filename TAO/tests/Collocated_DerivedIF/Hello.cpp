@@ -17,7 +17,6 @@ HelloAgain::get_string_again ()
 
   // Use portable thread IDs.
   ACE_Thread_ID const self_ID {};
-  // Thread ID from Server
   ACE_Thread_ID this_ID;
   this_ID.id (this->thr_id_);
 
@@ -44,10 +43,10 @@ HelloAgain::get_string ()
     ACE_DEBUG ((LM_DEBUG,
                 "(%P|%t) HelloAgain::get_string Upcall get_string in process ..\n"));
 
-    // Use portable thread IDs
-    ACE_Thread_ID const self_ID {};
-    ACE_Thread_ID this_ID;
-    this_ID.id (this->thr_id_);
+  // Use portable thread IDs.
+  ACE_Thread_ID const self_ID {};
+  ACE_Thread_ID this_ID;
+  this_ID.id (this->thr_id_);
 
   // A collocated servant runs in the calling thread.
     if (self_ID == this_ID)

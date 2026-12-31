@@ -33,7 +33,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -49,6 +48,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
+      // ACE_NEW_RETURN needs a writable raw pointer; owner adopts the servant reference.
       Server_impl *server_obj {};
       ACE_NEW_RETURN (server_obj,
                       Server_impl (orb.in ()),
@@ -75,7 +75,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::Object_var ref =
             orb->string_to_object (uipmc_url);
 
-          // create id
           PortableServer::ObjectId_var const id = root_poa->create_id_for_reference (ref.in ());
 
           root_poa->activate_object_with_id (id.in (),

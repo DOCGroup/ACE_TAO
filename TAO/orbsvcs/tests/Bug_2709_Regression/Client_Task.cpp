@@ -79,7 +79,6 @@ Client_Task::make_iogr (char const *domain_id, CORBA::ULongLong group_id, CORBA:
   return new_ref._retn ();
 }
 
-/// Thread entry point
 int Client_Task::svc ()
 {
   try

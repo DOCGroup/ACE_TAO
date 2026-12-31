@@ -160,8 +160,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PingObject_var const callback = PingObject::_narrow (object_act.in ());
 
-
-      // If the ior_output_file exists, output the ior to it
       run_client (orb.in (), server.in (), callback.in (), options);
 
       persistent_poa->destroy (true, true);

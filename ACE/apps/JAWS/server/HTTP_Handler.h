@@ -75,8 +75,6 @@ protected:
   HTTP_Handler_Factory &factory_;
 
 protected:
-  // = Completion methods inherited from <JAWS_IO_Handler>.
-
   void read_complete (ACE_Message_Block &data) override;
   void read_error () override;
   void transmit_file_complete () override;

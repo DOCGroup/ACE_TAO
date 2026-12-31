@@ -28,19 +28,17 @@ public:
   /// Returns the signatures used by this module but not defined within it.
   Sig_List & imports();
 
-  // Returns the name of the object module.
-  ACE_CString const &name () const;
+  /// Returns the object module name.
+  ACE_CString const &name() const;
 
-  // Add_source invokes GNU nm on the supplied file and parses the output to
-  // build the list of imported and exported signatures.  When replacing GNU
-  // nm to use a different tool, this method must be modified.  In the future
-  // this could be a virtual to allow for specialization based on toolset.
+  /**
+   * Invokes GNU nm on the supplied file and parses its output into imported
+   * and exported signatures.
+   */
   void add_source (char const *, bool = false);
 
-  // Get the number of external references to this object module. At the end
-  // of processing, if the number of external references is 0, the module is
-  // not included in the final library.
-  int extref () const;
+  /// Returns the number of external references to this module.
+  size_t extref () const;
 
   /// Adds an external reference to this module.
   void add_extref ();
@@ -55,7 +53,7 @@ private:
   ACE_CString name_;
   Sig_List imports_;
   Sig_List exports_;
-  int extrefs_;
+  size_t extrefs_;
 };
 
 #endif /* _OBJ_MODULE_H_ */

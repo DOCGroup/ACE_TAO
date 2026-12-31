@@ -80,8 +80,7 @@ class Distributer_Sender_Callback : public TAO_AV_Callback
 public:
   Distributer_Sender_Callback &operator= (Distributer_Sender_Callback const &) = delete;
   Distributer_Sender_Callback &operator= (Distributer_Sender_Callback &&) = delete;
-  //// Called when the sender has finished reading the file and wants
-  //// to close down the connection.
+  /// Handle sender-initiated stream shutdown.
   int handle_destroy () override;
 
   /// Accessor methods for the flowname of the callback.
@@ -104,7 +103,7 @@ class Distributer_Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 public:
   Distributer_Receiver_StreamEndPoint &operator= (Distributer_Receiver_StreamEndPoint const &) = delete;
   Distributer_Receiver_StreamEndPoint &operator= (Distributer_Receiver_StreamEndPoint &&) = delete;
-  /// Create a receiver application callback.
+  /// Return the receiver callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -130,8 +129,7 @@ class Distributer_Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 public:
   Distributer_Sender_StreamEndPoint &operator= (Distributer_Sender_StreamEndPoint const &) = delete;
   Distributer_Sender_StreamEndPoint &operator= (Distributer_Sender_StreamEndPoint &&) = delete;
-  //// Create the application callback and return its handle to
-  //// AVStreams for further application callbacks.
+  /// Return the sender callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -207,10 +205,10 @@ protected:
   /// Receiver endpoint strategy.
   RECEIVER_ENDPOINT_STRATEGY receiver_endpoint_strategy_;
 
-  //// The distributer receiver multimedia device
+  /// Non-owning pointer to the POA-managed receiver MMDevice servant.
   TAO_MMDevice *distributer_receiver_mmdevice_ {};
 
-  //// The distributer receiver multimedia device
+  /// Non-owning pointer to the POA-managed sender MMDevice servant.
   TAO_MMDevice *distributer_sender_mmdevice_ {};
 
   //// The name of the sender to connect to.

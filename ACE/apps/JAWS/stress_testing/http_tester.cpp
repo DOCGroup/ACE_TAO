@@ -79,7 +79,7 @@ driver (char const *id, int total_num, float requests_sec,
 
   int missed_deadlines {};
   // sleep_time is in microseconds, and requests_sec is per second, hence the pow(10,6)
-  float const sleep_time = (1/requests_sec) * (1000.0 * 1000.0); // pow(10,6);
+  float const sleep_time = (1 / requests_sec) * (1000.0 * 1000.0);
   float delta {};
   ACE_OS::srand (ACE_OS::time (nullptr));
   for(int i = 0; i < total_num; i++) { // i is used as a id for threads

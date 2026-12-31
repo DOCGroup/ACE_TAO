@@ -50,7 +50,6 @@ public:
   TAO_Notify_Tests_Activation_Manager ();
   virtual ~TAO_Notify_Tests_Activation_Manager ();
 
-  /// Interface impl.
   void start () override;
 
   /// Registers a supplier.
@@ -79,7 +78,7 @@ public:
   void done (TAO_Notify_Tests_Periodic_Supplier* supplier) override;
   void done (TAO_Notify_Tests_Periodic_Consumer* consumer) override;
 
-  // Dump stats gathered during exec..
+  /// Dumps statistics gathered during execution.
   void dump_stats (bool dump_samples);
 
   /// Opens the output file for writing and returns 0 on success.

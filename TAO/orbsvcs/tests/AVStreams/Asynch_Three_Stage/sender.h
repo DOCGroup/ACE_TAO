@@ -101,6 +101,6 @@ private:
   /// Name of this sender.
   ACE_TString sender_name_;
 
-  // Connection manager.
+  /// Connection manager.
   Connection_Manager connection_manager_;
 };

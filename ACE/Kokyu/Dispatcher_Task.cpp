@@ -146,6 +146,7 @@ Dispatcher_Task::enqueue (Dispatch_Command const *cmd, QoSDescriptor const &qos_
     return -1;
   }
 
+  // ACE_Message_Block::release returns this allocator-backed block to the pool.
   ACE_Message_Block * const mb =
     new (buf) Dispatch_Queue_Item (cmd,
                                    qos_info,

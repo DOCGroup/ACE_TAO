@@ -55,8 +55,6 @@ namespace TAO
     virtual int analyze_fault_event (
       CosNotification::StructuredEvent const & event) = 0;
 
-    ///////////////
-    // Data Members
   private:
     /// @name Disabled operations
     /// @{

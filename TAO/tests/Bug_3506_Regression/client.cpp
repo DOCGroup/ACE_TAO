@@ -90,6 +90,7 @@ public:
                                ior),
                               1);
           }
+
         ACE_DEBUG ((LM_DEBUG, "RepositoryID: %C\n", obj->_interface_repository_id ()));
         client = IF_EXE_M_R::IF_ExeCtrlData::_narrow (obj.in ());
         if (CORBA::is_nil (client.in ()))

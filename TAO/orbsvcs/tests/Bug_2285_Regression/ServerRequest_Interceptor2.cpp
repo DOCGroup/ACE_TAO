@@ -44,8 +44,6 @@ TAO249_ServerRequest_Interceptor2::receive_request (
 
   if (std::strcmp (op.in (), "drop_down_dead"))
   {
-    // bail if not the op we are interested in -
-    // avoid excess spurious error clutter when client calls ::shutdown
     return;
   }
 

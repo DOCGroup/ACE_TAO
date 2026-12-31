@@ -66,11 +66,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       out << ior;
     }
 
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("Combined service started.\n")));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Combined service started.\n")));
 
     orb->run ();
 
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("Combined service shutdown.\n")));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Combined service shutdown.\n")));
 
     poa->destroy (true, true);
     orb->destroy ();

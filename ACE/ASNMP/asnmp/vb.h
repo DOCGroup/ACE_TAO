@@ -45,15 +45,6 @@
 #include "asnmp/address.h"             // address class def
 #include "asnmp/integer.h"             // integer class
 
-
-//------------[ VB Class Def ]-------------------------------------
-// The Vb class is the encapsulation of the SNMP variable binding.
-// Variable binding lists in SNMP++ are represented as arrays of
-// Vb objects. Vb objects are passed to and from SNMP objects to
-// provide getting or setting MIB values.
-// The vb class keeps its own memory for objects and does not
-// utilize pointers to external data structures.
-//
 /**
  * @class Vb
  *
@@ -66,11 +57,9 @@ public:
   /// makes an vb, unitialized (does not make object valid)
   Vb();
 
-  /// constructor to initialize the oid
   /// makes a vb with oid portion initialized (does not make object valid)
   Vb(Oid const &oid);
 
-  /// constructor to initialize the oid
   /// makes a vb with oid portion and value portion initialized, (valid)
   Vb( Oid const& vb, SnmpSyntax const &val, SmiUINT32 const=SNMP_CLASS_SUCCESS);
   Vb (Vb const &vb);

@@ -24,7 +24,7 @@ Zlib_CompressorFactory::get_compressor (
     ::Compression::Compressor_ptr compressor = nullptr;
 
     {
-
+        // Keep the map access locked until the selected compressor has its own reference.
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, nullptr);
 
         try {

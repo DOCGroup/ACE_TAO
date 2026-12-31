@@ -58,8 +58,7 @@ Echo_Client_Request_Interceptor::send_request (
         ri->arguments ();
 
       CORBA::Long param {};
-      CORBA::ULong const i {};  // index -- explicitly used to avoid
-                           // overloaded operator ambiguity.
+      CORBA::ULong const i {};  // Index avoids overloaded operator ambiguity.
       paramlist[i].argument >>= param;
 
 #if 0
@@ -117,8 +116,7 @@ Echo_Client_Request_Interceptor::receive_reply (
         ri->arguments ();
 
       CORBA::Long param1 {}, param2 {}, result {};
-      CORBA::ULong i {};  // index -- explicitly used to avoid
-                           // overloaded operator ambiguity.
+      CORBA::ULong i {};  // Index avoids overloaded operator ambiguity.
       paramlist[i++].argument >>= param1;
       paramlist[i].argument >>= param2;
 
@@ -198,8 +196,7 @@ Echo_Server_Request_Interceptor::receive_request (
         ri->arguments ();
 
       CORBA::Long param {};
-      CORBA::ULong const i {};  // index -- explicitly used to avoid
-                           // overloaded operator ambiguity.
+      CORBA::ULong const i {};  // Index avoids overloaded operator ambiguity.
       paramlist[i].argument >>= param;
 
       ACE_DEBUG ((LM_DEBUG,
@@ -246,8 +243,7 @@ Echo_Server_Request_Interceptor::send_reply (
         ri->arguments ();
 
       CORBA::Long param1 {}, param2 {}, result {};
-      CORBA::ULong i {};  // index -- explicitly used to avoid
-                           // overloaded operator ambiguity.
+      CORBA::ULong i {};  // Index avoids overloaded operator ambiguity.
       paramlist[i++].argument >>= param1;
       paramlist[i].argument >>= param2;
 

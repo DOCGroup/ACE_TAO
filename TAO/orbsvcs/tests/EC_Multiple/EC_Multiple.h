@@ -216,7 +216,6 @@ private:
 
   /// Wait until event delivery is enabled.
   void wait_until_ready ();
-  // Block event delivery until all the consumers are ready.
 
   struct Stats;
   /// Print results for one consumer.
@@ -298,9 +297,6 @@ private:
   int lps_event_b_;
   int lpc_event_a_;
   int lpc_event_b_;
-  // Each supplier send two types of events, each consumer receives
-  // two other types. The types for high-priority clients can be
-  // different from the types to low priority clients.
 
   ACE_TCHAR const* schedule_file_;
   // Ask the schedule to compute and dump its schedule after the test

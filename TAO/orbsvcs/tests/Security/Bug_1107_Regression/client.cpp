@@ -15,23 +15,14 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
   Security::QOP const qop = Security::SecQOPNoProtection;
   CORBA::Any no_protection;
   no_protection <<= qop;
-
-  // Create the Security::QOPPolicy.
-  CORBA::Policy_var policy =
-    orb->create_policy (Security::SecQOPPolicy, no_protection);
-
+  CORBA::Policy_var policy = orb->create_policy (Security::SecQOPPolicy, no_protection);
   CORBA::PolicyList policy_list (1);
   policy_list.length (1);
   policy_list[0] = CORBA::Policy::_duplicate (policy.in ());
 
-  // Create an object reference that uses plain IIOP (i.e. no
-  // protection).
-  CORBA::Object_var object =
-    obj->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
-
-  Foo::Bar_var server =
-    Foo::Bar::_narrow (object.in ());
-
+  // Create an object reference that uses plain IIOP (i.e. no protection).
+  CORBA::Object_var object = obj->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
+  Foo::Bar_var server = Foo::Bar::_narrow (object.in ());
   if (CORBA::is_nil (server.in ()))
     {
       ACE_ERROR ((LM_ERROR,
@@ -49,14 +40,12 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
     {
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT ("(%P|%t) Received CORBA::NO_PERMISSION from server, as expected.\n")));
-
       return 0;
     }
 
   ACE_ERROR ((LM_ERROR,
               ACE_TEXT ("(%P|%t) ERROR: CORBA::NO_PERMISSION was not thrown.\n")
               ACE_TEXT ("(%P|%t) ERROR: It should have been thrown.\n")));
-
   return 1;
 }
 
@@ -102,7 +91,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 

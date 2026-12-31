@@ -46,7 +46,6 @@ public:
   static int run_schedule (ACE_Scheduler_Strategy &strategy,
                            char const *output_filename,
                            char const *heading);
-  // Creates the schedule, runs timelines.
 };
 
 void

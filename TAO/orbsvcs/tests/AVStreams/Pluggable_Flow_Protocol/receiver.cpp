@@ -16,8 +16,6 @@ int
 Receiver_StreamEndPoint::get_callback (char const *,
                                        TAO_AV_Callback *&callback)
 {
-  // Return the receiver application callback to the AVStreams for
-  // future upcalls.
   callback = std::addressof (this->callback_);
   return 0;
 }

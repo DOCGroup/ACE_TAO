@@ -43,7 +43,6 @@ public:
   ///FUZZ: enable check_for_lack_ACE_OS
   int open (int argc, char *argv[]);
 
-  // = Event_Handler methods.
   int handle_input (ACE_HANDLE) override;
   int handle_exception (ACE_HANDLE) override;
 

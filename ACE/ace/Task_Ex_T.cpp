@@ -89,12 +89,6 @@ ACE_Task_Ex<ACE_SYNCH_USE, ACE_MESSAGE_TYPE, TIME_POLICY>::sibling ()
   /// @todo FIXME Need to impl ACE_Moudle to support ACE_Task as well.
   // Now always return nullptr for sibling.
   return nullptr;
-/*
-  if (this->mod_ == 0)
-    return 0;
-  else
-    return this->mod_->sibling (this);
-*/
 }
 
 template<ACE_SYNCH_DECL, class ACE_MESSAGE_TYPE, class TIME_POLICY> ACE_TCHAR const *

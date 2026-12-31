@@ -361,9 +361,7 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
               for (j = 0; j < excep_count; ++j)
                 {
                   stringified = TAO_IFR_Service_Utils::int_to_string (j);
-                  this->repo_->config ()->get_string_value (excepts_key,
-                                                            stringified,
-                                                            holder);
+                  this->repo_->config ()->get_string_value (excepts_key, stringified, holder);
 
                   this->repo_->config ()->expand_path (this->repo_->root_key (), holder, except_def_key, false );
                   this->repo_->config ()->get_string_value (except_def_key,
@@ -441,11 +439,8 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
 
           // Use the type path for 'defined_in' and 'type'.
 
-          idl_type =
-            TAO_IFR_Service_Utils::path_to_idltype (holder,
-                                                    this->repo_);
-          fv_desc->attributes[i].type =
-            idl_type->type_i ();
+          idl_type = TAO_IFR_Service_Utils::path_to_idltype (holder, this->repo_);
+          fv_desc->attributes[i].type = idl_type->type_i ();
 
           this->repo_->config ()->expand_path (this->repo_->root_key (), holder, attr_def_key, false);
           this->repo_->config ()->get_string_value (attr_def_key,
@@ -745,9 +740,7 @@ TAO_ExtValueDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
   for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      this->repo_->config ()->get_string_value (excepts_key,
-                                                stringified,
-                                                holder);
+      this->repo_->config ()->get_string_value (excepts_key, stringified, holder);
       this->repo_->config ()->expand_path (this->repo_->root_key (), holder, except_key, false);
       this->repo_->config ()->get_string_value (except_key,
                                                 "name",

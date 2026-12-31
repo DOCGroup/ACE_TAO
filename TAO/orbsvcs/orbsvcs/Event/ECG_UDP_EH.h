@@ -58,12 +58,12 @@ public:
 
   /// TAO_ECG_Handler_Shutdown method.
   /// Unsubscribe from the reactor and close the datagram.
-  virtual int shutdown () override;
+  int shutdown () override;
   //@}
 
-  /// Main method - reactor callback.  Notify <receiver_> that
-  /// <dgram_> is ready for reading.
-  virtual int handle_input (ACE_HANDLE fd) override;
+  /// Main method - reactor callback.  Notify @c receiver_ that
+  /// @c dgram_ is ready for reading.
+  int handle_input (ACE_HANDLE fd) override;
 
   /**
    * Obtain the dgram, this is one of those "controlled violations of

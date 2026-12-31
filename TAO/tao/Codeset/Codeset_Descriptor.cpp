@@ -70,7 +70,7 @@ TAO_Codeset_Descriptor::ncs () const
   return this->ncs_;
 }
 
-int
+size_t
 TAO_Codeset_Descriptor::num_translators () const
 {
   return this->num_translators_;

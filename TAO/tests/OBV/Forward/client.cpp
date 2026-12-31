@@ -46,17 +46,17 @@ dump_node (BaseNode *const bn, int const indent)
 
   StringNode *sn = StringNode::_downcast (bn);
   if (sn != nullptr)
-  {
-    ACE_DEBUG ((LM_DEBUG, "%@ <StringNode> %C\n",
+    {
+      ACE_DEBUG ((LM_DEBUG, "%@ <StringNode> %C\n",
                   bn,
                   sn->name ()));
-  }
+    }
   else
-  {
-    ACE_DEBUG ((LM_DEBUG,
+    {
+      ACE_DEBUG ((LM_DEBUG,
                   "%@ <BaseNode>\n",
                   bn));
-  }
+    }
 
   dump_node (bn->left (), indent + 1);
   dump_node (bn->right (), indent + 1);

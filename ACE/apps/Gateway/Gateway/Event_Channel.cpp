@@ -463,7 +463,7 @@ Event_Channel::close (u_long)
 
     // Iterate over all the handlers and shut them down.
 
-    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to 0.
+    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to nullptr.
          cmi.next (me) != 0;
          cmi.advance ())
       {
@@ -498,7 +498,7 @@ Event_Channel::close (u_long)
   {
     CONNECTION_MAP_ITERATOR cmi (this->connection_map_);
 
-    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to 0.
+    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to nullptr.
          cmi.next (me) != 0;
          cmi.advance ())
       {

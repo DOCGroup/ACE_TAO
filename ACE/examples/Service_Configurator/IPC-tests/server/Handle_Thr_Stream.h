@@ -17,9 +17,6 @@ template <class SVC_HANDLER, ACE_PEER_ACCEPTOR_1>
  * @brief Creates SVC_HANDLER objects and runs them with ACE_Thread_Strategy.
  */
 class Handle_Thr_Acceptor : public ACE_Strategy_Acceptor<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>
-  // = TITLE
-  //   This factory creates new <SVC_HANDLERS> and runs them with the
-  //   configured <ACE_Thread_Strategy>.
 {
 public:
   Handle_Thr_Acceptor ();
@@ -63,15 +60,12 @@ public:
 
   /// Opens the service.
   int open (void *) override;
-  // Open the service.
 
   /// Closes the service.
   int close (u_long) override;
-  // Close down the service.
 
   /// Executes the service.
   int svc () override;
-  // Execute the service.
 
 protected:
   using inherited = ACE_Svc_Handler<ACE_PEER_STREAM_2, ACE_MT_SYNCH>;

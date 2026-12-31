@@ -54,7 +54,6 @@ private:
   /// The POA with which we register the servant.
   PortableServer::POA_var poa_;
 
-  /// Lock used to synchronize access to the factory creation id
   TAO_SYNCH_MUTEX lock_;
 
   int id_;

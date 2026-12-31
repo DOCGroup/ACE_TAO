@@ -116,9 +116,6 @@ protected:
   /// Parses the arguments passed on the command line.
   int parse_args ();
 
-//  TAO_Naming_Client namingClient;
-  // helper class for getting access to Naming Service.
-
   /// # of arguments on the command line.
   int argc_ {};
 

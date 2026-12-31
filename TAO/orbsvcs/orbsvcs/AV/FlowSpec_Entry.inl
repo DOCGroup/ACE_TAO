@@ -211,7 +211,7 @@ TAO_FlowSpec_Entry::get_local_sec_addr ()
 }
 
 ACE_INLINE
-int
+size_t
 TAO_FlowSpec_Entry::num_local_sec_addrs () const
 {
   return this->num_local_sec_addrs_;
@@ -235,7 +235,7 @@ TAO_FlowSpec_Entry::get_peer_sec_addr ()
 }
 
 ACE_INLINE
-int
+size_t
 TAO_FlowSpec_Entry::num_peer_sec_addrs () const
 {
   return this->num_peer_sec_addrs_;

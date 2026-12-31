@@ -106,7 +106,6 @@ Main_C::Create (int argc, ACE_TCHAR * argv[])
 
       PortableServer::ObjectId_var const id = poa->activate_object (servant);
       CORBA::Object_var const object = poa->id_to_reference (id.in ());
-
       IF_EXE_M_R::IF_ExeCtrlData_var const hello = IF_EXE_M_R::IF_ExeCtrlData::_narrow (object.in ());
 
       CORBA::String_var ior = m_ORB_p->object_to_string (hello.in ());

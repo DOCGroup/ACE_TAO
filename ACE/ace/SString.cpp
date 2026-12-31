@@ -3,7 +3,7 @@
 #include "ace/SString.h"
 #include "ace/OS_NS_string.h"
 #include <cstring>
-#include "ace/Numeric_Limits.h"
+#include <limits>
 
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
 // FUZZ: disable check_for_streams_include
@@ -177,8 +177,7 @@ ACE_NS_WString::ACE_NS_WString (ACE_UINT16 const *s,
 }
 #endif /* ACE_WSTRING_HAS_USHORT_SUPPORT */
 
-ACE_SString::size_type const ACE_SString::npos =
-  ACE_Numeric_Limits<ACE_SString::size_type>::max ();
+ACE_SString::size_type const ACE_SString::npos = (std::numeric_limits<ACE_SString::size_type>::max) ();
 
 ACE_ALLOC_HOOK_DEFINE(ACE_SString)
 

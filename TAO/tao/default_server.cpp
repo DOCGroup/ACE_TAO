@@ -119,29 +119,25 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
           }
       }
 
-    else if (ACE_OS::strcasecmp (argv[curarg],
-                                 ACE_TEXT("-ORBThreadPerConnectionTimeout")) == 0)
-      {
-        ++curarg;
-        if (curarg < argc)
-          {
-            ACE_TCHAR* name = argv[curarg];
+      else if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBThreadPerConnectionTimeout")) == 0)
+        {
+          ++curarg;
+          if (curarg < argc)
+            {
+              ACE_TCHAR* name = argv[curarg];
 
-              // Active demux not supported with user id policy.
-            if (ACE_OS::strcasecmp (name,
-                                    ACE_TEXT("infinite")) == 0)
-              {
-                this->thread_per_connection_use_timeout_ = 0;
-              }
-            else
-              {
-                this->thread_per_connection_use_timeout_ = 1;
-                int const milliseconds = ACE_OS::atoi (name);
-                this->thread_per_connection_timeout_.set (0,
-                                                          1000 * milliseconds);
-              }
-          }
-      }
+              if (ACE_OS::strcasecmp (name, ACE_TEXT("infinite")) == 0)
+                {
+                  this->thread_per_connection_use_timeout_ = 0;
+                }
+              else
+                {
+                  this->thread_per_connection_use_timeout_ = 1;
+                  int const milliseconds = ACE_OS::atoi (name);
+                  this->thread_per_connection_timeout_.set (0, 1000 * milliseconds);
+                }
+            }
+        }
 
     else if (ACE_OS::strcasecmp (argv[curarg],
                                  ACE_TEXT("-ORBTableSize")) == 0

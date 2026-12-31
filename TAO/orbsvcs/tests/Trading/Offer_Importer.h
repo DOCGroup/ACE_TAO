@@ -23,8 +23,6 @@ public:
 
   /// Send a query to a trader two graph edges from the bootstrapped trader.
   void perform_directed_queries ();
-  // Direct a query to a trader two graph edges distant from the
-  // bootstrapped-to trader.
 
 private:
   /// Run queries using the supplied policies, which may name a starting trader.

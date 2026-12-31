@@ -356,14 +356,14 @@ Options::twoway_client_test (void *)
             }
           // Receive the reply from the server.  Normally, it just sends
           // back 24 bytes, which is typical for an IIOP reply.
-        else if (cli_stream.recv (request, r_bytes) <= 0)
-          {
-            ACE_ERROR ((LM_ERROR,
+          else if (cli_stream.recv (request, r_bytes) <= 0)
+            {
+              ACE_ERROR ((LM_ERROR,
                           "(%P|%t) %p\n",
                           "recv"));
-            result = -1;
-            break;
-          }
+              result = -1;
+              break;
+            }
 
         timer.stop_incr ();
       }

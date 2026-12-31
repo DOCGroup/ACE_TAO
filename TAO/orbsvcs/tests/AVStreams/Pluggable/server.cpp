@@ -15,7 +15,6 @@ int
 FTP_Server_StreamEndPoint::get_callback (char const *,
                                          TAO_AV_Callback *&callback)
 {
-  // Return the server application callback to the AVStreams for further upcalls,
   callback = std::addressof (this->callback_);
   return 0;
 }
@@ -89,10 +88,7 @@ Server::init (int,
   server_mmdevice_name.length (1);
   server_mmdevice_name[0].id = CORBA::string_dup ("Server_MMDevice");
 
-  CORBA::Object_var mmdevice =
-    this->mmdevice_->_this ();
-
-  // Initialize the naming services
+  CORBA::Object_var mmdevice = this->mmdevice_->_this ();
   if (this->my_naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -100,9 +96,7 @@ Server::init (int,
                         -1);
     }
 
-  // Register the server object with the naming server.
   this->my_naming_client_->rebind (server_mmdevice_name, mmdevice.in ());
-
   return 0;
 }
 
@@ -137,7 +131,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      // Initialize the ORB first.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       int result =
@@ -171,7 +164,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       mgr->activate ();
 
-      // Initialize the AVStreams components.
       TAO_AV_CORE::instance ()->init (orb.in (), root_poa.in ());
 
       Server server;

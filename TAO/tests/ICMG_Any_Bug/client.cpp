@@ -31,7 +31,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -59,8 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::Request_var request;
-      request = tmp->_request ("get_helloworld");
+      CORBA::Request_var const request = tmp->_request ("get_helloworld");
       request->set_return_type (Test::_tc_HelloWorld);
 
       CORBA::Any any {};

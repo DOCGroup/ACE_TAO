@@ -160,9 +160,6 @@ TAO_RT_Info_Tuple::TAO_RT_Info_Tuple (RtecScheduler::RT_Info const &info)
 
 TAO_RT_Info_Tuple::~TAO_RT_Info_Tuple () = default;
 
-
-// Assignment operator with an RT_Info on the RHS.
-
 void
 TAO_RT_Info_Tuple::operator = (RtecScheduler::RT_Info const &info)
 {
@@ -196,8 +193,6 @@ TAO_Reconfig_Scheduler_Entry (TAO_RT_Info_Ex &rt_info)
     prop_tuple_count_ (0),
     current_admitted_tuple_ (0),
     enabled_ (rt_info.enabled)
-  //    effective_exec_multiplier_ (0),  //WSOA merge commented out
-  //  effective_period_ (0)              //WSOA merge commented out
 {
   // Store the RT_Info fields.
   this->orig_rt_info_data (*actual_rt_info_);
@@ -552,9 +547,8 @@ TAO_Reconfig_Scheduler_Entry::is_thread_delineator (bool i)
   this->is_thread_delineator_ = i;
 }
 
-
-// Accessor for flag indicating whether node has unresolved remote
-// dependencies.
+/// Accessor for flag indicating whether node has unresolved remote
+/// dependencies.
 
 bool
 TAO_Reconfig_Scheduler_Entry::
@@ -572,9 +566,8 @@ TAO_Reconfig_Scheduler_Entry::has_unresolved_remote_dependencies (bool i)
   this->has_unresolved_remote_dependencies_ = i;
 }
 
-
-// Accessor for flag indicating whether node has unresolved local
-// dependencies.
+/// Accessor for flag indicating whether node has unresolved local
+/// dependencies.
 
 bool
 TAO_Reconfig_Scheduler_Entry::has_unresolved_local_dependencies () const

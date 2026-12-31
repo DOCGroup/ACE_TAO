@@ -202,9 +202,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Client: replies = %d, NO_IMPL = %d, other ex = %d\n"),
                       ct.replies_, ct.nis_, ct.exs_));
-        if (ct.exs_ > 0)
-          {
-            ACE_DEBUG ((LM_DEBUG,
+          if (ct.exs_ > 0)
+            {
+              ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("Client: ERROR: unexpected exception caught.\n")));
             result = -1;
           }

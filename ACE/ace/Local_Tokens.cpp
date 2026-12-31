@@ -378,24 +378,6 @@ ACE_Token_Proxy_Queue::dequeue ()
     }
 }
 
-/*
-int
-ACE_Token_Proxy_Queue::member (const ACE_TCHAR *id)
-{
-  ACE_TRACE ("ACE_Token_Proxy_Queue::member");
-
-  for (ACE_TPQ_Entry *temp = this->head_;
-       temp != 0;
-       temp = temp->next_)
-    if (ACE_OS::strcmp (temp->client_id (), id) == 0)
-      // We found it!
-      return 1;
-
-  // We didn't find it :-(
-  return 0;
-}
-*/
-
 void
 ACE_Token_Proxy_Queue::remove (ACE_TPQ_Entry const *remove_me)
 {

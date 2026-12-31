@@ -250,10 +250,10 @@ ServerApp::create_callback (PortableServer::POA_ptr poa, char const *servant_nam
   CORBA::Object_var obj = poa->id_to_reference (id.in ());
 
   if (CORBA::is_nil (obj.in ()))
-  {
-    ACE_ERROR ((LM_ERROR, "(%P|%t) Failed to activate servant (%C).\n", servant_name));
-    throw TestException ();
-  }
+    {
+      ACE_ERROR ((LM_ERROR, "(%P|%t) Failed to activate servant (%C).\n", servant_name));
+      throw TestException ();
+    }
 
   Callback_var callback = Callback::_narrow (obj.in ());
 
@@ -264,10 +264,10 @@ void
 ServerApp::usage_statement () const
 {
   ACE_ERROR ((LM_ERROR,
-             ACE_TEXT ("Usage:  %s [options]\n\n")
-             ACE_TEXT ("OPTIONS:\n\n")
-             ACE_TEXT ("\t[-s <synch_with_server>]\n")
-             ACE_TEXT ("\t[-?]\n\n"),
-             this->exe_name_.c_str ()));
+              ACE_TEXT ("Usage:  %s [options]\n\n")
+              ACE_TEXT ("OPTIONS:\n\n")
+              ACE_TEXT ("\t[-s <synch_with_server>]\n")
+              ACE_TEXT ("\t[-?]\n\n"),
+              this->exe_name_.c_str ()));
 }
 

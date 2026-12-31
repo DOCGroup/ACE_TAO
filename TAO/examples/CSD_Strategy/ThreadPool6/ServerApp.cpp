@@ -41,7 +41,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   if (CORBA::is_nil (obj.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                 ACE_TEXT ("(%P|%t) Failed to resolve initial ref for 'RootPOA'.\n")));
+                  ACE_TEXT ("(%P|%t) Failed to resolve initial ref for 'RootPOA'.\n")));
       throw TestException ();
     }
 
@@ -51,7 +51,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   if (CORBA::is_nil (root_poa.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                 ACE_TEXT ("(%P|%t) Failed to narrow obj ref to POA interface.\n")));
+                  ACE_TEXT ("(%P|%t) Failed to narrow obj ref to POA interface.\n")));
       throw TestException ();
     }
 
@@ -70,8 +70,8 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   if (CORBA::is_nil (child_poa.in ()))
     {
-      ACE_ERROR((LM_ERROR, ACE_TEXT ("(%P|%t) ERROR [ServerApp::run()]: ")
-                 ACE_TEXT ("Failed to create the child POA.\n")));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) ERROR [ServerApp::run()]: ")
+                  ACE_TEXT ("Failed to create the child POA.\n")));
       throw TestException ();
     }
 
@@ -101,7 +101,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   if (CORBA::is_nil (foo.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                 ACE_TEXT ("(%P|%t) Failed to activate servant foo_tie_i.\n")));
+                  ACE_TEXT ("(%P|%t) Failed to activate servant foo_tie_i.\n")));
       throw TestException ();
     }
 
@@ -128,21 +128,21 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   poa_manager->activate ();
 
   ACE_DEBUG ((LM_DEBUG,
-             ACE_TEXT ("(%P|%t) ServerApp is ready.  Running the ORB event loop.\n")));
+              ACE_TEXT ("(%P|%t) ServerApp is ready.  Running the ORB event loop.\n")));
 
   // Run the ORB event loop.
   orb->run ();
 
   ACE_DEBUG ((LM_DEBUG,
-             ACE_TEXT ("(%P|%t) ServerApp ORB has stopped running. ")
-             ACE_TEXT ("Stop the CSD strategy.\n")));
+              ACE_TEXT ("(%P|%t) ServerApp ORB has stopped running. ")
+              ACE_TEXT ("Stop the CSD strategy.\n")));
 
   ACE_DEBUG ((LM_DEBUG,
-             ACE_TEXT ("(%P|%t) ServerApp is waiting for OrbShutdownTask.\n")));
+              ACE_TEXT ("(%P|%t) ServerApp is waiting for OrbShutdownTask.\n")));
   TheOrbShutdownTask::instance ()->wait ();
 
   ACE_DEBUG ((LM_DEBUG,
-             ACE_TEXT ("(%P|%t) ServerApp is destroying the Root POA.\n")));
+              ACE_TEXT ("(%P|%t) ServerApp is destroying the Root POA.\n")));
 
   // Sleep for 2 second to let the done() two-way call complete
   // before cleanup.
@@ -152,12 +152,12 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   root_poa->destroy (true, true);
 
   ACE_DEBUG ((LM_DEBUG,
-             ACE_TEXT ("(%P|%t) ServerApp is destroying the ORB.\n")));
+              ACE_TEXT ("(%P|%t) ServerApp is destroying the ORB.\n")));
 
   orb->destroy ();
 
   ACE_DEBUG ((LM_DEBUG,
-             ACE_TEXT ("(%P|%t) ServerApp has completed running successfully.\n")));
+              ACE_TEXT ("(%P|%t) ServerApp has completed running successfully.\n")));
 
   return 0;
 }
@@ -209,11 +209,11 @@ void
 ServerApp::usage_statement () const
 {
   ACE_ERROR ((LM_ERROR,
-             ACE_TEXT ("Usage:  %s [options]\n\n")
-             ACE_TEXT ("OPTIONS:\n\n")
-             ACE_TEXT ("\t[-o <ior_filename>]\n")
-             ACE_TEXT ("\t[-n <num_clients>]\n")
-             ACE_TEXT ("\t[-?]\n\n"),
-             this->exe_name_.c_str ()));
+              ACE_TEXT ("Usage:  %s [options]\n\n")
+              ACE_TEXT ("OPTIONS:\n\n")
+              ACE_TEXT ("\t[-o <ior_filename>]\n")
+              ACE_TEXT ("\t[-n <num_clients>]\n")
+              ACE_TEXT ("\t[-?]\n\n"),
+              this->exe_name_.c_str ()));
 }
 

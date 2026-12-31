@@ -533,7 +533,6 @@ TAO_FlowSpec_Entry::get_local_addr_str ()
 
 TAO_Forward_FlowSpec_Entry::TAO_Forward_FlowSpec_Entry () = default;
 
-// constructor to construct the entry from the arguments.
 TAO_Forward_FlowSpec_Entry::TAO_Forward_FlowSpec_Entry (char const *flowname,
                                                         char const *direction,
                                                         char const *format_name ,
@@ -779,9 +778,6 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
           {
             ACE_INET_Addr *inet_addr = dynamic_cast<ACE_INET_Addr*> (this->peer_addr_);
             inet_addr->addr_to_string (address,BUFSIZ);
-            //inet_addr->get_host_name (address, BUFSIZ);
-
-            //cstring += ACE_OS::itoa (address, BUFSIZ, inet_addr->get_port_number ());
           }
           break;
         default:
@@ -868,7 +864,6 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
 
 TAO_Reverse_FlowSpec_Entry::TAO_Reverse_FlowSpec_Entry () = default;
 
-// constructor to construct an entry from the arguments.
 TAO_Reverse_FlowSpec_Entry::TAO_Reverse_FlowSpec_Entry (char const *flowname,
                                                         char const *direction,
                                                         char const *format_name ,

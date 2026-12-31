@@ -82,7 +82,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      // Initilaize the ORB, POA etc.
       manager.init (argc, argv);
 
       // the command line arguments
@@ -190,7 +189,6 @@ Manager::set_properties ()
   ft_tag_component.component_version.major = (CORBA::Octet) 1;
   ft_tag_component.component_version.minor = (CORBA::Octet) 0;
 
-  // Domain id
   constexpr char const id[] = "iogr_testing";
   ft_tag_component.group_domain_id = id;
 
@@ -202,7 +200,6 @@ Manager::set_properties ()
   ft_tag_component.object_group_ref_version =
     (CORBA::ULong) 5;
 
-  // Construct the IOGR Property class
   TAO_FT_IOGR_Property iogr_prop (ft_tag_component);
 
   // Set the property
@@ -240,7 +237,6 @@ Manager::run ()
 int
 Manager::write_to_file ()
 {
-  //
   CORBA::String_var const iorref = this->orb_->object_to_string (this->merged_set_.in ());
 
   if (ior_output_file != 0)

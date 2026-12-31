@@ -18,9 +18,9 @@ namespace TAO
                       ACE_TkReactor (),
                       0);
 
-      if (TAO_debug_level > 0)
-        {
-          TAOLIB_DEBUG ((LM_DEBUG,
+        if (TAO_debug_level > 0)
+          {
+            TAOLIB_DEBUG ((LM_DEBUG,
                            "TAO (%P|%t) - ACE_TkReactor created\n"));
         }
     }

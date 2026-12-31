@@ -39,11 +39,8 @@ public:
                    size_t start,
                    size_t length) override;
 
-  /*
-   * Receive notification of the end of a document.
-   */
-  void endDocument () override
-    ;
+  /// Receive notification of the end of a document.
+  void endDocument () override;
 
   /// Receive notification of the end of an element.
   void endElement (ACEXML_Char const *namespaceURI,

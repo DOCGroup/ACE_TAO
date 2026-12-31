@@ -162,7 +162,6 @@ static void create_supplier (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                              PortableServer::POA_ptr poa)
 {
   ACE_NEW_THROW_EX (supplier, Notify_Push_Supplier (), CORBA::NO_MEMORY ());
-
   supplier->init (poa);
 
   supplier->_connect (admin, ec, useFilters);

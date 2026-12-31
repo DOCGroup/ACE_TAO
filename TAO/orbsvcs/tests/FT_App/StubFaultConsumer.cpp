@@ -113,14 +113,14 @@ int StubFaultConsumer::parse_args (int argc, ACE_TCHAR * argv[])
 
   if(! optionError)
   {
-    if (0 == this->replicaIorBuffer_)
+    if (this->replicaIorBuffer_ == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
         "-r option is required.\n"
         ));
       optionError = -1;
     }
-    if (0 == this->iorDetectorFile_)
+    if (this->iorDetectorFile_ == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
         "-d option is required.\n"

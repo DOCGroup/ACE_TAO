@@ -72,12 +72,9 @@ Custom_Handler_Upcall::timeout (TTimerQueue &,
                                 int,
                                 ACE_Time_Value const &cur_time)
 {
-    ACE_TRACE ("timeout");
-
-    // Do the actual timer call
-    handler->on_timeout (cur_time, arg);
-
-    return 0;
+  ACE_TRACE ("timeout");
+  handler->on_timeout (cur_time, arg);
+  return 0;
 }
 
 int

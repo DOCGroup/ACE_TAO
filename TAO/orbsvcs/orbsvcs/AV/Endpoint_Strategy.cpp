@@ -4,6 +4,7 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
+#include <cstdio>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/Endpoint_Strategy.h"
 
@@ -187,7 +188,7 @@ TAO_AV_Endpoint_Process_Strategy::get_vdev ()
   try
     {
       char vdev_name [BUFSIZ];
-      ACE_OS::sprintf (vdev_name, "%s:%s:%ld", "VDev", this->host_, (long) this->pid_);
+      std::sprintf (vdev_name, "%s:%s:%ld", "VDev", this->host_, (long) this->pid_);
 
       if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)%s\n",vdev_name));
 
@@ -254,7 +255,7 @@ TAO_AV_Endpoint_Process_Strategy_A::get_stream_endpoint ()
   try
     {
       char stream_endpoint_name[BUFSIZ];
-      ACE_OS::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_A", this->host_, (long) this->pid_);
+      std::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_A", this->host_, (long) this->pid_);
 
       if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)%s\n",stream_endpoint_name));
 
@@ -334,7 +335,7 @@ TAO_AV_Endpoint_Process_Strategy_B::get_stream_endpoint ()
   try
     {
       char stream_endpoint_name[BUFSIZ];
-      ACE_OS::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_B", this->host_, (long) this->pid_);
+      std::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_B", this->host_, (long) this->pid_);
 
       if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)%s\n",stream_endpoint_name));
 

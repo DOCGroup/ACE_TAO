@@ -9,7 +9,6 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_stdio.h"
 
-// = Static initialization.
 char const *const
 HTTP_Helper::months_[12]=
 {

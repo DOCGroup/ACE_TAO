@@ -204,7 +204,6 @@ int
 Pong_Recv::get_callback (char const *,
                          TAO_AV_Callback *&callback)
 {
-  // ACE_DEBUG ((LM_DEBUG,"Pong_Recv::get_callback\n"));
   callback = std::addressof (this->callback_);
   return 0;
 }
@@ -221,8 +220,6 @@ Pong_Recv_Callback::receive_frame (ACE_Message_Block *frame,
                                    TAO_AV_frame_info *,
                                    ACE_Addr const &)
 {
-  // ACE_DEBUG ((LM_DEBUG,"Pong_Recv_Callback::receive_frame\n"));
-
   ACE_hrtime_t const now = ACE_OS::gethrtime ();
   for (ACE_Message_Block const *i = frame;
        i != nullptr;
@@ -266,7 +263,6 @@ int
 Ping_Send::get_callback (char const *,
                          TAO_AV_Callback *&callback)
 {
-  // ACE_DEBUG ((LM_DEBUG,"Ping_Send::get_callback\n"));
   callback = std::addressof (this->callback_);
   return 0;
 }

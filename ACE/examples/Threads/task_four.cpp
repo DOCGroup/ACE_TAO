@@ -53,7 +53,6 @@ public:
   Invoker_Task &operator= (Invoker_Task &&) = delete;
   /// Creates n_tasks and waits for them to finish.
   int svc () override;
-  // creats <n_tasks> and wait for them to finish
 
 private:
   /// Number of tasks to start.

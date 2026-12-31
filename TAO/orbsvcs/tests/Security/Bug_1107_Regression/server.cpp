@@ -27,7 +27,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -116,9 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_LOG_MSG->clr_flags (ACE_Log_Msg::STDERR);
       orb->run ();
       ACE_LOG_MSG->set_flags (ACE_Log_Msg::STDERR);
-
       ACE_DEBUG ((LM_DEBUG, "\nEvent loop finished.\n"));
-
       root_poa->destroy (true, true);
       orb->destroy ();
     }

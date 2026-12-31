@@ -122,8 +122,10 @@ print_context (ACE_Registry::Naming_Context &parent,
                                        KEY_READ);
   if (result != 0)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%s %s\n"),
-                  ACE_TEXT ("ACE_Registry::Naming_Context::resolve_context failed for:"), name.c_str ()));
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%s %s\n"),
+                  ACE_TEXT ("ACE_Registry::Naming_Context::resolve_context failed for:"),
+                  name.c_str ()));
     }
   else
     {

@@ -3,7 +3,6 @@
 #include <memory>
 
 static FILE *output_file {};
-// File handle of the file into which received data is written.
 
 static ACE_TCHAR const *output_file_name = ACE_TEXT ("output");
 // File name of the file into which received data is written.

@@ -59,16 +59,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Echo::List_var list = echo->return_list ();
 
-    ACE_DEBUG ((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                   "Received list of length %u\n",
                   list->length ()));
-    if (list->length () != 2)
+      if (list->length () != 2)
     {
-       ACE_ERROR_RETURN ((LM_ERROR, "Expected length 2\n"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Expected length 2\n"), -1);
     }
-    char const* value = (*list)[0].in();
-    size_t length = std::strlen (value);
-    ACE_DEBUG ((LM_DEBUG,
+
+      char const *value = (*list)[0].in ();
+      size_t length = std::strlen (value);
+      ACE_DEBUG ((LM_DEBUG,
                   "First element has length %B\n",
                   length));
     for (size_t n {}; n < length; ++n)
@@ -85,7 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_DEBUG ((LM_DEBUG,
                   "Second element has length %B, value: <%C>\n",
                   length, value));
-    if (std::strcmp (value, "Hello World") != 0)
+      if (std::strcmp (value, "Hello World") != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Expected \"Hello World\""), -1);
     }

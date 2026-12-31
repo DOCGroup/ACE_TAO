@@ -143,7 +143,8 @@ public:
   int svc () override;
 
   /// Processed messages
-  int processed () const;
+  size_t processed () const;
+
 private:
   /// Our referance to Synchronisers
   Synchronisers &synch_;

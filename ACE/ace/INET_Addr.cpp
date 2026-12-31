@@ -65,7 +65,7 @@ ACE_INET_Addr::addr_to_string (ACE_TCHAR s[],
       total_len += 2; // strlen ("[]") IPv6 addr frames
       format = ACE_TEXT ("[%") ACE_TEXT_PRIs ACE_TEXT ("]:%d");
     }
-#endif // ACE_HAS_IPV6
+#endif
 
   if (size < total_len)
     {
@@ -974,7 +974,6 @@ int ACE_INET_Addr::set_address (char const *ip_addr,
 #if defined (ACE_HAS_IPV6)
       else if (map == 0)
         {
-          // this->set_type (AF_INET);
           this->base_set (AF_INET, sizeof (this->inet_addr_.in4_));
 #ifdef ACE_HAS_SOCKADDR_IN_SIN_LEN
           this->inet_addr_.in4_.sin_len = sizeof (this->inet_addr_.in4_);

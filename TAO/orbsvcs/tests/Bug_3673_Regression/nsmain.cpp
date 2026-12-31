@@ -60,7 +60,6 @@ TestTask::parse_args (int argc, ACE_TCHAR **argv)
         shutdown_ns_ = true;
         break;
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 

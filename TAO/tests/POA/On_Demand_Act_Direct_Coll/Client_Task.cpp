@@ -39,8 +39,8 @@ Client_Task::svc ()
         {
           CORBA::String_var const the_string = test->get_string ();
           if (std::strcmp (the_string.in (), "Hello there!") != 0)
-             {
-               ACE_ERROR ((LM_ERROR,
+            {
+              ACE_ERROR ((LM_ERROR,
                           "(%P|%t) - Error, incorrect string returned <%C>\n",
                           the_string.in ()));
              }

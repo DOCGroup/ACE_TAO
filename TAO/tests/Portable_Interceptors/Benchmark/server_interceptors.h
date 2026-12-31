@@ -21,7 +21,6 @@ class Vault_Server_Request_Interceptor
   : public virtual PortableInterceptor::ServerRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Server-side Vault interceptor.  For checking interceptor visually only.
 public:
   Vault_Server_Request_Interceptor ();
   // cotr.
@@ -56,7 +55,6 @@ class Vault_Server_Request_Context_Interceptor
   : public virtual PortableInterceptor::ServerRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Server-side Vault interceptor.  For checking interceptor visually only.
 public:
   Vault_Server_Request_Context_Interceptor ();
   // cotr.
@@ -91,7 +89,6 @@ class Vault_Server_Request_Dynamic_Interceptor
   : public virtual PortableInterceptor::ServerRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Server-side Vault interceptor.  For checking interceptor visually only.
 public:
   Vault_Server_Request_Dynamic_Interceptor ();
   // cotr.
@@ -126,7 +123,6 @@ class Vault_Server_Request_NOOP_Interceptor
   : public virtual PortableInterceptor::ServerRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Server-side Vault interceptor.  For checking interceptor visually only.
 public:
   Vault_Server_Request_NOOP_Interceptor ();
   // cotr.

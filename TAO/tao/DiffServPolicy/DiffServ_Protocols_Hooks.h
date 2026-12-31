@@ -51,6 +51,7 @@ public:
   CORBA::Long get_dscp_codepoint (TAO_Service_Context &sc) override;
 
 protected:
+  /// Non-owning pointer provided by init_hooks().
   TAO_ORB_Core * orb_core_ {};
 };
 

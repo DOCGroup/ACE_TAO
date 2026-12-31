@@ -312,21 +312,21 @@ void
 ServerApp::usage_statement () const
 {
   ACE_ERROR((LM_ERROR,
-              ACE_TEXT ("(%P|%t) usage:  %s\n")
-              ACE_TEXT ("\t[-p <ior_filename_prefix>]\n")
-              ACE_TEXT ("\t[-s <num_servants>]\n")
-              ACE_TEXT ("\t[-c <num_clients>]\n")
-              ACE_TEXT ("\t[-n <num_csd_threads>]\n")
-              ACE_TEXT ("\t[-t <num_orb_threads>]\n")
-              ACE_TEXT ("\t[-l <collocation_test>]\n")
-              ACE_TEXT ("\t[-d <servant_to_deactivate>]\n")
-              ACE_TEXT ("Default ior_filename_prefix is 'foo'.\n")
-              ACE_TEXT ("Default num_servants is 1.\n")
-              ACE_TEXT ("Default num_clients is 1.\n")
-              ACE_TEXT ("Default num_orb_threads is 1.\n")
-              ACE_TEXT ("Default collocation_test flag is 0.\n")
-              ACE_TEXT ("Default servant_to_deactivate is -1 means not deactivate servant.\n")
-              ACE_TEXT ("   0  means deactivate all servant.\n")
-              ACE_TEXT ("   >0 means the index (servant_to_deactivate-1) of the servant in the servant list.\n"),
-              this->exe_name_.c_str ()));
+             ACE_TEXT("(%P|%t) usage:  %s\n")
+             ACE_TEXT("\t[-p <ior_filename_prefix>]\n")
+             ACE_TEXT("\t[-s <num_servants>]\n")
+             ACE_TEXT("\t[-c <num_clients>]\n")
+             ACE_TEXT("\t[-n <num_csd_threads>]\n")
+             ACE_TEXT("\t[-t <num_orb_threads>]\n")
+             ACE_TEXT("\t[-l <collocation_test>]\n")
+             ACE_TEXT("\t[-d <servant_to_deactivate>]\n")
+             ACE_TEXT("Default ior_filename_prefix is 'foo'.\n")
+             ACE_TEXT("Default num_servants is 1.\n")
+             ACE_TEXT("Default num_clients is 1.\n")
+             ACE_TEXT("Default num_orb_threads is 1.\n")
+             ACE_TEXT("Default collocation_test flag is 0.\n")
+             ACE_TEXT("Default servant_to_deactivate is -1 means not deactivate servant.\n")
+             ACE_TEXT("   0  means deactivate all servant.\n")
+             ACE_TEXT("   >0 means the index (servant_to_deactivate-1) of the servant in the servant list.\n"),
+             this->exe_name_.c_str ()));
 }

@@ -36,15 +36,15 @@ public:
 
   /// Writes the merged IOR to a file.
   int write_to_file ();
-  // Write the merged IOR to a file
 
+  /// Returns a pointer to the manager's ORB.
   CORBA::ORB_ptr orb () const;
   // Return the pointer to the copy of our ORB
 private:
   /// The manager's ORB.
   CORBA::ORB_var orb_ {};
-  // Our ORB
 
+  /// Merged IOR set.
   CORBA::Object_var merged_set_ {};
   // The merged IOR set
 };

@@ -11,8 +11,6 @@ null_cipher_test (CORBA::ORB_ptr orb,
                   CORBA::Object_ptr obj)
 {
   Security::QOP const qop = Security::SecQOPIntegrity;
-  //  Security::EstablishTrust establish_trust = {0,1};
-
   CORBA::Any protection;
   protection <<= qop;
 
@@ -72,7 +70,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
+
   return 0;
 }
 
@@ -104,6 +102,5 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\nSecure_Invocation test passed.\n")));
-
   return 0;
 }

@@ -209,12 +209,6 @@ ECT_Consumer_Driver::run (int argc, ACE_TCHAR* argv[])
 void
 ECT_Consumer_Driver::shutdown_consumer (void*)
 {
-  // int ID =
-  //   (reinterpret_cast<Test_Consumer**> (consumer_cookie)
-  //    - this->consumers_);
-  //
-  // ACE_DEBUG ((LM_DEBUG, "(%t) events received by consumer %d\n", ID));
-
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
   --this->active_count_;
 }

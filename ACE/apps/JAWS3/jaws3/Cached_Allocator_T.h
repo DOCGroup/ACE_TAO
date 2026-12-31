@@ -28,7 +28,6 @@ public:
 
   /// Returns a chunk of memory to the free store.
   void free (void *) override;
-  // return a chunk of memory back to free store.
 
 protected:
   char * get_next_pool (char *pool);
@@ -68,7 +67,6 @@ public:
 
   /// Returns a chunk of memory to the free store.
   void free (void *) override;
-  // return a chunk of memory back to free store.
 
 protected:
   JAWS_Cached_Allocator<T, ACE_SYNCH_NULL_MUTEX> * ts_allocator ();

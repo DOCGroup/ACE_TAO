@@ -58,7 +58,6 @@ protected:
   /// The Type the Consumer should subscribe to.
   std::string event_type_;
 
-  // = Methods
   ~TAO_Notify_Lanes_Consumer () override = default;
 
   // = ServantBase operations

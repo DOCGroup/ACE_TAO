@@ -38,7 +38,6 @@ parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
                           -1);
       }
 
-  // Indicates successful parsing of command line.
   return 0;
 }
 
@@ -83,11 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return result;
       }
 
-      // Obtain the RootPOA.
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("RootPOA");
-
-      // Narrow the object reference to a POA reference
+      CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var root_poa = PortableServer::POA::_narrow (obj.in ());
       PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
@@ -128,21 +123,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           policy->destroy ();
         }
 
-      // Create a Database Agent Implementation object in first_poa
       DatabaseImpl::Agent database_agent_impl (orb.in (), first_poa.in ());
-
-      PortableServer::ObjectId_var database_agent_oid =
-        PortableServer::string_to_ObjectId ("DatabaseAgent");
-
+      PortableServer::ObjectId_var database_agent_oid = PortableServer::string_to_ObjectId ("DatabaseAgent");
       first_poa->activate_object_with_id (database_agent_oid.in (), std::addressof (database_agent_impl));
 
-      CORBA::Object_var database_agent =
-        first_poa->id_to_reference (database_agent_oid.in ());
-
-      // Get the IOR for the "DatabaseAgent" object
-      CORBA::String_var database_agent_ior =
-        orb->object_to_string (database_agent.in ());
-
+      CORBA::Object_var database_agent = first_poa->id_to_reference (database_agent_oid.in ());
+      CORBA::String_var database_agent_ior = orb->object_to_string (database_agent.in ());
       ACE_DEBUG ((LM_DEBUG, "%C\n", database_agent_ior.in ()));
 
       int const write_result = write_iors_to_file (database_agent_ior.in (), options);
@@ -151,7 +137,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return write_result;
       }
 
-      // set the state of the poa_manager to active i.e ready to process requests
       poa_manager->activate ();
       orb->run ();
       orb->destroy ();

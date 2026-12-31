@@ -21,7 +21,7 @@ public:
   ACE_Null_Barrier (ACE_Null_Barrier &&) = delete;
   ACE_Null_Barrier &operator= (ACE_Null_Barrier const &) = delete;
   ACE_Null_Barrier &operator= (ACE_Null_Barrier &&) = delete;
-  /// Initialize the barrier to synchronize <count> threads.
+  /// Initialize the barrier to synchronize @c count threads.
   ACE_Null_Barrier (unsigned int,
                     char const * = nullptr,
                     void * = nullptr) {}

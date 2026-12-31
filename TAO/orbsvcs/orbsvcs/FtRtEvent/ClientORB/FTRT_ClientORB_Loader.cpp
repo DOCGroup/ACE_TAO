@@ -50,15 +50,14 @@ namespace TAO_FTRT {
           PortableInterceptor::ORBInitializer::_nil ();
         PortableInterceptor::ORBInitializer_var orb_initializer;
 
-        /// Register the RTCORBA ORBInitializer.
-        ACE_NEW_THROW_EX (temp_orb_initializer,
+            ACE_NEW_THROW_EX (temp_orb_initializer,
                               FTRT_ClientORB_Initializer (transaction_depth),
                               CORBA::NO_MEMORY (
                                 CORBA::SystemException::_tao_minor_code (
                                   TAO::VMCID,
                                   ENOMEM),
                                 CORBA::COMPLETED_NO));
-        orb_initializer = temp_orb_initializer;
+            orb_initializer = temp_orb_initializer;
 
         PortableInterceptor::register_orb_initializer (orb_initializer.in ());
       }

@@ -447,7 +447,7 @@ bool TestServer::registerWithManager ()
       int diff = manager->endRetry();
       if (diff != 0)
       {
-        ACE_DEBUG((LM_DEBUG, ACE_TEXT ("* Server Error: Not all retry attempts were made.\n")));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("* Server Error: Not all retry attempts were made.\n")));
       }
       return false;
     }
@@ -491,7 +491,7 @@ void TestServer::buildObjects ()
       poaName = poaStream.str ();
     }
 
-    ACE_DEBUG((LM_DEBUG, ACE_TEXT ("* Creating POA: %C\n"), poaName.c_str()));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("* Creating POA: %C\n"), poaName.c_str ()));
 
     PortableServer::POA_var sub_poa = root_->create_POA (poaName.c_str (), mgr_.in (), policies);
 
@@ -506,7 +506,7 @@ void TestServer::buildObjects ()
         objStream << "OBJ_" << serverID_ << "_" << (i + 1) << "_" << (j + 1);
         objName = objStream.str ();
       }
-      ACE_DEBUG((LM_DEBUG, ACE_TEXT ("* Activating Obj: %C\n"), objName.c_str()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("* Activating Obj: %C\n"), objName.c_str ()));
 
       PortableServer::ObjectId_var oid = PortableServer::string_to_ObjectId (objName.c_str ());
       sub_poa->activate_object_with_id (oid.in (), servant_.in ());

@@ -348,12 +348,6 @@ ICP_Persist (char const *file)
         db >> ds.nominal_temp;    // Read temperature
       dstate[id] = ds;                // Add entry to map
     }
-
-  //db.close ();
-  //if  (!db) {
-  //    cerr << "Error closing " << m_filename << endl;
-  //    exit (1);
-  //}
 }
 
 // Write device state to the file.

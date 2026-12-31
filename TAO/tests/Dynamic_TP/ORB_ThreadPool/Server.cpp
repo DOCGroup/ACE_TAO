@@ -32,7 +32,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -68,7 +67,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test::Sleeper_var const sleeper = Test::Sleeper::_narrow (object.in ());
       CORBA::String_var const ior = orb->object_to_string (sleeper.in ());
 
-      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling poa_manager::activate()\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Server calling poa_manager::activate()\n")));
       poa_manager->activate ();
 
       // Output the IOR to the <ior_output_file>
@@ -92,13 +91,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (pool == nullptr)
         {
-          ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling orb->run()\n")));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Server calling orb->run()\n")));
           orb->run ();
         }
       else
         {
           ACE_OS::sleep (1);
-          ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling pool->wait()\n")));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Server calling pool->wait()\n")));
           pool->wait ();
         }
 

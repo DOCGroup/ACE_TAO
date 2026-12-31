@@ -128,9 +128,6 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
       ACE_DEBUG ((LM_DEBUG, "Using ACE_OS::sendto () : Bytes sent : %B", bytes_sent));
     }
 
-  //
-  // create a dynamic flow spec on each callback to test QoS retransmits
-  //
   ACE_CString const flow_id ("flow_id");
 
   Fill_ACE_QoS flow_spec_list;
@@ -206,10 +203,6 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
       ACE_DEBUG ((LM_DEBUG,
                   "Setting QOS succeeds.\n"));
     }
-
-
-  // ACE_SOCK_Dgram_Mcast_QoS dgram_mcast_qos_;
-  // ACE_QoS_Session *qos_session_;
 
   return 0;
 }

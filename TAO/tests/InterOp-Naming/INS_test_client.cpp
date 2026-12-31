@@ -17,8 +17,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (argc < 2)
         {
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("No Name specified to be resolved\n")));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("No Name specified to be resolved\n")));
           return -1;
         }
 
@@ -35,8 +34,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
               if (length > 0)
                 {
-                  ACE_DEBUG ((LM_INFO,
-                              ACE_TEXT ("Listing initial references...\n")));
+                  ACE_DEBUG ((LM_INFO, ACE_TEXT ("Listing initial references...\n")));
 
                   for (CORBA::ULong n {}; n < length; ++n)
                     {
@@ -48,8 +46,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 }
               else
                 {
-                  // We should at least get TAO's initial references,
-                  // such as "RootPOA", "NameService", etc.
                   ACE_ERROR_RETURN ((LM_ERROR,
                                      "\n"
                                      "No initial references. "
@@ -88,7 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::ORB::InvalidName const &)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Cannot resolve <%s>\n"), argv[i]));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Cannot resolve <%s>\n"), argv [i]));
     }
   catch (CORBA::Exception const &ex)
     {

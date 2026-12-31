@@ -37,11 +37,9 @@ public:
 
   /// Finds the value associated with @a key.
   int find (ACE_TCHAR const *key, ACE_TCHAR const *&value);
-  // Find the <value> associated with <key>.
 
 public:
   void reset ();
-  // Re-read the configuration file.
 
   /// Dumps the values of all configuration variables.
   void dump ();

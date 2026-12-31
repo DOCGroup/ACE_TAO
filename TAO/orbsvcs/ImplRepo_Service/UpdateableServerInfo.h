@@ -35,6 +35,7 @@ public:
                        Server_Info_Ptr const& si,
                        bool reset_start_count = false);
 
+  /// Share the server record and take responsibility for any pending update.
   UpdateableServerInfo (UpdateableServerInfo &other);
 
   /// Destructor (updates repo if needed)

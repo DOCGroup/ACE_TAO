@@ -6,7 +6,6 @@
 #include "tao/Strategies/advanced_resource.h"
 
 static FILE *output_file {};
-/// File handle of the file into which received data is written.
 
 static int done {};
 /// Flag set when a signal is raised.

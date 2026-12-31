@@ -35,16 +35,11 @@ public:
 
   /// Destroy all keys and associated data.
   void clear ();
-  // Destroys all keys and associated data.
 
 protected:
   /// Return the matching index, an available insertion index, or maxsize_ if
   /// the table is full.
   int find_i (KEY const &k);
-  // If k points to an associated data item, then this function
-  // returns the index into the arrays that hold it.  Otherwise, it
-  // returns an index suitable to insert the item.  If the item is not
-  // found and the table is full, maxsize_ is returned.
 
 private:
   KEY **k_array_;

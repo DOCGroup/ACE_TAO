@@ -77,9 +77,8 @@ Monitor_Impl::get_statistics (::Monitor::NameList const &names)
                     ::Monitor::DataList (names.length ()),
                     CORBA::NO_MEMORY ());
 
-  /// Get an instance of the MC service singleton.
-  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
-
+  // Get an instance of the MC service singleton.
+  MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index {}; index < names.length (); ++index)
     {
@@ -111,8 +110,8 @@ Monitor_Impl::get_and_clear_statistics (::Monitor::NameList const &names)
                     ::Monitor::DataList (names.length ()),
                     CORBA::NO_MEMORY ());
 
-  /// Get an instance of the MC service singleton.
-  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  // Get an instance of the MC service singleton.
+  MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index {}; index < names.length (); ++index)
     {
@@ -208,8 +207,8 @@ Monitor_Impl::clear_statistics (::Monitor::NameList const &names)
                     CORBA::NO_MEMORY ());
   namelist->length (0UL);
 
-  /// Get an instance of the MC service singleton.
-  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  // Get an instance of the MC service singleton.
+  MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index {}; index < names.length (); ++index)
     {

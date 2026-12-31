@@ -29,8 +29,6 @@ public:
   TAO_Async_Table_Adapter (TAO_ORB_Core &orb_core);
   ~TAO_Async_Table_Adapter () override;
 
-  // = The TAO_Adapter methods, please check tao/Adapter.h for the
-  // documentation
   void open () override;
 
   int dispatch (TAO::ObjectKey &key,

@@ -57,7 +57,6 @@ init (ConsumerAdmin_ptr consumer_admin,
 
 
   // Obtain proxy consumer.
-  //
   ProxyConsumer_var const pc (supplier_admin->obtain_notification_push_consumer (STRUCTURED_EVENT, consumer_id_));
 
   consumer_ = StructuredProxyPushConsumer::_narrow (pc.in ());
@@ -189,13 +188,6 @@ push_structured_event (StructuredEvent const& e)
       break;
     }
   }
-
-  /*
-  cerr << "OUT: "
-       << e.header.fixed_header.event_type.domain_name << "::"
-       << e.header.fixed_header.event_type.type_name << " "
-       << e.header.fixed_header.event_name << endl;
-  */
 
   TAO_OutputCDR cdr;
 

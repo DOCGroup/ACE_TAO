@@ -105,7 +105,7 @@ TAO_Storable_ExtId::hash () const
 {
   // @CJC I wager this could be optimized a bit better, but I'm not
   // sure how much it's called.  At the very least, we could allocate
-  // just one std::string, and copy id_ and kind_ into that, rather than
+  // just one ACE_CString, and copy id_ and kind_ into that, rather than
   // taking a double-hit on allocations.
   std::string temp (id_.in());
   temp += kind_.in();

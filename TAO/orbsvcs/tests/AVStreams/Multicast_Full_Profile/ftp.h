@@ -41,11 +41,12 @@ public:
   int handle_end_stream ();
   void get_timeout (ACE_Time_Value *&tv,
                     void *&arg) override;
-  //  virtual int get_frame (ACE_Message_Block *&block,TAO_AV_frame_info *&frame_info);
-  void set_protocol_object (TAO_AV_Protocol_Object *protocol_object) {this->protocol_object_ = protocol_object;}
+  void set_protocol_object (TAO_AV_Protocol_Object *protocol_object)
+  {
+    this->protocol_object_ = protocol_object;
+  }
 
 protected:
-  //  FTP_Client_Flow_Handler *handler_;
   int count_ {};
   TAO_AV_Protocol_Object *protocol_object_ {};
 };

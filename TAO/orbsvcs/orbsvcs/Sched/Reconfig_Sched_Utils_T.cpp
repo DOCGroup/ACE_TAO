@@ -298,9 +298,8 @@ number_of_cycles ()
   return this->number_of_cycles_;
 }
 
-
-// Accessor for whether or not the recursion is within a previously
-// detected cycle.
+/// Accessor for whether or not the recursion is within a previously
+/// detected cycle.
 
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK> bool
 TAO_RSE_SCC_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::

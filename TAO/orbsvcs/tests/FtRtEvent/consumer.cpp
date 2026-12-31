@@ -79,10 +79,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       = get_event_channel (argc, argv);
 
 
-    if (CORBA::is_nil (channel.in ()))
-    {
-      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot Find FT_EventService\n")), -1);
-    }
+      if (CORBA::is_nil (channel.in ()))
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot Find FT_EventService\n")), -1);
+      }
 
       PortableServer::POA_var const poa = resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
 
@@ -99,10 +99,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       qos.is_gateway = true;
       qos.dependencies.length (1);
 
-    RtecEventComm::EventHeader& h0 =
-      qos.dependencies[0].event.header;
-    h0.type   = ACE_ES_EVENT_UNDEFINED; // first free event type
-    h0.source = ACE_ES_EVENT_SOURCE_ANY;
+      RtecEventComm::EventHeader &h0 = qos.dependencies[0].event.header;
+      h0.type = ACE_ES_EVENT_UNDEFINED; // First free event type.
+      h0.source = ACE_ES_EVENT_SOURCE_ANY;
 
       RtecEventComm::PushConsumer_var const push_consumer = push_consumer_impl._this ();
 

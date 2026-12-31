@@ -62,18 +62,15 @@ public:
 
 private:
   ACE_Name_Options *name_options_ {};
-  // Name Options associated with the Naming Context
 
   /// Displays the user menu.
   void display_menu ();
 
   /// Selects the PROC_LOCAL naming context.
   int set_proc_local ();
-  // Set options to use PROC_LOCAL naming context
 
   /// Selects the NODE_LOCAL naming context.
   int set_node_local ();
-  // Set options to use NODE_LOCAL naming context
 
   int set_host (char const *hostname, int port);
   // Set options to use NET_LOCAL naming context specifying host name

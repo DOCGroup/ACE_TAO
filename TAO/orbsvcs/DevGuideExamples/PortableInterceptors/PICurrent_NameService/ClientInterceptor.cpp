@@ -71,7 +71,6 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
       // get server time
       std::cout << "Server Time = " << messenger->get_time() << std::endl;
     }
-  // Add this context to the service context list.
   ri->add_request_service_context (sc, false);
 
   flag <<= 0;

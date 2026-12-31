@@ -47,12 +47,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    // Narrow
-    Messenger_var const messenger = Messenger::_narrow (obj.in ());
-    if (CORBA::is_nil(messenger.in())) {
-      std::cerr << "Argument is not a Messenger reference" << std::endl;
-      return 1;
-    }
+      Messenger_var const messenger = Messenger::_narrow (obj.in ());
+      if (CORBA::is_nil (messenger.in ()))
+        {
+          std::cerr << "Argument is not a Messenger reference" << std::endl;
+          return 1;
+        }
 
     CORBA::String_var message = CORBA::string_dup("Where can I get TAO?");
     for (int i=0; i<3; i++) {

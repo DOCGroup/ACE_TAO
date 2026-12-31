@@ -671,7 +671,6 @@ ACE_QtReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 
   // Timed out or input available.
   return nfound;
-  // Timed out or input available
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

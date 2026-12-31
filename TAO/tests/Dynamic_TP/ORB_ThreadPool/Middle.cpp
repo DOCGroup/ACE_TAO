@@ -39,7 +39,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Middle_Options &options)
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -91,7 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test::Middle_var middle = Test::Middle::_narrow (obj.in ());
       CORBA::String_var const ior = orb->object_to_string (middle.in ());
 
-      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Middle calling poa_manager::activate()\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Middle calling poa_manager::activate()\n")));
       poa_manager->activate ();
 
       // Output the IOR to the <ior_output_file>
@@ -115,12 +114,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (pool == nullptr)
         {
-          ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Middle calling orb->run()\n")));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Middle calling orb->run()\n")));
           orb->run ();
         }
       else
         {
-          ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Middle calling pool->wait()\n")));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Middle calling pool->wait()\n")));
           pool->wait ();
         }
 

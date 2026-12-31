@@ -126,14 +126,12 @@ MessageLog::report_statistics () const
 
   if (this->overdoseS_ != 0 && !this->supress_)
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nSent more than expected.")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\nSent more than expected.")));
     }
 
   if (this->overdoseR_ != 0 && !this->supress_)
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nReceived more than expected.")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\nReceived more than expected.")));
     }
 
   return lmco;

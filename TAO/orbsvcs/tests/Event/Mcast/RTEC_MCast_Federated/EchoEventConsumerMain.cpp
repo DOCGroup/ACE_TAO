@@ -91,12 +91,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Enter the ORB event loop.
     orb->run ();
 
-    // If we have reached this, we must be shutting down...
-    // Disconnect the ProxyPushSupplier.
-    //supplier->disconnect_push_supplier();
-    //supplier = RtecEventChannelAdmin::ProxyPushSupplier::_nil();
-    //admin = RtecEventChannelAdmin::ConsumerAdmin::_nil();
-
     orb->destroy ();
 
     return 0;

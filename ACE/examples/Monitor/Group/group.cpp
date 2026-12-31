@@ -34,8 +34,7 @@ public:
     ACE::Monitor_Control::Monitor_Base *bytes_monitor =
       mgr->admin ().monitor_point ("OS/Network/BytesSent");
 
-    /// Query the monitor for its data every 2 seconds, and call the
-    /// appropriate display function.
+    // Query each monitor every 2 seconds and display its data.
     for (int i {}; i < 10; ++i)
       {
         ACE_OS::sleep (2);

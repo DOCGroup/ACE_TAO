@@ -29,4 +29,4 @@ protected:
   CORBA::PolicyList policies_ {};
 };
 
-#endif /* ! BUG_1395_REGRESSION_TEST_I_H */
+#endif /* BUG_1395_REGRESSION_TEST_I_H */

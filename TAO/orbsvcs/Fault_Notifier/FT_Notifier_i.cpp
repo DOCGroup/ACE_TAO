@@ -97,7 +97,7 @@ int TAO::FT_FaultNotifier_i::idle (int & result)
         "FaultNotifier (%P|%t) Begin linger.\n"
       ));
     }
-    if(++linger > 5)//10)
+    if (++linger > 5)
     {
       ORBSVCS_ERROR ((LM_ERROR,
         "FaultNotifier (%P|%t) idle returnning gone\n"

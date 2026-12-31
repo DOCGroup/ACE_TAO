@@ -160,6 +160,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_NEW_RETURN (endpointptr, TAO_ECG_UDP_Out_Endpoint, 0);
 
+      // Transfer the endpoint into its reference-counted owner.
       TAO_ECG_Refcounted_Endpoint endpoint (endpointptr);
       if (endpoint->dgram ().open (ACE_Addr::sap_any, udp_addr.get_type()) == -1)
         {
@@ -274,7 +275,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::sleep (2); // simple solution ensures ready receivers
       terminate_threads = true; // terminate thread pool
 
-      the_ace_manager.wait(); // wait until all threads in the pool are stopped
+      the_ace_manager.wait ();
 
       the_ace_manager.close ();
 

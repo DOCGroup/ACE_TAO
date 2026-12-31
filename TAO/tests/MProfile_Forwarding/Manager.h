@@ -26,16 +26,16 @@ class Manager
 
   /// Runs the ORB event loop.
   int run ();
-  // Run the  ORB event loop..
- private:
+
+private:
+  /// The ORB.
   CORBA::ORB_var orb_;
 
   /// The new POA.
   PortableServer::POA_var new_poa_var_;
-  // The new poa that is created..
 
+  /// Non-owning alias; servant_locator_var_ holds the servant reference.
   Servant_Locator *servant_locator_ {};
-  // Our servant locator
 
   /// The servant locator reference.
   PortableServer::ServantLocator_var servant_locator_var_;

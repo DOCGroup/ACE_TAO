@@ -25,34 +25,19 @@ class BasicLog_Test
 
   int init (int argc, ACE_TCHAR *argv[]);
 
-  int
-  test_CreateLog(CORBA::ULongLong maxSize = MAX_LOG_SIZE);
-  // 1. Test simple create for the log used by the other test
-  //
+  /// Creates the log used by the other tests.
+  int test_CreateLog (CORBA::ULongLong maxSize = MAX_LOG_SIZE);
 
-int display_records ();
+  int display_records ();
 
-int
-delete_records (CORBA::ULongLong numberOfRecords);
+  int delete_records (CORBA::ULongLong numberOfRecords);
 
- int
- test_LogAction ();
-  // Method to test the LogAction operation.
-  // 1. Set the max_size of the log to a value, MAX.
-  // 2. Set the log_full_action to DsLogAdmin::halt
-  // 3. Write MAX+1 records to the Log.
-  // 4. Catch exception DsLogAdmin::LogFull.  Get the number of records.This should be MAX, the MAX+1'th record
-  //    should have been discarded
-  // 5. Get availability status should be log_full
-  // 6. Set the log_full_action to DsLogAdmin::wrap
-  // 7. Write MAX records to the Log.  Previous records should be over written.
+  /// Tests LogAction halt and wrap behavior, including overflow handling,
+  /// record count, and availability status.
+  int test_LogAction ();
 
-  int
-  test_adminState();
-  // 1. set administrative state to DsLogAdmin::locked
-  // 2. get administrative state.Is it locked
-  // 3. write a record to the log.
-  // 4. Catch exception DsLogAdmin::LogLocked
+  /// Verifies that a locked log rejects writes with LogLocked.
+  int test_adminState ();
 
   /// Verifies that a maximum size below the current log size raises InvalidParam,
   /// then increases the maximum size and attempts another write.
@@ -71,9 +56,6 @@ delete_records (CORBA::ULongLong numberOfRecords);
 
   /// Destroys the log and verifies that it can no longer be written to.
   int test_log_destroy();
-  // 1. destroy the log.
-  // 2. attemp to write to log. Should throw exception (?).
-
 
   int test_week_mask();
 
@@ -87,9 +69,8 @@ private:
   int
     init_factory ();
 
-  int
-    parse_args(int argc, ACE_TCHAR *argv[]);
-  // command line argument parser
+  /// Parses the command-line arguments.
+  int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Writes records until the log is full.
   int write_records(CORBA::ULongLong numberOfRecordsToWrite);

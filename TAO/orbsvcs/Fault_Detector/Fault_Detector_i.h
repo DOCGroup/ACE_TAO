@@ -114,8 +114,6 @@ namespace TAO
      */
     static ACE_THR_FUNC_RETURN thr_func (void * arg);
 
-    ///////////////
-    // Static data
   private:
     /**
      * Time between polls for all fault detectors in this process.

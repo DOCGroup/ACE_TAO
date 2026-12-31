@@ -56,8 +56,6 @@ public:
     ACE_QOS_BOTH
   };
 
-
-  /// to shutup g++.
   virtual ~ACE_QoS_Session () = default;
 
   /// Open a QoS session [dest IP, dest port, Protocol ID].

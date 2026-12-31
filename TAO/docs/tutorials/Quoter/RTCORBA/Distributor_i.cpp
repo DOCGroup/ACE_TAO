@@ -240,10 +240,6 @@ StockDistributor_i::operator () (std::vector <std::string> &stocks)
                                   corba_stocks));
 }
 
-// Implementation skeleton constructor
-
-// Implementation skeleton destructor
-
 ::Stock::StockInfo *
 StockQuoter_i::get_stock_info (char const * stock_name)
 {

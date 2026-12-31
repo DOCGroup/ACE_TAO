@@ -48,13 +48,8 @@ public:
   Sender (Sender &&) = delete;
   Sender &operator= (Sender &&) = delete;
 
-  /// Method to initialize the various data components.
   int init (int argc, ACE_TCHAR *argv[]);
-
-  /// Method to pace and send data from a file.
   int pace_data ();
-
-  /// Set the protocol object corresponding to the transport protocol chosen.
   void protocol_object (TAO_AV_Protocol_Object *protocol_object);
 
 private:
@@ -64,10 +59,7 @@ private:
   /// Method that binds the sender to the receiver.
   int bind_to_receiver ();
 
-  /// The endpoint strategy used by the sender.
   SENDER_ENDPOINT_STRATEGY endpoint_strategy_;
-
-  /// The receiver MMDevice that the sender connects to.
   AVStreams::MMDevice_var receiver_mmdevice_;
 
   /// The sender MMDevice.

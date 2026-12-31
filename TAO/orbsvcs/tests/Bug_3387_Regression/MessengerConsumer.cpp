@@ -34,7 +34,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -134,8 +133,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
-// VxWorks shutdown hook
 int consumerStop ()
 {
 printf("in consumerStop\n");

@@ -79,7 +79,6 @@ class Consumer_Entry;
 class Notifier_i : public POA_Event_Comm::Notifier
 {
 public:
-  // Default max number of Event_Comm::Consumers.
   static constexpr size_t DEFAULT_SIZE = 1024;
 
   /// Initialize a Notifier_i object with the specified size hint.

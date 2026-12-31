@@ -520,7 +520,6 @@ ACE_Filecache_Object::ACE_Filecache_Object (ACE_TCHAR const *filename,
 {
   this->init ();
 
-  // ASSERT strlen(filename) < sizeof (this->filename_)
   ACE_OS::strcpy (this->filename_, filename);
   this->action_ = ACE_Filecache_Object::ACE_READING;
   // place ourselves into the READING state

@@ -200,7 +200,7 @@ ECM_Driver::federation_has_shutdown (ECM_Local_Federation *federation)
 void
 ECM_Driver::open_federations (RtecEventChannelAdmin::EventChannel_ptr ec)
 {
-  for (int i {}; i < this->local_federations_count_; ++i)
+  for (size_t i {}; i < this->local_federations_count_; ++i)
     {
       this->local_federations_[i]->open (this->event_count_, ec);
     }
@@ -212,7 +212,7 @@ ECM_Driver::activate_federations (RtecEventChannelAdmin::EventChannel_ptr ec)
   this->federations_running_ = this->local_federations_count_;
   RtecEventComm::Time interval = this->event_period_;
   interval *= 10;
-  for (int i {}; i < this->local_federations_count_; ++i)
+  for (size_t i {}; i < this->local_federations_count_; ++i)
     {
       this->local_federations_[i]->activate (ec, interval);
     }
@@ -221,7 +221,7 @@ ECM_Driver::activate_federations (RtecEventChannelAdmin::EventChannel_ptr ec)
 void
 ECM_Driver::close_federations ()
 {
-  for (int i {}; i < this->local_federations_count_; ++i)
+  for (size_t i {}; i < this->local_federations_count_; ++i)
     {
       this->local_federations_[i]->close ();
     }
@@ -245,11 +245,12 @@ ECM_Driver::open_senders (RtecEventChannelAdmin::EventChannel_ptr ec)
   ACE_DEBUG ((LM_DEBUG, "(%P) ECM_Driver::open_senders - "
               "local endpoint = (%s)\n",
               ACE_TEXT_ALWAYS_CHAR (buffer)));
-  for (int i {}; i < this->all_federations_count_; ++i)
+  for (size_t i {}; i < this->all_federations_count_; ++i)
     {
       TAO_ECG_UDP_Out_Endpoint* clone {};
       ACE_NEW (clone, TAO_ECG_UDP_Out_Endpoint (this->endpoint_));
 
+      // ECM_Federation::open places the endpoint in a reference-counted owner.
       this->all_federations_[i]->open (clone, ec);
     }
 }
@@ -257,7 +258,7 @@ ECM_Driver::open_senders (RtecEventChannelAdmin::EventChannel_ptr ec)
 void
 ECM_Driver::close_senders ()
 {
-  for (int i {}; i < this->all_federations_count_; ++i)
+  for (size_t i {}; i < this->all_federations_count_; ++i)
     {
       this->all_federations_[i]->close ();
     }
@@ -267,7 +268,7 @@ ECM_Driver::close_senders ()
 void
 ECM_Driver::open_receivers (RtecEventChannelAdmin::EventChannel_ptr ec)
 {
-  for (int i {}; i < this->local_federations_count_; ++i)
+  for (size_t i {}; i < this->local_federations_count_; ++i)
     {
       TAO_ECG_Refcounted_Endpoint endpoint;
       TAO_ECG_UDP_Out_Endpoint* clone {};
@@ -282,7 +283,7 @@ ECM_Driver::open_receivers (RtecEventChannelAdmin::EventChannel_ptr ec)
 void
 ECM_Driver::close_receivers ()
 {
-  for (int i {}; i < this->local_federations_count_; ++i)
+  for (size_t i {}; i < this->local_federations_count_; ++i)
     {
       this->local_federations_[i]->close_receiver ();
     }
@@ -291,7 +292,7 @@ ECM_Driver::close_receivers ()
 void
 ECM_Driver::dump_results ()
 {
-  for (int i {}; i < this->local_federations_count_; ++i)
+  for (size_t i {}; i < this->local_federations_count_; ++i)
     {
       this->local_federations_[i]->dump_results ();
     }
@@ -472,7 +473,7 @@ ECM_Driver::parse_config_file ()
 
   for (int j {}; j < this->local_federations_count_; ++j)
     {
-      int k {};
+      size_t k {};
       for (; k < this->all_federations_count_; ++k)
         {
           if (ACE_OS::strcmp (this->local_names_[j],
@@ -601,7 +602,7 @@ ECM_Federation::open (TAO_ECG_UDP_Out_Endpoint *endpoint, RtecEventChannelAdmin:
 
   ACE_ConsumerQOS_Factory qos;
   qos.start_disjunction_group ();
-  for (int i {}; i < this->consumer_types (); ++i)
+  for (size_t i {}; i < this->consumer_types (); ++i)
     {
       qos.insert_type (this->consumer_ipaddr (i), 0);
     }
@@ -636,7 +637,7 @@ ECM_Supplier::open (char const* name,
               this->supplier_id_));
 
   ACE_SupplierQOS_Factory qos;
-  for (int i {}; i < this->federation_->supplier_types (); ++i)
+  for (size_t i {}; i < this->federation_->supplier_types (); ++i)
     {
       qos.insert (this->supplier_id_, this->federation_->supplier_ipaddr (i), 0, 1);
     }
@@ -757,7 +758,7 @@ ECM_Consumer::connect (unsigned int *seed)
   qos.start_disjunction_group ();
   qos.insert_type (ACE_ES_EVENT_SHUTDOWN, 0);
   ECM_Federation const* federation = this->federation_->federation ();
-  for (int i {}; i < federation->consumer_types (); ++i)
+  for (size_t i {}; i < federation->consumer_types (); ++i)
     {
       unsigned int x = ACE_OS::rand_r (seed);
       if (x < RAND_MAX / 2)
@@ -906,9 +907,6 @@ ECM_Local_Federation::supplier_timeout (RtecEventComm::PushConsumer_ptr consumer
 
   --this->event_count_;
 
-  // ACE_DEBUG ((LM_DEBUG, "Federation <%s> event count <%d>\n",
-  //          this->name (), this->event_count_));
-
   if (this->event_count_ < 0)
     {
       this->driver_->federation_has_shutdown (this);
@@ -953,7 +951,7 @@ ECM_Local_Federation::consumer_push (ACE_hrtime_t, RtecEventComm::EventSet const
 
       ++this->recv_count_;
 
-      int j {};
+      size_t j {};
       for (; j < this->federation_->consumer_types (); ++j)
         {
           CORBA::ULong type = e.header.type;
@@ -998,7 +996,7 @@ ECM_Local_Federation::open_receiver (RtecEventChannelAdmin::EventChannel_ptr ec,
   this->mcast_eh_->open (ec);
 
   ACE_SupplierQOS_Factory qos;
-  for (int i {}; i < this->consumer_types (); ++i)
+  for (size_t i {}; i < this->consumer_types (); ++i)
     {
       qos.insert (source, this->consumer_ipaddr (i), 0, 1);
     }
@@ -1046,7 +1044,7 @@ ECM_Local_Federation::dump_results () const
 }
 
 void
-ECM_Local_Federation::subscribed_bit (int i, CORBA::Boolean x)
+ECM_Local_Federation::subscribed_bit (size_t i, CORBA::Boolean x)
 {
   if (i > this->consumer_types ())
   {
@@ -1056,7 +1054,7 @@ ECM_Local_Federation::subscribed_bit (int i, CORBA::Boolean x)
 }
 
 CORBA::Boolean
-ECM_Local_Federation::subscribed_bit (int i) const
+ECM_Local_Federation::subscribed_bit (size_t i) const
 {
   if (i > this->consumer_types ())
     return 0;

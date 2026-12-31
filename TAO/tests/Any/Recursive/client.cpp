@@ -117,9 +117,6 @@ perform_invocation (Test::Hello_ptr hello, CORBA::Any const& the_any)
         throw Test::Demarshaling_From_Any_Failed ();
       }
 
-//       ACE_DEBUG ((LM_DEBUG, "Data dump:\n"));
-//       dump<T> (my_foo);
-
       CORBA::TypeCode_var const the_tc = the_any.type ();
       CORBA::TypeCode_var my_tc  = my_any->type ();
 

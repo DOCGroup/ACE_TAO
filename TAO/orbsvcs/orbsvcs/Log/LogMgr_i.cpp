@@ -1,4 +1,5 @@
 #include "orbsvcs/Log/LogMgr_i.h"
+#include <cstdio>
 #include "orbsvcs/Log/LogActivator.h"
 #include "ace/Dynamic_Service.h"
 #include "tao/Utils/PolicyList_Destroyer.h"
@@ -94,7 +95,7 @@ PortableServer::ObjectId *
 TAO_LogMgr_i::create_objectid (DsLogAdmin::LogId id)
 {
   char buf[32];
-  ACE_OS::sprintf(buf, "%lu", static_cast<unsigned long> (id));
+  std::sprintf (buf, "%lu", static_cast<unsigned long> (id));
 
   PortableServer::ObjectId_var oid =
         PortableServer::string_to_ObjectId(buf);

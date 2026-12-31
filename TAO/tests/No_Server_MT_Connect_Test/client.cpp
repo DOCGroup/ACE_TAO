@@ -40,7 +40,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
+
   return 0;
 }
 
@@ -54,7 +54,6 @@ public:
   Client (Client &&) = delete;
   Client &operator= (Client &&) = delete;
 
-  /// The thread entry point.
   int svc () override;
 
 private:
@@ -141,8 +140,7 @@ Client::svc ()
     }
   catch (CORBA::Exception const &)
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) Expected exceptions\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Expected exceptions\n")));
     }
   return 0;
 }

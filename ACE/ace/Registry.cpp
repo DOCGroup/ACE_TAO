@@ -163,7 +163,6 @@ ACE_Registry::Naming_Context::Naming_Context ()
 {
 }
 
-// Context constructor
 ACE_Registry::Naming_Context::Naming_Context (HKEY const &key)
   : key_ (key),
     parent_key_ ((HKEY) 0),
@@ -575,9 +574,7 @@ ACE_Registry::make_string (Name const &const_name)
   Name const &name = const_name;
 
   // Iterator through the components of name
-  for (Name::const_iterator iterator = name.begin ();
-       iterator != name.end ();
-       ++iterator)
+  for (Name::const_iterator iterator = name.begin (); iterator != name.end (); ++iterator)
     {
       if (iterator != name.begin ())
         {

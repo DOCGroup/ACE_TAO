@@ -26,7 +26,6 @@ Client_Task::svc ()
                           1);
       }
 
-      //// Start Test ///////////////////////////////
       CORBA::Long const test_time = 1234L;
 
       // Warm up the system

@@ -174,7 +174,7 @@ void listInterface (CORBA::InterfaceDef_ptr interfaceDef)
       ));
   }
 
-  ACE_DEBUG((LM_INFO, ACE_TEXT ("\n\t}\n")));
+  ACE_DEBUG ((LM_INFO, ACE_TEXT ("\n\t}\n")));
 }
 
 void listOperation (CORBA::OperationDescription const * operationDescr)

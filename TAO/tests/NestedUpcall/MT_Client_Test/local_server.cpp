@@ -45,7 +45,6 @@ MT_Server::MT_Server ()
 {
 }
 
-// Reads the MT Object IOR from a file
 int
 MT_Server::read_ior (ACE_TCHAR const *filename)
 {

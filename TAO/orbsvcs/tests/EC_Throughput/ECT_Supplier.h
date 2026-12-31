@@ -58,7 +58,6 @@ public:
 
   /// Add this supplier's measurements to aggregate statistics.
   void accumulate (ACE_Throughput_Stats& stats) const;
-  // Add our statistics to <stats>
 
 private:
   ECT_Driver *driver_;
@@ -68,20 +67,15 @@ private:
   // The test provide us a cookie so we can give back our identity.
 
   RtecEventComm::EventSourceID supplier_id_ {};
-  // We generate an id based on the name....
 
   /// Proxy used to send events to the event channel.
   RtecEventChannelAdmin::ProxyPushConsumer_var consumer_proxy_;
-  // We talk to the EC (as a supplier) using this proxy.
 
   /// Adapter that forwards supplier disconnection callbacks.
   ACE_PushSupplier_Adapter<Test_Supplier> supplier_;
-  // We also connect to the EC as a consumer so we can receive the
-  // timeout events.
 
   /// Accumulated supplier-side throughput measurements.
   ACE_Throughput_Stats throughput_;
-  // Measure the elapsed time spent while sending the events.
 
   /// Number of bursts to send.
   int burst_count_ {};
@@ -95,7 +89,6 @@ private:
   int type_start_ {};
   /// Number of consecutive event types to publish.
   int type_count_ {};
-  // The test data.
 };
 
 #endif /* ECT_SUPPLIER_H */

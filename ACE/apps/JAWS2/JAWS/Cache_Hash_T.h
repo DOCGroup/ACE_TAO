@@ -45,6 +45,7 @@ private:
   size_t size_;
 
   ACE_SYNCH_MUTEX lock_;
+  /// Allocator-owned array of bucket-manager pointers.
   CACHE_BUCKET_MANAGER **hashtable_;
 };
 

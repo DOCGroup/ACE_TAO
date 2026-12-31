@@ -64,7 +64,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
+
   return 0;
 }
 
@@ -195,7 +195,6 @@ void test_long_seq  (Test::Roundtrip_ptr roundtrip,
   ACE_DEBUG ((LM_DEBUG, "done\n"));
 
   roundtrip_handler_impl->dump_results (gsf);
-
   ACE_Throughput_Stats::dump_throughput (ACE_TEXT("Total"), gsf,
                                          test_end - test_start,
                                          niterations);

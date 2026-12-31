@@ -71,7 +71,7 @@ public:
   TAO_RTScheduler_Manager_var &operator= (TAO_Base_var const &rhs) = delete;
   TAO_RTScheduler_Manager_var ();
   TAO_RTScheduler_Manager_var (TAO_RTScheduler_Manager_ptr);
-  TAO_RTScheduler_Manager_var (TAO_RTScheduler_Manager_var const &); // copy constructor
+  TAO_RTScheduler_Manager_var (TAO_RTScheduler_Manager_var const &);
   ~TAO_RTScheduler_Manager_var ();
 
   TAO_RTScheduler_Manager_var &operator= (TAO_RTScheduler_Manager_ptr);

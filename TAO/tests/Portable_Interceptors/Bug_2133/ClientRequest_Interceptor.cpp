@@ -49,7 +49,7 @@ ClientRequest_Interceptor::destroy ()
               "ClientRequest_Interceptor::send_request called for operation: "
               "%C - things are going well...\n",
               op.in ()));
-  }
+}
 
 void
 ClientRequest_Interceptor::receive_reply (PortableInterceptor::ClientRequestInfo_ptr)
@@ -65,11 +65,9 @@ ClientRequest_Interceptor::receive_other (PortableInterceptor::ClientRequestInfo
 
 void
 ClientRequest_Interceptor::receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri)
-  {
-    // Print debug
-    CORBA::String_var const op = ri->operation ();
-
-    ACE_DEBUG ((LM_DEBUG,
+{
+  CORBA::String_var const op = ri->operation ();
+  ACE_DEBUG ((LM_DEBUG,
               "ClientRequest_Interceptor::receive_exception called for "
               "operation: %C - test has succeeded...\n",
               op.in ()));

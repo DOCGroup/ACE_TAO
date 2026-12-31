@@ -152,8 +152,6 @@ private:
 class User_Input_Task : public ACE_Task_Base
 {
 public:
-  // = Trait for command accessible entry points.
-
   using ACTION = int (User_Input_Task::*) (void *);
 
   User_Input_Task (Bounded_Packet_Relay *relay,
@@ -230,8 +228,6 @@ private:
 class BPR_Handler_Base : public ACE_Event_Handler
 {
 public:
-  // = Trait for command accessible entry points.
-
   using ACTION = int (BPR_Handler_Base::*) (void *);
 
   BPR_Handler_Base (Bounded_Packet_Relay &relay,
@@ -274,8 +270,6 @@ class Send_Handler;
 class Send_Handler : public BPR_Handler_Base
 {
 public:
-  // = Trait for command accessible entry points.
-
   using ACTION = int (Send_Handler::*) (void *);
 
   Send_Handler (u_long send_count,
@@ -359,7 +353,6 @@ private:
 class Thread_Bounded_Packet_Relay_Driver : public Bounded_Packet_Relay_Driver <Thread_Timer_Queue>
 {
 public:
-  // = Trait for commands issued from this driver
   using MYCOMMAND = ACE_Command_Callback<User_Input_Task, User_Input_Task::ACTION>;
 
   Thread_Bounded_Packet_Relay_Driver (Bounded_Packet_Relay *relay);

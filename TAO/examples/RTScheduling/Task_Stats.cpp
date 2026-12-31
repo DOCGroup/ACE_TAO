@@ -76,7 +76,7 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg)
 
   // next, compose and dump what we want to say.
   ACE_UINT32 val_1;
-  int val_2;
+  size_t val_2;
   ACE_UINT64 x;
 
   x = this->thr_run_time_[0];// scale_factor;

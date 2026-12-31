@@ -43,7 +43,7 @@ public:
   static int init_svcs ();
 
   // = The Service_Object entry points
-  virtual int init (int argc, ACE_TCHAR* argv[]) override;
+  int init (int argc, ACE_TCHAR* argv[]) override;
 
   // = The EC_Factory methods
   virtual TAO_EC_Dispatching*

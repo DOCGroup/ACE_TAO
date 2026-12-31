@@ -47,6 +47,7 @@
 // #define SYSV /* required on SGI IRIX releases before 3.3 */
 
 #include "ace/Log_Msg.h"
+#include <cstdio>
 #include "ace/SOCK_Connector.h"
 #include "ace/SOCK_Acceptor.h"
 
@@ -649,23 +650,23 @@ outfmt (double b)
   switch (fmt)
     {
     case 'G':
-      sprintf (obuf, "%.2f GB", b / 1024.0 / 1024.0 / 1024.0);
+      std::sprintf (obuf, "%.2f GB", b / 1024.0 / 1024.0 / 1024.0);
       break;
     default:
     case 'K':
-      sprintf (obuf, "%.2f KB", b / 1024.0);
+      std::sprintf (obuf, "%.2f KB", b / 1024.0);
       break;
     case 'M':
-      sprintf (obuf, "%.2f MB", b / 1024.0 / 1024.0);
+      std::sprintf (obuf, "%.2f MB", b / 1024.0 / 1024.0);
       break;
     case 'g':
-      sprintf (obuf, "%.2f Gbit", b * 8.0 / 1024.0 / 1024.0 / 1024.0);
+      std::sprintf (obuf, "%.2f Gbit", b * 8.0 / 1024.0 / 1024.0 / 1024.0);
       break;
     case 'k':
-      sprintf (obuf, "%.2f Kbit", b * 8.0 / 1024.0);
+      std::sprintf (obuf, "%.2f Kbit", b * 8.0 / 1024.0);
       break;
     case 'm':
-      sprintf (obuf, "%.2f Mbit", b * 8.0 / 1024.0 / 1024.0);
+      std::sprintf (obuf, "%.2f Mbit", b * 8.0 / 1024.0 / 1024.0);
       break;
     }
   return obuf;
@@ -809,7 +810,7 @@ prusage (register struct rusage *r0, struct rusage *r1,
             break;
 
           case 'P':
-            sprintf (outp, "%f%%",  (t * 100.0 / ((ms ? ms : 1))));
+            std::sprintf (outp, "%f%%",  (t * 100.0 / ((ms ? ms : 1))));
             END (outp);
             break;
 
@@ -900,17 +901,17 @@ psecs (long l, register char *cp)
   i = l / 3600;
   if (i)
     {
-      sprintf (cp, "%d hours", i);
+      std::sprintf (cp, "%d hours", i);
       END (cp);
       i = l % 3600;
-      sprintf (cp, "%d minutes ", (i / 60));
-      sprintf (cp, "%d seconds ", (i % 60));
+      std::sprintf (cp, "%d minutes ", (i / 60));
+      std::sprintf (cp, "%d seconds ", (i % 60));
       END (cp);
     }
   else
     {
       i = l;
-      sprintf (cp, "%d minutes ", i / 60);
+      std::sprintf (cp, "%d minutes ", i / 60);
       END (cp);
     }
   i %= 60;

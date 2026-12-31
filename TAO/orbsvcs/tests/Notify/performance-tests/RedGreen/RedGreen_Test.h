@@ -154,9 +154,11 @@ class RedGreen_Test
   /// The supplier admin used by suppliers.
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_ {};
 
+  /// Non-owning pointers; their references are held by the POA.
   RedGreen_Test_StructuredPushConsumer* normal_consumer_ {};
   RedGreen_Test_StructuredPushConsumer* slow_consumer_ {};
 
+  /// Non-owning pointer; its reference is held by the POA.
   RedGreen_Test_StructuredPushSupplier* supplier_ {};
 };
 
@@ -210,7 +212,6 @@ protected:
   // = Methods
   ~RedGreen_Test_StructuredPushConsumer () override;
 
-  // = NotifyPublish method
   void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
   void push_structured_event (
@@ -273,12 +274,10 @@ protected:
   // = Protected Methods
   ~RedGreen_Test_StructuredPushSupplier () override = default;
 
-  // = NotifyRedGreen_Test
   void subscription_change (
       CosNotification::EventTypeSeq const & added,
       CosNotification::EventTypeSeq const & removed) override;
 
-  // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;
 };
 

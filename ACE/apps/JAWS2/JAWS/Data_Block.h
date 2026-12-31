@@ -39,6 +39,7 @@ public:
   enum { JAWS_DATA_BLOCK_SIZE = 8192 };
 
 private:
+  /// Non-owning pipeline state pointers copied to each worker's data block.
   JAWS_IO_Handler *io_handler_;
   JAWS_Dispatch_Policy *policy_;
   JAWS_Pipeline_Handler *task_;

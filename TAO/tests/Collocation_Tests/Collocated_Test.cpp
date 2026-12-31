@@ -32,7 +32,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
       case '?':
       default:
-        // This is a hack but that is okay!
         return 0;
       }
   return 0;

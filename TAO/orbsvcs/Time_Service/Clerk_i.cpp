@@ -311,9 +311,6 @@ Clerk_i::create_clerk ()
                            objref_clerk.in ());
           ACE_OS::fclose (this->ior_output_file_);
         }
-
-      // Register the clerk implementation with the Interface
-      // Repository.  init_IR();
     }
   catch (CORBA::Exception const &ex)
     {

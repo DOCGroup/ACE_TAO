@@ -139,9 +139,7 @@ public:
 
             this->hello_->say_hello (c);
 
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("%02d>>; "),
-                        c));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%02d>>; "), c));
 
             test_sleep (CLIENT_SLEEP_TIME);
           }

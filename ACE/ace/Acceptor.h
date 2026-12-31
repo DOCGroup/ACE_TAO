@@ -288,7 +288,6 @@ public:
   using scheduling_strategy_type = ACE_Scheduling_Strategy<SVC_HANDLER>;
   using base_type = ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>;
 
-  // = Define some useful (old style) traits.
   using CREATION_STRATEGY = ACE_Creation_Strategy<SVC_HANDLER>;
   using ACCEPT_STRATEGY = ACE_Accept_Strategy<SVC_HANDLER, PEER_ACCEPTOR>;
   using CONCURRENCY_STRATEGY = ACE_Concurrency_Strategy<SVC_HANDLER>;

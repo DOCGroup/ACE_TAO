@@ -140,8 +140,9 @@ TAO_Notify_ThreadPool_Supplier::deactivate ()
 }
 
 void
-TAO_Notify_ThreadPool_Supplier::subscription_change (CosNotification::EventTypeSeq const & added,
-                                      CosNotification::EventTypeSeq const & /*removed */)
+TAO_Notify_ThreadPool_Supplier::subscription_change (
+  CosNotification::EventTypeSeq const& added,
+  CosNotification::EventTypeSeq const& /*removed*/)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 

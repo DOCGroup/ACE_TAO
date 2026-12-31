@@ -87,7 +87,6 @@ Pdu::~Pdu()
 }
 
 
-//=====================[ assignment to another Pdu object overloaded ]===
 Pdu &Pdu::operator= (Pdu const &pdu)
 {
    if (this == std::addressof (pdu))
@@ -288,7 +287,6 @@ int Pdu::set_vb( Vb &vb, const int index)
    return 1;
 }
 
-//=====================[ return number of vbs_ ]==========================
 int Pdu::get_vb_count () const
 {
    return vb_count_;
@@ -339,7 +337,6 @@ void set_error_status( Pdu *pdu, int const status)
    }
 }
 
-//=====================[ return the error index ]========================
 int Pdu::get_error_index () const
 {
    return error_index_;
@@ -354,7 +351,6 @@ void set_error_index( Pdu *pdu, int const index)
    }
 }
 
-//=====================[ clear error status ]=============================
 void clear_error_status (Pdu *pdu)
 {
    if (pdu)
@@ -363,7 +359,6 @@ void clear_error_status (Pdu *pdu)
    }
 }
 
-//=====================[ clear error index ]==============================
 void clear_error_index (Pdu *pdu)
 {
    if (pdu)
@@ -372,7 +367,6 @@ void clear_error_index (Pdu *pdu)
    }
 }
 
-//=====================[ return the request id ]==========================
 unsigned long Pdu::get_request_id () const
 {
    return request_id_;
@@ -387,7 +381,6 @@ void set_request_id( Pdu *pdu, unsigned long const rid)
    }
 }
 
-//=====================[ returns validity_ of Pdu instance ]===============
 int Pdu::valid () const
 {
    return validity_;

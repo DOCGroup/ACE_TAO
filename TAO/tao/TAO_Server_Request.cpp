@@ -159,7 +159,6 @@ TAO_ServerRequest::TAO_ServerRequest (TAO_ORB_Core * orb_core,
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */
   , transport_ (nullptr)
 {
-  // Have to use a const_cast<>.  *sigh*
   this->profile_.object_key (
     const_cast<TAO::ObjectKey &> (target->_stubobj ()->object_key ()));
 

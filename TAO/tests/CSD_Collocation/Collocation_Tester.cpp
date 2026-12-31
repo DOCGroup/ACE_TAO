@@ -60,9 +60,6 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
   PortableServer::ObjectId_var id =
     childPOA->activate_object (std::addressof (this->top_servant_));
 
-//    // We only care about the most derived class here.
-//    this->diamond_obj_ = this->diamond_servant_._this ();
-
   id =
     childPOA->activate_object (std::addressof (this->diamond_servant_));
 

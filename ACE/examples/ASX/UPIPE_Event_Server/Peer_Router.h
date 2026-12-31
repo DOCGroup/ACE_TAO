@@ -1,6 +1,3 @@
-// The interface between one or more peers and a stream.  A peer
-// typically runs remotely on another machine.
-
 #ifndef _PEER_ROUTER_H
 #define _PEER_ROUTER_H
 
@@ -35,7 +32,6 @@ public:
 
   /// Initialize the acceptor when it is linked dynamically.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Initialize the acceptor when it's linked dynamically.
 
 private:
   Peer_Router<PEER_HANDLER, KEY> *pr_ {};
@@ -54,7 +50,6 @@ public:
 
   /// Called by ACE_Acceptor::handle_input() to activate this object.
   int open (void * = nullptr) override;
-  // Called by the ACE_Acceptor::handle_input() to activate this object.
 
   /// Receive input from the peer.
   int handle_input (ACE_HANDLE) override;
@@ -63,8 +58,8 @@ public:
   int put (ACE_Message_Block *, ACE_Time_Value *tv = nullptr) override;
 
 protected:
+  /// Non-owning pointer to the router task.
   ROUTER *router_task_ {};
-  // Pointer to write task..
 
 private:
   /// Receive messages from the peer on the handler thread.

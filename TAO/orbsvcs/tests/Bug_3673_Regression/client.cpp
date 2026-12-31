@@ -2,13 +2,17 @@
 #include "orbsvcs/CosNamingC.h"
 #include "ace/Get_Opt.h"
 
+#include <string>
 
-ACE_TCHAR const *ior = ACE_TEXT("file://shutdown.ior");
-bool shutdown_nsmain {};
-int test_count = 10;
+struct Client_Options
+{
+  std::basic_string<ACE_TCHAR> ior {ACE_TEXT ("file://shutdown.ior")};
+  bool shutdown_nsmain {};
+  int test_count {10};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (Client_Options &options, int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c {};
@@ -17,8 +21,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
-        shutdown_nsmain = true;
+        options.ior = get_opts.opt_arg ();
+        options.shutdown_nsmain = true;
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -26,7 +30,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -35,9 +38,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      Client_Options options {};
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (options, argc, argv) != 0)
       {
         return 1;
       }
@@ -67,7 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       name[3].id = CORBA::string_dup ("memory");
       name[3].kind = CORBA::string_dup ("");
 
-      for (int i {}; i < test_count; i++)
+      for (int i {}; i < options.test_count; ++i)
         {
           try
             {
@@ -76,9 +80,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
               Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
-              ACE_ERROR_RETURN ((LM_DEBUG,
-                                 ACE_TEXT ("Nil Test::Hello reference\n")),
-                                 1);
+              if (CORBA::is_nil (hello.in ()))
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR,
+                                     ACE_TEXT ("Nil Test::Hello reference\n")),
+                                    1);
+                }
             }
           catch (CosNaming::NamingContext::NotFound const &)
             {
@@ -86,11 +93,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
 
-      if (shutdown_nsmain)
+      if (options.shutdown_nsmain)
         {
-          CORBA::Object_var shutdowntmp = orb->string_to_object(ior);
+          CORBA::Object_var const shutdown_tmp = orb->string_to_object (options.ior.c_str ());
 
-          Test::NsShutdown_var const shutdown = Test::NsShutdown::_narrow(shutdowntmp.in ());
+          Test::NsShutdown_var const shutdown = Test::NsShutdown::_narrow (shutdown_tmp.in ());
 
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Shutdown nsmain\n")));
           shutdown->shutdown ();

@@ -33,10 +33,9 @@ ACE_RLECompressor::compress (void const *in_ptr, ACE_UINT64 in_len, void *out_pt
                 if ((out_base = out_index++) >= max_out_len) {
                     return ACE_UINT64(-1);      // Output Exhausted
                 }
-                run_code = false;
-                run_count = 0; // Switch off compressing
-
-                // Fall Through
+              run_code = false;
+              run_count = 0;
+              // Fall through.
 
             default:
 
@@ -59,9 +58,9 @@ ACE_RLECompressor::compress (void const *in_ptr, ACE_UINT64 in_len, void *out_pt
                     if (in_len && (out_base = out_index++) >= max_out_len) {
                         return ACE_UINT64(-1);  // Output Exhausted
                     }
-                    run_code = false;
-                    run_count = 0;
-                    continue;   // Now restart Uncompressed
+                  run_code = false;
+                  run_count = 0;
+                  continue;
                 }
 
               break;
@@ -77,7 +76,7 @@ ACE_RLECompressor::compress (void const *in_ptr, ACE_UINT64 in_len, void *out_pt
       this->update_stats (src_len, out_index);
     }
 
-    return out_index;  // return as our output length
+  return out_index;
 }
 
 // Decompress using Run Length Encoding (RLE)

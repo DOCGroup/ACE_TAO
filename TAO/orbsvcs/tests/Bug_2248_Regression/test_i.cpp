@@ -18,7 +18,7 @@ Simple_Server_i::Simple_Server_i ()
 char *
 Simple_Server_i::remote_call ()
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("SERVER(%C)> executing remote_call()\n"), _key.in()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("SERVER(%C)> executing remote_call()\n"), _key.in ()));
 
   char buf[256];
   ACE_OS::sprintf (buf, "remote_call() completed by %s", _key.in());
@@ -30,7 +30,7 @@ char *
 Simple_Server_i::shutdown (char const * key)
 {
   //FUZZ: disable check_for_lack_ACE_OS
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("SERVER(%C)> executing shutdown()\n"), _key.in()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("SERVER(%C)> executing shutdown()\n"), _key.in ()));
   //FUZZ: enable check_for_lack_ACE_OS
 
   int still_alive = 1;
@@ -51,7 +51,7 @@ char *
 Simple_Server_i::abort (char const * key)
 {
   //FUZZ: disable check_for_lack_ACE_OS
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("SERVER(%C)> executing abort()\n"), _key.in()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("SERVER(%C)> executing abort()\n"), _key.in ()));
   //FUZZ: enable check_for_lack_ACE_OS
 
   int still_alive = 1;

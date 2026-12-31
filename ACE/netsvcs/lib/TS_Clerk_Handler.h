@@ -78,7 +78,6 @@ public:
     FAILED
   };
 
-  // = Set/get the current state.
   State state ();
   void state (State);
 
@@ -89,7 +88,6 @@ public:
   long timeout ();
   void timeout (long);
 
-  // = Set/get the maximum retry timeout delay.
   long max_timeout ();
   void max_timeout (long);
   /// @}
@@ -207,7 +205,6 @@ protected:
   /// @name Scheduling hooks.
   /// @{
 
-  // = Scheduling hooks.
   int suspend () override;
   int resume () override;
   /// @}

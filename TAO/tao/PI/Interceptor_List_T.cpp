@@ -83,7 +83,6 @@ namespace TAO
               }
           }
 
-        /// Increase the length of the Interceptor sequence by one.
         size_t const new_len = old_len + 1;
         this->interceptors_.size (new_len);
 
@@ -156,7 +155,6 @@ namespace TAO
         DetailsType details;
         details.apply_policies(policies);
 
-        /// Increase the length of the Interceptor sequence by one.
         size_t const new_len = old_len + 1;
         this->interceptors_.size (new_len);
 

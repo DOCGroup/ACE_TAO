@@ -27,6 +27,7 @@ public:
   Peer_Handler &operator= (Peer_Handler const &) = delete;
   Peer_Handler &operator= (Peer_Handler &&) = delete;
 
+  /// Activate the handler when connection is established.
   int open (void * = nullptr) override;
   // Activate the handler when connection is established.
 
@@ -57,8 +58,8 @@ public:
 
   // = Dynamic linking hooks.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Initialize the IPC client.
 
+  /// Destroy the IPC client.
   int fini () override;
   // Destroy the IPC client.
 
@@ -72,8 +73,8 @@ private:
   /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
+  /// Number of times to send a buffer.
   int iterations_ {};
-  // Number of times to send a buffer.
 
   ACE_TCHAR rendezvous_[MAXPATHLEN + 1];
   // Meeting place for pipe.
@@ -81,8 +82,6 @@ private:
   /// Keeps track of when we shut down due to receipt of the SIGINT
   /// signal.
   ACE_Sig_Adapter done_handler_;
-  // Keeps track of when we shut down due to receipt of the SIGINT
-  // signal.
 };
 
 #endif /* SP_CONNECTOR_H */

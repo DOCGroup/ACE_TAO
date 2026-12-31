@@ -79,7 +79,6 @@ Server::init (int argc,
       {
         ACE_ERROR_RETURN  ((LM_ERROR,"parse args failed\n"),-1);
       }
-      // Initialize the naming services
 
       if (my_naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
         {

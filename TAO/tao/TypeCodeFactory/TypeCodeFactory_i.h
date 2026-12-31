@@ -43,13 +43,6 @@ class TAO_TypeCodeFactory_Export TAO_TypeCodeFactory_i
     : public virtual CORBA::TypeCodeFactory,
       public virtual ::CORBA::LocalObject
 {
-/**
- * @class TAO_TypeCodeFactory_i
- *
- * @brief TAO_TypeCodeFactory_i.
- *
- * Implementation of the CORBA::TypeCodeFactory interface
- */
 public:
   TAO_TypeCodeFactory_i (TAO_TypeCodeFactory_i const &src) = delete;
   TAO_TypeCodeFactory_i &operator= (TAO_TypeCodeFactory_i const &src) = delete;

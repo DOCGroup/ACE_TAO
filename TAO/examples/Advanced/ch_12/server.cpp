@@ -295,12 +295,6 @@ Controller_impl (PortableServer::POA_ptr poa, char const *asset_file)
 
   while  (afile >> anum)
     m_assets[anum] = nullptr;
-
-  //afile.close ();
-  //if  (!afile) {
-  //    cerr << "Cannot close " << m_asset_file << endl;
-  //    throw 0;
-  //}
 }
 
 Controller_impl::

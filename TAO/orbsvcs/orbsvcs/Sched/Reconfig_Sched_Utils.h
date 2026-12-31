@@ -74,13 +74,12 @@ struct TAO_RTSched_Export TAO_RT_Info_Tuple
 
   /// Assigns from an RT_Info.
   void operator = (RtecScheduler::RT_Info const &);
-  // Assignment operator with an RT_Info on the RHS.
 
+  /// Orders tuples by ascending rate (descending period).
   bool operator < (TAO_RT_Info_Tuple const &t) const;
-  // Less-than comparison operator: orders tuples by ascending rate (descending period).
 
+  /// Index of the tuple in the operation's ordered available rates.
   u_long rate_index {};
-  // Index of the tuple in the operation's ordered available rates
 };
 
 /**
@@ -452,11 +451,11 @@ public:
   static int comp_entry_finish_times (void const *first, void const *second);
 
   /// Determines whether or not an entry is critical, based on
-  /// operation characteristics.  returns 1 if critical, 0 if not
+  /// operation characteristics.
   static bool is_critical (TAO_Reconfig_Scheduler_Entry &rse);
 
   /// Determines whether or not a tuple is critical, based on operation
-  /// characteristics.  returns 1 if critical, 0 if not
+  /// characteristics.
   static bool is_critical (TAO_RT_Info_Tuple &t);
 
   /// Compares two entries by subpriority alone.  Returns -1 if the

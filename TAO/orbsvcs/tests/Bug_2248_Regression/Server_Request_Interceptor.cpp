@@ -29,9 +29,7 @@ Server_Request_Interceptor::destroy ()
 }
 
 void
-Server_Request_Interceptor::receive_request_service_contexts (
-    PortableInterceptor::ServerRequestInfo_ptr //
-    )
+Server_Request_Interceptor::receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
 

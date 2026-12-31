@@ -1,4 +1,5 @@
 #include "Options.h"
+#include <cstdio>
 #include "HT_Server.h"
 #include "PMS_Ruser.h"
 #include "ace/ACE.h"
@@ -29,7 +30,7 @@ PMS_Ruser::encode (char *packet, int &packet_length)
   Protocol_Record *prp;
   char *buf_ptr = packet;
 
-  ACE_OS::sprintf (buf_ptr, "Users   %d", this->get_total_users ());
+  std::sprintf (buf_ptr, "Users   %d", this->get_total_users ());
   buf_ptr += std::strlen (buf_ptr) + 1;
 
   // We only send back info on hosts that we actually see.
@@ -124,7 +125,7 @@ PMS_Ruser::handle_protocol_entries (char *buf_ptr,
 {
   for (; np != nullptr; np = np->next_)
     {
-      ACE_OS::sprintf (buf_ptr, "%d %d ", np->get_inactive_count (), np->get_active_count ());
+      std::sprintf (buf_ptr, "%d %d ", np->get_inactive_count (), np->get_active_count ());
       buf_ptr += std::strlen (buf_ptr);
 
       buf_ptr = ACE_OS::strecpy (ACE_OS::strecpy (buf_ptr, np->get_login_name ()), np->get_real_name ());

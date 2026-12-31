@@ -39,18 +39,13 @@ PP_Test_Server::parse_args ()
                           -1);
       }
 
-  // Indicates successful parsing of command line.
   return 0;
 }
 
 int
 PP_Test_Server::init (int argc, ACE_TCHAR **argv)
 {
-  // Call the init of <TAO_ORB_Manager> to initialize the ORB and
-  // create a child POA under the root POA.
-  if (this->orb_manager_.init_child_poa (argc,
-                                         argv,
-                                         "child_poa") == -1)
+  if (this->orb_manager_.init_child_poa (argc, argv, "child_poa") == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",

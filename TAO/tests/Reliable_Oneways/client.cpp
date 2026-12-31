@@ -332,7 +332,6 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver)
     }
 }
 
-/// Helper routine to run the sync_with_transport and sync_none tests.
 void
 run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver);
 

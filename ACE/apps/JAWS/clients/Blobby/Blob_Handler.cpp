@@ -5,9 +5,6 @@
 #include "ace/OS_NS_strings.h"
 #include <memory>
 
-// Empty constructor for compliance with new Connector behavior.
-
-// Always use this constructor
 ACE_Blob_Handler::ACE_Blob_Handler (ACE_Message_Block * mb,
                                     size_t length,
                                     size_t offset,
@@ -317,8 +314,8 @@ ACE_Blob_Writer::receive_reply ()
 
   // Receive the reply from the server
   size_t num_recvd {};
-  ssize_t const len = peer ().recv_n (buf, sizeof buf - 1, nullptr,
-                                     std::addressof (num_recvd)); // reserve one byte to store the \0
+  // Reserve one byte to store the \0.
+  ssize_t const len = peer ().recv_n (buf, sizeof buf - 1, nullptr, std::addressof (num_recvd));
   if (len == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Error reading header"), -1);

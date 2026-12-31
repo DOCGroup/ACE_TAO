@@ -34,7 +34,6 @@ class TAO_DynamicAny_Export TAO_DynArray_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  // Use copy() or assign() instead of these.
   TAO_DynArray_i (TAO_DynArray_i const &src) = delete;
   TAO_DynArray_i &operator= (TAO_DynArray_i const &src) = delete;
   TAO_DynArray_i (TAO_DynArray_i &&) = delete;

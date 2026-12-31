@@ -87,10 +87,10 @@ public:
   void handle_timeout (ACE_Time_Value const &tv,
                        void const* arg);
 
-  // = Documented in TAO_EC_SupplierControl
-  virtual int activate () override;
-  virtual int shutdown () override;
-  virtual void supplier_not_exist (TAO_EC_ProxyPushConsumer *proxy) override;
+  /// Documented in TAO_EC_SupplierControl
+  int activate () override;
+  int shutdown () override;
+  void supplier_not_exist (TAO_EC_ProxyPushConsumer *proxy) override;
   void system_exception (TAO_EC_ProxyPushConsumer *proxy,
                          CORBA::SystemException &) override;
 
@@ -135,7 +135,7 @@ class TAO_EC_Ping_Supplier : public TAO_ESF_Worker<TAO_EC_ProxyPushConsumer>
 public:
   TAO_EC_Ping_Supplier (TAO_EC_SupplierControl *control);
 
-  virtual void work (TAO_EC_ProxyPushConsumer *consumer) override;
+  void work (TAO_EC_ProxyPushConsumer *consumer) override;
 
 private:
   TAO_EC_SupplierControl *control_;

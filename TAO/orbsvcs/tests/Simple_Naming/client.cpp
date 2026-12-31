@@ -134,12 +134,12 @@ CosNaming_Client::parse_args ()
             FILE * ior_output_file =
               ACE_OS::fopen (get_opts.opt_arg (), "w");
 
-            if (ior_output_file == nullptr)
-              {
-                ACE_ERROR_RETURN ((LM_ERROR,
+              if (ior_output_file == nullptr)
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR,
                                      "Unable to open %s for writing: %p\n",
                                      get_opts.opt_arg ()), -1);
-              }
+                }
 
             ACE_NEW_RETURN (this->test_,
                             Persistent_Test_Begin (this->orbmgr_.orb (),
@@ -479,12 +479,10 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
       CosNaming::Name level1;
       level1.length (1);
       level1[0].id = CORBA::string_dup ("level1_context");
-      CosNaming::NamingContext_var level1_context;
-      level1_context = root_context->bind_new_context (level1);
+      CosNaming::NamingContext_var const level1_context = root_context->bind_new_context (level1);
 
       // Create a new context.
-      CosNaming::NamingContext_var level2_context;
-      level2_context = root_context->new_context ();
+      CosNaming::NamingContext_var const level2_context = root_context->new_context ();
 
       // Instantiate a dummy object and bind it under the new context.
       My_Test_Object * const impl1 = new My_Test_Object (CosNaming_Client::OBJ1_ID);
@@ -539,9 +537,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
       root_context->bind (test_name, obj1.in ());
 
       // Create new context and rebind under the name level1/level2.
-      CosNaming::NamingContext_var new_level2_context;
-      new_level2_context =
-        root_context->new_context ();
+      CosNaming::NamingContext_var const new_level2_context = root_context->new_context ();
       root_context->rebind_context (level2, new_level2_context.in ());
 
       // Bind, resolve, rebind, and resolve foo under level1/level2.

@@ -160,9 +160,6 @@ Handler::Handler (u_short const udp_port, char const *ip_addr, ACE_TCHAR const *
     }
 
   // Disable loopbacks.
-  // if (this->mcast_.set_option (IP_MULTICAST_LOOP, 0) == -1 )
-  //   ACE_OS::perror (" can't disable loopbacks " ), ACE_OS::exit (1);
-
   // Register callbacks with the ACE_Reactor.
   else if (reactor.register_handler (this->mcast_.get_handle (),
                                      this,

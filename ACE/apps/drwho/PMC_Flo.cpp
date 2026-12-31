@@ -1,4 +1,5 @@
 #include "Options.h"
+#include <cstdio>
 #include "BS_Client.h"
 #include "PMC_Flo.h"
 #include "ace/ACE.h"
@@ -34,7 +35,7 @@ PMC_Flo::encode (char *packet, int &packet_length)
   SET_PACKET_TYPE (packet, Options::PROTO_FLO);
   char *buf_ptr = SKIP_PACKET_TYPE (packet);
 
-  ACE_OS::sprintf (buf_ptr, "%d", this->friend_count ());
+  std::sprintf (buf_ptr, "%d", this->friend_count ());
 
   buf_ptr += MAXUSERIDNAMELEN;
 

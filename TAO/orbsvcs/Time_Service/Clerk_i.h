@@ -24,11 +24,9 @@
 class Clerk_i
 {
 public:
-  // Pre-allocate slots for this many servers. The capacity grows on
-  // demand.
   static constexpr size_t DEFAULT_SERVER_COUNT {8};
-
   Clerk_i () = default;
+
   ~Clerk_i () = default;
 
   Clerk_i (Clerk_i const &) = delete;
@@ -114,9 +112,6 @@ private:
 
   /// Continues the precision of timer_value_ in microseconds.
   int timer_value_usecs_ {};
-
-  //  IR_Helper *ir_helper_;
-  // Helper class for using the IR.
 
   /// The unbounded set of server IORS.
   IORS server_ {Clerk_i::DEFAULT_SERVER_COUNT};

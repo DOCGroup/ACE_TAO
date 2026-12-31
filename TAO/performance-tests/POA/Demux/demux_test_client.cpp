@@ -81,7 +81,7 @@ Demux_Test_Client::init (int argc, ACE_TCHAR *argv [])
             ACE_ERROR_RETURN ((LM_ERROR,
                                  "IOR database has less entries than required\n"),
                                 -1);
-          }
+            }
 
           // Get the IOR and output it to the file
           try
@@ -92,9 +92,9 @@ Demux_Test_Client::init (int argc, ACE_TCHAR *argv [])
 
               this->demux_test_[i * j] = Demux_Test::_narrow (objref.in ());
 
-            if (CORBA::is_nil (this->demux_test_[i * j].in ()))
-              {
-                ACE_ERROR_RETURN ((LM_ERROR,
+              if (CORBA::is_nil (this->demux_test_[i * j].in ()))
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR,
                                      "ObjRef for IOR %s (POA %d, OBJ %d) is NULL\n",
                                      str, i, j),
                                     -1);
@@ -143,62 +143,62 @@ Demux_Test_Client::parse_args ()
                                  this->num_objs_,
                                  TAO_DEMUX_TEST_MAX_OPS),
                                 -1);
-          }
-        break;
-      case 'n':
-        this->loop_count_ = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
-      case 'o':
-        this->num_objs_ = ACE_OS::atoi (get_opts.opt_arg ());
-        if (this->num_objs_ > TAO_DEMUX_TEST_MAX_OBJS)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
+            }
+          break;
+        case 'n':
+          this->loop_count_ = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
+        case 'o':
+          this->num_objs_ = ACE_OS::atoi (get_opts.opt_arg ());
+          if (this->num_objs_ > TAO_DEMUX_TEST_MAX_OBJS)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
                                  "%d exceeds the maximum of "
                                  "%d objects per POA\n",
                                  this->num_objs_,
                                  TAO_DEMUX_TEST_MAX_OBJS),
                                 -1);
-          }
-        break;
-      case 'p':
-        this->num_POAs_ = ACE_OS::atoi (get_opts.opt_arg ());
-        if (this->num_POAs_ > TAO_DEMUX_TEST_MAX_POAS)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
+            }
+          break;
+        case 'p':
+          this->num_POAs_ = ACE_OS::atoi (get_opts.opt_arg ());
+          if (this->num_POAs_ > TAO_DEMUX_TEST_MAX_POAS)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
                                  "%d exceeds the maximum of "
                                  "%d POAs\n",
                                  this->num_objs_,
                                  TAO_DEMUX_TEST_MAX_POAS),
                                 -1);
-          }
-        break;
-      case 'i':
-        switch (*get_opts.opt_arg ())
-          {
-          case 'L':
-            this->is_ = Demux_Test_Client::LINEAR;
-            break;
-          case 'R':
-            this->is_ = Demux_Test_Client::RANDOM;
-            break;
-          case 'B':
-            this->is_ = Demux_Test_Client::BEST;
-            break;
-          case 'W':
-            this->is_ = Demux_Test_Client::WORST;
-            break;
-          }
-        break;
-      case 's':
-        this->step_ = ACE_OS::atoi (get_opts.opt_arg ());
-        if (this->step_ > this->num_objs_)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR, "%d exceeds the no. of Objs specified"), this->step_);
-          }
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
+            }
+          break;
+        case 'i':
+          switch (*get_opts.opt_arg ())
+            {
+            case 'L':
+              this->is_ = Demux_Test_Client::LINEAR;
+              break;
+            case 'R':
+              this->is_ = Demux_Test_Client::RANDOM;
+              break;
+            case 'B':
+              this->is_ = Demux_Test_Client::BEST;
+              break;
+            case 'W':
+              this->is_ = Demux_Test_Client::WORST;
+              break;
+            }
+          break;
+        case 's':
+          this->step_ = ACE_OS::atoi (get_opts.opt_arg ());
+          if (this->step_ > this->num_objs_)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "%d exceeds the no. of Objs specified"), this->step_);
+            }
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
                              "usage:  %s"
                              " [-d]"
                              " [-m <num ops>]"

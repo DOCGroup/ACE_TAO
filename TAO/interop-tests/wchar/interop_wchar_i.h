@@ -28,7 +28,6 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-//Class interop_WChar_Passer_i
 class interop_WChar_Passer_i : public virtual POA_interop::WChar_Passer
 {
 public:

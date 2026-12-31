@@ -60,10 +60,6 @@ extern "C" int compare_entry_finish_times (void const *first, void const *second
   return 0;
 }
 
-//////////////////////////////////////////
-// class ACE_DynScheduler member functions //
-//////////////////////////////////////////
-
 char const *
 ACE_DynScheduler::status_message (ACE_DynScheduler::status_t status)
 {
@@ -550,8 +546,6 @@ ACE_DynScheduler::lookup_config_info (Preemption_Priority priority,
 
   return ST_UNKNOWN_PRIORITY;
 }
-  // Obtains a Config_Info based on its priority.
-
 
 void
 ACE_DynScheduler::reset ()
@@ -1295,12 +1289,7 @@ ACE_DynScheduler::setup_task_entries ()
   // allocate new table of pointers to task entries (for sorting)
   ACE_NEW_RETURN (ordered_task_entries_, Task_Entry *[task_count],
                   ST_VIRTUAL_MEMORY_EXHAUSTED);
-  // @@ TODO: this is completely bogus code, the bit-wise
-  //    representation of a null pointer is not always a string of
-  //    zeroes.  The correct way to intialize this array is with a for
-  //    loop.
-  // ACE_OS::memset (ordered_task_entries_, 0,
-  //                 sizeof (Task_Entry *) * task_count);
+  // Initialize the array with null pointers.
   for (size_t j {}; j != task_count; ++j)
     ordered_task_entries_[j] = nullptr;
 
@@ -2357,6 +2346,5 @@ ACE_DynScheduler::output_timeline (char const *filename, char const *heading)
 
   return status;
 }
-  // this prints the entire set of timeline outputs to the specified file
 
 TAO_END_VERSIONED_NAMESPACE_DECL

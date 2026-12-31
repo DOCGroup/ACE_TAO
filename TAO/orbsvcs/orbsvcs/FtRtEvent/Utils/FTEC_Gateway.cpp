@@ -285,9 +285,6 @@ void FTEC_Gateway::push(RtecEventChannelAdmin::ProxyPushConsumer_ptr proxy_consu
   impl_->ftec->push(**result, data);
 }
 
-
-/// FTEC_Gateway_ConsumerAdmin
-
 FTEC_Gateway_ConsumerAdmin::FTEC_Gateway_ConsumerAdmin (FTEC_Gateway_Impl *impl)
   : impl_ (impl)
 {
@@ -296,6 +293,7 @@ FTEC_Gateway_ConsumerAdmin::FTEC_Gateway_ConsumerAdmin (FTEC_Gateway_Impl *impl)
 RtecEventChannelAdmin::ProxyPushSupplier_ptr
 FTEC_Gateway_ConsumerAdmin::obtain_push_supplier ()
 {
+  // This pointer is encoded in the servant ObjectId and lives until disconnect.
   FtRtecEventComm::ObjectId **remote_proxy_oid_ptr {};
   ACE_NEW_THROW_EX (remote_proxy_oid_ptr, FtRtecEventComm::ObjectId *, CORBA::NO_MEMORY ());
 
@@ -310,17 +308,15 @@ FTEC_Gateway_ConsumerAdmin::obtain_push_supplier ()
   return result;
 }
 
-/// FTEC_Gateway_SupplierAdmin
-
 FTEC_Gateway_SupplierAdmin::FTEC_Gateway_SupplierAdmin (FTEC_Gateway_Impl *impl)
   : impl_ (impl)
 {
 }
 
-// = The RtecEventChannelAdmin::SupplierAdmin methods...
 RtecEventChannelAdmin::ProxyPushConsumer_ptr
 FTEC_Gateway_SupplierAdmin::obtain_push_consumer ()
 {
+  // This pointer is encoded in the servant ObjectId and lives until disconnect.
   FtRtecEventComm::ObjectId **remote_proxy_oid_ptr {};
   ACE_NEW_THROW_EX (remote_proxy_oid_ptr, FtRtecEventComm::ObjectId *, CORBA::NO_MEMORY ());
 
@@ -349,8 +345,6 @@ get_remote_oid_ptr(CORBA::ORB_ptr orb)
   std::memcpy(std::addressof (result), &object_id[0], sizeof(FtRtecEventComm::ObjectId**));
   return result;
 }
-
-/// FTEC_Gateway_ProxyPushSupplier
 
 FTEC_Gateway_ProxyPushSupplier::FTEC_Gateway_ProxyPushSupplier (FTEC_Gateway_Impl *impl)
   : impl_ (impl)
@@ -390,9 +384,6 @@ FTEC_Gateway_ProxyPushConsumer::FTEC_Gateway_ProxyPushConsumer (FTEC_Gateway_Imp
   : impl_ (impl)
 {
 }
-
-
-// = The RtecEventChannelAdmin::ProxyPushConsumer methods...
 
 void FTEC_Gateway_ProxyPushConsumer::push (RtecEventComm::EventSet const &data)
 {

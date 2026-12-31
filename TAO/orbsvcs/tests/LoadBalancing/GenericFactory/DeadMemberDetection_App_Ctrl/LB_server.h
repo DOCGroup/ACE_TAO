@@ -39,9 +39,6 @@ public:
   /// start the ORB.
   int start_orb_and_poa ();
 
-  /// Get the LoadManager Interface.
-  //int init (int& argc, ACE_TCHAR **& argv);
-
   /// Create the Object Group using the Load Manager Reference.
   int create_object_group ();
   int get_object_group ();

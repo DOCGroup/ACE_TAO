@@ -28,20 +28,16 @@ public:
   Basic_Logging_Service &operator= (Basic_Logging_Service const &) = delete;
   Basic_Logging_Service &operator= (Basic_Logging_Service &&) = delete;
 
+  /// Initializes the Telecom Log Service.
+  /// @return 0 on success, -1 on error.
   int init (int argc, ACE_TCHAR * argv[]) override;
-  // Initializes the Telecom Log Service.
-  // Returns 0 on success, -1 on error.
 
   /// Runs the Telecom Log Service.
   /// @return 0 on success, -1 on error.
   int run ();
-  // Run the Telecom Log Service.
-  // Returns 0 on success, -1 on error.
 
   /// Shuts down the Telecom Log Service.
   void shutdown ();
-  // Shutdown the Telecom Log Service.
-  // Returns 0 on success, -1 on error.
 
 protected:
   /// Initializes the ORB.
@@ -61,11 +57,9 @@ protected:
 
   /// The ORB used by this service.
   CORBA::ORB_var orb_;
-  // The ORB that we use.
 
   /// The root POA.
   PortableServer::POA_var poa_;
-  // Reference to the root poa.
 
   /// A naming context.
   CosNaming::NamingContext_var naming_;
@@ -82,6 +76,7 @@ protected:
   bool bind_to_naming_service_;
   // If true, bind to naming service
 
+  /// Number of worker threads.
   int nthreads_ {};
   // Number of worker threads.
 };

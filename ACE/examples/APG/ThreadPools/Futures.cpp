@@ -174,6 +174,7 @@ public:
   int perform (ACE_Method_Request *req)
   {
     ACE_TRACE ("perform");
+    // Requests remain caller-owned while they pass through both queues.
     return this->queue_.enqueue (req);
   }
 

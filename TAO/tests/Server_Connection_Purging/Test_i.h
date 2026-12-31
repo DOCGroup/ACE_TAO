@@ -16,7 +16,6 @@ public:
 
   // = The skeleton methods
   void send_stuff (char const *string) override;
-
   void shutdown () override;
 
 private:

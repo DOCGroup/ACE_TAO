@@ -47,9 +47,6 @@ Foo_i::op4 (CORBA::Long value)
                  "(%P|%t) op4() has been called %d times now.  value == %d\n",
                  this->count_op4_, this->value_));
     }
-
-  // Sleep for 10 milliseconds (10,000 microseconds)
-  //ACE_OS::sleep(ACE_Time_Value(0,10000));
 }
 
 void

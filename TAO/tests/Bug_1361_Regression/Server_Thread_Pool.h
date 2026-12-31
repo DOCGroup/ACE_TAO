@@ -24,10 +24,11 @@ public:
 
   virtual int put (Test::Echo_ptr echoptr);
 
+  /// Enqueues a message block for the worker threads.
   int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
-  // This allows the producer to pass messages to the <Thread_Pool>.
 
 private:
+  /// Close hook.
   int close (u_long) override;
   // Close hook.
   CORBA::ORB_var orb_;

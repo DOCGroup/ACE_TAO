@@ -18,8 +18,6 @@ class TAO_PropertySet_Tester
 public:
   /// Allows the iterator tester to access this tester's PropertySet.
   friend class TAO_PropertyNamesIterator_Tester;
-  // He has to instantiate TAO_NamesIterator class using the instance
-  // of TAO_PropertySet.
 
   TAO_PropertySet_Tester () = default;
   ~TAO_PropertySet_Tester () = default;

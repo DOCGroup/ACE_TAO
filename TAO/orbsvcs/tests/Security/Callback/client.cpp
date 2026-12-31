@@ -28,7 +28,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
+
   return 0;
 }
 
@@ -41,9 +41,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       env += cert_file;
       ACE_OS::putenv ( ACE_TEXT_ALWAYS_CHAR(env.c_str ()));
 
-      //
-      // Initialize the ORB
-      //
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
@@ -83,9 +80,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      //
-      // Create and activate the client.
-      //
       client_i *servant {};
       ACE_NEW_RETURN (servant, client_i (server_obj.in ()), -1);
       PortableServer::ServantBase_var theClient = servant;
@@ -100,9 +94,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       mgr->activate ();
 
-      //
-      // Set the server's callback and invoke the test request.
-      //
       server_obj->set_client (client_ref.in ());
       server_obj->test_request ("first secure callback to client");
 

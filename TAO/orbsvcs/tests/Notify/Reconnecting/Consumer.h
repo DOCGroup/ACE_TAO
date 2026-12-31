@@ -252,4 +252,4 @@ class Consumer_Main
   bool reconnecting_ {};
 };
 
-#endif /* RECONNECTNG_CONSUMER_H */
+#endif /* RECONNECTING_CONSUMER_H */

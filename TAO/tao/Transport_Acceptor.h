@@ -108,7 +108,7 @@ public:
                               TAO_MProfile &mprofile,
                               CORBA::Short priority) = 0;
 
-  /// Return 1 if the @a endpoint has the same address as the acceptor.
+  /// Return true if the @a endpoint has the same address as the acceptor.
   virtual bool is_collocated (TAO_Endpoint const *endpoint) = 0;
 
   /**

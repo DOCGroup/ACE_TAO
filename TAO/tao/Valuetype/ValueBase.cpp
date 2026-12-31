@@ -1270,7 +1270,7 @@ CORBA::ValueBase::_tao_read_repository_id (TAO_InputCDR& strm,
       TAOLIB_DEBUG ((LM_DEBUG,
             ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_repository_id, found %@=%C\n"),
             pos, mapped_id.c_str ()));
-    }
+        }
 
     if (std::strcmp (mapped_id.c_str (), id.c_str ()) != 0)
       {
@@ -1279,10 +1279,10 @@ CORBA::ValueBase::_tao_read_repository_id (TAO_InputCDR& strm,
             TAOLIB_ERROR ((LM_ERROR,
                 ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_repository_id, found %C in map for %C\n"),
                 mapped_id.c_str (), id.c_str ()));
-          }
-        throw CORBA::INTERNAL ();
-      }
-  }
+            }
+          throw CORBA::INTERNAL ();
+        }
+    }
   else if (strm.get_repo_id_map ()->get ()->bind (pos, id) != 0)
   {
     if (TAO_debug_level > 0)
@@ -1370,10 +1370,10 @@ CORBA::ValueBase::_tao_read_codebase_url (TAO_InputCDR& strm,
             TAOLIB_ERROR ((LM_ERROR,
                 ACE_TEXT ("TAO (%P|%t) - %N:%l ValueBase::_tao_read_codebase_url, found %C in map for %C\n"),
                 mapped_url.c_str (), codebase_url.c_str ()));
-          }
-        throw CORBA::INTERNAL ();
-      }
-  }
+            }
+          throw CORBA::INTERNAL ();
+        }
+    }
   else if (strm.get_codebase_url_map ()->get ()->bind (pos, codebase_url) != 0)
   {
     if (TAO_debug_level > 0)

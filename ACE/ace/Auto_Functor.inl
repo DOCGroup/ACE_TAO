@@ -70,9 +70,7 @@ template<typename X, typename Functor>
 ACE_INLINE X *
 ACE_Utils::Auto_Functor<X,Functor>::release()
 {
-  X * tmp = p_;
-  p_ = 0;
-  return tmp;
+  return std::exchange (p_, nullptr);
 }
 
 template<typename X, typename Functor>

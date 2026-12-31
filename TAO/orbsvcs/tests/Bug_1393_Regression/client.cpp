@@ -20,8 +20,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ULong const length = interfaces->length ();
 
       if (length != 1)
-      {
-        ACE_DEBUG ((LM_DEBUG,
+        {
+          ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("CLIENT (%P): Incorrect number of elements in IFR - length is ")
                       ACE_TEXT ("%u")
                       ACE_TEXT ("\n"),

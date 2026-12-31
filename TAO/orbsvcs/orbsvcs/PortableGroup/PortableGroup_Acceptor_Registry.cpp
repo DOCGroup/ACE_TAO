@@ -54,8 +54,6 @@ TAO_PortableGroup_Acceptor_Registry::open (TAO_Profile const *profile, TAO_ORB_C
               this->open_i (profile,
                             orb_core,
                             factory);
-
-              // found = 1;  // A usable protocol was found.
             }
           else
             continue;

@@ -85,6 +85,7 @@ private:
 
   /// A StockNameConsumer servant that is used to get notification of
   /// updates.
+  /// Non-owning pointer; the consumer's lifetime is managed by its child POA.
   Stock_StockNameConsumer_i *consumer_ {};
 
   /// The distributor that we are registered with, useful for shutdown.
@@ -122,7 +123,7 @@ public:
   ::Stock::StockBroker_ptr create (Stock::StockDistributor_ptr dist,
                                    char const *stock_name) override;
 
-  virtual int handle_signal (int signum, siginfo_t * = {}, ucontext_t * = {});
+  int handle_signal (int signum, siginfo_t * = {}, ucontext_t * = {}) override;
 
 private:
   /// The StockDistributor object created by its home.

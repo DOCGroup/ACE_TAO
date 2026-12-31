@@ -72,7 +72,7 @@ int StubFaultNotifier::parse_args (int argc, ACE_TCHAR * argv[])
         ));
       optionError = -1;
     }
-    if (0 == this->detector_ior_)
+    if (this->detector_ior_ == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
         "-d option is required.\n"

@@ -117,8 +117,6 @@ public:
   friend class ACE_QoS_Session_Factory;
 
 private:
-  /// Default constuctor. Constructor is defined private so that only
-  /// the friend factory can instantiate this class.
   ACE_RAPI_Session ();
 
   /// Construct a simplified RAPI Sender TSpec object
@@ -235,8 +233,6 @@ public:
   friend class ACE_QoS_Session_Factory;
 
 private:
-  /// Default constructor. Constructor is defined private so that only
-  /// the friend factory can instantiate this class.
   ACE_GQoS_Session ();
 };
 

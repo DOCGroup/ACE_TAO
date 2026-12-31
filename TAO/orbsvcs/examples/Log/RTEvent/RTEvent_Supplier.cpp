@@ -27,20 +27,6 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       // ORB initialization boiler plate...
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-
-/*
-      if (argc <= 1)
-        {
-          ACE_ERROR ((LM_ERROR,
-                      "Usage: Supplier <event_channel_ior>\n"));
-          return 1;
-        }
-*/
-
-      // Do *NOT* make a copy because we don't want the ORB to outlive
-      // the run() method.
-     // this->orb_ = orb.in ();
-
       CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
       PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
@@ -89,7 +75,6 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       DsLogAdmin::LogId logid {};
 
       RTEventLogAdmin::EventLog_var const event_log =
-      // DsLogAdmin::Log_var event_log =
         this->event_log_factory_->create (logfullaction,
                                           max_size,
                                           threshold,
@@ -180,12 +165,12 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       // Destroy the event log.
      event_log->destroy ();
 
-     // Deactivate this object...
-     PortableServer::ObjectId_var const id = poa->servant_to_id (this);
-     poa->deactivate_object (id.in ());
+      // Deactivate this object.
+      PortableServer::ObjectId_var const id = poa->servant_to_id (this);
+      poa->deactivate_object (id.in ());
 
-     // Destroy the POA
-     poa->destroy (true, false);
+      // Destroy the POA.
+      poa->destroy (true, false);
     }
   catch (CORBA::Exception const &ex)
     {

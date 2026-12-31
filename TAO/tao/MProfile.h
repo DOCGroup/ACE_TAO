@@ -186,7 +186,6 @@ protected:
   /// ownership!
   TAO_Profile *const *pfiles () const;
 
-
 private:
   /// Helper method to implement the destructor
   void cleanup ();
@@ -212,7 +211,7 @@ private:
   /// Actual list of profiles.
   TAO_Profile **pfiles_;
 
-  /// Points to the next profile to be used.  0 ... size_
+  /// Points to the next profile to be used.  0 ... pfiles_.size ()
   TAO_PHandle current_ {};
 
   /// Max size of array

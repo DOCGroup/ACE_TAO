@@ -6,7 +6,6 @@
 #include "../check_supported_priorities.cpp"
 #include <memory>
 
-// Default IOR files.
 struct Client_Options
 {
   ACE_TCHAR const *client_propagated_ior {ACE_TEXT("file://test1.ior")};

@@ -38,7 +38,6 @@ Counter64::Counter64 (unsigned long hiparm, unsigned long loparm)
   smival.value.hNumber.lopart = loparm;
 }
 
-//------------------[ constructor with low value only ]------------------
 Counter64::Counter64 (ACE_UINT64 llw)
 {
   smival.syntax = sNMP_SYNTAX_CNTR64;
@@ -46,7 +45,6 @@ Counter64::Counter64 (ACE_UINT64 llw)
   smival.value.hNumber.lopart = static_cast<unsigned long> (llw) & 0xffffffff;
 }
 
-//------------------[ copy constructor ]---------------------------------
 Counter64::Counter64 (Counter64 const &ctr64)
   : SnmpSyntax (ctr64)
 {
@@ -178,12 +176,12 @@ char const *Counter64::to_string ()
 {
   if ( high() != 0 )
     {
-      ACE_OS::sprintf(output_buffer, "0x%X%08X",
-                      static_cast<unsigned int> (high()), static_cast<unsigned int> (low()));
+      ACE_OS::snprintf (output_buffer, sizeof output_buffer, "0x%X%08X",
+                     static_cast<unsigned int> (high()), static_cast<unsigned int> (low()));
     }
   else
   {
-    ACE_OS::sprintf(output_buffer, "%d", (int) low());
+    ACE_OS::snprintf (output_buffer, sizeof output_buffer, "%lu", low());
   }
   return output_buffer;
 }

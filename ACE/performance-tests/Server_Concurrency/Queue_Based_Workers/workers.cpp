@@ -25,6 +25,7 @@ enum DEBUGGING_RANGE
 
 static DEBUGGING_RANGE debug = DEBUG_NONE;
 
+// Shared refcounted storage stays alive until all queued message blocks drain.
 static ACE_Data_Block *data_block {};
 
 class Message_Block : public ACE_Message_Block

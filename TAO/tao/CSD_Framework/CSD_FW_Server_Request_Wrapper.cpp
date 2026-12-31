@@ -13,7 +13,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::CSD::FW_Server_Request_Wrapper::~FW_Server_Request_Wrapper()
 {
-  // Only delete the request if we cloned it.
   if (this->is_clone_)
     {
       //  The TAO_Tagged_Profile type_id_ may have been duplicated.
@@ -348,8 +347,8 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
               TAOLIB_ERROR ((LM_ERROR,
                       ACE_TEXT("(%P|%T) TAO::CSD::FW_Server_Request_Wrapper::")
                       ACE_TEXT("clone TAO_Operation_Details failed\n")));
-              return false;
-            }
+          return false;
+        }
 
       // The TAO_OutputCDR made a new message block around the data block
       // held by the message block owned by the TAO_InputCDR.  We need to

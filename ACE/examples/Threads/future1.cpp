@@ -231,7 +231,6 @@ Scheduler::svc ()
       {
         break;
       }
-      // Destructor automatically deletes it.
     }
 
   /* NOTREACHED */

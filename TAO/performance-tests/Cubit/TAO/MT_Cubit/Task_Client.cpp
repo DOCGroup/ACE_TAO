@@ -99,36 +99,36 @@ Task_State::parse_args (int argc,ACE_TCHAR *argv[])
           case CB_OCTET:
             ACE_DEBUG ((LM_DEBUG,
                           "Testing Octets\n"));
-            datatype_ = CB_OCTET;
-            break;
-          case CB_LONG:
-            ACE_DEBUG ((LM_DEBUG,
+              datatype_ = CB_OCTET;
+              break;
+            case CB_LONG:
+              ACE_DEBUG ((LM_DEBUG,
                           "Testing Longs\n"));
-            datatype_ = CB_LONG;
-            break;
-          case CB_STRUCT:
-            ACE_DEBUG ((LM_DEBUG,
+              datatype_ = CB_LONG;
+              break;
+            case CB_STRUCT:
+              ACE_DEBUG ((LM_DEBUG,
                           "Testing Structs\n"));
-            datatype_ = CB_STRUCT;
-            break;
-          case CB_SHORT:
-          default:
-            ACE_DEBUG ((LM_DEBUG,
+              datatype_ = CB_STRUCT;
+              break;
+            case CB_SHORT:
+            default:
+              ACE_DEBUG ((LM_DEBUG,
                           "Testing Shorts\n"));
-            datatype_ = CB_SHORT;
-            break;
-          }
-      }
-      continue;
-    case 'n':                   // loop count
-      loop_count_ = (u_int) ACE_OS::atoi (opts.opt_arg ());
-      continue;
-    case 't':
-      thread_count_ = (u_int) ACE_OS::atoi (opts.opt_arg ());
-      continue;
-    case '?':
-    default:
-      ACE_DEBUG ((LM_DEBUG, "usage:  %s\t"
+              datatype_ = CB_SHORT;
+              break;
+            }
+        }
+        continue;
+      case 'n':                   // loop count
+        loop_count_ = (u_int) ACE_OS::atoi (opts.opt_arg ());
+        continue;
+      case 't':
+        thread_count_ = (u_int) ACE_OS::atoi (opts.opt_arg ());
+        continue;
+      case '?':
+      default:
+        ACE_DEBUG ((LM_DEBUG, "usage:  %s\t"
                     "[<ORB OPTIONS>]        // ORB options, e.g., \"-ORBobjrefstyle url\"                              "
                     " \n\t\t\t"
                     "[-d <datatype>]        // what datatype to use for calls:  Octet=0, Short=1, Long=2, Struct=3     "

@@ -18,7 +18,7 @@ Log_Wrapper::Log_Wrapper ()
   this->log_msg_.app_id = ACE_OS::getpid ();
 }
 
-/// Sets the host address in the log record and joins the multicast group.
+/// Sets the host address in the log record.
 int
 Log_Wrapper::open (int const port, char const *mcast_addr)
 {

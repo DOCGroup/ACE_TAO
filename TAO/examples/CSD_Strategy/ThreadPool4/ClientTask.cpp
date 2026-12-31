@@ -39,47 +39,47 @@ ClientTask::svc ()
     for (CORBA::Long i = 1; i <= 100; ++i)
     {
           // Simple two-way calls.
-      this->foo_->op1 ();
+          this->foo_->op1 ();
 
-      this->foo_->op2 (i);
-      CORBA::Long const value = this->foo_->op3 ();
+          this->foo_->op2 (i);
+          CORBA::Long const value = this->foo_->op3 ();
 
-      ACE_DEBUG ((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                       "(%P|%t) ===> Value retrieved from op3() == %d\n",
                       value));
 
-      for (CORBA::Long j = 1; j <= 5; ++j)
-        {
-          this->foo_->op4 (495 + (i * 5) + j);
-        }
+          for (CORBA::Long j = 1; j <= 5; ++j)
+            {
+              this->foo_->op4 (495 + (i * 5) + j);
+            }
 
-      try
-      {
-        ACE_DEBUG ((LM_DEBUG, "(%P|%t) ===> Invoke op5()\n"));
-        this->foo_->op5 ();
-        ACE_DEBUG ((LM_DEBUG, "(%P|%t) ===> No exception raised from op5().  :-(\n"));
-      }
-      catch (FooException const& )
-      {
-        ACE_DEBUG ((LM_DEBUG,
+          try
+            {
+              ACE_DEBUG ((LM_DEBUG, "(%P|%t) ===> Invoke op5()\n"));
+              this->foo_->op5 ();
+              ACE_DEBUG ((LM_DEBUG, "(%P|%t) ===> No exception raised from op5().  :-(\n"));
+            }
+          catch (FooException const &)
+            {
+              ACE_DEBUG ((LM_DEBUG,
                           "(%P|%t) ===> Caught FooException - as expected.\n"));
-      }
+            }
 
           // Two-way calls with inout parameters.
       CORBA::String_var message = CORBA::string_dup ("Hello! ");
       CORBA::Boolean result
         = this->foo_->op6("TAO User", message.inout ());
 
-      if (result)
-        {
-          ACE_DEBUG ((LM_DEBUG,
+          if (result)
+            {
+              ACE_DEBUG ((LM_DEBUG,
                           "(%P|%t) ===> Message from op6() == %C\n",
                           message.in ()));
-        }
-      else
-        {
-          ACE_DEBUG((LM_DEBUG, "(%P|%t) ===> op6() returned false.\n"));
-        }
+            }
+          else
+            {
+              ACE_DEBUG ((LM_DEBUG, "(%P|%t) ===> op6() returned false.\n"));
+            }
 
           // Callback test.
           this->foo_->callback_object (this->callback_.in ());
@@ -133,18 +133,18 @@ ClientTask::svc ()
           CORBA::Boolean const special_value = true;
           this->foo_->test_special_basic_arg (special_value);
 
-      this->foo_->test_objref_arg (this->callback_.in ());
+          this->foo_->test_objref_arg (this->callback_.in ());
+        }
+
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) ClientTask::svc - Invoke foo->done()\n"));
+
+      this->foo_->done ();
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) ClientTask::svc - Back from foo->done()\n"));
     }
-
-    ACE_DEBUG((LM_DEBUG, "(%P|%t) ClientTask::svc - Invoke foo->done()\n"));
-
-    this->foo_->done ();
-    ACE_DEBUG((LM_DEBUG, "(%P|%t) ClientTask::svc - Back from foo->done()\n"));
-  }
-  catch (CORBA::Exception const& ex)
-  {
-     ex._tao_print_exception ("Caught exception in ClientTask::svc():");
-  }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Caught exception in ClientTask::svc():");
+    }
   catch (...)
     {
       ACE_ERROR ((LM_ERROR,

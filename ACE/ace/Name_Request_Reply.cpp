@@ -190,8 +190,6 @@ ACE_Name_Request::name (ACE_WCHAR_T const *t)
   (void) std::memcpy (this->name_, t, this->name_len ());
 }
 
-// = Set/get the value
-
 ACE_WCHAR_T const *
 ACE_Name_Request::value () const
 {
@@ -206,8 +204,6 @@ ACE_Name_Request::value (ACE_WCHAR_T const *c)
 
   (void) std::memcpy (this->value_, c, this->value_len ());
 }
-
-// = Set/get the type
 
 char const *
 ACE_Name_Request::type () const
@@ -468,7 +464,6 @@ ACE_Name_Reply::status (ACE_INT32 s)
     }
 }
 
-// = Set/get the errno of a failed reply.
 ACE_UINT32
 ACE_Name_Reply::errnum () const
 {

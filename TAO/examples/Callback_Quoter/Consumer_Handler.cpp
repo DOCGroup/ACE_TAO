@@ -106,8 +106,8 @@ Consumer_Handler::parse_args ()
                                  "Unable to read ior from %s : %p\n",
                                  get_opts.opt_arg ()),
                                 -1);
-          }
-        break;
+            }
+          break;
 
       case 's': // don't use the naming service
         this->use_naming_service_ = 0;
@@ -118,17 +118,17 @@ Consumer_Handler::parse_args ()
         this->interactive_ = 0;
         break;
 
-      case 't':
-        this->threshold_value_ = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
+        case 't':
+          this->threshold_value_ = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
 
       case 'x':
         this->shutdown_ = 1;
         break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
                              "usage:  %s"
                              " [-d]"
                              " [-f ior-file]"

@@ -16,8 +16,8 @@ Inner_i::answer (char const *question)
   CORBA::String_var answer =
     CORBA::string_dup ("I didn't know dogs could talk!");
 
-  int const delay = 5/this->divisor_; // throw exception if divisor = 0
+  int const delay = 5 / this->divisor_;
 
-  ACE_OS::sleep(delay); // make the caller wait a bit
+  ACE_OS::sleep (delay);
   return answer._retn ();
 }

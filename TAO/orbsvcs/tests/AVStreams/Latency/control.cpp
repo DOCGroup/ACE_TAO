@@ -69,7 +69,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
         }
     }
 
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -147,9 +146,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
       orb->shutdown (true);
-
-     // flow_spec.length (0);
-     // stream_control->stop (flow_spec);
     }
   catch (CORBA::Exception const &ex)
     {

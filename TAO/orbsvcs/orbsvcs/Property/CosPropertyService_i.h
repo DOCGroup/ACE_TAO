@@ -35,9 +35,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 /// Hash key used as the `EXT_ID` for `ACE_Hash_Map_Manager`.
 class TAO_Property_Serv_Export CosProperty_Hash_Key
 {
-  // = TITLE
-  //     Key for the Hash Table. The EXT_ID of the
-  //     ACE_Hash_Map_Manager.
 public:
   CosProperty_Hash_Key ();
   CosProperty_Hash_Key (char const * & name);
@@ -114,14 +111,10 @@ public:
   /// Creates a property set with initial properties using fixed-normal modes.
   CosPropertyService::PropertySet_ptr
   create_initial_propertyset (CosPropertyService::Properties const & initial_properties) override;
-  // Allows a client to create a new TAO_PropertySet with specific
-  // initial properties."All the properties will have *fixed-normal"
-  // modes".
 
 private:
+  /// Property sets created for clients and owned by this factory.
   TAO::unbounded_value_sequence<TAO_PropertySet*> propertyset_products_;
-  // The PropertySet objects new'ed and given to the client. Let us
-  // keep track all of them so that we can delete them at the end.
 };
 
 class TAO_PropertySetDef;
@@ -149,13 +142,10 @@ public:
   /// Creates a property-set definition with initial properties.
   CosPropertyService::PropertySetDef_ptr
   create_initial_propertysetdef (CosPropertyService::PropertyDefs const & initial_property_defs) override;
-  // Allows a client to create a new TAO_PropertySetDef with specific
-  // initial properties.
 
 private:
+  /// Property-set definitions created for clients and owned by this factory.
   TAO::unbounded_value_sequence<TAO_PropertySetDef*> propertysetdef_products_;
-  // The PropertySet objects new'ed and given to the client. Let us
-  // keep track all of them so that we can delete them at the end.
 };
 
 /// Implements operations for defining, deleting, enumerating, and checking
@@ -235,13 +225,10 @@ protected:
 
   /// Checks whether the named property is allowed in this property set.
   CORBA::Boolean is_property_allowed (char const *name) const;
-  // Tells  whether this property is allowed in this property set or
-  // no.
 
 public: // @todo make private
   /// Hash table storing the properties.
   COSPROPERTY_HASH_MAP hash_table_;
-  // This Hash_Table manages storage for our properties.
 
 protected:
   /// Property types allowed in this set.

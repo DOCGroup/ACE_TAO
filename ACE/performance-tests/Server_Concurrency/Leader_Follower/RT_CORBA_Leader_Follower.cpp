@@ -131,7 +131,7 @@ Leader_Follower_Task::Leader_Follower_Task (Synchronisers &synch)
 {
 }
 
-int
+size_t
 Leader_Follower_Task::processed () const
 {
   return this->messages_consumed_;
@@ -357,7 +357,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (i = 0; i < number_of_threads; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Message consumed in thread [%B] is [%d]\n",
+                  "Message consumed in thread [%B] is [%B]\n",
                   i, leader_followers[i]->processed ()));
       delete leader_followers[i];
     }

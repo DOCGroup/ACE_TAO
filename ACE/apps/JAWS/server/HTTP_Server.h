@@ -65,7 +65,6 @@ protected:
   virtual int synch_thread_pool (HTTP_Handler_Factory &factory);
 
 private:
-  // James, comment these data members.
   void parse_args (int argc, ACE_TCHAR **argv);
   int port_ {};
   int threads_ {};

@@ -99,15 +99,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling poa_manager::activate()\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Server calling poa_manager::activate()\n")));
       poa_manager->activate ();
 
-
-      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling hello->sleep_sec()\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Server calling hello->sleep_sec()\n")));
       // Set the sleep time for the Hello object
       hello->sleep_sec (options.sleep_sec);
 
-      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling orb::run()\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Server calling orb::run()\n")));
       orb->run ();
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) server - event loop finished\n")));

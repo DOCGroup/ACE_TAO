@@ -98,6 +98,7 @@ Peer_Handler::transmit (ACE_Message_Block *mb,
     {
       if (errno == EWOULDBLOCK)
         {
+          // The queue has filled up!
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%p\n"),
                       ACE_TEXT ("gateway is flow controlled, so we're dropping events")));
@@ -106,7 +107,7 @@ Peer_Handler::transmit (ACE_Message_Block *mb,
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("transmission failure in transmit()"))); // Function name fixed.
+                      ACE_TEXT ("transmission failure in transmit()")));
         }
       // Caller is responsible for freeing a ACE_Message_Block
       // if failures occur.
@@ -161,16 +162,13 @@ Peer_Handler::transmit_stdin ()
           result = this->transmit (mb, n, ROUTING_EVENT);
           break;
         }
-
-      // Do not return at here, but at exit of function.
-      /*return 0;*/
     }
   else
-  {
-  ACE_DEBUG ((LM_DEBUG,
+    {
+      ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Must transmit over an opened channel.\n")));
-    result = -1; // Save return value at here, return at exit of function.
-  }
+      result = -1;
+    }
   // If transmit error, the stdin-thread will be cancelled, so should
   // reset first_time_ to true, which will register_stdin_handler again.
   if (result == -1)
@@ -737,7 +735,6 @@ Peer_Acceptor::Peer_Acceptor () = default;
 int
 Peer_Acceptor::close ()
 {
-  // Will trigger a delete.
   if (this->peer_handler_ != nullptr)
     this->peer_handler_->destroy ();
 
@@ -815,9 +812,9 @@ Peer_Factory::handle_signal (int signum, siginfo_t *, ucontext_t *)
   if (signum != SIGPIPE)
     {
       // Shut down the main event loop.
-    ACE_DEBUG((LM_NOTICE, ACE_TEXT ("Exit case signal\n"))); // Why do I exit?
-    ACE_Reactor::instance ()->end_reactor_event_loop ();
-  }
+      ACE_DEBUG ((LM_NOTICE, ACE_TEXT ("Exit case signal\n")));
+      ACE_Reactor::instance ()->end_reactor_event_loop ();
+    }
 
   return 0;
 }

@@ -22,8 +22,6 @@ Basic::Basic (CORBA::Object_ptr object_group,
   this->location_ = CORBA::string_dup (loc);
 }
 
-
-/// Default _non_existent: always returns false.
 CORBA::Boolean
 Basic::_non_existent ()
 {

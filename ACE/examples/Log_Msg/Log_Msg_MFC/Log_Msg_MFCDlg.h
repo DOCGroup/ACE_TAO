@@ -18,8 +18,7 @@
 class CLog_Msg_MFCDlg : public CDialog
 {
 public:
-  // Construction
-  CLog_Msg_MFCDlg(CWnd *pParent = {}); // standard constructor
+  CLog_Msg_MFCDlg (CWnd *pParent = {});
 
   // Dialog Data
   //{{AFX_DATA(CLog_Msg_MFCDlg)

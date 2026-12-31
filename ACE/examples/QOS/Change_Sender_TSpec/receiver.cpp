@@ -298,26 +298,6 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                             -1);
         }
 
-//        // Register the RAPI Event Handler with the Reactor. This
-//        // handles the QoS events.
-//        if (ACE_Reactor::instance ()->register_handler
-//            (&rapi_event_handler,
-//             ACE_Event_Handler::QOS_MASK | ACE_Event_Handler::READ_MASK) == -1)
-//          ACE_ERROR_RETURN ((LM_ERROR,
-//                             "Error in registering the RAPI Event Handler\n"),
-//                            -1);
-
-//        // The following event handler handles the data.
-//        ACE_QoS_Event_Handler data_event_handler (dgram_mcast_qos,
-//                                                  qos_session);
-
-//        // Register the Data Event Handler with the Reactor.
-//        if (ACE_Reactor::instance ()->register_handler
-//            (&data_event_handler,ACE_Event_Handler::READ_MASK) == -1)
-//          ACE_ERROR_RETURN ((LM_ERROR,
-//                             "Error in registering Data Event Handler\n"),
-//                            -1);
-
       // Start the event loop.
       ACE_DEBUG ((LM_DEBUG,
                   "Running the Event Loop ...\n"));

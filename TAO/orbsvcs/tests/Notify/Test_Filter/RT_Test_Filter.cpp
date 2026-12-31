@@ -108,8 +108,7 @@ TAO_Notify_Tests_RT_Test_Filter::destroy ()
 }
 
 CORBA::Boolean
-TAO_Notify_Tests_RT_Test_Filter::match (CORBA::Any const & /*filterable_data */
-                          )
+TAO_Notify_Tests_RT_Test_Filter::match (CORBA::Any const& /*filterable_data*/)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -214,23 +213,21 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
 
 CORBA::Boolean
 TAO_Notify_Tests_RT_Test_Filter::match_typed (
-                            CosNotification::PropertySeq const & /* filterable_data */)
+  CosNotification::PropertySeq const& /*filterable_data*/)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
 CosNotifyFilter::CallbackID
 TAO_Notify_Tests_RT_Test_Filter::attach_callback (
-                                CosNotifyComm::NotifySubscribe_ptr /* callback */
-                                )
+  CosNotifyComm::NotifySubscribe_ptr /*callback*/)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
 void
 TAO_Notify_Tests_RT_Test_Filter::detach_callback (
-                                CosNotifyFilter::CallbackID /* callback */
-                                )
+  CosNotifyFilter::CallbackID /*callback*/)
 {
   throw CORBA::NO_IMPLEMENT ();
 }

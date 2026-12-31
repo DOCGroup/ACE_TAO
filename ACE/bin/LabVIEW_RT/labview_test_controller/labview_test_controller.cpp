@@ -20,10 +20,6 @@
 
 #include <Winsock2.h>
 
-// NULL is the documented way to check DLL handles, and this is plain
-// Windows code, not ACE, so we stick to the Microsoft way...
-// FUZZ: disable check_for_NULL
-
 // This is plain Windows code, not ACE. Therefore we disable
 // the check for ACE_OS
 // FUZZ: disable check_for_lack_ACE_OS
@@ -61,7 +57,7 @@ BOOL APIENTRY DllMain( HANDLE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 class Test
 {
 public:
-  Test () : dll_handle_ (NULL),
+  Test () : dll_handle_ (nullptr),
             thr_handle_ (nullptr),
             entry_ (nullptr),
             running_ (false),
@@ -404,13 +400,13 @@ Test::start (char const *name)
     }
   char libspec[1024];
   sprintf (libspec, "%s.dll", name);
-  if ((this->dll_handle_ = LoadLibrary (libspec)) == NULL)
+  if ((this->dll_handle_ = LoadLibrary (libspec)) == nullptr)
     {
       return format_errmsg (GetLastError (), libspec);
     }
 
   this->entry_ = (TEST_FUNC) GetProcAddress (this->dll_handle_, "main");
-  if (this->entry_ == NULL)
+  if (this->entry_ == nullptr)
     {
       msg = format_errmsg (GetLastError (), "main");
       this->cleanup ();
@@ -473,10 +469,10 @@ Test::kill ()
 void
 Test::cleanup ()
 {
-  if (this->dll_handle_ != NULL)
+  if (this->dll_handle_ != nullptr)
     {
       FreeLibrary (this->dll_handle_);
-      this->dll_handle_ = NULL;
+      this->dll_handle_ = nullptr;
     }
   if (this->thr_handle_ != nullptr)
     {

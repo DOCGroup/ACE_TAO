@@ -93,7 +93,6 @@ public:
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;
   Client &operator= (Client &&) = delete;
-  /// dtor
   ~Client () override = default;
 
   /// The thread entry point.
@@ -299,7 +298,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
 
-      root_poa->destroy (true, false); // wait for completion
+      root_poa->destroy (true, false);
 
       orb->destroy ();
     }

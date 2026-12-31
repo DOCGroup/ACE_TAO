@@ -117,8 +117,6 @@ TAO_FT_Naming_Service::parse_args (int & argc, ACE_TCHAR * argv[])
   return 0;
 }
 
-// Run the ORB event loop.
-
 class ORB_Runner : public ACE_Task_Base
 {
 public:

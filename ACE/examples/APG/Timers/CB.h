@@ -18,7 +18,7 @@ public:
   /// Set the timer id that is being handled by this instance.
   void setID (long timerID);
 
-  // Get the timer id.
+  /// Get the timer id.
   long getID () const;
 
   /// Handle the timeout.

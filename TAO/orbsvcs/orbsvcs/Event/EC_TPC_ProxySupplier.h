@@ -35,7 +35,7 @@ public:
     RtecEventComm::PushConsumer_ptr push_consumer,
     RtecEventChannelAdmin::ConsumerQOS const &qos) override;
 
-  virtual void disconnect_push_supplier () override;
+  void disconnect_push_supplier () override;
 
 private:
   using BASECLASS = TAO_EC_Default_ProxyPushSupplier;

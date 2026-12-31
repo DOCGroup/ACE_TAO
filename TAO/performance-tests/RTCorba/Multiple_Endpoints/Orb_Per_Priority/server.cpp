@@ -17,7 +17,6 @@ public:
   /// Sets the server and thread attributes.
   void set (Test_i *server, int priority, int argc, ACE_TCHAR *argv[]);
 
-  // = The ACE_Task_Base methods....
   int svc () override;
 
 private:
@@ -25,8 +24,6 @@ private:
 
   /// CORBA priority used to create this thread's ORB.
   int priority_ {};
-  // Corba priority at which this thread is running.  (This number is
-  // used for creating the name of the orb.)
 
   int argc_ {};
   ACE_TCHAR *argv_[256] {};

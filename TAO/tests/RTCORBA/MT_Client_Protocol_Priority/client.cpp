@@ -26,7 +26,6 @@ public:
 
   /// Runs the worker's invocation loop.
   int svc () override;
-  // Do work.
 
 private:
   CORBA::ORB_ptr orb_;

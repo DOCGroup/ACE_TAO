@@ -21,7 +21,6 @@ public:
 
   /// Parses the command-line arguments.
   void parse_args (int argc, ACE_TCHAR *argv[]);
-  // Parse the arguments.
 
   // = Accessor methods.
   char const *program_name () const;

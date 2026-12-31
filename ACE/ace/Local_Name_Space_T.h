@@ -208,7 +208,6 @@ public:
   void dump () const override;
   virtual void dump_i () const;
 
-  // = I just know this is going to cause problems on some platform...
   using ALLOCATOR = ACE_Allocator_Adapter<ACE_Malloc<_ACE_MEM_POOL, ACE_LOCK>>;
 
   ACE_ALLOC_HOOK_DECLARE;
@@ -235,7 +234,7 @@ private:
   /// Pointer to the allocator
   ALLOCATOR *allocator_;
 
-  /// Pointer to the allocated map manager.
+  /// Non-owning pointer to the map manager, which may reside in shared memory.
   ACE_Name_Space_Map<ALLOCATOR> *name_space_map_ {};
 
   /// Scope of this naming context (e.g., PROC_LOCAL, NODE_LOCAL, or

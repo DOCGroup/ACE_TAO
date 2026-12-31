@@ -1161,7 +1161,6 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::wait_for_multiple_events
 
   if (number_of_active_handles == 0)
     {
-      // Width of the last select(), reused to resynchronize the sets.
       int width {};
       do
         {

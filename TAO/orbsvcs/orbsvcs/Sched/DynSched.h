@@ -96,12 +96,6 @@ public:
     , UNABLE_TO_WRITE_SCHEDULE_FILE
   };
 
-
-  /////////////////////////////
-  // public member functions //
-  /////////////////////////////
-
-    /// public dtor
   virtual ~ACE_DynScheduler ();
 
   /// Utility function for outputting the textual
@@ -302,12 +296,7 @@ protected:
   /// schedule a dispatch entry into the timeline being created
   virtual status_t
     schedule_timeline_entry (Dispatch_Entry &dispatch_entry,
-                             ACE_Unbounded_Queue <Dispatch_Entry *>
-                               &reschedule_queue) = 0;
-
-  ////////////////////////////
-  // protected data members //
-  ////////////////////////////
+                             ACE_Unbounded_Queue <Dispatch_Entry *> &reschedule_queue) = 0;
 
   /// The minimum OS thread priority value that the application specified (in
   /// its call to init ()).

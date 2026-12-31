@@ -57,7 +57,7 @@ class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 public:
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
-  // Create a receiver application callback.
+  /// Return the receiver callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -98,6 +98,7 @@ public:
   /// Get the protocol object corresponding to the selected transport protocol.
   TAO_AV_Protocol_Object *protocol_object () const;
 
+  /// Return the input file owned by this receiver.
   FILE *input_file () const;
 
 protected:

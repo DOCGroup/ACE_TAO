@@ -25,14 +25,6 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
       // Do *NOT* make a copy because we don't want the ORB to outlive
       // the run() method.
       this->orb_ = orb.in ();
-/*
-      if (argc <= 1)
-        {
-          ACE_ERROR ((LM_ERROR,
-                      "Usage: Consumer <event_channel_ior>\n"));
-          return 1;
-        }
-*/
       CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
       PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
@@ -118,7 +110,7 @@ Consumer::push (RtecEventComm::EventSet const& events)
 
   this->event_count_ ++;
 
-      ACE_DEBUG ((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Consumer (%P|%t): %u log generated events received\n"),
               this->event_count_));
 }

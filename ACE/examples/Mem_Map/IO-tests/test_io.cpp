@@ -85,7 +85,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 static IO_Test *test_vector[100];
 
 static int
-run_tests (int iterations, FILE *input_fp, FILE *output_fp)
+run_tests (size_t iterations, FILE *input_fp, FILE *output_fp)
 {
   int i = 0;
 

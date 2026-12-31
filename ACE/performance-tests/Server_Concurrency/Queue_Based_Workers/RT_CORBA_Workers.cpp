@@ -31,6 +31,7 @@ static ACE_High_Res_Timer test_timer;
 static DEBUGGING_RANGE debug = DEBUG_NONE;
 
 // Data block used by the message blocks
+// Keep its base reference until all queued messages have been released.
 ACE_Data_Block *data_block {};
 
 Synchronisers::Synchronisers ()
@@ -238,7 +239,7 @@ Worker_Task::svc ()
   return 0;
 }
 
-int
+size_t
 Worker_Task::processed () const
 {
   return this->messages_processed_;
@@ -544,7 +545,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (i = 0; i < number_of_workers; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Message process for thread [%B] is [%d]\n",
+                  "Message process for thread [%B] is [%B]\n",
                   i, workers[i]->processed ()));
       delete workers[i];
     }

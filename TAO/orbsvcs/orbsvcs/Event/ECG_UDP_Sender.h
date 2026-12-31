@@ -163,8 +163,8 @@ public:
   /// @{
   /// Invokes shutdown (), which may result in the object being deleted, if
   /// refcounting is used to manage its lifetime.
-  virtual void disconnect_push_consumer () override;
-  virtual void push (RtecEventComm::EventSet const &events) override;
+  void disconnect_push_consumer () override;
+  void push (RtecEventComm::EventSet const &events) override;
   //@}
 
 protected:

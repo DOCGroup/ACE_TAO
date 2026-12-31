@@ -20,16 +20,14 @@ Server_Task::Server_Task (ACE_TCHAR const *output,
 int
 Server_Task::svc ()
 {
- try
-   {
-     CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
+  try
+    {
+      CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-     PortableServer::POA_var const root_poa =
-       PortableServer::POA::_narrow (poa_object.in ());
-
-     if (CORBA::is_nil (root_poa.in ()))
-       {
-         ACE_ERROR_RETURN ((LM_ERROR,
+      if (CORBA::is_nil (root_poa.in ()))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
                              " (%P|%t) Panic: nil RootPOA\n"),
                             1);
        }

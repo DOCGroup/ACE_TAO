@@ -85,8 +85,7 @@ TAO_Storable_Naming_Context_ReaderWriter::write (TAO_Storable_Naming_Context & c
               oid = context.poa_->reference_to_id (obj.in ());
             CORBA::String_var
               nm = PortableServer::ObjectId_to_string (oid.in ());
-            char const
-              *newname = nm.in ();
+            char const *newname = nm.in ();
             name = newname; // The local ObjectID (persistance filename)
             record.type (TAO_NS_Persistence_Record::LOCAL_NCONTEXT);
           }

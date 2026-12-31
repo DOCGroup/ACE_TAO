@@ -89,12 +89,12 @@ public:
   // = The TAO_EC_ObserverStrategy methods.
   virtual RtecEventChannelAdmin::Observer_Handle
       append_observer (RtecEventChannelAdmin::Observer_ptr) override;
-  virtual void remove_observer (
+  void remove_observer (
                         RtecEventChannelAdmin::Observer_Handle) override;
-  virtual void connected (TAO_EC_ProxyPushConsumer*) override;
-  virtual void disconnected (TAO_EC_ProxyPushConsumer*) override;
-  virtual void connected (TAO_EC_ProxyPushSupplier*) override;
-  virtual void disconnected (TAO_EC_ProxyPushSupplier*) override;
+  void connected (TAO_EC_ProxyPushConsumer*) override;
+  void disconnected (TAO_EC_ProxyPushConsumer*) override;
+  void connected (TAO_EC_ProxyPushSupplier*) override;
+  void disconnected (TAO_EC_ProxyPushSupplier*) override;
 };
 
 /**
@@ -123,12 +123,11 @@ public:
   // = The TAO_EC_ObserverStrategy methods.
   virtual RtecEventChannelAdmin::Observer_Handle
       append_observer (RtecEventChannelAdmin::Observer_ptr) override;
-  virtual void remove_observer (
-                        RtecEventChannelAdmin::Observer_Handle) override;
-  virtual void connected (TAO_EC_ProxyPushConsumer*) override;
-  virtual void disconnected (TAO_EC_ProxyPushConsumer*) override;
-  virtual void connected (TAO_EC_ProxyPushSupplier*) override;
-  virtual void disconnected (TAO_EC_ProxyPushSupplier*) override;
+  void remove_observer (RtecEventChannelAdmin::Observer_Handle) override;
+  void connected (TAO_EC_ProxyPushConsumer*) override;
+  void disconnected (TAO_EC_ProxyPushConsumer*) override;
+  void connected (TAO_EC_ProxyPushSupplier*) override;
+  void disconnected (TAO_EC_ProxyPushSupplier*) override;
 
   /**
    * @struct Observer_Entry
@@ -231,10 +230,10 @@ protected:
   /// Helpers.
   /// @{
   /// Recompute EC consumer subscriptions and send them out to all observers.
-  virtual void consumer_qos_update (TAO_EC_ProxyPushSupplier *supplier) override;
+  void consumer_qos_update (TAO_EC_ProxyPushSupplier *supplier) override;
 
   /// Recompute EC supplier publications and send them out to all observers.
-  virtual void supplier_qos_update (TAO_EC_ProxyPushConsumer *consumer) override;
+  void supplier_qos_update (TAO_EC_ProxyPushConsumer *consumer) override;
 
   /**
    * Copies all current observers into a map and passes it
@@ -254,7 +253,7 @@ class TAO_EC_Accumulate_Supplier_Headers :
 public:
   TAO_EC_Accumulate_Supplier_Headers (TAO_EC_Basic_ObserverStrategy::Headers &headers);
 
-  virtual void work (TAO_EC_ProxyPushSupplier *supplier) override;
+  void work (TAO_EC_ProxyPushSupplier *supplier) override;
 
 private:
   TAO_EC_Basic_ObserverStrategy::Headers &headers_;
@@ -266,7 +265,7 @@ class TAO_EC_Accumulate_Consumer_Headers :
 public:
   TAO_EC_Accumulate_Consumer_Headers (TAO_EC_Basic_ObserverStrategy::Headers &headers);
 
-  virtual void work (TAO_EC_ProxyPushConsumer *consumer) override;
+  void work (TAO_EC_ProxyPushConsumer *consumer) override;
 
 private:
   TAO_EC_Basic_ObserverStrategy::Headers &headers_;

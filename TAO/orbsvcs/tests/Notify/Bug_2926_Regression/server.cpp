@@ -41,8 +41,7 @@ void loadunloadcycle()
 
   DllORB* const p_orb = ACE_Dynamic_Service<DllORB>::instance ("testDllOrb");
 
-  CORBA::ORB_var v_orb;
-  v_orb = p_orb->orb();
+  CORBA::ORB_var v_orb = p_orb->orb ();
     ACE_DEBUG((
     LM_DEBUG,
     ACE_TEXT ("(%P|%t) loadunloadcycle - v_orb OK\n")

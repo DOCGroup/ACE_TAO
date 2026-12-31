@@ -47,7 +47,6 @@ Server_i::parse_args ()
                           -1);
       }
 
-  // Indicates successful parsing of command line.
   return 0;
 }
 
@@ -150,9 +149,7 @@ Server_i::run ()
 
   if (result == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Server_i::run")),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Server_i::run")), -1);
   }
 
   return 0;

@@ -34,7 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
+
   return 0;
 }
 
@@ -56,7 +56,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      // Policies for the childPOA to be created.
       CORBA::PolicyList policies (1);
       policies.length (1);
 
@@ -66,9 +65,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE,
                             pol);
 
-      // Create POA as child of RootPOA with the above policies.  This POA
-      // will receive request in the same connection in which it sent
-      // the request
       PortableServer::POA_var const child_poa = root_poa->create_POA ("childPOA", poa_manager.in (), policies);
 
       // Creation of childPOA is over. Destroy the Policy objects.
@@ -116,11 +112,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Client callback activated as <%C>\n"), ior.in ()));
 
-      // Send the callback object to the server
       server->callback_object (callback.in ());
 
-      // This is a non-portable, but the only currently available way of
-      // determining the number of currently open connections.
       size_t const pre_call_connections = orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
       // A  method to kickstart callbacks from the server
@@ -136,8 +129,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->run ();
 
-      // This is a non-portable, but the only currently available way of
-      // determining the number of currently open connections.
       size_t const cur_connections = orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
       if (cur_connections > pre_call_connections)

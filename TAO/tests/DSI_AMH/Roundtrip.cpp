@@ -51,7 +51,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
       CORBA::Any result_any {};
       result_any <<= CORBA::Any::from_boolean (type_matches);
 
-      // AMH way of replying
+      // AMH way of replying.
       CORBA::NamedValue_var result {};
       this->orb_->create_named_value (result.out ());
       *(result->value ()) = result_any;

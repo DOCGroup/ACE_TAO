@@ -61,8 +61,8 @@ private:
   PortableServer::POA_var poa_;
   // Reference to the root poa.
 
+  /// A naming context.
   CosNaming::NamingContext_var naming_ {};
-  // A naming context.
 
   ACE_CString service_name_;
   // The name we use to bind with the NameService
@@ -76,6 +76,7 @@ private:
   bool bind_to_naming_service_;
   // If true, bind to naming service
 
+  /// Number of worker threads.
   int nthreads_ {};
   // Number of worker threads.
 };

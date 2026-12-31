@@ -18,7 +18,6 @@ public:
     };
   /// Initializes name options and the naming context.
   Dump_Restore (int argc, ACE_TCHAR *argv[]);
-  // Initialize name options and naming context
   ~Dump_Restore ();
   Dump_Restore (Dump_Restore const &) = delete;
   Dump_Restore (Dump_Restore &&) = delete;
@@ -27,7 +26,6 @@ public:
 
   /// Handles user-entered commands.
   int handle_input (ACE_HANDLE handle) override;
-  // Handle user entered commands
 
   void dump ();
 
@@ -69,7 +67,6 @@ private:
   char dump_filename_[MAXPATHLEN + 1];
 
   u_short port_ {};
-  // port server is listening on
 
   ACE_Naming_Context *ns_context_;
   // Current naming context
@@ -81,5 +78,4 @@ private:
   // input file
 
   ACE_Name_Options *name_options_ {};
-  // Name Options associated with the Naming Context
 };

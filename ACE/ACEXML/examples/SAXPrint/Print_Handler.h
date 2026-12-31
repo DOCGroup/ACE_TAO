@@ -105,9 +105,7 @@ public:
   /// Receive notification of a non-recoverable error.
   void fatalError (ACEXML_SAXParseException &exception) override;
 
-  /*
-   * Receive notification of a warning.
-   */
+  /// Receive notification of a warning.
   void warning (ACEXML_SAXParseException &exception) override;
 private:
   ACEXML_Char* fileName_;

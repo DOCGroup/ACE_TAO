@@ -237,7 +237,6 @@ class ACE_Svc_Export Peer_Factory : public ACE_Service_Object
 public:
   Peer_Factory &operator= (Peer_Factory const &) = delete;
   Peer_Factory &operator= (Peer_Factory &&) = delete;
-  // = Dynamic initialization and termination hooks from <ACE_Service_Object>.
 
   /// Initialize the acceptor and connector.
   int init (int argc, ACE_TCHAR *argv[]) override;

@@ -191,7 +191,6 @@ run_test (int write_file,
       // Marshal the <CDR_Test> object data to the output CDR stream.
       output_cdr << cdr_test;
 
-      // Output the data to cout.
       *ace_file_stream::instance ()->output_file () << cdr_test;
 
       // Save the data.

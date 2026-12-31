@@ -50,7 +50,7 @@ class RTSCHEDTESTLIB_Export Task_Stats
   void end_time (ACE_hrtime_t time);
 
   /// Record a sample
-  int sample (time_t thr_run_time, int thr_count);
+  int sample (time_t thr_run_time, size_t thr_count);
 
   void dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg);
  protected:

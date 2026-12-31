@@ -357,13 +357,13 @@ Echo_Handler::dispatch_echo_checks (int first_call)
           if (this->ping_socket ().send_echo_check (
                 this->remote_addrs_[i],
                 this->connect_to_remote_) == -1)
-            {
-              ACE_ERROR
-                ((LM_ERROR,
+              {
+                ACE_ERROR
+                  ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) Echo_Handler::dispatch_echo_checks - ")
                     ACE_TEXT ("failed for this->remote_addrs_[%B].\n"),
                     i));
-            }
+              }
         }
     }
 

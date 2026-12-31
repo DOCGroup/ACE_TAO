@@ -158,11 +158,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test_i server_impl2 (orb.in ());
 
       // Create Objects.
-      int result;
-      result = create_object (root_poa.in (),
-                              orb.in (),
-                              &server_impl1,
-                              options.ior_output_file1);
+      int result = create_object (root_poa.in (), orb.in (), &server_impl1, options.ior_output_file1);
       if (result == -1)
       {
         return -1;

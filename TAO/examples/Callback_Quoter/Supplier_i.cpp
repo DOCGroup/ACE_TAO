@@ -112,16 +112,16 @@ Supplier::parse_args ()
                                  "Unable to read ior from %s : %p\n",
                                  get_opts.opt_arg ()),
                                 -1);
-          }
-        break;
+            }
+          break;
 
       case 's': // Don't use the naming service
         this->use_naming_service_ = 0;
         break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
                              "usage:  %s"
                              " [-d]"
                              " [-n period]"

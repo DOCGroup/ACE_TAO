@@ -9,7 +9,6 @@ public:
 
   /// Merge another latency sample set into this one.
   void accumulate (Latency_Stats const &stats);
-  // Useful to merge several Latency_Stats.
 
 private:
   u_long n_;
@@ -115,11 +114,9 @@ public:
 
   /// Record one received event.
   void sample ();
-  // An event has been received
 
   /// Merge another event count and its time range into this one.
   void accumulate (Throughput_Stats const &stats);
-  // Useful to merge several Throughput_Stats.
 
 private:
   u_long n_;

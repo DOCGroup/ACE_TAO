@@ -46,15 +46,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT ("(%P|%t) - Acquiring Name Service\n")));
 
       TAO_Naming_Client name_svc;
-      try {
-        ACE_Time_Value timeout (10); // Wait up to 10 seconds for the naming service
-        if (name_svc.init (orb.in (), std::addressof (timeout)) != 0)
-          {
-            ACE_ERROR_RETURN ((LM_DEBUG,
+      try
+        {
+          ACE_Time_Value timeout (10);
+          if (name_svc.init (orb.in (), std::addressof (timeout)) != 0)
+            {
+              ACE_ERROR_RETURN ((LM_DEBUG,
                                  ACE_TEXT ("client: Could not connect to naming service.\n")),
                                 1);
-          }
-      }
+            }
+        }
       catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception (

@@ -42,8 +42,8 @@ public:
   Reply_Handler& operator= (Reply_Handler const&) = delete;
   Reply_Handler& operator= (Reply_Handler&&) = delete;
   void method (CORBA::ULong reply_number) override
-    {
-      ACE_DEBUG ((LM_DEBUG,
+  {
+    ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("client: AMI Reply %u @ %T\n"),
                 reply_number));
 

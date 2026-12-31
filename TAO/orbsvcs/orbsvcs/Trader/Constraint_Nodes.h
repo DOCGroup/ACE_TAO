@@ -306,7 +306,7 @@ public:
   union
   {
     char* str_;
-    CORBA::Any const *any_;
+    CORBA::Any const* any_;
     CORBA::ULongLong uinteger_;
     CORBA::LongLong integer_;
     CORBA::Boolean bool_;

@@ -134,7 +134,6 @@ class Empty_Iteration_Test : public Basic_Test
 {
 public:
   Empty_Iteration_Test &operator= (Empty_Iteration_Test const &) = delete;
-  // Require the timer reference.
   Empty_Iteration_Test () = delete;
   Empty_Iteration_Test (Empty_Iteration_Test &&) = delete;
   Empty_Iteration_Test &operator= (Empty_Iteration_Test &&) = delete;

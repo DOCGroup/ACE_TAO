@@ -26,7 +26,6 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
   CosNotifyChannelAdmin::EventChannel_var ec =
     notify_factory->create_channel (initial_qos, initial_admin, id);
-
   name[0].id = CORBA::string_dup ("MyEventChannel");
 
   naming_context->rebind (name, ec.in());
@@ -55,7 +54,6 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   PortableServer::ObjectId_var object_id = poa->activate_object (servant);
 
   CORBA::Object_var const supplier_obj = poa->id_to_reference (object_id.in ());
-
   CosNotifyComm::StructuredPushSupplier_var const supplier =
     CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
   consumer_proxy_ = CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (proxy_consumer.in ());
@@ -87,7 +85,6 @@ Messenger_i::send_message (char const *user_name, char const *subject, char *&me
   // OptionalHeaderFields
   // PropertySeq
 
-  // sequence<Property>: string name, any value
   event.filterable_data.length (3);
   event.filterable_data[0].name = CORBA::string_dup ("Message from:");
   event.filterable_data[0].value <<= user_name;

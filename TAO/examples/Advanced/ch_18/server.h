@@ -38,8 +38,10 @@ public:
     Thermometer_impl (Thermometer_impl&&) = delete;
     Thermometer_impl& operator= (Thermometer_impl&&) = delete;
 
-    static Controller_impl *    m_ctrl; // My controller
-    CCS::AssetType const        m_anum; // My asset number
+    /// Controller for this example.
+    static Controller_impl *m_ctrl;
+    /// Asset number.
+    CCS::AssetType const m_anum;
 
 private:
     // Helper functions
@@ -157,18 +159,16 @@ public:
     DeviceLocator_impl& operator= (DeviceLocator_impl&&) = delete;
 
     PortableServer::Servant
-                preinvoke(PortableServer::ObjectId const& oid,
+    preinvoke (PortableServer::ObjectId const& oid,
                PortableServer::POA_ptr poa,
                char const *operation,
                void *&cookie) override;
-
     void
-                postinvoke(
-                    PortableServer::ObjectId const & /* oid */,
-                    PortableServer::POA_ptr          /* poa */,
-                    char const *                     /* operation */,
-                    void *                           /* cookie */,
-                    PortableServer::Servant          /* servant */) override {}
+    postinvoke (PortableServer::ObjectId const& /*oid*/,
+                PortableServer::POA_ptr /*poa*/,
+                char const * /*operation*/,
+                void * /*cookie*/,
+                PortableServer::Servant /*servant*/) override {}
 
 private:
     Controller_impl *m_ctrl;

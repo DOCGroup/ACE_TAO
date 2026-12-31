@@ -14,11 +14,9 @@ public:
 
   /// Connects to the event channel using consumer_admin.
   void connect (CosEventChannelAdmin::EventChannel_ptr event_channel);
-  // Connect to the event channel, using <consumer_admin>
 
   /// Disconnects from the event channel.
   void disconnect ();
-  // Disconnect from the event channel.
 
   void push (CORBA::Any const &data) override;
   void disconnect_push_consumer () override;

@@ -23,7 +23,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       default:
       ;
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -44,8 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
      CosNaming::NamingContext_var rootNC =
        CosNaming::NamingContext::_narrow(rootObj.in());
 
-     // Get reference to Root POA.
-     CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var poa = PortableServer::POA::_narrow (obj.in ());
 
@@ -71,9 +69,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
      ior_file.close ();
      std::cout << "IOR written to file " << ior_output_file << std::endl;
 
-     // Accept requests
-     orb->run ();
-   }
+      orb->run ();
+    }
   catch (CORBA::Exception const &ex)
     {
       std::cerr << "MessengerServer::Caught exception: " << ex << std::endl;

@@ -313,8 +313,6 @@ TAO_RT_POA::create_stub_object (TAO::ObjectKey const &object_key,
   // Count the number of endpoints.
   size_t const profile_count = this->endpoint_count ();
 
-  // Create a profile container and have acceptor registries populate
-  // it with profiles as appropriate.
   TAO_MProfile mprofile (0);
 
   // Allocate space for storing the profiles.  There can never be more

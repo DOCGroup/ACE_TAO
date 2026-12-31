@@ -229,7 +229,7 @@ public:
   void
       remove_observer (RtecEventChannelAdmin::Observer_Handle) override;
 
-  /// Return 1 if the event channel is already destroyed.
+  /// Return true if the event channel is already destroyed.
   bool destroyed () const;
 
   /// @}

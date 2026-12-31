@@ -64,15 +64,15 @@ TAO_Connector_Registry::open (TAO_ORB_Core *orb_core)
 
       if (connector.get ())
         {
-         if (connector->open (orb_core) != 0)
-           {
-             TAOLIB_ERROR_RETURN ((LM_ERROR,
+          if (connector->open (orb_core) != 0)
+            {
+              TAOLIB_ERROR_RETURN ((LM_ERROR,
                                     ACE_TEXT ("TAO (%P|%t) - TAO_Connector_Registry")
                                     ACE_TEXT ("::open: unable to open connector for ")
                                     ACE_TEXT ("<%C>.\n"),
                                     (*factory)->protocol_name ().c_str ()),
                                    -1);
-           }
+            }
 
          this->connectors_[this->size_++] = connector.release ();
         }

@@ -49,9 +49,7 @@ public:
   ACEXML_XMLFilterImpl &operator= (ACEXML_XMLFilterImpl const &) = delete;
   ACEXML_XMLFilterImpl &operator= (ACEXML_XMLFilterImpl &&) = delete;
 
-  /*
-   * Look up the value of a feature.
-   */
+  /// Look up the value of a feature.
   int getFeature (ACEXML_Char const *name) override;
 
   /// Look up the value of a property.
@@ -63,9 +61,7 @@ public:
   /// Parse an XML document from a system identifier (URI).
   void parse (ACEXML_Char const *systemId) override;
 
-  /*
-   * Set the state of a feature.
-   */
+  /// Set the state of a feature.
   void setFeature (ACEXML_Char const *name, int boolean_value) override;
 
   /// Set the value of a property.
@@ -101,9 +97,7 @@ public:
   /// Set the error event handler.
   void setErrorHandler (ACEXML_ErrorHandler *handler) override;
 
-  /*
-   * Receive notification of character data.
-   */
+  /// Receive notification of character data.
   void characters (ACEXML_Char const *ch, size_t start, size_t length) override;
 
   /// Receive notification of the end of a document.
@@ -114,9 +108,7 @@ public:
                    ACEXML_Char const *localName,
                    ACEXML_Char const *qName) override;
 
-  /*
-   * End the scope of a prefix-URI mapping.
-   */
+  /// End the scope of a prefix-URI mapping.
   void endPrefixMapping (ACEXML_Char const *prefix) override;
 
   /// Receive notification of ignorable whitespace in element content.
@@ -143,9 +135,7 @@ public:
                      ACEXML_Char const *qName,
                      ACEXML_Attributes *atts) override;
 
-  /*
-   * Begin the scope of a prefix-URI Namespace mapping.
-   */
+  /// Begin the scope of a prefix-URI Namespace mapping.
   void startPrefixMapping (ACEXML_Char const *prefix, ACEXML_Char const *uri) override;
 
   /// Receive notification of a notation declaration event.
@@ -173,12 +163,11 @@ public:
 protected:
   /// Configure the parent reader to send events through this filter.
   int setupParser ();
-  // Set up the event handlers of parent parser to this.
-  // Returns -1 if no valid parent is set.
 
 private:
+  /// Non-owning pointer to the parent reader.
   ACEXML_XMLReader *parent_ {};
-  // ACEXML_Locator *locator_;
+  /// Non-owning event handlers installed on the parent reader.
   ACEXML_EntityResolver *entityResolver_ {};
   ACEXML_DTDHandler *dtdHandler_ {};
   ACEXML_ContentHandler *contentHandler_ {};

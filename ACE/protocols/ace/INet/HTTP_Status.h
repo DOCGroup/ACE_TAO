@@ -87,7 +87,6 @@ namespace ACE
               Status(Code status, ACE_CString const& reason);
               Status(Status const& status);
 
-              /// Copy assignment
               Status& operator =(Status const& status);
 
               /// Set the status code.

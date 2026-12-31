@@ -39,7 +39,6 @@ public:
 private:
   /// Datagram endpoint used for sending and receiving.
   ACE_SOCK_Dgram endpoint_;
-  // Wrapper for sending/receiving dgrams.
 };
 
 int
@@ -65,6 +64,7 @@ int
 Dgram_Endpoint::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
   this->endpoint_.close ();
+  // The registered handler's lifetime is transferred to this close callback.
   delete this;
   return 0;
 }
@@ -137,13 +137,13 @@ run_test (u_short localport)
                              "(%P|%t) %p\n",
                              "handle_events"),
                             -1);
-      }
-    /* We have timed out without handling an event, break out of loop */
-    if (ret == 0)
-      {
-        break;
-      }
-  }
+        }
+      /* We have timed out without handling an event, break out of loop */
+      if (ret == 0)
+        {
+          break;
+        }
+    }
 
   return 0;
 }

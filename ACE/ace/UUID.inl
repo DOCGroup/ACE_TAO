@@ -185,17 +185,6 @@ namespace ACE_Utils
   {
     return !(*this == right);
   }
-
-//  ACE_INLINE bool
-//  UUID_node::operator < (const UUID_node& rt) const
-//  {
-//    UUID_node right = rt;
-//    for (size_t i = 0; i < NODE_ID_SIZE; ++i)
-//      if (nodeID_ [i] < right.nodeID ()[i])
-//      return true;
-//
-//    return false;
-//  }
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

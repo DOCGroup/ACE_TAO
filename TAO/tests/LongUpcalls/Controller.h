@@ -15,7 +15,6 @@ public:
 
   /// Print the results and any errors.
   void dump_results ();
-  // Print out the results and any errors
 
   // = The skeleton methods
   void worker_started () override;

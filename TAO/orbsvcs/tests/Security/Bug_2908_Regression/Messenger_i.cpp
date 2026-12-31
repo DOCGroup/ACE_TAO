@@ -6,8 +6,6 @@ Messenger_i::Messenger_i (CORBA::ORB_var orb)
 {
 }
 
-// Implementation skeleton destructor
-
 CORBA::Boolean
 Messenger_i::send_message (char const *, char const *, char *&)
 {

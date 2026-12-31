@@ -17,15 +17,6 @@ struct Server_Options
   ACE_TCHAR const *parms {ACE_TEXT ("{-1,1,-1,0,60,0}")};
 };
 
-// The parms below must be in a particular order for this test.
-// min_threads_ = -1;
-// init_threads_ = 1;
-// max_threads_ = -1;
-// stack_size_ = 0;
-// timeout_ = 60;
-// queue_depth_ = 0;
-
-
 int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
@@ -140,10 +131,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT ("TAO (%P|%t) - Server : sleep_sec = %d\n"),
                   options.sleep_sec));
 
-  // Create the thread pool servant dispatching strategy object, and
-  // hold it in a (local) smart pointer variable.
-  TAO_Intrusive_Ref_Count_Handle<TAO_DTP_POA_Strategy> const csd_strategy =
-    new TAO_DTP_POA_Strategy (&dtp_config, false);
+      // Create the thread pool servant dispatching strategy object.
+      TAO_Intrusive_Ref_Count_Handle<TAO_DTP_POA_Strategy> const csd_strategy =
+        new TAO_DTP_POA_Strategy (&dtp_config, false);
 
   // Tell the strategy to apply itself to the child poa.
     if (csd_strategy->apply_to(root_poa.in()) == false)
@@ -167,7 +157,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
-      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling poa_manager::activate()\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Server calling poa_manager::activate()\n")));
       poa_manager->activate ();
 
       // Output the IOR to the <ior_output_file>
@@ -183,12 +173,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-
-      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling hello->sleep_sec()\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Server calling hello->sleep_sec()\n")));
       // Set the sleep time for the Hello object
       hello->sleep_sec (options.sleep_sec);
 
-      ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("Server calling orb::run()\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Server calling orb::run()\n")));
       orb->run ();
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) server - event loop finished\n")));
