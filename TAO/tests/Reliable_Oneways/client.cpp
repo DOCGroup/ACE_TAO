@@ -140,13 +140,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     successful_calls, failed_calls, iterations));
 
       orb->destroy ();
+      return successful_calls == 0 || failed_calls != 0 || failed_calls + successful_calls != iterations ? 1 : 0;
     }
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
     }
-  return 0;
 }
 
 void
@@ -219,7 +219,6 @@ run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver)
   Test::Shutdown_Helper_var shutdown_helper =
     oneway_receiver->get_shutdown_helper ();
 
-  int had_comm_failure = 0;
   for (int i = 0; i != iterations; ++i)
     {
       try
@@ -246,13 +245,14 @@ run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver)
         }
       catch (CORBA::COMM_FAILURE const &ex)
         {
-          if (server_status == SHUTDOWN && had_comm_failure == 0)
+          // Connections can close while the server is shutting down. Each
+          // reconnect attempt can fail with COMM_FAILURE before the listener closes.
+          if (server_status == SHUTDOWN)
             successful_calls++;
           else
           {
             call_failed (ex);
           }
-          had_comm_failure = true;
         }
       catch (CORBA::TRANSIENT const &ex)
         {
@@ -278,7 +278,6 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver)
   Test::Shutdown_Helper_var shutdown_helper =
     oneway_receiver->get_shutdown_helper ();
 
-  int had_comm_failure = 0;
   for (int i = 0; i != iterations; ++i)
     {
       try
@@ -308,13 +307,14 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver)
         }
       catch (CORBA::COMM_FAILURE const &ex)
         {
-          if (server_status == SHUTDOWN && had_comm_failure == 0)
+          // Connections can close while the server is shutting down. Each
+          // reconnect attempt can fail with COMM_FAILURE before the listener closes.
+          if (server_status == SHUTDOWN)
             successful_calls++;
           else
           {
             call_failed (ex);
           }
-          had_comm_failure = true;
         }
       catch (CORBA::TRANSIENT const &ex)
         {

@@ -9,11 +9,14 @@ detect, but only those.
 - SYNC_WITH_TARGET: the server raises exceptions on a oneway request,
   those should be detectable with this policy, as well as
   OBJECT_NOT_EXIST when the server object is destroyed and TRANSIENT
-  exceptions when the server process is terminated.
+  exceptions when the server process is terminated. COMM_FAILURE is also
+  expected during shutdown: repeated reconnect attempts can lose their
+  connections before the listening socket closes.
 
 - SYNC_WITH_SERVER: the exceptions raised by the servant should not
   be detectable, while OBJECT_NOT_EXIST and TRANSIENT exceptions
-  should be.
+  should be. As with SYNC_WITH_TARGET, COMM_FAILURE can also occur
+  repeatedly while the server is shutting down.
 
 - SYNC_WITH_TRANSPORT: only TRANSIENT exceptions are detectable, no
   COMM_FAILURE, OBJECT_NOT_EXIST or the exception raised by the
