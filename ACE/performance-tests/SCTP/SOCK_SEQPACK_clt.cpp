@@ -224,7 +224,7 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
   // AFTER PRIMING THE PUMP CREATE THE HISTOGRAM
   ACE_SCTP::HIST aceStream_hist {};
   aceStream_hist = createHistogram(msgLen);
-  if (0 == aceStream_hist)
+  if (aceStream_hist == nullptr)
     {
       ACE_ERROR_RETURN((LM_ERROR,
                         ACE_TEXT ("%p\n"),

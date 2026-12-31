@@ -361,7 +361,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::generate_timer_id (u_in
       // root node's timer_id - it stays at max until the spoke clears out and
       // starts over.
       long const id = (cnt << this->spoke_bits_) | spoke;
-      if (0 == this->find_spoke_node (spoke, id))
+      if (this->find_spoke_node (spoke, id) == nullptr)
         {
           return id;
         }

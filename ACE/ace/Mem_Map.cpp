@@ -1,6 +1,7 @@
 // Defines the member functions for the memory mapping facility.
 
 #include "ace/Mem_Map.h"
+#include <limits>
 #include <cstring>
 
 #if !defined (__ACE_INLINE__)
@@ -124,7 +125,7 @@ ACE_Mem_Map::map_it (ACE_HANDLE handle,
           // Make sure that we have not been asked to do the impossible.
           if (static_cast<ACE_UINT64> (length_request)
               + static_cast<ACE_UINT64> (offset)
-              > static_cast<ACE_UINT64> (ACE_Numeric_Limits<ACE_OFF_T>::max ()))
+              > static_cast<ACE_UINT64> ((std::numeric_limits<ACE_OFF_T>::max) ()))
             {
               return -1;
             }

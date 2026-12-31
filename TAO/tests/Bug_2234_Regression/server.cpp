@@ -92,7 +92,7 @@ public:
   char *TestString(char const * a, CORBA::String_out b, char *& c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestString\n"));
-    if (0 == a)
+    if (a == nullptr)
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -107,7 +107,7 @@ public:
       ACE_DEBUG( (LM_INFO, "* Incorrect input value of parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
-    if (0 == c)
+    if (c == nullptr)
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter c\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -166,7 +166,7 @@ public:
   Test::MyVarStruct *TestVarStruct(Test::MyVarStruct const & a, Test::MyVarStruct_out b, Test::MyVarStruct & c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestVarStruct\n"));
-    if (0 == a.val.in())
+    if (a.val.in() == nullptr)
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -181,7 +181,7 @@ public:
       ACE_DEBUG( (LM_INFO, "* Incorrect input value of parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
-    if (0 == c.val.in())
+    if (c.val.in() == nullptr)
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter c\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);

@@ -231,8 +231,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
               "dependent static service (CodecFactory_Loader) ...\n"));
 
   // ... and also one of the dependent static services
-  if (0 == ACE_Dynamic_Service <ACE_Service_Object>::instance
-      (one.get (), "CodecFactory_Loader"))
+  if (ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), "CodecFactory_Loader") == nullptr)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error: Expected to find CodecFactory_Loader locally\n")),
@@ -252,8 +251,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
                                              ""));
 
 
-  if (0 == ACE_Dynamic_Service <ACE_Service_Object>::instance
-      (one.get (), "PolicyFactory_Loader"))
+  if (ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), "PolicyFactory_Loader") == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error: Expected to find PolicyFactory_Loader locally\n")),
                       -1);

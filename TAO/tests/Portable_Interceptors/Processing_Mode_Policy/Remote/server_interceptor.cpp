@@ -132,7 +132,7 @@ Echo_Server_Request_Interceptor::send_exception (
     ri->sending_exception ();
 
   CORBA::TypeCode_var const type = any->type ();
-  if (0 == type.in())
+  if (type.in () == nullptr)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "No TypeCode information available; perhaps the user IDL\n"

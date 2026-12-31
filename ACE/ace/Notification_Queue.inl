@@ -22,7 +22,7 @@ ACE_Notification_Queue_Node::get() const
 ACE_INLINE bool
 ACE_Notification_Queue_Node::matches_for_purging(ACE_Event_Handler * eh) const
 {
-  return (0 != get().eh_) && (0 == eh || eh == get().eh_);
+  return get().eh_ != nullptr && (eh == nullptr || eh == get().eh_);
 }
 
 ACE_INLINE bool

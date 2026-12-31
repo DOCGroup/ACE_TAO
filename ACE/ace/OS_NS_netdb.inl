@@ -46,7 +46,7 @@ ACE_OS::gethostbyaddr (char const *addr, int length, int type)
   ACE_NOTSUP_RETURN (0);
 # else
 
-  if (0 == addr || '\0' == addr[0])
+  if (addr == nullptr || '\0' == addr[0])
       return 0;
 
 #   if defined (ACE_VXWORKS_HAS_GETHOSTBYADDR_REENTRANT)
@@ -99,7 +99,7 @@ ACE_OS::gethostbyaddr_r (char const *addr,
   ACE_NOTSUP_RETURN (0);
 # elif defined (ACE_HAS_REENTRANT_FUNCTIONS)
 
-  if (0 == addr || '\0' == addr[0])
+  if (addr == nullptr || '\0' == addr[0])
       return 0;
 
 #   if defined (__GLIBC__)
@@ -224,7 +224,7 @@ ACE_OS::gethostbyname (char const *name)
   ACE_NOTSUP_RETURN (0);
 # else
 
-  if (0 == name || '\0' == name[0])
+  if (name == nullptr || '\0' == name[0])
       return 0;
 
 #   if defined (ACE_VXWORKS_HAS_GETHOSTBYNAME_REENTRANT)
