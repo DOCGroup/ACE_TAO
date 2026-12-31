@@ -6,6 +6,7 @@
  * @author Johnny Willemsen
  */
 #include "tao/orbconf.h"
+#include <algorithm>
 #include <cstring>
 #include <memory>
 #include <utility>
@@ -78,8 +79,8 @@ public:
         freebuf(buffer_);
       }
   }
-  /// Create a sequence of octets from a single message block (i.e. it
-  /// ignores any chaining in the message block).
+  /// Creates a sequence whose logical length may span a message-block chain.
+  /// Copying the sequence produces an owned, contiguous buffer.
   inline unbounded_value_sequence (CORBA::ULong length, ACE_Message_Block const *mb)
     : maximum_ (length)
     , length_ (length)
@@ -271,7 +272,25 @@ public:
     tmp.length_ = rhs.length_;
     if (rhs.length_ != 0)
       {
-        std::memcpy (tmp.buffer_, rhs.buffer_, rhs.length_);
+        if (rhs.mb_ == nullptr)
+          {
+            std::memcpy (tmp.buffer_, rhs.buffer_, rhs.length_);
+          }
+        else
+          {
+            size_t remaining = rhs.length_;
+            size_t offset {};
+            for (ACE_Message_Block const *i = rhs.mb_; i != nullptr && remaining != 0; i = i->cont ())
+              {
+                size_t const n = (std::min) (i->length (), remaining);
+                if (n != 0)
+                  {
+                    std::memcpy (tmp.buffer_ + offset, i->rd_ptr (), n);
+                    offset += n;
+                    remaining -= n;
+                  }
+              }
+          }
       }
     swap(tmp);
   }
