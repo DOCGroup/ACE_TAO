@@ -148,14 +148,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       context.iterations));
         }
 
+      bool const test_failed = context.successful_calls == 0 || context.failed_calls != 0
+        || context.failed_calls + context.successful_calls != context.iterations;
       orb->destroy ();
+      return test_failed ? 1 : 0;
     }
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
     }
-  return 0;
 }
 
 void
@@ -225,7 +227,6 @@ run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver, Test_Conte
 {
   set_sync_scope_policy (Messaging::SYNC_WITH_TARGET);
   Test::Shutdown_Helper_var const shutdown_helper = oneway_receiver->get_shutdown_helper ();
-  bool had_comm_failure {};
 
   for (int iteration {}; iteration != context.iterations; ++iteration)
     {
@@ -257,7 +258,9 @@ run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver, Test_Conte
         }
       catch (CORBA::COMM_FAILURE const &ex)
         {
-          if (context.server_status == Server_Status::shutdown && !had_comm_failure)
+          // Connections can close while the server is shutting down. Each
+          // reconnect attempt can fail with COMM_FAILURE before the listener closes.
+          if (context.server_status == Server_Status::shutdown)
             {
               ++context.successful_calls;
             }
@@ -265,7 +268,6 @@ run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver, Test_Conte
           {
             call_failed (ex, context);
           }
-          had_comm_failure = true;
         }
       catch (CORBA::TRANSIENT const &ex)
         {
@@ -290,7 +292,6 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver, Test_Conte
 {
   set_sync_scope_policy (Messaging::SYNC_WITH_SERVER);
   Test::Shutdown_Helper_var const shutdown_helper = oneway_receiver->get_shutdown_helper ();
-  bool had_comm_failure {};
 
   for (int iteration {}; iteration != context.iterations; ++iteration)
     {
@@ -324,7 +325,9 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver, Test_Conte
         }
       catch (CORBA::COMM_FAILURE const &ex)
         {
-          if (context.server_status == Server_Status::shutdown && !had_comm_failure)
+          // Connections can close while the server is shutting down. Each
+          // reconnect attempt can fail with COMM_FAILURE before the listener closes.
+          if (context.server_status == Server_Status::shutdown)
             {
               ++context.successful_calls;
             }
@@ -332,7 +335,6 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver, Test_Conte
           {
             call_failed (ex, context);
           }
-          had_comm_failure = true;
         }
       catch (CORBA::TRANSIENT const &ex)
         {
