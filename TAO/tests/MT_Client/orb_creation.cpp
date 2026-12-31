@@ -9,7 +9,7 @@ struct Client_Options
   ACE_TString ior {ACE_TEXT ("file://test.ior")};
   int nthreads {5};
   int niterations {5};
-  bool server_shutdown {};
+  bool server_shutdown {true};
 };
 
 int
